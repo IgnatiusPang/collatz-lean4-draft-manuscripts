@@ -36,16 +36,17 @@
   - [`CollatzLean/ChristoffelCycles.lean`](CollatzLean/ChristoffelCycles.lean)
   - [`CollatzLean/TwoSwapCycles.lean`](CollatzLean/TwoSwapCycles.lean)
 
-## 3. Verification Commands
+## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-Within a full checkout of `collatz-lean4-verified` (`leanprover/lean4:v4.36.0` + cached Mathlib):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 194-file transitive `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`) plus the root audit module [`ManuscriptVerification.lean`](ManuscriptVerification.lean) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Build CollatzAnalytic positive theorems
-(cd CollatzAnalytic && lake build CollatzAnalytic.DeltaTwoPhaseTransition)
+# Recompile all 18 manuscript modules + ManuscriptVerification.lean fresh from .lean source
+# and assert all 43 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+python3 ../simulations/verify_lean4_kernel.py --rebuild
 
-# Build CollatzSynthesis formal barriers (B-64, B-66, B-67, B-68)
-(cd CollatzSynthesis && lake build CollatzSynthesis.CFTowerRenormBarrier CollatzSynthesis.PositiveEntropyDeltaTwoBarrier)
+# Or full standalone Lake build from a clean clone:
+cd lean4 && lake exe cache get && lake build
 ```
 
 <!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-01 -->

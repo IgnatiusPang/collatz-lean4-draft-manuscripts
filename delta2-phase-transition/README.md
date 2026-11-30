@@ -21,6 +21,10 @@ python3 simulations/generate_delta2_figures.py
 # 3. Compile LaTeX manuscript and run bidirectional Lean/Python claim audit
 make -C manuscript
 python3 simulations/verify_manuscript_claims.py
+
+# 4. Verify Lean 4 kernel compilation & #print axioms footprint across all 43 declarations
+python3 simulations/verify_lean4_kernel.py           # fast audit of lean4/AXIOM_AUDIT_LOG.txt
+python3 simulations/verify_lean4_kernel.py --rebuild # full fresh kernel recompilation (~117s)
 ```
 
 <!-- APAF Bioinformatics | README.md | Approved | 2026-12-01 -->

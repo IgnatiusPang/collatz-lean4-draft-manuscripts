@@ -1,0 +1,23 @@
+name = "delta2_phase_transition"
+version = "0.1.0"
+defaultTargets = ["ManuscriptVerification"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CollatzLean"
+globs = ["CollatzLean.*"]
+
+[[lean_lib]]
+name = "CollatzAnalytic"
+globs = ["CollatzAnalytic.*"]
+
+[[lean_lib]]
+name = "CollatzSynthesis"
+globs = ["CollatzSynthesis.*"]
+
+[[lean_lib]]
+name = "ManuscriptVerification"

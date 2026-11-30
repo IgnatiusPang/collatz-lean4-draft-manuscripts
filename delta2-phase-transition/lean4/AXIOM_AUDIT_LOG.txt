@@ -1,0 +1,1077 @@
+CollatzAnalytic.NoChristoffelCycles.no_nontrivial_balanced_cycle : ∀ (A S : ℕ),
+  1 ≤ A →
+    A ≤ S →
+      ¬(A / A.gcd S = 1 ∧ S / A.gcd S = 2) →
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), 1 ≤ x k) →
+            (∀ (k : ℕ), x (k + S) = x k) →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                    (decide
+                      (CollatzAnalytic.NoChristoffelCycles.isMechOne (A / A.gcd S) (S / A.gcd S) 0 (k % (S / A.gcd S))))
+                    (x k) (x (k + 1))) →
+                False
+'CollatzAnalytic.NoChristoffelCycles.no_nontrivial_balanced_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PolynomialSpreadBroxMyhill.narrow_spread_four_forces_myhill_dissonance_le_two : ∀ (w : ℕ → Bool)
+  (x : ℕ → ℕ) (x_min x_max k r₁ r₂ : ℕ),
+  1 ≤ x_min →
+    x_max ≤ 4 * x_min →
+      2 * k ≤ 3 * x_min →
+        (∀ (j : ℕ), CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w j) (x j) (x (j + 1))) →
+          (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) →
+            CollatzAnalytic.MyhillPythagoreanSpread.spanWeight w k r₁ ≤
+              CollatzAnalytic.MyhillPythagoreanSpread.spanWeight w k r₂ + 2
+'CollatzAnalytic.PolynomialSpreadBroxMyhill.narrow_spread_four_forces_myhill_dissonance_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzLean.shortcutWordDrift : List Bool → ℕ
+'CollatzLean.shortcutWordDrift' does not depend on any axioms
+CollatzAnalytic.AsyncSmoothDetFloor.fastOnesDrift : List Bool → ℕ × ℕ
+'CollatzAnalytic.AsyncSmoothDetFloor.fastOnesDrift' depends on axioms: [propext]
+CollatzAnalytic.AsyncSmoothDetFloor.periodic_collatz_trajectory_rot_eq : ∀ (w : List Bool),
+  0 < w.length →
+    3 ^ CollatzLean.shortcutOnes w ≤ 2 ^ w.length →
+      ∀ (x : ℕ → ℕ),
+        (∀ (k : ℕ), x (k + w.length) = x k) →
+          (∀ (k : ℕ),
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                (x (k + 1))) →
+            ∀ (r : ℕ),
+              CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w * x r =
+                CollatzAnalytic.SturmianDiscrepancyCycles.rotC w r
+'CollatzAnalytic.AsyncSmoothDetFloor.periodic_collatz_trajectory_rot_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MyhillDeltaTwoStructure.strict_spread_four_forbids_double_zero : ∀ (w : ℕ → Bool) (x : ℕ → ℕ)
+  (x_min x_max : ℕ),
+  1 ≤ x_min →
+    x_max < 4 * x_min →
+      (∀ (j : ℕ), CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w j) (x j) (x (j + 1))) →
+        (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) → ∀ (j : ℕ), ¬(w j = false ∧ w (j + 1) = false)
+'CollatzAnalytic.MyhillDeltaTwoStructure.strict_spread_four_forbids_double_zero' depends on axioms: [propext,
+ Quot.sound]
+CollatzAnalytic.MyhillDeltaTwoStructure.spread_four_forbids_quadruple_one : ∀ (w : ℕ → Bool) (x : ℕ → ℕ)
+  (x_min x_max : ℕ),
+  1 ≤ x_min →
+    x_max ≤ 4 * x_min →
+      (∀ (j : ℕ), CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w j) (x j) (x (j + 1))) →
+        (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) →
+          ∀ (j : ℕ), ¬(w j = true ∧ w (j + 1) = true ∧ w (j + 2) = true ∧ w (j + 3) = true)
+'CollatzAnalytic.MyhillDeltaTwoStructure.spread_four_forbids_quadruple_one' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.MyhillPythagoreanSpread.pythagorean_comma_myhill_spread_pump : ∀ (w : ℕ → Bool) (x : ℕ → ℕ)
+  (x_min x_max k r₁ r₂ d : ℕ),
+  (∀ (j : ℕ), CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w j) (x j) (x (j + 1))) →
+    (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) →
+      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight w k r₂ + d ≤
+          CollatzAnalytic.MyhillPythagoreanSpread.spanWeight w k r₁ →
+        3 ^ d * (3 * x_min) ^ CollatzAnalytic.MyhillPythagoreanSpread.spanWeight w k r₂ * x_min ^ 2 ≤
+          (3 * x_min + 1) ^ CollatzAnalytic.MyhillPythagoreanSpread.spanWeight w k r₂ * x_max ^ 2
+'CollatzAnalytic.MyhillPythagoreanSpread.pythagorean_comma_myhill_spread_pump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord : List Bool → List Bool → List Bool → List Bool
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord' does not depend on any axioms
+CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly : ℕ → ℕ → List Bool → ℕ
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly' depends on axioms: [propext]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.shortcutWordDrift_genBlocksWord_eq : ∀ (P Q : ℕ) (B₀ B₁ : List Bool),
+  B₀.length = P →
+    B₁.length = P →
+      CollatzLean.shortcutOnes B₀ = Q →
+        CollatzLean.shortcutOnes B₁ = Q →
+          ∀ (s : List Bool),
+            ↑(CollatzLean.shortcutWordDrift (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord B₀ B₁ s)) =
+              ↑(CollatzLean.shortcutWordDrift B₀) * ↑(CollatzAnalytic.LowSelfShiftSwapExclusion.geomPQ P Q s.length) +
+                (↑(CollatzLean.shortcutWordDrift B₁) - ↑(CollatzLean.shortcutWordDrift B₀)) *
+                  ↑(CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q s)
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.shortcutWordDrift_genBlocksWord_eq' depends on axioms: [propext,
+ Quot.sound]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_add_map_not : ∀ (P Q : ℕ) (s : List Bool),
+  CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q s +
+      CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q (List.map not s) =
+    CollatzAnalytic.LowSelfShiftSwapExclusion.geomPQ P Q s.length
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_add_map_not' depends on axioms: [propext]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_diff_lt_geomPQ : ∀ (P Q : ℕ),
+  3 ^ Q < 2 ^ P →
+    ∀ (s : List Bool),
+      true ∈ s →
+        false ∈ s →
+          0 <
+              |↑(CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q (CollatzLean.rotateWordLeft1 s)) -
+                  ↑(CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q s)| ∧
+            |↑(CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q (CollatzLean.rotateWordLeft1 s)) -
+                  ↑(CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q s)| <
+              ↑(CollatzAnalytic.LowSelfShiftSwapExclusion.geomPQ P Q s.length)
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_diff_lt_geomPQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_ne : ∀ (P Q : ℕ),
+  3 ^ Q < 2 ^ P →
+    ∀ (s : List Bool),
+      true ∈ s →
+        false ∈ s →
+          CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q (CollatzLean.rotateWordLeft1 s) ≠
+            CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly P Q s
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_ne' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_all_selectors_no_integer_cycle : ∀ (P Q a b m : ℕ),
+  1 ≤ P →
+    1 ≤ Q →
+      3 ^ Q < 2 ^ P →
+        1 ≤ m →
+          m ≤ 2 ^ P - 3 ^ Q →
+            ∀ (B₀ B₁ : List Bool),
+              B₀.length = P →
+                B₁.length = P →
+                  CollatzLean.shortcutOnes B₀ = Q →
+                    CollatzLean.shortcutOnes B₁ = Q →
+                      CollatzLean.shortcutWordDrift B₁ + 2 ^ a * 3 ^ b * m = CollatzLean.shortcutWordDrift B₀ ∨
+                          CollatzLean.shortcutWordDrift B₀ + 2 ^ a * 3 ^ b * m = CollatzLean.shortcutWordDrift B₁ →
+                        ¬2 ^ P - 3 ^ Q ∣ CollatzLean.shortcutWordDrift B₀ →
+                          ¬2 ^ P - 3 ^ Q ∣ CollatzLean.shortcutWordDrift B₁ →
+                            ∀ (s : List Bool),
+                              s ≠ [] →
+                                ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                      (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord B₀ B₁ s) ∣
+                                    CollatzLean.shortcutWordDrift
+                                      (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord B₀ B₁ s)
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle : ∀ (s : List Bool),
+  s ≠ [] →
+    ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+          (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord
+            CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+            CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Slip s) ∣
+        CollatzLean.shortcutWordDrift
+          (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord
+            CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+            CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Slip s)
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_all_selectors_no_integer_cycle : ∀ (ts : List Bool),
+  ts ≠ [] →
+    ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen (CollatzSynthesis.NarrowSpreadSwapBarrier.blocksWord ts) ∣
+        CollatzLean.shortcutWordDrift (CollatzSynthesis.NarrowSpreadSwapBarrier.blocksWord ts)
+'CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle : ∀
+  (s : List Bool),
+  s ≠ [] →
+    ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+          (CollatzAnalytic.SynchronousBlockSubshiftClosure.coprime5Word s) ∣
+        CollatzLean.shortcutWordDrift (CollatzAnalytic.SynchronousBlockSubshiftClosure.coprime5Word s)
+'CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle : ∀ (r : ℕ),
+  1 ≤ r →
+    (5 * r + 3).Coprime (3 * r + 2) ∧
+      CollatzAnalytic.TwoSwapCutRotation.onesTotal (r * 5 + 3)
+            (CollatzAnalytic.StammeringSubwordCycles.stammerWord CollatzAnalytic.QuasiSturmianDeltaTwoStammer.vFive 5 r
+              CollatzAnalytic.QuasiSturmianDeltaTwoStammer.remThree) =
+          3 * r + 2 ∧
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), x (k + (r * 5 + 3)) = x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzAnalytic.StammeringSubwordCycles.stammerWord
+                    CollatzAnalytic.QuasiSturmianDeltaTwoStammer.vFive 5 r
+                    CollatzAnalytic.QuasiSturmianDeltaTwoStammer.remThree k)
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle : ∀ (r : ℕ),
+  1 ≤ r →
+    (27 * r + 19).Coprime (17 * r + 12) ∧
+      CollatzAnalytic.TwoSwapCutRotation.onesTotal (r * 27 + 19)
+            (CollatzAnalytic.StammeringSubwordCycles.stammerWord CollatzAnalytic.QuasiSturmianDeltaTwoStammer.c27Fn 27 r
+              CollatzAnalytic.QuasiSturmianDeltaTwoStammer.c19Fn) =
+          17 * r + 12 ∧
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), x (k + (r * 27 + 19)) = x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzAnalytic.StammeringSubwordCycles.stammerWord
+                    CollatzAnalytic.QuasiSturmianDeltaTwoStammer.c27Fn 27 r
+                    CollatzAnalytic.QuasiSturmianDeltaTwoStammer.c19Fn k)
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle : ∀ (V : ℕ → Bool) (p r : ℕ)
+  (Rem : ℕ → Bool) (m offset : ℕ),
+  1 ≤ r * p + m →
+    3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal p V < 2 ^ p →
+      1 ≤ CollatzAnalytic.TwoSwapCutRotation.onesTotal p V →
+        2 ^ m < 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal m Rem →
+          (CollatzAnalytic.StammeringSubwordCycles.stammerDet V p Rem m).natAbs *
+                (15 * 10 ^ 55 * (r * p + m) ^ 14 + 1) <
+              2 ^ (r * p + m) →
+            ∀ (x : ℕ → ℕ) (w : ℕ → Bool),
+              (∀ (k : ℕ), x (k + (r * p + m)) = x k) →
+                (∀ (k : ℕ), w (k + offset) = CollatzAnalytic.StammeringSubwordCycles.stammerWord V p r Rem k) →
+                  (∀ (k : ℕ), CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (w k) (x k) (x (k + 1))) →
+                    3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal (r * p + m)
+                            (CollatzAnalytic.StammeringSubwordCycles.stammerWord V p r Rem) <
+                        2 ^ (r * p + m) →
+                      False
+'CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord : List Bool → List Bool → List Bool → List Bool
+'CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord' does not depend on any axioms
+CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet : List Bool → List Bool → ℤ
+'CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet' depends on axioms: [propext]
+CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly : List Bool → List Bool → List Bool → ℕ
+'CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly' depends on axioms: [propext]
+CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_det_identity : ∀ (U V s : List Bool),
+  (2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U) *
+        ↑(CollatzLean.shortcutWordDrift (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)) -
+      ↑(CollatzLean.shortcutWordDrift U) *
+        (2 ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
+          3 ^ CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)) =
+    CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V * ↑(CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly U V s)
+'CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_det_identity' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.drift_UV_sub_drift_VU : ∀ (U V : List Bool),
+  ↑(CollatzLean.shortcutWordDrift (U ++ V)) - ↑(CollatzLean.shortcutWordDrift (V ++ U)) =
+    CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V
+'CollatzAnalytic.AsyncSmoothDetFloor.drift_UV_sub_drift_VU' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_le_sorted : ∀ (U V : List Bool),
+  0 ≤ CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V →
+    ∀ (s : List Bool),
+      CollatzLean.shortcutWordDrift (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) ≤
+        CollatzLean.shortcutWordDrift
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V
+            (List.replicate (List.count false s) false ++ List.replicate (List.count true s) true))
+'CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_le_sorted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.async_smooth_det_all_block_boundaries_floor : ∀ (U V : List Bool) (a b : ℕ),
+  1 ≤ U.length →
+    1 ≤ V.length →
+      1 ≤ CollatzLean.shortcutOnes U →
+        1 ≤ CollatzLean.shortcutOnes V →
+          3 ^ CollatzLean.shortcutOnes U < 2 ^ U.length →
+            CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V = 2 ^ a * 3 ^ b ∨
+                CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V = -(2 ^ a * 3 ^ b) →
+              ¬2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U ∣ CollatzLean.shortcutWordDrift U →
+                ∀ (s : List Bool),
+                  s ≠ [] →
+                    have w := CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s;
+                    3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+                      ∀ (j x_j : ℕ),
+                        CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w * x_j =
+                            CollatzAnalytic.SturmianDiscrepancyCycles.rotC w
+                              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlockOffset U V j s) →
+                          2 ^ a * 3 ^ b ≤
+                            (2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U) * x_j + CollatzLean.shortcutWordDrift U
+'CollatzAnalytic.AsyncSmoothDetFloor.async_smooth_det_all_block_boundaries_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle : ∀ (U V : List Bool)
+  (a b F n₀ n₁ : ℕ),
+  1 ≤ U.length →
+    1 ≤ V.length →
+      1 ≤ CollatzLean.shortcutOnes U →
+        1 ≤ CollatzLean.shortcutOnes V →
+          3 ^ CollatzLean.shortcutOnes U < 2 ^ U.length →
+            CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V = 2 ^ a * 3 ^ b →
+              ¬2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U ∣ CollatzLean.shortcutWordDrift U →
+                1 ≤ F →
+                  (F - 1) * (2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U) + CollatzLean.shortcutWordDrift U <
+                      2 ^ a * 3 ^ b →
+                    1 ≤ n₀ + n₁ →
+                      3 ^ (CollatzLean.shortcutOnes U * n₀ + CollatzLean.shortcutOnes V * n₁) <
+                          2 ^ (U.length * n₀ + V.length * n₁) →
+                        CollatzLean.shortcutWordDrift
+                              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V
+                                (List.replicate n₀ false ++ List.replicate n₁ true)) <
+                            F *
+                              (2 ^ (U.length * n₀ + V.length * n₁) -
+                                3 ^ (CollatzLean.shortcutOnes U * n₀ + CollatzLean.shortcutOnes V * n₁)) →
+                          ∀ (s : List Bool),
+                            List.count false s = n₀ →
+                              List.count true s = n₁ →
+                                have w := CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s;
+                                ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w ∣
+                                      CollatzLean.shortcutWordDrift w ∧
+                                  ∀ (x : ℕ → ℕ),
+                                    (∀ (k : ℕ), x (k + w.length) = x k) →
+                                      (∀ (k : ℕ),
+                                          CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                            (CollatzLean.wordAt w (k % w.length)) (x k) (x (k + 1))) →
+                                        False
+'CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.rotateWordLeft_asyncBlockOffset : ∀ (U V : List Bool) (j : ℕ) (s : List Bool),
+  CollatzLean.rotateWordLeft (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlockOffset U V j s)
+      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) =
+    CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V (CollatzLean.rotateWordLeft j s)
+'CollatzAnalytic.AsyncSmoothDetFloor.rotateWordLeft_asyncBlockOffset' depends on axioms: [propext]
+CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly_pos_iff : ∀ (U V s : List Bool),
+  0 < CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly U V s ↔ true ∈ s
+'CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly_pos_iff' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle : ∀ (s : List Bool),
+  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+          CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
+      65 →
+    CollatzLean.shortcutOnes
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+            CollatzAnalytic.AsyncSmoothDetFloor.c19List s) =
+        41 →
+      ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∣
+            CollatzLean.shortcutWordDrift
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∧
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), x (k + 65) = x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzLean.wordAt
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s)
+                    (k % 65))
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_149_94_all_selectors_no_integer_cycle : ∀ (s : List Bool),
+  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+          CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
+      149 →
+    CollatzLean.shortcutOnes
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+            CollatzAnalytic.AsyncSmoothDetFloor.c19List s) =
+        94 →
+      ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∣
+            CollatzLean.shortcutWordDrift
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∧
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), x (k + 149) = x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzLean.wordAt
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s)
+                    (k % 149))
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_149_94_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle : ∀ (s : List Bool),
+  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+          CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
+      485 →
+    CollatzLean.shortcutOnes
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+            CollatzAnalytic.AsyncSmoothDetFloor.c19List s) =
+        306 →
+      ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∣
+            CollatzLean.shortcutWordDrift
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∧
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), x (k + 485) = x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzLean.wordAt
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s)
+                    (k % 485))
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier : (2 ^ 27 <
+      CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29 ∧
+    (∀ (k r₁ r₂ : ℕ),
+        k < 29 →
+          r₁ < 29 →
+            r₂ < 29 →
+              CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                  (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                    CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29)
+                  k r₁ ≤
+                CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                    (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                      CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29)
+                    k r₂ +
+                  2) ∧
+      (∃ k r₁ r₂,
+          k < 29 ∧
+            r₁ < 29 ∧
+              r₂ < 29 ∧
+                CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                    (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                      CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29)
+                    k r₁ =
+                  CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                      (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                        CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29)
+                      k r₂ +
+                    2) ∧
+        (∀ (r₁ r₂ : ℕ),
+            r₁ < 29 →
+              r₂ < 29 →
+                CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                    CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29 r₁ <
+                  4 *
+                    CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                      CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29 r₂) ∧
+          (∀ (r : ℕ),
+              1 ≤ r →
+                r < 29 →
+                  ¬CollatzLean.CircularTwoSwap CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29
+                      (CollatzLean.rotateWordLeft r CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29)) ∧
+            (∀ i < 29,
+                ¬(CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                        CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29 i =
+                      false ∧
+                    CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                        CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29 (i + 1) =
+                      false)) ∧
+              ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                    CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29 ∣
+                  CollatzLean.shortcutWordDrift CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.wDelta2_29) ∧
+  ∀ (K_max : ℕ),
+    ∃ w,
+      2 ^ 27 < CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w ∧
+        CollatzAnalytic.SturmianDiscrepancyCycles.SpreadLe 61 20 w ∧
+          ∀ (A ρ : ℕ),
+            2 * K_max < CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist w (CollatzLean.mechanicalWord A w.length ρ)
+'CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier : (∀ (K_max : ℕ),
+    ∃ w,
+      3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length ∧
+        2 ^ 27 < CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w ∧
+          CollatzAnalytic.SturmianDiscrepancyCycles.CycleSteps w ∧
+            CollatzAnalytic.SturmianDiscrepancyCycles.SpreadLe 61 20 w ∧
+              ∀ (r : ℕ),
+                1 ≤ r →
+                  r < w.length →
+                    2 * K_max <
+                      CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist w (CollatzLean.rotateWordLeft r w)) ∧
+  (CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58.length = 58 ∧
+      CollatzLean.shortcutOnes CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58 = 35 ∧
+        Nat.Coprime 58 35 ∧
+          2 ^ 27 <
+              CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58 ∧
+            (∀ (k r₁ r₂ : ℕ),
+                k < 58 →
+                  r₁ < 58 →
+                    r₂ < 58 →
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58)
+                          k r₁ ≤
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                              CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58)
+                            k r₂ +
+                          2) ∧
+              (∃ k r₁ r₂,
+                  k < 58 ∧
+                    r₁ < 58 ∧
+                      r₂ < 58 ∧
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                              CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58)
+                            k r₁ =
+                          CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                              (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58)
+                              k r₂ +
+                            2) ∧
+                (∀ (r₁ r₂ : ℕ),
+                    r₁ < 58 →
+                      r₂ < 58 →
+                        CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                            CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58 r₁ <
+                          4 *
+                            CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                              CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58 r₂) ∧
+                  (∀ (r : ℕ),
+                      1 ≤ r →
+                        r < 58 →
+                          12 ≤
+                            CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                              CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58
+                              (CollatzLean.rotateWordLeft r
+                                CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58)) ∧
+                    ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                          CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58 ∣
+                        CollatzLean.shortcutWordDrift CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wLegendre58) ∧
+    Function.Injective CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85 ∧
+      (∀ (s : List Bool),
+          s ≠ [] →
+            3 ^ CollatzLean.shortcutOnes (CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85 s) <
+                2 ^ (CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85 s).length ∧
+              ((List.count true s).Coprime (List.count false s) →
+                (CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85 s).length.Coprime
+                  (CollatzLean.shortcutOnes (CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85 s)))) ∧
+        CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70.length = 70 ∧
+          CollatzLean.shortcutOnes CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70 = 43 ∧
+            Nat.Coprime 70 43 ∧
+              2 ^ 27 <
+                  CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                    CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70 ∧
+                (∀ (k r₁ r₂ : ℕ),
+                    k < 70 →
+                      r₁ < 70 →
+                        r₂ < 70 →
+                          CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                              (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70)
+                              k r₁ ≤
+                            CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                                (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                  CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70)
+                                k r₂ +
+                              2) ∧
+                  (∃ k r₁ r₂,
+                      k < 70 ∧
+                        r₁ < 70 ∧
+                          r₂ < 70 ∧
+                            CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                                (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                  CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70)
+                                k r₁ =
+                              CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                                  (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                    CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70)
+                                  k r₂ +
+                                2) ∧
+                    (∀ (r₁ r₂ : ℕ),
+                        r₁ < 70 →
+                          r₂ < 70 →
+                            CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                                CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70 r₁ <
+                              4 *
+                                CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                                  CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70 r₂) ∧
+                      (∀ (r : ℕ),
+                          1 ≤ r →
+                            r < 70 →
+                              10 ≤
+                                CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                                  CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70
+                                  (CollatzLean.rotateWordLeft r
+                                    CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70)) ∧
+                        ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70 ∣
+                            CollatzLean.shortcutWordDrift CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.wAsync70
+'CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_golomb_all_shifts_gt : ∀ (K_max : ℕ),
+  have w :=
+    CollatzSynthesis.NarrowSpreadSwapBarrier.blocksWord
+      (CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.golombSel (K_max + 2));
+  3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length ∧
+    2 ^ 27 < CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w ∧
+      CollatzAnalytic.SturmianDiscrepancyCycles.CycleSteps w ∧
+        CollatzAnalytic.SturmianDiscrepancyCycles.SpreadLe 61 20 w ∧
+          ∀ (r : ℕ),
+            1 ≤ r →
+              r < w.length →
+                2 * K_max < CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist w (CollatzLean.rotateWordLeft r w)
+'CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_golomb_all_shifts_gt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85_injective : Function.Injective
+  CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85
+'CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85_injective' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27 : ∀ (w : List Bool),
+  27 * CollatzLean.shortcutOnes w < 17 * w.length →
+    (∀ (r : ℕ) (s' : List Bool),
+        CollatzLean.rotateWordLeft r w ≠
+          CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+            CollatzAnalytic.AsyncSmoothDetFloor.c19List s') ∧
+      ∀ (r : ℕ) (s' : List Bool),
+        CollatzLean.rotateWordLeft r w ≠
+          CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+            CollatzAnalytic.AsyncSmoothDetFloor.c84List s'
+'CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily_symbolic : ∀ (k : ℕ),
+  (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length = 78 + 35 * k ∧
+    CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) = 49 + 22 * k ∧
+      (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length.Coprime
+          (CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k)) ∧
+        3 ^ CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) <
+            2 ^ (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length ∧
+          2 ^ 27 <
+              CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) ∧
+            27 * CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) <
+                17 * (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length ∧
+              (∀ (r : ℕ) (s' : List Bool),
+                  CollatzLean.rotateWordLeft r (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) ≠
+                    CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s') ∧
+                ∀ (r : ℕ) (s' : List Bool),
+                  CollatzLean.rotateWordLeft r (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) ≠
+                    CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c84List s'
+'CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier : (∀ (k : ℕ),
+    (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length = 78 + 35 * k ∧
+      CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) = 49 + 22 * k ∧
+        (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length.Coprime
+            (CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k)) ∧
+          2 ^ 27 <
+              CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) ∧
+            27 * CollatzLean.shortcutOnes (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) <
+                17 * (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k).length ∧
+              (∀ (r : ℕ) (s' : List Bool),
+                  CollatzLean.rotateWordLeft r (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) ≠
+                    CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s') ∧
+                ∀ (r : ℕ) (s' : List Bool),
+                  CollatzLean.rotateWordLeft r (CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily k) ≠
+                    CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c84List s') ∧
+  (CollatzSynthesis.CFTowerRenormBarrier.wSlope78.length = 78 ∧
+      CollatzLean.shortcutOnes CollatzSynthesis.CFTowerRenormBarrier.wSlope78 = 49 ∧
+        Nat.Coprime 78 49 ∧
+          (∀ (k r₁ r₂ : ℕ),
+              k < 78 →
+                r₁ < 78 →
+                  r₂ < 78 →
+                    CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                        (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt CollatzSynthesis.CFTowerRenormBarrier.wSlope78)
+                        k r₁ ≤
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.CFTowerRenormBarrier.wSlope78)
+                          k r₂ +
+                        2) ∧
+            (∃ k r₁ r₂,
+                k < 78 ∧
+                  r₁ < 78 ∧
+                    r₂ < 78 ∧
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.CFTowerRenormBarrier.wSlope78)
+                          k r₁ =
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                              CollatzSynthesis.CFTowerRenormBarrier.wSlope78)
+                            k r₂ +
+                          2) ∧
+              (∀ (r₁ r₂ : ℕ),
+                  r₁ < 78 →
+                    r₂ < 78 →
+                      CollatzAnalytic.SturmianDiscrepancyCycles.rotC CollatzSynthesis.CFTowerRenormBarrier.wSlope78 r₁ <
+                        4 *
+                          CollatzAnalytic.SturmianDiscrepancyCycles.rotC CollatzSynthesis.CFTowerRenormBarrier.wSlope78
+                            r₂) ∧
+                (∀ (r : ℕ),
+                    1 ≤ r →
+                      r < 78 →
+                        6 ≤
+                          CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                            CollatzSynthesis.CFTowerRenormBarrier.wSlope78
+                            (CollatzLean.rotateWordLeft r CollatzSynthesis.CFTowerRenormBarrier.wSlope78)) ∧
+                  (∀ j < 20,
+                      4 *
+                            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.CFTowerRenormBarrier.wSlope78 <
+                          CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+                            CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                            CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                            (CollatzLean.rotateWordLeft j (CollatzSynthesis.CFTowerRenormBarrier.sSlopeFamily 0)) ∧
+                        48 *
+                            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.CFTowerRenormBarrier.wSlope78 <
+                          CollatzLean.shortcutWordDrift
+                              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                                CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                                CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                                (CollatzLean.rotateWordLeft j (CollatzSynthesis.CFTowerRenormBarrier.sSlopeFamily 0))) +
+                            5 *
+                              CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                CollatzSynthesis.CFTowerRenormBarrier.wSlope78) ∧
+                    ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.CFTowerRenormBarrier.wSlope78 ∣
+                        CollatzLean.shortcutWordDrift CollatzSynthesis.CFTowerRenormBarrier.wSlope78) ∧
+    (CollatzSynthesis.CFTowerRenormBarrier.wHighQ65.length = 65 ∧
+        CollatzLean.shortcutOnes CollatzSynthesis.CFTowerRenormBarrier.wHighQ65 = 41 ∧
+          Nat.Coprime 65 41 ∧
+            2 ^ 27 < CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.CFTowerRenormBarrier.wHighQ65 ∧
+              (∀ (k r₁ r₂ : ℕ),
+                  k < 65 →
+                    r₁ < 65 →
+                      r₂ < 65 →
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                              CollatzSynthesis.CFTowerRenormBarrier.wHighQ65)
+                            k r₁ ≤
+                          CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                              (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                CollatzSynthesis.CFTowerRenormBarrier.wHighQ65)
+                              k r₂ +
+                            2) ∧
+                (∃ k r₁ r₂,
+                    k < 65 ∧
+                      r₁ < 65 ∧
+                        r₂ < 65 ∧
+                          CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                              (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                CollatzSynthesis.CFTowerRenormBarrier.wHighQ65)
+                              k r₁ =
+                            CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                                (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                                  CollatzSynthesis.CFTowerRenormBarrier.wHighQ65)
+                                k r₂ +
+                              2) ∧
+                  (∀ (r₁ r₂ : ℕ),
+                      r₁ < 65 →
+                        r₂ < 65 →
+                          CollatzAnalytic.SturmianDiscrepancyCycles.rotC CollatzSynthesis.CFTowerRenormBarrier.wHighQ65
+                              r₁ <
+                            4 *
+                              CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                                CollatzSynthesis.CFTowerRenormBarrier.wHighQ65 r₂) ∧
+                    (∀ (r : ℕ),
+                        1 ≤ r →
+                          r < 65 →
+                            6 ≤
+                              CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                                CollatzSynthesis.CFTowerRenormBarrier.wHighQ65
+                                (CollatzLean.rotateWordLeft r CollatzSynthesis.CFTowerRenormBarrier.wHighQ65)) ∧
+                      (∀ j < 17,
+                          88 *
+                                CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                  CollatzSynthesis.CFTowerRenormBarrier.wHighQ65 <
+                              CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+                                CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                                CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                                (CollatzLean.rotateWordLeft j CollatzSynthesis.CFTowerRenormBarrier.sHighQ65) ∧
+                            17 * 48 *
+                                CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                  CollatzSynthesis.CFTowerRenormBarrier.wHighQ65 <
+                              CollatzLean.shortcutWordDrift
+                                  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                                    CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                                    CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                                    (CollatzLean.rotateWordLeft j CollatzSynthesis.CFTowerRenormBarrier.sHighQ65)) +
+                                5 *
+                                  CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                    CollatzSynthesis.CFTowerRenormBarrier.wHighQ65) ∧
+                        ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.CFTowerRenormBarrier.wHighQ65 ∣
+                            CollatzLean.shortcutWordDrift CollatzSynthesis.CFTowerRenormBarrier.wHighQ65) ∧
+      CollatzSynthesis.CFTowerRenormBarrier.wHighQ149.length = 149 ∧
+        CollatzLean.shortcutOnes CollatzSynthesis.CFTowerRenormBarrier.wHighQ149 = 94 ∧
+          Nat.Coprime 149 94 ∧
+            2 ^ 27 <
+                CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.CFTowerRenormBarrier.wHighQ149 ∧
+              (∀ j < 39,
+                  249 *
+                        CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                          CollatzSynthesis.CFTowerRenormBarrier.wHighQ149 <
+                      CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+                        CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                        CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                        (CollatzLean.rotateWordLeft j CollatzSynthesis.CFTowerRenormBarrier.sHighQ149) ∧
+                    50 * 48 *
+                        CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                          CollatzSynthesis.CFTowerRenormBarrier.wHighQ149 <
+                      CollatzLean.shortcutWordDrift
+                          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                            CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                            CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                            (CollatzLean.rotateWordLeft j CollatzSynthesis.CFTowerRenormBarrier.sHighQ149)) +
+                        5 *
+                          CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                            CollatzSynthesis.CFTowerRenormBarrier.wHighQ149) ∧
+                ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.CFTowerRenormBarrier.wHighQ149 ∣
+                    CollatzLean.shortcutWordDrift CollatzSynthesis.CFTowerRenormBarrier.wHighQ149
+'CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier : (CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37.length =
+      37 ∧
+    CollatzLean.shortcutOnes CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 = 23 ∧
+      Nat.Coprime 37 23 ∧
+        2 ^ 27 <
+            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 ∧
+          (∀ (k r₁ r₂ : ℕ),
+              k < 37 →
+                r₁ < 37 →
+                  r₂ < 37 →
+                    CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                        (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                          CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37)
+                        k r₁ ≤
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37)
+                          k r₂ +
+                        2) ∧
+            (∃ k r₁ r₂,
+                k < 37 ∧
+                  r₁ < 37 ∧
+                    r₂ < 37 ∧
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37)
+                          k r₁ =
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                              CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37)
+                            k r₂ +
+                          2) ∧
+              (∀ (r₁ r₂ : ℕ),
+                  r₁ < 37 →
+                    r₂ < 37 →
+                      CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                          CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 r₁ <
+                        4 *
+                          CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 r₂) ∧
+                (CollatzSynthesis.AsyncSmoothDetEvaderBarrier.NoCyclicTripleRun
+                      CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader37 ∧
+                    List.take 2 (CollatzLean.rotateWordLeft 0 CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader37) =
+                      [false, false]) ∧
+                  ((∀ (r : ℕ),
+                        1 ≤ r →
+                          r < 37 →
+                            6 ≤
+                              CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                                CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37
+                                (CollatzLean.rotateWordLeft r CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37)) ∧
+                      ∃ r,
+                        1 ≤ r ∧
+                          r < 37 ∧
+                            CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                                CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37
+                                (CollatzLean.rotateWordLeft r CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37) =
+                              6) ∧
+                    (∀ r < 37,
+                        14 *
+                            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 <
+                          CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 r) ∧
+                      (∀ j < 9,
+                          48 ∣
+                              5 *
+                                  ↑(CollatzLean.shortcutWordDrift
+                                      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                                        CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                                        CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                                        (CollatzLean.rotateWordLeft j
+                                          CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader37))) -
+                                23 *
+                                  ↑(CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                      CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37) ∧
+                            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 <
+                              CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+                                CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                                CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                                (CollatzLean.rotateWordLeft j CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader37)) ∧
+                        ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37 ∣
+                            CollatzLean.shortcutWordDrift CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader37) ∧
+  CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65.length = 65 ∧
+    CollatzLean.shortcutOnes CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 = 41 ∧
+      Nat.Coprime 65 41 ∧
+        2 ^ 27 <
+            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 ∧
+          (∀ (k r₁ r₂ : ℕ),
+              k < 65 →
+                r₁ < 65 →
+                  r₂ < 65 →
+                    CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                        (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                          CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65)
+                        k r₁ ≤
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65)
+                          k r₂ +
+                        2) ∧
+            (∃ k r₁ r₂,
+                k < 65 ∧
+                  r₁ < 65 ∧
+                    r₂ < 65 ∧
+                      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                          (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65)
+                          k r₁ =
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt
+                              CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65)
+                            k r₂ +
+                          2) ∧
+              (∀ (r₁ r₂ : ℕ),
+                  r₁ < 65 →
+                    r₂ < 65 →
+                      CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                          CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 r₁ <
+                        4 *
+                          CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 r₂) ∧
+                CollatzSynthesis.AsyncSmoothDetEvaderBarrier.NoCyclicTripleRun
+                    CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader65 ∧
+                  (∀ (r : ℕ),
+                      1 ≤ r →
+                        r < 65 →
+                          8 ≤
+                            CollatzSynthesis.NarrowSpreadSwapBarrier.hammingDist
+                              CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65
+                              (CollatzLean.rotateWordLeft r CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65)) ∧
+                    (∀ j < 17,
+                        CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                              CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 <
+                            CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+                              CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                              CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                              (CollatzLean.rotateWordLeft j CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader65) ∧
+                          48 *
+                              CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 <
+                            CollatzLean.shortcutWordDrift
+                                (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                                  CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                                  CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3
+                                  (CollatzLean.rotateWordLeft j
+                                    CollatzSynthesis.AsyncSmoothDetEvaderBarrier.sEvader65)) +
+                              5 *
+                                CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                  CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65) ∧
+                      ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                            CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65 ∣
+                          CollatzLean.shortcutWordDrift CollatzSynthesis.AsyncSmoothDetEvaderBarrier.wEvader65
+'CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy : (∀ (A S : ℕ),
+    1 ≤ A →
+      A ≤ S →
+        ¬(A / A.gcd S = 1 ∧ S / A.gcd S = 2) →
+          ∀ (x : ℕ → ℕ),
+            (∀ (k : ℕ), 1 ≤ x k) →
+              (∀ (k : ℕ), x (k + S) = x k) →
+                (∀ (k : ℕ),
+                    CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                      (decide
+                        (CollatzAnalytic.NoChristoffelCycles.isMechOne (A / A.gcd S) (S / A.gcd S) 0
+                          (k % (S / A.gcd S))))
+                      (x k) (x (k + 1))) →
+                  False) ∧
+  ((∀ (s : List Bool),
+        s ≠ [] →
+          ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord
+                  CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                  CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Slip s) ∣
+              CollatzLean.shortcutWordDrift
+                (CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord
+                  CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                  CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Slip s)) ∧
+      ∀ (r : ℕ),
+        1 ≤ r →
+          ∀ (x : ℕ → ℕ),
+            (∀ (k : ℕ), x (k + (r * 5 + 3)) = x k) →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                    (CollatzAnalytic.StammeringSubwordCycles.stammerWord
+                      CollatzAnalytic.QuasiSturmianDeltaTwoStammer.vFive 5 r
+                      CollatzAnalytic.QuasiSturmianDeltaTwoStammer.remThree k)
+                    (x k) (x (k + 1))) →
+                False) ∧
+    ((∀ (s : List Bool),
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                  CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
+              65 →
+            CollatzLean.shortcutOnes
+                  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                    CollatzAnalytic.AsyncSmoothDetFloor.c19List s) =
+                41 →
+              ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∣
+                  CollatzLean.shortcutWordDrift
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s)) ∧
+        (∀ (s : List Bool),
+            (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                    CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
+                149 →
+              CollatzLean.shortcutOnes
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s) =
+                  94 →
+                ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                        CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∣
+                    CollatzLean.shortcutWordDrift
+                      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                        CollatzAnalytic.AsyncSmoothDetFloor.c19List s)) ∧
+          (∀ (s : List Bool),
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                      CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
+                  485 →
+                CollatzLean.shortcutOnes
+                      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                        CollatzAnalytic.AsyncSmoothDetFloor.c19List s) =
+                    306 →
+                  ¬CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                        (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                          CollatzAnalytic.AsyncSmoothDetFloor.c19List s) ∣
+                      CollatzLean.shortcutWordDrift
+                        (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                          CollatzAnalytic.AsyncSmoothDetFloor.c19List s)) ∧
+            ∀ (s : List Bool),
+              s ≠ [] →
+                have w :=
+                  CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                    CollatzAnalytic.AsyncSmoothDetFloor.c84List s;
+                3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+                  ∀ (j x_j : ℕ),
+                    CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w * x_j =
+                        CollatzAnalytic.SturmianDiscrepancyCycles.rotC w
+                          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlockOffset
+                            CollatzAnalytic.AsyncSmoothDetFloor.c485List CollatzAnalytic.AsyncSmoothDetFloor.c84List j
+                            s) →
+                      2 ^ 92 ≤ x_j) ∧
+      ∀ (w : List Bool),
+        27 * CollatzLean.shortcutOnes w < 17 * w.length →
+          (∀ (r : ℕ) (s' : List Bool),
+              CollatzLean.rotateWordLeft r w ≠
+                CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                  CollatzAnalytic.AsyncSmoothDetFloor.c19List s') ∧
+            ∀ (r : ℕ) (s' : List Bool),
+              CollatzLean.rotateWordLeft r w ≠
+                CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                  CollatzAnalytic.AsyncSmoothDetFloor.c84List s'
+'CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

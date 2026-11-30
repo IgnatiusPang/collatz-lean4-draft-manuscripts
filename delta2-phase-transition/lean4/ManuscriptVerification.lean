@@ -1,0 +1,196 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import CollatzAnalytic.AsyncSmoothDetFloor
+import CollatzAnalytic.DeltaTwoPhaseTransition
+import CollatzAnalytic.MyhillDeltaTwoStructure
+import CollatzAnalytic.MyhillPythagoreanSpread
+import CollatzAnalytic.NoChristoffelCycles
+import CollatzAnalytic.PolynomialSpreadBroxMyhill
+import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
+import CollatzAnalytic.SynchronousBlockSubshiftClosure
+import CollatzLean.ChristoffelCycles
+import CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier
+import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
+import CollatzSynthesis.CFTowerRenormBarrier
+import CollatzSynthesis.PositiveEntropyDeltaTwoBarrier
+
+/-!
+# Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
+
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 43
+Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
+-/
+
+-- §1 (`sec:intro`) -> CollatzAnalytic/NoChristoffelCycles.lean:L439-L512
+#check @CollatzAnalytic.NoChristoffelCycles.no_nontrivial_balanced_cycle
+#print axioms CollatzAnalytic.NoChristoffelCycles.no_nontrivial_balanced_cycle
+
+-- §1 (`sec:intro`) -> CollatzAnalytic/PolynomialSpreadBroxMyhill.lean:L514-L572
+#check @CollatzAnalytic.PolynomialSpreadBroxMyhill.narrow_spread_four_forces_myhill_dissonance_le_two
+#print axioms CollatzAnalytic.PolynomialSpreadBroxMyhill.narrow_spread_four_forces_myhill_dissonance_le_two
+
+-- §2 (`sec:prelim`) -> CollatzLean/ChristoffelCycles.lean:L60-L64
+#check @CollatzLean.shortcutWordDrift
+#print axioms CollatzLean.shortcutWordDrift
+
+-- §2 (`sec:prelim`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L100-L107
+#check @CollatzAnalytic.AsyncSmoothDetFloor.fastOnesDrift
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.fastOnesDrift
+
+-- §2 (`sec:prelim`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L600-L656
+#check @CollatzAnalytic.AsyncSmoothDetFloor.periodic_collatz_trajectory_rot_eq
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.periodic_collatz_trajectory_rot_eq
+
+-- §2 (`prop:spread-four-clamp`) -> CollatzAnalytic/MyhillDeltaTwoStructure.lean:L42-L60
+#check @CollatzAnalytic.MyhillDeltaTwoStructure.strict_spread_four_forbids_double_zero
+#print axioms CollatzAnalytic.MyhillDeltaTwoStructure.strict_spread_four_forbids_double_zero
+
+-- §2 (`prop:spread-four-clamp`) -> CollatzAnalytic/MyhillDeltaTwoStructure.lean:L61-L79
+#check @CollatzAnalytic.MyhillDeltaTwoStructure.spread_four_forbids_quadruple_one
+#print axioms CollatzAnalytic.MyhillDeltaTwoStructure.spread_four_forbids_quadruple_one
+
+-- §2 (`sec:prelim`) -> CollatzAnalytic/MyhillPythagoreanSpread.lean:L103-L147
+#check @CollatzAnalytic.MyhillPythagoreanSpread.pythagorean_comma_myhill_spread_pump
+#print axioms CollatzAnalytic.MyhillPythagoreanSpread.pythagorean_comma_myhill_spread_pump
+
+-- §3 (`sec:sync`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L37-L40
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord
+
+-- §3 (`sec:sync`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L43-L45
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly
+
+-- §3 (`lem:sel-poly`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L102-L121
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.shortcutWordDrift_genBlocksWord_eq
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.shortcutWordDrift_genBlocksWord_eq
+
+-- §3 (`lem:sel-poly`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L126-L134
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_add_map_not
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_add_map_not
+
+-- §3 (`lem:sel-poly`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L269-L287
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_diff_lt_geomPQ
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_diff_lt_geomPQ
+
+-- §3 (`sec:sync`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L223-L266
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_ne
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_ne
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L520-L586
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_all_selectors_no_integer_cycle
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L604-L614
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle
+
+-- §3 (`thm:sync-closure`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L64-L75
+#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_all_selectors_no_integer_cycle
+#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_all_selectors_no_integer_cycle
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L743-L831
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean:L189-L217
+#check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle
+#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean:L285-L312
+#check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle
+#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle
+
+-- §3 (`sec:sync`) -> CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean:L83-L101
+#check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle
+#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L52-L53
+#check @CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L87-L90
+#check @CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L129-L132
+#check @CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly
+
+-- §4 (`thm:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L156-L224
+#check @CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_det_identity
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_det_identity
+
+-- §4 (`thm:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L661-L666
+#check @CollatzAnalytic.AsyncSmoothDetFloor.drift_UV_sub_drift_VU
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.drift_UV_sub_drift_VU
+
+-- §4 (`thm:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L710-L743
+#check @CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_le_sorted
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_le_sorted
+
+-- §4 (`thm:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L552-L598
+#check @CollatzAnalytic.AsyncSmoothDetFloor.async_smooth_det_all_block_boundaries_floor
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.async_smooth_det_all_block_boundaries_floor
+
+-- §4 (`thm:async-floor`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L64-L125
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L277-L289
+#check @CollatzAnalytic.AsyncSmoothDetFloor.rotateWordLeft_asyncBlockOffset
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.rotateWordLeft_asyncBlockOffset
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L134-L148
+#check @CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly_pos_iff
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly_pos_iff
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L153-L200
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L202-L245
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_149_94_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_149_94_all_selectors_no_integer_cycle
+
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L834-L889
+#check @CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/AperiodicDeltaTwoSpreadBarrier.lean:L202-L231
+#check @CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier
+#print axioms CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L1152-L1211
+#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier
+#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L680-L769
+#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_golomb_all_shifts_gt
+#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_golomb_all_shifts_gt
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L942-L1049
+#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85_injective
+#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85_injective
+
+-- §5 (`thm:async-barriers`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L312-L329
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/CFTowerRenormBarrier.lean:L368-L441
+#check @CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily_symbolic
+#print axioms CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily_symbolic
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/CFTowerRenormBarrier.lean:L543-L649
+#check @CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier
+#print axioms CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier
+
+-- §5 (`thm:async-barriers`) -> CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean:L324-L417
+#check @CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier
+#print axioms CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier
+
+-- §5 (`thm:master-dichotomy`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L361-L402
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
