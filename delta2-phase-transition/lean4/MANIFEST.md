@@ -17,14 +17,15 @@
 | [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | §5 (Barrier `B-67`: Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65`) | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
 | [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | §5 (Barrier `B-68`: Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149`) | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
 
-## 2. Supporting Foundation Modules Included (13 Files)
+## 2. Supporting Foundation Modules Included (14 Files)
 
-- **Sturmian, Myhill Balance, Swap & Stammering Foundations (`CollatzAnalytic/` & `CollatzSynthesis/`):**
+- **Sturmian, Myhill Balance, Narrow-Spread, Swap & Stammering Foundations (`CollatzAnalytic/` & `CollatzSynthesis/`):**
   - [`CollatzAnalytic/NoChristoffelCycles.lean`](CollatzAnalytic/NoChristoffelCycles.lean) (`no_nontrivial_balanced_cycle`)
   - [`CollatzAnalytic/SturmianDiscrepancyCycles.lean`](CollatzAnalytic/SturmianDiscrepancyCycles.lean) (`cycleDen`, `rotC`, `periodic_collatz_rot_eq`)
   - [`CollatzAnalytic/TwoSwapCutRotation.lean`](CollatzAnalytic/TwoSwapCutRotation.lean) (`shortcutOnes`, `shortcutWordDrift`, `rotateWordLeft`)
-  - [`CollatzAnalytic/MyhillPythagoreanSpread.lean`](CollatzAnalytic/MyhillPythagoreanSpread.lean) (`spanWeight`, `IsBalancedWord`)
-  - [`CollatzAnalytic/MyhillDeltaTwoStructure.lean`](CollatzAnalytic/MyhillDeltaTwoStructure.lean) (`Δ(w) ≤ 2` three-run & rational cycle spread `< 9`)
+  - [`CollatzAnalytic/MyhillPythagoreanSpread.lean`](CollatzAnalytic/MyhillPythagoreanSpread.lean) (`spanWeight`, `pythagorean_comma_myhill_spread_pump`)
+  - [`CollatzAnalytic/PolynomialSpreadBroxMyhill.lean`](CollatzAnalytic/PolynomialSpreadBroxMyhill.lean) (`narrow_spread_four_forces_myhill_dissonance_le_two`)
+  - [`CollatzAnalytic/MyhillDeltaTwoStructure.lean`](CollatzAnalytic/MyhillDeltaTwoStructure.lean) (`strict_spread_four_forbids_double_zero`, `spread_four_forbids_quadruple_one`)
   - [`CollatzAnalytic/LowSelfShiftSwapExclusion.lean`](CollatzAnalytic/LowSelfShiftSwapExclusion.lean) (`geomPQ`, bounded self-shift swap exclusion)
   - [`CollatzAnalytic/StammeringSubwordCycles.lean`](CollatzAnalytic/StammeringSubwordCycles.lean) (`stammerWord`, `stammerDet`)
   - [`CollatzSynthesis/NarrowSpreadSwapBarrier.lean`](CollatzSynthesis/NarrowSpreadSwapBarrier.lean) (`block81Base`, `block81Slip`, `hammingDist`)

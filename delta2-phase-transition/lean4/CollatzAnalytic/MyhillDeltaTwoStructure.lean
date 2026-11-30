@@ -38,6 +38,7 @@ open CollatzAnalytic.PostThreeSpreadCycles
 
 /-- Under strict spread `x_max < 4 * x_min` (`1 ≤ x_min`), consecutive `false, false` (`00`) steps
 cannot occur anywhere along a positive Collatz trajectory. -/
+-- [Manuscript: Section 2, Proposition 2.2(2) (prop:spread-four-clamp)]
 theorem strict_spread_four_forbids_double_zero (w : ℕ → Bool) (x : ℕ → ℕ)
     (x_min x_max : ℕ) (_hx_pos : 1 ≤ x_min) (hx_lt : x_max < 4 * x_min)
     (hstep : ∀ j, IsCollatzStep (w j) (x j) (x (j + 1)))

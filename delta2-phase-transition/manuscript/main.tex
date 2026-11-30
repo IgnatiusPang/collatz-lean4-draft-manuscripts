@@ -58,6 +58,10 @@ count $A = |w|_1$ satisfying the $(2,3)$-divisibility equation $(2^S - 3^A) \mid
 Classical cycle-exclusion theorems (Steiner's $1$-circuit theorem, Brox's bounded-descent bound, and
 Sturmian/Christoffel word exclusions) apply exclusively to zero-topological-entropy parity languages
 whose sliding-window balance discrepancy satisfies $\Delta(w) = 1$ or bounded swap complexity.
+Crucially, any hypothetical positive Collatz trajectory of narrow multiplicative spread
+$x_{\max} \leq 4 x_{\min}$ is archimedeanly forced to obey $\Delta_k(w) \leq 2$ across all windows
+$2k \leq 3 x_{\min}$ (Proposition~\ref{prop:spread-four-clamp}), making $\Delta(w) = 2$ the exact
+combinatorial gatekeeper for pushing unconditional cycle spread past $x_{\max}/x_{\min} > 4$.
 In this paper we establish a sharp algebraic and dynamical phase transition at Myhill balance
 discrepancy $\Delta(w) = 2$, with every positive theorem and counterexample witness machine-checked
 in Lean~4 (\texttt{v4.36.0}) without \texttt{sorry} or native boolean reflection (Section~\ref{sec:lean},
@@ -143,7 +147,13 @@ positive integer Collatz cycles (\leanref{NoChristoffelCycles}{no_nontrivial_bal
 
 A natural question at the interface of number theory and symbolic dynamics is whether unconditional
 cycle exclusion extends from the zero-entropy Sturmian locus $\Delta(w) = 1$ to the next complexity
-stratum $\Delta(w) = 2$. Unlike $\Delta(w) = 1$, the stratum $\Delta(w) \leq 2$ already contains
+stratum $\Delta(w) = 2$. Beyond symbolic curiosity, $\Delta(w) \leq 2$ controls a sharp archimedean
+cycle invariant: any positive trajectory confined to narrow multiplicative spread $x_{\max} \leq 4 x_{\min}$
+necessarily satisfies $\Delta_k(w) \leq 2$ for every window $2k \leq 3 x_{\min}$
+(\leanref{PolynomialSpreadBroxMyhill}{narrow_spread_four_forces_myhill_dissonance_le_two};
+Proposition~\ref{prop:spread-four-clamp}), so closing $\Delta(w) = 2$ is the exact combinatorial
+prerequisite for proving $x_{\max}/x_{\min} > 4$ unconditionally on non-trivial cycles. Unlike
+$\Delta(w) = 1$, however, the stratum $\Delta(w) \leq 2$ already contains
 subshifts of \emph{strictly positive topological entropy}, such as arbitrary concatenations of
 synchronous swapped blocks $\{11010, 10110\}^N$ ($2^N$ words of length $5N$, entropy
 $h_{\mathrm{top}} = \frac{1}{5}\log 2$) and unequal-length asynchronous block subshifts $\{U, V\}^*$
@@ -196,9 +206,16 @@ and Table~\ref{tab:lean-crossref} document the complete bidirectional correspond
 manuscript statements, Lean~4 module sections (\texttt{/-! \#\# ... -/}), and exact source line spans.
 
 % ============================================================================
-\section{Symbolic Cycle Formulation and the \texorpdfstring{$\Delta(w) = 1$}{Delta(w) = 1} Baseline}
+\section{Symbolic Cycle Formulation, Narrow Spread, and the \texorpdfstring{$\Delta(w) = 1$}{Delta(w) = 1} Baseline}
 \label{sec:prelim}
 % ============================================================================
+
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzLean/ChristoffelCycles.lean} (\S1),
+\nolinkurl{CollatzAnalytic/NoChristoffelCycles.lean},
+\nolinkurl{CollatzAnalytic/MyhillPythagoreanSpread.lean},
+\nolinkurl{CollatzAnalytic/PolynomialSpreadBroxMyhill.lean} (\S2), and
+\nolinkurl{CollatzAnalytic/MyhillDeltaTwoStructure.lean} (\S1); see Section~\ref{sec:lean},
+Table~\ref{tab:lean-crossref}.}\medskip
 
 We match the exact list-based conventions of our Lean~4 formalization
 (\leanref{ChristoffelCycles}{shortcutWordDrift} and \leanref{AsyncSmoothDetFloor}{fastOnesDrift}).
@@ -238,10 +255,46 @@ strictly positive and coprime to $6$, i.e., $\gcd(\CycleDen(w), 2^a 3^b) = 1$ fo
   integer Collatz trajectory realizing $w_{\mathrm{mech}}(A,S)$.
 \end{proposition}
 
-Proposition~\ref{prop:christoffel} closes the entire $\Delta(w) = 1$ locus, where factor complexity is bounded
-by $p_w(k) \leq k + 1$~\cite{Coven1973Minimal} and topological entropy vanishes. Moving to
-$\Delta(w) = 2$ permits local adjacent transpositions $01 \leftrightarrow 10$ inside blocks without
-exceeding sliding-window discrepancy $2$, unlocking exponential word growth $2^N$.
+Proposition~\ref{prop:christoffel} closes the entire $\Delta(w) = 1$ locus, where factor complexity
+is bounded by $p_w(k) \leq k + 1$~\cite{Coven1973Minimal} and topological entropy vanishes. The
+relevance of the next stratum $\Delta(w) \leq 2$ to bounded-spread Collatz orbits is captured by
+the following archimedean clamp:
+
+\begin{proposition}[Narrow-Spread Clamp: $\mathrm{spread} \leq 4 \implies \Delta_k(w) \leq 2$]
+  \label{prop:spread-four-clamp}
+  Let $x : \N \to \N$ be a positive trajectory of \eqref{eq:collatz-step} with parity sequence
+  $w : \N \to \{0,1\}$ confined to $[x_{\min}, x_{\max}]$ with $1 \leq x_{\min}$ and
+  $x_{\max} \leq 4 x_{\min}$.
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Global $\Delta_k \leq 2$ Dissonance Bound} (\leanref{PolynomialSpreadBroxMyhill}{narrow_spread_four_forces_myhill_dissonance_le_two}):}
+      For every window length $k \in \N$ satisfying $2k \leq 3 x_{\min}$ and all offsets
+      $r_1, r_2 \in \N$, the sliding-window ones-counts satisfy $|w_{[r_1, r_1+k)}|_1 \leq
+      |w_{[r_2, r_2+k)}|_1 + 2$.
+    \item \emph{\textbf{Forbidden Subwords \& $3$-Letter Alphabet} (\leanref{MyhillDeltaTwoStructure}{strict_spread_four_forbids_double_zero}, \leanref{MyhillDeltaTwoStructure}{spread_four_forbids_quadruple_one}):}
+      The trajectory contains no four consecutive odd steps $1111$; if $x_{\max} < 4 x_{\min}$, it
+      also forbids consecutive even steps $00$, restricting all Syracuse circuits to $\{10, 110, 1110\}$.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Suppose for contradiction that $W + 3 \leq |w_{[r_1, r_1+k)}|_1$, where $W := |w_{[r_2, r_2+k)}|_1 \leq k$.
+  Comparing $k$-step trajectory growth $x_{r_1+k}/x_{r_1} \geq (3/2)^{W+3} 2^{-(k-W-3)}$ against
+  $x_{r_2+k}/x_{r_2} \leq ((3x_{\min}+1)/(2x_{\min}))^W 2^{-(k-W)}$ yields the Pythagorean spread pump
+  (\leanref{MyhillPythagoreanSpread}{pythagorean_comma_myhill_spread_pump}):
+  \[
+    27\,(3 x_{\min})^W x_{\min}^2 \leq (3 x_{\min} + 1)^W x_{\max}^2 \leq 16\,(3 x_{\min} + 1)^W x_{\min}^2.
+  \]
+  Canceling $x_{\min}^2 > 0$ and using $1 + u \leq e^u$ with $2W \leq 2k \leq 3 x_{\min}$ gives
+  \[
+    \frac{27}{16} \leq \left(1 + \frac{1}{3 x_{\min}}\right)^W \leq \exp\!\left(\frac{W}{3 x_{\min}}\right)
+    \leq e^{1/2} < \frac{27}{16} \quad \Big(\text{since } e < \frac{729}{256} = 2.84765625\Big),
+  \]
+  a contradiction. Similarly, $00$ forces $x_{j+2} = x_j/4 \leq x_{\max}/4 < x_{\min}$ when
+  $x_{\max} < 4 x_{\min}$, while $1111$ forces $16 x_{j+4} = 81 x_j + 65 > 64 x_{\min} \geq 16 x_{\max}$.
+\end{proof}
+
+Moving from $\Delta(w) = 1$ to $\Delta(w) = 2$ permits local adjacent transpositions $01 \leftrightarrow 10$
+inside blocks without exceeding sliding-window discrepancy $2$, unlocking exponential word growth $2^N$.
 
 % ============================================================================
 \section{Synchronous Positive-Entropy Closure and Quasi-Sturmian Stammers}
@@ -630,15 +683,18 @@ routine perturbation of Christoffel words nor uniformly intractable:
     ``leakage wedge'' $[23/37, 17/27)$ (Figure~\ref{fig:phase-diagram}A) containing infinite families of
     aperiodic $\Delta = 2$ words in $\{11010, 110\}^*$ that terminate renormalization before reaching
     $(c_{27}, c_{19})$.
-  \item \textbf{Target for closing the $[23/37, 17/27)$ wedge:}
-    For any word in the sub-$17/27$ wedge $[23/37, 17/27)$, the cycle denominator satisfies the uniform
+  \item \textbf{Target for closing the $[23/37, 17/27)$ wedge and forcing $x_{\max}/x_{\min} > 4$:}
+    By Proposition~\ref{prop:spread-four-clamp} (together with $2 k \leq 3 x_{\min}$, which holds for
+    full period $k = S$ on every putative non-trivial cycle since $x_{\min} > 2^{71} \gg S$~\cite{Barina2025Limit,Hercher2023Cycles}),
+    closing the remaining asynchronous $\Delta(w) = 2$ parity words would unconditionally force
+    every non-trivial positive Collatz cycle to satisfy $x_{\max}/x_{\min} > 4$. Within the
+    unrenormalizable sub-$17/27$ wedge $[23/37, 17/27)$, the cycle denominator satisfies the uniform
     exponential lower bound $\CycleDen(w) = 2^S - 3^A \geq 2^S(1 - 3^{17S/27}/2^S) \asymp 2^S$, so
     rational cycle heights satisfy $\Drift(w)/\CycleDen(w) = O(S)$, whereas $Q_{U,V}(s)$ is a sparse
-    sum of mixed $\{2,3\}$-monomials $2^{\mathrm{offset}(j)} 3^{\mathrm{tailOnes}(j)}$. Closing the
-    remaining asynchronous $\{11010, 110\}^*$ band without smooth-$\det$ floor escalation therefore
-    reduces to bounding multi-term $\{2,3\}$-unit congruences $48 Q_{U,V}(s) \equiv -23 \CycleDen(w)
-    \pmod{5}$, connecting directly to effective $S$-unit and Bugeaud--Adamczewski stammering
-    techniques~\cite{Adamczewski2007Complexity,Tao2022Almost}.
+    sum of mixed $\{2,3\}$-monomials $2^{\mathrm{offset}(j)} 3^{\mathrm{tailOnes}(j)}$. Closing this
+    band without smooth-$\det$ floor escalation therefore reduces to bounding multi-term
+    $\{2,3\}$-unit congruences $48 Q_{U,V}(s) \equiv -23 \CycleDen(w) \pmod{5}$, connecting directly
+    to effective $S$-unit and Bugeaud--Adamczewski stammering techniques~\cite{Adamczewski2007Complexity,Tao2022Almost}.
 \end{enumerate}
 
 % ============================================================================

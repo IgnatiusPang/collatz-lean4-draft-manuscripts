@@ -99,6 +99,7 @@ theorem block_upper_bound (w : ℕ → Bool) (x : ℕ → ℕ) (x_min k r : ℕ)
 if two `k`-spans at shifts `r₁` and `r₂` exhibit Myhill interval dissonance
 `spanWeight w k r₂ + d ≤ spanWeight w k r₁`, then any Collatz orbit bounded in `[x_min, x_max]`
 obeys `3 ^ d * (3 * x_min) ^ spanWeight w k r₂ * x_min ^ 2 ≤ (3 * x_min + 1) ^ spanWeight w k r₂ * x_max ^ 2`. -/
+-- [Manuscript: Section 2, Proof of Proposition 2.2 (prop:spread-four-clamp)]
 theorem pythagorean_comma_myhill_spread_pump (w : ℕ → Bool) (x : ℕ → ℕ)
     (x_min x_max k r₁ r₂ d : ℕ)
     (hstep : ∀ j, IsCollatzStep (w j) (x j) (x (j + 1)))
