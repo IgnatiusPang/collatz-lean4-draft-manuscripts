@@ -1,0 +1,28 @@
+# LaTeX build artifacts (keep compiled main.pdf tracked or clean via make)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Lean 4 build artifacts
+.lake/
+build/
+
+# macOS / OS
+.DS_Store
