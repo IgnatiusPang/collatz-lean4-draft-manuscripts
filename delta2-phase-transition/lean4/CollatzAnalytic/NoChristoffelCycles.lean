@@ -435,6 +435,7 @@ theorem no_nontrivial_primitive_christoffel_cycle
 /-- **Master Theorem 2 (All Balanced / Christoffel-Power Cycles for Arbitrary `1 ≤ A ≤ S`):**
 Non-primitive balanced cycles (`d = Nat.gcd A S ≥ 1`) collapse to primitive period `S' = S / d`
 by monotonicity and determinism, contradicting `no_nontrivial_primitive_christoffel_cycle`. -/
+-- [Manuscript: Section 2, Proposition 2.1 (prop:christoffel)]
 theorem no_nontrivial_balanced_cycle
     (A S : ℕ) (hA : 1 ≤ A) (hAS : A ≤ S)
     (h_nontriv : ¬ (A / Nat.gcd A S = 1 ∧ S / Nat.gcd A S = 2))

@@ -68,14 +68,20 @@ def audit_manuscript(base_dir: pathlib.Path, module_decls: dict[str, set[str]]) 
         fp = base_dir / "manuscript" / fg
         assert fp.exists() and fp.stat().st_size > 10_000, f"Missing or empty figure: {fp}"
 
-    # Check compiled PDF & log
+    # Check compiled PDF & log (including strict zero Overfull \hbox margin gate!)
     pdf_path = base_dir / "manuscript" / "main.pdf"
     log_path = base_dir / "manuscript" / "main.log"
+    crossref_tex = base_dir / "manuscript" / "lean_crossref_table.tex"
+    crossref_md = base_dir / "lean4" / "CROSSREF.md"
+    assert crossref_tex.exists(), f"Missing generated {crossref_tex}"
+    assert crossref_md.exists(), f"Missing generated {crossref_md}"
     assert pdf_path.exists() and pdf_path.stat().st_size > 50_000, f"Missing compiled PDF: {pdf_path}"
     if log_path.exists():
         log_txt = log_path.read_text(errors="ignore")
         assert "LaTeX Warning: Reference" not in log_txt, "Undefined LaTeX reference in main.log"
         assert "LaTeX Warning: Citation" not in log_txt, "Undefined BibTeX citation in main.log"
+        overfulls = re.findall(r"Overfull \\hbox.*", log_txt)
+        assert not overfulls, "Margin overflow(s) detected in main.log:\n  " + "\n  ".join(overfulls)
 
     # Cross-check key numbers against results_summary.json
     summary_path = base_dir / "simulations" / "results_summary.json"

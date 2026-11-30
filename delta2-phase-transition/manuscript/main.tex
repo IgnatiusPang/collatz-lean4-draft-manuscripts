@@ -5,11 +5,12 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
+\usepackage{array,booktabs,longtable}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{microtype}
 \usepackage{enumitem}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=green!45!black,urlcolor=blue!70!black]{hyperref}
 
 % Theorem environments
@@ -34,8 +35,8 @@
 \newcommand{\Drift}{\mathcal{C}}
 \newcommand{\StamDet}{\det_{\mathrm{stam}}}
 \Urlmuskip=0mu plus 2mu\relax
-\emergencystretch=1.5em
-\newcommand{\leanref}[2]{\nolinkurl{#1.#2}}
+\emergencystretch=2em
+\newcommand{\leanref}[2]{\hyperlink{lean:#1.#2}{{\small\nolinkurl{#1.#2}}}}
 
 \title{\textbf{The $\Delta(w) = 2$ Phase Transition for Collatz Cycles:\\
 Synchronous Positive-Entropy Closure, $\{2,3\}$-Smooth Stammer Determinants,
@@ -59,7 +60,8 @@ Sturmian/Christoffel word exclusions) apply exclusively to zero-topological-entr
 whose sliding-window balance discrepancy satisfies $\Delta(w) = 1$ or bounded swap complexity.
 In this paper we establish a sharp algebraic and dynamical phase transition at Myhill balance
 discrepancy $\Delta(w) = 2$, with every positive theorem and counterexample witness machine-checked
-in Lean~4 (\texttt{v4.36.0}) without \texttt{sorry} or native boolean reflection:
+in Lean~4 (\texttt{v4.36.0}) without \texttt{sorry} or native boolean reflection (Section~\ref{sec:lean},
+Table~\ref{tab:lean-crossref}):
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Synchronous Positive-Entropy Closure (Theorem~\ref{thm:sync-closure}):} For any equal-length,
     equal-weight block pair $(B_0, B_1)$ of length $P$ and ones-count $Q$ with $3^Q < 2^P$ and
@@ -190,7 +192,8 @@ a provably obstructed asynchronous regime:
 
 Every definition, lemma, positive theorem, and barrier witness in this manuscript is formalized and
 kernel-verified in Lean~4 (\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified}; Section~\ref{sec:lean}
-documents the exact correspondence between mathematical statements and Lean declarations.
+and Table~\ref{tab:lean-crossref} document the complete bidirectional correspondence between
+manuscript statements, Lean~4 module sections (\texttt{/-! \#\# ... -/}), and exact source line spans.
 
 % ============================================================================
 \section{Symbolic Cycle Formulation and the \texorpdfstring{$\Delta(w) = 1$}{Delta(w) = 1} Baseline}
@@ -226,8 +229,9 @@ where $\CycleDen(w) = 2^{|w|} - 3^{|w|_1}$ (\texttt{cycleDen}). Since $\gcd(2, 3
 $|w| \geq 1$, $|w|_1 \geq 1$, and $3^{|w|_1} < 2^{|w|}$, the cycle denominator $\CycleDen(w)$ is
 strictly positive and coprime to $6$, i.e., $\gcd(\CycleDen(w), 2^a 3^b) = 1$ for all $a, b \in \N$.
 
-\begin{proposition}[Phase I: Unconditional $\Delta(w) = 1$ Closure, \leanref{NoChristoffelCycles}{no_nontrivial_balanced_cycle}]
+\begin{proposition}[Phase I: Unconditional $\Delta(w) = 1$ Closure]
   \label{prop:christoffel}
+  \emph{(\leanref{NoChristoffelCycles}{no_nontrivial_balanced_cycle})}
   Let $1 \leq A \leq S$ with $(A/\gcd(A,S),\, S/\gcd(A,S)) \neq (1, 2)$. Let $w_{\mathrm{mech}}(A,S)$
   be the lower mechanical word $w_k = \lfloor (k+1)A/S \rfloor - \lfloor kA/S \rfloor$, which achieves
   minimal non-constant balance discrepancy $\Delta(w) = 1$. There exists no $S$-periodic positive
@@ -243,6 +247,11 @@ exceeding sliding-window discrepancy $2$, unlocking exponential word growth $2^N
 \section{Synchronous Positive-Entropy Closure and Quasi-Sturmian Stammers}
 \label{sec:sync}
 % ============================================================================
+
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean}
+(\S1--\S5), \nolinkurl{CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean} (\S1--\S2), and
+\nolinkurl{CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean} (\S1); see Section~\ref{sec:lean},
+Table~\ref{tab:lean-crossref}.}\medskip
 
 Let $B_0, B_1 \in \{0,1\}^P$ be two distinct blocks sharing identical length $|B_0| = |B_1| = P \geq 1$
 and identical ones-count $|B_0|_1 = |B_1|_1 = Q \geq 1$ with $3^Q < 2^P$. Given any selector string
@@ -341,6 +350,10 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
 \section{Asynchronous \texorpdfstring{$\{U, V\}^*$}{\{U, V\}*} Subshifts and \texorpdfstring{$\{2,3\}$}{\{2,3\}}-Smooth Determinant Floors}
 \label{sec:async-floor}
 % ============================================================================
+
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S7)
+and \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S1--\S2); see Section~\ref{sec:lean},
+Table~\ref{tab:lean-crossref}.}\medskip
 
 When $U$ and $V$ have unequal lengths ($|U| \neq |V|$), shifting a selector $s \in \{0,1\}^N$ by one
 symbol corresponds to rotating $w = W_{U,V}(s)$ (\leanref{AsyncSmoothDetFloor}{asyncBlocksWord}) by a
@@ -482,12 +495,17 @@ and Figure~\ref{fig:phase-diagram}(B):
 \label{sec:barriers}
 % ============================================================================
 
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S3--\S4)
+and \texttt{CollatzSynthesis} barriers \texttt{B-64} (\S1--\S3), \texttt{B-66} (\S6--\S7),
+\texttt{B-67} (\S2--\S3), and \texttt{B-68} (\S2--\S4); see Section~\ref{sec:lean},
+Table~\ref{tab:lean-crossref}.}\medskip
+
 Why does Theorem~\ref{thm:async-floor} not immediately eliminate all asynchronous $\Delta(w) = 2$ words?
 On Level~1 ($\{11010, 110\}^*$), the smooth floor $x_j \geq 5$ lies below typical rational cycle heights,
 and single-interval squeeze arguments require $0 < Q_{U,V}(R^j s) < \CycleDen(w)$ at some block boundary
 $j$. Moreover, one might hope that every high-slope $\Delta(w) = 2$ word in $\{11010, 110\}^*$ renormalizes
 (up to cyclic rotation) into $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$. Our formal barrier
-atlas (`B-64`, `B-66`, `B-67`, `B-68`) refutes both mechanisms unconditionally.
+atlas (\texttt{B-64}, \texttt{B-66}, \texttt{B-67}, \texttt{B-68}) refutes both mechanisms unconditionally.
 
 \begin{theorem}[Slope-Cone Obstruction, High-Multiplier Evaders, and Same-$(S,A)$ Phase Split]
   \label{thm:async-barriers}
@@ -516,7 +534,9 @@ atlas (`B-64`, `B-66`, `B-67`, `B-68`) refutes both mechanisms unconditionally.
       $\CycleDen(w_{\mathrm{Slope}}(k)) > 2^{27}$, and $17 S_k - 27 A_k = k + 3 > 0$, so no cyclic
       rotation of $w_{\mathrm{Slope}}(k)$ lies in $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$.
       At $k = 0$, $w_{\mathrm{Slope78}}$ satisfies $\Delta(w) = 2$, spread $< 4$, $\min_{r \geq 1} d_H = 6$,
-      $Q_U(R^j s) > 4\CycleDen$, $|Q_V(R^j s)| > \CycleDen$ across all $20$ block rotations, and $\CycleDen \nmid \Drift$.
+      $Q_U(R^j s) > 4\CycleDen$, $|Q_V(R^j s)| > \CycleDen$ across all $20$ block rotations, and $\CycleDen \nmid \Drift$
+      (extending the $(37, 23)$ sub-modulus evader $w_{\mathrm{Evader37}}$ of
+      \leanref{AsyncSmoothDetEvaderBarrier}{async_smooth_det_submodulus_evader_barrier}).
     \item \emph{\textbf{Same-$(S,A)$ Subshift Phase Split} (\leanref{CFTowerRenormBarrier}{cf_tower_renorm_and_high_multiplier_evader_barrier}):}
       At the \textbf{exact same} coprime parameters $(S, A) \in \{(65, 41), (149, 94)\}$ where
       Theorem~\ref{thm:async-floor}(4) excludes every word in $\{c_{27}, c_{19}\}^*$, $1$-swap Christoffel
@@ -640,14 +660,23 @@ extracted in \texttt{lean4/} alongside this manuscript:
     the same Lean file by a concrete witness above threshold ($\CycleDen(w) > 2^{27}$) and verified
     against five formal foils ($3n-1$ carry stall at $5$, $\Z[1/6]$ rational ghosts, $5n+1$ supercritical
     slope at $13$, density-$1$ vs.\ pointwise exclusion, and unreduced $3n+13$ multiplier divisors).
-  \item \textbf{Reproducible Numerical \& Claim Audit:} The companion scripts
-    \nolinkurl{simulations/delta2_sympy_verification.py},
+  \item \textbf{Bidirectional Code--Manuscript Traceability \& Claim Audit:} Every principal theorem
+    in \texttt{lean4/} carries a structured reverse tag \texttt{-\,- [Manuscript: ...]} pointing to its
+    exact section and \texttt{\textbackslash label} in this paper, while every inline
+    \texttt{\textbackslash leanref\{Module\}\{decl\}} citation hyperlinks directly to
+    Table~\ref{tab:lean-crossref}. Running \nolinkurl{simulations/sync_lean_manuscript.py} (invoked
+    automatically by \texttt{Makefile}) extracts exact 1-based line ranges (\texttt{Lstart--Lend})
+    from \texttt{lean4/} to emit Table~\ref{tab:lean-crossref} and \nolinkurl{lean4/CROSSREF.md},
+    while \nolinkurl{simulations/delta2_sympy_verification.py},
     \nolinkurl{simulations/generate_delta2_figures.py}, and
-    \nolinkurl{simulations/verify_manuscript_claims.py} independently verify every symbolic identity in
-    SymPy, regenerate Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split} at $300$~DPI, and check
-    that every \texttt{\textbackslash leanref\{Module\}\{decl\}} citation in this manuscript resolves
-    to a machine-checked declaration in \texttt{lean4/}.
+    \nolinkurl{simulations/verify_manuscript_claims.py} verify SymPy identities, regenerate
+    Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split} at $300$~DPI, and enforce zero unresolved
+    declarations or margin overflows.
 \end{itemize}
+
+\subsection*{Master Manuscript--to--Lean 4 Traceability Ledger}
+
+\input{lean_crossref_table.tex}
 
 \bibliographystyle{plain}
 \bibliography{references}

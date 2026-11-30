@@ -60,6 +60,7 @@ theorem block81_const_not_dvd :
 /-- **Complete All-Selector Exclusion for `B-47`'s `{block81Base, block81Slip}^N` Subshift:**
 every non-empty selector `ts` (`0 ≤ t ≤ N` transitions, all `2^N` words inside `SpreadLe 61 20`)
 fails `cycleDen (blocksWord ts) ∣ shortcutWordDrift (blocksWord ts)`. -/
+-- [Manuscript: Section 3, Theorem 3.2(1) (thm:sync-closure)]
 theorem blocksWord_all_selectors_no_integer_cycle :
     ∀ ts : List Bool, ts ≠ [] →
       ¬ (cycleDen (blocksWord ts) ∣ shortcutWordDrift (blocksWord ts)) := by
@@ -675,6 +676,7 @@ private theorem golombSel_self_shift_hamming (M q : ℕ) (hq1 : 1 ≤ q) (hqlt :
 for every `K_max : ℕ`, `w := blocksWord (golombSel (K_max + 2))` satisfies `3^A < 2^S`,
 `2^27 < cycleDen w`, `CycleSteps w`, `SpreadLe 61 20 w`, AND for **every** non-trivial
 cyclic shift `1 ≤ r < w.length`, `2 * K_max < hammingDist w (rotateWordLeft r w)`. -/
+-- [Manuscript: Section 5, Theorem 5.1(1) & Table 2 B-66 (thm:async-barriers)]
 theorem blocksWord_golomb_all_shifts_gt (K_max : ℕ) :
     let w := blocksWord (golombSel (K_max + 2))
     3 ^ shortcutOnes w < 2 ^ w.length ∧
@@ -936,6 +938,7 @@ private theorem list_getElem_append_nine (u v : List Bool) (hu : u.length = 10) 
 
 /-- Global prefix-code injectivity of `asyncWord85 : List Bool → List Bool` across ALL lengths:
 separated at bit position `9` whenever first blocks differ! -/
+-- [Manuscript: Section 5, Theorem 5.1(1) (thm:async-barriers)]
 theorem asyncWord85_injective : Function.Injective asyncWord85 := by
   intro u v huv
   induction u generalizing v with

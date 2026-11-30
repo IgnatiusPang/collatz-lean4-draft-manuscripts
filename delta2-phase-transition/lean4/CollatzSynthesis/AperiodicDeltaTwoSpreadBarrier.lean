@@ -198,6 +198,7 @@ private lemma hammingDist_le_four_of_circularTwoSwap {u v : List Bool}
 exhibits the explicit `> 2^27` `29`-bit word `wDelta2_29` satisfying `Δ_k = 2`, strict spread `< 4`,
 `{10, 110, 1110}` subword constraints, and `¬ CircularTwoSwap` across all non-trivial rotations
 (`6 ≤ hammingDist`), paired with arbitrarily large narrow-spread `wSlipFamily` words (`B-47`). -/
+-- [Manuscript: Section 5, Theorem 5.1(1) & Table 2 B-64 (thm:async-barriers)]
 theorem aperiodic_delta_two_spread_lt_four_ghost_barrier :
     (2 ^ 27 < cycleDen wDelta2_29 ∧
       (∀ k r₁ r₂, k < 29 → r₁ < 29 → r₂ < 29 →

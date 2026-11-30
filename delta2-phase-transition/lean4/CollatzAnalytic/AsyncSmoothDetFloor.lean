@@ -48,6 +48,7 @@ open CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 /-! ## 1. Asynchronous Concatenation, `listStammerDet`, `fastOnesDrift` & `asyncSelPoly` -/
 
 /-- Unequal-length asynchronous concatenation over `{U, V}^*`: `false ↦ U`, `true ↦ V`. -/
+-- [Manuscript: Section 4, Asynchronous Block Word]
 abbrev asyncBlocksWord (U V : List Bool) (s : List Bool) : List Bool :=
   genBlocksWord U V s
 
@@ -82,6 +83,7 @@ theorem asyncBlocksWord_shortcutOnes (U V s : List Bool) :
       List.count_cons_of_ne (by decide : true ≠ false)] <;> ring
 
 /-- Exact stammering determinant on finite block lists `U, V : List Bool`. -/
+-- [Manuscript: Section 4, Eq. (stammer-det)]
 def listStammerDet (U V : List Bool) : ℤ :=
   ((2 : ℤ) ^ U.length - (3 : ℤ) ^ shortcutOnes U) * (shortcutWordDrift V : ℤ) -
     ((2 : ℤ) ^ V.length - (3 : ℤ) ^ shortcutOnes V) * (shortcutWordDrift U : ℤ)
@@ -94,6 +96,7 @@ theorem listStammerDet_eq_stammerDet (U V : List Bool) :
     wordC_eq_shortcutWordDrift U, wordC_eq_shortcutWordDrift V]
 
 /-- Linear-time `O(S)` combined `(shortcutOnes, shortcutWordDrift)` evaluator for large blocks. -/
+-- [Manuscript: Section 2, O(S) Drift Evaluator (sec:prelim)]
 def fastOnesDrift : List Bool → ℕ × ℕ
   | [] => (0, 0)
   | false :: bs =>
@@ -122,6 +125,7 @@ theorem fastListStammerDet_eq (U V : List Bool) :
   simp [fastListStammerDet, listStammerDet, fastOnesDrift_eq]
 
 /-- Asynchronous selector polynomial `∑_{j : s[j] = true} 2^(offset(j)) * 3^(tailOnes(j))`. -/
+-- [Manuscript: Section 4, Eq. (async-sel-poly)]
 def asyncSelPoly (U V : List Bool) : List Bool → ℕ
   | [] => 0
   | false :: bs => 2 ^ U.length * asyncSelPoly U V bs
@@ -148,6 +152,7 @@ theorem asyncSelPoly_pos_iff (U V s : List Bool) :
 /-- **Universal Asynchronous Determinant Identity:**
 for ALL blocks `(U, V)` and ALL selectors `s : List Bool`:
 `(2^|U| - 3^ones(U)) * drift(w) - drift(U) * (2^|w| - 3^ones(w)) = det(U, V) * asyncSelPoly U V s`. -/
+-- [Manuscript: Section 4, Theorem 4.1(1) (thm:async-floor)]
 theorem asyncBlocksWord_drift_det_identity (U V s : List Bool) :
     ((2 : ℤ) ^ U.length - (3 : ℤ) ^ shortcutOnes U) * (shortcutWordDrift (asyncBlocksWord U V s) : ℤ) -
       (shortcutWordDrift U : ℤ) *
@@ -268,6 +273,7 @@ private theorem rotateWordLeft1_asyncBlocksWord (U V : List Bool) (b : Bool) (bs
 
 /-- Rotating `asyncBlocksWord U V s` left by `asyncBlockOffset U V j s` equals
 `asyncBlocksWord U V (rotateWordLeft j s)` for every `j`. -/
+-- [Manuscript: Section 4, Proof of Theorem 4.1(3) (thm:async-floor)]
 theorem rotateWordLeft_asyncBlockOffset (U V : List Bool) (j : ℕ) (s : List Bool) :
     rotateWordLeft (asyncBlockOffset U V j s) (asyncBlocksWord U V s) =
       asyncBlocksWord U V (rotateWordLeft j s) := by
@@ -542,6 +548,7 @@ theorem ceil_floor_of_linear_floor {P d x D : ℕ} (hD : 0 < D) (hP : d ≤ P) (
 under the hypotheses of `async_smooth_det_boundary_floor`, **every** block boundary `j` (`r = asyncBlockOffset U V j s`)
 of an integer cycle (`cycleDen w * x_j = rotC w r`, in particular any `w.length`-periodic `IsCollatzStep`
 trajectory on `fun k => wordAt w (k % w.length)`) satisfies the exact same floor `2^a * 3^b ≤ D_U * x_j + d_U`. -/
+-- [Manuscript: Section 4, Theorem 4.1(3) (thm:async-floor)]
 theorem async_smooth_det_all_block_boundaries_floor
     (U V : List Bool) (a b : ℕ)
     (hU_len : 1 ≤ U.length) (hV_len : 1 ≤ V.length)
@@ -589,6 +596,7 @@ theorem async_smooth_det_all_block_boundaries_floor
 
 /-- Corollary connecting any `w.length`-periodic `IsCollatzStep` trajectory on `wordAt w` directly
 to `cycleDen w * x r = rotC w r` at every offset `r`. -/
+-- [Manuscript: Section 2, Eq. (rot-cycle-eq) (sec:prelim)]
 theorem periodic_collatz_trajectory_rot_eq (w : List Bool) (_hw_pos : 0 < w.length)
     (hle : 3 ^ shortcutOnes w ≤ 2 ^ w.length)
     (x : ℕ → ℕ) (hx_per : ∀ k, x (k + w.length) = x k)
@@ -649,6 +657,7 @@ theorem periodic_collatz_trajectory_rot_eq (w : List Bool) (_hw_pos : 0 < w.leng
 
 /-! ## 4. Commutator Block-Sorting Upper Bound When `0 ≤ listStammerDet U V` -/
 
+-- [Manuscript: Section 4, Theorem 4.1(2) (thm:async-floor)]
 theorem drift_UV_sub_drift_VU (U V : List Bool) :
     (shortcutWordDrift (U ++ V) : ℤ) - (shortcutWordDrift (V ++ U) : ℤ) = listStammerDet U V := by
   rw [shortcutWordDrift_append U V, shortcutWordDrift_append V U]
@@ -740,6 +749,7 @@ theorem five_three_async_det_eq : listStammerDet block5Base tail3 = 48 := by
 
 /-- On `{block5Base, tail3}^*` (`{11010, 110}^*`), every word obeys `48 ∣ (5 * drift - 23 * D)`,
 and every block-boundary integer element `x_j` of any integer cycle satisfies `5 ≤ x_j`. -/
+-- [Manuscript: Section 4, Table 1 Level 1 (tab:cf-tower)]
 theorem five_three_async_mod_48_and_floor :
     listStammerDet block5Base tail3 = (2 : ℤ) ^ 4 * (3 : ℤ) ^ 1 ∧
     (∀ s : List Bool, (48 : ℤ) ∣
@@ -789,6 +799,7 @@ theorem c27_c19_list_specs :
   set_option exponentiation.threshold 256 in decide
 
 /-- Every block-boundary element `x_j` of any integer cycle in `{c27List, c19List}^*` satisfies `6,666,924 ≤ x_j`. -/
+-- [Manuscript: Section 4, Table 1 Level 2 (tab:cf-tower)]
 theorem c27_c19_async_floor_6666924 :
     ∀ s : List Bool, s ≠ [] →
       let w := asyncBlocksWord c27List c19List s
@@ -819,6 +830,7 @@ private theorem c27_c19_sorted_485_lt :
 since `c27List^6 ++ c19List^17` already has `drift < 6,666,924 * (2^485 - 3^306)`, **every**
 asynchronous selector `s` producing `(S = 485, A = 306)` fails `cycleDen w ∣ shortcutWordDrift w`,
 and no `485`-periodic `IsCollatzStep` cycle realizes `wordAt w`. -/
+-- [Manuscript: Section 4, CF-Tower Level 2 Closure (thm:async-floor)]
 theorem c27_c19_485_306_all_selectors_no_integer_cycle :
     ∀ s : List Bool,
       (asyncBlocksWord c27List c19List s).length = 485 →
@@ -909,6 +921,7 @@ private theorem fastOnesDrift_snd (w : List Bool) : (fastOnesDrift w).2 = shortc
 `listStammerDet c485List c84List = 2^83 * 3^306`, forcing `2^92 ≤ x_j` (hence `2^71 < x_j`) at
 every block boundary `x_j` of any integer cycle in `{c485List, c84List}^*`, with explicit
 coprime non-vacuity witness `s = [false, false, false, true]` (`S = 1539, A = 971`). -/
+-- [Manuscript: Section 4, Table 1 Level 3 (tab:cf-tower)]
 theorem c485_c84_async_floor_gt_two_pow_71 :
     listStammerDet c485List c84List = (2 : ℤ) ^ 83 * (3 : ℤ) ^ 306 ∧
     (∀ s : List Bool, s ≠ [] →

@@ -33,11 +33,13 @@ open CollatzAnalytic.LowSelfShiftSwapExclusion
 /-! ## 1. Block Words and the Selector Polynomial `selPoly` -/
 
 /-- Concatenation of `B₀` (`false`) and `B₁` (`true`) indexed by selector `s : List Bool`. -/
+-- [Manuscript: Section 3, Eq. (sync-word)]
 def genBlocksWord (B₀ B₁ : List Bool) : List Bool → List Bool
   | [] => []
   | b :: bs => (if b then B₁ else B₀) ++ genBlocksWord B₀ B₁ bs
 
 /-- Selector polynomial `∑_{j : s[j] = true} 2^(P*j) * 3^(Q*(N - 1 - j))`. -/
+-- [Manuscript: Section 3, Eq. (sel-poly)]
 def selPoly (P Q : ℕ) : List Bool → ℕ
   | [] => 0
   | b :: bs => (if b then 3 ^ (Q * bs.length) else 0) + 2 ^ P * selPoly P Q bs
@@ -96,6 +98,7 @@ theorem rotateWordLeft_P_genBlocksWord (P : ℕ) (B₀ B₁ : List Bool)
     cases b <;> simp [blk, genBlocksWord]
 
 /-- Exact affine decomposition of `shortcutWordDrift (genBlocksWord B₀ B₁ s)` in `selPoly P Q s`. -/
+-- [Manuscript: Section 3, Lemma 3.1(1) (lem:sel-poly)]
 theorem shortcutWordDrift_genBlocksWord_eq (P Q : ℕ) (B₀ B₁ : List Bool)
     (h₀_len : B₀.length = P) (h₁_len : B₁.length = P)
     (h₀_ones : shortcutOnes B₀ = Q) (h₁_ones : shortcutOnes B₁ = Q)
@@ -119,6 +122,7 @@ theorem shortcutWordDrift_genBlocksWord_eq (P Q : ℕ) (B₀ B₁ : List Bool)
 
 /-! ## 2. Complementarity, Positivity, Sub-Modulus Bound & Non-Vanishing -/
 
+-- [Manuscript: Section 3, Lemma 3.1(2) (lem:sel-poly)]
 theorem selPoly_add_map_not (P Q : ℕ) (s : List Bool) :
     selPoly P Q s + selPoly P Q (s.map Bool.not) = geomPQ P Q s.length := by
   induction s with
@@ -215,6 +219,7 @@ private theorem rotateWordLeft1_map (f : Bool → Bool) (s : List Bool) :
   cases s <;> simp [rotateWordLeft1]
 
 /-- Under `3^Q < 2^P`, shifting ANY non-constant selector `s` strictly changes `selPoly P Q s`. -/
+-- [Manuscript: Section 3, Proof of Lemma 3.1(3) (lem:sel-poly)]
 theorem selPoly_rotateWordLeft1_ne (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
     (s : List Bool) (ht : true ∈ s) (hf : false ∈ s) :
     selPoly P Q (rotateWordLeft1 s) ≠ selPoly P Q s := by
@@ -260,6 +265,7 @@ theorem selPoly_rotateWordLeft1_ne (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
       omega
 
 /-- Discrepancy `|selPoly (rot s) - selPoly s|` stays strictly inside `(0, geomPQ P Q s.length)`. -/
+-- [Manuscript: Section 3, Lemma 3.1(3) (lem:sel-poly)]
 theorem selPoly_rotateWordLeft1_diff_lt_geomPQ (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
     (s : List Bool) (ht : true ∈ s) (hf : false ∈ s) :
     0 < |(selPoly P Q (rotateWordLeft1 s) : ℤ) - (selPoly P Q s : ℤ)| ∧
@@ -510,6 +516,7 @@ theorem synchronous_subshift_nonconst_no_integer_cycle
 /-- **Complete All-Selector Positive-Entropy `{B₀, B₁}^N` Subshift Closure:**
 combining `synchronous_subshift_nonconst_no_integer_cycle` with single-block non-divisibility
 `(2^P - 3^Q) ∤ drift B₀` and `(2^P - 3^Q) ∤ drift B₁` rules out **all** $2^N$ words (`s ≠ []`). -/
+-- [Manuscript: Section 3, Theorem 3.2(1) (thm:sync-closure)]
 theorem synchronous_subshift_all_selectors_no_integer_cycle
     (P Q a b m : ℕ) (hP : 1 ≤ P) (hQ : 1 ≤ Q) (hlt : 3 ^ Q < 2 ^ P)
     (hm_pos : 1 ≤ m) (hm_le : m ≤ 2 ^ P - 3 ^ Q)

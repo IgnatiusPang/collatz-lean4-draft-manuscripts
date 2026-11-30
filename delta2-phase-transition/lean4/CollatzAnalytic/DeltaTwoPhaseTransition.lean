@@ -60,6 +60,7 @@ block-boundary floor `F ≥ 1` (`(F - 1) * D_U + d_U < 2^a * 3^b`), and counts `
 `shortcutWordDrift (U^{n₀} ++ V^{n₁}) < F * (2^S - 3^A)`, then **every** asynchronous word
 `w = asyncBlocksWord U V s` with `(s.count false, s.count true) = (n₀, n₁)` fails
 `cycleDen w ∣ shortcutWordDrift w` and admits no `S`-periodic `IsCollatzStep` trajectory. -/
+-- [Manuscript: Section 4, Theorem 4.1(4) (thm:async-floor)]
 theorem async_sorted_below_floor_all_selectors_no_integer_cycle
     (U V : List Bool) (a b F n₀ n₁ : ℕ)
     (hU_len : 1 ≤ U.length) (hV_len : 1 ≤ V.length)
@@ -148,6 +149,7 @@ private theorem c27_c19_sorted_149_lt :
 /-- **Unconditional `(65, 41)` Closure on `{c27List, c19List}^*`:**
 every selector word in `{c27List, c19List}^*` with `S = 65, A = 41` fails `D ∣ drift` and admits
 no `65`-periodic Collatz trajectory. -/
+-- [Manuscript: Section 4, CF-Tower (65,41) Closure]
 theorem c27_c19_65_41_all_selectors_no_integer_cycle :
     ∀ s : List Bool,
       (asyncBlocksWord c27List c19List s).length = 65 →
@@ -196,6 +198,7 @@ theorem c27_c19_65_41_all_selectors_no_integer_cycle :
 /-- **Unconditional `(149, 94)` Closure on `{c27List, c19List}^*`:**
 every selector word in `{c27List, c19List}^*` with `S = 149, A = 94` fails `D ∣ drift` and admits
 no `149`-periodic Collatz trajectory. -/
+-- [Manuscript: Section 4, CF-Tower (149,94) Closure]
 theorem c27_c19_149_94_all_selectors_no_integer_cycle :
     ∀ s : List Bool,
       (asyncBlocksWord c27List c19List s).length = 149 →
@@ -305,6 +308,7 @@ private theorem c485_c84_slope_specs :
 /-- **Exact `17/27` CF-Tower Slope-Cone Exclusion:**
 neither `{c27List, c19List}^*` nor `{c485List, c84List}^*` can parse any cyclic shift of any word
 `w` with `27 * shortcutOnes w < 17 * w.length`. -/
+-- [Manuscript: Section 5, Theorem 5.1(2) (thm:async-barriers)]
 theorem no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27 (w : List Bool)
     (hsub : 27 * shortcutOnes w < 17 * w.length) :
     (∀ r : ℕ, ∀ s' : List Bool, rotateWordLeft r w ≠ asyncBlocksWord c27List c19List s') ∧
@@ -353,6 +357,7 @@ theorem cf_tower_critical_floor_summary :
    periodic integer cycle, and every block boundary in `{c485List, c84List}^*` satisfies `x_j ≥ 2^92`.
 4. **Phase IV (CF-Tower Slope-Cone Boundary):** Every word with `27 * shortcutOnes w < 17 * w.length`
    lies strictly outside every cyclic rotation of `{c27List, c19List}^*` and `{c485List, c84List}^*`. -/
+-- [Manuscript: Section 5, Theorem 5.2 (thm:master-dichotomy)]
 theorem delta_two_phase_transition_dichotomy :
     (∀ (A S : ℕ), 1 ≤ A → A ≤ S → ¬ (A / Nat.gcd A S = 1 ∧ S / Nat.gcd A S = 2) →
       ∀ x : ℕ → ℕ, (∀ k, 1 ≤ x k) → (∀ k, x (k + S) = x k) →

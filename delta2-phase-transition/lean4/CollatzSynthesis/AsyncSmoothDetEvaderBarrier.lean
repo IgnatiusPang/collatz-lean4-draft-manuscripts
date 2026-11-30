@@ -320,6 +320,7 @@ once `x_min` exceeds `(2^a * 3^b - d_U) / D_U`:
 2. `wEvader65` (`S = 65, A = 41, gcd = 1, D > 2^27`) simultaneously defeats BOTH `U` (`Q_U / D > 1`)
    and `V` (`|Q_V| / D > 1`) smooth-`det` sub-modulus squeezes across all `17` block rotations while
    maintaining `Δ = 2`, spread `< 4`, `NoCyclicTripleRun`, `min_self_hamming ≥ 8`, and `D ∤ drift`. -/
+-- [Manuscript: Section 5, Table 2 B-67 (tab:barriers)]
 theorem async_smooth_det_submodulus_evader_barrier :
     (wEvader37.length = 37 ∧ shortcutOnes wEvader37 = 23 ∧ Nat.Coprime 37 23 ∧
       2 ^ 27 < cycleDen wEvader37 ∧

@@ -364,6 +364,7 @@ private theorem three_pow_49_lt_two_pow_78 :
 /-- **Symbolic Properties of `wSlopeFamily k` (`∀ k : ℕ`):**
 `S = 78 + 35k`, `A = 49 + 22k`, `Nat.Coprime S A`, `2^27 < cycleDen`, `27 * A < 17 * S`, and
 zero cyclic rotations ever land inside `{c27List, c19List}^*` or `{c485List, c84List}^*`. -/
+-- [Manuscript: Section 5, Theorem 5.1(3) (thm:async-barriers)]
 theorem wSlopeFamily_symbolic (k : ℕ) :
     (wSlopeFamily k).length = 78 + 35 * k ∧
     shortcutOnes (wSlopeFamily k) = 49 + 22 * k ∧
@@ -538,6 +539,7 @@ private theorem wHighQ149_blk_qv_gt : checkAllBlockRotsVMulGtDen sHighQ149 50 = 
    admits coprime `Δ = 2` ghosts (`wHighQ65`: `Δ = 2`, spread `< 4`, `min_self_hamming ≥ 6`,
    `88 * D < Q_U`, `17 * 48 * D < drift + 5 * D`, `D ∤ drift`; `wHighQ149`: `249 * D < Q_U`,
    `50 * 48 * D < drift + 5 * D`, `D ∤ drift`). -/
+-- [Manuscript: Section 5, Theorem 5.1(3)-(4) & Table 2 B-68 (thm:async-barriers)]
 theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
     (∀ k : ℕ,
       (wSlopeFamily k).length = 78 + 35 * k ∧

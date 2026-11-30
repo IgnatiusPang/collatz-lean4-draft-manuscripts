@@ -79,6 +79,7 @@ theorem straddling_stammerDet_pos (V : ℕ → Bool) (p : ℕ) (Rem : ℕ → Bo
   linarith
 
 /-- Rotated straddling stammering exclusion below the Rhin cutoff. -/
+-- [Manuscript: Section 3, Proof of Theorem 3.2(2) (thm:sync-closure)]
 theorem no_straddling_stammering_collatz_cycle
     (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m offset : ℕ)
     (hS : 1 ≤ r * p + m)
@@ -184,6 +185,7 @@ private theorem five_three_r1_not_dvd :
 /-- **All-`r` (`∀ r ≥ 1`) Coprime `Δ(w) = 2` Cycle Exclusion (`(11010)^r ++ 110`):**
 for **every** `r ≥ 1`, `S = 5r + 3` and `A = 3r + 2` are coprime, and no `S`-periodic Collatz
 cycle realizes `stammerWord vFive 5 r remThree`. -/
+-- [Manuscript: Section 3, Theorem 3.2(2) (thm:sync-closure)]
 theorem coprime_five_three_stammer_no_cycle :
     ∀ r : ℕ, 1 ≤ r →
       Nat.Coprime (5 * r + 3) (3 * r + 2) ∧

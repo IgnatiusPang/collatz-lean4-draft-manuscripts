@@ -56,6 +56,7 @@ def shortcutOnes : List Bool → Nat
 
 /-- Forward shortcut Diophantine drift `C(w)`: satisfies
     `2 ^ S * iterShortcut S x = 3 ^ shortcutOnes (parityVec S x) * x + shortcutWordDrift (parityVec S x)`. -/
+-- [Manuscript: Section 2, Eq. (drift-rec) (sec:prelim)]
 def shortcutWordDrift : List Bool → Nat
   | [] => 0
   | false :: bs => 2 * shortcutWordDrift bs
