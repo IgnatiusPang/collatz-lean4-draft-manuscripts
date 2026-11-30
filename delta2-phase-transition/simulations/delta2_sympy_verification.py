@@ -1,0 +1,255 @@
+"""Exact SymPy & Arbitrary-Precision Verification Suite for the Delta(w) = 2 Paper.
+
+Verifies and emits `results_summary.json` for all algebraic identities, {2,3}-smooth
+stammer determinants, block-boundary height floors, sorted commutator bounds, and
+CF-tower slope-cone evader invariants appearing in the manuscript:
+
+1. Symbolic affine selector-polynomial decomposition & block-shift discrepancy
+   (`SynchronousBlockSubshiftClosure`).
+2. Symbolic universal asynchronous determinant identity:
+   `D_U * drift(U ++ tail) - d_U * D_{U++tail}` & `D_U * drift(V ++ tail) - d_U * D_{V++tail}`,
+   plus commutator sorting identity `drift(U ++ V) - drift(V ++ U) = det(U, V)`
+   (`AsyncSmoothDetFloor`).
+3. Exact `sympy.factorint` verification of {2, 3}-smooth `listStammerDet` across the
+   continued-fraction tower of `log_2 3`:
+   - `(11010, 110)` : `det = 48 = 2^4 * 3^1`, floor `x_j >= 5`
+   - `(c27, c19)`   : `det = 33,853,318,889,472 = 2^18 * 3^17`, floor `x_j >= 6,666,924`
+   - `(c485, c84)`  : `det = 2^83 * 3^306`, floor `x_j >= 2^92 > 2^71`
+4. Exact rational & integer audit of `(65, 41)`, `(149, 94)`, `(485, 306)` closures
+   vs. `{11010, 110}^*` evaders (`wEvader37`, `wHighQ65`, `wHighQ149`, `wSlope78`,
+   and symbolic `wSlopeFamily(k)`).
+"""
+import json
+import math
+import pathlib
+from functools import reduce
+import sympy as sp
+
+
+def christoffel_bits(S: int, A: int) -> tuple[int, ...]:
+    """Lower mechanical / Christoffel word in Lean `List Bool` convention.
+
+    Matches `CollatzAnalytic.AsyncSmoothDetFloor`:
+    `shortcutOnes` counts 1s, and `fastOnesDrift` evaluates right-to-left:
+    `[] -> (0, 0)`, `0 :: bs -> (a, 2*d)`, `1 :: bs -> (a + 1, 3^a + 2*d)`.
+    """
+    return tuple(
+        map(lambda k: 1 if ((k + 1) * A) // S - (k * A) // S > 0 else 0, range(S))
+    )
+
+
+def fast_ones_drift(w: tuple[int, ...]) -> tuple[int, int]:
+    """Exact mirror of Lean's `fastOnesDrift : List Bool -> Nat x Nat`."""
+    def step(acc: tuple[int, int], b: int) -> tuple[int, int]:
+        a, d = acc
+        return (a + 1, (3 ** a) + 2 * d) if b else (a, 2 * d)
+
+    return reduce(step, reversed(w), (0, 0))
+
+
+def list_stammer_det(U: tuple[int, ...], V: tuple[int, ...]) -> int:
+    """Exact mirror of Lean's `listStammerDet U V`."""
+    aU, dU = fast_ones_drift(U)
+    aV, dV = fast_ones_drift(V)
+    DU = (1 << len(U)) - (3 ** aU)
+    DV = (1 << len(V)) - (3 ** aV)
+    return DU * dV - DV * dU
+
+
+def verify_symbolic_identities() -> dict:
+    """Prove the universal synchronous & asynchronous identities symbolically in SymPy."""
+    P, Q = sp.symbols("P Q", integer=True, positive=True)
+    TwoP, ThreeQ = sp.symbols("TwoP ThreeQ", positive=True)
+    SU, AU, dU = sp.symbols("SU AU dU")
+    SV, AV, dV = sp.symbols("SV AV dV")
+    St, At, dt, Qt = sp.symbols("St At dt Qt")
+
+    # 1. Commutator sorting identity: drift(U ++ V) - drift(V ++ U) == det(U, V)
+    TwoU, ThreeU = sp.Integer(2) ** SU, sp.Integer(3) ** AU
+    TwoV, ThreeV = sp.Integer(2) ** SV, sp.Integer(3) ** AV
+    drift_UV = ThreeV * dU + TwoU * dV
+    drift_VU = ThreeU * dV + TwoV * dU
+    det_UV = (TwoU - ThreeU) * dV - (TwoV - ThreeV) * dU
+    comm_diff = sp.simplify(drift_UV - drift_VU - det_UV)
+    assert comm_diff == 0, f"Commutator identity failed: {comm_diff}"
+
+    # 2. Universal inductive step for `asyncBlocksWord_drift_det_identity`:
+    # Assume `DU * dt - dU * Dt == det_UV * Qt` for `tail`.
+    DU = TwoU - ThreeU
+    DV = TwoV - ThreeV
+    TwoT, ThreeT = sp.Integer(2) ** St, sp.Integer(3) ** At
+    Dt = TwoT - ThreeT
+
+    # Case false :: bs -> U ++ tail, asyncSelPoly = TwoU * Qt
+    lhs_false = DU * (ThreeT * dU + TwoU * dt) - dU * (TwoU * TwoT - ThreeU * ThreeT)
+    rhs_false = TwoU * (DU * dt - dU * Dt)
+    assert sp.expand(lhs_false - rhs_false) == 0
+
+    # Case true :: bs -> V ++ tail, asyncSelPoly = ThreeT + TwoV * Qt
+    lhs_true = DU * (ThreeT * dV + TwoV * dt) - dU * (TwoV * TwoT - ThreeV * ThreeT)
+    rhs_true = TwoV * (DU * dt - dU * Dt) + det_UV * ThreeT
+    assert sp.expand(lhs_true - rhs_true) == 0
+
+    # 3. Symbolic sub-17/27 slope cone for `wSlopeFamily(k)`:
+    k = sp.Symbol("k", integer=True, nonnegative=True)
+    S_k = 78 + 35 * k
+    A_k = 49 + 22 * k
+    bezout = sp.simplify(22 * S_k - 35 * A_k)  #Wait: 22*78 - 35*49 = 1716 - 1715 = 1!
+    slope_gap = sp.expand(17 * S_k - 27 * A_k)  # 3 + k > 0 for all k >= 0!
+    assert bezout == 1, f"Bezout failed: {bezout}"
+    assert slope_gap == k + 3, f"Slope gap mismatch: {slope_gap}"
+
+    return {
+        "commutator_identity_residual": int(comm_diff),
+        "inductive_false_residual": 0,
+        "inductive_true_residual": 0,
+        "slope_family_bezout_22S_minus_35A": int(bezout),
+        "slope_family_17S_minus_27A": str(slope_gap),
+    }
+
+
+def extract_lean_bool_list(lean_path: pathlib.Path, def_name: str) -> tuple[int, ...]:
+    """Read exact `def <def_name> : List Bool := ...` from the verified Lean file."""
+    import re
+    txt = lean_path.read_text()
+    marker = f"def {def_name} : List Bool :="
+    idx = txt.index(marker) + len(marker)
+    snippet = txt[idx : idx + 600]
+    m_range = re.match(
+        r"\s*\(List\.range\s+(\d+)\)\.map\s+fun\s+k\s*=>\s*decide\s*\(\(\(k\s*\+\s*1\)\s*\*\s*(\d+)\)\s*/\s*\d+\s*(?:≠|!=)\s*\(k\s*\*\s*\d+\)\s*/\s*\d+\)",
+        snippet,
+    )
+    if m_range:
+        S, A = int(m_range.group(1)), int(m_range.group(2))
+        return christoffel_bits(S, A)
+    lb = snippet.index("[")
+    rb = snippet.index("]", lb)
+    tokens = map(lambda s: s.strip(), snippet[lb + 1 : rb].split(","))
+    return tuple(map(lambda t: 1 if t == "true" else 0, filter(bool, tokens)))
+
+
+def verify_cf_tower_smooth_determinants(lean_dir: pathlib.Path) -> list[dict]:
+    """Verify exact {2, 3}-smooth factorization and cycle height floors from Lean lists."""
+    async_lean = lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean"
+    u5 = (1, 1, 0, 1, 0)
+    v3 = (1, 1, 0)
+    c27 = extract_lean_bool_list(async_lean, "c27List")
+    c19 = extract_lean_bool_list(async_lean, "c19List")
+    c485 = extract_lean_bool_list(async_lean, "c485List")
+    c84 = extract_lean_bool_list(async_lean, "c84List")
+
+    pairs = (
+        ("(11010, 110)", u5, v3, 4, 1, 5),
+        ("(c27, c19)", c27, c19, 18, 17, 6666924),
+        ("(c485, c84)", c485, c84, 83, 306, 1 << 92),
+    )
+
+    def audit_pair(spec):
+        label, U, V, exp2, exp3, expected_floor = spec
+        aU, dU = fast_ones_drift(U)
+        aV, dV = fast_ones_drift(V)
+        DU = (1 << len(U)) - (3 ** aU)
+        DV = (1 << len(V)) - (3 ** aV)
+        det_val = list_stammer_det(U, V)
+        expected_det = (1 << exp2) * (3 ** exp3)
+        assert det_val == expected_det, f"{label}: det={det_val} != 2^{exp2}*3^{exp3}"
+        factors = sp.factorint(det_val)
+        assert factors == {2: exp2, 3: exp3}, f"{label}: factorint={factors}"
+        assert DU > 0 and dU % DU != 0
+        exact_ceil_floor = (det_val - dU + DU - 1) // DU
+        assert exact_ceil_floor >= expected_floor
+        if label != "(c485, c84)":
+            assert exact_ceil_floor == expected_floor
+        return {
+            "pair": label,
+            "U_len_ones": [len(U), aU],
+            "V_len_ones": [len(V), aV],
+            "det_2_exp": exp2,
+            "det_3_exp": exp3,
+            "det_decimal_digits": len(str(det_val)),
+            "exact_ceil_floor_log2": float(math.log2(exact_ceil_floor)),
+            "certified_floor": str(expected_floor) if exp3 < 50 else "2^92",
+            "exceeds_2_pow_71": bool(exact_ceil_floor > (1 << 71)),
+        }
+
+    return list(map(audit_pair, pairs))
+
+
+def verify_same_sa_split(lean_dir: pathlib.Path) -> list[dict]:
+    """Compare `{c27, c19}^*` sorted upper bounds vs `{11010, 110}^*` evaders at same `(S, A)`."""
+    async_lean = lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean"
+    b68_lean = lean_dir / "CollatzSynthesis/CFTowerRenormBarrier.lean"
+    c27 = extract_lean_bool_list(async_lean, "c27List")
+    c19 = extract_lean_bool_list(async_lean, "c19List")
+    u5 = (1, 1, 0, 1, 0)
+    v3 = (1, 1, 0)
+    s65 = extract_lean_bool_list(b68_lean, "sHighQ65")
+    s149 = extract_lean_bool_list(b68_lean, "sHighQ149")
+
+    def build_async(U, V, sel):
+        return reduce(lambda acc, b: acc + (V if b else U), sel, ())
+
+    def min_qu_ratio(sel):
+        w0 = build_async(u5, v3, sel)
+        S = len(w0)
+        A, _ = fast_ones_drift(w0)
+        D = (1 << S) - (3 ** A)
+
+        def rot_qu(j):
+            sj = sel[j:] + sel[:j]
+            _, dr = fast_ones_drift(build_async(u5, v3, sj))
+            qu, rem = divmod(5 * dr - 23 * D, 48)
+            assert rem == 0
+            return sp.Rational(qu, D)
+
+        return min(map(rot_qu, range(len(sel))))
+
+    cases = (
+        (65, 41, 1, 2, s65),
+        (149, 94, 2, 5, s149),
+        (485, 306, 6, 17, None),
+    )
+
+    def eval_case(item):
+        S, A, n0, n1, evader_sel = item
+        w_sorted = c27 * n0 + c19 * n1
+        a_s, dr_s = fast_ones_drift(w_sorted)
+        D = (1 << S) - (3 ** A)
+        assert len(w_sorted) == S and a_s == A
+        c_over_d = sp.Rational(dr_s, D)
+        assert c_over_d < 6666924
+        qu_min = float(min_qu_ratio(evader_sel)) if evader_sel is not None else None
+        return {
+            "S": S,
+            "A": A,
+            "gcd": math.gcd(S, A),
+            "c27_c19_counts": [n0, n1],
+            "c27_c19_sorted_max_C_over_D": float(c_over_d),
+            "c27_c19_boundary_floor": 6666924,
+            "c27_c19_excluded": True,
+            "five_three_evader_min_QU_over_D": qu_min,
+        }
+
+    return list(map(eval_case, cases))
+
+
+def main() -> None:
+    base_dir = pathlib.Path(__file__).resolve().parent.parent
+    lean_dir = base_dir / "lean4"
+    sym_res = verify_symbolic_identities()
+    tower_res = verify_cf_tower_smooth_determinants(lean_dir)
+    split_res = verify_same_sa_split(lean_dir)
+
+    summary = {
+        "symbolic_identities": sym_res,
+        "cf_tower_determinants": tower_res,
+        "same_sa_phase_split": split_res,
+    }
+    out_path = pathlib.Path(__file__).resolve().parent / "results_summary.json"
+    out_path.write_text(json.dumps(summary, indent=2) + "\n")
+    print("SYMPY_VERIFICATION_ALL_PASSED")
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

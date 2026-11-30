@@ -1,0 +1,103 @@
+{
+  "symbolic_identities": {
+    "commutator_identity_residual": 0,
+    "inductive_false_residual": 0,
+    "inductive_true_residual": 0,
+    "slope_family_bezout_22S_minus_35A": 1,
+    "slope_family_17S_minus_27A": "k + 3"
+  },
+  "cf_tower_determinants": [
+    {
+      "pair": "(11010, 110)",
+      "U_len_ones": [
+        5,
+        3
+      ],
+      "V_len_ones": [
+        3,
+        2
+      ],
+      "det_2_exp": 4,
+      "det_3_exp": 1,
+      "det_decimal_digits": 2,
+      "exact_ceil_floor_log2": 2.321928094887362,
+      "certified_floor": "5",
+      "exceeds_2_pow_71": false
+    },
+    {
+      "pair": "(c27, c19)",
+      "U_len_ones": [
+        27,
+        17
+      ],
+      "V_len_ones": [
+        19,
+        12
+      ],
+      "det_2_exp": 18,
+      "det_3_exp": 17,
+      "det_decimal_digits": 14,
+      "exact_ceil_floor_log2": 22.668589850444206,
+      "certified_floor": "6666924",
+      "exceeds_2_pow_71": false
+    },
+    {
+      "pair": "(c485, c84)",
+      "U_len_ones": [
+        485,
+        306
+      ],
+      "V_len_ones": [
+        84,
+        53
+      ],
+      "det_2_exp": 83,
+      "det_3_exp": 306,
+      "det_decimal_digits": 171,
+      "exact_ceil_floor_log2": 92.93331410746877,
+      "certified_floor": "2^92",
+      "exceeds_2_pow_71": true
+    }
+  ],
+  "same_sa_phase_split": [
+    {
+      "S": 65,
+      "A": 41,
+      "gcd": 1,
+      "c27_c19_counts": [
+        1,
+        2
+      ],
+      "c27_c19_sorted_max_C_over_D": 2558.549129941579,
+      "c27_c19_boundary_floor": 6666924,
+      "c27_c19_excluded": true,
+      "five_three_evader_min_QU_over_D": 88.47539908268352
+    },
+    {
+      "S": 149,
+      "A": 94,
+      "gcd": 1,
+      "c27_c19_counts": [
+        2,
+        5
+      ],
+      "c27_c19_sorted_max_C_over_D": 7314.583630422146,
+      "c27_c19_boundary_floor": 6666924,
+      "c27_c19_excluded": true,
+      "five_three_evader_min_QU_over_D": 249.91358531564546
+    },
+    {
+      "S": 485,
+      "A": 306,
+      "gcd": 1,
+      "c27_c19_counts": [
+        6,
+        17
+      ],
+      "c27_c19_sorted_max_C_over_D": 236648.92172518763,
+      "c27_c19_boundary_floor": 6666924,
+      "c27_c19_excluded": true,
+      "five_three_evader_min_QU_over_D": null
+    }
+  ]
+}
