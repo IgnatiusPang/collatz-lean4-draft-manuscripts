@@ -5,7 +5,7 @@ Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel:
    `.lean` source (when `--rebuild` is passed, or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `ManuscriptVerification.lean`.
-3. Asserts that ALL 74 manuscript declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 99 manuscript declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -39,6 +39,7 @@ PAPER_TARGETS = [
     "CollatzAnalytic/LowSelfShiftSwapExclusion.lean",
     "CollatzAnalytic/StammeringSubwordCycles.lean",
     "CollatzAnalytic/SynchronousBlockSubshiftClosure.lean",
+    "CollatzAnalytic/MultiBlockSynchronousClosure.lean",
     "CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean",
     "CollatzAnalytic/AsyncSmoothDetFloor.lean",
     "CollatzAnalytic/DeltaTwoPhaseTransition.lean",
@@ -47,6 +48,8 @@ PAPER_TARGETS = [
     "CollatzAnalytic/DiophantineCycleBounds.lean",
     "CollatzAnalytic/CircularTwoBalancedStructure.lean",
     "CollatzAnalytic/AffineSternBrocotCocycle.lean",
+    "CollatzAnalytic/ParameterizedDiophantineTower.lean",
+    "CollatzAnalytic/AffineCycleSharpness.lean",
     "ManuscriptVerification.lean",
 ]
 
@@ -118,13 +121,13 @@ def audit_axiom_log(log_txt: str, expected_count: int = 47) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rebuild", action="store_true", help="Recompile all 30 paper modules from source")
+    parser.add_argument("--rebuild", action="store_true", help="Recompile all 33 paper modules from source")
     args = parser.parse_args()
 
     lean4_dir = pathlib.Path(__file__).resolve().parent.parent / "lean4"
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=74)
+    audit_axiom_log(log_txt, expected_count=99)
 
 
 if __name__ == "__main__":

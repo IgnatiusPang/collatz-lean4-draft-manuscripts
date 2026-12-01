@@ -298,6 +298,12 @@ def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
     assert (1 << 1054) < (3 ** 665) <= (1 << 1055)
     assert (1 << 189) * ((1 << 57) ** 15) == (1 << 1044) <= (1 << 1053)
 
+    # Point 2: Parameterized (a=2, b=3, kappa, K) tower caps at (c485, c1054)
+    assert (2 * (10 ** 6) + 18) < (1 << 21)
+    assert (2 * (10 ** 6) + 18) * ((1 << 344) ** 3) < (1 << 1053)
+    assert (2 * (10 ** 3) + 18) < (1 << 11)
+    assert (2 * (10 ** 3) + 18) * ((1 << 521) ** 2) < (1 << 1053)
+
     return {
         "route2_xmin_bound_sub_17_27": 146,
         "route2_max_syracuse_steps_1_to_146": max_steps_146,
@@ -306,11 +312,13 @@ def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
         "route1_level4_pair": [[485, 306], [1054, 665]],
         "route1_level4_det_exp2": 1053,
         "route1_level4_excluded_max_S": "2^57",
+        "param_tower_kappa2_max_S": "2^344",
+        "param_tower_kappa1_max_S": "2^521",
     }
 
 
 def verify_general_ab_cocycle() -> dict:
-    """Verify general Z[a, b] cocycle, Stern-Brocot recurrences, swap, and sharpness witnesses."""
+    """Verify general Z[a, b] cocycle, Stern-Brocot recurrences, HH envelope, and sharpness witnesses."""
     a, b = sp.symbols("a b")
     SU, AU, dU = sp.symbols("SU AU dU")
     SV, AV, dV = sp.symbols("SV AV dV")
@@ -364,10 +372,58 @@ def verify_general_ab_cocycle() -> dict:
 
     w_3m1 = (1, 1, 0)
     assert ((2 ** 3 - 3 ** 2) * 5) == (-1) * gen_drift(2, 3, w_3m1)
-    w_5p1 = (1, 1, 1, 0, 0, 0, 0)
-    assert ((2 ** 7 - 5 ** 3) * 13) == 1 * gen_drift(2, 5, w_5p1)
-    w_3p5 = (1, 1, 0, 1, 0)
-    assert ((2 ** 5 - 3 ** 3) * 23) == 5 * gen_drift(2, 3, w_3p5)
+    w_5p1_13 = (1, 1, 1, 0, 0, 0, 0)
+    assert ((2 ** 7 - 5 ** 3) * 13) == 1 * gen_drift(2, 5, w_5p1_13)
+    w_5p1_17 = (1, 1, 0, 0, 1, 0, 0)
+    assert ((2 ** 7 - 5 ** 3) * 17) == 1 * gen_drift(2, 5, w_5p1_17)
+    w_3p5_base = (1, 1, 0, 1, 0)
+    w_3p5_alt = (1, 0, 1, 1, 0)
+    assert ((2 ** 5 - 3 ** 3) * 23) == 5 * gen_drift(2, 3, w_3p5_base)
+    assert ((2 ** 5 - 3 ** 3) * 29) == 5 * gen_drift(2, 3, w_3p5_alt)
+
+    # Point 1: Halbeisen-Hungerbuhler envelope spot-checks (Level-0 & (11010, 110))
+    for A_w, p_w in [(3, 2), (4, 3)]:
+        w_rev = (1,) * A_w + (0,) * p_w
+        w_srt = (0,) * p_w + (1,) * A_w
+        w_mix = (1, 0) * min(A_w, p_w) + (1,) * max(0, A_w - p_w) + (0,) * max(0, p_w - A_w)
+        assert gen_drift(2, 3, w_rev) == (3 ** A_w - 2 ** A_w)
+        assert gen_drift(2, 3, w_srt) == (2 ** p_w) * (3 ** A_w - 2 ** A_w)
+        assert gen_drift(2, 3, w_rev) <= gen_drift(2, 3, w_mix) <= gen_drift(2, 3, w_srt)
+
+    U5 = (1, 1, 0, 1, 0)
+    V3 = (1, 1, 0)
+    assert gen_drift(5, 7, V3 + V3 + U5) <= gen_drift(5, 7, U5 + V3 + V3)
+
+    # Point 4: Multi-block k-ary synchronous subshifts
+    ternary_5_3 = [
+        (1, 1, 0, 1, 0),
+        (1, 0, 1, 1, 0),
+        (1, 1, 0, 0, 1),
+    ]
+    t_drifts = [gen_drift(2, 3, blk) for blk in ternary_5_3]
+    assert t_drifts == [23, 29, 31]
+    assert all((d - 23) % 2 == 0 and 0 <= (d - 23) // 2 <= 5 for d in t_drifts)
+    assert all(d % 5 != 0 for d in t_drifts)
+
+    blocks_7_4 = [
+        (1, 1, 1, 1, 0, 0, 0),
+        (1, 1, 1, 0, 1, 0, 0),
+        (1, 1, 0, 1, 1, 0, 0),
+        (1, 1, 1, 0, 0, 1, 0),
+        (1, 1, 0, 1, 0, 1, 0),
+        (1, 0, 1, 1, 1, 0, 0),
+        (1, 0, 1, 1, 0, 1, 0),
+        (1, 1, 1, 0, 0, 0, 1),
+        (1, 1, 0, 0, 1, 1, 0),
+        (1, 1, 0, 1, 0, 0, 1),
+        (1, 0, 1, 0, 1, 1, 0),
+        (1, 0, 1, 1, 0, 0, 1),
+        (1, 1, 0, 0, 1, 0, 1),
+    ]
+    assert len(set(blocks_7_4)) == 13 and (1 << 7) < (13 ** 2)
+    b74_drifts = [gen_drift(2, 3, blk) for blk in blocks_7_4]
+    assert all(len(blk) == 7 and sum(blk) == 4 and d % 47 != 0 for blk, d in zip(blocks_7_4, b74_drifts))
+    assert all((d - 65) % 2 == 0 and 0 <= (d - 65) // 2 <= 46 for d in b74_drifts)
 
     return {
         "gen_ab_commutator_residual": 0,
@@ -375,8 +431,13 @@ def verify_general_ab_cocycle() -> dict:
         "gen_ab_stern_brocot_residuals": [0, 0, 0, 0],
         "gen_ab_adjacent_swap_residual": 0,
         "sharpness_3x_minus_1": {"w": "110", "x0": 5, "drift": gen_drift(2, 3, w_3m1)},
-        "sharpness_5x_plus_1": {"w": "1110000", "x0": 13, "drift": gen_drift(2, 5, w_5p1)},
-        "sharpness_3x_plus_5": {"w": "11010", "x0": 23, "drift": gen_drift(2, 3, w_3p5)},
+        "sharpness_5x_plus_1_13": {"w": "1110000", "x0": 13, "drift": gen_drift(2, 5, w_5p1_13)},
+        "sharpness_5x_plus_1_17": {"w": "1100100", "x0": 17, "drift": gen_drift(2, 5, w_5p1_17)},
+        "sharpness_3x_plus_5": {"w0": "11010", "x0": 23, "w1": "10110", "x1": 29},
+        "ternary_5_3_drifts": t_drifts,
+        "seven_four_13ary_count": len(blocks_7_4),
+        "seven_four_13ary_entropy_bits_per_sym": float(math.log2(13) / 7),
+        "seven_four_13ary_span_over_2": (max(b74_drifts) - min(b74_drifts)) // 2,
     }
 
 

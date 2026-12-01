@@ -84,7 +84,12 @@ independently cross-checked by an exact Python/SymPy suite (Section~\ref{sec:sim
     $2^N$ words in $\{11010, 10110\}^N$ ($\Delta \leq 2$, entropy $\frac{1}{5}\log 2$ nats), their
     coprime extensions $\{11010, 10110\}^N \cdot 110$, and all quasi-Sturmian stammers
     $(11010)^r \cdot 110$ and $(c_{27})^r \cdot c_{19}$ admit no positive integer Collatz cycles.
-  \item \textbf{Asynchronous $\{2,3\}$-Smooth Floors \& Baker--Rhin Tower Closure (Theorems~\ref{thm:async-floor}--\ref{thm:baker-rhin-tower}):}
+    More generally, the same weighted selector mechanism lifts to arbitrary $k$-ary equal-length
+    alphabets $\{B_0, \dots, B_{k-1}\}^N$ (Theorem~\ref{thm:kary-sync}), closing all $3^N$ words of
+    a ternary $(5,3)$ subshift and all $13^N$ words of a $(7,4)$ subshift with topological entropy
+    $h_{\mathrm{top}} = \frac{1}{7}\log_2 13 \approx 0.5286 > 1/2$ bit per symbol
+    (Corollary~\ref{cor:high-entropy}).
+  \item \textbf{Asynchronous $\{2,3\}$-Smooth Floors \& Parameterized Diophantine Tower (Theorems~\ref{thm:async-floor}--\ref{thm:param-tower}):}
     On arbitrary unequal-length block subshifts $\{U, V\}^*$, we prove
     $\CycleDen(U)\Drift(w) - \Drift(U)\CycleDen(w) = \StamDet(U,V)\cdot Q_{U,V}(s)$ and commutator
     sorting $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Universal Stern--Brocot
@@ -102,10 +107,12 @@ independently cross-checked by an exact Python/SymPy suite (Section~\ref{sec:sim
     We construct infinite sub-$17/27$ and same-$(S,A)$ asynchronous evaders on $\{11010, 110\}^*$
     escaping CF-tower renormalization, while Crandall--Eliahou telescoping closes all non-trivial
     positive orbits with $27A \leq 17S$ unconditionally ($x_{\min} \leq 146 \implies \{1,2\}$).
-    Finally, we lift the entire cocycle, adjacent-swap, and Stern--Brocot $\{a,b\}$-smoothness
-    theory ($\det_{a,b} = (a-1)a^{|V|-1}b^{|U|_1}$) over arbitrary commutative rings $\Z[a,b]$ to
-    generalized affine maps $(bx+c)/a$ ($\gcd(a,b)=1$), with sharpness certified on real integer
-    cycles of $3x-1$, $5x+1$, and $3x+5$.
+    Finally, we lift the entire cocycle, adjacent-swap, Halbeisen--Hungerb\"uhler extremal envelope
+    (Theorems~\ref{thm:hh-envelope}, Corollary~\ref{cor:hh-level0}), and Stern--Brocot
+    $\{a,b\}$-smoothness theory ($\det_{a,b} = (a-1)a^{|V|-1}b^{|U|_1}$) over arbitrary commutative
+    rings $\Z[a,b]$ to generalized affine maps $(bx+c)/a$ ($\gcd(a,b)=1$), with sharpness
+    certified on full periodic orbits of $3x-1$, $5x+1$, and $3x+5$ (including all $2^N - 2$
+    non-constant selectors of $\{11010, 10110\}^N$ under $3x+5$).
 \end{enumerate}
 \vspace{0.4em}
 \noindent\textbf{MSC 2020:} Primary 11B83, 68R15; Secondary 37B10, 11J86, 68V20.\\
@@ -384,7 +391,8 @@ inside blocks without exceeding sliding-window discrepancy $2$, unlocking expone
 % ============================================================================
 
 \noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/LowSelfShiftSwapExclusion.lean} (\S1),
-\nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean} (\S1--\S6), and
+\nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean} (\S1--\S6),
+\nolinkurl{CollatzAnalytic/MultiBlockSynchronousClosure.lean} (\S1--\S4), and
 \nolinkurl{CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean} (\S1--\S2); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
@@ -512,6 +520,53 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
   alphabet requires unequal block lengths, motivating Section~\ref{sec:async-floor}.
 \end{remark}
 
+\subsection*{Multi-Block $k$-Ary Synchronous Closure Beyond Binary Alphabets}
+
+The binary synchronous mechanism extends naturally to arbitrary $k$-ary block alphabets
+$\mathcal{B} = \{B_0, \dots, B_{k-1}\} \subset \{0,1\}^P$ ($|B_i|_1 = Q$, $3^Q < 2^P$). Given a
+selector string $s = [s_0, \dots, s_{N-1}] \in \{0, \dots, k-1\}^N$, let $W_{\mathcal{B}}(s) :=
+B_{s_0} \cdots B_{s_{N-1}}$ (\leanref{MultiBlockSynchronousClosure}{kBlocksWord}), and when the block
+drifts factor as $\Drift(B_i) = d_0 + 2^a 3^b m_i$, define the weighted selector polynomial
+(\leanref{MultiBlockSynchronousClosure}{weightedSelPoly})
+\begin{equation}
+  \mathcal{P}_{P,Q;m}(s) := \sum_{j=0}^{N-1} m_{s_j}\, 2^{Pj} 3^{Q(N-1-j)}.
+  \label{eq:weighted-sel-poly}
+\end{equation}
+
+\begin{theorem}[Multi-Block $k$-Ary Synchronous Closure]
+  \label{thm:kary-sync}
+  Suppose $\mathcal{B} = (B_i)_{i=0}^{k-1} \subset \{0,1\}^P$ obeys $|B_i| = P \geq 1$,
+  $|B_i|_1 = Q \geq 1$ ($3^Q < 2^P$), and $\Drift(B_i) = d_0 + 2^a 3^b m_i$ with weights
+  $0 \leq m_i \leq M \leq 2^P - 3^Q$.
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Non-Constant Selectors} (\leanref{MultiBlockSynchronousClosure}{shortcutWordDrift_kBlocksWord_eq}, \leanref{MultiBlockSynchronousClosure}{weightedSelPoly_shift_identity}, \leanref{MultiBlockSynchronousClosure}{multi_block_synchronous_nonconst_no_integer_cycle}):}
+      For every selector $s$ on which $m_{s_j}$ is non-constant, rotating a minimal-weight symbol
+      $i_0$ to index $0$ yields
+      $2^P(\mathcal{P}(R s') - \mathcal{P}(s')) = (2^P - 3^Q)(m_{i_0}\,\mathrm{geom}_{P,Q}(N) - \mathcal{P}(s')) < 0$
+      and traps $\mathcal{P}(s'), \mathcal{P}(R s') \in (0, M\,\mathrm{geom}_{P,Q}(N))$, forcing
+      $\CycleDen(W_{\mathcal{B}}(s)) \nmid \Drift(W_{\mathcal{B}}(s))$.
+    \item \emph{\textbf{All-Selector $k^N$ Closure} (\leanref{MultiBlockSynchronousClosure}{multi_block_synchronous_all_selectors_no_integer_cycle}):}
+      If additionally $(2^P - 3^Q) \nmid \Drift(B_i)$ for every $0 \leq i < k$, then
+      \textbf{every} non-empty $k$-ary word $W_{\mathcal{B}}(s)$ ($k^N$ words at block length $N$)
+      fails integer-cycle divisibility.
+  \end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Ternary $(5,3)$ and $> 1/2$-Bit/Symbol $13$-Ary $(7,4)$ Subshifts]
+  \label{cor:high-entropy}
+  Theorem~\ref{thm:kary-sync} unconditionally excludes all non-empty words in:
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Ternary $(5,3)$ Subshift ($3^N$ words)} (\leanref{MultiBlockSynchronousClosure}{ternary_five_three_subshift_no_integer_cycle}):}
+      $\mathcal{B}_{5,3} = \{11010, 10110, 11001\}$ has drifts $\{23, 29, 31\} = 23 + 2\cdot \{0, 3, 4\}$
+      with span $M = 4 \leq 5 = 2^5 - 3^3$ and entropy $\frac{1}{5}\log_2 3 \approx 0.3170$ bits/symbol.
+    \item \emph{\textbf{High-Entropy $13$-Ary $(7,4)$ Subshift ($13^N$ words, $h_{\mathrm{top}} > 1/2$)} (\leanref{MultiBlockSynchronousClosure}{high_entropy_seven_four_subshift_no_integer_cycle}):}
+      Taking $13$ distinct length-$7$, weight-$4$ blocks starting with $1$ (drifts
+      $65 + 2 m_i \in [65, 157]$, $0 \leq m_i \leq 46 \leq 47 = 2^7 - 3^4$, none divisible by~$47$)
+      closes all $13^N$ words simultaneously while satisfying $2^7 < 13^2$, hence strictly exceeding
+      half a bit of topological entropy per symbol ($h_{\mathrm{top}} = \frac{1}{7}\log_2 13 \approx 0.5286$ bits/symbol).
+  \end{enumerate}
+\end{corollary}
+
 % ============================================================================
 \section{Asynchronous \texorpdfstring{$\{U, V\}^*$}{\{U, V\}*} Subshifts and \texorpdfstring{$\{2,3\}$}{\{2,3\}}-Smooth Determinant Floors}
 \label{sec:async-floor}
@@ -519,8 +574,9 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
 
 \noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S8),
 \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S1--\S2),
-\nolinkurl{CollatzAnalytic/TwoLogMeasureSharp.lean}, and
-\nolinkurl{CollatzAnalytic/DiophantineCycleBounds.lean} (\S1, \S3); see Section~\ref{sec:lean},
+\nolinkurl{CollatzAnalytic/TwoLogMeasureSharp.lean},
+\nolinkurl{CollatzAnalytic/DiophantineCycleBounds.lean} (\S1, \S3), and
+\nolinkurl{CollatzAnalytic/ParameterizedDiophantineTower.lean} (\S1--\S5); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
 When $U$ and $V$ have unequal lengths ($|U| \neq |V|$), shifting a selector $s \in \{0,1\}^N$ by one
@@ -780,6 +836,55 @@ machine-checked Pad\'e linear-form measure in $\log 2$ and $\log 3$~\cite{Rhin19
   n_1$ combinations whose slopes $A/S$ accumulate toward $\log_3 2$ and whose cycle heights exceed $2^{92}$.
 \end{corollary}
 
+\begin{theorem}[Parameterized $(a, b, \kappa, C)$ Diophantine Measure \& Stern--Brocot Tower Scaling]
+  \label{thm:param-tower}
+  \leavevmode
+  \begin{enumerate}[leftmargin=*]
+    \item \emph{\textbf{Abstract Two-Logarithm Measure \& Polynomial Ceiling} (\leanref{ParameterizedDiophantineTower}{HasLogMeasure}, \leanref{ParameterizedDiophantineTower}{pade_kappa14_hasLogMeasure}, \leanref{ParameterizedDiophantineTower}{gen_log_measure_cycle_min_poly_bound}):}
+      Say $(a,b)$ ($a \geq 2, b \geq 1$) has effective measure $(C, \kappa)$ (\texttt{HasLogMeasure})
+      when $(C S^\kappa)^{-1} \leq S \log a - A \log b$ for all $b^A < a^S$ ($A \geq 1$). Whenever
+      $0 < C \leq K$, any positive $S$-periodic trajectory of $(b x + 1)/a$ along $w$ obeys
+      $b x_{\min} \leq K S^{\kappa + 1}$. Unconditionally, $(2, 3)$ satisfies \texttt{HasLogMeasure} with
+      $(\kappa, C) = (14, 15\cdot 10^{55})$.
+    \item \emph{\textbf{Universal Suffix Bound \& Parameterized Tower Closure} (\leanref{ParameterizedDiophantineTower}{mechList_gen_suffixBounded}, \leanref{ParameterizedDiophantineTower}{gen_measure_stern_brocot_tower_no_cycle}):}
+      Every lower mechanical word $c_{P,Q}$ with $b^Q \leq a^{P+1}$ obeys the uniform suffix bound
+      $b^{|v|_1} \leq a b\,a^{|v|}$ across $v <:+ c_{P,Q}$. On any coprime lower Stern--Brocot
+      convergent pair $(U, V)$ straddling $\log_b a$ with base non-divisibility and suffix bounds,
+      every non-empty selector $s$ whose word $w = W_{U,V}(s)$ satisfies $b^A < a^S$ and
+      \begin{equation}
+        \big((a - 1)a K + (2a - 1)ab\big)\, S^{\kappa + 1} < a^{|V| - 1}
+        \label{eq:param-tower-cap}
+      \end{equation}
+      admits no positive periodic trajectory of $(bx+1)/a$. In particular, at $(c_{485}, c_{1054})$
+      ($|V| = 1054$), improving $\kappa$ scales the closed length frontier super-linearly in
+      $1/(\kappa+1)$ as summarized in Table~\ref{tab:param-tower}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+  \centering
+  \caption{Level-4 Stern--Brocot $\{c_{485}, c_{1054}\}^*$ length horizons across linear-form measure
+  exponents $\kappa$ (Theorem~\ref{thm:param-tower}, \eqref{eq:param-tower-cap}).}
+  \label{tab:param-tower}
+  {\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.25\textwidth}
+                      c c c
+                      >{\raggedright\arraybackslash}p{0.34\textwidth} @{}}
+    \toprule
+    \textbf{Measure Regime} & \textbf{$\kappa$} & \textbf{Bound $K$} & \textbf{Horizon $S_{\max}$} & \textbf{Lean~4 Witness} \\
+    \midrule
+    Unconditional Pad\'e / Rhin & $14$ & $15\cdot 10^{55}$ & $S \leq 2^{57}$ &
+      \leanref{ParameterizedDiophantineTower}{c485_c1054_unconditional_pade_no_cycle} \\
+    Conditional Laurent-type & $2$ & $10^6$ & $S \leq 2^{344}$ &
+      \leanref{ParameterizedDiophantineTower}{c485_c1054_kappa2_no_cycle} \\
+    Conditional Optimal ($abc$ / Roth) & $1$ & $10^3$ & $S \leq 2^{521}$ &
+      \leanref{ParameterizedDiophantineTower}{c485_c1054_kappa1_no_cycle} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_delta2_phase_diagram.png}
@@ -957,7 +1062,8 @@ Theorems~\ref{thm:baker-rhin-tower} and~\ref{thm:sub-17-27-no-cycle}).
 \label{sec:gen-ab}
 % ============================================================================
 
-\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AffineSternBrocotCocycle.lean} (\S1--\S4);
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AffineSternBrocotCocycle.lean} (\S1--\S6) and
+\nolinkurl{CollatzAnalytic/AffineCycleSharpness.lean};
 see Section~\ref{sec:lean}, Table~\ref{tab:lean-crossref}.}\medskip
 
 A natural structural question is whether the $\{2,3\}$-smooth determinant law and swap cancellation
@@ -1019,8 +1125,10 @@ In particular, the cancellation of non-$\{2,3\}$ prime factors in Theorem~\ref{t
 \end{theorem}
 
 For integer maps $T_{a,b,c}(x) = (bx+c)/a$ (on $w_k = 1$) and $x/a$ (on $w_k = 0$) with
-$\gcd(a, b) = 1$, Theorem~\ref{thm:gen-sb-smooth} immediately enforces $\{a,b\}$-smooth boundary
-divisibility and floors across all Stern--Brocot levels:
+$\gcd(a, b) = 1$, block telescoping (\leanref{AffineSternBrocotCocycle}{isGenAffineStep_block_eq})
+and periodic reduction (\leanref{AffineSternBrocotCocycle}{periodic_genAffineStep_cycle_eq}) reduce
+periodic orbits to $(a^S - b^A) x_r = c\,\Drift_{a,b}(R_r w)$, whence Theorem~\ref{thm:gen-sb-smooth}
+immediately enforces $\{a,b\}$-smooth boundary divisibility and floors across all Stern--Brocot levels:
 
 \begin{theorem}[Generalized Coprime $(a,b,c)$ Stern--Brocot Floor]
   \label{thm:gen-affine-floor}
@@ -1036,14 +1144,52 @@ divisibility and floors across all Stern--Brocot levels:
   \]
 \end{theorem}
 
-\begin{corollary}[Sharpness on Real Integer Cycles of $3x-1$, $5x+1$, and $3x+5$]
+\begin{theorem}[Higher-Order Halbeisen--Hungerb\"uhler Extremal Envelope]
+  \label{thm:hh-envelope}
+  Let $a \geq 1$ and $b \geq 0$ be integers, let $(U, V)$ be \textbf{any} lower or upper
+  Stern--Brocot pair, and let $p = |s|_0$, $q = |s|_1$ be the block multiplicities of any selector
+  $s \in \{0,1\}^*$. Because $\det_{a,b}(U, V) \geq 0$, two-sided commutator bubble-sorting
+  (\leanref{AffineSternBrocotCocycle}{genBlocksWord_drift_ge_reverse_sorted},
+  \leanref{AffineSternBrocotCocycle}{genBlocksWord_drift_le_sorted},
+  \leanref{AffineSternBrocotCocycle}{sternBrocot_halbeisen_hungerbuhler_envelope}) traps every
+  asynchronous drift tightly inside the two-sided rational envelope
+  \begin{equation}
+    \Drift_{a,b}(V^q U^p) \;\leq\; \Drift_{a,b}(W_{U,V}(s)) \;\leq\; \Drift_{a,b}(U^p V^q).
+    \label{eq:hh-envelope}
+  \end{equation}
+\end{theorem}
+
+\begin{corollary}[Classical Halbeisen--Hungerb\"uhler Level-$0$ Recovery]
+  \label{cor:hh-level0}
+  \emph{(\leanref{AffineSternBrocotCocycle}{halbeisen_hungerbuhler_level0_corollary})}
+  Specializing Theorem~\ref{thm:hh-envelope} to $(a, b) = (2, 3)$ and Level~$0$ blocks
+  $(U, V) = (0, 1)$ recovers for every binary word $w \in \{0,1\}^S$ with $A = |w|_1$ the sharp
+  Halbeisen--Hungerb\"uhler bounds~\cite{Halbeisen1997Rational}
+  \[
+    3^A - 2^A \;\leq\; \Drift(w) \;\leq\; 2^{S - A}\big(3^A - 2^A\big).
+  \]
+\end{corollary}
+
+\begin{corollary}[Sharpness on Full Periodic Orbits of $3x-1$, $5x+1$, and $3x+5$]
   \label{cor:gen-sharpness}
-  \emph{(\leanref{AffineSternBrocotCocycle}{gen_affine_sharpness_witnesses})}
-  The sign ($c = +1$) and coprimality ($c = 1$) conditions separating Collatz cycle non-existence
-  from Theorems~\ref{thm:gen-sb-smooth}--\ref{thm:gen-affine-floor} are sharp: integer cycles
-  exist for $3x - 1$ ($a=2, b=3, c=-1$, $w=110$, $x_0 = 5$ in $\{5,7,10\}$),
-  $5x + 1$ ($a=2, b=5, c=1$, $w=1110000$, $x_0 = 13$), and
-  $3x + 5$ ($a=2, b=3, c=5$, $w=11010$, $x_0 = 23$).
+  The sign ($c = +1$), base $(2, 3)$, and coprimality ($c = 1$) conditions separating Collatz cycle
+  non-existence from Theorems~\ref{thm:gen-sb-smooth}--\ref{thm:gen-affine-floor} are strictly
+  sharp on genuine periodic orbits
+  (\leanref{AffineSternBrocotCocycle}{gen_affine_sharpness_witnesses}):
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{$3x + 5$ Synchronous $\{11010, 10110\}^N$ Dichotomy} (\leanref{AffineCycleSharpness}{three_x_plus_five_synchronous_sharpness}):}
+      For every $N \geq 1$, \textbf{both} constant selectors $0^N$ ($x_0 = 23$) and $1^N$ ($x_0 = 29$)
+      realize genuine positive $5N$-periodic trajectories of $(3x+5)/2$ on $\{23, 37, 58, 29, 46\}$,
+      whereas all $2^N - 2$ non-constant selectors fail $(2^{5N} - 3^{3N}) \mid 5\,\Drift(w)$ and
+      admit no periodic orbit.
+    \item \emph{\textbf{$5x + 1$ Small-Slope Cycles} (\leanref{AffineCycleSharpness}{five_x_plus_one_real_cycles}):}
+      At $(a, b, c) = (2, 5, 1)$ ($S = 7, A = 3$), both the $1$-circuit word $w_{13} = 1110000$
+      ($\{13, 33, 83, 208, 104, 52, 26\}$) and the $2$-circuit ($\Delta = 2$) word $w_{17} = 1100100$
+      ($\{17, 43, 108, 54, 27, 68, 34\}$) form genuine positive integer cycles.
+    \item \emph{\textbf{$3x - 1$ Narrow-Spread $\Delta = 1$ Cycle} (\leanref{AffineCycleSharpness}{three_x_minus_one_spread_two_cycle}):}
+      At $c = -1$, the balanced word $w = 110 = R_1(c_{3,2})$ forms the positive cycle $\{5, 7, 10\}$
+      obeying $x_{\max} = 2 x_{\min} < 3 x_{\min}$.
+  \end{enumerate}
 \end{corollary}
 
 % ============================================================================
@@ -1092,14 +1238,14 @@ routine perturbation of Christoffel words nor uniformly intractable:
 % ============================================================================
 
 All mathematical claims in this manuscript are formalized in Lean~4
-(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained $32$-file workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
+(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained $35$-file workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
 certificates—such as the $171$-digit determinant $\StamDet(c_{485}, c_{84}) = 2^{83} 3^{306}$,
 convergence of all $1 \leq n \leq 146$ within $77$ Syracuse steps, and the
 sliding-window balance checks on $w_{\mathrm{Slope78}}$—are evaluated purely by kernel reduction
 (\texttt{decide}/\texttt{rfl}) with zero occurrences of \texttt{sorryAx} or boolean reflection
 (\texttt{native\_decide}/\texttt{Lean.ofReduceBool}). The audit script \simref{verify_lean4_kernel.py}
-compiles all $29$ paper modules plus \nolinkurl{ManuscriptVerification.lean} ($30$ targets) and verifies that every
-one of the $74$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+compiles all $32$ paper modules plus \nolinkurl{ManuscriptVerification.lean} ($33$ targets) and verifies that every
+one of the $99$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 
 Complementing the formal proofs, a companion exact-arithmetic Python/SymPy suite in
 \texttt{simulations/}~\cite{Pang2026DraftManuscripts} provides independent cross-validation and figure
@@ -1152,7 +1298,7 @@ code--manuscript synchronization (Table~\ref{tab:simulations} and Table~\ref{tab
     \hypertarget{sim:verify_lean4_kernel.py}{\nolinkurl{verify_lean4_kernel.py}} &
       Kernel audit &
       \texttt{lean4/}, \texttt{lake} CLI &
-      Topologically compiles $30$ modules (\texttt{--rebuild}) and audits $74$ \texttt{\#print axioms} traces. \\
+      Topologically compiles $33$ modules (\texttt{--rebuild}) and audits $99$ \texttt{\#print axioms} traces. \\
     \hypertarget{sim:verify_manuscript_claims.py}{\nolinkurl{verify_manuscript_claims.py}} &
       Claim \& PDF gate &
       \LaTeX{} log \& JSON check &

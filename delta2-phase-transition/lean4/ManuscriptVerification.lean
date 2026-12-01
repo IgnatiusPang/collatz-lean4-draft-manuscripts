@@ -2,15 +2,18 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import CollatzAnalytic.AffineCycleSharpness
 import CollatzAnalytic.AffineSternBrocotCocycle
 import CollatzAnalytic.AsyncSmoothDetFloor
 import CollatzAnalytic.CircularTwoBalancedStructure
 import CollatzAnalytic.DeltaTwoPhaseTransition
 import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.LowSelfShiftSwapExclusion
+import CollatzAnalytic.MultiBlockSynchronousClosure
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.MyhillPythagoreanSpread
 import CollatzAnalytic.NoChristoffelCycles
+import CollatzAnalytic.ParameterizedDiophantineTower
 import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
@@ -23,7 +26,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 74
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 99
 Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 -/
 
@@ -300,3 +303,82 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 
 #check @CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses
 #print axioms CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses
+
+-- §6 (`sec:gen-ab`, `thm:hh-envelope`, `cor:hh-level0`) -> CollatzAnalytic/AffineSternBrocotCocycle.lean
+#check @CollatzAnalytic.AffineSternBrocotCocycle.isGenAffineStep_block_eq
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.isGenAffineStep_block_eq
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.periodic_genAffineStep_cycle_eq
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.periodic_genAffineStep_cycle_eq
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genBlocksWord_drift_le_sorted
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genBlocksWord_drift_le_sorted
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genBlocksWord_drift_ge_reverse_sorted
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genBlocksWord_drift_ge_reverse_sorted
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.sternBrocot_halbeisen_hungerbuhler_envelope
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.sternBrocot_halbeisen_hungerbuhler_envelope
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.halbeisen_hungerbuhler_level0_corollary
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.halbeisen_hungerbuhler_level0_corollary
+
+-- §4 (`thm:param-tower`, `tab:param-tower`) -> CollatzAnalytic/ParameterizedDiophantineTower.lean
+#check @CollatzAnalytic.ParameterizedDiophantineTower.HasLogMeasure
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.HasLogMeasure
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.pade_kappa14_hasLogMeasure
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.pade_kappa14_hasLogMeasure
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.gen_log_measure_cycle_min_poly_bound
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.gen_log_measure_cycle_min_poly_bound
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.mechList_gen_suffixBounded
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.mechList_gen_suffixBounded
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.gen_measure_stern_brocot_tower_no_cycle
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.gen_measure_stern_brocot_tower_no_cycle
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_unconditional_pade_no_cycle
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_unconditional_pade_no_cycle
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_kappa2_no_cycle
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_kappa2_no_cycle
+
+#check @CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_kappa1_no_cycle
+#print axioms CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_kappa1_no_cycle
+
+-- §6 (`cor:gen-sharpness`) -> CollatzAnalytic/AffineCycleSharpness.lean
+#check @CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_synchronous_sharpness
+#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_synchronous_sharpness
+
+#check @CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_real_cycles
+#print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_real_cycles
+
+#check @CollatzAnalytic.AffineCycleSharpness.three_x_minus_one_spread_two_cycle
+#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_minus_one_spread_two_cycle
+
+-- §3 (`thm:kary-sync`, `cor:high-entropy`) -> CollatzAnalytic/MultiBlockSynchronousClosure.lean
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.kBlocksWord
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.kBlocksWord
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.weightedSelPoly
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.weightedSelPoly
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.shortcutWordDrift_kBlocksWord_eq
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.shortcutWordDrift_kBlocksWord_eq
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.weightedSelPoly_shift_identity
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.weightedSelPoly_shift_identity
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_nonconst_no_integer_cycle
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_nonconst_no_integer_cycle
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_all_selectors_no_integer_cycle
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.ternary_five_three_subshift_no_integer_cycle
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.ternary_five_three_subshift_no_integer_cycle
+
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
