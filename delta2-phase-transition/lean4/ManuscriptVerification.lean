@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzAnalytic.AsyncSmoothDetFloor
 import CollatzAnalytic.DeltaTwoPhaseTransition
+import CollatzAnalytic.LowSelfShiftSwapExclusion
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.MyhillPythagoreanSpread
 import CollatzAnalytic.NoChristoffelCycles
@@ -11,16 +12,14 @@ import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
 import CollatzLean.ChristoffelCycles
-import CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier
 import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
 import CollatzSynthesis.CFTowerRenormBarrier
-import CollatzSynthesis.PositiveEntropyDeltaTwoBarrier
 
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 43
-Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 47
+Lean 4 declarations cited in `manuscript/main.tex` (Table 4).
 -/
 
 -- §1 (`sec:intro`) -> CollatzAnalytic/NoChristoffelCycles.lean:L439-L512
@@ -87,13 +86,21 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
 #check @CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle
 
--- §3 (`thm:sync-closure`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L64-L75
-#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_all_selectors_no_integer_cycle
-#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_all_selectors_no_integer_cycle
-
 -- §3 (`thm:sync-closure`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean:L743-L831
 #check @CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/LowSelfShiftSwapExclusion.lean
+#check @CollatzAnalytic.LowSelfShiftSwapExclusion.shortcutWordDrift_adjacent_swap
+#print axioms CollatzAnalytic.LowSelfShiftSwapExclusion.shortcutWordDrift_adjacent_swap
+
+-- §3 (`thm:sync-closure`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.adjacent_swap_synchronous_nonconst_no_integer_cycle
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.adjacent_swap_synchronous_nonconst_no_integer_cycle
+
+-- §3 (`rem:sync-height`) -> CollatzAnalytic/SynchronousBlockSubshiftClosure.lean
+#check @CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_drift_sandwich
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_drift_sandwich
 
 -- §3 (`thm:sync-closure`) -> CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean:L189-L217
 #check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle
@@ -103,9 +110,9 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
 #check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle
 #print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle
 
--- §3 (`sec:sync`) -> CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean:L83-L101
-#check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle
+-- §3 (`sec:sync`) -> CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean
+#check @CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_stammering_collatz_cycle_of_den_gt_detAbs
+#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_stammering_collatz_cycle_of_den_gt_detAbs
 
 -- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L52-L53
 #check @CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
@@ -139,6 +146,9 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
 #check @CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle
 
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_infinite_ray_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_infinite_ray_no_integer_cycle
+
 -- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L277-L289
 #check @CollatzAnalytic.AsyncSmoothDetFloor.rotateWordLeft_asyncBlockOffset
 #print axioms CollatzAnalytic.AsyncSmoothDetFloor.rotateWordLeft_asyncBlockOffset
@@ -146,6 +156,20 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
 -- §4 (`sec:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean:L134-L148
 #check @CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly_pos_iff
 #print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly_pos_iff
+
+-- §4 (`thm:async-floor`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean
+#check @CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet_sternBrocot_recurrences
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet_sternBrocot_recurrences
+
+#check @CollatzAnalytic.AsyncSmoothDetFloor.lowerSternBrocotPair_stammerDet
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.lowerSternBrocotPair_stammerDet
+
+#check @CollatzAnalytic.AsyncSmoothDetFloor.upperSternBrocotPair_stammerDet
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.upperSternBrocotPair_stammerDet
+
+-- §4 (`tab:cf-tower`) -> CollatzAnalytic/AsyncSmoothDetFloor.lean
+#check @CollatzAnalytic.AsyncSmoothDetFloor.cf_tower_levels_sternBrocot_witnesses
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.cf_tower_levels_sternBrocot_witnesses
 
 -- §4 (`sec:async-floor`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L153-L200
 #check @CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle
@@ -159,21 +183,9 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
 #check @CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle
 
--- §5 (`thm:async-barriers`) -> CollatzSynthesis/AperiodicDeltaTwoSpreadBarrier.lean:L202-L231
-#check @CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier
-#print axioms CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier.aperiodic_delta_two_spread_lt_four_ghost_barrier
-
--- §5 (`thm:async-barriers`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L1152-L1211
-#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier
-#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.positive_entropy_delta_two_self_shift_barrier
-
--- §5 (`thm:async-barriers`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L680-L769
-#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_golomb_all_shifts_gt
-#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.blocksWord_golomb_all_shifts_gt
-
--- §5 (`thm:async-barriers`) -> CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean:L942-L1049
-#check @CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85_injective
-#print axioms CollatzSynthesis.PositiveEntropyDeltaTwoBarrier.asyncWord85_injective
+-- §4 (`sec:async-floor`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean
+#check @CollatzAnalytic.DeltaTwoPhaseTransition.cf_tower_infinite_rays_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.cf_tower_infinite_rays_no_integer_cycle
 
 -- §5 (`thm:async-barriers`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L312-L329
 #check @CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27
@@ -191,6 +203,6 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 3).
 #check @CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier
 #print axioms CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier
 
--- §5 (`thm:master-dichotomy`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean:L361-L402
+-- §5 (`tab:regime-overview`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean
 #check @CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy

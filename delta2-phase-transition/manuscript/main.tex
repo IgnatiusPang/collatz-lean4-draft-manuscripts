@@ -37,6 +37,7 @@
 \Urlmuskip=0mu plus 2mu\relax
 \emergencystretch=2em
 \newcommand{\leanref}[2]{\hyperlink{lean:#1.#2}{{\small\nolinkurl{#1.#2}}}}
+\DeclareRobustCommand{\simref}[1]{\hyperlink{sim:#1}{{\small\nolinkurl{#1}}}}
 
 \title{\textbf{The $\Delta(w) = 2$ Phase Transition for Collatz Cycles:\\
 Synchronous Positive-Entropy Closure, $\{2,3\}$-Smooth Stammer Determinants,
@@ -65,25 +66,32 @@ combinatorial gatekeeper for pushing unconditional cycle spread past $x_{\max}/x
 In this paper we establish a sharp algebraic and dynamical phase transition at Myhill balance
 discrepancy $\Delta(w) = 2$, with every positive theorem and counterexample witness machine-checked
 in Lean~4 (\texttt{v4.36.0}) without \texttt{sorry} or native boolean reflection (Section~\ref{sec:lean},
-Table~\ref{tab:lean-crossref}):
+Table~\ref{tab:lean-crossref}), and with all algebraic identities, continued-fraction determinant
+factorizations, barrier invariants, and publication exhibits independently cross-checked by an exact
+Python/SymPy simulation and audit suite (Section~\ref{sec:simulations}, Table~\ref{tab:simulations}):
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Synchronous Positive-Entropy Closure (Theorem~\ref{thm:sync-closure}):} For any equal-length,
     equal-weight block pair $(B_0, B_1)$ of length $P$ and ones-count $Q$ with $3^Q < 2^P$ and
     $|\Drift(B_1) - \Drift(B_0)| = 2^a 3^b m$ ($1 \leq m \leq 2^P - 3^Q$), every non-constant
-    selector word $s \in \{0,1\}^N$ in the positive-entropy subshift $\{B_0, B_1\}^N$ fails
-    $(2^{NP} - 3^{NQ}) \mid \Drift(w)$. In particular, all $2^N$ words in $\{11010, 10110\}^N$
-    (topological entropy $h_{\mathrm{top}} = \frac{1}{5}\log 2 > 0$, $\Delta(w) \leq 2$), their
+    selector word $s \in \{0,1\}^N \setminus \{0^N, 1^N\}$ in the positive-entropy subshift
+    $\{B_0, B_1\}^N$ fails $(2^{NP} - 3^{NQ}) \mid \Drift(w)$. In particular, every single adjacent
+    transposition $10 \leftrightarrow 01$ satisfies $m = 1$ automatically for \emph{all} $(P, Q)$,
+    transcending any finite cycle-height bound along lower convergents of $\log_3 2$. Explicitly, all
+    $2^N$ words in $\{11010, 10110\}^N$ ($\Delta \leq 2$, entropy $\frac{1}{5}\log 2$ nats), their
     coprime extensions $\{11010, 10110\}^N \cdot 110$, and all quasi-Sturmian stammers
     $(11010)^r \cdot 110$ and $(c_{27})^r \cdot c_{19}$ admit no positive integer Collatz cycles.
-  \item \textbf{Asynchronous $\{2,3\}$-Smooth Determinant Floor (Theorem~\ref{thm:async-floor}):} On arbitrary
-    unequal-length block subshifts $\{U, V\}^*$, we prove the universal identity
+  \item \textbf{Asynchronous $\{2,3\}$-Smooth Determinant Floor \& Infinite Exclusion Rays (Theorem~\ref{thm:async-floor}):}
+    On arbitrary unequal-length block subshifts $\{U, V\}^*$, we prove the universal identity
     $\CycleDen(U)\Drift(w) - \Drift(U)\CycleDen(w) = \StamDet(U,V)\cdot Q_{U,V}(s)$ and commutator
-    sorting inequality $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Along consecutive Christoffel
-    convergent pairs of $\log_2 3$, $\StamDet(U,V) = \pm 2^a 3^b$ is strictly $\{2,3\}$-smooth,
-    forcing universal cycle-element floors $x_j \geq 5$ on $\{11010, 110\}^*$,
-    $x_j \geq 6{,}666{,}924$ on $\{c_{27}, c_{19}\}^*$ (unconditionally closing all selectors at
-    $(S,A) \in \{(65,41), (149,94), (485,306)\}$), and $x_j \geq 2^{92} > 2^{71}$ on
-    $\{c_{485}, c_{84}\}^*$, surpassing the current $2^{71}$ computational verification frontier.
+    sorting inequality $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Universal Stern--Brocot
+    concatenation recurrences yield exact closed-form $\{2,3\}$-smooth laws
+    $\StamDet(U,V) = 2^{|V|-1} 3^{|U|_1}$ (lower Christoffel tree) and
+    $\StamDet(U,V) = 2^{|U|-1} 3^{|V|_1 - 1}$ (upper tree) across \emph{all} levels of the
+    continued-fraction tower of $\log_2 3$. Coprimality with $\CycleDen(w) = 2^S - 3^A$ forces
+    universal cycle-element floors $x_j \geq 5$ on $\{11010, 110\}^*$, $x_j \geq 6{,}666{,}924$ on
+    $\{c_{27}, c_{19}\}^*$, and $x_j \geq 2^{92} > 2^{71}$ on $\{c_{485}, c_{84}\}^*$, unconditionally
+    closing infinite rays of $\binom{n_0+n_1}{n_1}$-selector families at both $\{c_{27}, c_{19}\}^*$
+    ($n_1 \in \{2,5,17\}$) and $\{c_{485}, c_{84}\}^*$ ($n_0 \geq 3, n_1 = 1$).
   \item \textbf{Asynchronous Obstruction \& $17/27$ Renormalization Cone (Theorem~\ref{thm:async-barriers}):}
     Conversely, on unequal-length $\{11010, 110\}^*$, single-interval squeeze arguments fail:
     we exhibit an infinite coprime $\Delta(w) = 2$ family $w_{\mathrm{Slope}}(k)$ with
@@ -114,7 +122,7 @@ Let $T : \N_{>0} \to \N_{>0}$ denote the shortcut Collatz (Syracuse) transformat
 Any $S$-periodic orbit $x_0, x_1, \dots, x_{S-1}, x_S = x_0$ of $T$ in $\N_{>0}$ determines a binary
 parity word $w = w_0 w_1 \cdots w_{S-1} \in \{0,1\}^S$ via $w_k \equiv x_k \pmod{2}$. Letting
 $A = \sum_{k=0}^{S-1} w_k$ denote the number of odd steps and assuming $2^S > 3^A$ (which is mandatory
-for positive rational cycles), iterating \eqref{eq:collatz-step} yields the fundamental cycle equation
+for positive rational cycles), iterating \eqref{eq:collatz-step} yields the Böhm--Sontacchi cycle equation~\cite{BohmSontacchi1978Cycles,Lagarias1985Generalizations,Lagarias2010Book}
 \begin{equation}
   \CycleDen(w) \cdot x_0 = \Drift(w), \qquad
   \CycleDen(w) := 2^S - 3^A, \qquad
@@ -127,10 +135,11 @@ if the cycle denominator $\CycleDen(w)$ divides the Horner drift sum $\Drift(w)$
 at every cyclic rotation $R^r w$, $\CycleDen(w) \mid \Drift(R^r w)$).
 
 Over the past five decades, unconditional cycle exclusions have progressed along two complementary
-axes. Along the \emph{computational--diophantine} axis, Steiner~\cite{Steiner1977Circuit} combined
-continued-fraction convergents of $\log_2 3$ with Baker--Rhin linear forms in two logarithms~\cite{Rhin1987Pade}
-to exclude non-trivial $1$-circuit cycles ($w = 1^A 0^{S-A}$); Simons and de~Weger~\cite{Simons2005Cycles}
-and Hercher~\cite{Hercher2023Cycles} extended this chain-of-minima method to $m \leq 91$ local minima,
+axes. Along the \emph{computational--diophantine} axis, Steiner~\cite{Steiner1977Circuit} and
+Crandall~\cite{Crandall1978Problem} combined continued-fraction convergents of $\log_2 3$ with
+linear forms in logarithms~\cite{Rhin1987Pade} to exclude non-trivial $1$-circuit cycles and constrain
+minimum cycle length; Eliahou~\cite{Eliahou1993Cycles}, Simons and de~Weger~\cite{Simons2005Cycles},
+and Hercher~\cite{Hercher2023Cycles} extended these continued-fraction bounds to $m \leq 91$ local minima,
 paired with direct trajectory verification up to $2^{71}$ by Ba\v{r}ina~\cite{Barina2025Limit}. Along the
 \emph{combinatorial--dynamical} axis, Brox~\cite{Brox2000Descents} proved finiteness of cycles with few
 descents, while Halbeisen and Hungerb\"uhler~\cite{Halbeisen1997Rational} analyzed extreme rational cycle
@@ -161,38 +170,42 @@ modeled on Ostrowski/continued-fraction renormalizations~\cite{Adamczewski2007Co
 
 \subsection*{Main Contributions}
 
-In this paper we resolve the structure of integer Collatz cycles in the $\Delta(w) = 2$ stratum by
-proving that $\Delta(w) = 2$ undergoes a sharp \emph{synchrony and slope-cone phase transition}.
-Rather than behaving uniformly, $\Delta(w) = 2$ splits into three unconditionally closed regimes and
-a provably obstructed asynchronous regime:
+In this paper we establish a collection of machine-checked exclusion and separation results inside the
+$\Delta(w) = 2$ stratum, revealing a sharp \emph{synchrony and slope-cone phase transition}.
+Rather than behaving uniformly across all $\Delta(w) = 2$ words, our results separate three
+unconditionally closed or floor-constrained regimes from a provably obstructed asynchronous regime:
 
 \begin{itemize}[leftmargin=*]
-  \item \textbf{Theorem A (Synchronous Positive-Entropy Closure, Section~\ref{sec:sync}):} Whenever two blocks
-    $B_0, B_1 \in \{0,1\}^P$ share length $P$ and weight $Q$ ($3^Q < 2^P$) with $\{2,3\}$-smooth-times-small
-    drift gap $|\Drift(B_1) - \Drift(B_0)| = 2^a 3^b m$ ($1 \leq m \leq 2^P - 3^Q$), rotating the word
-    by one block multiplies its selector polynomial $P_{\mathrm{sel}}(s)$ cleanly modulo $\CycleDen(w)$
-    while shifting $P_{\mathrm{sel}}(s)$ strictly inside $(0, \mathrm{geom}_{P,Q}(N))$. Consequently,
-    \emph{all $2^N$ words} in $\{11010, 10110\}^N$ and $\{B_{81,0}, B_{81,1}\}^N$, all $2^N$ coprime words
-    in $\{11010, 10110\}^N \cdot 110$, and all quasi-Sturmian stammers $(11010)^r \cdot 110$ and
-    $(c_{27})^r \cdot c_{19}$ admit no positive integer Collatz cycles. This provides, to our knowledge,
-    the first unconditional all-word Collatz cycle exclusion on a positive-topological-entropy parity subshift.
-  \item \textbf{Theorem B (Asynchronous $\{2,3\}$-Smooth Determinant Law \& CF-Tower Floors, Section~\ref{sec:async-floor}):}
+  \item \textbf{Theorem A (Synchronous \& Universal Single-Swap Positive-Entropy Closure, Section~\ref{sec:sync}):}
+    Whenever two blocks $B_0, B_1 \in \{0,1\}^P$ share length $P$ and weight $Q$ ($3^Q < 2^P$) with
+    $|\Drift(B_1) - \Drift(B_0)| = 2^a 3^b m$ ($1 \leq m \leq 2^P - 3^Q$), rotating the word by one block
+    multiplies its selector polynomial $P_{\mathrm{sel}}(s)$ cleanly modulo $\CycleDen(w)$ while keeping
+    it strictly inside $(0, \mathrm{geom}_{P,Q}(N))$. Every single adjacent transposition
+    $B_0 = u \cdot 10 \cdot v$, $B_1 = u \cdot 01 \cdot v$ automatically satisfies $m = 1$ for
+    arbitrary $(P,Q)$, unconditionally excluding all non-constant selectors without single-block
+    divisibility checks and pushing cycle heights past any finite computational threshold along
+    convergents of $\log_3 2$. Explicitly, \emph{all $2^N$ words} in $\{11010, 10110\}^N$, all $2^N$
+    coprime words in $\{11010, 10110\}^N \cdot 110$, and all quasi-Sturmian stammers $(11010)^r \cdot 110$
+    and $(c_{27})^r \cdot c_{19}$ admit no positive integer Collatz cycles.
+  \item \textbf{Theorem B (Asynchronous $\{2,3\}$-Smooth Determinant Law \& Infinite Exclusion Rays, Section~\ref{sec:async-floor}):}
     When $|U| \neq |V|$, block-shift synchronization breaks, yet we prove an exact global $\Z$-identity
     (Theorem~\ref{thm:async-floor}):
     \[
       \CycleDen(U)\Drift(w) - \Drift(U)\CycleDen(w) = \StamDet(U, V) \cdot Q_{U,V}(s),
     \]
-    together with the commutator sorting bound $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Remarkably,
-    for consecutive Christoffel pairs along the continued-fraction tower of $\log_2 3$,
-    $\StamDet(U,V) = \pm 2^a 3^b$ has \emph{no prime factors outside $\{2,3\}$}. Coprimality with
-    $\CycleDen(w) = 2^S - 3^A$ forces every block-boundary element $x_j$ of any integer cycle in
-    $\{U, V\}^*$ to satisfy $x_j \geq \lceil (2^a 3^b - \Drift(U)) / \CycleDen(U) \rceil$:
-    yielding $x_j \geq 5$ on $\{11010, 110\}^*$, $x_j \geq 6{,}666{,}924$ on $\{c_{27}, c_{19}\}^*$
-    (closing \emph{all} selectors at $(65,41)$, $(149,94)$, and all $\binom{23}{6} = 100{,}947$
-    arrangements at $(485,306)$), and $x_j \geq 2^{92} > 2^{71}$ on $\{c_{485}, c_{84}\}^*$.
+    together with the commutator sorting bound $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Four universal
+    Stern--Brocot concatenation recurrences prove exact closed-form $\{2,3\}$-smooth laws
+    $\StamDet(U,V) = 2^{|V|-1} 3^{|U|_1}$ (lower Christoffel tree) and
+    $\StamDet(U,V) = 2^{|U|-1} 3^{|V|_1 - 1}$ (upper tree) across \emph{all} levels of the
+    continued-fraction tower of $\log_2 3$. Coprimality with $\CycleDen(w) = 2^S - 3^A$ forces
+    block-boundary cycle floors $x_j \geq 5$ on $\{11010, 110\}^*$, $x_j \geq 6{,}666{,}924$ on
+    $\{c_{27}, c_{19}\}^*$, and $x_j \geq 2^{92} > 2^{71}$ on $\{c_{485}, c_{84}\}^*$. Inductive
+    propagation along $U$-block prepends closes \emph{infinite two-parameter rays} of $\binom{n_0+n_1}{n_1}$
+    asynchronous selectors on $\{c_{27}, c_{19}\}^*$ ($n_1 \in \{2,5,17\}$) and on $\{c_{485}, c_{84}\}^*$
+    ($n_0 \geq 3, n_1 = 1$).
   \item \textbf{Theorem C \& D (Asynchronous Evaders \& $17/27$ Slope-Cone Barrier, Section~\ref{sec:barriers}):}
-    We prove that single-interval squeeze bounds ($0 < |Q_{U,V}| < \CycleDen(w)$) and bounded self-shift
-    Hamming bounds fail on asynchronous $\Delta(w) = 2$ subshifts (Theorem~\ref{thm:async-barriers}). Most
+    We prove that single-interval squeeze bounds ($0 < |Q_{U,V}| < \CycleDen(w)$) fail on asynchronous
+    $\Delta(w) = 2$ subshifts (Theorem~\ref{thm:async-barriers}). Most
     sharply, we prove that every word in $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$ satisfies
     $A/S \geq 17/27$, and construct an infinite coprime $\Delta(w) = 2$ family $w_{\mathrm{Slope}}(k)
     \in \{11010, 110\}^*$ with $(S_k, A_k) = (78+35k, 49+22k)$ ($27 A_k < 17 S_k$) that can never be
@@ -201,9 +214,14 @@ a provably obstructed asynchronous regime:
 \end{itemize}
 
 Every definition, lemma, positive theorem, and barrier witness in this manuscript is formalized and
-kernel-verified in Lean~4 (\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified}; Section~\ref{sec:lean}
-and Table~\ref{tab:lean-crossref} document the complete bidirectional correspondence between
-manuscript statements, Lean~4 module sections (\texttt{/-! \#\# ... -/}), and exact source line spans.
+kernel-verified in Lean~4 (\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified}, which constitutes
+the sole logical trust base of our proofs (Section~\ref{sec:lean}, Table~\ref{tab:lean-crossref}).
+Complementing the formal kernel, a companion exact Python/SymPy simulation, visualization, and
+auditing suite in \texttt{simulations/}~\cite{Meurer2017SymPy,Harris2020NumPy,Hunter2007Matplotlib,Pang2026DraftManuscripts}
+(Section~\ref{sec:simulations}, Table~\ref{tab:simulations}) served as the exploratory laboratory for
+discovering the $\Delta(w)=2$ evader witnesses, independently cross-checks the symbolic identities
+and $171$-digit $\{2,3\}$-smooth factorizations, synthesizes Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split},
+and enforces automated bidirectional code--manuscript synchronization.
 
 % ============================================================================
 \section{Symbolic Cycle Formulation, Narrow Spread, and the \texorpdfstring{$\Delta(w) = 1$}{Delta(w) = 1} Baseline}
@@ -242,7 +260,10 @@ gives (\leanref{AsyncSmoothDetFloor}{periodic_collatz_trajectory_rot_eq}):
   \CycleDen(w) \cdot x_r = \Drift(R^r w) \qquad \text{for all } r \in \N,
   \label{eq:rot-cycle-eq}
 \end{equation}
-where $\CycleDen(w) = 2^{|w|} - 3^{|w|_1}$ (\texttt{cycleDen}). Since $\gcd(2, 3) = 1$, whenever
+where $\CycleDen(w) = 2^{|w|} - 3^{|w|_1}$ (\texttt{cycleDen}). Because \texttt{IsCollatzStep} is
+formalized over $\N$, non-divisibility $\CycleDen(w) \nmid \Drift(w)$ rules out every $S$-periodic
+natural-number (and in particular positive integer) trajectory along $w$ directly via the bridge lemma
+\eqref{eq:rot-cycle-eq}. Since $\gcd(2, 3) = 1$, whenever
 $|w| \geq 1$, $|w|_1 \geq 1$, and $3^{|w|_1} < 2^{|w|}$, the cycle denominator $\CycleDen(w)$ is
 strictly positive and coprime to $6$, i.e., $\gcd(\CycleDen(w), 2^a 3^b) = 1$ for all $a, b \in \N$.
 
@@ -256,9 +277,14 @@ strictly positive and coprime to $6$, i.e., $\gcd(\CycleDen(w), 2^a 3^b) = 1$ fo
 \end{proposition}
 
 Proposition~\ref{prop:christoffel} closes the entire $\Delta(w) = 1$ locus, where factor complexity
-is bounded by $p_w(k) \leq k + 1$~\cite{Coven1973Minimal} and topological entropy vanishes. The
-relevance of the next stratum $\Delta(w) \leq 2$ to bounded-spread Collatz orbits is captured by
-the following archimedean clamp:
+is bounded by $p_w(k) \leq k + 1$~\cite{Coven1973Minimal} and topological entropy vanishes. Classical
+$1$-circuit and extremal balanced parity-vector exclusions trace back to Steiner~\cite{Steiner1977Circuit},
+B\"ohm and Sontacchi~\cite{BohmSontacchi1978Cycles}, Crandall~\cite{Crandall1978Problem},
+Lagarias~\cite{Lagarias1985Generalizations}, Eliahou~\cite{Eliahou1993Cycles}, and Halbeisen and
+Hungerb\"uhler~\cite{Halbeisen1997Rational}; Proposition~\ref{prop:christoffel} packages a self-contained
+elementary proof (via the single-monomial mechanical shift $\Drift(w_1) - \Drift(w_0)$) as our formal
+$\Delta(w) = 1$ baseline. The relevance of the next stratum $\Delta(w) \leq 2$ to bounded-spread Collatz
+orbits is captured by the following archimedean clamp:
 
 \begin{proposition}[Narrow-Spread Clamp: $\mathrm{spread} \leq 4 \implies \Delta_k(w) \leq 2$]
   \label{prop:spread-four-clamp}
@@ -301,9 +327,9 @@ inside blocks without exceeding sliding-window discrepancy $2$, unlocking expone
 \label{sec:sync}
 % ============================================================================
 
-\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean}
-(\S1--\S5), \nolinkurl{CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean} (\S1--\S2), and
-\nolinkurl{CollatzSynthesis/PositiveEntropyDeltaTwoBarrier.lean} (\S1); see Section~\ref{sec:lean},
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/LowSelfShiftSwapExclusion.lean} (\S1),
+\nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean} (\S1--\S6), and
+\nolinkurl{CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean} (\S1--\S2); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
 Let $B_0, B_1 \in \{0,1\}^P$ be two distinct blocks sharing identical length $|B_0| = |B_1| = P \geq 1$
@@ -350,30 +376,39 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
   $P_{P,Q}(R s)$ lie strictly inside $(0, \mathrm{geom}_{P,Q}(N))$, yielding \eqref{eq:sel-squeeze}.
 \end{proof}
 
-\begin{theorem}[Theorem A: Synchronous Positive-Entropy Closure \& Coprime Stammers]
+\begin{theorem}[Theorem A: Synchronous Positive-Entropy Closure, Single-Swap Law, and Coprime Stammers]
   \label{thm:sync-closure}
   Let $B_0, B_1 \in \{0,1\}^P$ satisfy $|B_0| = |B_1| = P \geq 1$, $|B_0|_1 = |B_1|_1 = Q \geq 1$,
-  $3^Q < 2^P$, $(2^P - 3^Q) \nmid \Drift(B_i)$ ($i \in \{0,1\}$), and
-  $|\Drift(B_1) - \Drift(B_0)| = 2^a 3^b m$ with $1 \leq m \leq 2^P - 3^Q$.
+  and $3^Q < 2^P$.
   \begin{enumerate}[leftmargin=*]
     \item \emph{\textbf{All-Selector Synchronous Closure} (\leanref{SynchronousBlockSubshiftClosure}{synchronous_subshift_all_selectors_no_integer_cycle}):}
-      For every non-empty selector $s \in \{0,1\}^N$ ($N \geq 1$), $\CycleDen(W_{B_0,B_1}(s)) \nmid
-      \Drift(W_{B_0,B_1}(s))$. In particular:
+      If $(2^P - 3^Q) \nmid \Drift(B_i)$ ($i \in \{0,1\}$) and $|\Drift(B_1) - \Drift(B_0)| = 2^a 3^b m$
+      with $1 \leq m \leq 2^P - 3^Q$, then for every non-empty selector $s \in \{0,1\}^N$ ($N \geq 1$),
+      $\CycleDen(W_{B_0,B_1}(s)) \nmid \Drift(W_{B_0,B_1}(s))$, which by \eqref{eq:rot-cycle-eq} rules out
+      every $NP$-periodic natural-number Collatz trajectory along $W_{B_0,B_1}(s)$. In particular:
       \begin{itemize}[nosep]
         \item Taking $B_0 = 11010$ ($\Drift = 23$), $B_1 = 10110$ ($\Drift = 29$), $P=5, Q=3$,
           $2^5 - 3^3 = 5$, and $\Drift(B_1) - \Drift(B_0) = 6 = 2^1 3^1 \cdot 1$ excludes all $2^N$
-          words in $\{11010, 10110\}^N$ ($\Delta \leq 2$, entropy $\frac{1}{5}\log 2$)
-          (\leanref{SynchronousBlockSubshiftClosure}{five_three_subshift_all_selectors_no_integer_cycle}),
-          and similarly closes all $2^N$ words in $\{B_{81,0}, B_{81,1}\}^N$ ($P=81, Q=51$)
-          (\leanref{PositiveEntropyDeltaTwoBarrier}{blocksWord_all_selectors_no_integer_cycle}).
+          words of length $N$ in $\{11010, 10110\}^N$ ($\Delta \leq 2$, entropy $\frac{1}{5}\log 2$ nats,
+          i.e., $1/5$ bit per symbol)
+          (\leanref{SynchronousBlockSubshiftClosure}{five_three_subshift_all_selectors_no_integer_cycle}).
         \item Appending the $3$-bit tail $V_3 = 110$ closes all $2^N$ coprime words
           $W_{11010, 10110}(s) \cdot 110$ ($\gcd(5N+3, 3N+2) = 1$)
           (\leanref{SynchronousBlockSubshiftClosure}{five_three_coprime_subshift_all_selectors_no_integer_cycle}).
       \end{itemize}
+    \item \emph{\textbf{Universal Single-Swap Subshift Closure} (\leanref{LowSelfShiftSwapExclusion}{shortcutWordDrift_adjacent_swap}, \leanref{SynchronousBlockSubshiftClosure}{adjacent_swap_synchronous_nonconst_no_integer_cycle}):}
+      For \textbf{arbitrary} prefixes/suffixes $u, v \in \{0,1\}^*$ such that $B_0 = u \cdot 10 \cdot v$
+      and $B_1 = u \cdot 01 \cdot v$ satisfy $3^Q < 2^P$, adjacent transposition gives
+      $\Drift(B_1) - \Drift(B_0) = 2^{|u|} 3^{|v|_1}$ ($m = 1 \leq 2^P - 3^Q$). Consequently, every
+      non-constant selector $s \in \{0,1\}^N \setminus \{0^N, 1^N\}$ satisfies
+      $\CycleDen(W_{B_0,B_1}(s)) \nmid \Drift(W_{B_0,B_1}(s))$ \emph{without} single-block divisibility
+      checks $(2^P - 3^Q) \nmid \Drift(B_i)$ (while taking $B_0 = c_{P,Q}$ closes $0^N$ automatically
+      by Proposition~\ref{prop:christoffel}).
     \item \emph{\textbf{Quasi-Sturmian Coprime Stammers} (\leanref{QuasiSturmianDeltaTwoStammer}{coprime_five_three_stammer_no_cycle}, \leanref{QuasiSturmianDeltaTwoStammer}{coprime_c27_c19_stammer_no_cycle}):}
       For every repetition count $r \geq 1$, the coprime $\Delta(w) = 2$ stammering words
       $(11010)^r \cdot 110$ ($S = 5r+3, A = 3r+2$) and $(c_{27})^r \cdot c_{19}$
-      ($S = 27r+19, A = 17r+12$) admit no periodic positive integer Collatz trajectories.
+      ($S = 27r+19, A = 17r+12$) admit no $S$-periodic natural-number Collatz trajectories following
+      the word on steps $0 \leq k < S$.
   \end{enumerate}
 \end{theorem}
 
@@ -390,21 +425,43 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
   \[
     0 < m \big| P_{P,Q}(R s) - P_{P,Q}(s) \big| < (2^P - 3^Q)\,\mathrm{geom}_{P,Q}(N) = D_N,
   \]
-  a contradiction. For the coprime tail $w = W_{11010,10110}(s) \cdot 110$, direct expansion yields
+  a contradiction. Claim (2) notes via \eqref{eq:drift-append} that swapping $[1,0] \mapsto [0,1]$
+  between $u$ and $v$ shifts $\Drift$ by $2^{|u|} 3^{|v|_1}(2 - 1) = 2^{|u|} 3^{|v|_1}$, discharging
+  $m = 1 \leq 2^P - 3^Q$ in the non-constant squeeze above without touching $(2^P - 3^Q) \nmid \Drift(B_i)$.
+  For the coprime tail $w = W_{11010,10110}(s) \cdot 110$, direct expansion yields
   $5\Drift(w) - 23\CycleDen(w) = 48 + 54\,P_{5,3}(s)$, which for $N \geq 1$ is strictly positive
   and bounded strictly below $5\CycleDen(w)$ via $P_{5,3}(s) \leq \mathrm{geom}_{5,3}(N)$ modulo~$6$.
-  Claim (2) follows from \leanref{QuasiSturmianDeltaTwoStammer}{no_straddling_stammering_collatz_cycle}
+  Claim (3) follows from \leanref{QuasiSturmianDeltaTwoStammer}{no_stammering_collatz_cycle_of_den_gt_detAbs}
   since $(U, V) \in \{(11010, 110), (c_{27}, c_{19})\}$ straddle $1/\log_2 3$ ($2^{|U|} > 3^{|U|_1}$
-  while $2^{|V|} < 3^{|V|_1}$), forcing $0 < \StamDet(U,V) < \CycleDen(U^r V)$ or smooth non-divisibility
-  for all $r \geq 1$.
+  while $2^{|V|} < 3^{|V|_1}$), forcing $0 < \StamDet(U,V) < \CycleDen(U^r V)$ for $r \geq 2$
+  (with $r = 1$ checked directly by divisibility failure).
 \end{proof}
+
+\begin{remark}[Uniform Height Interval vs.\ Unbounded Convergent Scales]
+  \label{rem:sync-height}
+  \emph{(\leanref{SynchronousBlockSubshiftClosure}{synchronous_subshift_drift_sandwich})}
+  Because $0 \leq P_{P,Q}(s) \leq \mathrm{geom}_{P,Q}(N)$, Lemma~\ref{lem:sel-poly}(1) traps the
+  rational cycle height of every word $w = W_{B_0,B_1}(s)$ ($\Drift(B_0) \leq \Drift(B_1)$) inside the
+  fixed $N$-independent interval
+  \[
+    \frac{\Drift(B_0)}{2^P - 3^Q} \;\leq\; \frac{\Drift(w)}{\CycleDen(w)} \;\leq\; \frac{\Drift(B_1)}{2^P - 3^Q}.
+  \]
+  For $\{11010, 10110\}^N$, this confines every selector to $[23/5, 29/5] = [4.6, 5.8]$, so finite
+  trajectory verification~\cite{Barina2025Limit} already excludes integer cycles ($x_0 = 5$) at that
+  scale. The force of Theorem~\ref{thm:sync-closure}(2) lies in its \emph{uniformity across all
+  scales} $(P, Q)$: as $(P, Q)$ ranges over arbitrarily high lower convergents of $\log_3 2$ with
+  $B_0 = c_{P,Q}$, the cycle height $\Drift(B_0)/(2^P - 3^Q)$ diverges to $\infty$ far past any fixed
+  computational bound such as $2^{71}$, while all $2^N - 2$ non-constant swap words still close purely
+  algebraically. Conversely, obtaining unbounded cycle heights within a \emph{single} finite block
+  alphabet requires unequal block lengths, motivating Section~\ref{sec:async-floor}.
+\end{remark}
 
 % ============================================================================
 \section{Asynchronous \texorpdfstring{$\{U, V\}^*$}{\{U, V\}*} Subshifts and \texorpdfstring{$\{2,3\}$}{\{2,3\}}-Smooth Determinant Floors}
 \label{sec:async-floor}
 % ============================================================================
 
-\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S7)
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S8)
 and \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S1--\S2); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
@@ -425,7 +482,7 @@ recursively by $Q_{U,V}([]) = 0$ and
   \label{eq:async-sel-poly}
 \end{equation}
 
-\begin{theorem}[Universal Asynchronous Determinant Identity, Sorting Bound, and Smooth Floor]
+\begin{theorem}[Universal Asynchronous Determinant Identity, Sorting Bound, Smooth Floor, and Stern--Brocot Factorization]
   \label{thm:async-floor}
   Let $U, V \in \{0,1\}^+$ be arbitrary non-empty blocks and $s \in \{0,1\}^+$ a non-empty selector
   encoding $w = W_{U,V}(s)$ of length $S = |U| n_0 + |V| n_1$ and weight $A = |U|_1 n_0 + |V|_1 n_1$.
@@ -447,19 +504,45 @@ recursively by $Q_{U,V}([]) = 0$ and
       \end{equation}
     \item \emph{\textbf{Universal $\{2,3\}$-Smooth Cycle Floor} (\leanref{AsyncSmoothDetFloor}{async_smooth_det_all_block_boundaries_floor}):}
       Suppose $3^{|U|_1} < 2^{|U|}$, $(2^{|U|} - 3^{|U|_1}) \nmid \Drift(U)$, and
-      $\StamDet(U, V) = \pm 2^a 3^b$ for some $a, b \in \N$. If $3^A < 2^S$ and $w$ realizes an
-      integer cycle $x_0, \dots, x_{S-1}$, then at \textbf{every} block boundary offset $r_j$
-      ($0 \leq j < |s|$), the integer cycle element $x_{r_j}$ satisfies
+      $\StamDet(U, V) = \pm 2^a 3^b$ for some $a, b \in \N$. If $3^A < 2^S$, then at \textbf{every}
+      block boundary offset $r_j$ ($0 \leq j < |s|$), any natural-number solution $x_{r_j} \in \N$ of
+      the cycle equation $\CycleDen(w)\,x_{r_j} = \Drift(R^{r_j} w)$ (and hence every block-boundary
+      iterate of any $S$-periodic natural-number Collatz trajectory via \eqref{eq:rot-cycle-eq}) satisfies
       \begin{equation}
         2^a 3^b \leq \big(2^{|U|} - 3^{|U|_1}\big) x_{r_j} + \Drift(U), \qquad \text{i.e.,} \qquad
         x_{r_j} \geq \left\lceil \frac{2^a 3^b - \Drift(U)}{2^{|U|} - 3^{|U|_1}} \right\rceil.
         \label{eq:smooth-floor}
       \end{equation}
-    \item \emph{\textbf{Sub-Floor All-Selector Closure} (\leanref{DeltaTwoPhaseTransition}{async_sorted_below_floor_all_selectors_no_integer_cycle}):}
+    \item \emph{\textbf{Sub-Floor All-Selector and Infinite-Ray Closure} (\leanref{DeltaTwoPhaseTransition}{async_sorted_below_floor_all_selectors_no_integer_cycle}, \leanref{DeltaTwoPhaseTransition}{async_sorted_below_floor_infinite_ray_no_integer_cycle}):}
       If furthermore $\StamDet(U,V) = +2^a 3^b$ and $\Drift(U^{n_0} \cdot V^{n_1}) < F\,(2^S - 3^A)$
       for an integer $F \geq 1$ satisfying $(F-1)(2^{|U|} - 3^{|U|_1}) + \Drift(U) < 2^a 3^b$, then
       \textbf{every} selector $s$ with counts $(n_0, n_1)$ fails $\CycleDen(w) \mid \Drift(w)$ and
-      admits no $S$-periodic Collatz trajectory.
+      admits no $S$-periodic Collatz trajectory. If additionally $\Drift(U) \leq F\,(2^{|U|} - 3^{|U|_1})$,
+      then the sub-floor strict inequality persists inductively for \textbf{every} $n_0' \geq n_0$,
+      excluding all $\binom{n_0' + n_1}{n_1}$ asynchronous words along the entire infinite ray
+      $\{(n_0', n_1) : n_0' \geq n_0\}$.
+    \item \emph{\textbf{Universal Stern--Brocot $\{2,3\}$-Smoothness Law} (\leanref{AsyncSmoothDetFloor}{listStammerDet_sternBrocot_recurrences}, \leanref{AsyncSmoothDetFloor}{lowerSternBrocotPair_stammerDet}, \leanref{AsyncSmoothDetFloor}{upperSternBrocotPair_stammerDet}):}
+      For arbitrary $U, V \in \{0,1\}^*$, concatenation satisfies the four exact recurrences
+      \begin{equation}
+        \begin{aligned}
+          \StamDet(U, UV) &= 2^{|U|} \StamDet(U, V), &\qquad
+          \StamDet(UV, V) &= 3^{|V|_1} \StamDet(U, V), \\
+          \StamDet(U, VU) &= 3^{|U|_1} \StamDet(U, V), &\qquad
+          \StamDet(VU, V) &= 2^{|V|} \StamDet(U, V),
+        \end{aligned}
+        \label{eq:sb-recurrences}
+      \end{equation}
+      with $\StamDet(0, 1) = 1$. Consequently, every consecutive lower Christoffel / Stern--Brocot pair
+      generated from $(0, 1)$ under $(U,V) \mapsto (UV,V)$ and $(U,UV)$, and every consecutive upper
+      pair generated under $(U,V) \mapsto (VU,V)$ and $(U,VU)$, is strictly $\{2,3\}$-smooth with
+      exact closed form
+      \begin{equation}
+        \StamDet(U, V) = \begin{cases}
+          2^{|V|-1} 3^{|U|_1} & \text{(lower Stern--Brocot tree)}, \\[0.25em]
+          2^{|U|-1} 3^{|V|_1 - 1} & \text{(upper Stern--Brocot tree)}.
+        \end{cases}
+        \label{eq:sb-closed-form}
+      \end{equation}
   \end{enumerate}
 \end{theorem}
 
@@ -487,15 +570,28 @@ recursively by $Q_{U,V}([]) = 0$ and
   \]
   proving \eqref{eq:smooth-floor}. Claim (4) combines \eqref{eq:smooth-floor} at $j = 0$ ($x_0 \geq F$)
   with \eqref{eq:sorted-bound} ($\CycleDen(w) x_0 = \Drift(w) \leq \Drift(U^{n_0}V^{n_1}) < F\CycleDen(w)$),
-  an immediate contradiction.
+  an immediate contradiction; prepending an extra block $U$ scales $(2^S - 3^A)$ inductively via
+  \eqref{eq:drift-append} since $3^{|w|_1} \Drift(U) + 2^{|U|} \Drift(w) <
+  3^{|w|_1} F (2^{|U|} - 3^{|U|_1}) + 2^{|U|} F (2^{|w|} - 3^{|w|_1}) = F(2^{|U|+|w|} - 3^{|U|_1 + |w|_1})$,
+  propagating closure to every $n_0' \geq n_0$.
+
+  For (5), expanding \eqref{eq:stammer-det} with \eqref{eq:drift-append}, $|UV| = |U| + |V|$, and
+  $|UV|_1 = |U|_1 + |V|_1$ gives all four identities in \eqref{eq:sb-recurrences} algebraically
+  (e.g., $\StamDet(U, UV) = (2^{|U|}-3^{|U|_1})(3^{|V|_1}\Drift(U)+2^{|U|}\Drift(V)) -
+  (2^{|U|+|V|}-3^{|U|_1+|V|_1})\Drift(U) = 2^{|U|}\StamDet(U, V)$). Since
+  $\StamDet(0, 1) = (2^1 - 3^0)\cdot 1 - (2^1 - 3^1)\cdot 0 = 1$, structural induction on the lower
+  tree updates the exponents $(|V|-1, |U|_1)$ by $(+0, +|V|_1)$ under $(U,V) \mapsto (UV,V)$ and
+  $(+|U|, +0)$ under $(U,V) \mapsto (U,UV)$, while the upper tree updates $(|U|-1, |V|_1 - 1)$ by
+  $(+|V|, +0)$ and $(+0, +|U|_1)$, yielding \eqref{eq:sb-closed-form}.
 \end{proof}
 
 \begin{table}[t]
   \centering
   \caption{Exact $\{2,3\}$-smooth stammering determinants and certified block-boundary cycle floors
   across three consecutive Christoffel convergent levels of $\log_2 3$ (verified in
-  \texttt{AsyncSmoothDetFloor.lean}, \texttt{DeltaTwoPhaseTransition.lean}, and
-  \texttt{simulations/delta2\_sympy\_verification.py}).}
+  \texttt{AsyncSmoothDetFloor.lean}, \texttt{DeltaTwoPhaseTransition.lean}, and the SymPy suite
+  \simref{delta2_sympy_verification.py}~\cite{Meurer2017SymPy} with emitted ledger
+  \simref{results_summary.json}).}
   \label{tab:cf-tower}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}llllrrl@{}}
@@ -512,9 +608,18 @@ recursively by $Q_{U,V}([]) = 0$ and
 
 \subsection*{Super-Exponential Escalation Along the Continued-Fraction Tower of $\log_2 3$}
 
-Instantiating Theorem~\ref{thm:async-floor}(3)--(4) on consecutive lower/upper Christoffel pairs $(c_p, c_q)$
-straddling $1/\log_2 3$ produces the exact $\{2,3\}$-smooth hierarchy summarized in Table~\ref{tab:cf-tower}
-and Figure~\ref{fig:phase-diagram}(B):
+Instantiating Theorem~\ref{thm:async-floor}(3)--(5) on consecutive lower/upper Christoffel pairs $(c_p, c_q)$
+straddling $1/\log_2 3$ (unimodular pairs satisfying $27 \cdot 12 - 17 \cdot 19 = 1$ and
+$485 \cdot 53 - 306 \cdot 84 = 1$, with $17/27 < 306/485 < \log_3 2 < 53/84 < 12/19$)
+places $(11010, 110)$ on the upper Stern--Brocot path \texttt{LRL} and both $(c_{27}, c_{19})$
+(\texttt{LRLLRRL}) and $(c_{485}, c_{84})$ (\texttt{LRLLRRLLLRLLLLL}) on the lower Stern--Brocot
+tree (\leanref{AsyncSmoothDetFloor}{cf_tower_levels_sternBrocot_witnesses}). By \eqref{eq:sb-closed-form},
+all three determinants in Table~\ref{tab:cf-tower} are exact instances of Theorem~\ref{thm:async-floor}(5):
+$2^{5-1}3^{2-1} = 2^4 3^1$, $2^{19-1}3^{17} = 2^{18} 3^{17}$, and $2^{84-1}3^{306} = 2^{83} 3^{306}$.
+More generally, for any lower Stern--Brocot convergent pair $(U,V)$ straddling $\log_3 2$
+($3^{|U|_1} < 2^{|U|}$), substituting \eqref{eq:sb-closed-form} into \eqref{eq:smooth-floor} yields
+floor bit-height $(|V|-1) - \log_2(2^{|U|}/3^{|U|_1} - 1)$, giving the exact hierarchy summarized in
+Table~\ref{tab:cf-tower} and Figure~\ref{fig:phase-diagram}(B):
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Level 1 ($(11010, 110)$):} $\StamDet = 48 = 2^4 \cdot 3^1$, yielding $48 \mid (5\Drift(w) - 23\CycleDen(w))$ and $x_j \geq 5$.
   \item \textbf{Level 2 ($(c_{27}, c_{19})$):} $\StamDet(c_{27}, c_{19}) = 2^{18} \cdot 3^{17} = 33{,}853{,}318{,}889{,}472$,
@@ -523,11 +628,23 @@ and Figure~\ref{fig:phase-diagram}(B):
     $7{,}314.58$ at $(149,94)$ ($n_0=2, n_1=5$), and $236{,}648.92$ at $(485,306)$ ($n_0=6, n_1=17$),
     all strictly below $6{,}666{,}924$ (\leanref{DeltaTwoPhaseTransition}{c27_c19_65_41_all_selectors_no_integer_cycle},
     \leanref{DeltaTwoPhaseTransition}{c27_c19_149_94_all_selectors_no_integer_cycle},
-    \leanref{AsyncSmoothDetFloor}{c27_c19_485_306_all_selectors_no_integer_cycle}).
-  \item \textbf{Level 3 ($(c_{485}, c_{84})$):} $\StamDet(c_{485}, c_{84}) = 2^{83} \cdot 3^{306}$ ($171$ decimal digits),
-    enforcing $x_j \geq 2^{92} > 2^{71}$ across \emph{every} block boundary of \emph{every} word in
-    $\{c_{485}, c_{84}\}^*$ with $3^A < 2^S$ (non-vacuously witnessed at coprime $(S, A) = (1539, 971)$),
-    strictly exceeding Ba\v{r}ina's $2^{71}$ verification bound~\cite{Barina2025Limit}.
+    \leanref{AsyncSmoothDetFloor}{c27_c19_485_306_all_selectors_no_integer_cycle}). Because
+    $\Drift(c_{27}) \leq 6{,}666{,}924\,\CycleDen(c_{27})$, these close the three infinite rays
+    $(n_0 \geq 1, n_1 = 2)$, $(n_0 \geq 2, n_1 = 5)$, and $(n_0 \geq 6, n_1 = 17)$ unconditionally
+    (\leanref{DeltaTwoPhaseTransition}{cf_tower_infinite_rays_no_integer_cycle}).
+  \item \textbf{Level 3 ($(c_{485}, c_{84})$):} $\StamDet(c_{485}, c_{84}) = 2^{83} \cdot 3^{306}$ ($171$ decimal digits).
+    Because $306/485$ closely approximates $\log_3 2$ from below ($2^{485}/3^{306} - 1 \approx 1.023 \times 10^{-3} \approx 2^{-9.93}$),
+    dividing $2^{83} \cdot 3^{306} - \Drift(c_{485})$ by $\CycleDen(c_{485}) = 2^{485} - 3^{306}$ in
+    \eqref{eq:smooth-floor} boosts the exponent by $\approx 9.93$ bits to $\approx 2^{92.93}$, enforcing
+    $x_j \geq 2^{92} > 2^{71}$ on natural-number solutions of the block-boundary cycle equation for
+    \emph{every} non-empty word in $\{c_{485}, c_{84}\}^*$ satisfying $3^A < 2^S$ (which holds for
+    $c_{485}$ itself and is non-vacuously witnessed at coprime $(S, A) = (1539, 971)$, though not for a
+    lone $c_{84}$ block since $3^{53} > 2^{84}$), strictly exceeding Ba\v{r}ina's $2^{71}$ verification
+    bound~\cite{Barina2025Limit}. Moreover, at $(1539, 971)$ ($n_0 = 3, n_1 = 1$), direct evaluation
+    yields $\lfloor \Drift(c_{485}^3 c_{84}) / \CycleDen(c_{485}^3 c_{84}) \rfloor = 715{,}500 < 2^{92}$,
+    so Theorem~\ref{thm:async-floor}(4) closes \emph{all} selectors along the entire infinite Level~3
+    ray $(n_0 \geq 3, n_1 = 1)$ ($S = 485 n_0 + 84, A = 306 n_0 + 53$;
+    \leanref{DeltaTwoPhaseTransition}{cf_tower_infinite_rays_no_integer_cycle}).
 \end{enumerate}
 
 \begin{figure}[t]
@@ -539,7 +656,8 @@ and Figure~\ref{fig:phase-diagram}(B):
   unrenormalizable sub-$17/27$ gap $[23/37, 17/27)$ populated by $\{11010, 110\}^*$ evaders
   $w_{\mathrm{Evader37}}$ and $w_{\mathrm{Slope}}(k)$.
   \textbf{(B)} Bit-height $\log_2 |\StamDet(U,V)|$ and certified cycle-element floor $\log_2 x_{\min}$
-  across Levels 1--3, surpassing $2^{71}$ at $(c_{485}, c_{84})$.}
+  across Levels 1--3, surpassing $2^{71}$ at $(c_{485}, c_{84})$
+  (generated from exact arithmetic by \simref{generate_delta2_figures.py}~\cite{Hunter2007Matplotlib,Harris2020NumPy}).}
   \label{fig:phase-diagram}
 \end{figure}
 
@@ -548,30 +666,23 @@ and Figure~\ref{fig:phase-diagram}(B):
 \label{sec:barriers}
 % ============================================================================
 
-\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S3--\S4)
-and \texttt{CollatzSynthesis} barriers \texttt{B-64} (\S1--\S3), \texttt{B-66} (\S6--\S7),
-\texttt{B-67} (\S2--\S3), and \texttt{B-68} (\S2--\S4); see Section~\ref{sec:lean},
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S3--\S4),
+\nolinkurl{CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean}, and
+\nolinkurl{CollatzSynthesis/CFTowerRenormBarrier.lean}; see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
 Why does Theorem~\ref{thm:async-floor} not immediately eliminate all asynchronous $\Delta(w) = 2$ words?
 On Level~1 ($\{11010, 110\}^*$), the smooth floor $x_j \geq 5$ lies below typical rational cycle heights,
 and single-interval squeeze arguments require $0 < Q_{U,V}(R^j s) < \CycleDen(w)$ at some block boundary
 $j$. Moreover, one might hope that every high-slope $\Delta(w) = 2$ word in $\{11010, 110\}^*$ renormalizes
-(up to cyclic rotation) into $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$. Our formal barrier
-atlas (\texttt{B-64}, \texttt{B-66}, \texttt{B-67}, \texttt{B-68}) refutes both mechanisms unconditionally.
+(up to cyclic rotation) into $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$. The formal barrier
+constructions in \texttt{CollatzSynthesis} refute both mechanisms unconditionally, having originally
+been guided by exact rational profiling in \simref{delta_two_phase_transition_lab.py}.
 
 \begin{theorem}[Slope-Cone Obstruction, High-Multiplier Evaders, and Same-$(S,A)$ Phase Split]
   \label{thm:async-barriers}
   \leavevmode
   \begin{enumerate}[leftmargin=*]
-    \item \emph{\textbf{Self-Shift \& Positive-Entropy Asynchronous Barriers} (\leanref{AperiodicDeltaTwoSpreadBarrier}{aperiodic_delta_two_spread_lt_four_ghost_barrier}, \leanref{PositiveEntropyDeltaTwoBarrier}{positive_entropy_delta_two_self_shift_barrier}):}
-      There exists a $29$-bit coprime word $w_{\Delta 2,29} \in \{10, 110, 1110\}^*$ with $\Delta(w) = 2$,
-      rational cycle spread $< 4$, and $\min_{1 \leq r < 29} d_H(w, R^r w) = 8$. Furthermore, for every
-      fixed self-shift Hamming threshold $K_{\max} \in \N$, Golomb-ruler selectors (\texttt{golombSel})
-      produce synchronous $\Delta \leq 2$ words satisfying $d_H(w, R^r w) > K_{\max}$ for all $1 \leq r < S$
-      (\leanref{PositiveEntropyDeltaTwoBarrier}{blocksWord_golomb_all_shifts_gt}), while the unequal-length
-      pair $(11010110, 11010)$ embeds $2^N$ injective positive-entropy words into $\Delta(w) \leq 2$
-      (\leanref{PositiveEntropyDeltaTwoBarrier}{asyncWord85_injective}).
     \item \emph{\textbf{Universal $17/27$ Slope-Cone Obstruction} (\leanref{DeltaTwoPhaseTransition}{no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27}):}
       Every word in $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$ satisfies $27|w|_1 \geq 17|w|$.
       Consequently, for \textbf{any} word $w \in \{0,1\}^*$ with subcritical slope $27|w|_1 < 17|w|$,
@@ -609,27 +720,27 @@ atlas (\texttt{B-64}, \texttt{B-66}, \texttt{B-67}, \texttt{B-68}) refutes both 
   $1$-swap Christoffel ghosts violate the single-interval cutoff $Q_U/\CycleDen \leq 1$ by factors of
   $88.5$, $249.9$, and $7{,}490$.
   \textbf{(B)} Monotonic growth of $\min_{0 \leq j < N} Q_U(R^j s)/\CycleDen$ as selector density
-  $n_1/N \nearrow \ln(32/27)/\ln(4/3)$, alongside the sub-$17/27$ witness $w_{\mathrm{Slope78}}$.}
+  $n_1/N \nearrow \ln(32/27)/\ln(4/3)$, alongside the sub-$17/27$ witness $w_{\mathrm{Slope78}}$
+  (rendered by \simref{generate_delta2_figures.py}~\cite{Hunter2007Matplotlib,Harris2020NumPy} and
+  cross-checked against \simref{delta2_sympy_verification.py} and \simref{delta_two_phase_transition_lab.py}).}
   \label{fig:phase-split}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{Summary of machine-checked $\Delta(w) = 2$ barrier witnesses in \texttt{CollatzSynthesis}
-  demonstrating the sharpness of each hypothesis in Theorems~\ref{thm:sync-closure}--\ref{thm:async-floor}.}
+  \caption{Summary of machine-checked $\Delta(w) = 2$ barrier witnesses demonstrating the sharpness of
+  each hypothesis in Theorems~\ref{thm:sync-closure}--\ref{thm:async-floor} (cross-checked in exact
+  rational arithmetic by \simref{delta_two_phase_transition_lab.py} and \simref{delta2_sympy_verification.py}).}
   \label{tab:barriers}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}llllll@{}}
     \toprule
-    Barrier ID & Witness & $(S, A)$ & Subshift / Alphabet & Evaded Mechanism & Lean Declaration \\
+    Obstruction Mechanism & Witness & $(S, A)$ & Alphabet & Evaded Mechanism & Lean Declaration \\
     \midrule
-    \texttt{B-64} & \texttt{wDelta2\_29} & $(29, 18)$ & $\{10, 110, 1110\}^*$ & Spread $< 4$, $\min d_H = 8$ & \texttt{aperiodic\_delta\_two\_...} \\
-    \texttt{B-66} & \texttt{golombSel}$(m)$ & $(81N, 51N)$ & $\{B_{81,0}, B_{81,1}\}^N$ & $\forall K_{\max}$ self-Hamming & \texttt{blocksWord\_golomb\_all\_shifts\_gt} \\
-    \texttt{B-66} & \texttt{wAsync70} & $(70, 43)$ & $\{11010110, 11010\}^*$ & Positive-entropy async & \texttt{positive\_entropy\_delta\_two\_...} \\
-    \texttt{B-67} & \texttt{wEvader37} & $(37, 23)$ & $\{11010, 110\}^*$ & $Q_U/\CycleDen > 5$, $|Q_V|/\CycleDen > 1$ & \texttt{async\_smooth\_det\_submodulus\_...} \\
-    \texttt{B-68} & \texttt{wSlope78} & $(78, 49)$ & $\{11010, 110\}^*$ & $A/S < 17/27$ CF cone & \texttt{cf\_tower\_renorm\_and\_...} \\
-    \texttt{B-68} & \texttt{wHighQ65} & $(65, 41)$ & $\{11010, 110\}^*$ & Same-$(S,A)$ split ($Q_U > 88\CycleDen$) & \texttt{cf\_tower\_renorm\_and\_...} \\
-    \texttt{B-68} & \texttt{wHighQ149} & $(149, 94)$ & $\{11010, 110\}^*$ & Same-$(S,A)$ split ($Q_U > 249\CycleDen$) & \texttt{cf\_tower\_renorm\_and\_...} \\
+    Sub-modulus evader & \texttt{wEvader37} & $(37, 23)$ & $\{11010, 110\}^*$ & $Q_U/\CycleDen > 5$, $|Q_V|/\CycleDen > 1$ & \texttt{async\_smooth\_det\_submodulus\_...} \\
+    Sub-$17/27$ CF cone & \texttt{wSlope78} & $(78, 49)$ & $\{11010, 110\}^*$ & $A/S < 17/27$ CF cone & \texttt{cf\_tower\_renorm\_and\_...} \\
+    Same-$(S,A)$ phase split & \texttt{wHighQ65} & $(65, 41)$ & $\{11010, 110\}^*$ & $Q_U > 88\CycleDen$, $|Q_V| > 17\CycleDen$ & \texttt{cf\_tower\_renorm\_and\_...} \\
+    Same-$(S,A)$ phase split & \texttt{wHighQ149} & $(149, 94)$ & $\{11010, 110\}^*$ & $Q_U > 249\CycleDen$, $|Q_V| > 50\CycleDen$ & \texttt{cf\_tower\_renorm\_and\_...} \\
     \bottomrule
   \end{tabular}%
   }
@@ -650,26 +761,40 @@ causing $\min_j Q_U(R^j s)/\CycleDen(w)$ to diverge (Figure~\ref{fig:phase-split
 cone $\{c_{27}, c_{19}\}^*$, the $45$-bit $\{2,3\}$-smooth determinant $\StamDet(c_{27}, c_{19}) =
 2^{18} 3^{17}$ enforces $x_j \geq 6{,}666{,}924$, crushing all selector permutations simultaneously.
 
-Synthesizing Phases I--IV yields our unified master theorem:
+Table~\ref{tab:regime-overview} summarizes the four machine-checked positive and negative regimes
+established across Sections~\ref{sec:prelim}--\ref{sec:barriers} (packaged together in
+\leanref{DeltaTwoPhaseTransition}{delta_two_phase_transition_dichotomy}; as noted earlier, $\Delta(w)$
+is verified separately on concrete witness families and the four results are independent rather than an
+exhaustive partition of all $\Delta(w) = 2$ words).
 
-\begin{theorem}[4-Phase Master Dichotomy]
-  \label{thm:master-dichotomy}
-  \emph{(\leanref{DeltaTwoPhaseTransition}{delta_two_phase_transition_dichotomy})}
-  The parity-word hierarchy up to Myhill discrepancy $\Delta(w) = 2$ decomposes into four machine-checked regimes:
-  \begin{enumerate}[leftmargin=*,nosep]
-    \item \textbf{Phase I ($\Delta(w) = 1$):} Every non-trivial balanced mechanical word admits no positive integer cycle.
-    \item \textbf{Phase II ($\Delta(w) = 2$, Synchronous):} Every non-empty word in $\{11010, 10110\}^N$ and every coprime stammer $(11010)^r \cdot 110$ ($r \geq 1$) admits no positive integer cycle.
-    \item \textbf{Phase III ($\Delta(w) = 2$, Smooth-$\det$ CF Cones):} Every selector at $(65,41)$, $(149,94)$, and $(485,306)$ in $\{c_{27}, c_{19}\}^*$ fails $\CycleDen \mid \Drift$, and every integer cycle on $\{c_{485}, c_{84}\}^*$ ($3^A < 2^S$) satisfies $x_j \geq 2^{92}$ at every block boundary.
-    \item \textbf{Phase IV (Sub-$17/27$ Slope Boundary):} Every word with $27|w|_1 < 17|w|$ (including the infinite coprime $\Delta = 2$ family $w_{\mathrm{Slope}}(k) \in \{11010, 110\}^*$) is disjoint under all cyclic rotations from $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$.
-  \end{enumerate}
-\end{theorem}
+\begin{table}[t]
+  \centering
+  \caption{Overview of machine-checked exclusion and separation regimes across $\Delta(w) \leq 2$
+  (\texttt{delta\_two\_phase\_transition\_dichotomy}).}
+  \label{tab:regime-overview}
+  {\footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth}
+                      >{\raggedright\arraybackslash}p{0.25\textwidth}
+                      >{\raggedright\arraybackslash}p{0.46\textwidth} @{}}
+    \toprule
+    \textbf{Regime} & \textbf{Family / Subshift} & \textbf{Verified Conclusion} \\
+    \midrule
+    Balanced ($\Delta \leq 1$) & $w_{\mathrm{mech}}(A,S)$, $(A',S') \neq (1,2)$ & No $S$-periodic positive Collatz trajectory. \\
+    Synchronous ($\Delta \leq 2$) & $\{11010, 10110\}^N$, general $(u10v, u01v)$, $(11010)^r 110$ & All selectors fail $\CycleDen \mid \Drift$ (resp.\ non-constant selectors for general swap); no periodic cycle on $0 \leq k < S$. \\
+    CF Cones ($\Delta \leq 2$) & $\{c_{27}, c_{19}\}^*$ and $\{c_{485}, c_{84}\}^*$ & Infinite exclusion rays $n_1 \in \{2,5,17\}$ at Level~2 and $n_0 \geq 3, n_1 = 1$ at Level~3; floor $x_j \geq 2^{92}$ across all $\{c_{485}, c_{84}\}^*$. \\
+    Sub-$17/27$ Slope Wedge & $27|w|_1 < 17|w|$, e.g.\ $w_{\mathrm{Slope}}(k)$ & Disjoint under all rotations from $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$; evaders violate $Q_U < \CycleDen$. \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
 
 % ============================================================================
 \section{Discussion and Open Directions}
 \label{sec:discussion}
 % ============================================================================
 
-Theorem~\ref{thm:master-dichotomy} clarifies why moving from $\Delta(w) = 1$ to $\Delta(w) = 2$ is neither a
+Table~\ref{tab:regime-overview} clarifies why moving from $\Delta(w) = 1$ to $\Delta(w) = 2$ is neither a
 routine perturbation of Christoffel words nor uniformly intractable:
 \begin{enumerate}[leftmargin=*]
   \item \textbf{Positive topological entropy is not an obstruction when block shifts commute with $\CycleDen(w)$:}
@@ -698,37 +823,78 @@ routine perturbation of Christoffel words nor uniformly intractable:
 \end{enumerate}
 
 % ============================================================================
-\section{Machine-Checked Lean 4 Formalization Architecture}
+\section{Formal Verification and Reproducibility}
 \label{sec:lean}
+\label{sec:simulations}
 % ============================================================================
 
-All mathematical results in this paper are formalized in Lean~4 (\texttt{leanprover/lean4:v4.36.0})
-within the two-sided verification discipline of \texttt{collatz-lean4-verified}~\cite{Pang2026Verified},
-extracted in \texttt{lean4/} alongside this manuscript:
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Kernel-Only Reflection:} Every finite certificate (such as the $171$-digit $\{2,3\}$-smooth
-    determinant of $(c_{485}, c_{84})$ and the $O(S^2)$ sliding-window checker \texttt{checkDeltaRot}
-    on $78$-bit $w_{\mathrm{Slope78}}$) is proved sound symbolically and evaluated via pure kernel
-    reduction (\texttt{decide}/\texttt{rfl}), with \textbf{zero} occurrences of \texttt{sorryAx} or
-    \texttt{Lean.ofReduceBool} (\texttt{native\_decide}). Every declaration's \texttt{\#print axioms}
-    footprint is restricted to \texttt{[propext, Classical.choice, Quot.sound]}.
-  \item \textbf{Non-Vacuity \& Five-Foil Discrimination:} Each conditional theorem is accompanied in
-    the same Lean file by a concrete witness above threshold ($\CycleDen(w) > 2^{27}$) and verified
-    against five formal foils ($3n-1$ carry stall at $5$, $\Z[1/6]$ rational ghosts, $5n+1$ supercritical
-    slope at $13$, density-$1$ vs.\ pointwise exclusion, and unreduced $3n+13$ multiplier divisors).
-  \item \textbf{Bidirectional Code--Manuscript Traceability \& Claim Audit:} Every principal theorem
-    in \texttt{lean4/} carries a structured reverse tag \texttt{-\,- [Manuscript: ...]} pointing to its
-    exact section and \texttt{\textbackslash label} in this paper, while every inline
-    \texttt{\textbackslash leanref\{Module\}\{decl\}} citation hyperlinks directly to
-    Table~\ref{tab:lean-crossref}. Running \nolinkurl{simulations/sync_lean_manuscript.py} (invoked
-    automatically by \texttt{Makefile}) extracts exact 1-based line ranges (\texttt{Lstart--Lend})
-    from \texttt{lean4/} to emit Table~\ref{tab:lean-crossref} and \nolinkurl{lean4/CROSSREF.md},
-    while \nolinkurl{simulations/delta2_sympy_verification.py},
-    \nolinkurl{simulations/generate_delta2_figures.py}, and
-    \nolinkurl{simulations/verify_manuscript_claims.py} verify SymPy identities, regenerate
-    Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split} at $300$~DPI, and enforce zero unresolved
-    declarations or margin overflows.
-\end{itemize}
+All mathematical claims in this manuscript are formalized in Lean~4
+(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
+certificates—such as the $171$-digit determinant $\StamDet(c_{485}, c_{84}) = 2^{83} 3^{306}$ and the
+sliding-window balance checks on $w_{\mathrm{Slope78}}$—are evaluated purely by kernel reduction
+(\texttt{decide}/\texttt{rfl}) with zero occurrences of \texttt{sorryAx} or boolean reflection
+(\texttt{native\_decide}/\texttt{Lean.ofReduceBool}). The audit script \simref{verify_lean4_kernel.py}
+compiles all $14$ paper modules plus \nolinkurl{ManuscriptVerification.lean} and verifies that every
+one of the $47$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+
+Complementing the formal proofs, a companion exact-arithmetic Python/SymPy suite in
+\texttt{simulations/}~\cite{Pang2026DraftManuscripts} provides independent cross-validation and figure
+generation without entering the theorem trust base: \simref{delta_two_phase_transition_lab.py} profiled
+the finite evader witnesses via exact rational arithmetic; \simref{delta2_sympy_verification.py}
+symbolically confirms zero residuals for \eqref{eq:det-identity}, \eqref{eq:sb-recurrences}, adjacent-swap
+and infinite-ray identities, factors the Levels~1--3 determinants via \texttt{sympy.factorint}~\cite{Meurer2017SymPy},
+and records numerical values in \simref{results_summary.json}; \simref{generate_delta2_figures.py}
+renders Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split} at $300$~DPI~\cite{Hunter2007Matplotlib,Harris2020NumPy};
+and \simref{sync_lean_manuscript.py} and \simref{verify_manuscript_claims.py} enforce bidirectional
+code--manuscript synchronization (Table~\ref{tab:simulations} and Table~\ref{tab:lean-crossref}).
+
+\begin{table}[t]
+  \centering
+  \caption{Companion verification, symbolic audit, and visualization artifacts in
+  \texttt{simulations/}~\cite{Pang2026DraftManuscripts}.}
+  \label{tab:simulations}
+  {\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.29\textwidth}
+                      >{\raggedright\arraybackslash}p{0.16\textwidth}
+                      >{\raggedright\arraybackslash}p{0.16\textwidth}
+                      >{\raggedright\arraybackslash}p{0.33\textwidth} @{}}
+    \toprule
+    \textbf{Artifact (\texttt{simulations/})} & \textbf{Role} & \textbf{Libraries / Basis} & \textbf{Primary Purpose \& Verified Output} \\
+    \midrule
+    \hypertarget{sim:delta_two_phase_transition_lab.py}{\nolinkurl{delta_two_phase_transition_lab.py}} &
+      Discovery lab &
+      Stdlib (\texttt{Fraction}) &
+      Exact-rational profiling of $\Delta(w)$, spread $<4$, $Q_U/\CycleDen$, and asynchronous evader witnesses. \\
+    \hypertarget{sim:delta2_sympy_verification.py}{\nolinkurl{delta2_sympy_verification.py}} &
+      Symbolic / integer audit &
+      SymPy~\cite{Meurer2017SymPy}, Lean parser &
+      Zero-residual checks of \eqref{eq:det-identity}, \eqref{eq:sb-recurrences}, \texttt{factorint} smooth $\StamDet$, and $(S,A)$ split. \\
+    \hypertarget{sim:results_summary.json}{\nolinkurl{results_summary.json}} &
+      Numerical ledger &
+      JSON summary &
+      Machine-readable certificate of symbolic residuals, Levels~1--3 floors, and phase-split ratios. \\
+    \hypertarget{sim:generate_delta2_figures.py}{\nolinkurl{generate_delta2_figures.py}} &
+      Figure synthesis &
+      Matplotlib~\cite{Hunter2007Matplotlib}, NumPy~\cite{Harris2020NumPy} &
+      Renders $300$~DPI Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split} from exact integer and rational evaluations. \\
+    \hypertarget{sim:sync_lean_manuscript.py}{\nolinkurl{sync_lean_manuscript.py}} &
+      Crossref sync &
+      Regex / \LaTeX{} emitter &
+      Extracts Lean~4 line spans and reverse tags to emit Table~\ref{tab:lean-crossref} and \nolinkurl{lean4/CROSSREF.md}. \\
+    \hypertarget{sim:verify_lean4_kernel.py}{\nolinkurl{verify_lean4_kernel.py}} &
+      Kernel audit &
+      \texttt{lean4/}, \texttt{lake} CLI &
+      Topologically compiles $15$ modules (\texttt{--rebuild}) and audits $47$ \texttt{\#print axioms} traces. \\
+    \hypertarget{sim:verify_manuscript_claims.py}{\nolinkurl{verify_manuscript_claims.py}} &
+      Claim \& PDF gate &
+      \LaTeX{} log \& JSON check &
+      Audits all \texttt{\textbackslash leanref}/\texttt{\textbackslash simref} links, zero \texttt{Overfull \textbackslash hbox}, and JSON constant parity. \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
 
 \subsection*{Master Manuscript--to--Lean 4 Traceability Ledger}
 

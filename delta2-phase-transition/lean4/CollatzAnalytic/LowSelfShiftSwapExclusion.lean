@@ -3,7 +3,6 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzLean.ChristoffelCycles
-import CollatzAnalytic.KrawtchoukWordSpectrum
 import CollatzAnalytic.SturmianDiscrepancyCycles
 
 /-!
@@ -32,6 +31,7 @@ open CollatzLean
 open CollatzAnalytic.SturmianDiscrepancyCycles
 
 /-- Adjacent `[false, true] ↔ [true, false]` swap identity for `shortcutWordDrift`. -/
+-- [Manuscript: Section 3, Theorem 3.2(2) (thm:sync-closure)]
 theorem shortcutWordDrift_adjacent_swap (u v : List Bool) :
     shortcutWordDrift (u ++ [false, true] ++ v) =
       shortcutWordDrift (u ++ [true, false] ++ v) + 2 ^ u.length * 3 ^ shortcutOnes v := by

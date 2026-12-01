@@ -3,6 +3,14 @@
     "commutator_identity_residual": 0,
     "inductive_false_residual": 0,
     "inductive_true_residual": 0,
+    "stern_brocot_recurrence_residuals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "adjacent_swap_residual": 0,
+    "infinite_ray_step_residual": 0,
     "slope_family_bezout_22S_minus_35A": 1,
     "slope_family_17S_minus_27A": "k + 3"
   },

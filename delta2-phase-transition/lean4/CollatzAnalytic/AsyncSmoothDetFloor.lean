@@ -26,7 +26,11 @@ block-boundary cycle height floor for **arbitrary** unequal-length block pairs `
    `2^a * 3^b ≤ D_U * x_j + d_U`, i.e., `⌈(2^a * 3^b - d_U) / D_U⌉ ≤ x_j`.
 3. **Commutator Sorting Upper Bound (`asyncBlocksWord_drift_le_sorted`):**
    When `0 ≤ listStammerDet U V`, sorting blocks `U` before `V` maximizes `shortcutWordDrift`.
-4. **Three Exact Instantiations:**
+4. **Universal Stern–Brocot `{2, 3}`-Smoothness (`lowerSternBrocotPair_stammerDet`,
+   `upperSternBrocotPair_stammerDet`):**
+   Every lower Stern–Brocot Christoffel pair satisfies `listStammerDet U V = 2^(|V|-1) * 3^ones(U)`
+   and every upper pair satisfies `listStammerDet U V = 2^(|U|-1) * 3^(ones(V)-1)`.
+5. **Three Exact Instantiations (certified in `cf_tower_levels_sternBrocot_witnesses`):**
    - `(11010, 110)`: `det = 48 = 2^4 * 3^1`, `(48 : ℤ) ∣ (5 * drift(w) - 23 * D)`, floor `x_j ≥ 5`.
    - `(c27, c19)`: `det = 2^18 * 3^17 = 33,853,318,889,472`, floor `x_j ≥ 6,666,924`, ruling out ALL
      `C(23, 6)` asynchronous `(485, 306)` words in `{c27, c19}^*` (`c27^6 ++ c19^17` maxes out at
@@ -820,7 +824,7 @@ theorem c27_c19_async_floor_6666924 :
   have hD_pos : 0 < 2 ^ 27 - 3 ^ 17 := by decide
   nlinarith
 
-private theorem c27_c19_sorted_485_lt :
+theorem c27_c19_sorted_485_lt :
     (fastOnesDrift (asyncBlocksWord c27List c19List (List.replicate 6 false ++ List.replicate 17 true))).2 <
       6666924 * (2 ^ 485 - 3 ^ 306) := by
   set_option maxRecDepth 8192 in
@@ -896,7 +900,7 @@ def c485List : List Bool := (List.range 485).map fun k => decide (((k + 1) * 306
 /-- Upper Christoffel `(84, 53)` block (`2^84 < 3^53`). -/
 def c84List : List Bool := (List.range 84).map fun k => decide (((k + 1) * 53) / 84 ≠ (k * 53) / 84)
 
-private theorem c485_c84_fast_specs :
+theorem c485_c84_fast_specs :
     c485List.length = 485 ∧ (fastOnesDrift c485List).1 = 306 ∧
     c84List.length = 84 ∧ (fastOnesDrift c84List).1 = 53 ∧
     3 ^ 306 < 2 ^ 485 ∧ 2 ^ 84 < 3 ^ 53 ∧
@@ -911,10 +915,10 @@ private theorem floor_le_of_mul_add {D d P F x : ℕ} (hD : 0 < D)
   have hmul : D * F ≤ D * x := by nlinarith
   exact Nat.le_of_mul_le_mul_left hmul hD
 
-private theorem fastOnesDrift_fst (w : List Bool) : (fastOnesDrift w).1 = shortcutOnes w :=
+theorem fastOnesDrift_fst (w : List Bool) : (fastOnesDrift w).1 = shortcutOnes w :=
   congrArg Prod.fst (fastOnesDrift_eq w)
 
-private theorem fastOnesDrift_snd (w : List Bool) : (fastOnesDrift w).2 = shortcutWordDrift w :=
+theorem fastOnesDrift_snd (w : List Bool) : (fastOnesDrift w).2 = shortcutWordDrift w :=
   congrArg Prod.snd (fastOnesDrift_eq w)
 
 /-- **Sub-`2^71` (and Sub-`2^92`) Exclusion Floor for `{c485List, c84List}^*`:**
@@ -970,7 +974,195 @@ theorem c485_c84_async_floor_gt_two_pow_71 :
     rw [hw_len, hw_ones]
     exact hpow.2
 
-/-! ## 8. Non-Vacuity & Mandatory Five-Foil Discrimination -/
+/-! ## 8. Universal Stern–Brocot `{2, 3}`-Smoothness & Closed-Form Determinant -/
+
+/-- Lower Stern–Brocot / Christoffel pairs generated from `([false], [true])` via
+`(U, V) ↦ (U ++ V, V)` and `(U, V) ↦ (U, U ++ V)`. -/
+inductive IsLowerSternBrocotPair : List Bool → List Bool → Prop
+  | base : IsLowerSternBrocotPair [false] [true]
+  | left {U V} : IsLowerSternBrocotPair U V → IsLowerSternBrocotPair (U ++ V) V
+  | right {U V} : IsLowerSternBrocotPair U V → IsLowerSternBrocotPair U (U ++ V)
+
+/-- Upper Stern–Brocot / Christoffel pairs generated from `([false], [true])` via
+`(U, V) ↦ (V ++ U, V)` and `(U, V) ↦ (U, V ++ U)`. -/
+inductive IsUpperSternBrocotPair : List Bool → List Bool → Prop
+  | base : IsUpperSternBrocotPair [false] [true]
+  | left {U V} : IsUpperSternBrocotPair U V → IsUpperSternBrocotPair (V ++ U) V
+  | right {U V} : IsUpperSternBrocotPair U V → IsUpperSternBrocotPair U (V ++ U)
+
+theorem listStammerDet_base : listStammerDet [false] [true] = 1 := by
+  decide
+
+theorem listStammerDet_swap (U V : List Bool) : listStammerDet V U = -listStammerDet U V := by
+  unfold listStammerDet
+  ring
+
+theorem listStammerDet_append_right_self (U V : List Bool) :
+    listStammerDet U (U ++ V) = (2 : ℤ) ^ U.length * listStammerDet U V := by
+  unfold listStammerDet
+  rw [List.length_append, shortcutOnes_append, shortcutWordDrift_append]
+  push_cast
+  rw [pow_add, pow_add]
+  ring
+
+theorem listStammerDet_append_left_self (U V : List Bool) :
+    listStammerDet (U ++ V) V = (3 : ℤ) ^ shortcutOnes V * listStammerDet U V := by
+  unfold listStammerDet
+  rw [List.length_append, shortcutOnes_append, shortcutWordDrift_append]
+  push_cast
+  rw [pow_add, pow_add]
+  ring
+
+theorem listStammerDet_append_right_swap (U V : List Bool) :
+    listStammerDet U (V ++ U) = (3 : ℤ) ^ shortcutOnes U * listStammerDet U V := by
+  unfold listStammerDet
+  rw [List.length_append, shortcutOnes_append, shortcutWordDrift_append]
+  push_cast
+  rw [pow_add, pow_add]
+  ring
+
+theorem listStammerDet_append_left_swap (U V : List Bool) :
+    listStammerDet (V ++ U) V = (2 : ℤ) ^ V.length * listStammerDet U V := by
+  unfold listStammerDet
+  rw [List.length_append, shortcutOnes_append, shortcutWordDrift_append]
+  push_cast
+  rw [pow_add, pow_add]
+  ring
+
+/-- **Four Universal Stern–Brocot Concatenation Recurrences:**
+for arbitrary blocks `U, V : List Bool`, concatenating `U` and `V` multiplies `listStammerDet U V`
+purely by a power of `2` or `3`. -/
+-- [Manuscript: Section 4, Theorem 4.1(5) (thm:async-floor)]
+theorem listStammerDet_sternBrocot_recurrences (U V : List Bool) :
+    listStammerDet U (U ++ V) = (2 : ℤ) ^ U.length * listStammerDet U V ∧
+    listStammerDet (U ++ V) V = (3 : ℤ) ^ shortcutOnes V * listStammerDet U V ∧
+    listStammerDet U (V ++ U) = (3 : ℤ) ^ shortcutOnes U * listStammerDet U V ∧
+    listStammerDet (V ++ U) V = (2 : ℤ) ^ V.length * listStammerDet U V :=
+  ⟨listStammerDet_append_right_self U V,
+   listStammerDet_append_left_self U V,
+   listStammerDet_append_right_swap U V,
+   listStammerDet_append_left_swap U V⟩
+
+private theorem lowerSternBrocotPair_len_pos {U V : List Bool} (h : IsLowerSternBrocotPair U V) :
+    1 ≤ U.length ∧ 1 ≤ V.length := by
+  induction h with
+  | base => simp
+  | left _ ih =>
+    simp only [List.length_append]
+    omega
+  | right _ ih =>
+    simp only [List.length_append]
+    omega
+
+private theorem upperSternBrocotPair_pos {U V : List Bool} (h : IsUpperSternBrocotPair U V) :
+    1 ≤ U.length ∧ 1 ≤ shortcutOnes V := by
+  induction h with
+  | base => decide
+  | left _ ih =>
+    simp only [List.length_append]
+    omega
+  | right _ ih =>
+    simp only [shortcutOnes_append]
+    omega
+
+/-- **Universal Lower Stern–Brocot `{2, 3}`-Smoothness:**
+every consecutive lower Christoffel / Stern–Brocot pair `(U, V)` satisfies
+`listStammerDet U V = 2^(|V| - 1) * 3^ones(U)`. -/
+-- [Manuscript: Section 4, Theorem 4.1(5) (thm:async-floor)]
+theorem lowerSternBrocotPair_stammerDet {U V : List Bool} (h : IsLowerSternBrocotPair U V) :
+    listStammerDet U V = (2 : ℤ) ^ (V.length - 1) * (3 : ℤ) ^ shortcutOnes U := by
+  induction h with
+  | base => decide
+  | @left U V h' ih =>
+    rw [listStammerDet_append_left_self, ih, shortcutOnes_append, pow_add]
+    ring
+  | @right U V h' ih =>
+    rw [listStammerDet_append_right_self, ih, List.length_append]
+    have hpos := (lowerSternBrocotPair_len_pos h').2
+    have hsub : U.length + V.length - 1 = U.length + (V.length - 1) := by omega
+    rw [hsub, pow_add]
+    ring
+
+/-- **Universal Upper Stern–Brocot `{2, 3}`-Smoothness:**
+every consecutive upper Christoffel / Stern–Brocot pair `(U, V)` satisfies
+`listStammerDet U V = 2^(|U| - 1) * 3^(ones(V) - 1)`. -/
+-- [Manuscript: Section 4, Theorem 4.1(5) (thm:async-floor)]
+theorem upperSternBrocotPair_stammerDet {U V : List Bool} (h : IsUpperSternBrocotPair U V) :
+    listStammerDet U V = (2 : ℤ) ^ (U.length - 1) * (3 : ℤ) ^ (shortcutOnes V - 1) := by
+  induction h with
+  | base => decide
+  | @left U V h' ih =>
+    rw [listStammerDet_append_left_swap, ih, List.length_append]
+    have hpos := (upperSternBrocotPair_pos h').1
+    have hsub : V.length + U.length - 1 = V.length + (U.length - 1) := by omega
+    rw [hsub, pow_add]
+    ring
+  | @right U V h' ih =>
+    rw [listStammerDet_append_right_swap, ih, shortcutOnes_append]
+    have hpos := (upperSternBrocotPair_pos h').2
+    have hsub : shortcutOnes V + shortcutOnes U - 1 = shortcutOnes U + (shortcutOnes V - 1) := by omega
+    rw [hsub, pow_add]
+    ring
+
+def sbLowerFold (acc : List Bool × List Bool) : List Bool → List Bool × List Bool
+  | [] => acc
+  | false :: ds => sbLowerFold (acc.1 ++ acc.2, acc.2) ds
+  | true :: ds => sbLowerFold (acc.1, acc.1 ++ acc.2) ds
+
+def sbUpperFold (acc : List Bool × List Bool) : List Bool → List Bool × List Bool
+  | [] => acc
+  | false :: ds => sbUpperFold (acc.2 ++ acc.1, acc.2) ds
+  | true :: ds => sbUpperFold (acc.1, acc.2 ++ acc.1) ds
+
+private theorem sbLowerFold_isLowerSternBrocotPair (ds : List Bool) (U V : List Bool)
+    (h : IsLowerSternBrocotPair U V) :
+    IsLowerSternBrocotPair (sbLowerFold (U, V) ds).1 (sbLowerFold (U, V) ds).2 := by
+  induction ds generalizing U V with
+  | nil => exact h
+  | cons d ds ih =>
+    cases d
+    · exact ih (U ++ V) V (.left h)
+    · exact ih U (U ++ V) (.right h)
+
+private theorem sbUpperFold_isUpperSternBrocotPair (ds : List Bool) (U V : List Bool)
+    (h : IsUpperSternBrocotPair U V) :
+    IsUpperSternBrocotPair (sbUpperFold (U, V) ds).1 (sbUpperFold (U, V) ds).2 := by
+  induction ds generalizing U V with
+  | nil => exact h
+  | cons d ds ih =>
+    cases d
+    · exact ih (V ++ U) V (.left h)
+    · exact ih U (V ++ U) (.right h)
+
+/-- Explicit Stern–Brocot tree membership witnesses for Levels 1–3 of Table 1:
+`(11010, 110)` in the upper tree (`LRL`), and `(c27List, c19List)` (`LRLLRRL`) and
+`(c485List, c84List)` (`LRLLRRLLLRLLLLL`) in the lower tree. -/
+-- [Manuscript: Section 4, Table 1 Levels 1-3 (tab:cf-tower)]
+theorem cf_tower_levels_sternBrocot_witnesses :
+    IsUpperSternBrocotPair block5Base tail3 ∧
+    IsLowerSternBrocotPair c27List c19List ∧
+    IsLowerSternBrocotPair c485List c84List := by
+  have h1 : sbUpperFold ([false], [true]) [false, true, false] = (block5Base, tail3) := by
+    decide
+  have h2 : sbLowerFold ([false], [true])
+      [false, true, false, false, true, true, false] = (c27List, c19List) := by
+    decide
+  have h3 : sbLowerFold ([false], [true])
+      [false, true, false, false, true, true, false, false, false, true, false, false, false, false, false] =
+      (c485List, c84List) := by
+    set_option maxRecDepth 8192 in decide
+  refine ⟨?_, ?_, ?_⟩
+  · have hw := sbUpperFold_isUpperSternBrocotPair [false, true, false] [false] [true] .base
+    rwa [h1] at hw
+  · have hw := sbLowerFold_isLowerSternBrocotPair
+      [false, true, false, false, true, true, false] [false] [true] .base
+    rwa [h2] at hw
+  · have hw := sbLowerFold_isLowerSternBrocotPair
+      [false, true, false, false, true, true, false, false, false, true, false, false, false, false, false]
+      [false] [true] .base
+    rwa [h3] at hw
+
+/-! ## 9. Non-Vacuity & Mandatory Five-Foil Discrimination -/
 
 /-- Non-vacuity (`> 2^27` at `485` and `1539`) and all 5 mandatory foils (`3n-1`, `ℤ[1/6]`,
 `5n+1`, pointwise `> 2^27`, `3n+13`). -/
@@ -998,3 +1190,7 @@ end CollatzAnalytic.AsyncSmoothDetFloor
 #print axioms CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_async_floor_6666924
 #print axioms CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.AsyncSmoothDetFloor.c485_c84_async_floor_gt_two_pow_71
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet_sternBrocot_recurrences
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.lowerSternBrocotPair_stammerDet
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.upperSternBrocotPair_stammerDet
+#print axioms CollatzAnalytic.AsyncSmoothDetFloor.cf_tower_levels_sternBrocot_witnesses

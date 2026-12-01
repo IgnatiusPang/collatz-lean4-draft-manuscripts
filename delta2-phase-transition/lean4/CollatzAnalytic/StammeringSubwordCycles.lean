@@ -2,8 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
-import CollatzAnalytic.CyclotomicWordCDivisibility
-import CollatzAnalytic.BooleanStepanovCycleClamp
+import CollatzAnalytic.TwoSwapCutRotation
 
 /-!
 # Phase 79 Track 2: Adamczewski–Bugeaud Subword Stammering Cycle Determinant & Exclusion
@@ -19,23 +18,19 @@ Formalizes the algebraic Side A structure of stammering Collatz parity words
    `D_V * wordC S W - D * wordC p V = 2^(r * p) * stammerDet V p Rem m`.
 2. **Denominator Cancellation (`stammer_cycle_den_dvd_det`):**
    Whenever `1 ≤ S` and `D ∣ wordC S W`, oddness of `D` implies `D ∣ stammerDet V p Rem m`.
-3. **Sub-Cycle Collapse & Cutoff Exclusion (`stammer_cycle_det_zero_subcycle`,
-   `no_stammering_collatz_cycle_of_det_ne_zero`):**
+3. **Sub-Cycle Collapse & `|stammerDet|` Bound (`stammer_cycle_det_zero_subcycle`,
+   `stammer_cycle_den_le_detAbs`):**
    - If `stammerDet = 0`, any rational/integer solution to `D * x₀ = wordC S W` collapses to a
      simultaneous cycle solution for both `V` (`D_V * x₀ = wordC p V`) and `Rem`
      (`D_Rem * x₀ = wordC m Rem`).
-   - If `stammerDet ≠ 0`, any `S`-periodic positive Collatz cycle with `3^A < 2^S` satisfies
-     `2^S - 3^A ≤ stammerDet.natAbs` and fails whenever
-     `stammerDet.natAbs * (15 * 10^55 * S^14 + 1) < 2^S`, with cyclic-rotation wrapper
-     `no_rotated_stammering_collatz_cycle_of_det_ne_zero` covering `U ++ V^r ++ Rem`.
+   - If `stammerDet ≠ 0`, any `S`-periodic natural-number Collatz cycle with `3^A < 2^S` satisfies
+     `2^S - 3^A ≤ stammerDet.natAbs`.
 -/
 
 namespace CollatzAnalytic.StammeringSubwordCycles
 
 open CollatzAnalytic.TwoSwapCutRotation
-open CollatzAnalytic.CyclotomicWordCDivisibility
 open CollatzAnalytic.NoChristoffelCycles
-open CollatzAnalytic.TightConstantCompanions
 
 /-! ## 1. Stammering Words & Universal Determinant Identity -/
 
@@ -262,7 +257,7 @@ theorem stammer_cycle_det_zero_subcycle (V : ℕ → Bool) (p r : ℕ) (Rem : �
 theorem stammer_cycle_den_le_detAbs (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
     (hS : 1 ≤ r * p + m) (x : ℕ → ℕ)
     (hx_per : ∀ k, x (k + (r * p + m)) = x k)
-    (hstep : ∀ k, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1)))
+    (hstep : ∀ k < r * p + m, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1)))
     (hratio : 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem) < 2 ^ (r * p + m))
     (hdet_ne : stammerDet V p Rem m ≠ 0) :
     2 ^ (r * p + m) - 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem) ≤
@@ -270,7 +265,7 @@ theorem stammer_cycle_den_le_detAbs (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ �
   set S := r * p + m
   set W := stammerWord V p r Rem
   set A := onesTotal S W
-  have hblk := collatz_block_eq_wordC S W x (fun k _ => hstep k)
+  have hblk := collatz_block_eq_wordC S W x hstep
   have hxS : x S = x 0 := by simpa using hx_per 0
   rw [hxS] at hblk
   have hdvd : ((2 : ℤ) ^ S - (3 : ℤ) ^ A) ∣ (wordC S W : ℤ) := by
@@ -291,57 +286,11 @@ theorem stammer_cycle_den_le_detAbs (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ �
   have hdet_pos : 0 < (stammerDet V p Rem m).natAbs := Int.natAbs_pos.mpr hdet_ne
   exact Nat.le_of_dvd hdet_pos hdvd_abs
 
-/-- **Unconditional Stammering Cutoff Exclusion (`stammerDet ≠ 0`):**
-when `stammerDet V p Rem m ≠ 0`, NO `S`-periodic positive Collatz cycle (`S = r * p + m ≥ 1`,
-`3^A < 2^S`) can realize `stammerWord V p r Rem` once
-`stammerDet.natAbs * (15 * 10^55 * S^14 + 1) < 2^S`. -/
-theorem no_stammering_collatz_cycle_of_det_ne_zero (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
-    (hS : 1 ≤ r * p + m)
-    (hdet_ne : stammerDet V p Rem m ≠ 0)
-    (hcut : (stammerDet V p Rem m).natAbs * (15 * 10 ^ 55 * (r * p + m) ^ 14 + 1) < 2 ^ (r * p + m))
-    (x : ℕ → ℕ) (hx_per : ∀ k, x (k + (r * p + m)) = x k)
-    (hstep : ∀ k, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1)))
-    (hratio : 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem) < 2 ^ (r * p + m)) :
-    False := by
-  set S := r * p + m
-  set W := stammerWord V p r Rem
-  set A := onesTotal S W
-  have hD_le := stammer_cycle_den_le_detAbs V p r Rem m hS x hx_per hstep hratio hdet_ne
-  have hrhin := three_pow_le_gap_mul_tight A S hratio
-  have h2S : 2 ^ S ≤ (2 ^ S - 3 ^ A) * (15 * 10 ^ 55 * S ^ 14 + 1) := by
-    calc 2 ^ S = (2 ^ S - 3 ^ A) + 3 ^ A := (Nat.sub_add_cancel hratio.le).symm
-      _ ≤ (2 ^ S - 3 ^ A) + (2 ^ S - 3 ^ A) * (15 * 10 ^ 55 * S ^ 14) :=
-          Nat.add_le_add_left hrhin _
-      _ = (2 ^ S - 3 ^ A) * (15 * 10 ^ 55 * S ^ 14 + 1) := by ring
-  have hbound : 2 ^ S ≤ (stammerDet V p Rem m).natAbs * (15 * 10 ^ 55 * S ^ 14 + 1) :=
-    h2S.trans (Nat.mul_le_mul_right _ hD_le)
-  omega
-
-/-- **Rotated stammering exclusion (`U ++ V^r ++ Rem`):** if shifting an `S`-periodic trajectory
-by `offset` yields `stammerWord V p r Rem` and `stammerDet ≠ 0` below cutoff, no cycle exists. -/
-theorem no_rotated_stammering_collatz_cycle_of_det_ne_zero
-    (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m offset : ℕ)
-    (hS : 1 ≤ r * p + m) (hdet_ne : stammerDet V p Rem m ≠ 0)
-    (hcut : (stammerDet V p Rem m).natAbs * (15 * 10 ^ 55 * (r * p + m) ^ 14 + 1) < 2 ^ (r * p + m))
-    (x : ℕ → ℕ) (w : ℕ → Bool)
-    (hx_per : ∀ k, x (k + (r * p + m)) = x k)
-    (hw_match : ∀ k, w (k + offset) = stammerWord V p r Rem k)
-    (hstep : ∀ k, IsCollatzStep (w k) (x k) (x (k + 1)))
-    (hratio : 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem) < 2 ^ (r * p + m)) :
-    False := by
-  refine no_stammering_collatz_cycle_of_det_ne_zero V p r Rem m hS hdet_ne hcut
-    (fun k => x (k + offset))
-    (fun k => by simpa [Nat.add_assoc, Nat.add_comm offset (r * p + m)] using hx_per (k + offset))
-    (fun k => ?_) hratio
-  have hsk := hstep (k + offset)
-  rw [hw_match k] at hsk
-  simpa [Nat.add_assoc, Nat.add_comm 1 offset] using hsk
-
 /-! ## 3. Non-Vacuity Above `2^27` & Mandatory Five-Foil Discrimination -/
 
 /-- Non-vacuity & 5-foil verification:
-1. Stammering identity + non-zero determinant cutoff works for arbitrary `(V, Rem)` (`V = 101`,
-   `Rem = 1101`, `stammerDet ≠ 0`, `r = 1000` beats the Rhin cutoff -> excluded unconditionally);
+1. Stammering identity + non-zero determinant works for arbitrary `(V, Rem)` (`V = 101`, `Rem = 1101`,
+   `stammerDet = 54 ≠ 0`);
 2. On `ghostWord28` (stammered `0` prefix / tail `(1, 1)`) `D = 2^28 - 9 > 2^27` does NOT divide
    `wordC = 5`, rejecting the `ℤ[1/6]` ghost;
 3. `3n - 1` at `5` (`w = 110`) has `D_V = 2^3 - 3^2 < 0` (`hratio` fails) and `stammerDet = 0`;
@@ -349,7 +298,6 @@ theorem no_rotated_stammering_collatz_cycle_of_det_ne_zero
 5. `3n + 13` at `211` rescales `wordC` by `13`. -/
 example :
     (stammerDet (fun k => decide (k % 3 ≠ 1)) 3 (fun k => decide (k < 2 ∨ k = 3)) 4 = 54) ∧
-    (54 * (15 * 10 ^ 55 * 3004 ^ 14 + 1) < 2 ^ 3004) ∧
     (¬ ((2 : ℤ) ^ 28 - 3 ^ 2) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 3 ^ 2) ∧
     ((2 : ℤ) ^ 3 - 3 ^ 2 < 0 ∧
       stammerDet (fun k => decide (k < 2)) 3 (fun k => decide (k < 2)) 3 = 0) ∧
@@ -357,11 +305,9 @@ example :
     (13 * 5 = 65) := by
   have hdet : stammerDet (fun k => decide (k % 3 ≠ 1)) 3 (fun k => decide (k < 2 ∨ k = 3)) 4 = 54 := by
     decide
-  have hcut : 54 * (15 * 10 ^ 55 * 3004 ^ 14 + 1) < 2 ^ 3004 := by
-    set_option exponentiation.threshold 4096 in decide
   have hdet0_neg5 : stammerDet (fun k => decide (k < 2)) 3 (fun k => decide (k < 2)) 3 = 0 := by
     decide
-  refine ⟨hdet, hcut, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, hdet0_neg5⟩, by decide, by decide⟩
+  refine ⟨hdet, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, hdet0_neg5⟩, by decide, by decide⟩
 
 end CollatzAnalytic.StammeringSubwordCycles
 
@@ -370,5 +316,3 @@ end CollatzAnalytic.StammeringSubwordCycles
 #print axioms CollatzAnalytic.StammeringSubwordCycles.stammer_cycle_den_dvd_det
 #print axioms CollatzAnalytic.StammeringSubwordCycles.stammer_cycle_det_zero_subcycle
 #print axioms CollatzAnalytic.StammeringSubwordCycles.stammer_cycle_den_le_detAbs
-#print axioms CollatzAnalytic.StammeringSubwordCycles.no_stammering_collatz_cycle_of_det_ne_zero
-#print axioms CollatzAnalytic.StammeringSubwordCycles.no_rotated_stammering_collatz_cycle_of_det_ne_zero

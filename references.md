@@ -18,5 +18,13 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `rhin1987` | G. Rhin, "Approximants de Padé et mesures effectives d'irrationalité", *Progress in Mathematics* **71**, Birkhäuser, 1987, 155–164 | https://doi.org/10.1007/978-1-4757-4267-1_11 |
 | `tao2019` | T. Tao, "Almost all orbits of the Collatz map attain almost bounded values", *Forum of Mathematics, Pi* **10** (2022), e12 | https://doi.org/10.1017/fmp.2022.8 |
 | `moura-ullrich2021` | L. de Moura and S. Ullrich, "The Lean 4 Theorem Prover and Programming Language", *CADE 28*, LNAI **12699**, Springer, 2021, 625–635 | https://doi.org/10.1007/978-3-030-79876-5_37 |
+| `meurer2017-sympy` | A. Meurer et al., "SymPy: symbolic computing in Python", *PeerJ Computer Science* **3** (2017), e103 | https://doi.org/10.7717/peerj-cs.103 |
+| `hunter2007-matplotlib` | J. D. Hunter, "Matplotlib: A 2D Graphics Environment", *Computing in Science & Engineering* **9** (2007), no. 3, 90–95 | https://doi.org/10.1109/MCSE.2007.55 |
+| `harris2020-numpy` | C. R. Harris et al., "Array programming with NumPy", *Nature* **585** (2020), 357–362 | https://doi.org/10.1038/s41586-020-2649-2 |
+| `bohm-sontacchi1978` | C. Böhm and G. Sontacchi, "On the existence of cycles of given length in integer sequences like x_{n+1} = x_n/2 if x_n even, and x_{n+1} = 3x_n + 1 otherwise", *Atti Accad. Naz. Lincei Rend.* (8) **64** (1978), 260–264 | https://eudml.org/doc/288959 |
+| `crandall1978` | R. E. Crandall, "On the '3x+1' problem", *Mathematics of Computation* **32** (1978), no. 144, 1281–1292 | https://doi.org/10.1090/S0025-5718-1978-0480321-3 |
+| `lagarias1985` | J. C. Lagarias, "The 3x+1 problem and its generalizations", *The American Mathematical Monthly* **92** (1985), no. 1, 3–23 | https://doi.org/10.1080/00029890.1985.11971528 |
+| `lagarias2010` | J. C. Lagarias (ed.), *The Ultimate Challenge: The 3x+1 Problem*, American Mathematical Society, 2010 | https://doi.org/10.1090/mbk/078 |
+| `eliahou1993` | S. Eliahou, "The 3x+1 problem: new lower bounds on nontrivial cycle lengths", *Discrete Mathematics* **118** (1993), 45–56 | https://doi.org/10.1016/0012-365X(93)90052-U |
 
 <!-- APAF Bioinformatics | references.md | Approved | 2026-12-01 -->

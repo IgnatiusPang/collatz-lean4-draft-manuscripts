@@ -2,7 +2,8 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
-import CollatzAnalytic.BiRadixWindowPincher
+import CollatzAnalytic.NoChristoffelCycles
+import CollatzAnalytic.TwoSwapCutRotation
 
 /-!
 # Track 1 Side A: Pythagorean Comma Spread Pump & Myhill Interval Spectrum
@@ -28,7 +29,6 @@ namespace CollatzAnalytic.MyhillPythagoreanSpread
 
 open CollatzAnalytic.NoChristoffelCycles
 open CollatzAnalytic.TwoSwapCutRotation
-open CollatzAnalytic.BiRadixWindowPincher
 
 /-- Weight (number of odd steps) in the `k`-span `[r, r + k)` of parity word `w`. -/
 def spanWeight (w : ℕ → Bool) (k r : ℕ) : ℕ :=

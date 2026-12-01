@@ -8,7 +8,7 @@ Single-source-of-truth generator (`sync_lean_manuscript.py`):
    document order alongside its enclosing LaTeX `\\section` / theorem `\\label`.
 3. Emits:
    - `manuscript/lean_crossref_table.tex` (an `xurl` + `longtable` traceability ledger
-     `\\input`-ed into Section 7 of `main.tex`, with bidirectional PDF hyperlinks:
+     `\\input`-ed into Section 8 of `main.tex`, with bidirectional PDF hyperlinks:
      `\\leanref` jumps to the table row, and `\\ref` jumps back to the theorem/section).
    - `lean4/CROSSREF.md` (clickable relative `File#Lstart-Lend` Markdown index with
      exact Lean 4 module sections for GitHub and IDE navigation).

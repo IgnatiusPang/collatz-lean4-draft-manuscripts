@@ -822,7 +822,83 @@ theorem five_three_coprime_subshift_all_selectors_no_integer_cycle :
     have hle_D := Nat.le_of_dvd hR_pos hdvd_R
     omega
 
-/-- Non-vacuity (`> 2^27`, length `35` & coprime length `33`) and 5-foil verification:
+/-! ## 6. Universal Adjacent-Swap Synchronous Closure & Uniform Height Sandwich -/
+
+/-- **Universal Single-Swap Subshift Closure:**
+for ANY decomposition `B₀ = u ++ [true, false] ++ v` and `B₁ = u ++ [false, true] ++ v` with
+`3^Q < 2^P`, `B₁` and `B₀` automatically differ by `2^|u| * 3^ones(v) * 1` (`m = 1 ≤ 2^P - 3^Q`),
+so **every non-constant selector** `s` (`true ∈ s ∧ false ∈ s`) fails `cycleDen w ∣ drift w`
+without needing single-block non-divisibility hypotheses `(2^P - 3^Q) ∤ drift Bᵢ`. -/
+-- [Manuscript: Section 3, Theorem 3.2(2) (thm:sync-closure)]
+theorem adjacent_swap_synchronous_nonconst_no_integer_cycle
+    (u v : List Bool)
+    (hlt : 3 ^ shortcutOnes (u ++ [true, false] ++ v) < 2 ^ (u ++ [true, false] ++ v).length) :
+    let B₀ := u ++ [true, false] ++ v
+    let B₁ := u ++ [false, true] ++ v
+    ∀ s : List Bool, true ∈ s → false ∈ s →
+      ¬ (cycleDen (genBlocksWord B₀ B₁ s) ∣ shortcutWordDrift (genBlocksWord B₀ B₁ s)) := by
+  intro B₀ B₁ s ht hf
+  set P := B₀.length
+  set Q := shortcutOnes B₀
+  have hP : 1 ≤ P := by dsimp [P, B₀]; simp; omega
+  have hQ : 1 ≤ Q := by
+    have ho : Q = shortcutOnes u + (1 + shortcutOnes v) := by
+      dsimp [Q, B₀]
+      simp [shortcutOnes_append, shortcutOnes]
+    omega
+  have h₁_len : B₁.length = P := by
+    dsimp [P, B₀, B₁]; simp
+  have h₁_ones : shortcutOnes B₁ = Q := by
+    dsimp [Q, B₀, B₁]; simp [shortcutOnes_append, shortcutOnes]
+  have hdiff : shortcutWordDrift B₀ + 2 ^ u.length * 3 ^ shortcutOnes v * 1 = shortcutWordDrift B₁ := by
+    simpa [B₀, B₁] using (shortcutWordDrift_adjacent_swap u v).symm
+  have hgap_pos : 1 ≤ 2 ^ P - 3 ^ Q := by
+    change 3 ^ Q < 2 ^ P at hlt
+    omega
+  exact synchronous_subshift_nonconst_no_integer_cycle P Q u.length (shortcutOnes v) 1
+    hP hQ hlt (by decide) hgap_pos B₀ B₁ rfl h₁_len rfl h₁_ones (Or.inr hdiff) s ht hf
+
+/-- **Uniform Rational Height Sandwich on Synchronous Subshifts:**
+for any equal-`(P, Q)` pair `(B₀, B₁)` with `3^Q < 2^P` and `drift B₀ ≤ drift B₁`, every selector
+`s : List Bool` obeys `drift B₀ / (2^P - 3^Q) ≤ drift(W(s)) / D(W(s)) ≤ drift B₁ / (2^P - 3^Q)`. -/
+-- [Manuscript: Section 3, Remark 3.3 (rem:sync-height)]
+theorem synchronous_subshift_drift_sandwich
+    (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
+    (B₀ B₁ : List Bool)
+    (h₀_len : B₀.length = P) (h₁_len : B₁.length = P)
+    (h₀_ones : shortcutOnes B₀ = Q) (h₁_ones : shortcutOnes B₁ = Q)
+    (hle : shortcutWordDrift B₀ ≤ shortcutWordDrift B₁)
+    (s : List Bool) :
+    shortcutWordDrift B₀ * cycleDen (genBlocksWord B₀ B₁ s) ≤
+      (2 ^ P - 3 ^ Q) * shortcutWordDrift (genBlocksWord B₀ B₁ s) ∧
+    (2 ^ P - 3 ^ Q) * shortcutWordDrift (genBlocksWord B₀ B₁ s) ≤
+      shortcutWordDrift B₁ * cycleDen (genBlocksWord B₀ B₁ s) := by
+  have hD : cycleDen (genBlocksWord B₀ B₁ s) = (2 ^ P - 3 ^ Q) * geomPQ P Q s.length := by
+    unfold cycleDen
+    rw [genBlocksWord_length P B₀ B₁ h₀_len h₁_len s,
+      genBlocksWord_shortcutOnes Q B₀ B₁ h₀_ones h₁_ones s,
+      dPQ_mul_geomPQ P Q s.length hlt.le]
+  have hdr := shortcutWordDrift_genBlocksWord_eq P Q B₀ B₁ h₀_len h₁_len h₀_ones h₁_ones s
+  have hsel_le : selPoly P Q s ≤ geomPQ P Q s.length := selPoly_le_geomPQ P Q s
+  zify [hlt.le] at hle hsel_le hD ⊢
+  rw [hD, hdr]
+  have hd_pos : (0 : ℤ) ≤ (2 : ℤ) ^ P - (3 : ℤ) ^ Q := by
+    have hlt_z : (3 : ℤ) ^ Q ≤ (2 : ℤ) ^ P := by exact_mod_cast hlt.le
+    linarith
+  have hsel_nn : (0 : ℤ) ≤ (selPoly P Q s : ℤ) := Int.natCast_nonneg _
+  have hgap_nn : (0 : ℤ) ≤ (shortcutWordDrift B₁ : ℤ) - (shortcutWordDrift B₀ : ℤ) := by linarith
+  have h1 : (0 : ℤ) ≤ ((shortcutWordDrift B₁ : ℤ) - (shortcutWordDrift B₀ : ℤ)) * (selPoly P Q s : ℤ) :=
+    mul_nonneg hgap_nn hsel_nn
+  have h2 : ((shortcutWordDrift B₁ : ℤ) - (shortcutWordDrift B₀ : ℤ)) * (selPoly P Q s : ℤ) ≤
+      ((shortcutWordDrift B₁ : ℤ) - (shortcutWordDrift B₀ : ℤ)) * (geomPQ P Q s.length : ℤ) :=
+    mul_le_mul_of_nonneg_left hsel_le hgap_nn
+  constructor
+  · have hm := mul_le_mul_of_nonneg_left h1 hd_pos
+    linarith
+  · have hm := mul_le_mul_of_nonneg_left h2 hd_pos
+    linarith
+
+/-! ## 7. Non-Vacuity (`> 2^27`, length `35` & coprime length `33`) and 5-foil verification:
 1. Paley-like 7-block `{11010, 10110}^7` word (`35` bits, `21` ones, `D = 2^35 - 3^21 > 2^27`) excluded;
 2. Coprime 6-block `{11010, 10110}^6 ++ 110` word (`33` bits, `20` ones, `gcd = 1`, `D > 2^27`) excluded;
 3. `3n - 1` at `5` (`2^3 < 3^2`);
@@ -856,3 +932,5 @@ end CollatzAnalytic.SynchronousBlockSubshiftClosure
 #print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_mul_drift_coprime5Word_eq
 #print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.adjacent_swap_synchronous_nonconst_no_integer_cycle
+#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_drift_sandwich

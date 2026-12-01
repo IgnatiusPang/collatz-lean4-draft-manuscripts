@@ -90,7 +90,38 @@ def verify_symbolic_identities() -> dict:
     rhs_true = TwoV * (DU * dt - dU * Dt) + det_UV * ThreeT
     assert sp.expand(lhs_true - rhs_true) == 0
 
-    # 3. Symbolic sub-17/27 slope cone for `wSlopeFamily(k)`:
+    # 3. Four universal Stern-Brocot determinant concatenation recurrences,
+    #    adjacent-swap identity, and infinite-ray sub-floor step:
+    det_U_UV = DU * (ThreeV * dU + TwoU * dV) - ((TwoU * TwoV) - (ThreeU * ThreeV)) * dU
+    det_UV_V = ((TwoU * TwoV) - (ThreeU * ThreeV)) * dV - DV * (ThreeV * dU + TwoU * dV)
+    det_U_VU = DU * (ThreeU * dV + TwoV * dU) - ((TwoV * TwoU) - (ThreeV * ThreeU)) * dU
+    det_VU_V = ((TwoV * TwoU) - (ThreeV * ThreeU)) * dV - DV * (ThreeU * dV + TwoV * dU)
+
+    sb_res = [
+        int(sp.expand(det_U_UV - TwoU * det_UV)),
+        int(sp.expand(det_UV_V - ThreeV * det_UV)),
+        int(sp.expand(det_U_VU - ThreeU * det_UV)),
+        int(sp.expand(det_VU_V - TwoV * det_UV)),
+    ]
+    assert all(r == 0 for r in sb_res), f"Stern-Brocot recurrence failed: {sb_res}"
+
+    du_sym, au_sym, dv_sym, F_sym = sp.symbols("du_sym au_sym dv_sym F_sym")
+    swap_10 = ThreeV * (3**au_sym * (2 * dv_sym) + 2**SU * (3**sp.Integer(0) * 1 + 2 * 0))
+    # Direct adjacent swap residual for u ++ [0,1] ++ v vs u ++ [1,0] ++ v:
+    # drift(u ++ [0,1] ++ v) - drift(u ++ [1,0] ++ v) = 2^SU * 3^AV
+    drift_u01v = (ThreeV * 3**1) * du_sym + 2**SU * (ThreeV * 2 + 4 * dv_sym)
+    drift_u10v = (ThreeV * 3**1) * du_sym + 2**SU * (ThreeV * 1 + 4 * dv_sym)
+    swap_res = int(sp.expand((drift_u01v - drift_u10v) - TwoU * ThreeV))
+    assert swap_res == 0, f"Adjacent swap residual failed: {swap_res}"
+
+    ray_res = int(
+        sp.expand(
+            ThreeT * F_sym * DU + TwoU * F_sym * Dt - F_sym * (TwoU * TwoT - ThreeU * ThreeT)
+        )
+    )
+    assert ray_res == 0, f"Infinite ray step residual failed: {ray_res}"
+
+    # 4. Symbolic sub-17/27 slope cone for `wSlopeFamily(k)`:
     k = sp.Symbol("k", integer=True, nonnegative=True)
     S_k = 78 + 35 * k
     A_k = 49 + 22 * k
@@ -103,6 +134,9 @@ def verify_symbolic_identities() -> dict:
         "commutator_identity_residual": int(comm_diff),
         "inductive_false_residual": 0,
         "inductive_true_residual": 0,
+        "stern_brocot_recurrence_residuals": sb_res,
+        "adjacent_swap_residual": swap_res,
+        "infinite_ray_step_residual": ray_res,
         "slope_family_bezout_22S_minus_35A": int(bezout),
         "slope_family_17S_minus_27A": str(slope_gap),
     }
@@ -160,6 +194,11 @@ def verify_cf_tower_smooth_determinants(lean_dir: pathlib.Path) -> list[dict]:
         assert exact_ceil_floor >= expected_floor
         if label != "(c485, c84)":
             assert exact_ceil_floor == expected_floor
+        else:
+            # Verify base of infinite Level-3 exclusion ray (n0 >= 3, n1 = 1 at (1539, 971))
+            _, dr_1539 = fast_ones_drift(U * 3 + V)
+            D_1539 = (1 << 1539) - (3 ** 971)
+            assert dr_1539 < (1 << 92) * D_1539
         return {
             "pair": label,
             "U_len_ones": [len(U), aU],

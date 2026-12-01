@@ -14,12 +14,9 @@ to coprime & straddling `Δ(w) = 2` word families:
 1. **`wordC_pos_of_onesTotal_pos` & `straddling_stammerDet_pos`:**
    Whenever `V` has `3^q < 2^p` (`1 ≤ q`) and `Rem` has `2^m < 3^a`, the sign-straddling cross
    terms force `0 < stammerDet V p Rem m` unconditionally without evaluating `wordC`.
-2. **`no_straddling_stammering_collatz_cycle`:**
-   Every rotated straddling stammer `U ++ V^r ++ Rem` with `stammerDet * (15·10^55 S^14 + 1) < 2^S`
-   is excluded unconditionally.
-3. **`no_stammering_collatz_cycle_of_den_gt_detAbs`:**
+2. **`no_stammering_collatz_cycle_of_den_gt_detAbs`:**
    Direct algebraic exclusion whenever `stammerDet ≠ 0` and `(stammerDet).natAbs < 2^S - 3^A`.
-4. **All-`r` (`∀ r ≥ 1`) Unconditional Coprime `Δ = 2` Exclusions:**
+3. **All-`r` (`∀ r ≥ 1`) Unconditional Coprime `Δ = 2` Exclusions:**
    - `coprime_five_three_stammer_no_cycle`: `(11010)^r ++ 110` (`S = 5r + 3, A = 3r + 2`,
      `Nat.Coprime (5r + 3) (3r + 2)`), ruling out `r = 1` directly and all `r ≥ 2` via
      `stammerDet = 48 < 1631 ≤ 2^(5r+3) - 3^(3r+2)`.
@@ -78,34 +75,17 @@ theorem straddling_stammerDet_pos (V : ℕ → Bool) (p : ℕ) (Rem : ℕ → Bo
   unfold stammerDet
   linarith
 
-/-- Rotated straddling stammering exclusion below the Rhin cutoff. -/
--- [Manuscript: Section 3, Proof of Theorem 3.2(2) (thm:sync-closure)]
-theorem no_straddling_stammering_collatz_cycle
-    (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m offset : ℕ)
-    (hS : 1 ≤ r * p + m)
-    (hV_sub : 3 ^ onesTotal p V < 2 ^ p) (hV_one : 1 ≤ onesTotal p V)
-    (hRem_sup : 2 ^ m < 3 ^ onesTotal m Rem)
-    (hcut : (stammerDet V p Rem m).natAbs * (15 * 10 ^ 55 * (r * p + m) ^ 14 + 1) < 2 ^ (r * p + m))
-    (x : ℕ → ℕ) (w : ℕ → Bool)
-    (hx_per : ∀ k, x (k + (r * p + m)) = x k)
-    (hw_match : ∀ k, w (k + offset) = stammerWord V p r Rem k)
-    (hstep : ∀ k, IsCollatzStep (w k) (x k) (x (k + 1)))
-    (hratio : 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem) < 2 ^ (r * p + m)) :
-    False :=
-  no_rotated_stammering_collatz_cycle_of_det_ne_zero V p r Rem m offset hS
-    (straddling_stammerDet_pos V p Rem m hV_sub hV_one hRem_sup).ne'
-    hcut x w hx_per hw_match hstep hratio
-
 /-- **Direct `|stammerDet| < D` Exclusion (Algebraic, Zero Rhin Needed):**
 if `stammerDet ≠ 0` and `(stammerDet).natAbs < 2^S - 3^A`, no `S`-periodic cycle realizes
 `stammerWord V p r Rem`. -/
+-- [Manuscript: Section 3, Proof of Theorem 3.2(3) (thm:sync-closure)]
 theorem no_stammering_collatz_cycle_of_den_gt_detAbs
     (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
     (hS : 1 ≤ r * p + m) (hdet_ne : stammerDet V p Rem m ≠ 0)
     (hgt : (stammerDet V p Rem m).natAbs <
       2 ^ (r * p + m) - 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem))
     (x : ℕ → ℕ) (hx_per : ∀ k, x (k + (r * p + m)) = x k)
-    (hstep : ∀ k, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1)))
+    (hstep : ∀ k < r * p + m, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1)))
     (hratio : 3 ^ onesTotal (r * p + m) (stammerWord V p r Rem) < 2 ^ (r * p + m)) :
     False := by
   have hle := stammer_cycle_den_le_detAbs V p r Rem m hS x hx_per hstep hratio hdet_ne
@@ -163,13 +143,13 @@ private theorem five_three_ratio_and_gap_gt_48 :
 
 private theorem dvd_wordC_of_stammer_cycle (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
     (x : ℕ → ℕ) (hx_per : ∀ k, x (k + (r * p + m)) = x k)
-    (hstep : ∀ k, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1))) :
+    (hstep : ∀ k < r * p + m, IsCollatzStep (stammerWord V p r Rem k) (x k) (x (k + 1))) :
     ((2 : ℤ) ^ (r * p + m) - (3 : ℤ) ^ onesTotal (r * p + m) (stammerWord V p r Rem)) ∣
       (wordC (r * p + m) (stammerWord V p r Rem) : ℤ) := by
   set S := r * p + m
   set W := stammerWord V p r Rem
   set A := onesTotal S W
-  have hblk := collatz_block_eq_wordC S W x (fun k _ => hstep k)
+  have hblk := collatz_block_eq_wordC S W x hstep
   have hxS : x S = x 0 := by simpa using hx_per 0
   rw [hxS] at hblk
   refine ⟨(x 0 : ℤ), ?_⟩
@@ -185,13 +165,13 @@ private theorem five_three_r1_not_dvd :
 /-- **All-`r` (`∀ r ≥ 1`) Coprime `Δ(w) = 2` Cycle Exclusion (`(11010)^r ++ 110`):**
 for **every** `r ≥ 1`, `S = 5r + 3` and `A = 3r + 2` are coprime, and no `S`-periodic Collatz
 cycle realizes `stammerWord vFive 5 r remThree`. -/
--- [Manuscript: Section 3, Theorem 3.2(2) (thm:sync-closure)]
+-- [Manuscript: Section 3, Theorem 3.2(3) (thm:sync-closure)]
 theorem coprime_five_three_stammer_no_cycle :
     ∀ r : ℕ, 1 ≤ r →
       Nat.Coprime (5 * r + 3) (3 * r + 2) ∧
       onesTotal (r * 5 + 3) (stammerWord vFive 5 r remThree) = 3 * r + 2 ∧
       ∀ x : ℕ → ℕ, (∀ k, x (k + (r * 5 + 3)) = x k) →
-        (∀ k, IsCollatzStep (stammerWord vFive 5 r remThree k) (x k) (x (k + 1))) →
+        (∀ k < r * 5 + 3, IsCollatzStep (stammerWord vFive 5 r remThree k) (x k) (x (k + 1))) →
         False := by
   intro r hr
   have hones : onesTotal (r * 5 + 3) (stammerWord vFive 5 r remThree) = 3 * r + 2 := by
@@ -287,7 +267,7 @@ theorem coprime_c27_c19_stammer_no_cycle :
       Nat.Coprime (27 * r + 19) (17 * r + 12) ∧
       onesTotal (r * 27 + 19) (stammerWord c27Fn 27 r c19Fn) = 17 * r + 12 ∧
       ∀ x : ℕ → ℕ, (∀ k, x (k + (r * 27 + 19)) = x k) →
-        (∀ k, IsCollatzStep (stammerWord c27Fn 27 r c19Fn k) (x k) (x (k + 1))) →
+        (∀ k < r * 27 + 19, IsCollatzStep (stammerWord c27Fn 27 r c19Fn k) (x k) (x (k + 1))) →
         False := by
   intro r hr
   have hones : onesTotal (r * 27 + 19) (stammerWord c27Fn 27 r c19Fn) = 17 * r + 12 := by
@@ -329,7 +309,6 @@ end CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 
 #print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.wordC_pos_of_onesTotal_pos
 #print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.straddling_stammerDet_pos
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_straddling_stammering_collatz_cycle
 #print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_stammering_collatz_cycle_of_den_gt_detAbs
 #print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle
 #print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle

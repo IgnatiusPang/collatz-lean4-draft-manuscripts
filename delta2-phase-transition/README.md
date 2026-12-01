@@ -2,11 +2,23 @@
 
 This directory contains the draft manuscript, machine-checked Lean 4 formalization modules, and Python/SymPy verification and figure generation suite for the $\Delta(w) = 2$ Collatz cycle phase-transition paper.
 
+## Scope & Principal Machine-Checked Results
+
+This formalization establishes a collection of partial cycle-exclusion and renormalization-barrier results (summarized in `DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy` and supporting barrier theorems; Myhill discrepancy $\Delta(w)$ is verified separately on concrete witness families rather than appearing in `delta_two_phase_transition_dichotomy` itself):
+
+- **Balanced / mechanical words:** No non-trivial periodic positive Collatz trajectory follows a balanced mechanical parity word (`NoChristoffelCycles.no_nontrivial_balanced_cycle`).
+- **Synchronous `{11010, 10110}^N` & universal single-swap closure:** Every non-empty selector fails `cycleDen w ∣ shortcutWordDrift w` (`five_three_subshift_all_selectors_no_integer_cycle`, ruling out periodic natural-number trajectories via `periodic_collatz_trajectory_rot_eq`), and any arbitrary single adjacent swap `(u ++ 10 ++ v, u ++ 01 ++ v)` with $3^Q < 2^P$ closes all non-constant selectors automatically (`adjacent_swap_synchronous_nonconst_no_integer_cycle`), with rational heights trapped inside $[\Drift(B_0)/(2^P-3^Q), \Drift(B_1)/(2^P-3^Q)]$ (`synchronous_subshift_drift_sandwich`).
+- **Quasi-Sturmian stammers:** For every $r \ge 1$, no $(5r + 3)$-periodic natural-number trajectory follows `(11010)^r ++ 110` on steps $0 \le k < 5r + 3$ (`coprime_five_three_stammer_no_cycle`, and similarly `(c27)^r ++ c19`).
+- **Continued-fraction cone `{c27, c19}^*` infinite exclusion rays:** Every selector along the infinite rays $(n_0 \ge 1, n_1 = 2)$, $(n_0 \ge 2, n_1 = 5)$, and $(n_0 \ge 6, n_1 = 17)$ fails `cycleDen w ∣ shortcutWordDrift w` and admits no periodic natural-number trajectory (`async_sorted_below_floor_infinite_ray_no_integer_cycle`, `cf_tower_infinite_rays_no_integer_cycle`).
+- **Continued-fraction cone `{c485, c84}^*` floor & infinite exclusion ray:** Universal concatenation recurrences (`listStammerDet_sternBrocot_recurrences`) prove exact $\{2,3\}$-smooth closed forms across all levels of the lower and upper Stern–Brocot Christoffel trees (`lowerSternBrocotPair_stammerDet`, `upperSternBrocotPair_stammerDet`); every non-empty word $w \in \{c_{485}, c_{84}\}^*$ with $3^A < 2^S$ satisfies $x_j \ge 2^{92}$ (`c485_c84_async_floor_gt_two_pow_71`), and every selector on the infinite ray $(n_0 \ge 3, n_1 = 1)$ starting at $(1539, 971)$ fails `cycleDen w ∣ shortcutWordDrift w` (`cf_tower_infinite_rays_no_integer_cycle`).
+- **Sub-`17/27` slope-cone separation:** No word with $27|w|_1 < 17|w|$ has a cyclic rotation in `{c27, c19}^* \cup {c485, c84}^*` (`no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27`), with the infinite coprime $\Delta(w) = 2$ witness family $w_{\mathrm{Slope}}(k)$ and same-$(S, A)$ phase-split evaders proved in `CollatzSynthesis`.
+
 ## Directory Layout
 
-- [`lean4/`](lean4/) — Verified Lean 4 (`v4.36.0`) modules extracted from `collatz-lean4-verified` (`CollatzAnalytic` positive theorems + `CollatzSynthesis` formal barriers `B-64`, `B-66`, `B-67`, `B-68`), accompanied by [`lean4/MANIFEST.md`](lean4/MANIFEST.md).
+- [`lean4/`](lean4/) — Lean 4 (`v4.36.0`) modules extracted from `collatz-lean4-verified` (`CollatzAnalytic` positive theorems + `CollatzSynthesis` formal barriers `B-67`, `B-68`), accompanied by [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/CROSSREF.md`](lean4/CROSSREF.md), and [`lean4/ManuscriptVerification.lean`](lean4/ManuscriptVerification.lean).
 - [`manuscript/`](manuscript/) — Publication-grade LaTeX manuscript (`main.tex`, `references.bib`, `Makefile`, `main.pdf`, and `figures/`).
 - [`simulations/`](simulations/) — Exact Python & SymPy symbolic verification (`delta2_sympy_verification.py`), loop-free phase-transition laboratory (`delta_two_phase_transition_lab.py`), 300 DPI figure generator (`generate_delta2_figures.py`), and bidirectional manuscript-to-Lean claim auditor (`verify_manuscript_claims.py`).
+- [`../PRE_ADVERTISEMENT_CHECKLIST.md`](../PRE_ADVERTISEMENT_CHECKLIST.md) — Pre-release verification gates required before public announcement.
 
 ## Quick Reproduction
 
@@ -22,9 +34,12 @@ python3 simulations/generate_delta2_figures.py
 make -C manuscript
 python3 simulations/verify_manuscript_claims.py
 
-# 4. Verify Lean 4 kernel compilation & #print axioms footprint across all 43 declarations
+# 4. Verify Lean 4 kernel compilation & #print axioms footprint across all 47 declarations
 python3 simulations/verify_lean4_kernel.py           # fast audit of lean4/AXIOM_AUDIT_LOG.txt
-python3 simulations/verify_lean4_kernel.py --rebuild # full fresh kernel recompilation (~117s)
+python3 simulations/verify_lean4_kernel.py --rebuild # recompiles all 15 paper modules (~60s)
+
+# Clean build from scratch (builds defaultTargets = ["ManuscriptVerification"], ~81s):
+cd lean4 && lake exe cache get && lake build
 ```
 
 <!-- APAF Bioinformatics | README.md | Approved | 2026-12-01 -->

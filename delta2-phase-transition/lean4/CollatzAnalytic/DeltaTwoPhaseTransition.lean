@@ -124,6 +124,91 @@ theorem async_sorted_below_floor_all_selectors_no_integer_cycle
     simpa [rotC, rotateWordLeft] using hpe
   exact hno_div ⟨x 0, hpe'.symm⟩
 
+/-- **Infinite Asynchronous Exclusion Ray Closure:**
+if in addition to the sorted sub-floor hypothesis at `(n₀, n₁)` we have
+`shortcutWordDrift U ≤ F * (2 ^ U.length - 3 ^ shortcutOnes U)`, then appending arbitrary extra
+`U` blocks preserves both `3^A' < 2^S'` and `drift (U^{n₀'} ++ V^{n₁}) < F * (2^S' - 3^A')` for
+**every** `n₀' ≥ n₀`, ruling out all `binom(n₀' + n₁, n₁)` asynchronous words along the entire
+infinite ray `n₀' ≥ n₀`. -/
+-- [Manuscript: Section 4, Theorem 4.1(4) (thm:async-floor)]
+theorem async_sorted_below_floor_infinite_ray_no_integer_cycle
+    (U V : List Bool) (a b F n₀ n₁ : ℕ)
+    (hU_len : 1 ≤ U.length) (hV_len : 1 ≤ V.length)
+    (hU_ones : 1 ≤ shortcutOnes U) (hV_ones : 1 ≤ shortcutOnes V)
+    (hU_sub : 3 ^ shortcutOnes U < 2 ^ U.length)
+    (hdet : listStammerDet U V = (2 : ℤ) ^ a * (3 : ℤ) ^ b)
+    (hnd_U : ¬ ((2 ^ U.length - 3 ^ shortcutOnes U) ∣ shortcutWordDrift U))
+    (hF_pos : 1 ≤ F)
+    (hF : (F - 1) * (2 ^ U.length - 3 ^ shortcutOnes U) + shortcutWordDrift U < 2 ^ a * 3 ^ b)
+    (hU_le_F : shortcutWordDrift U ≤ F * (2 ^ U.length - 3 ^ shortcutOnes U))
+    (hpos_cnt : 1 ≤ n₀ + n₁)
+    (hratio_sa : 3 ^ (shortcutOnes U * n₀ + shortcutOnes V * n₁) <
+      2 ^ (U.length * n₀ + V.length * n₁))
+    (hsorted_lt : shortcutWordDrift (asyncBlocksWord U V
+        (List.replicate n₀ false ++ List.replicate n₁ true)) <
+      F * (2 ^ (U.length * n₀ + V.length * n₁) -
+        3 ^ (shortcutOnes U * n₀ + shortcutOnes V * n₁))) :
+    ∀ n₀' : ℕ, n₀ ≤ n₀' →
+      ∀ s : List Bool, s.count false = n₀' → s.count true = n₁ →
+        let w := asyncBlocksWord U V s
+        ¬ (cycleDen w ∣ shortcutWordDrift w) ∧
+        (∀ x : ℕ → ℕ, (∀ k, x (k + w.length) = x k) →
+          (∀ k, IsCollatzStep (wordAt w (k % w.length)) (x k) (x (k + 1))) →
+          False) := by
+  intro n₀' hn₀' s hc0 hc1
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn₀'
+  have hstep : ∀ k : ℕ,
+      3 ^ (shortcutOnes U * (n₀ + k) + shortcutOnes V * n₁) <
+        2 ^ (U.length * (n₀ + k) + V.length * n₁) ∧
+      shortcutWordDrift (asyncBlocksWord U V
+          (List.replicate (n₀ + k) false ++ List.replicate n₁ true)) <
+        F * (2 ^ (U.length * (n₀ + k) + V.length * n₁) -
+          3 ^ (shortcutOnes U * (n₀ + k) + shortcutOnes V * n₁)) := by
+    intro m
+    induction m with
+    | zero => simpa using ⟨hratio_sa, hsorted_lt⟩
+    | succ m ih =>
+      rcases ih with ⟨hr_m, hd_m⟩
+      set AU := shortcutOnes U
+      set SU := U.length
+      set Am := AU * (n₀ + m) + shortcutOnes V * n₁
+      set Sm := SU * (n₀ + m) + V.length * n₁
+      have hr_next : 3 ^ (AU * (n₀ + (m + 1)) + shortcutOnes V * n₁) <
+          2 ^ (SU * (n₀ + (m + 1)) + V.length * n₁) := by
+        have hmul := Nat.mul_lt_mul'' hU_sub hr_m
+        rw [← pow_add, ← pow_add] at hmul
+        rw [show AU * (n₀ + (m + 1)) + shortcutOnes V * n₁ = AU + Am by ring,
+          show SU * (n₀ + (m + 1)) + V.length * n₁ = SU + Sm by ring]
+        exact hmul
+      refine ⟨hr_next, ?_⟩
+      have hrep : asyncBlocksWord U V (List.replicate (n₀ + (m + 1)) false ++ List.replicate n₁ true) =
+          U ++ asyncBlocksWord U V (List.replicate (n₀ + m) false ++ List.replicate n₁ true) := by
+        rw [show n₀ + (m + 1) = (n₀ + m) + 1 by ring, List.replicate_succ, List.cons_append]
+        rfl
+      have hones_m : shortcutOnes (asyncBlocksWord U V
+          (List.replicate (n₀ + m) false ++ List.replicate n₁ true)) = Am := by
+        rw [asyncBlocksWord_shortcutOnes]
+        simp [Am, AU, List.count_append, List.count_replicate]
+      rw [hrep, shortcutWordDrift_append, hones_m]
+      zify [hU_sub.le, hr_m.le, hr_next.le] at hU_le_F hd_m ⊢
+      rw [show AU * (n₀ + (m + 1)) + shortcutOnes V * n₁ = AU + Am by ring,
+        show SU * (n₀ + (m + 1)) + V.length * n₁ = SU + Sm by ring,
+        pow_add (3 : ℤ) AU Am, pow_add (2 : ℤ) SU Sm]
+      have hmul1 : (3 : ℤ) ^ Am * (shortcutWordDrift U : ℤ) ≤
+          (3 : ℤ) ^ Am * ((F : ℤ) * ((2 : ℤ) ^ SU - (3 : ℤ) ^ AU)) :=
+        mul_le_mul_of_nonneg_left hU_le_F (by positivity)
+      have hmul2 : (2 : ℤ) ^ SU * (shortcutWordDrift (asyncBlocksWord U V
+          (List.replicate (n₀ + m) false ++ List.replicate n₁ true)) : ℤ) <
+          (2 : ℤ) ^ SU * ((F : ℤ) * ((2 : ℤ) ^ Sm - (3 : ℤ) ^ Am)) :=
+        mul_lt_mul_of_pos_left hd_m (by positivity)
+      have h_alg : (3 : ℤ) ^ Am * ((F : ℤ) * ((2 : ℤ) ^ SU - (3 : ℤ) ^ AU)) +
+          (2 : ℤ) ^ SU * ((F : ℤ) * ((2 : ℤ) ^ Sm - (3 : ℤ) ^ Am)) =
+          (F : ℤ) * ((2 : ℤ) ^ SU * (2 : ℤ) ^ Sm - (3 : ℤ) ^ AU * (3 : ℤ) ^ Am) := by ring
+      linarith
+  exact async_sorted_below_floor_all_selectors_no_integer_cycle U V a b F (n₀ + k) n₁
+    hU_len hV_len hU_ones hV_ones hU_sub hdet hnd_U hF_pos hF (by omega)
+    (hstep k).1 (hstep k).2 s hc0 hc1
+
 /-! ## 2. Exact `{c27List, c19List}^*` Closures at `(65, 41)` & `(149, 94)` -/
 
 private theorem c27_c19_floor_6666924_strict :
@@ -244,6 +329,164 @@ theorem c27_c19_149_94_all_selectors_no_integer_cycle :
   · simpa [hS] using hx_per
   · simpa [hS] using hstep
 
+private theorem c27_drift_le_floor :
+    shortcutWordDrift c27List ≤ 6666924 * (2 ^ 27 - 3 ^ 17) := by
+  set_option exponentiation.threshold 256 in decide
+
+private theorem c485_drift_le_floor :
+    (fastOnesDrift c485List).2 ≤ 2 ^ 92 * (2 ^ 485 - 3 ^ 306) := by
+  set_option maxRecDepth 8192 in
+  set_option exponentiation.threshold 1024 in decide
+
+private theorem c485_3_c84_sorted_fast_lt :
+    (fastOnesDrift (asyncBlocksWord c485List c84List
+      (List.replicate 3 false ++ List.replicate 1 true))).2 <
+      2 ^ 92 * (2 ^ 1539 - 3 ^ 971) := by
+  set_option maxRecDepth 16384 in
+  set_option exponentiation.threshold 2048 in decide
+
+/-- **Infinite Asynchronous Exclusion Rays on `{c27, c19}^*` and `{c485, c84}^*`:**
+1. On `{c27List, c19List}^*`, all selectors with block counts `(n₀, 2)` (`n₀ ≥ 1`), `(n₀, 5)`
+   (`n₀ ≥ 2`), and `(n₀, 17)` (`n₀ ≥ 6`) fail `D ∣ drift` and admit no periodic trajectory.
+2. On `{c485List, c84List}^*`, starting at the coprime witness `(1539, 971)` (`n₀ = 3, n₁ = 1`),
+   all selectors along the entire infinite ray `(n₀, 1)` (`n₀ ≥ 3`) fail `D ∣ drift` and admit no
+   periodic trajectory. -/
+-- [Manuscript: Section 4, Infinite Ray Closures (thm:async-floor)]
+theorem cf_tower_infinite_rays_no_integer_cycle :
+    (∀ n₀ n₁ : ℕ,
+      ((1 ≤ n₀ ∧ n₁ = 2) ∨ (2 ≤ n₀ ∧ n₁ = 5) ∨ (6 ≤ n₀ ∧ n₁ = 17)) →
+      ∀ s : List Bool, s.count false = n₀ → s.count true = n₁ →
+        let w := asyncBlocksWord c27List c19List s
+        ¬ (cycleDen w ∣ shortcutWordDrift w) ∧
+        (∀ x : ℕ → ℕ, (∀ k, x (k + w.length) = x k) →
+          (∀ k, IsCollatzStep (wordAt w (k % w.length)) (x k) (x (k + 1))) →
+          False)) ∧
+    (∀ n₀ : ℕ, 3 ≤ n₀ →
+      ∀ s : List Bool, s.count false = n₀ → s.count true = 1 →
+        let w := asyncBlocksWord c485List c84List s
+        ¬ (cycleDen w ∣ shortcutWordDrift w) ∧
+        (∀ x : ℕ → ℕ, (∀ k, x (k + w.length) = x k) →
+          (∀ k, IsCollatzStep (wordAt w (k % w.length)) (x k) (x (k + 1))) →
+          False)) := by
+  have hs := c27_c19_list_specs
+  refine ⟨?_, ?_⟩
+  · intro n₀ n₁ hcases s hc0 hc1
+    have hU_le : shortcutWordDrift c27List ≤ 6666924 * (2 ^ c27List.length - 3 ^ shortcutOnes c27List) := by
+      rw [hs.1, hs.2.1]; exact c27_drift_le_floor
+    rcases hcases with ⟨hn, rfl⟩ | ⟨hn, rfl⟩ | ⟨hn, rfl⟩
+    · have hsort : shortcutWordDrift (asyncBlocksWord c27List c19List
+          (List.replicate 1 false ++ List.replicate 2 true)) <
+          6666924 * (2 ^ (c27List.length * 1 + c19List.length * 2) -
+            3 ^ (shortcutOnes c27List * 1 + shortcutOnes c19List * 2)) := by
+        have hfast := fastOnesDrift_eq (asyncBlocksWord c27List c19List
+          (List.replicate 1 false ++ List.replicate 2 true))
+        have hlt := c27_c19_sorted_65_lt
+        rw [hfast] at hlt
+        rw [hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1]
+        rw [show 27 * 1 + 19 * 2 = 65 by norm_num, show 17 * 1 + 12 * 2 = 41 by norm_num]
+        exact hlt
+      exact async_sorted_below_floor_infinite_ray_no_integer_cycle
+        c27List c19List 18 17 6666924 1 2
+        (by rw [hs.1]; decide) (by rw [hs.2.2.1]; decide)
+        (by rw [hs.2.1]; decide) (by rw [hs.2.2.2.1]; decide)
+        (by rw [hs.1, hs.2.1]; exact hs.2.2.2.2.1)
+        hs.2.2.2.2.2.1
+        (by rw [hs.1, hs.2.1]; exact hs.2.2.2.2.2.2.1)
+        (by decide)
+        (by rw [hs.1, hs.2.1]; exact c27_c19_floor_6666924_strict)
+        hU_le (by decide)
+        (by rw [hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1]; set_option exponentiation.threshold 512 in decide)
+        hsort n₀ hn s hc0 hc1
+    · have hsort : shortcutWordDrift (asyncBlocksWord c27List c19List
+          (List.replicate 2 false ++ List.replicate 5 true)) <
+          6666924 * (2 ^ (c27List.length * 2 + c19List.length * 5) -
+            3 ^ (shortcutOnes c27List * 2 + shortcutOnes c19List * 5)) := by
+        have hfast := fastOnesDrift_eq (asyncBlocksWord c27List c19List
+          (List.replicate 2 false ++ List.replicate 5 true))
+        have hlt := c27_c19_sorted_149_lt
+        rw [hfast] at hlt
+        rw [hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1]
+        rw [show 27 * 2 + 19 * 5 = 149 by norm_num, show 17 * 2 + 12 * 5 = 94 by norm_num]
+        exact hlt
+      exact async_sorted_below_floor_infinite_ray_no_integer_cycle
+        c27List c19List 18 17 6666924 2 5
+        (by rw [hs.1]; decide) (by rw [hs.2.2.1]; decide)
+        (by rw [hs.2.1]; decide) (by rw [hs.2.2.2.1]; decide)
+        (by rw [hs.1, hs.2.1]; exact hs.2.2.2.2.1)
+        hs.2.2.2.2.2.1
+        (by rw [hs.1, hs.2.1]; exact hs.2.2.2.2.2.2.1)
+        (by decide)
+        (by rw [hs.1, hs.2.1]; exact c27_c19_floor_6666924_strict)
+        hU_le (by decide)
+        (by rw [hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1]; set_option exponentiation.threshold 512 in decide)
+        hsort n₀ hn s hc0 hc1
+    · have hsort : shortcutWordDrift (asyncBlocksWord c27List c19List
+          (List.replicate 6 false ++ List.replicate 17 true)) <
+          6666924 * (2 ^ (c27List.length * 6 + c19List.length * 17) -
+            3 ^ (shortcutOnes c27List * 6 + shortcutOnes c19List * 17)) := by
+        have hfast := fastOnesDrift_eq (asyncBlocksWord c27List c19List
+          (List.replicate 6 false ++ List.replicate 17 true))
+        have hlt := c27_c19_sorted_485_lt
+        rw [hfast] at hlt
+        rw [hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1]
+        rw [show 27 * 6 + 19 * 17 = 485 by norm_num, show 17 * 6 + 12 * 17 = 306 by norm_num]
+        exact hlt
+      exact async_sorted_below_floor_infinite_ray_no_integer_cycle
+        c27List c19List 18 17 6666924 6 17
+        (by rw [hs.1]; decide) (by rw [hs.2.2.1]; decide)
+        (by rw [hs.2.1]; decide) (by rw [hs.2.2.2.1]; decide)
+        (by rw [hs.1, hs.2.1]; exact hs.2.2.2.2.1)
+        hs.2.2.2.2.2.1
+        (by rw [hs.1, hs.2.1]; exact hs.2.2.2.2.2.2.1)
+        (by decide)
+        (by rw [hs.1, hs.2.1]; exact c27_c19_floor_6666924_strict)
+        hU_le (by decide)
+        (by rw [hs.1, hs.2.1, hs.2.2.1, hs.2.2.2.1]; set_option exponentiation.threshold 1024 in decide)
+        hsort n₀ hn s hc0 hc1
+  · intro n₀ hn₀ s hc0 hc1
+    have hsp := c485_c84_fast_specs
+    have h485_ones : shortcutOnes c485List = 306 := (fastOnesDrift_fst c485List).symm.trans hsp.2.1
+    have h84_ones : shortcutOnes c84List = 53 := (fastOnesDrift_fst c84List).symm.trans hsp.2.2.2.1
+    have h485_dr : (fastOnesDrift c485List).2 = shortcutWordDrift c485List :=
+      fastOnesDrift_snd c485List
+    have hdet : listStammerDet c485List c84List = (2 : ℤ) ^ 83 * (3 : ℤ) ^ 306 :=
+      c485_c84_async_floor_gt_two_pow_71.1
+    have hnd_U : ¬ ((2 ^ c485List.length - 3 ^ shortcutOnes c485List) ∣ shortcutWordDrift c485List) := by
+      rw [hsp.1, h485_ones, ← h485_dr]
+      exact hsp.2.2.2.2.2.2.2.1
+    have hF_strict : (2 ^ 92 - 1) * (2 ^ c485List.length - 3 ^ shortcutOnes c485List) +
+        shortcutWordDrift c485List < 2 ^ 83 * 3 ^ 306 := by
+      rw [hsp.1, h485_ones, ← h485_dr]
+      have hD_pos : 0 < 2 ^ 485 - 3 ^ 306 := Nat.sub_pos_of_lt hsp.2.2.2.2.1
+      have hle92 := hsp.2.2.2.2.2.2.2.2
+      have hsub : (2 ^ 92 - 1) * (2 ^ 485 - 3 ^ 306) + (2 ^ 485 - 3 ^ 306) =
+          2 ^ 92 * (2 ^ 485 - 3 ^ 306) := by
+        have h1 : (2 ^ 92 - 1) + 1 = 2 ^ 92 := by decide
+        calc (2 ^ 92 - 1) * (2 ^ 485 - 3 ^ 306) + (2 ^ 485 - 3 ^ 306)
+            = ((2 ^ 92 - 1) + 1) * (2 ^ 485 - 3 ^ 306) := by ring
+          _ = 2 ^ 92 * (2 ^ 485 - 3 ^ 306) := by rw [h1]
+      omega
+    have hU_le_F : shortcutWordDrift c485List ≤ 2 ^ 92 * (2 ^ c485List.length - 3 ^ shortcutOnes c485List) := by
+      rw [hsp.1, h485_ones, ← h485_dr]
+      exact c485_drift_le_floor
+    have hsort : shortcutWordDrift (asyncBlocksWord c485List c84List
+        (List.replicate 3 false ++ List.replicate 1 true)) <
+        2 ^ 92 * (2 ^ (c485List.length * 3 + c84List.length * 1) -
+          3 ^ (shortcutOnes c485List * 3 + shortcutOnes c84List * 1)) := by
+      have hlt := c485_3_c84_sorted_fast_lt
+      rw [fastOnesDrift_snd] at hlt
+      rw [hsp.1, h485_ones, hsp.2.2.1, h84_ones]
+      rw [show 485 * 3 + 84 * 1 = 1539 by norm_num, show 306 * 3 + 53 * 1 = 971 by norm_num]
+      exact hlt
+    exact async_sorted_below_floor_infinite_ray_no_integer_cycle
+      c485List c84List 83 306 (2 ^ 92) 3 1
+      (by rw [hsp.1]; decide) (by rw [hsp.2.2.1]; decide)
+      (by rw [h485_ones]; decide) (by rw [h84_ones]; decide)
+      (by rw [hsp.1, h485_ones]; exact hsp.2.2.2.2.1)
+      hdet hnd_U (by decide) hF_strict hU_le_F (by decide)
+      (by rw [hsp.1, h485_ones, hsp.2.2.1, h84_ones]; set_option exponentiation.threshold 2048 in decide)
+      hsort n₀ hn₀ s hc0 hc1
+
 /-! ## 3. Universal Slope-Cone Obstruction to CF-Tower Parsing -/
 
 private theorem rotateWordLeft_nil' : ∀ r : ℕ, rotateWordLeft r [] = []
@@ -308,7 +551,7 @@ private theorem c485_c84_slope_specs :
 /-- **Exact `17/27` CF-Tower Slope-Cone Exclusion:**
 neither `{c27List, c19List}^*` nor `{c485List, c84List}^*` can parse any cyclic shift of any word
 `w` with `27 * shortcutOnes w < 17 * w.length`. -/
--- [Manuscript: Section 5, Theorem 5.1(2) (thm:async-barriers)]
+-- [Manuscript: Section 5, Theorem 5.1(1) (thm:async-barriers)]
 theorem no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27 (w : List Bool)
     (hsub : 27 * shortcutOnes w < 17 * w.length) :
     (∀ r : ℕ, ∀ s' : List Bool, rotateWordLeft r w ≠ asyncBlocksWord c27List c19List s') ∧
@@ -346,18 +589,19 @@ theorem cf_tower_critical_floor_summary :
     c485_c84_async_floor_gt_two_pow_71.1, fun s hs hr j xj hxj =>
       (c485_c84_async_floor_gt_two_pow_71.2.1 s hs hr j xj hxj).1⟩
 
-/-- **4-Phase Master Dichotomy Theorem (`delta_two_phase_transition_dichotomy`):**
-1. **Phase I ($\Delta = 1$):** Every non-trivial balanced / Christoffel parity word has no positive
-   integer Collatz cycle (`no_nontrivial_balanced_cycle`).
-2. **Phase II ($\Delta = 2$, Synchronous `{11010, 10110}^*`):** All $2^N$ selectors `s ≠ []` (positive
-   topological entropy `1/5`) fail `cycleDen ∣ drift`, and every coprime `(11010)^r ++ 110` stammer
-   (`r ≥ 1`) has no integer cycle.
-3. **Phase III ($\Delta = 2$, Asynchronous `{c27, c19}^*` & `{c485, c84}^*`):** All selectors at
-   `(65, 41)`, `(149, 94)`, and `(485, 306)` in `{c27List, c19List}^*` fail `D ∣ drift` and admit no
-   periodic integer cycle, and every block boundary in `{c485List, c84List}^*` satisfies `x_j ≥ 2^92`.
-4. **Phase IV (CF-Tower Slope-Cone Boundary):** Every word with `27 * shortcutOnes w < 17 * w.length`
-   lies strictly outside every cyclic rotation of `{c27List, c19List}^*` and `{c485List, c84List}^*`. -/
--- [Manuscript: Section 5, Theorem 5.2 (thm:master-dichotomy)]
+/-- **Summary of Four Machine-Checked Exclusion and Separation Regimes (`delta_two_phase_transition_dichotomy`):**
+1. **Balanced / Mechanical Words ($\Delta \le 1$):** Every non-trivial balanced mechanical parity word has no
+   positive periodic Collatz trajectory (`no_nontrivial_balanced_cycle`).
+2. **Synchronous `{11010, 10110}^N` & Coprime `(11010)^r ++ 110` Stammers:** All non-empty selectors `s ≠ []`
+   fail `cycleDen ∣ drift`, and every `(11010)^r ++ 110` stammer (`r ≥ 1`) admits no `(5r + 3)`-periodic
+   natural-number trajectory following the word on `0 ≤ k < 5r + 3`.
+3. **Asynchronous `{c27, c19}^*` & `{c485, c84}^*` Cones:** All selectors at `(65, 41)`, `(149, 94)`, and
+   `(485, 306)` in `{c27List, c19List}^*` fail `D ∣ drift`, and every natural-number solution `x_j` of the
+   block-boundary cycle equation `cycleDen w * x_j = rotC w (asyncBlockOffset ...)` in `{c485List, c84List}^*`
+   with `3^A < 2^S` satisfies `2^92 ≤ x_j`.
+4. **Slope-Cone Separation (`< 17/27`):** Every word with `27 * shortcutOnes w < 17 * w.length` is disjoint
+   under all cyclic rotations from `{c27List, c19List}^*` and `{c485List, c84List}^*`. -/
+-- [Manuscript: Section 5, Overview Table (tab:regime-overview)]
 theorem delta_two_phase_transition_dichotomy :
     (∀ (A S : ℕ), 1 ≤ A → A ≤ S → ¬ (A / Nat.gcd A S = 1 ∧ S / Nat.gcd A S = 2) →
       ∀ x : ℕ → ℕ, (∀ k, 1 ≤ x k) → (∀ k, x (k + S) = x k) →
@@ -369,7 +613,7 @@ theorem delta_two_phase_transition_dichotomy :
           shortcutWordDrift (genBlocksWord block5Base block5Slip s))) ∧
       (∀ r : ℕ, 1 ≤ r →
         ∀ x : ℕ → ℕ, (∀ k, x (k + (r * 5 + 3)) = x k) →
-        (∀ k, IsCollatzStep (stammerWord vFive 5 r remThree k) (x k) (x (k + 1))) → False)) ∧
+        (∀ k < r * 5 + 3, IsCollatzStep (stammerWord vFive 5 r remThree k) (x k) (x (k + 1))) → False)) ∧
     ((∀ s : List Bool,
         (asyncBlocksWord c27List c19List s).length = 65 →
         shortcutOnes (asyncBlocksWord c27List c19List s) = 41 →
@@ -428,8 +672,10 @@ example :
 end CollatzAnalytic.DeltaTwoPhaseTransition
 
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_infinite_ray_no_integer_cycle
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_149_94_all_selectors_no_integer_cycle
+#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.cf_tower_infinite_rays_no_integer_cycle
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.asyncBlocksWord_slope_lower_bound
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.no_cf_parsing_of_subcritical_slope
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27

@@ -46,9 +46,11 @@ def audit_manuscript(base_dir: pathlib.Path, module_decls: dict[str, set[str]]) 
     tex_path = base_dir / "manuscript" / "main.tex"
     tex = tex_path.read_text()
 
-    # Skip macro definition line `\newcommand{\leanref}...`
+    # Skip macro definition lines (`\newcommand{\leanref}...`, `\newcommand{\simref}...`)
     body = "\n".join(
-        line for line in tex.splitlines() if not line.strip().startswith(r"\newcommand{\leanref}")
+        line
+        for line in tex.splitlines()
+        if not line.strip().startswith((r"\newcommand{\leanref}", r"\newcommand{\simref}"))
     )
     refs = re.findall(r"\\leanref\{([A-Za-z0-9_]+)\}\{([A-Za-z0-9_\x27]+)\}", body)
     assert len(refs) >= 15, f"Expected >= 15 \\leanref citations, found {len(refs)}"
@@ -60,6 +62,15 @@ def audit_manuscript(base_dir: pathlib.Path, module_decls: dict[str, set[str]]) 
         elif decl not in module_decls[mod]:
             missing.append(f"Missing declaration `{mod}.{decl}`")
     assert not missing, "Unresolved Lean citations:\n  " + "\n  ".join(missing)
+
+    # Check simulation artifact citations (`\simref{...}`)
+    sim_refs = re.findall(r"\\simref\{([^}]+)\}", body)
+    assert len(set(sim_refs)) >= 6, f"Expected >= 6 unique \\simref citations, found {set(sim_refs)}"
+    missing_sims = [
+        sf for sf in sorted(set(sim_refs))
+        if not (base_dir / "simulations" / sf).exists() or (base_dir / "simulations" / sf).stat().st_size == 0
+    ]
+    assert not missing_sims, f"Missing or empty simulation artifact(s): {missing_sims}"
 
     # Check figures
     figs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", body)
@@ -94,7 +105,8 @@ def audit_manuscript(base_dir: pathlib.Path, module_decls: dict[str, set[str]]) 
 
     print(
         f"MANUSCRIPT_CLAIM_AUDIT_PASSED: {len(set(refs))} unique Lean declarations "
-        f"({len(refs)} total citations), {len(figs)} 300-DPI figures, and PDF verified."
+        f"({len(refs)} total citations), {len(set(sim_refs))} simulation artifacts "
+        f"({len(sim_refs)} total citations), {len(figs)} 300-DPI figures, and PDF verified."
     )
 
 

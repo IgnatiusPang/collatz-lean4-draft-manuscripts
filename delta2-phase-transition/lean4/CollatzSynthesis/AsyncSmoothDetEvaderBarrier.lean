@@ -4,14 +4,14 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.AsyncSmoothDetFloor
-import CollatzSynthesis.PositiveEntropyDeltaTwoBarrier
+import CollatzAnalytic.MyhillPythagoreanSpread
 
 /-!
 # Barrier `B-67`: Sharp Asynchronous Smooth-`det` Sub-Modulus Evader (`s = (0,0,1,0,0,1,0,1,1)`)
 
 Refutes fixed-generator smooth-`det` sub-modulus squeezes once `x_min` clears `(2^a * 3^b - d_U) / D_U`
 (here `x_min ≥ 5` for `(U, V) = (11010, 110)`, `det = 48`), inside the asynchronous unequal-length
-`Δ(w) = 2`, strict-spread `< 4`, coprime `(S, A)` frontier left open by `B-66`:
+`Δ(w) = 2`, strict-spread `< 4`, coprime `(S, A)` frontier:
 
 1. **Sharp Threshold Evader `wEvader37` (`s = [false, false, true, false, false, true, false, true, true]`):**
    - `S = 37`, `A = 23`, `Nat.Coprime 37 23`, `D = 2^37 - 3^23 = 43,295,774,645 > 2^27`;
@@ -32,10 +32,46 @@ open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.MyhillPythagoreanSpread
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
-open CollatzSynthesis.NarrowSpreadSwapBarrier
-open CollatzSynthesis.AperiodicDeltaTwoSpreadBarrier
 
 /-! ## 1. Fast Reflected Pure-Kernel Checkers & Soundness -/
+
+/-- Hamming distance between two Boolean words of equal length. -/
+def hammingDist : List Bool → List Bool → ℕ
+  | [], [] => 0
+  | a :: as, b :: bs => (if a != b then 1 else 0) + hammingDist as bs
+  | _, _ => 0
+
+/-- Computable Boolean check for existence of a Myhill dissonance witness `= d`. -/
+def checkExistsMyhillDeltaEq (w : List Bool) (d : ℕ) : Bool :=
+  (List.range w.length).any fun k =>
+    (List.range w.length).any fun r₁ =>
+      (List.range w.length).any fun r₂ =>
+        decide (spanWeight (bitAt w) k r₁ = spanWeight (bitAt w) k r₂ + d)
+
+theorem checkExistsMyhillDeltaEq_sound {w : List Bool} {d : ℕ}
+    (hc : checkExistsMyhillDeltaEq w d = true) :
+    ∃ k r₁ r₂, k < w.length ∧ r₁ < w.length ∧ r₂ < w.length ∧
+      spanWeight (bitAt w) k r₁ = spanWeight (bitAt w) k r₂ + d := by
+  unfold checkExistsMyhillDeltaEq at hc
+  simp only [List.any_eq_true, List.mem_range, decide_eq_true_eq] at hc
+  rcases hc with ⟨k, hk, r₁, hr₁, r₂, hr₂, heq⟩
+  exact ⟨k, r₁, r₂, hk, hr₁, hr₂, heq⟩
+
+/-- Computable Boolean check that every non-trivial rotation differs by at least `lb` bits. -/
+def checkMinRotHammingGe (w : List Bool) (lb : ℕ) : Bool :=
+  (List.range w.length).all fun r =>
+    if r = 0 then true else decide (lb ≤ hammingDist w (rotateWordLeft r w))
+
+theorem checkMinRotHammingGe_sound {w : List Bool} {lb : ℕ}
+    (hc : checkMinRotHammingGe w lb = true) :
+    ∀ r, 1 ≤ r → r < w.length → lb ≤ hammingDist w (rotateWordLeft r w) := by
+  intro r hr1 hr
+  unfold checkMinRotHammingGe at hc
+  simp only [List.all_eq_true, List.mem_range] at hc
+  have hspec := hc r hr
+  have hne : r ≠ 0 := by omega
+  simp only [hne, ↓reduceIte, decide_eq_true_eq] at hspec
+  exact hspec
 
 private theorem foldl_max_ge_init (ls : List ℕ) (acc : ℕ) : acc ≤ ls.foldl max acc := by
   induction ls generalizing acc with
@@ -320,7 +356,7 @@ once `x_min` exceeds `(2^a * 3^b - d_U) / D_U`:
 2. `wEvader65` (`S = 65, A = 41, gcd = 1, D > 2^27`) simultaneously defeats BOTH `U` (`Q_U / D > 1`)
    and `V` (`|Q_V| / D > 1`) smooth-`det` sub-modulus squeezes across all `17` block rotations while
    maintaining `Δ = 2`, spread `< 4`, `NoCyclicTripleRun`, `min_self_hamming ≥ 8`, and `D ∤ drift`. -/
--- [Manuscript: Section 5, Table 2 B-67 (tab:barriers)]
+-- [Manuscript: Section 5, Table 2 (tab:barriers)]
 theorem async_smooth_det_submodulus_evader_barrier :
     (wEvader37.length = 37 ∧ shortcutOnes wEvader37 = 23 ∧ Nat.Coprime 37 23 ∧
       2 ^ 27 < cycleDen wEvader37 ∧
