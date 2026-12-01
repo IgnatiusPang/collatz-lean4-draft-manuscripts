@@ -272,17 +272,56 @@ def verify_same_sa_split(lean_dir: pathlib.Path) -> list[dict]:
     return list(map(eval_case, cases))
 
 
+def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
+    """Verify Route 2 (sub-17/27 x_min <= 146) and Route 1 (Baker-Rhin x Stern-Brocot tower)."""
+    # Route 2 exact threshold & Syracuse convergence check up to 146
+    assert (3 * 147 + 1) ** 17 < (1 << 27) * (147 ** 17)
+    assert (3 * 146 + 1) ** 17 >= (1 << 27) * (146 ** 17)
+
+    def syracuse_steps_to_one(n: int) -> int:
+        steps = 0
+        while n != 1:
+            n = (3 * n + 1) // 2 if (n % 2 == 1) else (n // 2)
+            steps += 1
+        return steps
+
+    steps_map = list(map(syracuse_steps_to_one, range(1, 147)))
+    max_steps_146 = max(steps_map)
+    assert max_steps_146 <= 77
+
+    # Route 1 exact Baker-Rhin constant & Level-4 (c485, c1054) Stern-Brocot tower witness
+    assert 30 * (10 ** 55) + 18 < (1 << 189)
+    c485 = extract_lean_bool_list(lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean", "c485List")
+    c84 = extract_lean_bool_list(lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean", "c84List")
+    c1054 = tuple(int(((k + 1) * 665) // 1054 != (k * 665) // 1054) for k in range(1054))
+    assert c485 + c485 + c84 == c1054
+    assert (1 << 1054) < (3 ** 665) <= (1 << 1055)
+    assert (1 << 189) * ((1 << 57) ** 15) == (1 << 1044) <= (1 << 1053)
+
+    return {
+        "route2_xmin_bound_sub_17_27": 146,
+        "route2_max_syracuse_steps_1_to_146": max_steps_146,
+        "route1_baker_rhin_poly_coeff": "5e55 * S^15",
+        "route1_tower_exponent_cap": 189,
+        "route1_level4_pair": [[485, 306], [1054, 665]],
+        "route1_level4_det_exp2": 1053,
+        "route1_level4_excluded_max_S": "2^57",
+    }
+
+
 def main() -> None:
     base_dir = pathlib.Path(__file__).resolve().parent.parent
     lean_dir = base_dir / "lean4"
     sym_res = verify_symbolic_identities()
     tower_res = verify_cf_tower_smooth_determinants(lean_dir)
     split_res = verify_same_sa_split(lean_dir)
+    dioph_res = verify_diophantine_routes(lean_dir)
 
     summary = {
         "symbolic_identities": sym_res,
         "cf_tower_determinants": tower_res,
         "same_sa_phase_split": split_res,
+        "diophantine_routes": dioph_res,
     }
     out_path = pathlib.Path(__file__).resolve().parent / "results_summary.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n")

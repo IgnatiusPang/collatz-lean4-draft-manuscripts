@@ -1010,3 +1010,106 @@ CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy : (
 'CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.linear_form_kappa14_tight_small : ∀ (S A : ℕ),
+  1 ≤ S → A ≤ S → 1 ≤ |↑S * Real.log 2 - ↑A * Real.log 3| * (15 * 10 ^ 55 * ↑S ^ 14)
+'CollatzAnalytic.linear_form_kappa14_tight_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound : ∀ (w : List Bool),
+  1 ≤ CollatzLean.shortcutOnes w →
+    3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+      ∀ (x : ℕ → ℕ),
+        (∀ (k : ℕ), x (k + w.length) = x k) →
+          (∀ (k : ℕ),
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                (x (k + 1))) →
+            ∃ r₀ < w.length, (∀ (k : ℕ), x r₀ ≤ x k) ∧ x r₀ ≤ 5 * 10 ^ 55 * w.length ^ 15
+'CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6 : ∀ {P Q : ℕ},
+  1 ≤ P →
+    Q ≤ P →
+      3 ^ Q ≤ 2 ^ (P + 1) →
+        CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 (CollatzAnalytic.DiophantineCycleBounds.mechList P Q)
+'CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle : ∀ (U V : List Bool),
+  CollatzAnalytic.AsyncSmoothDetFloor.IsLowerSternBrocotPair U V →
+    1 ≤ CollatzLean.shortcutOnes U →
+      1 ≤ CollatzLean.shortcutOnes V →
+        3 ^ CollatzLean.shortcutOnes U < 2 ^ U.length →
+          2 ^ U.length ≤ 2 * 3 ^ CollatzLean.shortcutOnes U →
+            2 ^ V.length ≤ 3 ^ CollatzLean.shortcutOnes V →
+              ¬2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U ∣ CollatzLean.shortcutWordDrift U →
+                CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 U →
+                  CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 V →
+                    ∀ (s : List Bool),
+                      s ≠ [] →
+                        3 ^ CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) <
+                            2 ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length →
+                          2 ^ 189 * (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length ^ 15 ≤
+                              2 ^ (V.length - 1) →
+                            ∀ (x : ℕ → ℕ),
+                              (∀ (k : ℕ),
+                                  x (k + (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length) = x k) →
+                                (∀ (k : ℕ),
+                                    CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                      (CollatzLean.wordAt (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)
+                                        (k % (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length))
+                                      (x k) (x (k + 1))) →
+                                  False
+'CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle : ∀ (s : List Bool),
+  s ≠ [] →
+    3 ^
+          CollatzLean.shortcutOnes
+            (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+              CollatzAnalytic.DiophantineCycleBounds.c1054List s) <
+        2 ^
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+              CollatzAnalytic.DiophantineCycleBounds.c1054List s).length →
+      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+              CollatzAnalytic.DiophantineCycleBounds.c1054List s).length ≤
+          2 ^ 57 →
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ),
+              x
+                  (k +
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                        CollatzAnalytic.DiophantineCycleBounds.c1054List s).length) =
+                x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzLean.wordAt
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                      CollatzAnalytic.DiophantineCycleBounds.c1054List s)
+                    (k %
+                      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                          CollatzAnalytic.DiophantineCycleBounds.c1054List s).length))
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27 : ∀ (w : List Bool),
+  1 ≤ w.length →
+    27 * CollatzLean.shortcutOnes w ≤ 17 * w.length →
+      (∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), 1 ≤ x k) →
+            (∀ (k : ℕ), x (k + w.length) = x k) →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                    (x (k + 1))) →
+                ∀ (k : ℕ), x k ≤ 2) ∧
+        (w.length < 2 * CollatzLean.shortcutOnes w →
+          ∀ (x : ℕ → ℕ),
+            (∀ (k : ℕ), x (k + w.length) = x k) →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                    (x (k + 1))) →
+                False)
+'CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

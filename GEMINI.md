@@ -1,0 +1,17 @@
+# Workspace Rules (`collatz-lean4-draft-manuscripts`)
+
+## 1. KaTeX & Markdown Math Hygiene
+- **Never use custom `.tex` preamble `\newcommand` macros inside `$...$` or `$$...$$` math spans** in chat responses, Markdown files (`.md`), or artifacts. KaTeX does not read `manuscript/main.tex` preambles and will fail with `Undefined control sequence`.
+- Always expand manuscript macros to standard KaTeX / LaTeX primitives in Markdown and chat math:
+  - Use `\mathcal{C}` instead of `` `\Drift` ``
+  - Use `\mathcal{D}` instead of `` `\CycleDen` ``
+  - Use `\det_{\mathrm{stam}}` instead of `` `\StamDet` ``
+  - Use `\mathbb{N}`, `\mathbb{Z}`, `\mathbb{Q}`, `\mathbb{R}` instead of `` `\N` ``, `` `\Z` ``, `` `\Q` ``, `` `\R` ``
+  - Never write `` `\leanref` `` or `` `\simref` `` outside `.tex` files.
+
+## 2. Lean 4 Build & Manuscript Sync Discipline
+- Run plain `lake build` inside `delta2-phase-transition/lean4/` (builds `defaultTargets = ["ManuscriptVerification"]`; do not pass library names such as `CollatzLean`).
+- Keep zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`) across all formalizations.
+- Keep `lean4/ManuscriptVerification.lean`, `simulations/verify_lean4_kernel.py`, `simulations/sync_lean_manuscript.py`, `simulations/verify_manuscript_claims.py`, `lean4/MANIFEST.md`, and `manuscript/main.tex` synchronized whenever theorem declarations change.
+
+<!-- APAF Bioinformatics | GEMINI.md | Approved | 2026-12-02 -->

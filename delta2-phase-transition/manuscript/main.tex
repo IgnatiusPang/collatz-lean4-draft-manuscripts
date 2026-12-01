@@ -91,14 +91,25 @@ Python/SymPy simulation and audit suite (Section~\ref{sec:simulations}, Table~\r
     universal cycle-element floors $x_j \geq 5$ on $\{11010, 110\}^*$, $x_j \geq 6{,}666{,}924$ on
     $\{c_{27}, c_{19}\}^*$, and $x_j \geq 2^{92} > 2^{71}$ on $\{c_{485}, c_{84}\}^*$, unconditionally
     closing infinite rays of $\binom{n_0+n_1}{n_1}$-selector families at both $\{c_{27}, c_{19}\}^*$
-    ($n_1 \in \{2,5,17\}$) and $\{c_{485}, c_{84}\}^*$ ($n_0 \geq 3, n_1 = 1$).
-  \item \textbf{Asynchronous Obstruction \& $17/27$ Renormalization Cone (Theorem~\ref{thm:async-barriers}):}
+    ($n_1 \in \{2,5,17\}$) and $\{c_{485}, c_{84}\}^*$ ($n_0 \geq 3, n_1 = 1$). Coupling the
+    Stern--Brocot smooth determinant law with a machine-checked Pad\'e linear-form measure in
+    $\log 2$ and $\log 3$ (\texttt{TwoLogMeasureSharp}) yields a universal ceiling
+    $x_{\min} \leq 5\cdot 10^{55} S^{15}$ and unconditionally excludes \emph{all} asynchronous words
+    $w \in \{U, V\}^*$ ($3^A < 2^S$) satisfying $2^{189} S^{15} \leq 2^{|V|-1}$ across the infinite
+    Stern--Brocot tower (Theorem~\ref{thm:baker-rhin-tower}; closing all $S \leq 2^{57}$ at
+    $(c_{485}, c_{1054})$ with $A/S \nearrow \log_3 2$ and $x_0 \to \infty$,
+    Corollary~\ref{cor:c485-c1054}).
+  \item \textbf{Asynchronous Obstruction \& Unconditional Sub-$17/27$ Trajectory Exclusion (Theorems~\ref{thm:async-barriers}--\ref{thm:sub-17-27-no-cycle}):}
     Conversely, on unequal-length $\{11010, 110\}^*$, single-interval squeeze arguments fail:
     we exhibit an infinite coprime $\Delta(w) = 2$ family $w_{\mathrm{Slope}}(k)$ with
     $A/S = (49+22k)/(78+35k) < 17/27$ whose cyclic rotations can never be parsed into
     $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$, alongside same-$(S,A)$ phase-split ghosts at
     $(65,41)$ and $(149,94)$ where $\{c_{27}, c_{19}\}^*$ is unconditionally closed while
-    $\{11010, 110\}^*$ evades with $Q_U/\CycleDen > 88$ and $Q_U/\CycleDen > 249$.
+    $\{11010, 110\}^*$ evades with $Q_U/\CycleDen > 88$ and $Q_U/\CycleDen > 249$. Crucially, however,
+    Crandall--Eliahou telescoping closes the entire sub-$17/27$ wedge at the dynamical level: every
+    positive periodic orbit with $27 A \leq 17 S$ satisfies $x_{\min} \leq 146$ and collapses to
+    $\{1, 2\}$, ruling out all non-trivial positive Collatz cycles across $A/S \leq 17/27$
+    (Theorem~\ref{thm:sub-17-27-no-cycle}).
 \end{enumerate}
 \vspace{0.4em}
 \noindent\textbf{MSC 2020:} Primary 11B83, 68R15; Secondary 37B10, 11J86, 68V20.\\
@@ -202,15 +213,24 @@ unconditionally closed or floor-constrained regimes from a provably obstructed a
     $\{c_{27}, c_{19}\}^*$, and $x_j \geq 2^{92} > 2^{71}$ on $\{c_{485}, c_{84}\}^*$. Inductive
     propagation along $U$-block prepends closes \emph{infinite two-parameter rays} of $\binom{n_0+n_1}{n_1}$
     asynchronous selectors on $\{c_{27}, c_{19}\}^*$ ($n_1 \in \{2,5,17\}$) and on $\{c_{485}, c_{84}\}^*$
-    ($n_0 \geq 3, n_1 = 1$).
-  \item \textbf{Theorem C \& D (Asynchronous Evaders \& $17/27$ Slope-Cone Barrier, Section~\ref{sec:barriers}):}
+    ($n_0 \geq 3, n_1 = 1$). Coupling \eqref{eq:sb-closed-form} with the machine-checked Pad\'e
+    linear-form measure $|S\log 2 - A\log 3| \geq (15\cdot 10^{55} S^{14})^{-1}$
+    (Theorem~\ref{thm:baker-rhin-tower}) forces $x_{\min} \leq 5\cdot 10^{55} S^{15}$ and excludes
+    all asynchronous words $w \in \{U, V\}^*$ ($3^A < 2^S$) with $2^{189} S^{15} \leq 2^{|V|-1}$,
+    closing $\{c_{485}, c_{1054}\}^*$ up to $S \leq 2^{57}$ along slopes $A/S \nearrow \log_3 2$
+    where $x_0 \to \infty$ (Corollary~\ref{cor:c485-c1054}).
+  \item \textbf{Theorem C, D \& Sub-$17/27$ Exclusion (Evaders, Slope-Cone Barrier \& Dynamical Closure, Section~\ref{sec:barriers}):}
     We prove that single-interval squeeze bounds ($0 < |Q_{U,V}| < \CycleDen(w)$) fail on asynchronous
     $\Delta(w) = 2$ subshifts (Theorem~\ref{thm:async-barriers}). Most
     sharply, we prove that every word in $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$ satisfies
     $A/S \geq 17/27$, and construct an infinite coprime $\Delta(w) = 2$ family $w_{\mathrm{Slope}}(k)
     \in \{11010, 110\}^*$ with $(S_k, A_k) = (78+35k, 49+22k)$ ($27 A_k < 17 S_k$) that can never be
     cyclic-rotation parsed into higher continued-fraction block alphabets, as well as same-$(S,A)$
-    phase-split witnesses at $(65,41)$ and $(149,94)$.
+    phase-split witnesses at $(65,41)$ and $(149,94)$. Complementing this symbolic obstruction,
+    Crandall--Eliahou telescoping~\cite{Crandall1978Problem,Eliahou1993Cycles} proves unconditionally
+    that any positive periodic Collatz trajectory with $27 A \leq 17 S$ satisfies $x_{\min} \leq 146$
+    and collapses to $\{1, 2\}$, eliminating all non-trivial cycles in the $[23/37, 17/27]$ wedge
+    (Theorem~\ref{thm:sub-17-27-no-cycle}).
 \end{itemize}
 
 Every definition, lemma, positive theorem, and barrier witness in this manuscript is formalized and
@@ -461,8 +481,10 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
 \label{sec:async-floor}
 % ============================================================================
 
-\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S8)
-and \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S1--\S2); see Section~\ref{sec:lean},
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S8),
+\nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S1--\S2),
+\nolinkurl{CollatzAnalytic/TwoLogMeasureSharp.lean}, and
+\nolinkurl{CollatzAnalytic/DiophantineCycleBounds.lean} (\S1, \S3); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
 When $U$ and $V$ have unequal lengths ($|U| \neq |V|$), shifting a selector $s \in \{0,1\}^N$ by one
@@ -588,19 +610,21 @@ recursively by $Q_{U,V}([]) = 0$ and
 \begin{table}[t]
   \centering
   \caption{Exact $\{2,3\}$-smooth stammering determinants and certified block-boundary cycle floors
-  across three consecutive Christoffel convergent levels of $\log_2 3$ (verified in
-  \texttt{AsyncSmoothDetFloor.lean}, \texttt{DeltaTwoPhaseTransition.lean}, and the SymPy suite
+  across four consecutive Christoffel convergent levels of $\log_2 3$ (verified in
+  \texttt{AsyncSmoothDetFloor.lean}, \texttt{DeltaTwoPhaseTransition.lean},
+  \texttt{DiophantineCycleBounds.lean}, and the SymPy suite
   \simref{delta2_sympy_verification.py}~\cite{Meurer2017SymPy} with emitted ledger
   \simref{results_summary.json}).}
   \label{tab:cf-tower}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}llllrrl@{}}
     \toprule
-    Level & Block Pair $(U, V)$ & $(|U|,|U|_1)$ & $(|V|,|V|_1)$ & $\StamDet(U,V)$ & Certified Floor $x_j$ & Lean Theorem \\
+    Level & Block Pair $(U, V)$ & $(|U|,|U|_1)$ & $(|V|,|V|_1)$ & $\StamDet(U,V)$ & Certified Floor / Closure & Lean Theorem \\
     \midrule
-    1 & $(11010,\, 110)$ & $(5, 3)$ & $(3, 2)$ & $2^4 \cdot 3^1 = 48$ & $\geq 5$ & \texttt{five\_three\_async\_mod\_48\_and\_floor} \\
-    2 & $(c_{27},\, c_{19})$ & $(27, 17)$ & $(19, 12)$ & $2^{18} \cdot 3^{17} \approx 3.39\times 10^{13}$ & $\geq 6{,}666{,}924$ & \texttt{c27\_c19\_async\_floor\_6666924} \\
-    3 & $(c_{485},\, c_{84})$ & $(485, 306)$ & $(84, 53)$ & $2^{83} \cdot 3^{306} \approx 7.72\times 10^{170}$ & $\geq 2^{92} > 2^{71}$ & \texttt{c485\_c84\_async\_floor\_gt\_two\_pow\_71} \\
+    1 & $(11010,\, 110)$ & $(5, 3)$ & $(3, 2)$ & $2^4 \cdot 3^1 = 48$ & $x_j \geq 5$ & \texttt{five\_three\_async\_mod\_48\_and\_floor} \\
+    2 & $(c_{27},\, c_{19})$ & $(27, 17)$ & $(19, 12)$ & $2^{18} \cdot 3^{17} \approx 3.39\times 10^{13}$ & $x_j \geq 6{,}666{,}924$ & \texttt{c27\_c19\_async\_floor\_6666924} \\
+    3 & $(c_{485},\, c_{84})$ & $(485, 306)$ & $(84, 53)$ & $2^{83} \cdot 3^{306} \approx 7.72\times 10^{170}$ & $x_j \geq 2^{92} > 2^{71}$ & \texttt{c485\_c84\_async\_floor\_gt\_two\_pow\_71} \\
+    4 & $(c_{485},\, c_{1054})$ & $(485, 306)$ & $(1054, 665)$ & $2^{1053} \cdot 3^{306}$ & $S \leq 2^{57}$ closed & \texttt{c485\_c1054\_sub\_two\_pow\_57\_no\_cycle} \\
     \bottomrule
   \end{tabular}%
   }
@@ -647,6 +671,74 @@ Table~\ref{tab:cf-tower} and Figure~\ref{fig:phase-diagram}(B):
     \leanref{DeltaTwoPhaseTransition}{cf_tower_infinite_rays_no_integer_cycle}).
 \end{enumerate}
 
+\subsection*{Diophantine Baker--Rhin Closure Across the Infinite Stern--Brocot Tower}
+
+Theorem~\ref{thm:async-floor}(4) fixes $n_1$ and sends $n_0 \to \infty$, so $A/S \to |U|_1/|U| < \log_3 2$
+and $x_0$ remains bounded. To exclude slopes $A/S \nearrow \log_3 2$ with $n_0, n_1 \to \infty$
+and $x_0 \to \infty$ simultaneously, we couple Theorem~\ref{thm:async-floor}(5) with an unconditional
+machine-checked Pad\'e linear-form measure in $\log 2$ and $\log 3$~\cite{Rhin1987Pade}.
+
+\begin{theorem}[Baker--Rhin Polynomial Ceiling \& Infinite Stern--Brocot Tower Closure]
+  \label{thm:baker-rhin-tower}
+  \leavevmode
+  \begin{enumerate}[leftmargin=*]
+    \item \emph{\textbf{Universal Cycle-Minimum Ceiling} (\leanref{TwoLogMeasureSharp}{linear_form_kappa14_tight_small}, \leanref{DiophantineCycleBounds}{baker_rhin_cycle_min_poly_bound}):}
+      For every parity word $w \in \{0,1\}^S$ with $A = |w|_1 \geq 1$ and $3^A < 2^S$, the effective
+      Pad\'e measure $1 \leq |S\log 2 - A\log 3|\cdot (15\cdot 10^{55} S^{14})$ forces the global
+      minimum iterate $x_{\min} = \min_{0 \leq r < S} x_r$ of any $S$-periodic positive Collatz
+      trajectory along $w$ to obey
+      \begin{equation}
+        x_{\min} \leq 5\cdot 10^{55} S^{15}.
+        \label{eq:baker-rhin-ceil}
+      \end{equation}
+    \item \emph{\textbf{Stern--Brocot Tower Positive-Entropy Closure} (\leanref{DiophantineCycleBounds}{mechList_suffixBounded6}, \leanref{DiophantineCycleBounds}{baker_rhin_stern_brocot_tower_no_cycle}):}
+      Every lower mechanical word $c_{P,Q}$ ($1 \leq Q \leq P$, $3^Q \leq 2^{P+1}$) obeys the
+      uniform suffix bound $3^{|v|_1} \leq 6\cdot 2^{|v|}$ across all $v <:+ c_{P,Q}$.
+      Consequently, for \textbf{any} lower Stern--Brocot convergent pair $(U, V)$ satisfying
+      $3^{|U|_1} < 2^{|U|} \leq 2\cdot 3^{|U|_1}$, $2^{|V|} \leq 3^{|V|_1}$, $(2^{|U|} - 3^{|U|_1})
+      \nmid \Drift(U)$, and suffix bound $6$, \textbf{every} non-empty selector $s \in \{0,1\}^+$
+      whose asynchronous word $w = W_{U,V}(s)$ satisfies $3^A < 2^S$ and
+      \begin{equation}
+        2^{189} S^{15} \leq 2^{|V|-1}
+        \label{eq:sb-tower-cap}
+      \end{equation}
+      admits no $S$-periodic positive Collatz trajectory.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), telescoping the Collatz step relation around the cycle starting at a global minimum
+  $x_{r_0} = x_{\min} \geq 1$ yields $2^S x_{\min}^A \leq (3 x_{\min} + 1)^A \leq 3^A x_{\min}^A
+  \exp(A / (3 x_{\min}))$. Canceling $x_{\min}^A > 0$ and taking logarithms gives
+  $(S\log 2 - A\log 3)(3 x_{\min}) \leq A \leq S$, which multiplies with the tight Pad\'e bound
+  $1 \leq (S\log 2 - A\log 3)(15\cdot 10^{55} S^{14})$ to give $3 x_{\min} \leq 15\cdot 10^{55} S^{15}$.
+
+  For (2), any suffix $v = c_{P,Q}[i, P)$ of length $m = P - i$ has $|v|_1 = Q - \lfloor iQ/P \rfloor$;
+  when $|v|_1 \geq 1$, $(|v|_1 - 1)P \leq m Q$, whence $(3^{|v|_1 - 1})^P \leq 3^{mQ} \leq
+  2^{m(P+1)} \leq (2^{m+1})^P$ and thus $3^{|v|_1} \leq 6\cdot 2^{|v|}$. Splitting $w = W_{U,V}(s)$
+  at $r_0$ leaves a remaining suffix $u$ inside its enclosing block up to the next block boundary
+  $r_{j'}$, giving $x_{r_{j'}} \leq 3^{|u|_1} 2^{-|u|} x_{\min} + 6|u| \leq 6 x_{\min} + 6S$.
+  Meanwhile $2^{|V|} \leq 3^{|V|_1}$ and $3^A < 2^S$ force $s$ to contain at least one $U$ block
+  ($|U| \leq S$), and \eqref{eq:smooth-floor}--\eqref{eq:sb-closed-form} force
+  \[
+    2^{|V|-1} 3^{|U|_1} \leq \big(2^{|U|} - 3^{|U|_1}\big) x_{r_{j'}} + \Drift(U)
+    \leq \big(x_{r_{j'}} + 12 S\big) 3^{|U|_1}.
+  \]
+  Canceling $3^{|U|_1} > 0$ and inserting \eqref{eq:baker-rhin-ceil} gives
+  $2^{|V|-1} \leq 30\cdot 10^{55} S^{15} + 18 S < 2^{189} S^{15}$, contradicting \eqref{eq:sb-tower-cap}.
+\end{proof}
+
+\begin{corollary}[Level-4 Stern--Brocot Closure $\{c_{485}, c_{1054}\}^*$ up to $S \leq 2^{57}$]
+  \label{cor:c485-c1054}
+  \emph{(\leanref{DiophantineCycleBounds}{c485_c1054_sub_two_pow_57_no_cycle})}
+  Stepping two right branches past Level~3 yields the consecutive lower Stern--Brocot convergent pair
+  $(c_{485}, c_{1054})$ ($c_{1054} = c_{485}^2 \cdot c_{84}$, $|c_{1054}| = 1054$, $|c_{1054}|_1 = 665$).
+  Since $2^{189}(2^{57})^{15} = 2^{1044} \leq 2^{1053} = 2^{|c_{1054}|-1}$, \textbf{every} asynchronous
+  word $w \in \{c_{485}, c_{1054}\}^*$ with $3^A < 2^S$ and total period $S \leq 2^{57} \approx
+  1.44 \times 10^{17}$ admits no positive periodic Collatz trajectory—including simultaneous high-$n_0,
+  n_1$ combinations whose slopes $A/S$ accumulate toward $\log_3 2$ and whose cycle heights exceed $2^{92}$.
+\end{corollary}
+
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_delta2_phase_diagram.png}
@@ -667,6 +759,7 @@ Table~\ref{tab:cf-tower} and Figure~\ref{fig:phase-diagram}(B):
 % ============================================================================
 
 \noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S3--\S4),
+\nolinkurl{CollatzAnalytic/DiophantineCycleBounds.lean} (\S2),
 \nolinkurl{CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean}, and
 \nolinkurl{CollatzSynthesis/CFTowerRenormBarrier.lean}; see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
@@ -761,16 +854,44 @@ causing $\min_j Q_U(R^j s)/\CycleDen(w)$ to diverge (Figure~\ref{fig:phase-split
 cone $\{c_{27}, c_{19}\}^*$, the $45$-bit $\{2,3\}$-smooth determinant $\StamDet(c_{27}, c_{19}) =
 2^{18} 3^{17}$ enforces $x_j \geq 6{,}666{,}924$, crushing all selector permutations simultaneously.
 
-Table~\ref{tab:regime-overview} summarizes the four machine-checked positive and negative regimes
-established across Sections~\ref{sec:prelim}--\ref{sec:barriers} (packaged together in
-\leanref{DeltaTwoPhaseTransition}{delta_two_phase_transition_dichotomy}; as noted earlier, $\Delta(w)$
-is verified separately on concrete witness families and the four results are independent rather than an
-exhaustive partition of all $\Delta(w) = 2$ words).
+Although Theorem~\ref{thm:async-barriers} proves that sub-$17/27$ asynchronous evaders escape both
+CF-tower renormalization and single-interval $\{2,3\}$-smooth squeezes, a direct Crandall--Eliahou
+product estimate~\cite{Crandall1978Problem,Eliahou1993Cycles} unconditionally closes the entire
+sub-$17/27$ region at the dynamical trajectory level without requiring renormalization:
+
+\begin{theorem}[Unconditional Sub-$17/27$ Trajectory Exclusion]
+  \label{thm:sub-17-27-no-cycle}
+  \emph{(\leanref{DiophantineCycleBounds}{no_nontrivial_cycle_of_slope_le_17_27})}
+  Let $w \in \{0,1\}^S$ ($S \geq 1$) satisfy $27|w|_1 \leq 17 S$. Then:
+  \begin{enumerate}[leftmargin=*]
+    \item Every positive $S$-periodic Collatz trajectory along $w$ satisfies $x_k \leq 2$ for all
+      $k \in \N$ (collapsing to the trivial $\{1, 2\}$ orbit).
+    \item In particular, whenever $S < 2|w|_1$ (covering the entire slope band $(1/2, 17/27]$,
+      including the full unrenormalizable wedge $[23/37, 17/27)$ and every $w_{\mathrm{Slope}}(k)$),
+      \textbf{no} $S$-periodic positive Collatz trajectory exists along $w$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Around any positive $S$-periodic orbit with global minimum $x_{r_0} = x_{\min} \geq 1$,
+  multiplying $2 x_{k+1} \leq (3 + x_{\min}^{-1}) x_k$ at odd steps and $2 x_{k+1} = x_k$ at even
+  steps yields $2^S x_{\min}^A \leq (3 x_{\min} + 1)^A$ ($A = |w|_1 \geq 1$). Raising to the $17$-th
+  power, substituting $2^{27 A} \leq 2^{17 S}$, and extracting $A$-th roots gives
+  $2^{27} x_{\min}^{17} \leq (3 x_{\min} + 1)^{17}$. If $x_{\min} \geq 147$, then
+  $147(3 x_{\min} + 1) \leq 442 x_{\min}$, contradicting $442^{17} < 147^{17} \cdot 2^{27}$; hence
+  $1 \leq x_{\min} \leq 146$. Direct kernel verification confirms every $1 \leq n \leq 146$ reaches
+  $1$ within $\leq 77$ Syracuse steps, trapping the orbit inside $\{1, 2\}$ ($2 A = S$), which
+  contradicts $S < 2 A$.
+\end{proof}
+
+Table~\ref{tab:regime-overview} summarizes the machine-checked positive and negative regimes
+established across Sections~\ref{sec:prelim}--\ref{sec:barriers} (including the four core regimes
+packaged in \leanref{DeltaTwoPhaseTransition}{delta_two_phase_transition_dichotomy} alongside
+Theorems~\ref{thm:baker-rhin-tower} and~\ref{thm:sub-17-27-no-cycle}).
 
 \begin{table}[t]
   \centering
-  \caption{Overview of machine-checked exclusion and separation regimes across $\Delta(w) \leq 2$
-  (\texttt{delta\_two\_phase\_transition\_dichotomy}).}
+  \caption{Overview of machine-checked exclusion and separation regimes across $\Delta(w) \leq 2$.}
   \label{tab:regime-overview}
   {\footnotesize
   \renewcommand{\arraystretch}{1.15}
@@ -782,8 +903,8 @@ exhaustive partition of all $\Delta(w) = 2$ words).
     \midrule
     Balanced ($\Delta \leq 1$) & $w_{\mathrm{mech}}(A,S)$, $(A',S') \neq (1,2)$ & No $S$-periodic positive Collatz trajectory. \\
     Synchronous ($\Delta \leq 2$) & $\{11010, 10110\}^N$, general $(u10v, u01v)$, $(11010)^r 110$ & All selectors fail $\CycleDen \mid \Drift$ (resp.\ non-constant selectors for general swap); no periodic cycle on $0 \leq k < S$. \\
-    CF Cones ($\Delta \leq 2$) & $\{c_{27}, c_{19}\}^*$ and $\{c_{485}, c_{84}\}^*$ & Infinite exclusion rays $n_1 \in \{2,5,17\}$ at Level~2 and $n_0 \geq 3, n_1 = 1$ at Level~3; floor $x_j \geq 2^{92}$ across all $\{c_{485}, c_{84}\}^*$. \\
-    Sub-$17/27$ Slope Wedge & $27|w|_1 < 17|w|$, e.g.\ $w_{\mathrm{Slope}}(k)$ & Disjoint under all rotations from $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$; evaders violate $Q_U < \CycleDen$. \\
+    CF Cones ($\Delta \leq 2$) & $\{c_{27}, c_{19}\}^*$, $\{c_{485}, c_{84}\}^*$, $\{c_{485}, c_{1054}\}^*$ & Infinite exclusion rays; floor $x_j \geq 2^{92}$ across $\{c_{485}, c_{84}\}^*$; Baker--Rhin tower closure ($2^{189} S^{15} \leq 2^{|V|-1}$), closing $S \leq 2^{57}$ at $\{c_{485}, c_{1054}\}^*$. \\
+    Sub-$17/27$ Slope Wedge & $27|w|_1 \leq 17|w|$, e.g.\ $w_{\mathrm{Slope}}(k)$ & Disjoint under rotations from $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$; unconditionally closed at trajectory level ($x_{\min} \leq 146 \implies$ trivial $\{1,2\}$ orbit). \\
     \bottomrule
   \end{tabular}%
   }
@@ -808,18 +929,21 @@ routine perturbation of Christoffel words nor uniformly intractable:
     ``leakage wedge'' $[23/37, 17/27)$ (Figure~\ref{fig:phase-diagram}A) containing infinite families of
     aperiodic $\Delta = 2$ words in $\{11010, 110\}^*$ that terminate renormalization before reaching
     $(c_{27}, c_{19})$.
-  \item \textbf{Target for closing the $[23/37, 17/27)$ wedge and forcing $x_{\max}/x_{\min} > 4$:}
+  \item \textbf{Status of the remaining gap toward $x_{\max}/x_{\min} > 4$:}
     By Proposition~\ref{prop:spread-four-clamp} (together with $2 k \leq 3 x_{\min}$, which holds for
     full period $k = S$ on every putative non-trivial cycle since $x_{\min} > 2^{71} \gg S$~\cite{Barina2025Limit,Hercher2023Cycles}),
-    closing the remaining asynchronous $\Delta(w) = 2$ parity words would unconditionally force
-    every non-trivial positive Collatz cycle to satisfy $x_{\max}/x_{\min} > 4$. Within the
-    unrenormalizable sub-$17/27$ wedge $[23/37, 17/27)$, the cycle denominator satisfies the uniform
-    exponential lower bound $\CycleDen(w) = 2^S - 3^A \geq 2^S(1 - 3^{17S/27}/2^S) \asymp 2^S$, so
-    rational cycle heights satisfy $\Drift(w)/\CycleDen(w) = O(S)$, whereas $Q_{U,V}(s)$ is a sparse
-    sum of mixed $\{2,3\}$-monomials $2^{\mathrm{offset}(j)} 3^{\mathrm{tailOnes}(j)}$. Closing this
-    band without smooth-$\det$ floor escalation therefore reduces to bounding multi-term
-    $\{2,3\}$-unit congruences $48 Q_{U,V}(s) \equiv -23 \CycleDen(w) \pmod{5}$, connecting directly
-    to effective $S$-unit and Bugeaud--Adamczewski stammering techniques~\cite{Adamczewski2007Complexity,Tao2022Almost}.
+    closing all asynchronous $\Delta(w) = 2$ parity words would unconditionally force every
+    non-trivial positive Collatz cycle to satisfy $x_{\max}/x_{\min} > 4$.
+    Theorem~\ref{thm:sub-17-27-no-cycle} already closes the entire sub-$17/27$ band $[23/37, 17/27]$
+    unconditionally at the trajectory level, and Theorem~\ref{thm:baker-rhin-tower} excludes every
+    Stern--Brocot subshift $\{U_k, V_k\}^*$ up to period $S \leq 2^{(|V_k|-190)/15} \to \infty$
+    (such as $S \leq 2^{57}$ at $(c_{485}, c_{1054})$). Thus the sole remaining obstruction to an
+    unconditional proof of $x_{\max}/x_{\min} > 4$ lies in \emph{super-$17/27$} asynchronous
+    $\Delta(w) = 2$ words whose length $S$ exceeds the Pad\'e exponential capacity of their
+    enclosing block alphabet (and non-Stern--Brocot $\Delta(w) = 2$ words on coarse alphabets such
+    as $\{11010, 110\}^*$ whose $2^a 3^b$ determinant floor sits below $x_{\min}$), linking the
+    remaining open regime directly to sharper linear forms in logarithms~\cite{Rhin1987Pade} and
+    effective $S$-unit bounds~\cite{Adamczewski2007Complexity,Tao2022Almost}.
 \end{enumerate}
 
 % ============================================================================
@@ -829,13 +953,14 @@ routine perturbation of Christoffel words nor uniformly intractable:
 % ============================================================================
 
 All mathematical claims in this manuscript are formalized in Lean~4
-(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
-certificates—such as the $171$-digit determinant $\StamDet(c_{485}, c_{84}) = 2^{83} 3^{306}$ and the
+(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained $29$-file workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
+certificates—such as the $171$-digit determinant $\StamDet(c_{485}, c_{84}) = 2^{83} 3^{306}$,
+convergence of all $1 \leq n \leq 146$ within $77$ Syracuse steps, and the
 sliding-window balance checks on $w_{\mathrm{Slope78}}$—are evaluated purely by kernel reduction
 (\texttt{decide}/\texttt{rfl}) with zero occurrences of \texttt{sorryAx} or boolean reflection
 (\texttt{native\_decide}/\texttt{Lean.ofReduceBool}). The audit script \simref{verify_lean4_kernel.py}
-compiles all $14$ paper modules plus \nolinkurl{ManuscriptVerification.lean} and verifies that every
-one of the $47$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+compiles all $26$ paper modules plus \nolinkurl{ManuscriptVerification.lean} ($27$ targets) and verifies that every
+one of the $53$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 
 Complementing the formal proofs, a companion exact-arithmetic Python/SymPy suite in
 \texttt{simulations/}~\cite{Pang2026DraftManuscripts} provides independent cross-validation and figure
@@ -886,7 +1011,7 @@ code--manuscript synchronization (Table~\ref{tab:simulations} and Table~\ref{tab
     \hypertarget{sim:verify_lean4_kernel.py}{\nolinkurl{verify_lean4_kernel.py}} &
       Kernel audit &
       \texttt{lean4/}, \texttt{lake} CLI &
-      Topologically compiles $15$ modules (\texttt{--rebuild}) and audits $47$ \texttt{\#print axioms} traces. \\
+      Topologically compiles $27$ modules (\texttt{--rebuild}) and audits $53$ \texttt{\#print axioms} traces. \\
     \hypertarget{sim:verify_manuscript_claims.py}{\nolinkurl{verify_manuscript_claims.py}} &
       Claim \& PDF gate &
       \LaTeX{} log \& JSON check &

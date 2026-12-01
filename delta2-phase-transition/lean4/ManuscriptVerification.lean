@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzAnalytic.AsyncSmoothDetFloor
 import CollatzAnalytic.DeltaTwoPhaseTransition
+import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.LowSelfShiftSwapExclusion
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.MyhillPythagoreanSpread
@@ -11,6 +12,7 @@ import CollatzAnalytic.NoChristoffelCycles
 import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
+import CollatzAnalytic.TwoLogMeasureSharp
 import CollatzLean.ChristoffelCycles
 import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
 import CollatzSynthesis.CFTowerRenormBarrier
@@ -18,7 +20,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 47
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 53
 Lean 4 declarations cited in `manuscript/main.tex` (Table 4).
 -/
 
@@ -206,3 +208,25 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 4).
 -- §5 (`tab:regime-overview`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean
 #check @CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
+
+-- §4 (`thm:baker-rhin-tower`) -> CollatzAnalytic/TwoLogMeasureSharp.lean
+#check @CollatzAnalytic.linear_form_kappa14_tight_small
+#print axioms CollatzAnalytic.linear_form_kappa14_tight_small
+
+-- §4 (`thm:baker-rhin-tower`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound
+#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound
+
+#check @CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6
+#print axioms CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6
+
+#check @CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle
+#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle
+
+-- §4 (`cor:c485-c1054`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle
+#print axioms CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle
+
+-- §5 (`thm:sub-17-27-no-cycle`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27
+#print axioms CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27
