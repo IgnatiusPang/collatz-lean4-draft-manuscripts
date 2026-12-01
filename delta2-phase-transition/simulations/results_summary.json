@@ -124,6 +124,120 @@
       ]
     ],
     "route1_level4_det_exp2": 1053,
-    "route1_level4_excluded_max_S": "2^57"
+    "route1_level4_excluded_max_S": "2^57",
+    "param_tower_kappa2_max_S": "2^344",
+    "param_tower_kappa1_max_S": "2^521"
+  },
+  "general_ab_cocycle": {
+    "gen_ab_commutator_residual": 0,
+    "gen_ab_det_base": "a - 1",
+    "gen_ab_stern_brocot_residuals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_ab_adjacent_swap_residual": 0,
+    "sharpness_3x_minus_1": {
+      "w": "110",
+      "x0": 5,
+      "drift": 5
+    },
+    "sharpness_5x_plus_1_13": {
+      "w": "1110000",
+      "x0": 13,
+      "drift": 39
+    },
+    "sharpness_5x_plus_1_17": {
+      "w": "1100100",
+      "x0": 17,
+      "drift": 51
+    },
+    "sharpness_3x_plus_5": {
+      "w0": "11010",
+      "x0": 23,
+      "w1": "10110",
+      "x1": 29
+    },
+    "ternary_5_3_drifts": [
+      23,
+      29,
+      31
+    ],
+    "seven_four_13ary_count": 13,
+    "seven_four_13ary_entropy_bits_per_sym": 0.5286342454487275,
+    "seven_four_13ary_span_over_2": 46
+  },
+  "balanced_2b_and_swap_closure": {
+    "elementary_two_pow_sub_odd_pow_solutions": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        7,
+        1,
+        3
+      ],
+      [
+        15,
+        1,
+        4
+      ],
+      [
+        31,
+        1,
+        5
+      ],
+      [
+        63,
+        1,
+        6
+      ]
+    ],
+    "mersenne_balanced_cycles_verified": [
+      {
+        "b": 3,
+        "S": 2,
+        "orbit": [
+          1,
+          2
+        ]
+      },
+      {
+        "b": 7,
+        "S": 3,
+        "orbit": [
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "b": 15,
+        "S": 4,
+        "orbit": [
+          1,
+          8,
+          4,
+          2
+        ]
+      },
+      {
+        "b": 31,
+        "S": 5,
+        "orbit": [
+          1,
+          16,
+          8,
+          4,
+          2
+        ]
+      }
+    ],
+    "b5_balanced_pairs_excluded_le15": 31,
+    "gen_2b_swap_nonconst_selectors_excluded": 66,
+    "balanced_2b_full_coprime_rotations_verified": 2244
   }
 }

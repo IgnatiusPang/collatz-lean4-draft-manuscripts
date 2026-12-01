@@ -345,7 +345,7 @@ private theorem syracuse_all_le_146_check :
     (List.range 147).all (fun n => n == 0 || syracuseReachesOneFuel 77 n) = true := by
   decide
 
-private theorem syracuse_reaches_one_le_146 {n : ℕ} (hn_pos : 1 ≤ n) (hn_le : n ≤ 146) :
+theorem syracuse_reaches_one_le_146 {n : ℕ} (hn_pos : 1 ≤ n) (hn_le : n ≤ 146) :
     ∃ k ≤ 77, syracuseIter k n = 1 := by
   have hall := syracuse_all_le_146_check
   rw [List.all_eq_true] at hall
@@ -355,7 +355,7 @@ private theorem syracuse_reaches_one_le_146 {n : ℕ} (hn_pos : 1 ≤ n) (hn_le 
   · omega
   · exact syracuseReachesOneFuel_sound 77 n hfuel
 
-private theorem syracuseIter_one_or_two (t : ℕ) :
+theorem syracuseIter_one_or_two (t : ℕ) :
     syracuseIter t 1 = 1 ∨ syracuseIter t 1 = 2 := by
   induction t with
   | zero => left; rfl
@@ -824,33 +824,23 @@ private theorem wordAt_append_middle (pref u suf : List Bool) {k : ℕ} (hk : k 
   rw [List.append_assoc, wordAt_append_ge (by omega),
     show pref.length + k - pref.length = k by omega, wordAt_append_lt hk]
 
-/-- **Theorem (Baker–Rhin × Stern–Brocot Smooth-Determinant Infinite Tower Exclusion):**
-for **any** lower Stern–Brocot convergent pair `(U, V)` (`IsLowerSternBrocotPair U V`) satisfying:
-- straddling slopes `3 ^ |U|₁ < 2 ^ |U| ≤ 2 * 3 ^ |U|₁` (`1 ≤ |U|₁`) and `2 ^ |V| ≤ 3 ^ |V|₁` (`1 ≤ |V|₁`),
-- base non-divisibility `(2 ^ |U| - 3 ^ |U|₁) ∤ C(U)`, and
-- suffix bounds `SuffixBounded6 U` and `SuffixBounded6 V` (proved unconditionally for all
-  mechanical blocks in `mechList_suffixBounded6`),
-**every** asynchronous selector `s ≠ []` whose word `w = asyncBlocksWord U V s` satisfies
-`3 ^ |w|₁ < 2 ^ |w|` and `2 ^ 189 * |w| ^ 15 ≤ 2 ^ (|V| - 1)` admits **no** `|w|`-periodic
-`IsCollatzStep` Collatz trajectory. -/
--- [Manuscript: Section 4, Theorem 4.2(2) (thm:baker-rhin-tower)]
-theorem baker_rhin_stern_brocot_tower_no_cycle
-    (U V : List Bool)
-    (hsb : IsLowerSternBrocotPair U V)
+private theorem baker_rhin_async_smooth_det_lt
+    (U V : List Bool) (a b : ℕ)
+    (hU_len_pos : 1 ≤ U.length) (hV_len_pos : 1 ≤ V.length)
     (hU_ones : 1 ≤ shortcutOnes U) (hV_ones : 1 ≤ shortcutOnes V)
     (hU_sub : 3 ^ shortcutOnes U < 2 ^ U.length)
     (hU_two : 2 ^ U.length ≤ 2 * 3 ^ shortcutOnes U)
     (hV_sup : 2 ^ V.length ≤ 3 ^ shortcutOnes V)
+    (hdet : listStammerDet U V = (2 : ℤ) ^ a * (3 : ℤ) ^ b)
     (hnd_U : ¬ ((2 ^ U.length - 3 ^ shortcutOnes U) ∣ shortcutWordDrift U))
     (hsuf_U : SuffixBounded6 U) (hsuf_V : SuffixBounded6 V)
     (s : List Bool) (hs_ne : s ≠ [])
-    (hratio : 3 ^ shortcutOnes (asyncBlocksWord U V s) < 2 ^ (asyncBlocksWord U V s).length)
-    (hS_cap : 2 ^ 189 * (asyncBlocksWord U V s).length ^ 15 ≤ 2 ^ (V.length - 1)) :
+    (hratio : 3 ^ shortcutOnes (asyncBlocksWord U V s) < 2 ^ (asyncBlocksWord U V s).length) :
     ∀ x : ℕ → ℕ,
       (∀ k, x (k + (asyncBlocksWord U V s).length) = x k) →
       (∀ k, IsCollatzStep (wordAt (asyncBlocksWord U V s)
         (k % (asyncBlocksWord U V s).length)) (x k) (x (k + 1))) →
-      False := by
+      2 ^ a * 3 ^ b < 2 ^ 189 * (asyncBlocksWord U V s).length ^ 15 * 3 ^ shortcutOnes U := by
   set w := asyncBlocksWord U V s
   have hw_ones_ge : 1 ≤ shortcutOnes w := by
     have hc : 1 ≤ s.count false ∨ 1 ≤ s.count true := by
@@ -860,27 +850,6 @@ theorem baker_rhin_stern_brocot_tower_no_cycle
     change 1 ≤ shortcutOnes (asyncBlocksWord U V s)
     rw [asyncBlocksWord_shortcutOnes]
     rcases hc with hf | ht <;> nlinarith
-  have hU_len_pos : 1 ≤ U.length := by
-    have h2 : 1 < 2 ^ U.length := by
-      have h3 : 1 ≤ 3 ^ shortcutOnes U := Nat.one_le_pow _ _ (by decide)
-      omega
-    by_contra h0
-    have hlen0 : U.length = 0 := by omega
-    rw [hlen0] at h2
-    simp at h2
-  have hV_len_pos : 1 ≤ V.length := by
-    by_contra h0
-    have hlen0 : V.length = 0 := by omega
-    rw [hlen0] at hS_cap
-    simp at hS_cap
-    have hw_len_pos : 1 ≤ w.length := by
-      have := CollatzAnalytic.exponent_lt _ _ hratio
-      omega
-    have hw15 : 1 ≤ w.length ^ 15 := Nat.one_le_pow _ _ hw_len_pos
-    have h2_189 : 1 < 2 ^ 189 := by norm_num
-    have h_mul : 2 ^ 189 ≤ 2 ^ 189 * w.length ^ 15 :=
-      Nat.le_mul_of_pos_right (2 ^ 189) hw15
-    omega
   have hf_mem : 1 ≤ s.count false := by
     by_contra hc0
     have hcf : s.count false = 0 := by omega
@@ -936,17 +905,15 @@ theorem baker_rhin_stern_brocot_tower_no_cycle
             omega
         _ = 2 ^ u.length * (6 * x r₀ + 6 * u.length) := by ring
     exact Nat.le_of_mul_le_mul_left hmul h2pos
-  have hdet_sb : listStammerDet U V = (2 : ℤ) ^ (V.length - 1) * (3 : ℤ) ^ shortcutOnes U :=
-    lowerSternBrocotPair_stammerDet hsb
   have hfloor_bdry : ∀ j',
-      2 ^ (V.length - 1) * 3 ^ shortcutOnes U ≤
+      2 ^ a * 3 ^ b ≤
         (2 ^ U.length - 3 ^ shortcutOnes U) * x (asyncBlockOffset U V j' s) +
           shortcutWordDrift U := by
     intro j'
     have hrot := periodic_collatz_trajectory_rot_eq w (by omega) hratio.le x hx_per hstep
       (asyncBlockOffset U V j' s)
-    exact async_smooth_det_all_block_boundaries_floor U V (V.length - 1) (shortcutOnes U)
-      hU_len_pos hV_len_pos hU_ones hV_ones hU_sub (Or.inl hdet_sb) hnd_U
+    exact async_smooth_det_all_block_boundaries_floor U V a b
+      hU_len_pos hV_len_pos hU_ones hV_ones hU_sub (Or.inl hdet) hnd_U
       s hs_ne hratio j' (x (asyncBlockOffset U V j' s)) hrot
   have hbdry_bound : ∃ j', x (asyncBlockOffset U V j' s) ≤ 6 * x r₀ + 6 * u.length := by
     rcases hbdry with ⟨_, hsum_eq⟩ | ⟨_, hsuf_nil⟩
@@ -973,9 +940,9 @@ theorem baker_rhin_stern_brocot_tower_no_cycle
       _ ≤ 12 * w.length * 3 ^ shortcutOnes U :=
           Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 12 hU_le_w)
   have h3U_pos : 0 < 3 ^ shortcutOnes U := Nat.pow_pos (by decide)
-  have h2V_mul : 2 ^ (V.length - 1) * 3 ^ shortcutOnes U ≤
+  have h2V_mul : 2 ^ a * 3 ^ b ≤
       (x (asyncBlockOffset U V j' s) + 12 * w.length) * 3 ^ shortcutOnes U := by
-    calc 2 ^ (V.length - 1) * 3 ^ shortcutOnes U
+    calc 2 ^ a * 3 ^ b
         ≤ (2 ^ U.length - 3 ^ shortcutOnes U) * x (asyncBlockOffset U V j' s) +
             shortcutWordDrift U := hfl
       _ ≤ 3 ^ shortcutOnes U * x (asyncBlockOffset U V j' s) +
@@ -983,8 +950,6 @@ theorem baker_rhin_stern_brocot_tower_no_cycle
           have h1 := Nat.mul_le_mul_right (x (asyncBlockOffset U V j' s)) hU_diff_le
           omega
       _ = (x (asyncBlockOffset U V j' s) + 12 * w.length) * 3 ^ shortcutOnes U := by ring
-  have h2V_le : 2 ^ (V.length - 1) ≤ x (asyncBlockOffset U V j' s) + 12 * w.length :=
-    Nat.le_of_mul_le_mul_right h2V_mul h3U_pos
   have hw_pos : 1 ≤ w.length := by omega
   have hw_le_pow15 : w.length ≤ w.length ^ 15 := Nat.le_self_pow (by decide) w.length
   have hconst_lt : 30 * 10 ^ 55 + 18 < 2 ^ 189 := by norm_num
@@ -992,10 +957,9 @@ theorem baker_rhin_stern_brocot_tower_no_cycle
   have h6x : 6 * x r₀ ≤ 6 * (5 * 10 ^ 55 * w.length ^ 15) := Nat.mul_le_mul_left 6 hr₀_poly
   have h6x' : 6 * (5 * 10 ^ 55 * w.length ^ 15) = 30 * 10 ^ 55 * w.length ^ 15 := by ring
   have h18_pow : 18 * w.length ≤ 18 * w.length ^ 15 := Nat.mul_le_mul_left 18 hw_le_pow15
-  have h2V_lt : 2 ^ (V.length - 1) < 2 ^ 189 * w.length ^ 15 := by
-    calc 2 ^ (V.length - 1)
-        ≤ x (asyncBlockOffset U V j' s) + 12 * w.length := h2V_le
-      _ ≤ (6 * x r₀ + 6 * u.length) + 12 * w.length := Nat.add_le_add_right hx_bdry _
+  have hcap_lt : x (asyncBlockOffset U V j' s) + 12 * w.length < 2 ^ 189 * w.length ^ 15 := by
+    calc x (asyncBlockOffset U V j' s) + 12 * w.length
+        ≤ (6 * x r₀ + 6 * u.length) + 12 * w.length := Nat.add_le_add_right hx_bdry _
       _ ≤ 6 * x r₀ + 18 * w.length := by
           have : 6 * u.length ≤ 6 * w.length := Nat.mul_le_mul_left 6 hu_le_w
           omega
@@ -1003,7 +967,96 @@ theorem baker_rhin_stern_brocot_tower_no_cycle
           exact Nat.add_le_add (h6x' ▸ h6x) h18_pow
       _ = (30 * 10 ^ 55 + 18) * w.length ^ 15 := by ring
       _ < 2 ^ 189 * w.length ^ 15 := Nat.mul_lt_mul_of_pos_right hconst_lt hw15_pos
+  exact lt_of_le_of_lt h2V_mul (Nat.mul_lt_mul_of_pos_right hcap_lt h3U_pos)
+
+/-- **Theorem (Baker–Rhin × Lower Stern–Brocot Infinite Tower Exclusion):**
+for **any** lower Stern–Brocot convergent pair `(U, V)` (`IsLowerSternBrocotPair U V`) satisfying:
+- straddling slopes `3 ^ |U|₁ < 2 ^ |U| ≤ 2 * 3 ^ |U|₁` (`1 ≤ |U|₁`) and `2 ^ |V| ≤ 3 ^ |V|₁` (`1 ≤ |V|₁`),
+- base non-divisibility `(2 ^ |U| - 3 ^ |U|₁) ∤ C(U)`, and
+- suffix bounds `SuffixBounded6 U` and `SuffixBounded6 V` (proved unconditionally for all
+  mechanical blocks in `mechList_suffixBounded6`),
+**every** asynchronous selector `s ≠ []` whose word `w = asyncBlocksWord U V s` satisfies
+`3 ^ |w|₁ < 2 ^ |w|` and `2 ^ 189 * |w| ^ 15 ≤ 2 ^ (|V| - 1)` admits **no** `|w|`-periodic
+`IsCollatzStep` Collatz trajectory. -/
+-- [Manuscript: Section 4, Theorem 4.2(2) (thm:baker-rhin-tower)]
+theorem baker_rhin_stern_brocot_tower_no_cycle
+    (U V : List Bool)
+    (hsb : IsLowerSternBrocotPair U V)
+    (hU_ones : 1 ≤ shortcutOnes U) (hV_ones : 1 ≤ shortcutOnes V)
+    (hU_sub : 3 ^ shortcutOnes U < 2 ^ U.length)
+    (hU_two : 2 ^ U.length ≤ 2 * 3 ^ shortcutOnes U)
+    (hV_sup : 2 ^ V.length ≤ 3 ^ shortcutOnes V)
+    (hnd_U : ¬ ((2 ^ U.length - 3 ^ shortcutOnes U) ∣ shortcutWordDrift U))
+    (hsuf_U : SuffixBounded6 U) (hsuf_V : SuffixBounded6 V)
+    (s : List Bool) (hs_ne : s ≠ [])
+    (hratio : 3 ^ shortcutOnes (asyncBlocksWord U V s) < 2 ^ (asyncBlocksWord U V s).length)
+    (hS_cap : 2 ^ 189 * (asyncBlocksWord U V s).length ^ 15 ≤ 2 ^ (V.length - 1)) :
+    ∀ x : ℕ → ℕ,
+      (∀ k, x (k + (asyncBlocksWord U V s).length) = x k) →
+      (∀ k, IsCollatzStep (wordAt (asyncBlocksWord U V s)
+        (k % (asyncBlocksWord U V s).length)) (x k) (x (k + 1))) →
+      False := by
+  have hU_len_pos : 1 ≤ U.length := by
+    have h2 : 1 < 2 ^ U.length := by
+      have h3 : 1 ≤ 3 ^ shortcutOnes U := Nat.one_le_pow _ _ (by decide)
+      omega
+    by_contra h0
+    have hlen0 : U.length = 0 := by omega
+    rw [hlen0] at h2
+    simp at h2
+  have hV_len_pos : 1 ≤ V.length := by
+    have hle := shortcutOnes_le_length V
+    omega
+  intro x hx_per hstep
+  have hlt := baker_rhin_async_smooth_det_lt U V (V.length - 1) (shortcutOnes U)
+    hU_len_pos hV_len_pos hU_ones hV_ones hU_sub hU_two hV_sup
+    (lowerSternBrocotPair_stammerDet hsb) hnd_U hsuf_U hsuf_V s hs_ne hratio x hx_per hstep
+  have h3U_pos : 0 < 3 ^ shortcutOnes U := Nat.pow_pos (by decide)
+  have h2V_lt : 2 ^ (V.length - 1) < 2 ^ 189 * (asyncBlocksWord U V s).length ^ 15 :=
+    Nat.lt_of_mul_lt_mul_right hlt
   exact absurd h2V_lt (not_lt_of_ge hS_cap)
+
+/-- **Theorem (Baker–Rhin × Upper Stern–Brocot Infinite Tower Exclusion):**
+for **any** upper Stern–Brocot convergent pair `(U, V)` (`IsUpperSternBrocotPair U V`) satisfying
+the same straddling-slope, base non-divisibility, and suffix hypotheses, **every** asynchronous
+selector `s ≠ []` whose word `w = asyncBlocksWord U V s` satisfies `3 ^ |w|₁ < 2 ^ |w|` and
+`2 ^ 189 * |w| ^ 15 * 3 ^ |U|₁ ≤ 2 ^ (|U| - 1) * 3 ^ (|V|₁ - 1)` admits **no** `|w|`-periodic
+`IsCollatzStep` Collatz trajectory. -/
+-- [Manuscript: Section 4, Theorem 4.2(3) (thm:baker-rhin-tower)]
+theorem baker_rhin_upper_stern_brocot_tower_no_cycle
+    (U V : List Bool)
+    (hsb : IsUpperSternBrocotPair U V)
+    (hU_ones : 1 ≤ shortcutOnes U) (hV_ones : 1 ≤ shortcutOnes V)
+    (hU_sub : 3 ^ shortcutOnes U < 2 ^ U.length)
+    (hU_two : 2 ^ U.length ≤ 2 * 3 ^ shortcutOnes U)
+    (hV_sup : 2 ^ V.length ≤ 3 ^ shortcutOnes V)
+    (hnd_U : ¬ ((2 ^ U.length - 3 ^ shortcutOnes U) ∣ shortcutWordDrift U))
+    (hsuf_U : SuffixBounded6 U) (hsuf_V : SuffixBounded6 V)
+    (s : List Bool) (hs_ne : s ≠ [])
+    (hratio : 3 ^ shortcutOnes (asyncBlocksWord U V s) < 2 ^ (asyncBlocksWord U V s).length)
+    (hS_cap : 2 ^ 189 * (asyncBlocksWord U V s).length ^ 15 * 3 ^ shortcutOnes U ≤
+      2 ^ (U.length - 1) * 3 ^ (shortcutOnes V - 1)) :
+    ∀ x : ℕ → ℕ,
+      (∀ k, x (k + (asyncBlocksWord U V s).length) = x k) →
+      (∀ k, IsCollatzStep (wordAt (asyncBlocksWord U V s)
+        (k % (asyncBlocksWord U V s).length)) (x k) (x (k + 1))) →
+      False := by
+  have hU_len_pos : 1 ≤ U.length := by
+    have h2 : 1 < 2 ^ U.length := by
+      have h3 : 1 ≤ 3 ^ shortcutOnes U := Nat.one_le_pow _ _ (by decide)
+      omega
+    by_contra h0
+    have hlen0 : U.length = 0 := by omega
+    rw [hlen0] at h2
+    simp at h2
+  have hV_len_pos : 1 ≤ V.length := by
+    have hle := shortcutOnes_le_length V
+    omega
+  intro x hx_per hstep
+  have hlt := baker_rhin_async_smooth_det_lt U V (U.length - 1) (shortcutOnes V - 1)
+    hU_len_pos hV_len_pos hU_ones hV_ones hU_sub hU_two hV_sup
+    (upperSternBrocotPair_stammerDet hsb) hnd_U hsuf_U hsuf_V s hs_ne hratio x hx_per hstep
+  exact absurd hlt (not_lt_of_ge hS_cap)
 
 /-- Stern–Brocot Level 4 upper partner `c1054List := mechList 1054 665` (`2^1054 < 3^665 ≤ 2^1055`),
 paired with `c485List` (`(1539, 971)`? No: `|U| = 485, |V| = 1054`, `(c485List, c1054List)` is 2 right steps
@@ -1082,4 +1135,5 @@ end CollatzAnalytic.DiophantineCycleBounds
 #print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound
 #print axioms CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6
 #print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle
+#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_upper_stern_brocot_tower_no_cycle
 #print axioms CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle

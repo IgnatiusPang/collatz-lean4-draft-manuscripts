@@ -298,6 +298,12 @@ def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
     assert (1 << 1054) < (3 ** 665) <= (1 << 1055)
     assert (1 << 189) * ((1 << 57) ** 15) == (1 << 1044) <= (1 << 1053)
 
+    # Point 2: Parameterized (a=2, b=3, kappa, K) tower caps at (c485, c1054)
+    assert (2 * (10 ** 6) + 18) < (1 << 21)
+    assert (2 * (10 ** 6) + 18) * ((1 << 344) ** 3) < (1 << 1053)
+    assert (2 * (10 ** 3) + 18) < (1 << 11)
+    assert (2 * (10 ** 3) + 18) * ((1 << 521) ** 2) < (1 << 1053)
+
     return {
         "route2_xmin_bound_sub_17_27": 146,
         "route2_max_syracuse_steps_1_to_146": max_steps_146,
@@ -306,6 +312,230 @@ def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
         "route1_level4_pair": [[485, 306], [1054, 665]],
         "route1_level4_det_exp2": 1053,
         "route1_level4_excluded_max_S": "2^57",
+        "param_tower_kappa2_max_S": "2^344",
+        "param_tower_kappa1_max_S": "2^521",
+    }
+
+
+def verify_general_ab_cocycle() -> dict:
+    """Verify general Z[a, b] cocycle, Stern-Brocot recurrences, HH envelope, and sharpness witnesses."""
+    a, b = sp.symbols("a b")
+    SU, AU, dU = sp.symbols("SU AU dU")
+    SV, AV, dV = sp.symbols("SV AV dV")
+    St, At, dt, Qt = sp.symbols("St At dt Qt")
+    du_sym, dv_sym = sp.symbols("du_sym dv_sym")
+
+    aU, bU = a ** SU, b ** AU
+    aV, bV = a ** SV, b ** AV
+    aT, bT = a ** St, b ** At
+    DU, DV, Dt = aU - bU, aV - bV, aT - bT
+    det_UV = DU * dV - DV * dU
+
+    # 1. General (a, b) commutator identity
+    comm_ab = sp.expand((bV * dU + aU * dV) - (bU * dV + aV * dU) - det_UV)
+    assert comm_ab == 0, f"General (a, b) commutator failed: {comm_ab}"
+
+    # 2. General (a, b) determinant inductive steps
+    lhs_f = DU * (bT * dU + aU * dt) - dU * (aU * aT - bU * bT)
+    rhs_f = aU * (DU * dt - dU * Dt)
+    assert sp.expand(lhs_f - rhs_f) == 0
+
+    lhs_t = DU * (bT * dV + aV * dt) - dU * (aV * aT - bV * bT)
+    rhs_t = aV * (DU * dt - dU * Dt) + det_UV * bT
+    assert sp.expand(lhs_t - rhs_t) == 0
+
+    # 3. Base determinant det_{a,b}([0], [1]) == a - 1
+    det_base = (a ** 1 - b ** 0) * 1 - (a ** 1 - b ** 1) * 0
+    assert sp.expand(det_base - (a - 1)) == 0
+
+    # 4. Four Stern-Brocot (a, b) recurrences
+    sb_ab_res = [
+        sp.expand((DU * (bV * dU + aU * dV) - (aU * aV - bU * bV) * dU) - aU * det_UV),
+        sp.expand(((aU * aV - bU * bV) * dV - DV * (bV * dU + aU * dV)) - bV * det_UV),
+        sp.expand((DU * (bU * dV + aV * dU) - (aV * aU - bV * bU) * dU) - bU * det_UV),
+        sp.expand(((aV * aU - bV * bU) * dV - DV * (bU * dV + aV * dU)) - aV * det_UV),
+    ]
+    assert all(r == 0 for r in sb_ab_res), f"General (a, b) SB recurrences failed: {sb_ab_res}"
+
+    # 5. General (a, b) adjacent-swap formula: (a - 1) * a^SU * b^AV
+    drift_u01v_ab = (bV * b) * du_sym + aU * (bV * a + a * a * dv_sym)
+    drift_u10v_ab = (bV * b) * du_sym + aU * (bV * 1 + a * a * dv_sym)
+    swap_ab_res = sp.expand((drift_u01v_ab - drift_u10v_ab) - (a - 1) * aU * bV)
+    assert swap_ab_res == 0, f"General (a, b) swap residual failed: {swap_ab_res}"
+
+    # 6. Generalized Horner drift & sharpness witnesses (3x - 1, 5x + 1, 3x + 5)
+    def gen_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
+        def step(acc: tuple[int, int], bit: int) -> tuple[int, int]:
+            ones, d = acc
+            return (ones + 1, (b_val ** ones) + a_val * d) if bit else (ones, a_val * d)
+        return reduce(step, reversed(w), (0, 0))[1]
+
+    w_3m1 = (1, 1, 0)
+    assert ((2 ** 3 - 3 ** 2) * 5) == (-1) * gen_drift(2, 3, w_3m1)
+    w_5p1_13 = (1, 1, 1, 0, 0, 0, 0)
+    assert ((2 ** 7 - 5 ** 3) * 13) == 1 * gen_drift(2, 5, w_5p1_13)
+    w_5p1_17 = (1, 1, 0, 0, 1, 0, 0)
+    assert ((2 ** 7 - 5 ** 3) * 17) == 1 * gen_drift(2, 5, w_5p1_17)
+    w_3p5_base = (1, 1, 0, 1, 0)
+    w_3p5_alt = (1, 0, 1, 1, 0)
+    assert ((2 ** 5 - 3 ** 3) * 23) == 5 * gen_drift(2, 3, w_3p5_base)
+    assert ((2 ** 5 - 3 ** 3) * 29) == 5 * gen_drift(2, 3, w_3p5_alt)
+
+    # Point 1: Halbeisen-Hungerbuhler envelope spot-checks (Level-0 & (11010, 110))
+    for A_w, p_w in [(3, 2), (4, 3)]:
+        w_rev = (1,) * A_w + (0,) * p_w
+        w_srt = (0,) * p_w + (1,) * A_w
+        w_mix = (1, 0) * min(A_w, p_w) + (1,) * max(0, A_w - p_w) + (0,) * max(0, p_w - A_w)
+        assert gen_drift(2, 3, w_rev) == (3 ** A_w - 2 ** A_w)
+        assert gen_drift(2, 3, w_srt) == (2 ** p_w) * (3 ** A_w - 2 ** A_w)
+        assert gen_drift(2, 3, w_rev) <= gen_drift(2, 3, w_mix) <= gen_drift(2, 3, w_srt)
+
+    U5 = (1, 1, 0, 1, 0)
+    V3 = (1, 1, 0)
+    assert gen_drift(5, 7, V3 + V3 + U5) <= gen_drift(5, 7, U5 + V3 + V3)
+
+    # Point 4: Multi-block k-ary synchronous subshifts
+    ternary_5_3 = [
+        (1, 1, 0, 1, 0),
+        (1, 0, 1, 1, 0),
+        (1, 1, 0, 0, 1),
+    ]
+    t_drifts = [gen_drift(2, 3, blk) for blk in ternary_5_3]
+    assert t_drifts == [23, 29, 31]
+    assert all((d - 23) % 2 == 0 and 0 <= (d - 23) // 2 <= 5 for d in t_drifts)
+    assert all(d % 5 != 0 for d in t_drifts)
+
+    blocks_7_4 = [
+        (1, 1, 1, 1, 0, 0, 0),
+        (1, 1, 1, 0, 1, 0, 0),
+        (1, 1, 0, 1, 1, 0, 0),
+        (1, 1, 1, 0, 0, 1, 0),
+        (1, 1, 0, 1, 0, 1, 0),
+        (1, 0, 1, 1, 1, 0, 0),
+        (1, 0, 1, 1, 0, 1, 0),
+        (1, 1, 1, 0, 0, 0, 1),
+        (1, 1, 0, 0, 1, 1, 0),
+        (1, 1, 0, 1, 0, 0, 1),
+        (1, 0, 1, 0, 1, 1, 0),
+        (1, 0, 1, 1, 0, 0, 1),
+        (1, 1, 0, 0, 1, 0, 1),
+    ]
+    assert len(set(blocks_7_4)) == 13 and (1 << 7) < (13 ** 2)
+    b74_drifts = [gen_drift(2, 3, blk) for blk in blocks_7_4]
+    assert all(len(blk) == 7 and sum(blk) == 4 and d % 47 != 0 for blk, d in zip(blocks_7_4, b74_drifts))
+    assert all((d - 65) % 2 == 0 and 0 <= (d - 65) // 2 <= 46 for d in b74_drifts)
+
+    return {
+        "gen_ab_commutator_residual": 0,
+        "gen_ab_det_base": "a - 1",
+        "gen_ab_stern_brocot_residuals": [0, 0, 0, 0],
+        "gen_ab_adjacent_swap_residual": 0,
+        "sharpness_3x_minus_1": {"w": "110", "x0": 5, "drift": gen_drift(2, 3, w_3m1)},
+        "sharpness_5x_plus_1_13": {"w": "1110000", "x0": 13, "drift": gen_drift(2, 5, w_5p1_13)},
+        "sharpness_5x_plus_1_17": {"w": "1100100", "x0": 17, "drift": gen_drift(2, 5, w_5p1_17)},
+        "sharpness_3x_plus_5": {"w0": "11010", "x0": 23, "w1": "10110", "x1": 29},
+        "ternary_5_3_drifts": t_drifts,
+        "seven_four_13ary_count": len(blocks_7_4),
+        "seven_four_13ary_entropy_bits_per_sym": float(math.log2(13) / 7),
+        "seven_four_13ary_span_over_2": (max(b74_drifts) - min(b74_drifts)) // 2,
+    }
+
+
+def verify_balanced_2b_and_swap_closure() -> dict:
+    """Verify elementary 2^S - b^A = 1, balanced (2,b,1) classification, and (2,b,1) swap closure."""
+    def gen_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
+        ones = 0
+        d = 0
+        for bit in reversed(w):
+            if bit:
+                d = (b_val ** ones) + a_val * d
+                ones += 1
+            else:
+                d = a_val * d
+        return d
+
+    # 1. Elementary 2^S - b^A = 1 across odd 3 <= b <= 99, 1 <= A <= 12
+    solutions = []
+    for b in range(3, 100, 2):
+        for A in range(1, 13):
+            rhs = (b ** A) + 1
+            if (rhs & (rhs - 1)) == 0:
+                S = rhs.bit_length() - 1
+                solutions.append((b, A, S))
+                assert A == 1 and b == (1 << S) - 1, f"Unexpected solution {(b, A, S)}"
+    assert (3, 1, 2) in solutions and (7, 1, 3) in solutions and (15, 1, 4) in solutions
+    assert (31, 1, 5) in solutions and (63, 1, 6) in solutions
+
+    # 2. Verify Mersenne balanced cycles {1, 2^(S-1), ..., 2} for b in {3, 7, 15, 31}
+    mersenne_verified = []
+    for S in [2, 3, 4, 5]:
+        b = (1 << S) - 1
+        orbit = [1] + [1 << (S - k) for k in range(1, S)]
+        for k in range(S):
+            if k == 0:
+                assert 2 * orbit[(k + 1) % S] == b * orbit[k] + 1
+            else:
+                assert 2 * orbit[(k + 1) % S] == orbit[k]
+        mersenne_verified.append({"b": b, "S": S, "orbit": orbit})
+
+    # 3. Verify b = 5 admits zero primitive balanced (c = 0) cycles for S <= 15
+    checked_b5_pairs = 0
+    for S in range(3, 16):
+        for A in range(1, S):
+            if math.gcd(A, S) == 1 and (5 ** A) < (1 << S):
+                w = tuple(int(((k + 1) * A) // S != (k * A) // S) for k in range(S))
+                D = (1 << S) - (5 ** A)
+                dr = gen_drift(2, 5, w)
+                assert dr % D != 0, f"Unexpected balanced 5x+1 cycle at (A={A}, S={S})"
+                checked_b5_pairs += 1
+    assert checked_b5_pairs > 0
+
+    # 4. Universal (2, b, 1) adjacent-swap synchronous closure for b in {3, 5, 7}
+    swap_cases_checked = 0
+    test_pairs = [
+        (3, (1, 1), (1, 0)),       # B0 = 111010 (6, 4)? wait 3^4=81 > 2^6=64; use u=(1,1), v=(0,1,0) -> (7,4): 3^4=81 < 128
+        (3, (1, 1), (0, 1, 0)),
+        (5, (1,), (0, 0, 0, 0)),   # P=7, Q=2? B0=1100000 -> P=7, Q=2: 5^2=25 < 128
+        (7, (1,), (0, 0, 0, 0)),   # P=7, Q=2: 7^2=49 < 128
+    ]
+    for b, u, v in test_pairs:
+        B0 = u + (1, 0) + v
+        B1 = u + (0, 1) + v
+        P = len(B0)
+        Q = sum(B0)
+        if b ** Q >= (1 << P):
+            continue
+        assert gen_drift(2, b, B1) - gen_drift(2, b, B0) == (2 ** len(u)) * (b ** sum(v))
+        for N in range(2, 5):
+            for mask in range(1, (1 << N) - 1):
+                s = [(mask >> idx) & 1 for idx in range(N)]
+                w = tuple(bit for sel in s for bit in (B1 if sel else B0))
+                Dw = (1 << len(w)) - (b ** sum(w))
+                assert gen_drift(2, b, w) % Dw != 0
+                swap_cases_checked += 1
+    assert swap_cases_checked > 0
+
+    # 5. Full balanced (2, b, 1) coprimality gcd(2^S - b^A, C_{2,b}(rot)) == 1 (Lagarias 1990 reduced rational cycles)
+    coprime_rotations_checked = 0
+    for b in [3, 5, 7, 9, 11, 15]:
+        for S in range(2, 13):
+            for A in range(1, S):
+                if math.gcd(A, S) != 1:
+                    continue
+                ml = tuple(int(((k + 1) * A) // S != (k * A) // S) for k in range(S))
+                D = (1 << S) - (b ** A)
+                for r in range(S):
+                    rot = ml[r:] + ml[:r]
+                    assert math.gcd(D, gen_drift(2, b, rot)) == 1
+                    coprime_rotations_checked += 1
+    assert coprime_rotations_checked > 0
+
+    return {
+        "elementary_two_pow_sub_odd_pow_solutions": solutions,
+        "mersenne_balanced_cycles_verified": mersenne_verified,
+        "b5_balanced_pairs_excluded_le15": checked_b5_pairs,
+        "gen_2b_swap_nonconst_selectors_excluded": swap_cases_checked,
+        "balanced_2b_full_coprime_rotations_verified": coprime_rotations_checked,
     }
 
 
@@ -316,12 +546,16 @@ def main() -> None:
     tower_res = verify_cf_tower_smooth_determinants(lean_dir)
     split_res = verify_same_sa_split(lean_dir)
     dioph_res = verify_diophantine_routes(lean_dir)
+    gen_ab_res = verify_general_ab_cocycle()
+    balanced_swap_res = verify_balanced_2b_and_swap_closure()
 
     summary = {
         "symbolic_identities": sym_res,
         "cf_tower_determinants": tower_res,
         "same_sa_phase_split": split_res,
         "diophantine_routes": dioph_res,
+        "general_ab_cocycle": gen_ab_res,
+        "balanced_2b_and_swap_closure": balanced_swap_res,
     }
     out_path = pathlib.Path(__file__).resolve().parent / "results_summary.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n")

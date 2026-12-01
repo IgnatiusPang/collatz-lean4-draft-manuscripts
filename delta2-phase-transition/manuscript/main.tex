@@ -39,15 +39,14 @@
 \newcommand{\leanref}[2]{\hyperlink{lean:#1.#2}{{\small\nolinkurl{#1.#2}}}}
 \DeclareRobustCommand{\simref}[1]{\hyperlink{sim:#1}{{\small\nolinkurl{#1}}}}
 
-\title{\textbf{The $\Delta(w) = 2$ Phase Transition for Collatz Cycles:\\
-Synchronous Positive-Entropy Closure, $\{2,3\}$-Smooth Stammer Determinants,
-and Asynchronous Renormalization Barriers}}
+\title{\textbf{Universal $\Z[a,b]$ Stern--Brocot Cocycles, Balanced Classifications, and the $\Delta(w) = 2$ Transition for Generalized Collatz Cycles:\\
+Spread Floors, Positive-Entropy Closure, and Baker--Rhin Tower Bounds}}
 
 \author{Ignatius Pang\\
 \small Independent Researcher, Sydney, Australia\\
 \small Formalization Archive: \texttt{collatz-lean4-verified} (\texttt{leanprover/lean4:v4.36.0})}
 
-\date{December 1, 2026}
+\date{December 2, 2026}
 
 \begin{document}
 \maketitle
@@ -59,17 +58,22 @@ count $A = |w|_1$ satisfying the $(2,3)$-divisibility equation $(2^S - 3^A) \mid
 Classical cycle-exclusion theorems (Steiner's $1$-circuit theorem, Brox's bounded-descent bound, and
 Sturmian/Christoffel word exclusions) apply exclusively to zero-topological-entropy parity languages
 whose sliding-window balance discrepancy satisfies $\Delta(w) = 1$ or bounded swap complexity.
-Crucially, any hypothetical positive Collatz trajectory of narrow multiplicative spread
-$x_{\max} \leq 4 x_{\min}$ is archimedeanly forced to obey $\Delta_k(w) \leq 2$ across all windows
-$2k \leq 3 x_{\min}$ (Proposition~\ref{prop:spread-four-clamp}), making $\Delta(w) = 2$ the exact
-combinatorial gatekeeper for pushing unconditional cycle spread past $x_{\max}/x_{\min} > 4$.
-In this paper we establish a sharp algebraic and dynamical phase transition at Myhill balance
-discrepancy $\Delta(w) = 2$, with every positive theorem and counterexample witness machine-checked
-in Lean~4 (\texttt{v4.36.0}) without \texttt{sorry} or native boolean reflection (Section~\ref{sec:lean},
-Table~\ref{tab:lean-crossref}), and with all algebraic identities, continued-fraction determinant
-factorizations, barrier invariants, and publication exhibits independently cross-checked by an exact
-Python/SymPy simulation and audit suite (Section~\ref{sec:simulations}, Table~\ref{tab:simulations}):
+Crucially, while every non-trivial positive Collatz cycle satisfies $x_{\max} > 3 x_{\min}$
+unconditionally (Proposition~\ref{prop:spread-three-floor}), any primitive positive cycle of narrow
+multiplicative spread $x_{\max} < 4 x_{\min}$ is unconditionally clamped by elementary pigeonhole to
+global circular discrepancy $\Delta(w) \leq 2$ across all windows (Proposition~\ref{prop:spread-four-clamp}),
+making $\Delta(w) = 2$ the exact combinatorial gatekeeper for pushing cycle spread past $x_{\max}/x_{\min} > 4$.
+In this paper we lift the algebraic machinery of Collatz cycle numerators to arbitrary commutative
+rings $\Z[a, b]$ and establish a sharp classification of $\Delta(w) = 2$ parity subshifts, with every
+positive theorem and barrier witness machine-checked in Lean~4 (\texttt{v4.36.0}) without
+\texttt{sorry} or native boolean reflection (Section~\ref{sec:lean}, Table~\ref{tab:lean-crossref}), and
+independently cross-checked by an exact Python/SymPy suite (Section~\ref{sec:simulations}, Table~\ref{tab:simulations}):
 \begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Spread Floors, Pigeonhole Clamp \& $3$-Letter Structure (Propositions~\ref{prop:spread-three-floor}--\ref{prop:three-letter-structure}):}
+    Every non-trivial positive Collatz cycle obeys $x_{\max} > 3 x_{\min}$, and any primitive cycle
+    with $x_{\max} < 4 x_{\min}$ satisfies $2|w|_1 \leq 3 x_{\min} + 1$, forcing $\Delta(w) \leq 2$
+    without external verification bounds and rotating into $\{10, 110, 1110\}^*$ (where
+    $\{110, 1110\}^*$ is unconditionally closed and $1110111$ vs.\ $0101010$ cannot coexist).
   \item \textbf{Synchronous Positive-Entropy Closure (Theorem~\ref{thm:sync-closure}):} For any equal-length,
     equal-weight block pair $(B_0, B_1)$ of length $P$ and ones-count $Q$ with $3^Q < 2^P$ and
     $|\Drift(B_1) - \Drift(B_0)| = 2^a 3^b m$ ($1 \leq m \leq 2^P - 3^Q$), every non-constant
@@ -80,36 +84,44 @@ Python/SymPy simulation and audit suite (Section~\ref{sec:simulations}, Table~\r
     $2^N$ words in $\{11010, 10110\}^N$ ($\Delta \leq 2$, entropy $\frac{1}{5}\log 2$ nats), their
     coprime extensions $\{11010, 10110\}^N \cdot 110$, and all quasi-Sturmian stammers
     $(11010)^r \cdot 110$ and $(c_{27})^r \cdot c_{19}$ admit no positive integer Collatz cycles.
-  \item \textbf{Asynchronous $\{2,3\}$-Smooth Determinant Floor \& Infinite Exclusion Rays (Theorem~\ref{thm:async-floor}):}
-    On arbitrary unequal-length block subshifts $\{U, V\}^*$, we prove the universal identity
+    More generally, the same weighted selector mechanism lifts to arbitrary $k$-ary equal-length
+    alphabets $\{B_0, \dots, B_{k-1}\}^N$ (Theorem~\ref{thm:kary-sync}), closing all $3^N$ words of
+    a ternary $(5,3)$ subshift and all $13^N$ words of a $(7,4)$ subshift with topological entropy
+    $h_{\mathrm{top}} = \frac{1}{7}\log_2 13 \approx 0.5286 > 1/2$ bit per symbol
+    (Corollary~\ref{cor:high-entropy}).
+  \item \textbf{Asynchronous $\{2,3\}$-Smooth Floors \& Parameterized Diophantine Tower (Theorems~\ref{thm:async-floor}--\ref{thm:param-tower}):}
+    On arbitrary unequal-length block subshifts $\{U, V\}^*$, we prove
     $\CycleDen(U)\Drift(w) - \Drift(U)\CycleDen(w) = \StamDet(U,V)\cdot Q_{U,V}(s)$ and commutator
-    sorting inequality $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Universal Stern--Brocot
-    concatenation recurrences yield exact closed-form $\{2,3\}$-smooth laws
-    $\StamDet(U,V) = 2^{|V|-1} 3^{|U|_1}$ (lower Christoffel tree) and
-    $\StamDet(U,V) = 2^{|U|-1} 3^{|V|_1 - 1}$ (upper tree) across \emph{all} levels of the
-    continued-fraction tower of $\log_2 3$. Coprimality with $\CycleDen(w) = 2^S - 3^A$ forces
-    universal cycle-element floors $x_j \geq 5$ on $\{11010, 110\}^*$, $x_j \geq 6{,}666{,}924$ on
-    $\{c_{27}, c_{19}\}^*$, and $x_j \geq 2^{92} > 2^{71}$ on $\{c_{485}, c_{84}\}^*$, unconditionally
-    closing infinite rays of $\binom{n_0+n_1}{n_1}$-selector families at both $\{c_{27}, c_{19}\}^*$
-    ($n_1 \in \{2,5,17\}$) and $\{c_{485}, c_{84}\}^*$ ($n_0 \geq 3, n_1 = 1$). Coupling the
-    Stern--Brocot smooth determinant law with a machine-checked Pad\'e linear-form measure in
-    $\log 2$ and $\log 3$ (\texttt{TwoLogMeasureSharp}) yields a universal ceiling
-    $x_{\min} \leq 5\cdot 10^{55} S^{15}$ and unconditionally excludes \emph{all} asynchronous words
-    $w \in \{U, V\}^*$ ($3^A < 2^S$) satisfying $2^{189} S^{15} \leq 2^{|V|-1}$ across the infinite
-    Stern--Brocot tower (Theorem~\ref{thm:baker-rhin-tower}; closing all $S \leq 2^{57}$ at
-    $(c_{485}, c_{1054})$ with $A/S \nearrow \log_3 2$ and $x_0 \to \infty$,
-    Corollary~\ref{cor:c485-c1054}).
-  \item \textbf{Asynchronous Obstruction \& Unconditional Sub-$17/27$ Trajectory Exclusion (Theorems~\ref{thm:async-barriers}--\ref{thm:sub-17-27-no-cycle}):}
-    Conversely, on unequal-length $\{11010, 110\}^*$, single-interval squeeze arguments fail:
-    we exhibit an infinite coprime $\Delta(w) = 2$ family $w_{\mathrm{Slope}}(k)$ with
-    $A/S = (49+22k)/(78+35k) < 17/27$ whose cyclic rotations can never be parsed into
-    $\{c_{27}, c_{19}\}^*$ or $\{c_{485}, c_{84}\}^*$, alongside same-$(S,A)$ phase-split ghosts at
-    $(65,41)$ and $(149,94)$ where $\{c_{27}, c_{19}\}^*$ is unconditionally closed while
-    $\{11010, 110\}^*$ evades with $Q_U/\CycleDen > 88$ and $Q_U/\CycleDen > 249$. Crucially, however,
-    Crandall--Eliahou telescoping closes the entire sub-$17/27$ wedge at the dynamical level: every
-    positive periodic orbit with $27 A \leq 17 S$ satisfies $x_{\min} \leq 146$ and collapses to
-    $\{1, 2\}$, ruling out all non-trivial positive Collatz cycles across $A/S \leq 17/27$
-    (Theorem~\ref{thm:sub-17-27-no-cycle}).
+    sorting $\Drift(UV) - \Drift(VU) = \StamDet(U,V)$. Universal Stern--Brocot
+    concatenation recurrences yield closed-form $\{2,3\}$-smooth laws
+    $\StamDet(U,V) = 2^{|V|-1} 3^{|U|_1}$ (lower tree) and
+    $\StamDet(U,V) = 2^{|U|-1} 3^{|V|_1 - 1}$ (upper tree) across \emph{all} continued-fraction
+    levels, enforcing floors $x_j \geq 5$, $6{,}666{,}924$, and $2^{92} > 2^{71}$ and closing
+    infinite rays at $\{c_{27}, c_{19}\}^*$ and $\{c_{485}, c_{84}\}^*$. Coupling these laws with a
+    machine-checked Pad\'e linear-form measure yields $x_{\min} \leq 5\cdot 10^{55} S^{15}$ and
+    excludes \emph{all} asynchronous words $w \in \{U, V\}^*$ ($3^A < 2^S$) across both lower and
+    upper Stern--Brocot trees up to $2^{189} S^{15} \leq 2^{|V|-1}$ (resp.\ $2^{189} S^{15} 3^{|U|_1}
+    \leq 2^{|U|-1} 3^{|V|_1 - 1}$), closing $S \leq 2^{57}$ at $(c_{485}, c_{1054})$ where
+    $A/S \nearrow \log_3 2$ and $x_0 \to \infty$ (Corollary~\ref{cor:c485-c1054}).
+  \item \textbf{Barriers, Sub-$17/27$ Trajectory Exclusion \& Universal $\Z[a,b]$ Cocycles (Theorems~\ref{thm:async-barriers}--\ref{thm:sub-17-27-no-cycle}, Section~\ref{sec:gen-ab}):}
+    We construct infinite sub-$17/27$ and same-$(S,A)$ asynchronous evaders on $\{11010, 110\}^*$
+    escaping CF-tower renormalization, while Crandall--Eliahou telescoping closes all non-trivial
+    positive orbits with $27A \leq 17S$ unconditionally ($x_{\min} \leq 146 \implies \{1,2\}$).
+    Finally, we lift the entire cocycle, adjacent-swap, Halbeisen--Hungerb\"uhler extremal envelope
+    (Theorem~\ref{thm:hh-envelope}, Corollary~\ref{cor:hh-level0}), and Stern--Brocot
+    $\{a,b\}$-smoothness theory ($\det_{a,b} = (a-1)a^{|V|-1}b^{|U|_1}$) over arbitrary commutative
+    rings $\Z[a,b]$ to generalized affine maps $(bx+c)/a$ ($\gcd(a,b)=1$), with sharpness
+    certified on full periodic orbits of $3x-1$, $5x+1$, and $3x+5$ (including all $2^N - 2$
+    non-constant selectors of $\{11010, 10110\}^N$ under $3x+5$). Beyond $3x+1$, we establish
+    universal reduced-denominator coprimality $\gcd(2^S - b^A, \Drift_{2,b}(w)) = 1$ for every
+    odd $b$ and every primitive mechanical rotation $w$ (connecting directly to Lagarias's reduced
+    rational cycle formulation), and deduce a complete elementary if-and-only-if classification
+    of all primitive balanced ($\Delta = 1$) positive cycles for odd $(2, b, 1)$ maps ($b \geq 3$):
+    they exist precisely when $A = 1$ and $b = 2^S - 1$ is Mersenne
+    (Theorem~\ref{thm:balanced-2b-class}), ruling out all balanced cycles for non-Mersenne slopes
+    such as $5x+1$ (Corollary~\ref{cor:non-mersenne-balanced}) in stark contrast to $5x+1$'s
+    $\Delta = 2$ cycle at $17$, and prove universal non-constant adjacent-swap synchronous subshift
+    closure across every odd $(2, b, 1)$ map (Theorem~\ref{thm:gen-2b-swap-sync}).
 \end{enumerate}
 \vspace{0.4em}
 \noindent\textbf{MSC 2020:} Primary 11B83, 68R15; Secondary 37B10, 11J86, 68V20.\\
@@ -231,6 +243,17 @@ unconditionally closed or floor-constrained regimes from a provably obstructed a
     that any positive periodic Collatz trajectory with $27 A \leq 17 S$ satisfies $x_{\min} \leq 146$
     and collapses to $\{1, 2\}$, eliminating all non-trivial cycles in the $[23/37, 17/27]$ wedge
     (Theorem~\ref{thm:sub-17-27-no-cycle}).
+  \item \textbf{Universal $\Z[a,b]$ Cocycle Theory, Reduced Rational Coprimality \& Balanced Classification (Section~\ref{sec:gen-ab}):}
+    Lifting the determinant, commutator, and adjacent-swap laws to arbitrary commutative rings
+    $\Z[a,b]$ places Collatz $3x+1$ inside the full family $T_{a,b,c}(x) = (bx+c)/a$: we derive
+    the universal Halbeisen--Hungerb\"uhler extremal envelope, prove full coprimality
+    $\gcd(2^S - b^A, \Drift_{2,b}(w)) = 1$ across all odd $b$ and primitive mechanical words
+    (fixing exact lowest-terms denominators of reduced rational cycles~\cite{Lagarias1990Rational}),
+    give an elementary proof (without Mih\u{a}ilescu's theorem) classifying all primitive
+    $\Delta = 1$ balanced cycles of odd $(2,b,1)$ maps as strictly the Mersenne slopes $b = 2^S - 1$
+    ($A=1$), prove non-Mersenne odd slopes (e.g.\ $5x+1$) admit zero balanced cycles despite
+    possessing $\Delta = 2$ cycles, and extend non-constant adjacent-swap synchronous closure
+    uniformly to all odd $(2,b,1)$ maps.
 \end{itemize}
 
 Every definition, lemma, positive theorem, and barrier witness in this manuscript is formalized and
@@ -250,9 +273,11 @@ and enforces automated bidirectional code--manuscript synchronization.
 
 \noindent\emph{Lean~4 formalization: \nolinkurl{CollatzLean/ChristoffelCycles.lean} (\S1),
 \nolinkurl{CollatzAnalytic/NoChristoffelCycles.lean},
+\nolinkurl{CollatzAnalytic/UniformSpreadCycleExclusion.lean} (\S3),
 \nolinkurl{CollatzAnalytic/MyhillPythagoreanSpread.lean},
-\nolinkurl{CollatzAnalytic/PolynomialSpreadBroxMyhill.lean} (\S2), and
-\nolinkurl{CollatzAnalytic/MyhillDeltaTwoStructure.lean} (\S1); see Section~\ref{sec:lean},
+\nolinkurl{CollatzAnalytic/PolynomialSpreadBroxMyhill.lean} (\S1),
+\nolinkurl{CollatzAnalytic/MyhillDeltaTwoStructure.lean} (\S1), and
+\nolinkurl{CollatzAnalytic/CircularTwoBalancedStructure.lean} (\S1--\S3); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
 We match the exact list-based conventions of our Lean~4 formalization
@@ -306,38 +331,76 @@ elementary proof (via the single-monomial mechanical shift $\Drift(w_1) - \Drift
 $\Delta(w) = 1$ baseline. The relevance of the next stratum $\Delta(w) \leq 2$ to bounded-spread Collatz
 orbits is captured by the following archimedean clamp:
 
+\begin{proposition}[Unconditional Spread Floor: $x_{\max} > 3 x_{\min}$]
+  \label{prop:spread-three-floor}
+  \emph{(\leanref{UniformSpreadCycleExclusion}{nontrivial_cycle_spread_gt_three}, \leanref{UniformSpreadCycleExclusion}{no_nontrivial_isCollatzStep_cycle_of_spread_le_three})}
+  Every $S$-periodic positive Collatz trajectory ($S \geq 1$) satisfying $x_i \leq 3 x_j$ for all
+  $i, j \in \N$ collapses to the trivial $\{1, 2\}$ orbit. Equivalently, every non-trivial
+  positive Collatz cycle satisfies $x_{\max} > 3 x_{\min}$ uniformly in the period $S$ and circuit count.
+\end{proposition}
+
+\begin{lemma}[Primitive-Cycle Pigeonhole Odd-Count Bound]
+  \label{lem:pigeonhole-odd}
+  \emph{(\leanref{CircularTwoBalancedStructure}{primitive_cycle_odd_count_le})}
+  Along any primitive $S$-periodic positive Collatz trajectory on $w \in \{0,1\}^S$ (pairwise
+  distinct on $0 \leq i < S$) confined to $[x_{\min}, x_{\max}]$ with $x_{\max} < 4 x_{\min}$, all
+  $A = |w|_1$ odd iterates are distinct odd integers in $[x_{\min}, x_{\max}]$, forcing
+  $2 A \leq 3 x_{\min} + 1$.
+\end{lemma}
+
 \begin{proposition}[Narrow-Spread Clamp: $\mathrm{spread} \leq 4 \implies \Delta_k(w) \leq 2$]
   \label{prop:spread-four-clamp}
   Let $x : \N \to \N$ be a positive trajectory of \eqref{eq:collatz-step} with parity sequence
   $w : \N \to \{0,1\}$ confined to $[x_{\min}, x_{\max}]$ with $1 \leq x_{\min}$ and
   $x_{\max} \leq 4 x_{\min}$.
   \begin{enumerate}[leftmargin=*,nosep]
-    \item \emph{\textbf{Global $\Delta_k \leq 2$ Dissonance Bound} (\leanref{PolynomialSpreadBroxMyhill}{narrow_spread_four_forces_myhill_dissonance_le_two}):}
+    \item \emph{\textbf{Local Window $\Delta_k \leq 2$ Bound} (\leanref{PolynomialSpreadBroxMyhill}{narrow_spread_four_forces_myhill_dissonance_le_two}):}
       For every window length $k \in \N$ satisfying $2k \leq 3 x_{\min}$ and all offsets
       $r_1, r_2 \in \N$, the sliding-window ones-counts satisfy $|w_{[r_1, r_1+k)}|_1 \leq
       |w_{[r_2, r_2+k)}|_1 + 2$.
-    \item \emph{\textbf{Forbidden Subwords \& $3$-Letter Alphabet} (\leanref{MyhillDeltaTwoStructure}{strict_spread_four_forbids_double_zero}, \leanref{MyhillDeltaTwoStructure}{spread_four_forbids_quadruple_one}):}
+    \item \emph{\textbf{Pure-Pigeonhole Global Primitive Clamp} (\leanref{CircularTwoBalancedStructure}{primitive_strict_spread_four_forces_global_delta_le_two}):}
+      If $x$ is primitive of period $S \geq 1$ with strict spread $x_{\max} < 4 x_{\min}$, then
+      $|w_{[r_1, r_1+k)}|_1 \leq |w_{[r_2, r_2+k)}|_1 + 2$ holds \textbf{unconditionally} for
+      \emph{every} window length $k \leq S$ and all $r_1, r_2 \in \N$, with zero external
+      computational verification assumptions.
+    \item \emph{\textbf{Forbidden Subwords} (\leanref{MyhillDeltaTwoStructure}{strict_spread_four_forbids_double_zero}, \leanref{MyhillDeltaTwoStructure}{spread_four_forbids_quadruple_one}):}
       The trajectory contains no four consecutive odd steps $1111$; if $x_{\max} < 4 x_{\min}$, it
-      also forbids consecutive even steps $00$, restricting all Syracuse circuits to $\{10, 110, 1110\}$.
+      also forbids consecutive even steps $00$.
   \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-  Suppose for contradiction that $W + 3 \leq |w_{[r_1, r_1+k)}|_1$, where $W := |w_{[r_2, r_2+k)}|_1 \leq k$.
+  Suppose for contradiction that $W + 3 \leq |w_{[r_1, r_1+k)}|_1$, where $W := |w_{[r_2, r_2+k)}|_1$.
   Comparing $k$-step trajectory growth $x_{r_1+k}/x_{r_1} \geq (3/2)^{W+3} 2^{-(k-W-3)}$ against
   $x_{r_2+k}/x_{r_2} \leq ((3x_{\min}+1)/(2x_{\min}))^W 2^{-(k-W)}$ yields the Pythagorean spread pump
   (\leanref{MyhillPythagoreanSpread}{pythagorean_comma_myhill_spread_pump}):
   \[
     27\,(3 x_{\min})^W x_{\min}^2 \leq (3 x_{\min} + 1)^W x_{\max}^2 \leq 16\,(3 x_{\min} + 1)^W x_{\min}^2.
   \]
-  Canceling $x_{\min}^2 > 0$ and using $1 + u \leq e^u$ with $2W \leq 2k \leq 3 x_{\min}$ gives
-  \[
-    \frac{27}{16} \leq \left(1 + \frac{1}{3 x_{\min}}\right)^W \leq \exp\!\left(\frac{W}{3 x_{\min}}\right)
-    \leq e^{1/2} < \frac{27}{16} \quad \Big(\text{since } e < \frac{729}{256} = 2.84765625\Big),
-  \]
-  a contradiction. Similarly, $00$ forces $x_{j+2} = x_j/4 \leq x_{\max}/4 < x_{\min}$ when
-  $x_{\max} < 4 x_{\min}$, while $1111$ forces $16 x_{j+4} = 81 x_j + 65 > 64 x_{\min} \geq 16 x_{\max}$.
+  Canceling $x_{\min}^2 > 0$ and using $1 + u \leq e^u$: in (1), $2W \leq 2k \leq 3 x_{\min}$ gives
+  $(1 + 1/(3x_{\min}))^W \leq e^{1/2} < 27/16$. In (2), if $x_{\min} \leq 8$, then $x_{\max} \leq 31$
+  forces the orbit into $\{1, 2\}$ (so $S \leq 2$ by primitivity and $\Delta_k \leq 2$ trivially);
+  if $x_{\min} \geq 9$, Lemma~\ref{lem:pigeonhole-odd} gives $2W \leq 2A \leq 3x_{\min} + 1$, whence
+  $27W \leq 14(3x_{\min})$ and $(1 + 1/(3x_{\min}))^W \leq e^{14/27} < 27/16$ (since
+  $e^{14} < (27/16)^{27}$), a contradiction. Similarly, $00$ forces $x_{j+2} = x_j/4 \leq x_{\max}/4
+  < x_{\min}$ when $x_{\max} < 4 x_{\min}$, while $1111$ forces $16 x_{j+4} = 81 x_j + 65 > 64 x_{\min} \geq 16 x_{\max}$.
 \end{proof}
+
+\begin{proposition}[Three-Letter Parsing, $\{110, 1110\}^*$ Closure \& $\Delta \leq 2$ Coexistence Obstruction]
+  \label{prop:three-letter-structure}
+  Let $w \in \{0,1\}^S$ ($S \geq 1$) be a parity word.
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Unconditional $\{110, 1110\}^*$ Closure} (\leanref{CircularTwoBalancedStructure}{no_cycle_in_110_1110_subshift}):}
+      Every non-empty word $w \in \{110, 1110\}^*$ satisfies $2^S < 3^A$ and admits no positive
+      periodic Collatz trajectory.
+    \item \emph{\textbf{Cyclic Parsing into $\{10, 110, 1110\}^*$} (\leanref{CircularTwoBalancedStructure}{strict_spread_four_parses_three_letter}):}
+      Every $S$-periodic positive trajectory with $x_{\max} < 4 x_{\min}$ rotates to a concatenation
+      of blocks in $\{10, 110, 1110\}$.
+    \item \emph{\textbf{Coexistence Obstruction} (\leanref{CircularTwoBalancedStructure}{delta_le_two_forbids_1110111_and_0101010}):}
+      If $w$ satisfies $\Delta_7(w) \leq 2$, then $w$ cannot contain both $1110111$ (weight $6$ in
+      length $7$) and $0101010$ (weight $3$ in length $7$) as circular length-$7$ factors.
+  \end{enumerate}
+\end{proposition}
 
 Moving from $\Delta(w) = 1$ to $\Delta(w) = 2$ permits local adjacent transpositions $01 \leftrightarrow 10$
 inside blocks without exceeding sliding-window discrepancy $2$, unlocking exponential word growth $2^N$.
@@ -348,7 +411,8 @@ inside blocks without exceeding sliding-window discrepancy $2$, unlocking expone
 % ============================================================================
 
 \noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/LowSelfShiftSwapExclusion.lean} (\S1),
-\nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean} (\S1--\S6), and
+\nolinkurl{CollatzAnalytic/SynchronousBlockSubshiftClosure.lean} (\S1--\S6),
+\nolinkurl{CollatzAnalytic/MultiBlockSynchronousClosure.lean} (\S1--\S4), and
 \nolinkurl{CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean} (\S1--\S2); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
@@ -476,6 +540,53 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
   alphabet requires unequal block lengths, motivating Section~\ref{sec:async-floor}.
 \end{remark}
 
+\subsection*{Multi-Block $k$-Ary Synchronous Closure Beyond Binary Alphabets}
+
+The binary synchronous mechanism extends naturally to arbitrary $k$-ary block alphabets
+$\mathcal{B} = \{B_0, \dots, B_{k-1}\} \subset \{0,1\}^P$ ($|B_i|_1 = Q$, $3^Q < 2^P$). Given a
+selector string $s = [s_0, \dots, s_{N-1}] \in \{0, \dots, k-1\}^N$, let $W_{\mathcal{B}}(s) :=
+B_{s_0} \cdots B_{s_{N-1}}$ (\leanref{MultiBlockSynchronousClosure}{kBlocksWord}), and when the block
+drifts factor as $\Drift(B_i) = d_0 + 2^a 3^b m_i$, define the weighted selector polynomial
+(\leanref{MultiBlockSynchronousClosure}{weightedSelPoly})
+\begin{equation}
+  \mathcal{P}_{P,Q;m}(s) := \sum_{j=0}^{N-1} m_{s_j}\, 2^{Pj} 3^{Q(N-1-j)}.
+  \label{eq:weighted-sel-poly}
+\end{equation}
+
+\begin{theorem}[Multi-Block $k$-Ary Synchronous Closure]
+  \label{thm:kary-sync}
+  Suppose $\mathcal{B} = (B_i)_{i=0}^{k-1} \subset \{0,1\}^P$ obeys $|B_i| = P \geq 1$,
+  $|B_i|_1 = Q \geq 1$ ($3^Q < 2^P$), and $\Drift(B_i) = d_0 + 2^a 3^b m_i$ with weights
+  $0 \leq m_i \leq M \leq 2^P - 3^Q$.
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Non-Constant Selectors} (\leanref{MultiBlockSynchronousClosure}{shortcutWordDrift_kBlocksWord_eq}, \leanref{MultiBlockSynchronousClosure}{weightedSelPoly_shift_identity}, \leanref{MultiBlockSynchronousClosure}{multi_block_synchronous_nonconst_no_integer_cycle}):}
+      For every selector $s$ on which $m_{s_j}$ is non-constant, rotating a minimal-weight symbol
+      $i_0$ to index $0$ yields
+      $2^P(\mathcal{P}(R s') - \mathcal{P}(s')) = (2^P - 3^Q)(m_{i_0}\,\mathrm{geom}_{P,Q}(N) - \mathcal{P}(s')) < 0$
+      and traps $\mathcal{P}(s'), \mathcal{P}(R s') \in (0, M\,\mathrm{geom}_{P,Q}(N))$, forcing
+      $\CycleDen(W_{\mathcal{B}}(s)) \nmid \Drift(W_{\mathcal{B}}(s))$.
+    \item \emph{\textbf{All-Selector $k^N$ Closure} (\leanref{MultiBlockSynchronousClosure}{multi_block_synchronous_all_selectors_no_integer_cycle}):}
+      If additionally $(2^P - 3^Q) \nmid \Drift(B_i)$ for every $0 \leq i < k$, then
+      \textbf{every} non-empty $k$-ary word $W_{\mathcal{B}}(s)$ ($k^N$ words at block length $N$)
+      fails integer-cycle divisibility.
+  \end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Ternary $(5,3)$ and $> 1/2$-Bit/Symbol $13$-Ary $(7,4)$ Subshifts]
+  \label{cor:high-entropy}
+  Theorem~\ref{thm:kary-sync} unconditionally excludes all non-empty words in:
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Ternary $(5,3)$ Subshift ($3^N$ words)} (\leanref{MultiBlockSynchronousClosure}{ternary_five_three_subshift_no_integer_cycle}):}
+      $\mathcal{B}_{5,3} = \{11010, 10110, 11001\}$ has drifts $\{23, 29, 31\} = 23 + 2\cdot \{0, 3, 4\}$
+      with span $M = 4 \leq 5 = 2^5 - 3^3$ and entropy $\frac{1}{5}\log_2 3 \approx 0.3170$ bits/symbol.
+    \item \emph{\textbf{High-Entropy $13$-Ary $(7,4)$ Subshift ($13^N$ words, $h_{\mathrm{top}} > 1/2$)} (\leanref{MultiBlockSynchronousClosure}{high_entropy_seven_four_subshift_no_integer_cycle}):}
+      Taking $13$ distinct length-$7$, weight-$4$ blocks starting with $1$ (drifts
+      $65 + 2 m_i \in [65, 157]$, $0 \leq m_i \leq 46 \leq 47 = 2^7 - 3^4$, none divisible by~$47$)
+      closes all $13^N$ words simultaneously while satisfying $2^7 < 13^2$, hence strictly exceeding
+      half a bit of topological entropy per symbol ($h_{\mathrm{top}} = \frac{1}{7}\log_2 13 \approx 0.5286$ bits/symbol).
+  \end{enumerate}
+\end{corollary}
+
 % ============================================================================
 \section{Asynchronous \texorpdfstring{$\{U, V\}^*$}{\{U, V\}*} Subshifts and \texorpdfstring{$\{2,3\}$}{\{2,3\}}-Smooth Determinant Floors}
 \label{sec:async-floor}
@@ -483,8 +594,9 @@ the selector polynomial (\leanref{SynchronousBlockSubshiftClosure}{selPoly})
 
 \noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AsyncSmoothDetFloor.lean} (\S1--\S8),
 \nolinkurl{CollatzAnalytic/DeltaTwoPhaseTransition.lean} (\S1--\S2),
-\nolinkurl{CollatzAnalytic/TwoLogMeasureSharp.lean}, and
-\nolinkurl{CollatzAnalytic/DiophantineCycleBounds.lean} (\S1, \S3); see Section~\ref{sec:lean},
+\nolinkurl{CollatzAnalytic/TwoLogMeasureSharp.lean},
+\nolinkurl{CollatzAnalytic/DiophantineCycleBounds.lean} (\S1, \S3), and
+\nolinkurl{CollatzAnalytic/ParameterizedDiophantineTower.lean} (\S1--\S5); see Section~\ref{sec:lean},
 Table~\ref{tab:lean-crossref}.}\medskip
 
 When $U$ and $V$ have unequal lengths ($|U| \neq |V|$), shifting a selector $s \in \{0,1\}^N$ by one
@@ -703,6 +815,11 @@ machine-checked Pad\'e linear-form measure in $\log 2$ and $\log 3$~\cite{Rhin19
         \label{eq:sb-tower-cap}
       \end{equation}
       admits no $S$-periodic positive Collatz trajectory.
+    \item \emph{\textbf{Upper Stern--Brocot Tree Tower Closure} (\leanref{DiophantineCycleBounds}{baker_rhin_upper_stern_brocot_tower_no_cycle}):}
+      Under the same straddling, base non-divisibility, and suffix hypotheses on any upper
+      Stern--Brocot pair $(U, V)$, every non-empty selector $s$ whose word $w = W_{U,V}(s)$ satisfies
+      $3^A < 2^S$ and $2^{189} S^{15} 3^{|U|_1} \leq 2^{|U|-1} 3^{|V|_1 - 1}$ admits no
+      $S$-periodic positive Collatz trajectory.
   \end{enumerate}
 \end{theorem}
 
@@ -738,6 +855,55 @@ machine-checked Pad\'e linear-form measure in $\log 2$ and $\log 3$~\cite{Rhin19
   1.44 \times 10^{17}$ admits no positive periodic Collatz trajectory—including simultaneous high-$n_0,
   n_1$ combinations whose slopes $A/S$ accumulate toward $\log_3 2$ and whose cycle heights exceed $2^{92}$.
 \end{corollary}
+
+\begin{theorem}[Parameterized $(a, b, \kappa, C)$ Diophantine Measure \& Stern--Brocot Tower Scaling]
+  \label{thm:param-tower}
+  \leavevmode
+  \begin{enumerate}[leftmargin=*]
+    \item \emph{\textbf{Abstract Two-Logarithm Measure \& Polynomial Ceiling} (\leanref{ParameterizedDiophantineTower}{HasLogMeasure}, \leanref{ParameterizedDiophantineTower}{pade_kappa14_hasLogMeasure}, \leanref{ParameterizedDiophantineTower}{gen_log_measure_cycle_min_poly_bound}):}
+      Say $(a,b)$ ($a \geq 2, b \geq 1$) has effective measure $(C, \kappa)$ (\texttt{HasLogMeasure})
+      when $(C S^\kappa)^{-1} \leq S \log a - A \log b$ for all $b^A < a^S$ ($A \geq 1$). Whenever
+      $0 < C \leq K$, any positive $S$-periodic trajectory of $(b x + 1)/a$ along $w$ obeys
+      $b x_{\min} \leq K S^{\kappa + 1}$. Unconditionally, $(2, 3)$ satisfies \texttt{HasLogMeasure} with
+      $(\kappa, C) = (14, 15\cdot 10^{55})$.
+    \item \emph{\textbf{Universal Suffix Bound \& Parameterized Tower Closure} (\leanref{ParameterizedDiophantineTower}{mechList_gen_suffixBounded}, \leanref{ParameterizedDiophantineTower}{gen_measure_stern_brocot_tower_no_cycle}):}
+      Every lower mechanical word $c_{P,Q}$ with $b^Q \leq a^{P+1}$ obeys the uniform suffix bound
+      $b^{|v|_1} \leq a b\,a^{|v|}$ across $v <:+ c_{P,Q}$. On any coprime lower Stern--Brocot
+      convergent pair $(U, V)$ straddling $\log_b a$ with base non-divisibility and suffix bounds,
+      every non-empty selector $s$ whose word $w = W_{U,V}(s)$ satisfies $b^A < a^S$ and
+      \begin{equation}
+        \big((a - 1)a K + (2a - 1)ab\big)\, S^{\kappa + 1} < a^{|V| - 1}
+        \label{eq:param-tower-cap}
+      \end{equation}
+      admits no positive periodic trajectory of $(bx+1)/a$. In particular, at $(c_{485}, c_{1054})$
+      ($|V| = 1054$), improving $\kappa$ scales the closed length frontier super-linearly in
+      $1/(\kappa+1)$ as summarized in Table~\ref{tab:param-tower}.
+  \end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+  \centering
+  \caption{Level-4 Stern--Brocot $\{c_{485}, c_{1054}\}^*$ length horizons across linear-form measure
+  exponents $\kappa$ (Theorem~\ref{thm:param-tower}, \eqref{eq:param-tower-cap}).}
+  \label{tab:param-tower}
+  {\footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.25\textwidth}
+                      c c c
+                      >{\raggedright\arraybackslash}p{0.34\textwidth} @{}}
+    \toprule
+    \textbf{Measure Regime} & \textbf{$\kappa$} & \textbf{Bound $K$} & \textbf{Horizon $S_{\max}$} & \textbf{Lean~4 Witness} \\
+    \midrule
+    Unconditional Pad\'e / Rhin & $14$ & $15\cdot 10^{55}$ & $S \leq 2^{57}$ &
+      \leanref{ParameterizedDiophantineTower}{c485_c1054_unconditional_pade_no_cycle} \\
+    Conditional Laurent-type~\cite{Laurent2008LinearForms} & $2$ & $10^6$ & $S \leq 2^{344}$ &
+      \leanref{ParameterizedDiophantineTower}{c485_c1054_kappa2_no_cycle} \\
+    Conditional Optimal ($abc$ / Roth) & $1$ & $10^3$ & $S \leq 2^{521}$ &
+      \leanref{ParameterizedDiophantineTower}{c485_c1054_kappa1_no_cycle} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
 
 \begin{figure}[t]
   \centering
@@ -905,10 +1071,204 @@ Theorems~\ref{thm:baker-rhin-tower} and~\ref{thm:sub-17-27-no-cycle}).
     Synchronous ($\Delta \leq 2$) & $\{11010, 10110\}^N$, general $(u10v, u01v)$, $(11010)^r 110$ & All selectors fail $\CycleDen \mid \Drift$ (resp.\ non-constant selectors for general swap); no periodic cycle on $0 \leq k < S$. \\
     CF Cones ($\Delta \leq 2$) & $\{c_{27}, c_{19}\}^*$, $\{c_{485}, c_{84}\}^*$, $\{c_{485}, c_{1054}\}^*$ & Infinite exclusion rays; floor $x_j \geq 2^{92}$ across $\{c_{485}, c_{84}\}^*$; Baker--Rhin tower closure ($2^{189} S^{15} \leq 2^{|V|-1}$), closing $S \leq 2^{57}$ at $\{c_{485}, c_{1054}\}^*$. \\
     Sub-$17/27$ Slope Wedge & $27|w|_1 \leq 17|w|$, e.g.\ $w_{\mathrm{Slope}}(k)$ & Disjoint under rotations from $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$; unconditionally closed at trajectory level ($x_{\min} \leq 146 \implies$ trivial $\{1,2\}$ orbit). \\
+    Universal $\Z[a,b]$ Cocycles & $(bx+c)/a$ ($\gcd(a,b)=1$) on Stern--Brocot trees \& odd $(2,b,1)$ balanced/swap subshifts & Exact $\{a,b\}$-smooth determinant $(a-1)a^{|V|-1}b^{|U|_1}$, Halbeisen--Hungerb\"uhler envelope, $\gcd(2^S - b^A, \Drift_{2,b}(w))=1$, Mersenne $\Delta=1$ classification, universal $(2,b,1)$ swap closure, and $3x-1$, $5x+1$, $3x+5$ witnesses. \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
+
+% ============================================================================
+\section{Universal \texorpdfstring{$\Z[a,b]$}{Z[a,b]} Affine Cocycles and Stern--Brocot Determinants Beyond \texorpdfstring{$3x + 1$}{3x + 1}}
+\label{sec:gen-ab}
+% ============================================================================
+
+\noindent\emph{Lean~4 formalization: \nolinkurl{CollatzAnalytic/AffineSternBrocotCocycle.lean} (\S1--\S6),
+\nolinkurl{CollatzAnalytic/MultiBlockSynchronousClosure.lean} (\S6), and
+\nolinkurl{CollatzAnalytic/AffineCycleSharpness.lean} (\S1--\S4);
+see Section~\ref{sec:lean}, Table~\ref{tab:lean-crossref}.}\medskip
+
+A natural structural question is whether the $\{2,3\}$-smooth determinant law and swap cancellation
+depend on arithmetic coincidences specific to $(a,b) = (2,3)$, or instead reflect a general algebraic
+phenomenon for affine cocycles over arbitrary commutative rings $R$. Given $a, b \in R$ and a word
+$w \in \{0,1\}^*$, define the generalized Horner cocycle (\leanref{AffineSternBrocotCocycle}{genHornerDrift})
+and stammering determinant (\leanref{AffineSternBrocotCocycle}{genStammerDet}) by $\Drift_{a,b}([]) = 0$,
+\begin{equation}
+  \Drift_{a,b}(0 \cdot u) = a\,\Drift_{a,b}(u), \qquad
+  \Drift_{a,b}(1 \cdot u) = b^{|u|_1} + a\,\Drift_{a,b}(u),
+  \label{eq:gen-drift}
+\end{equation}
+and
+\begin{equation}
+  \det_{a,b}(U, V) := \big(a^{|U|} - b^{|U|_1}\big)\Drift_{a,b}(V)
+  - \big(a^{|V|} - b^{|V|_1}\big)\Drift_{a,b}(U) \in R.
+  \label{eq:gen-det}
+\end{equation}
+Setting $(R, a, b) = (\Z, 2, 3)$ recovers $\Drift(w)$ and $\StamDet(U,V)$ identically
+(\leanref{AffineSternBrocotCocycle}{genHornerDrift_two_three},
+\leanref{AffineSternBrocotCocycle}{genStammerDet_two_three}).
+
+\begin{proposition}[Universal $R$-Algebra Cocycle, Commutator, and Adjacent-Swap Laws]
+  \label{prop:gen-cocycle}
+  Over any commutative ring $R$ and any $a, b \in R$:
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Concatenation} (\leanref{AffineSternBrocotCocycle}{genHornerDrift_append}):}
+      $\Drift_{a,b}(u \cdot v) = b^{|v|_1}\Drift_{a,b}(u) + a^{|u|}\Drift_{a,b}(v)$.
+    \item \emph{\textbf{Commutator} (\leanref{AffineSternBrocotCocycle}{genHornerDrift_commutator}):}
+      $\Drift_{a,b}(U \cdot V) - \Drift_{a,b}(V \cdot U) = \det_{a,b}(U, V)$.
+    \item \emph{\textbf{Adjacent Swap} (\leanref{AffineSternBrocotCocycle}{genHornerDrift_adjacent_swap}):}
+      $\Drift_{a,b}(u \cdot 01 \cdot v) - \Drift_{a,b}(u \cdot 10 \cdot v) = (a - 1) a^{|u|} b^{|v|_1}$.
+  \end{enumerate}
+\end{proposition}
+
+In particular, the cancellation of non-$\{2,3\}$ prime factors in Theorem~\ref{thm:sync-closure}(2)
+($m = 1$) comes directly from the universal factor $a - 1 = 2 - 1 = 1$ at base $a = 2$.
+
+\begin{theorem}[Universal {$\Z[a,b]$} Determinant Identity \& Stern--Brocot $\{a,b\}$-Smoothness]
+  \label{thm:gen-sb-smooth}
+  Over any commutative ring $R$ and any $a, b \in R$:
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Global Eliminant} (\leanref{AffineSternBrocotCocycle}{genAsyncBlocksWord_det_identity}):}
+      For all blocks $U, V$ and selector $s$, setting $w = W_{U,V}(s)$,
+      \[
+        \big(a^{|U|} - b^{|U|_1}\big)\Drift_{a,b}(w) - \Drift_{a,b}(U)\big(a^{|w|} - b^{|w|_1}\big)
+        = \det_{a,b}(U,V) \cdot Q_{U,V}^{(a,b)}(s).
+      \]
+    \item \emph{\textbf{Stern--Brocot Recurrences} (\leanref{AffineSternBrocotCocycle}{genStammerDet_sternBrocot_recurrences}):}
+      $\det_{a,b}(U, UV) = a^{|U|}\det_{a,b}(U, V)$,
+      $\det_{a,b}(UV, V) = b^{|V|_1}\det_{a,b}(U, V)$,
+      $\det_{a,b}(U, VU) = b^{|U|_1}\det_{a,b}(U, V)$, and
+      $\det_{a,b}(VU, V) = a^{|V|}\det_{a,b}(U, V)$.
+    \item \emph{\textbf{Closed-Form $\{a,b\}$-Smoothness} (\leanref{AffineSternBrocotCocycle}{lowerSternBrocotPair_genStammerDet}, \leanref{AffineSternBrocotCocycle}{upperSternBrocotPair_genStammerDet}):}
+      Since $\det_{a,b}(0, 1) = a - 1$, every lower Stern--Brocot pair $(U, V)$ satisfies
+      $\det_{a,b}(U, V) = (a - 1)\,a^{|V|-1} b^{|U|_1}$, and every upper pair satisfies
+      $\det_{a,b}(U, V) = (a - 1)\,a^{|U|-1} b^{|V|_1 - 1}$.
+  \end{enumerate}
+\end{theorem}
+
+For integer maps $T_{a,b,c}(x) = (bx+c)/a$ (on $w_k = 1$) and $x/a$ (on $w_k = 0$) with
+$\gcd(a, b) = 1$, block telescoping (\leanref{AffineSternBrocotCocycle}{isGenAffineStep_block_eq})
+and periodic reduction (\leanref{AffineSternBrocotCocycle}{periodic_genAffineStep_cycle_eq}) reduce
+periodic orbits to $(a^S - b^A) x_r = c\,\Drift_{a,b}(R_r w)$, whence Theorem~\ref{thm:gen-sb-smooth}
+immediately enforces $\{a,b\}$-smooth boundary divisibility and floors across all Stern--Brocot levels:
+
+\begin{theorem}[Generalized Coprime $(a,b,c)$ Stern--Brocot Floor]
+  \label{thm:gen-affine-floor}
+  \emph{(\leanref{AffineSternBrocotCocycle}{gen_async_sternBrocot_divisibility_floor})}
+  Let $a \geq 2$, $b \geq 1$, $c \neq 0$ be integers with $\gcd(a, b) = 1$. For any lower
+  Stern--Brocot pair $(U, V)$ and non-empty selector $s$ containing $1$ such that
+  $a^S - b^A \neq 0$ on $w = W_{U,V}(s)$, every integer solution $x_j \in \Z$ of the rotated
+  cycle equation $(a^S - b^A) x_j = c\,\Drift_{a,b}(W_{U,V}(R^j s))$ satisfies
+  \[
+    a^{|V|-1} b^{|U|_1} \;\Big|\; \big(a^{|U|} - b^{|U|_1}\big) x_j - c\,\Drift_{a,b}(U)
+    \qquad\text{and}\qquad
+    \big|\big(a^{|U|} - b^{|U|_1}\big) x_j - c\,\Drift_{a,b}(U)\big| \geq a^{|V|-1} b^{|U|_1}.
+  \]
+\end{theorem}
+
+\begin{theorem}[Higher-Order Halbeisen--Hungerb\"uhler Extremal Envelope]
+  \label{thm:hh-envelope}
+  Let $a \geq 1$ and $b \geq 0$ be integers, let $(U, V)$ be \textbf{any} lower or upper
+  Stern--Brocot pair, and let $p = |s|_0$, $q = |s|_1$ be the block multiplicities of any selector
+  $s \in \{0,1\}^*$. Because $\det_{a,b}(U, V) \geq 0$, two-sided commutator bubble-sorting
+  (\leanref{AffineSternBrocotCocycle}{genBlocksWord_drift_ge_reverse_sorted},
+  \leanref{AffineSternBrocotCocycle}{genBlocksWord_drift_le_sorted},
+  \leanref{AffineSternBrocotCocycle}{sternBrocot_halbeisen_hungerbuhler_envelope}) traps every
+  asynchronous drift tightly inside the two-sided rational envelope
+  \begin{equation}
+    \Drift_{a,b}(V^q U^p) \;\leq\; \Drift_{a,b}(W_{U,V}(s)) \;\leq\; \Drift_{a,b}(U^p V^q).
+    \label{eq:hh-envelope}
+  \end{equation}
+\end{theorem}
+
+\begin{corollary}[Classical Halbeisen--Hungerb\"uhler Level-$0$ Recovery]
+  \label{cor:hh-level0}
+  \emph{(\leanref{AffineSternBrocotCocycle}{halbeisen_hungerbuhler_level0_corollary})}
+  Specializing Theorem~\ref{thm:hh-envelope} to $(a, b) = (2, 3)$ and Level~$0$ blocks
+  $(U, V) = (0, 1)$ recovers for every binary word $w \in \{0,1\}^S$ with $A = |w|_1$ the sharp
+  Halbeisen--Hungerb\"uhler bounds~\cite{Halbeisen1997Rational}
+  \[
+    3^A - 2^A \;\leq\; \Drift(w) \;\leq\; 2^{S - A}\big(3^A - 2^A\big).
+  \]
+\end{corollary}
+
+\begin{corollary}[Sharpness on Full Periodic Orbits of $3x-1$, $5x+1$, and $3x+5$]
+  \label{cor:gen-sharpness}
+  The sign ($c = +1$), base $(2, 3)$, and coprimality ($c = 1$) conditions separating Collatz cycle
+  non-existence from Theorems~\ref{thm:gen-sb-smooth}--\ref{thm:gen-affine-floor} are strictly
+  sharp on genuine periodic orbits
+  (\leanref{AffineSternBrocotCocycle}{gen_affine_sharpness_witnesses}):
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{$3x + 5$ Synchronous $\{11010, 10110\}^N$ Dichotomy} (\leanref{AffineCycleSharpness}{three_x_plus_five_synchronous_sharpness}):}
+      For every $N \geq 1$, \textbf{both} constant selectors $0^N$ ($x_0 = 23$) and $1^N$ ($x_0 = 29$)
+      realize genuine positive $5N$-periodic trajectories of $(3x+5)/2$ on $\{23, 37, 58, 29, 46\}$,
+      whereas all $2^N - 2$ non-constant selectors fail $(2^{5N} - 3^{3N}) \mid 5\,\Drift(w)$ and
+      admit no periodic orbit.
+    \item \emph{\textbf{$5x + 1$ Small-Slope Cycles} (\leanref{AffineCycleSharpness}{five_x_plus_one_real_cycles}):}
+      At $(a, b, c) = (2, 5, 1)$ ($S = 7, A = 3$), both the $1$-circuit word $w_{13} = 1110000$
+      ($\{13, 33, 83, 208, 104, 52, 26\}$) and the $2$-circuit ($\Delta = 2$) word $w_{17} = 1100100$
+      ($\{17, 43, 108, 54, 27, 68, 34\}$) form genuine positive integer cycles.
+    \item \emph{\textbf{$3x - 1$ Narrow-Spread $\Delta = 1$ Cycle} (\leanref{AffineCycleSharpness}{three_x_minus_one_spread_two_cycle}):}
+      At $c = -1$, the balanced word $w = 110 = R_1(c_{3,2})$ forms the positive cycle $\{5, 7, 10\}$
+      obeying $x_{\max} = 2 x_{\min} < 3 x_{\min}$.
+  \end{enumerate}
+\end{corollary}
+
+In the $(2, b, 1)$ family $T_{2,b,1}$ for odd $b \geq 1$, two cyclic rotations of a primitive
+mechanical word $w_{\mathrm{mech}}(A, S)$ ($1 \leq A < S$, $\gcd(A, S) = 1$) differ by a single
+adjacent transposition $10 \leftrightarrow 01$, strengthening non-divisibility to universal
+coprimality with $2^S - b^A$ and classifying the entire $\Delta = 1$ integer locus without appeal
+to Catalan's conjecture (Mih\u{a}ilescu's theorem):
+
+\begin{theorem}[Reduced-Rational Coprimality \& Balanced ($\Delta = 1$) Classification for Odd $(2, b, 1)$ Maps]
+  \label{thm:balanced-2b-class}
+  \emph{(\leanref{AffineCycleSharpness}{balanced_two_b_drift_coprime},
+  \leanref{AffineCycleSharpness}{two_pow_sub_odd_pow_eq_one_iff},
+  \leanref{AffineCycleSharpness}{balanced_two_b_cycle_classification})}
+  Let $b \geq 1$ be odd and let $1 \leq A < S$ satisfy $\gcd(A, S) = 1$.
+  \begin{enumerate}[leftmargin=*,nosep]
+    \item \emph{\textbf{Full Coprimality (Reduced Rational Cycles):}}
+      For \textbf{every} cyclic rotation $w = R^r w_{\mathrm{mech}}(A, S)$ ($r \in \N$),
+      \[
+        \gcd\!\big(2^S - b^A,\; \Drift_{2,b}(w)\big) = 1.
+      \]
+      Consequently, the unique rational periodic point $x_0 = \Drift_{2,b}(w)/(2^S - b^A) \in \Q$
+      of $T_{2,b,1}$ along $w$ is automatically reduced in lowest terms with exact denominator
+      $|2^S - b^A|$~\cite{Lagarias1990Rational}.
+    \item \emph{\textbf{Elementary Exponential Diophantine Lemma ($b \geq 3$):}}
+      The equation $2^S - b^A = 1$ holds in positive integers if and only if $A = 1$ and $b = 2^S - 1$.
+      (Even exponents $A = 2k$ fail modulo $4$, while odd exponents $A = 2k + 1 \geq 3$ factor
+      $b^{2k+1} + 1 = (b + 1)\big(1 + \sum_{j=0}^{k-1} b^{2j+1}(b - 1)\big)$ into an odd cofactor
+      $\geq 7$ dividing $2^S$.)
+    \item \emph{\textbf{If-and-Only-If Balanced Classification ($b \geq 3$):}}
+      The generalized map $T_{2,b,1}$ admits a positive $S$-periodic integer orbit realizing the
+      lower mechanical word $w_{\mathrm{mech}}(A, S)$ \emph{if and only if} $A = 1$ and $b = 2^S - 1$
+      is Mersenne, in which case it is realized explicitly by the Mersenne orbit
+      $\{1, 2^{S-1}, 2^{S-2}, \dots, 2\}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Non-Mersenne Balanced Exclusion \& the $5x+1$ Contrast]
+  \label{cor:non-mersenne-balanced}
+  \emph{(\leanref{AffineCycleSharpness}{no_balanced_cycle_of_non_mersenne_odd})}
+  If $b \geq 3$ is odd and non-Mersenne ($b \neq 2^S - 1$ for all $S$, e.g.\ $b = 5, 9, 11, 13, \dots$),
+  then $T_{2,b,1}$ admits \textbf{zero} primitive balanced ($\Delta = 1$) positive integer cycles
+  for all coprime $1 \leq A < S$. In particular, $5x + 1$ admits zero balanced cycles, placing the
+  genuine $\Delta = 2$ cycle at $17$ ($1100100$, Corollary~\ref{cor:gen-sharpness}(2)) strictly inside
+  the higher-discrepancy stratum.
+\end{corollary}
+
+Moreover, the same single-swap synchronous cancellation mechanism from Theorem~\ref{thm:sync-closure}(2)
+transfers intact across every odd $(2, b, 1)$ affine map:
+
+\begin{theorem}[Universal $(2, b, 1)$ Adjacent-Swap Synchronous Closure]
+  \label{thm:gen-2b-swap-sync}
+  \emph{(\leanref{MultiBlockSynchronousClosure}{gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle})}
+  Let $b \geq 1$ be odd, let $B_0 = u \cdot 10 \cdot v$, $B_1 = u \cdot 01 \cdot v$ be any
+  adjacent-swap block pair satisfying $b^{|B_0|_1} < 2^{|B_0|}$, and let $s \in \{0,1\}^N$ be
+  \textbf{any} non-constant selector containing both $0$ and $1$. Setting $w = W_{B_0, B_1}(s)$,
+  $(2^{|w|} - b^{|w|_1}) \nmid \Drift_{2,b}(w)$ and $w$ admits no $|w|$-periodic integer trajectory
+  of $T_{2,b,1}$.
+\end{theorem}
 
 % ============================================================================
 \section{Discussion and Open Directions}
@@ -930,20 +1290,23 @@ routine perturbation of Christoffel words nor uniformly intractable:
     aperiodic $\Delta = 2$ words in $\{11010, 110\}^*$ that terminate renormalization before reaching
     $(c_{27}, c_{19})$.
   \item \textbf{Status of the remaining gap toward $x_{\max}/x_{\min} > 4$:}
-    By Proposition~\ref{prop:spread-four-clamp} (together with $2 k \leq 3 x_{\min}$, which holds for
-    full period $k = S$ on every putative non-trivial cycle since $x_{\min} > 2^{71} \gg S$~\cite{Barina2025Limit,Hercher2023Cycles}),
-    closing all asynchronous $\Delta(w) = 2$ parity words would unconditionally force every
-    non-trivial positive Collatz cycle to satisfy $x_{\max}/x_{\min} > 4$.
+    Proposition~\ref{prop:spread-three-floor} establishes $x_{\max}/x_{\min} > 3$ unconditionally,
+    and Proposition~\ref{prop:spread-four-clamp}(2) together with Proposition~\ref{prop:three-letter-structure}
+    show without external verification bounds that any primitive strict-spread-$<4$ cycle obeys
+    global $\Delta(w) \leq 2$ and rotates into $\{10, 110, 1110\}^* \setminus \{110, 1110\}^*$ while
+    forbidding coexisting $1110111$ and $0101010$ windows.
     Theorem~\ref{thm:sub-17-27-no-cycle} already closes the entire sub-$17/27$ band $[23/37, 17/27]$
-    unconditionally at the trajectory level, and Theorem~\ref{thm:baker-rhin-tower} excludes every
-    Stern--Brocot subshift $\{U_k, V_k\}^*$ up to period $S \leq 2^{(|V_k|-190)/15} \to \infty$
+    unconditionally at the trajectory level, and Theorem~\ref{thm:baker-rhin-tower} excludes both
+    lower and upper Stern--Brocot subshifts $\{U_k, V_k\}^*$ up to period $S \leq 2^{(|V_k|-190)/15} \to \infty$
     (such as $S \leq 2^{57}$ at $(c_{485}, c_{1054})$). Thus the sole remaining obstruction to an
     unconditional proof of $x_{\max}/x_{\min} > 4$ lies in \emph{super-$17/27$} asynchronous
     $\Delta(w) = 2$ words whose length $S$ exceeds the Pad\'e exponential capacity of their
     enclosing block alphabet (and non-Stern--Brocot $\Delta(w) = 2$ words on coarse alphabets such
     as $\{11010, 110\}^*$ whose $2^a 3^b$ determinant floor sits below $x_{\min}$), linking the
     remaining open regime directly to sharper linear forms in logarithms~\cite{Rhin1987Pade} and
-    effective $S$-unit bounds~\cite{Adamczewski2007Complexity,Tao2022Almost}.
+    effective $S$-unit bounds~\cite{Adamczewski2007Complexity,Tao2022Almost}, while
+    Section~\ref{sec:gen-ab} packages the underlying cocycle and Stern--Brocot smoothness machinery
+    as a reusable $\Z[a,b]$ framework for general affine maps.
 \end{enumerate}
 
 % ============================================================================
@@ -953,21 +1316,24 @@ routine perturbation of Christoffel words nor uniformly intractable:
 % ============================================================================
 
 All mathematical claims in this manuscript are formalized in Lean~4
-(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained $29$-file workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
+(\texttt{v4.36.0})~\cite{Moura2021Lean4,Pang2026Verified} within the self-contained $35$-file workspace in \texttt{lean4/}~\cite{Pang2026DraftManuscripts}. Finite
 certificates—such as the $171$-digit determinant $\StamDet(c_{485}, c_{84}) = 2^{83} 3^{306}$,
 convergence of all $1 \leq n \leq 146$ within $77$ Syracuse steps, and the
 sliding-window balance checks on $w_{\mathrm{Slope78}}$—are evaluated purely by kernel reduction
 (\texttt{decide}/\texttt{rfl}) with zero occurrences of \texttt{sorryAx} or boolean reflection
 (\texttt{native\_decide}/\texttt{Lean.ofReduceBool}). The audit script \simref{verify_lean4_kernel.py}
-compiles all $26$ paper modules plus \nolinkurl{ManuscriptVerification.lean} ($27$ targets) and verifies that every
-one of the $53$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+compiles all $32$ paper modules plus \nolinkurl{ManuscriptVerification.lean} ($33$ targets) and verifies that every
+one of the $104$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 
 Complementing the formal proofs, a companion exact-arithmetic Python/SymPy suite in
 \texttt{simulations/}~\cite{Pang2026DraftManuscripts} provides independent cross-validation and figure
 generation without entering the theorem trust base: \simref{delta_two_phase_transition_lab.py} profiled
 the finite evader witnesses via exact rational arithmetic; \simref{delta2_sympy_verification.py}
-symbolically confirms zero residuals for \eqref{eq:det-identity}, \eqref{eq:sb-recurrences}, adjacent-swap
-and infinite-ray identities, factors the Levels~1--3 determinants via \texttt{sympy.factorint}~\cite{Meurer2017SymPy},
+symbolically confirms zero residuals for \eqref{eq:det-identity}, \eqref{eq:sb-recurrences}, adjacent-swap,
+infinite-ray, and universal $\Z[a,b]$ identities (\eqref{eq:gen-drift}--\eqref{eq:gen-det},
+Proposition~\ref{prop:gen-cocycle}, Theorem~\ref{thm:gen-sb-smooth}, Corollary~\ref{cor:gen-sharpness},
+and Theorems~\ref{thm:balanced-2b-class}--\ref{thm:gen-2b-swap-sync}),
+factors the Levels~1--3 determinants via \texttt{sympy.factorint}~\cite{Meurer2017SymPy},
 and records numerical values in \simref{results_summary.json}; \simref{generate_delta2_figures.py}
 renders Figures~\ref{fig:phase-diagram}--\ref{fig:phase-split} at $300$~DPI~\cite{Hunter2007Matplotlib,Harris2020NumPy};
 and \simref{sync_lean_manuscript.py} and \simref{verify_manuscript_claims.py} enforce bidirectional
@@ -1011,7 +1377,7 @@ code--manuscript synchronization (Table~\ref{tab:simulations} and Table~\ref{tab
     \hypertarget{sim:verify_lean4_kernel.py}{\nolinkurl{verify_lean4_kernel.py}} &
       Kernel audit &
       \texttt{lean4/}, \texttt{lake} CLI &
-      Topologically compiles $27$ modules (\texttt{--rebuild}) and audits $53$ \texttt{\#print axioms} traces. \\
+      Topologically compiles $33$ modules (\texttt{--rebuild}) and audits $104$ \texttt{\#print axioms} traces. \\
     \hypertarget{sim:verify_manuscript_claims.py}{\nolinkurl{verify_manuscript_claims.py}} &
       Claim \& PDF gate &
       \LaTeX{} log \& JSON check &
