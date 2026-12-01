@@ -237,6 +237,7 @@
       }
     ],
     "b5_balanced_pairs_excluded_le15": 31,
-    "gen_2b_swap_nonconst_selectors_excluded": 66
+    "gen_2b_swap_nonconst_selectors_excluded": 66,
+    "balanced_2b_full_coprime_rotations_verified": 2244
   }
 }

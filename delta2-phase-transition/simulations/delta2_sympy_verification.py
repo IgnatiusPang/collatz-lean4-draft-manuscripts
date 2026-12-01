@@ -515,11 +515,27 @@ def verify_balanced_2b_and_swap_closure() -> dict:
                 swap_cases_checked += 1
     assert swap_cases_checked > 0
 
+    # 5. Full balanced (2, b, 1) coprimality gcd(2^S - b^A, C_{2,b}(rot)) == 1 (Lagarias 1990 reduced rational cycles)
+    coprime_rotations_checked = 0
+    for b in [3, 5, 7, 9, 11, 15]:
+        for S in range(2, 13):
+            for A in range(1, S):
+                if math.gcd(A, S) != 1:
+                    continue
+                ml = tuple(int(((k + 1) * A) // S != (k * A) // S) for k in range(S))
+                D = (1 << S) - (b ** A)
+                for r in range(S):
+                    rot = ml[r:] + ml[:r]
+                    assert math.gcd(D, gen_drift(2, b, rot)) == 1
+                    coprime_rotations_checked += 1
+    assert coprime_rotations_checked > 0
+
     return {
         "elementary_two_pow_sub_odd_pow_solutions": solutions,
         "mersenne_balanced_cycles_verified": mersenne_verified,
         "b5_balanced_pairs_excluded_le15": checked_b5_pairs,
         "gen_2b_swap_nonconst_selectors_excluded": swap_cases_checked,
+        "balanced_2b_full_coprime_rotations_verified": coprime_rotations_checked,
     }
 
 

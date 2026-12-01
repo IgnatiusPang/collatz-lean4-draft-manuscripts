@@ -20,7 +20,7 @@
 | [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | §5 (Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65`) | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
 | [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | §5 (Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149`) | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
 | [`CollatzAnalytic/AffineSternBrocotCocycle.lean`](CollatzAnalytic/AffineSternBrocotCocycle.lean) | §6 (Universal `ℤ[a, b]` affine cocycle, `{a, b}`-smooth Stern–Brocot determinant law, generalized `(a, b, c)` floor, Higher-Order Halbeisen–Hungerbühler envelope & Level-0 recovery) | `genHornerDrift`, `genHornerDrift_append`, `genStammerDet`, `genAsyncBlocksWord_det_identity`, `genHornerDrift_commutator`, `genStammerDet_sternBrocot_recurrences`, `lowerSternBrocotPair_genStammerDet`, `upperSternBrocotPair_genStammerDet`, `genHornerDrift_adjacent_swap`, `gen_async_sternBrocot_divisibility_floor`, `gen_affine_sharpness_witnesses`, `isGenAffineStep_block_eq`, `periodic_genAffineStep_cycle_eq`, `genBlocksWord_drift_le_sorted`, `genBlocksWord_drift_ge_reverse_sorted`, `sternBrocot_halbeisen_hungerbuhler_envelope`, `halbeisen_hungerbuhler_level0_corollary` |
-| [`CollatzAnalytic/AffineCycleSharpness.lean`](CollatzAnalytic/AffineCycleSharpness.lean) | §6 (Real periodic orbit sharpness `3x+5`/`5x+1`/`3x-1` & complete balanced `(2, b, 1)` classification via elementary `2^S - b^A = 1` solver) | `three_x_plus_five_synchronous_sharpness`, `five_x_plus_one_real_cycles`, `three_x_minus_one_spread_two_cycle`, `two_pow_sub_odd_pow_eq_one_iff`, `balanced_two_b_cycle_classification`, `no_balanced_cycle_of_non_mersenne_odd`, `five_x_plus_one_no_balanced_cycle` |
+| [`CollatzAnalytic/AffineCycleSharpness.lean`](CollatzAnalytic/AffineCycleSharpness.lean) | §6 (Real periodic orbit sharpness `3x+5`/`5x+1`/`3x-1` & complete balanced `(2, b, 1)` coprimality/classification via elementary `2^S - b^A = 1` solver) | `three_x_plus_five_synchronous_sharpness`, `five_x_plus_one_real_cycles`, `three_x_minus_one_spread_two_cycle`, `balanced_two_b_drift_coprime`, `two_pow_sub_odd_pow_eq_one_iff`, `balanced_two_b_cycle_classification`, `no_balanced_cycle_of_non_mersenne_odd`, `five_x_plus_one_no_balanced_cycle` |
 
 ## 2. Supporting Foundation Modules Included (21 Files)
 
@@ -46,7 +46,7 @@ This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake w
 
 ```bash
 # Recompile all 32 manuscript modules + ManuscriptVerification.lean fresh from .lean source
-# and assert all 103 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# and assert all 104 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 
 # Or full standalone Lake build from a clean clone:

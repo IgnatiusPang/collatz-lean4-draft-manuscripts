@@ -113,12 +113,15 @@ independently cross-checked by an exact Python/SymPy suite (Section~\ref{sec:sim
     rings $\Z[a,b]$ to generalized affine maps $(bx+c)/a$ ($\gcd(a,b)=1$), with sharpness
     certified on full periodic orbits of $3x-1$, $5x+1$, and $3x+5$ (including all $2^N - 2$
     non-constant selectors of $\{11010, 10110\}^N$ under $3x+5$). Beyond $3x+1$, we establish
-    a complete elementary if-and-only-if classification of all primitive balanced ($\Delta = 1$)
-    positive cycles for odd $(2, b, 1)$ maps ($b \geq 3$): they exist precisely when $A = 1$ and
-    $b = 2^S - 1$ is Mersenne (Theorem~\ref{thm:balanced-2b-class}), ruling out all balanced cycles
-    for non-Mersenne slopes such as $5x+1$ (Corollary~\ref{cor:non-mersenne-balanced}) in stark
-    contrast to $5x+1$'s $\Delta = 2$ cycle at $17$, and prove universal non-constant adjacent-swap
-    synchronous subshift closure across every odd $(2, b, 1)$ map (Theorem~\ref{thm:gen-2b-swap-sync}).
+    universal reduced-denominator coprimality $\gcd(2^S - b^A, \Drift_{2,b}(w)) = 1$ for every
+    odd $b$ and every primitive mechanical rotation $w$ (connecting directly to Lagarias's reduced
+    rational cycle formulation), and deduce a complete elementary if-and-only-if classification
+    of all primitive balanced ($\Delta = 1$) positive cycles for odd $(2, b, 1)$ maps ($b \geq 3$):
+    they exist precisely when $A = 1$ and $b = 2^S - 1$ is Mersenne
+    (Theorem~\ref{thm:balanced-2b-class}), ruling out all balanced cycles for non-Mersenne slopes
+    such as $5x+1$ (Corollary~\ref{cor:non-mersenne-balanced}) in stark contrast to $5x+1$'s
+    $\Delta = 2$ cycle at $17$, and prove universal non-constant adjacent-swap synchronous subshift
+    closure across every odd $(2, b, 1)$ map (Theorem~\ref{thm:gen-2b-swap-sync}).
 \end{enumerate}
 \vspace{0.4em}
 \noindent\textbf{MSC 2020:} Primary 11B83, 68R15; Secondary 37B10, 11J86, 68V20.\\
@@ -240,14 +243,17 @@ unconditionally closed or floor-constrained regimes from a provably obstructed a
     that any positive periodic Collatz trajectory with $27 A \leq 17 S$ satisfies $x_{\min} \leq 146$
     and collapses to $\{1, 2\}$, eliminating all non-trivial cycles in the $[23/37, 17/27]$ wedge
     (Theorem~\ref{thm:sub-17-27-no-cycle}).
-  \item \textbf{Universal $\Z[a,b]$ Cocycle Theory, Balanced Classification \& Swap Closure (Section~\ref{sec:gen-ab}):}
+  \item \textbf{Universal $\Z[a,b]$ Cocycle Theory, Reduced Rational Coprimality \& Balanced Classification (Section~\ref{sec:gen-ab}):}
     Lifting the determinant, commutator, and adjacent-swap laws to arbitrary commutative rings
     $\Z[a,b]$ places Collatz $3x+1$ inside the full family $T_{a,b,c}(x) = (bx+c)/a$: we derive
-    the universal Halbeisen--Hungerb\"uhler extremal envelope, give an elementary proof (without
-    Mih\u{a}ilescu's theorem) classifying all primitive $\Delta = 1$ balanced cycles of odd
-    $(2,b,1)$ maps as strictly the Mersenne slopes $b = 2^S - 1$ ($A=1$), prove non-Mersenne
-    odd slopes (e.g.\ $5x+1$) admit zero balanced cycles despite possessing $\Delta = 2$ cycles,
-    and extend non-constant adjacent-swap synchronous closure uniformly to all odd $(2,b,1)$ maps.
+    the universal Halbeisen--Hungerb\"uhler extremal envelope, prove full coprimality
+    $\gcd(2^S - b^A, \Drift_{2,b}(w)) = 1$ across all odd $b$ and primitive mechanical words
+    (fixing exact lowest-terms denominators of reduced rational cycles~\cite{Lagarias1990Rational}),
+    give an elementary proof (without Mih\u{a}ilescu's theorem) classifying all primitive
+    $\Delta = 1$ balanced cycles of odd $(2,b,1)$ maps as strictly the Mersenne slopes $b = 2^S - 1$
+    ($A=1$), prove non-Mersenne odd slopes (e.g.\ $5x+1$) admit zero balanced cycles despite
+    possessing $\Delta = 2$ cycles, and extend non-constant adjacent-swap synchronous closure
+    uniformly to all odd $(2,b,1)$ maps.
 \end{itemize}
 
 Every definition, lemma, positive theorem, and barrier witness in this manuscript is formalized and
@@ -1065,7 +1071,7 @@ Theorems~\ref{thm:baker-rhin-tower} and~\ref{thm:sub-17-27-no-cycle}).
     Synchronous ($\Delta \leq 2$) & $\{11010, 10110\}^N$, general $(u10v, u01v)$, $(11010)^r 110$ & All selectors fail $\CycleDen \mid \Drift$ (resp.\ non-constant selectors for general swap); no periodic cycle on $0 \leq k < S$. \\
     CF Cones ($\Delta \leq 2$) & $\{c_{27}, c_{19}\}^*$, $\{c_{485}, c_{84}\}^*$, $\{c_{485}, c_{1054}\}^*$ & Infinite exclusion rays; floor $x_j \geq 2^{92}$ across $\{c_{485}, c_{84}\}^*$; Baker--Rhin tower closure ($2^{189} S^{15} \leq 2^{|V|-1}$), closing $S \leq 2^{57}$ at $\{c_{485}, c_{1054}\}^*$. \\
     Sub-$17/27$ Slope Wedge & $27|w|_1 \leq 17|w|$, e.g.\ $w_{\mathrm{Slope}}(k)$ & Disjoint under rotations from $\{c_{27}, c_{19}\}^* \cup \{c_{485}, c_{84}\}^*$; unconditionally closed at trajectory level ($x_{\min} \leq 146 \implies$ trivial $\{1,2\}$ orbit). \\
-    Universal $\Z[a,b]$ Cocycles & $(bx+c)/a$ ($\gcd(a,b)=1$) on Stern--Brocot trees \& odd $(2,b,1)$ balanced/swap subshifts & Exact $\{a,b\}$-smooth determinant $(a-1)a^{|V|-1}b^{|U|_1}$, Halbeisen--Hungerb\"uhler envelope, Mersenne if-and-only-if $\Delta=1$ classification, universal $(2,b,1)$ swap closure, and $3x-1$, $5x+1$, $3x+5$ sharpness witnesses. \\
+    Universal $\Z[a,b]$ Cocycles & $(bx+c)/a$ ($\gcd(a,b)=1$) on Stern--Brocot trees \& odd $(2,b,1)$ balanced/swap subshifts & Exact $\{a,b\}$-smooth determinant $(a-1)a^{|V|-1}b^{|U|_1}$, Halbeisen--Hungerb\"uhler envelope, $\gcd(2^S - b^A, \Drift_{2,b}(w))=1$, Mersenne $\Delta=1$ classification, universal $(2,b,1)$ swap closure, and $3x-1$, $5x+1$, $3x+5$ witnesses. \\
     \bottomrule
   \end{tabular}%
   }
@@ -1207,22 +1213,33 @@ immediately enforces $\{a,b\}$-smooth boundary divisibility and floors across al
   \end{enumerate}
 \end{corollary}
 
-In the $(2, b, 1)$ family $T_{2,b,1}$ for odd $b \geq 3$, the $\Delta = 1$ locus is completely
-classified without appeal to Catalan's conjecture (Mih\u{a}ilescu's theorem) by an elementary
-$4$-modulus and alternating-sum divisibility proof:
+In the $(2, b, 1)$ family $T_{2,b,1}$ for odd $b \geq 1$, two cyclic rotations of a primitive
+mechanical word $w_{\mathrm{mech}}(A, S)$ ($1 \leq A < S$, $\gcd(A, S) = 1$) differ by a single
+adjacent transposition $10 \leftrightarrow 01$, strengthening non-divisibility to universal
+coprimality with $2^S - b^A$ and classifying the entire $\Delta = 1$ integer locus without appeal
+to Catalan's conjecture (Mih\u{a}ilescu's theorem):
 
-\begin{theorem}[Complete Balanced ($\Delta = 1$) Cycle Classification for Odd $(2, b, 1)$ Maps]
+\begin{theorem}[Reduced-Rational Coprimality \& Balanced ($\Delta = 1$) Classification for Odd $(2, b, 1)$ Maps]
   \label{thm:balanced-2b-class}
-  \emph{(\leanref{AffineCycleSharpness}{two_pow_sub_odd_pow_eq_one_iff},
+  \emph{(\leanref{AffineCycleSharpness}{balanced_two_b_drift_coprime},
+  \leanref{AffineCycleSharpness}{two_pow_sub_odd_pow_eq_one_iff},
   \leanref{AffineCycleSharpness}{balanced_two_b_cycle_classification})}
-  Let $b \geq 3$ be odd and let $1 \leq A < S$ satisfy $\gcd(A, S) = 1$.
+  Let $b \geq 1$ be odd and let $1 \leq A < S$ satisfy $\gcd(A, S) = 1$.
   \begin{enumerate}[leftmargin=*,nosep]
-    \item \emph{\textbf{Elementary Exponential Diophantine Lemma:}}
+    \item \emph{\textbf{Full Coprimality (Reduced Rational Cycles):}}
+      For \textbf{every} cyclic rotation $w = R^r w_{\mathrm{mech}}(A, S)$ ($r \in \N$),
+      \[
+        \gcd\!\big(2^S - b^A,\; \Drift_{2,b}(w)\big) = 1.
+      \]
+      Consequently, the unique rational periodic point $x_0 = \Drift_{2,b}(w)/(2^S - b^A) \in \Q$
+      of $T_{2,b,1}$ along $w$ is automatically reduced in lowest terms with exact denominator
+      $|2^S - b^A|$~\cite{Lagarias1990Rational}.
+    \item \emph{\textbf{Elementary Exponential Diophantine Lemma ($b \geq 3$):}}
       The equation $2^S - b^A = 1$ holds in positive integers if and only if $A = 1$ and $b = 2^S - 1$.
       (Even exponents $A = 2k$ fail modulo $4$, while odd exponents $A = 2k + 1 \geq 3$ factor
       $b^{2k+1} + 1 = (b + 1)\big(1 + \sum_{j=0}^{k-1} b^{2j+1}(b - 1)\big)$ into an odd cofactor
       $\geq 7$ dividing $2^S$.)
-    \item \emph{\textbf{If-and-Only-If Balanced Classification:}}
+    \item \emph{\textbf{If-and-Only-If Balanced Classification ($b \geq 3$):}}
       The generalized map $T_{2,b,1}$ admits a positive $S$-periodic integer orbit realizing the
       lower mechanical word $w_{\mathrm{mech}}(A, S)$ \emph{if and only if} $A = 1$ and $b = 2^S - 1$
       is Mersenne, in which case it is realized explicitly by the Mersenne orbit
@@ -1306,7 +1323,7 @@ sliding-window balance checks on $w_{\mathrm{Slope78}}$—are evaluated purely b
 (\texttt{decide}/\texttt{rfl}) with zero occurrences of \texttt{sorryAx} or boolean reflection
 (\texttt{native\_decide}/\texttt{Lean.ofReduceBool}). The audit script \simref{verify_lean4_kernel.py}
 compiles all $32$ paper modules plus \nolinkurl{ManuscriptVerification.lean} ($33$ targets) and verifies that every
-one of the $103$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
+one of the $104$ cited declarations depends strictly on \texttt{[propext, Classical.choice, Quot.sound]}.
 
 Complementing the formal proofs, a companion exact-arithmetic Python/SymPy suite in
 \texttt{simulations/}~\cite{Pang2026DraftManuscripts} provides independent cross-validation and figure
@@ -1360,7 +1377,7 @@ code--manuscript synchronization (Table~\ref{tab:simulations} and Table~\ref{tab
     \hypertarget{sim:verify_lean4_kernel.py}{\nolinkurl{verify_lean4_kernel.py}} &
       Kernel audit &
       \texttt{lean4/}, \texttt{lake} CLI &
-      Topologically compiles $33$ modules (\texttt{--rebuild}) and audits $103$ \texttt{\#print axioms} traces. \\
+      Topologically compiles $33$ modules (\texttt{--rebuild}) and audits $104$ \texttt{\#print axioms} traces. \\
     \hypertarget{sim:verify_manuscript_claims.py}{\nolinkurl{verify_manuscript_claims.py}} &
       Claim \& PDF gate &
       \LaTeX{} log \& JSON check &

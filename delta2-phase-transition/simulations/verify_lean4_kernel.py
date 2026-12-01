@@ -5,7 +5,7 @@ Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel:
    `.lean` source (when `--rebuild` is passed, or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `ManuscriptVerification.lean`.
-3. Asserts that ALL 103 manuscript declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 104 manuscript declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -127,7 +127,7 @@ def main() -> None:
     lean4_dir = pathlib.Path(__file__).resolve().parent.parent / "lean4"
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=103)
+    audit_axiom_log(log_txt, expected_count=104)
 
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 103
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 104
 Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 -/
 
@@ -384,6 +384,9 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
 
 -- §6 (`thm:balanced-2b-class`, `cor:non-mersenne-balanced`) -> CollatzAnalytic/AffineCycleSharpness.lean
+#check @CollatzAnalytic.AffineCycleSharpness.balanced_two_b_drift_coprime
+#print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_drift_coprime
+
 #check @CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff
 #print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff
 
