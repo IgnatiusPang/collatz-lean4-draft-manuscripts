@@ -167,5 +167,76 @@
     "seven_four_13ary_count": 13,
     "seven_four_13ary_entropy_bits_per_sym": 0.5286342454487275,
     "seven_four_13ary_span_over_2": 46
+  },
+  "balanced_2b_and_swap_closure": {
+    "elementary_two_pow_sub_odd_pow_solutions": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        7,
+        1,
+        3
+      ],
+      [
+        15,
+        1,
+        4
+      ],
+      [
+        31,
+        1,
+        5
+      ],
+      [
+        63,
+        1,
+        6
+      ]
+    ],
+    "mersenne_balanced_cycles_verified": [
+      {
+        "b": 3,
+        "S": 2,
+        "orbit": [
+          1,
+          2
+        ]
+      },
+      {
+        "b": 7,
+        "S": 3,
+        "orbit": [
+          1,
+          4,
+          2
+        ]
+      },
+      {
+        "b": 15,
+        "S": 4,
+        "orbit": [
+          1,
+          8,
+          4,
+          2
+        ]
+      },
+      {
+        "b": 31,
+        "S": 5,
+        "orbit": [
+          1,
+          16,
+          8,
+          4,
+          2
+        ]
+      }
+    ],
+    "b5_balanced_pairs_excluded_le15": 31,
+    "gen_2b_swap_nonconst_selectors_excluded": 66
   }
 }

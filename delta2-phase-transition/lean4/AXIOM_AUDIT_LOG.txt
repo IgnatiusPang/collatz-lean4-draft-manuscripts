@@ -1842,3 +1842,65 @@ CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no
 'CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff : ∀ {b S A : ℕ},
+  Odd b → 3 ≤ b → 1 ≤ A → (2 ^ S = b ^ A + 1 ↔ A = 1 ∧ b = 2 ^ S - 1)
+'CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AffineCycleSharpness.balanced_two_b_cycle_classification : ∀ (b A S : ℕ),
+  Odd b →
+    3 ≤ b →
+      1 ≤ A →
+        A < S →
+          A.Coprime S →
+            ((∃ x,
+                (∀ (k : ℕ), 1 ≤ x k) ∧
+                  (∀ (k : ℕ), x (k + S) = x k) ∧
+                    ∀ (k : ℕ),
+                      CollatzAnalytic.AffineSternBrocotCocycle.IsGenAffineStep 2 b 1
+                        (decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S 0 (k % S))) ↑(x k) ↑(x (k + 1))) ↔
+              A = 1 ∧ b = 2 ^ S - 1)
+'CollatzAnalytic.AffineCycleSharpness.balanced_two_b_cycle_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd : ∀ (b : ℕ),
+  Odd b →
+    3 ≤ b →
+      (∀ (S : ℕ), b ≠ 2 ^ S - 1) →
+        ∀ (A S : ℕ),
+          1 ≤ A →
+            A < S →
+              A.Coprime S →
+                ∀ (x : ℕ → ℕ),
+                  (∀ (k : ℕ), 1 ≤ x k) →
+                    (∀ (k : ℕ), x (k + S) = x k) →
+                      (∀ (k : ℕ),
+                          CollatzAnalytic.AffineSternBrocotCocycle.IsGenAffineStep 2 b 1
+                            (decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S 0 (k % S))) ↑(x k)
+                            ↑(x (k + 1))) →
+                        False
+'CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle : ∀ (b : ℕ),
+  Odd b →
+    1 ≤ b →
+      ∀ (u v B₀ B₁ : List Bool),
+        B₀ = u ++ [true, false] ++ v →
+          B₁ = u ++ [false, true] ++ v →
+            b ^ CollatzLean.shortcutOnes B₀ < 2 ^ B₀.length →
+              ∀ (s : List Bool),
+                true ∈ s →
+                  false ∈ s →
+                    have w := CollatzAnalytic.SynchronousBlockSubshiftClosure.genBlocksWord B₀ B₁ s;
+                    ¬2 ^ w.length - ↑b ^ CollatzLean.shortcutOnes w ∣
+                          CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift 2 (↑b) w ∧
+                      ∀ (x : ℕ → ℤ),
+                        (∀ (k : ℕ), x (k + w.length) = x k) →
+                          (∀ (k : ℕ),
+                              CollatzAnalytic.AffineSternBrocotCocycle.IsGenAffineStep 2 b 1
+                                (CollatzLean.wordAt w (k % w.length)) (x k) (x (k + 1))) →
+                            False
+'CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

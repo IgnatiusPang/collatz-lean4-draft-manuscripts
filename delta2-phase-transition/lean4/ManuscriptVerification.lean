@@ -26,7 +26,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 99
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 103
 Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 -/
 
@@ -382,3 +382,17 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 
 #check @CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
+
+-- §6 (`thm:balanced-2b-class`, `cor:non-mersenne-balanced`) -> CollatzAnalytic/AffineCycleSharpness.lean
+#check @CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff
+#print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff
+
+#check @CollatzAnalytic.AffineCycleSharpness.balanced_two_b_cycle_classification
+#print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_cycle_classification
+
+#check @CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd
+#print axioms CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd
+
+-- §6 (`thm:gen-2b-swap-sync`) -> CollatzAnalytic/MultiBlockSynchronousClosure.lean
+#check @CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle

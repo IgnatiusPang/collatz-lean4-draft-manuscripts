@@ -395,8 +395,467 @@ theorem three_x_minus_one_spread_two_cycle :
   · intro k
     simpa [List.length_cons, List.length_nil] using orbit3xMinus1_step k
 
+/-!
+## 4. Complete Balanced (`Δ = 1`) Cycle Classification for All Odd `(2, b, 1)` Maps
+-/
+
+private def oddAltSum (b : ℕ) : ℕ → ℕ
+  | 0 => 1
+  | k + 1 => oddAltSum b k + b ^ (2 * k + 1) * (b - 1)
+
+private theorem oddAltSum_mul (b : ℕ) (hb : 1 ≤ b) :
+    ∀ k : ℕ, (b + 1) * oddAltSum b k = b ^ (2 * k + 1) + 1 := by
+  intro k
+  induction k with
+  | zero => simp [oddAltSum]
+  | succ k ih =>
+    simp only [oddAltSum, mul_add]
+    rw [ih]
+    zify [hb]
+    rw [show 2 * k + 2 * 1 + 1 = (2 * k + 1) + 2 by ring, pow_add]
+    ring
+
+private theorem oddAltSum_odd {b : ℕ} (hb_odd : Odd b) :
+    ∀ k : ℕ, Odd (oddAltSum b k) := by
+  intro k
+  induction k with
+  | zero => exact ⟨0, by simp [oddAltSum]⟩
+  | succ k ih =>
+    simp only [oddAltSum]
+    rcases ih with ⟨m, hm⟩
+    rcases hb_odd with ⟨t, rfl⟩
+    refine ⟨m + (2 * t + 1) ^ (2 * k + 1) * t, ?_⟩
+    rw [hm]
+    have hsub : 2 * t + 1 - 1 = 2 * t := by omega
+    rw [hsub]
+    ring
+
+private theorem oddAltSum_ge_seven {b k : ℕ} (hb3 : 3 ≤ b) (hk : 1 ≤ k) :
+    7 ≤ oddAltSum b k := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
+  have hge1 : ∀ n, 1 ≤ oddAltSum b n := by
+    intro n
+    induction n with
+    | zero => simp [oddAltSum]
+    | succ n _ => simp only [oddAltSum]; omega
+  have h1 : 1 ≤ oddAltSum b m := hge1 m
+  have hpow : 3 ≤ b ^ (2 * m + 1) := by
+    calc 3 ≤ b := hb3
+      _ = b ^ 1 := (pow_one b).symm
+      _ ≤ b ^ (2 * m + 1) := Nat.pow_le_pow_right (by omega) (by omega)
+  have hbm1 : 2 ≤ b - 1 := by omega
+  have hprod : 3 * 2 ≤ b ^ (2 * m + 1) * (b - 1) := Nat.mul_le_mul hpow hbm1
+  simp only [oddAltSum]
+  omega
+
+/-- **Elementary Solution of `2^S = b^A + 1` (Odd `b ≥ 3`, Zero Catalan/Mihăilescu):**
+For every odd integer `b ≥ 3` and positive exponent `A ≥ 1`, `2^S = b^A + 1` holds if and only
+if `A = 1` and `b = 2^S - 1` (a Mersenne slope). -/
+-- [Manuscript: Section 6, Theorem 6.8 (thm:balanced-2b-class)]
+theorem two_pow_sub_odd_pow_eq_one_iff
+    {b S A : ℕ} (hb_odd : Odd b) (hb3 : 3 ≤ b) (hA : 1 ≤ A) :
+    2 ^ S = b ^ A + 1 ↔ A = 1 ∧ b = 2 ^ S - 1 := by
+  constructor
+  · intro hEq
+    by_cases hA1 : A = 1
+    · refine ⟨hA1, ?_⟩
+      rw [hA1, pow_one] at hEq
+      omega
+    · exfalso
+      have hA2 : 2 ≤ A := by omega
+      rcases Nat.even_or_odd A with hA_even | hA_odd
+      · obtain ⟨k, hk⟩ := hA_even
+        have hk_pos : 1 ≤ k := by omega
+        have hb2_mod4 : b ^ 2 % 4 = 1 := by
+          rcases hb_odd with ⟨t, rfl⟩
+          have hsq : (2 * t + 1) ^ 2 = 4 * (t * (t + 1)) + 1 := by ring
+          omega
+        have hpow_mod4 : ∀ n : ℕ, b ^ (2 * n) % 4 = 1 := by
+          intro n
+          induction n with
+          | zero => simp
+          | succ n ihn =>
+            rw [show 2 * (n + 1) = 2 * n + 2 by ring, pow_add, Nat.mul_mod, ihn, hb2_mod4]
+        have hA_eq : b ^ A = b ^ (2 * k) := by rw [hk, two_mul]
+        have h_lhs_mod4 : (b ^ A + 1) % 4 = 2 := by
+          rw [hA_eq, Nat.add_mod, hpow_mod4 k]
+        have hbA_ge9 : 9 ≤ b ^ A := by
+          calc 9 = 3 ^ 2 := by decide
+            _ ≤ b ^ 2 := Nat.pow_le_pow_left hb3 2
+            _ ≤ b ^ A := Nat.pow_le_pow_right (by omega) hA2
+        have hS2 : 2 ≤ S := by
+          by_contra hS_lt
+          have hS_le1 : S ≤ 1 := by omega
+          have h2S_le2 : 2 ^ S ≤ 2 ^ 1 := Nat.pow_le_pow_right (by decide) hS_le1
+          omega
+        obtain ⟨S', rfl⟩ := Nat.exists_eq_add_of_le hS2
+        have h2S_mod4 : 2 ^ (2 + S') % 4 = 0 := by
+          rw [pow_add]
+          omega
+        rw [← hEq, h2S_mod4] at h_lhs_mod4
+        omega
+      · obtain ⟨k, rfl⟩ := hA_odd
+        have hk1 : 1 ≤ k := by omega
+        have hmul := oddAltSum_mul b (by omega) k
+        have hdvd : oddAltSum b k ∣ 2 ^ S :=
+          ⟨b + 1, by rw [mul_comm, hmul, ← hEq]⟩
+        have hodd_sum : Odd (oddAltSum b k) := oddAltSum_odd hb_odd k
+        have hcop2 : Nat.Coprime (oddAltSum b k) 2 :=
+          Nat.coprime_two_right.mpr hodd_sum
+        have hcop : Nat.Coprime (oddAltSum b k) (2 ^ S) := hcop2.pow_right S
+        have hg1 : Nat.gcd (oddAltSum b k) (2 ^ S) = oddAltSum b k :=
+          Nat.gcd_eq_left hdvd
+        have hg2 : Nat.gcd (oddAltSum b k) (2 ^ S) = 1 := hcop.gcd_eq_one
+        have h7 := oddAltSum_ge_seven hb3 hk1
+        omega
+  · rintro ⟨rfl, rfl⟩
+    rw [pow_one]
+    have h4 : 4 ≤ 2 ^ S := by omega
+    omega
+
+/-- Generalized `(2, b, 1)` Christoffel numerator
+`C_b(w^(c)) = ∑_{j=0}^{A-1} b^(A - 1 - j) * 2^(mechPos A S c j)`. -/
+def genChristoffelC (b A S c : ℕ) : ℕ :=
+  ∑ j ∈ Finset.range A, b ^ (A - 1 - j) * 2 ^ (mechPos A S c j)
+
+/-- **Generalized Single-Monomial Adjacent-Shift Identity (`c = 1` vs `c = 0`):**
+For coprime `(A, S)` with `A ≥ 1`, there exists `jStar < A` such that
+`genChristoffelC b A S 0 + b ^ (A - 1 - jStar) * 2 ^ (mechPos A S 0 jStar) = genChristoffelC b A S 1`. -/
+theorem genChristoffelC_zero_add_monomial_eq_one {b A S : ℕ}
+    (hA : 1 ≤ A) (h_cop : Nat.Coprime A S) :
+    ∃ jStar < A,
+      genChristoffelC b A S 0 + b ^ (A - 1 - jStar) * 2 ^ (mechPos A S 0 jStar) =
+        genChristoffelC b A S 1 := by
+  obtain ⟨jStar, hjStar_mem, hjStar_mod, hjStar_uniq⟩ := exists_unique_carry_index hA h_cop
+  refine ⟨jStar, Finset.mem_range.mp hjStar_mem, ?_⟩
+  unfold genChristoffelC
+  rw [← Finset.add_sum_erase _ _ hjStar_mem]
+  symm
+  rw [← Finset.add_sum_erase _ _ hjStar_mem]
+  have h_rest_eq :
+      (∑ j ∈ (Finset.range A).erase jStar, b ^ (A - 1 - j) * 2 ^ mechPos A S 1 j) =
+      (∑ j ∈ (Finset.range A).erase jStar, b ^ (A - 1 - j) * 2 ^ mechPos A S 0 j) := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    obtain ⟨hj_ne, hj_range⟩ := Finset.mem_erase.mp hj
+    have h_not_max : (j * S) % A ≠ A - 1 := fun h => hj_ne (hjStar_uniq j hj_range h)
+    have h_pos_eq : mechPos A S 1 j = mechPos A S 0 j := by
+      unfold mechPos
+      simp only [succ_div_eq_ite hA, h_not_max, ↓reduceIte, add_zero]
+    rw [h_pos_eq]
+  have h_star_pos : mechPos A S 1 jStar = mechPos A S 0 jStar + 1 := by
+    unfold mechPos
+    simp only [succ_div_eq_ite hA, hjStar_mod, ↓reduceIte, add_zero]
+  rw [h_rest_eq, h_star_pos, pow_succ]
+  ring
+
+/-- **Generalized Block Telescoping Identity for `(2, b, 1)` along `isMechOne A S c`:**
+`2^S * x S = b^A * x 0 + genChristoffelC b A S c`. -/
+theorem gen_block_eq_genChristoffelC
+    {b A S c : ℕ} (hA : 1 ≤ A) (hAS : A ≤ S) (hc : c < S)
+    (x : ℕ → ℕ)
+    (h_step : ∀ k < S,
+      IsGenAffineStep 2 b 1 (decide (isMechOne A S c k)) (x k : ℤ) (x (k + 1) : ℤ)) :
+    2 ^ S * x S = b ^ A * x 0 + genChristoffelC b A S c := by
+  have h_mono := mechPos_strictMono hA hAS c
+  let onesSet (t : ℕ) : Finset ℕ := (Finset.range t).filter (fun k => isMechOne A S c k)
+  have h_pref : ∀ t ≤ S,
+      2 ^ t * x t = b ^ (onesSet t).card * x 0 +
+        ∑ j ∈ Finset.range (onesSet t).card,
+          b ^ ((onesSet t).card - 1 - j) * 2 ^ (mechPos A S c j) := by
+    intro t ht
+    induction t with
+    | zero => simp [onesSet]
+    | succ t ih =>
+      have ht_lt : t < S := Nat.lt_of_succ_le ht
+      have ih_t := ih (le_of_lt ht_lt)
+      have h_st := h_step t ht_lt
+      have h_set_succ : onesSet (t + 1) =
+          if isMechOne A S c t then insert t (onesSet t) else onesSet t := by
+        simp only [onesSet, Finset.range_add_one, Finset.filter_insert]
+      by_cases h_one : isMechOne A S c t
+      · simp only [IsGenAffineStep, decide_eq_true h_one, ↓reduceIte] at h_st
+        have h_stN : 2 * x (t + 1) = b * x t + 1 := by exact_mod_cast h_st
+        have h_card_succ : (onesSet (t + 1)).card = (onesSet t).card + 1 := by
+          simp only [h_set_succ, h_one, ↓reduceIte]
+          rw [Finset.card_insert_of_notMem]
+          simp [onesSet]
+        rw [h_card_succ]
+        rcases h_one with ⟨j0, hj0_lt, hj0_eq⟩
+        have hj0_card : (onesSet t).card = j0 := by
+          have h_img : onesSet t = (Finset.range j0).image (mechPos A S c) := by
+            ext k
+            simp only [onesSet, Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+            unfold isMechOne
+            constructor
+            · rintro ⟨hk_lt, j', _, rfl⟩
+              refine ⟨j', ?_, rfl⟩
+              by_contra h_ge
+              have h_pos_le := h_mono.monotone (by omega : j0 ≤ j')
+              omega
+            · rintro ⟨j', hj'_lt, rfl⟩
+              exact ⟨hj0_eq ▸ h_mono hj'_lt, j', lt_trans hj'_lt hj0_lt, rfl⟩
+          rw [h_img, Finset.card_image_of_injective _ h_mono.injective, Finset.card_range]
+        have h_mech_card : mechPos A S c (onesSet t).card = t := hj0_card ▸ hj0_eq
+        rw [Finset.sum_range_succ, Nat.add_sub_cancel, Nat.sub_self, pow_zero, one_mul, h_mech_card]
+        have h_sum_scale :
+            b * (∑ j ∈ Finset.range (onesSet t).card,
+                  b ^ ((onesSet t).card - 1 - j) * 2 ^ mechPos A S c j) =
+            ∑ j ∈ Finset.range (onesSet t).card,
+              b ^ ((onesSet t).card - j) * 2 ^ mechPos A S c j := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl (fun j hj => by
+            have hj_lt := Finset.mem_range.mp hj
+            rw [show (onesSet t).card - j = ((onesSet t).card - 1 - j) + 1 by omega, pow_succ]
+            ring)
+        have h_lhs_step : 2 ^ (t + 1) * x (t + 1) = b * (2 ^ t * x t) + 2 ^ t := by
+          calc 2 ^ (t + 1) * x (t + 1)
+              = 2 ^ t * (2 * x (t + 1)) := by rw [pow_succ]; ring
+            _ = 2 ^ t * (b * x t + 1) := by rw [h_stN]
+            _ = b * (2 ^ t * x t) + 2 ^ t := by ring
+        rw [h_lhs_step, ih_t, ← h_sum_scale, pow_succ]
+        ring
+      · simp only [IsGenAffineStep, decide_eq_false h_one, Bool.false_eq_true, ↓reduceIte] at h_st
+        have h_stN : 2 * x (t + 1) = x t := by exact_mod_cast h_st
+        have h_card_succ : (onesSet (t + 1)).card = (onesSet t).card := by
+          simp [h_set_succ, h_one]
+        rw [h_card_succ]
+        calc 2 ^ (t + 1) * x (t + 1)
+            = 2 ^ t * (2 * x (t + 1)) := by rw [pow_succ]; ring
+          _ = 2 ^ t * x t := by rw [h_stN]
+          _ = _ := ih_t
+  have hS_inst := h_pref S le_rfl
+  have h_card_S : (onesSet S).card = A := by
+    have h_img : onesSet S = (Finset.range A).image (mechPos A S c) := by
+      ext k
+      simp only [onesSet, Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+      unfold isMechOne
+      constructor
+      · rintro ⟨_, j, hj, rfl⟩
+        exact ⟨j, hj, rfl⟩
+      · rintro ⟨j, hj, rfl⟩
+        exact ⟨mechPos_lt_S hA hc hj, j, hj, rfl⟩
+    rw [h_img, Finset.card_image_of_injective _ h_mono.injective, Finset.card_range]
+  rw [h_card_S] at hS_inst
+  exact hS_inst
+
+private lemma coprime_two_pow_sub_odd_pow_smooth {b S A e f : ℕ}
+    (hb_odd : Odd b) (hS : 1 ≤ S) (hA : 1 ≤ A) (hlt : b ^ A < 2 ^ S) :
+    Nat.Coprime (2 ^ S - b ^ A) (b ^ e * 2 ^ f) := by
+  have hodd_bA : Odd (b ^ A) := hb_odd.pow
+  have heven_2S : Even (2 ^ S) := by
+    obtain ⟨S', rfl⟩ := Nat.exists_eq_add_of_le hS
+    rw [add_comm, pow_succ]
+    exact ⟨2 ^ S', by ring⟩
+  have hodd_diff : Odd (2 ^ S - b ^ A) := by
+    rcases hodd_bA with ⟨m, hm⟩
+    rcases heven_2S with ⟨n, hn⟩
+    refine ⟨n - m - 1, ?_⟩
+    omega
+  have hcop_2 : Nat.Coprime (2 ^ S - b ^ A) 2 := Nat.coprime_two_right.mpr hodd_diff
+  have hcop_b : Nat.Coprime (2 ^ S - b ^ A) b := by
+    rw [Nat.coprime_iff_gcd_eq_one]
+    set d := Nat.gcd (2 ^ S - b ^ A) b
+    have hd_diff : d ∣ 2 ^ S - b ^ A := Nat.gcd_dvd_left _ _
+    have hd_b : d ∣ b := Nat.gcd_dvd_right _ _
+    have hd_bA : d ∣ b ^ A := by
+      obtain ⟨A', rfl⟩ := Nat.exists_eq_add_of_le hA
+      rw [add_comm, pow_succ']
+      exact dvd_mul_of_dvd_left hd_b _
+    have hd_2S : d ∣ 2 ^ S := by
+      have hadd := dvd_add hd_diff hd_bA
+      rwa [Nat.sub_add_cancel hlt.le] at hadd
+    have hcop_2S_b : Nat.Coprime (2 ^ S) b :=
+      (Nat.coprime_two_left.mpr hb_odd).pow_left S
+    have hd_1 : d ∣ 1 := by
+      rw [← hcop_2S_b.gcd_eq_one]
+      exact Nat.dvd_gcd hd_2S hd_b
+    exact Nat.dvd_one.mp hd_1
+  exact (hcop_b.pow_right e).mul_right (hcop_2.pow_right f)
+
+/-- **Complete If-and-Only-If Balanced (`Δ = 1`) Cycle Classification for All Odd `(2, b, 1)` Maps:**
+For every odd integer `b ≥ 3` and coprime `1 ≤ A < S`, the generalized `(2, b, 1)` map admits a
+positive `S`-periodic trajectory along `isMechOne A S 0` **if and only if** `A = 1` and
+`b = 2^S - 1` (the Mersenne slope family, realized by `{1, 2^(S-1), 2^(S-2), ..., 2}`). -/
+-- [Manuscript: Section 6, Theorem 6.8 (thm:balanced-2b-class)]
+theorem balanced_two_b_cycle_classification
+    (b A S : ℕ) (hb_odd : Odd b) (hb3 : 3 ≤ b)
+    (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) :
+    (∃ x : ℕ → ℕ, (∀ k, 1 ≤ x k) ∧ (∀ k, x (k + S) = x k) ∧
+      (∀ k, IsGenAffineStep 2 b 1 (decide (isMechOne A S 0 (k % S))) (x k : ℤ) (x (k + 1) : ℤ)))
+    ↔ (A = 1 ∧ b = 2 ^ S - 1) := by
+  constructor
+  · rintro ⟨x, hx_pos, h_per, h_step⟩
+    have hS1 : 1 ≤ S := by omega
+    have h_eq0 := gen_block_eq_genChristoffelC hA hAS.le (by omega : 0 < S) x
+      (fun k hk => by simpa [Nat.mod_eq_of_lt hk] using h_step k)
+    rw [show x S = x 0 by simpa using h_per 0] at h_eq0
+    have hC0_pos : 1 ≤ genChristoffelC b A S 0 := by
+      unfold genChristoffelC
+      have h0_pos : 1 ≤ b ^ (A - 1 - 0) * 2 ^ mechPos A S 0 0 := by
+        have hb1 : 1 ≤ b := by omega
+        exact Nat.mul_pos (pow_pos hb1 _) (pow_pos (by decide) _)
+      exact le_trans h0_pos
+        (Finset.single_le_sum (f := fun j => b ^ (A - 1 - j) * 2 ^ mechPos A S 0 j)
+          (fun _ _ => Nat.zero_le _) (Finset.mem_range.mpr hA))
+    have h_pow_lt : b ^ A < 2 ^ S := by
+      have hx0 := hx_pos 0
+      exact (Nat.mul_lt_mul_right (by omega : 0 < x 0)).mp (by omega)
+    obtain ⟨r, _, h_shift_iff⟩ := exists_cyclic_shift_one_zero hA hAS h_cop
+    let y : ℕ → ℕ := fun k => x (k + r)
+    have hy_step : ∀ k < S,
+        IsGenAffineStep 2 b 1 (decide (isMechOne A S 1 k)) (y k : ℤ) (y (k + 1) : ℤ) := by
+      intro k hk
+      rw [decide_eq_decide.mpr (h_shift_iff k hk)]
+      simpa [y, Nat.add_right_comm k 1 r] using h_step (k + r)
+    have h_eq1 := gen_block_eq_genChristoffelC hA hAS.le (by omega : 1 < S) y hy_step
+    have hy_per : y S = y 0 := by
+      simpa [y, Nat.add_comm S r] using h_per r
+    rw [hy_per] at h_eq1
+    obtain ⟨jStar, _, hC_diff⟩ := genChristoffelC_zero_add_monomial_eq_one (b := b) hA h_cop
+    set D : ℕ := 2 ^ S - b ^ A
+    have hD_pos : 1 ≤ D := by omega
+    have h0_mul : D * x 0 = genChristoffelC b A S 0 := by
+      dsimp [D]
+      rw [Nat.sub_mul]
+      omega
+    have h1_mul : D * y 0 = genChristoffelC b A S 1 := by
+      dsimp [D]
+      rw [Nat.sub_mul]
+      omega
+    have hmono_pos : 1 ≤ b ^ (A - 1 - jStar) * 2 ^ mechPos A S 0 jStar :=
+      Nat.mul_pos (pow_pos (by omega) _) (pow_pos (by decide) _)
+    have h_yx : D * x 0 < D * y 0 := by omega
+    have hx_lt_y : x 0 < y 0 := (Nat.mul_lt_mul_left hD_pos).mp h_yx
+    have hdvd_mono : D ∣ b ^ (A - 1 - jStar) * 2 ^ mechPos A S 0 jStar := by
+      refine ⟨y 0 - x 0, ?_⟩
+      rw [Nat.mul_sub_left_distrib, h1_mul, h0_mul, ← hC_diff]
+      omega
+    have hcop_D : Nat.Coprime D (b ^ (A - 1 - jStar) * 2 ^ mechPos A S 0 jStar) :=
+      coprime_two_pow_sub_odd_pow_smooth hb_odd hS1 hA h_pow_lt
+    have hD_eq1 : D = 1 := by
+      have hg1 : Nat.gcd D (b ^ (A - 1 - jStar) * 2 ^ mechPos A S 0 jStar) = D :=
+        Nat.gcd_eq_left hdvd_mono
+      have hg2 : Nat.gcd D (b ^ (A - 1 - jStar) * 2 ^ mechPos A S 0 jStar) = 1 :=
+        hcop_D.gcd_eq_one
+      omega
+    have hEq2S : 2 ^ S = b ^ A + 1 := by
+      dsimp [D] at hD_eq1
+      omega
+    exact (two_pow_sub_odd_pow_eq_one_iff hb_odd hb3 hA).mp hEq2S
+  · rintro ⟨rfl, rfl⟩
+    have h4 : 4 ≤ 2 ^ S := by omega
+    have hS2 : 2 ≤ S := by
+      by_contra hlt
+      have hS1 : S ≤ 1 := by omega
+      have h2S : 2 ^ S ≤ 2 ^ 1 := Nat.pow_le_pow_right (by decide) hS1
+      omega
+    let x : ℕ → ℕ := fun k => if k % S = 0 then 1 else 2 ^ (S - k % S)
+    refine ⟨x, ?_, ?_, ?_⟩
+    · intro k
+      dsimp [x]
+      split_ifs
+      · exact le_rfl
+      · exact Nat.one_le_pow _ 2 (by decide)
+    · intro k
+      simp only [x, Nat.add_mod_right]
+    · intro k
+      have hkS : k % S < S := Nat.mod_lt k (by omega)
+      have hmech_iff : ∀ m : ℕ, isMechOne 1 S 0 m ↔ m = 0 := by
+        intro m
+        unfold isMechOne mechPos
+        constructor
+        · rintro ⟨j, hj, rfl⟩
+          have hj0 : j = 0 := by omega
+          subst hj0; simp
+        · rintro rfl
+          exact ⟨0, by decide, by simp⟩
+      by_cases hk0 : k % S = 0
+      · have htrue : isMechOne 1 S 0 (k % S) := (hmech_iff (k % S)).mpr hk0
+        simp only [IsGenAffineStep, decide_eq_true htrue, ↓reduceIte]
+        have hk1_mod : (k + 1) % S = 1 := by
+          have hadd : (k + 1) % S = (k % S + 1 % S) % S := Nat.add_mod k 1 S
+          rw [hk0, zero_add, Nat.mod_eq_of_lt (by omega : 1 < S),
+            Nat.mod_eq_of_lt (by omega : 1 < S)] at hadd
+          exact hadd
+        have hxk : x k = 1 := by simp [x, hk0]
+        have hxk1 : x (k + 1) = 2 ^ (S - 1) := by
+          simp only [x, hk1_mod, show (1 : ℕ) ≠ 0 by decide, ↓reduceIte]
+        rw [hxk, hxk1]
+        have h2pow : 2 * 2 ^ (S - 1) = 2 ^ S := by
+          calc 2 * 2 ^ (S - 1) = 2 ^ (S - 1) * 2 := by ring
+            _ = 2 ^ ((S - 1) + 1) := (pow_succ 2 (S - 1)).symm
+            _ = 2 ^ S := by rw [Nat.sub_add_cancel (by omega)]
+        have hsubZ : ((2 ^ S - 1 : ℕ) : ℤ) = (2 ^ S : ℤ) - 1 := by
+          rw [Nat.cast_sub (Nat.one_le_pow S 2 (by decide))]
+          push_cast; rfl
+        rw [← Nat.cast_mul, h2pow, hsubZ]
+        push_cast
+        ring
+      · have hfalse : ¬ isMechOne 1 S 0 (k % S) := by
+          rw [hmech_iff]; exact hk0
+        simp only [IsGenAffineStep, decide_eq_false hfalse, Bool.false_eq_true, ↓reduceIte]
+        have hxk : x k = 2 ^ (S - k % S) := by simp [x, hk0]
+        by_cases hk_last : k % S + 1 = S
+        · have hk1_mod : (k + 1) % S = 0 := by
+            have hadd : (k + 1) % S = (k % S + 1 % S) % S := Nat.add_mod k 1 S
+            rw [Nat.mod_eq_of_lt (by omega : 1 < S), hk_last, Nat.mod_self] at hadd
+            exact hadd
+          have hxk1 : x (k + 1) = 1 := by simp [x, hk1_mod]
+          have hSk : S - k % S = 1 := by omega
+          rw [hxk, hxk1, hSk, pow_one]
+          norm_num
+        · have hk1_lt : k % S + 1 < S := by omega
+          have hk1_mod : (k + 1) % S = k % S + 1 := by
+            have hadd : (k + 1) % S = (k % S + 1 % S) % S := Nat.add_mod k 1 S
+            rw [Nat.mod_eq_of_lt (by omega : 1 < S), Nat.mod_eq_of_lt hk1_lt] at hadd
+            exact hadd
+          have hxk1 : x (k + 1) = 2 ^ (S - (k % S + 1)) := by
+            simp only [x, hk1_mod, show k % S + 1 ≠ 0 by omega, ↓reduceIte]
+          rw [hxk, hxk1]
+          have h2pow : 2 * 2 ^ (S - (k % S + 1)) = 2 ^ (S - k % S) := by
+            calc 2 * 2 ^ (S - (k % S + 1)) = 2 ^ (S - (k % S + 1)) * 2 := by ring
+              _ = 2 ^ ((S - (k % S + 1)) + 1) := (pow_succ 2 _).symm
+              _ = 2 ^ (S - k % S) := by rw [show (S - (k % S + 1)) + 1 = S - k % S by omega]
+          exact_mod_cast h2pow
+
+/-- **Non-Mersenne Balanced Cycle Exclusion:**
+Every non-Mersenne odd multiplier `b ≥ 3` (`∀ S, b ≠ 2^S - 1`, such as `b = 5, 9, 11, 13, ...`)
+admits zero primitive balanced (`Δ = 1`) positive integer cycles. In particular, `5x + 1`
+admits zero balanced cycles, contrasting with its genuine `Δ = 2` cycle at `17` (`1100100`). -/
+-- [Manuscript: Section 6, Corollary 6.9 (cor:non-mersenne-balanced)]
+theorem no_balanced_cycle_of_non_mersenne_odd
+    (b : ℕ) (hb_odd : Odd b) (hb3 : 3 ≤ b) (h_non_mersenne : ∀ S : ℕ, b ≠ 2 ^ S - 1)
+    (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S)
+    (x : ℕ → ℕ) (hx_pos : ∀ k, 1 ≤ x k) (h_per : ∀ k, x (k + S) = x k)
+    (h_step : ∀ k, IsGenAffineStep 2 b 1 (decide (isMechOne A S 0 (k % S))) (x k : ℤ) (x (k + 1) : ℤ)) :
+    False := by
+  have hiff := balanced_two_b_cycle_classification b A S hb_odd hb3 hA hAS h_cop
+  obtain ⟨_, hb_eq⟩ := hiff.mp ⟨x, hx_pos, h_per, h_step⟩
+  exact h_non_mersenne S hb_eq
+
+/-- Explicit `b = 5` instantiation: `5x + 1` is non-Mersenne and admits zero primitive balanced
+(`Δ = 1`) positive cycles. -/
+theorem five_x_plus_one_no_balanced_cycle
+    (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S)
+    (x : ℕ → ℕ) (hx_pos : ∀ k, 1 ≤ x k) (h_per : ∀ k, x (k + S) = x k)
+    (h_step : ∀ k, IsGenAffineStep 2 5 1 (decide (isMechOne A S 0 (k % S))) (x k : ℤ) (x (k + 1) : ℤ)) :
+    False := by
+  apply no_balanced_cycle_of_non_mersenne_odd 5 ⟨2, by ring⟩ (by decide) ?_ A S hA hAS h_cop x hx_pos h_per h_step
+  intro S' hS'
+  rcases le_or_gt S' 2 with hle2 | hge3
+  · interval_cases S' <;> omega
+  · have h8 : 8 ≤ 2 ^ S' := by
+      calc 8 = 2 ^ 3 := by decide
+        _ ≤ 2 ^ S' := Nat.pow_le_pow_right (by decide) hge3
+    omega
+
 end CollatzAnalytic.AffineCycleSharpness
 
 #print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_synchronous_sharpness
 #print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_real_cycles
 #print axioms CollatzAnalytic.AffineCycleSharpness.three_x_minus_one_spread_two_cycle
+#print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff
+#print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_cycle_classification
+#print axioms CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd
+#print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_no_balanced_cycle

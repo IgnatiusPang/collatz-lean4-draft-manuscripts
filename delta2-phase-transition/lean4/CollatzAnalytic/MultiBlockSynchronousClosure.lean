@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
+import CollatzAnalytic.AffineSternBrocotCocycle
 
 /-!
 # General `k`-Ary Positive-Entropy Synchronous `{B₀, ..., B_{k-1}}^N` Subshift Closure
@@ -35,6 +36,7 @@ open CollatzLean
 open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.LowSelfShiftSwapExclusion
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
+open CollatzAnalytic.AffineSternBrocotCocycle
 
 /-! ## 1. Multi-Block Words, Rotations, and `weightedSelPoly` -/
 
@@ -808,6 +810,246 @@ theorem high_entropy_seven_four_subshift_no_integer_cycle :
     (fun i => by fin_cases i <;> decide)
     s hs
 
+/-! ## 6. Universal `(2, b, 1)` Adjacent-Swap Synchronous Closure -/
+
+/-- Generalized geometric series `G_{b,P,Q}(N) = ∑_{j=0}^{N-1} 2^(P*j) * b^(Q*(N-1-j))`. -/
+def genGeom2b (b P Q : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => b ^ (Q * n) + 2 ^ P * genGeom2b b P Q n
+
+/-- Generalized selector polynomial `P_{b,P,Q}(s)` for binary block alphabets under `(2, b, 1)`. -/
+def genSelPoly2b (b P Q : ℕ) : List Bool → ℕ
+  | [] => 0
+  | bit :: bs => (if bit then b ^ (Q * bs.length) else 0) + 2 ^ P * genSelPoly2b b P Q bs
+
+private theorem dPQ_mul_genGeom2b (b P Q N : ℕ) (hle : b ^ Q ≤ 2 ^ P) :
+    (2 ^ P - b ^ Q) * genGeom2b b P Q N = 2 ^ (P * N) - b ^ (Q * N) := by
+  have hleN : ∀ n : ℕ, b ^ (Q * n) ≤ 2 ^ (P * n) := fun n => by
+    rw [Nat.pow_mul, Nat.pow_mul]
+    exact Nat.pow_le_pow_left hle n
+  induction N with
+  | zero => simp [genGeom2b]
+  | succ n ih =>
+    simp only [genGeom2b, Nat.mul_succ]
+    have hpow2 : 2 ^ (P * n + P) = 2 ^ P * 2 ^ (P * n) := by rw [pow_add]; ring
+    have hpowb : b ^ (Q * n + Q) = b ^ Q * b ^ (Q * n) := by rw [pow_add]; ring
+    have hle_n := hleN n
+    have hle_succ : b ^ (Q * n + Q) ≤ 2 ^ (P * n + P) := by
+      simpa [Nat.mul_succ] using hleN (n + 1)
+    zify [hle, hle_n, hle_succ] at ih ⊢
+    rw [pow_add, pow_add]
+    linear_combination (2 : ℤ) ^ P * ih
+
+private theorem genHornerDrift_genBlocksWord_two_b (b P Q : ℕ) (B₀ B₁ : List Bool)
+    (h₀_len : B₀.length = P) (h₁_len : B₁.length = P)
+    (h₀_ones : shortcutOnes B₀ = Q) (h₁_ones : shortcutOnes B₁ = Q)
+    (s : List Bool) :
+    genHornerDrift (2 : ℤ) (b : ℤ) (genBlocksWord B₀ B₁ s) =
+      genHornerDrift (2 : ℤ) (b : ℤ) B₀ * (genGeom2b b P Q s.length : ℤ) +
+        (genHornerDrift (2 : ℤ) (b : ℤ) B₁ - genHornerDrift (2 : ℤ) (b : ℤ) B₀) *
+          (genSelPoly2b b P Q s : ℤ) := by
+  induction s with
+  | nil => simp [genBlocksWord, genHornerDrift, genGeom2b, genSelPoly2b]
+  | cons bit bs ih =>
+    let blk := if bit then B₁ else B₀
+    have hlen : blk.length = P := by cases bit <;> [exact h₀_len; exact h₁_len]
+    change genHornerDrift (2 : ℤ) (b : ℤ) (blk ++ genBlocksWord B₀ B₁ bs) =
+      genHornerDrift (2 : ℤ) (b : ℤ) B₀ * (genGeom2b b P Q (bs.length + 1) : ℤ) +
+        (genHornerDrift (2 : ℤ) (b : ℤ) B₁ - genHornerDrift (2 : ℤ) (b : ℤ) B₀) *
+          (genSelPoly2b b P Q (bit :: bs) : ℤ)
+    rw [genHornerDrift_append, genBlocksWord_shortcutOnes Q B₀ B₁ h₀_ones h₁_ones bs, hlen, ih]
+    cases bit <;>
+      simp only [blk, Bool.false_eq_true, ↓reduceIte, genGeom2b, genSelPoly2b] <;>
+      push_cast <;> ring
+
+private theorem genSelPoly2b_le_genGeom2b (b P Q : ℕ) (s : List Bool) :
+    genSelPoly2b b P Q s ≤ genGeom2b b P Q s.length := by
+  induction s with
+  | nil => simp [genSelPoly2b, genGeom2b]
+  | cons bit bs ih =>
+    cases bit
+    · simp only [genSelPoly2b, Bool.false_eq_true, ↓reduceIte, zero_add,
+        List.length_cons, genGeom2b]
+      have h2 := Nat.mul_le_mul_left (2 ^ P) ih
+      omega
+    · simp only [genSelPoly2b, ↓reduceIte, List.length_cons, genGeom2b]
+      have h2 := Nat.mul_le_mul_left (2 ^ P) ih
+      omega
+
+private theorem genSelPoly2b_pos_of_true_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : List Bool)
+    (ht : true ∈ s) :
+    0 < genSelPoly2b b P Q s := by
+  induction s with
+  | nil => simp at ht
+  | cons bit bs ih =>
+    rcases List.mem_cons.mp ht with rfl | ht_bs
+    · simp only [genSelPoly2b, ↓reduceIte]
+      have hbpow : 0 < b ^ (Q * bs.length) := pow_pos (by omega) _
+      omega
+    · have ih' := ih ht_bs
+      have h2 : 0 < 2 ^ P * genSelPoly2b b P Q bs :=
+        Nat.mul_pos (pow_pos (by decide) P) ih'
+      cases bit <;> simp only [genSelPoly2b, Bool.false_eq_true, ↓reduceIte] <;> omega
+
+private theorem genSelPoly2b_lt_genGeom2b_of_false_mem (b P Q : ℕ) (hb : 1 ≤ b) (s : List Bool)
+    (hf : false ∈ s) :
+    genSelPoly2b b P Q s < genGeom2b b P Q s.length := by
+  induction s with
+  | nil => simp at hf
+  | cons bit bs ih =>
+    rcases List.mem_cons.mp hf with rfl | hf_bs
+    · simp only [genSelPoly2b, Bool.false_eq_true, ↓reduceIte, zero_add,
+        List.length_cons, genGeom2b]
+      have hle := genSelPoly2b_le_genGeom2b b P Q bs
+      have h2 : 2 ^ P * genSelPoly2b b P Q bs ≤ 2 ^ P * genGeom2b b P Q bs.length :=
+        Nat.mul_le_mul_left _ hle
+      have hbpow : 0 < b ^ (Q * bs.length) := pow_pos (by omega) _
+      omega
+    · have ih' := ih hf_bs
+      have h2 : 2 ^ P * genSelPoly2b b P Q bs < 2 ^ P * genGeom2b b P Q bs.length :=
+        Nat.mul_lt_mul_of_pos_left ih' (pow_pos (by decide) P)
+      cases bit <;>
+        simp only [genSelPoly2b, Bool.false_eq_true, ↓reduceIte, zero_add,
+          List.length_cons, genGeom2b] <;> omega
+
+private theorem genGeom2b_coprime_two_b_pow {b P Q N e f : ℕ}
+    (hb_odd : Odd b) (hQ : 1 ≤ Q) (hlt : b ^ Q < 2 ^ P) (hN : 1 ≤ N) :
+    Nat.Coprime (genGeom2b b P Q N) (2 ^ e * b ^ f) := by
+  have hltN : b ^ (Q * N) < 2 ^ (P * N) := by
+    rw [Nat.pow_mul, Nat.pow_mul]
+    exact Nat.pow_lt_pow_left hlt (by omega)
+  have hQN : 1 ≤ Q * N := Nat.mul_pos hQ hN
+  have hPN : 1 ≤ P * N := by
+    have h1 : 1 < 2 ^ P := lt_of_le_of_lt (Nat.one_le_pow Q b (by obtain ⟨t, rfl⟩ := hb_odd; omega)) hlt
+    have hP : 1 ≤ P := by
+      by_contra hP0
+      have : P = 0 := by omega
+      subst this; norm_num at h1
+    exact Nat.mul_pos hP hN
+  have hdvd : genGeom2b b P Q N ∣ 2 ^ (P * N) - b ^ (Q * N) :=
+    ⟨2 ^ P - b ^ Q, by rw [mul_comm (genGeom2b b P Q N), dPQ_mul_genGeom2b b P Q N hlt.le]⟩
+  have hodd_bQN : Odd (b ^ (Q * N)) := hb_odd.pow
+  have heven_2PN : Even (2 ^ (P * N)) := by
+    obtain ⟨M, hM⟩ := Nat.exists_eq_add_of_le hPN
+    rw [hM, add_comm, pow_succ]
+    exact ⟨2 ^ M, by ring⟩
+  have hodd_diff : Odd (2 ^ (P * N) - b ^ (Q * N)) := by
+    rcases hodd_bQN with ⟨m, hm⟩
+    rcases heven_2PN with ⟨n, hn⟩
+    refine ⟨n - m - 1, ?_⟩
+    omega
+  have hcop_diff_2 : Nat.Coprime (2 ^ (P * N) - b ^ (Q * N)) 2 :=
+    Nat.coprime_two_right.mpr hodd_diff
+  have hcop_diff_b : Nat.Coprime (2 ^ (P * N) - b ^ (Q * N)) b := by
+    rw [Nat.coprime_iff_gcd_eq_one]
+    set d := Nat.gcd (2 ^ (P * N) - b ^ (Q * N)) b
+    have hd_diff : d ∣ 2 ^ (P * N) - b ^ (Q * N) := Nat.gcd_dvd_left _ _
+    have hd_b : d ∣ b := Nat.gcd_dvd_right _ _
+    have hd_bQN : d ∣ b ^ (Q * N) := by
+      obtain ⟨A', hA'⟩ := Nat.exists_eq_add_of_le hQN
+      rw [hA', add_comm, pow_succ']
+      exact dvd_mul_of_dvd_left hd_b _
+    have hd_2PN : d ∣ 2 ^ (P * N) := by
+      have hadd := dvd_add hd_diff hd_bQN
+      rwa [Nat.sub_add_cancel hltN.le] at hadd
+    have hcop_2PN_b : Nat.Coprime (2 ^ (P * N)) b :=
+      (Nat.coprime_two_left.mpr hb_odd).pow_left (P * N)
+    have hd_1 : d ∣ 1 := by
+      rw [← hcop_2PN_b.gcd_eq_one]
+      exact Nat.dvd_gcd hd_2PN hd_b
+    exact Nat.dvd_one.mp hd_1
+  have hcop_diff_smooth : Nat.Coprime (2 ^ (P * N) - b ^ (Q * N)) (2 ^ e * b ^ f) :=
+    (hcop_diff_2.pow_right e).mul_right (hcop_diff_b.pow_right f)
+  exact hcop_diff_smooth.coprime_dvd_left hdvd
+
+/-- **Universal `(2, b, 1)` Adjacent-Swap Synchronous Closure:**
+For **every** odd multiplier `b ≥ 1`, any adjacent-swap block pair
+`B₀ = u ++ [true, false] ++ v`, `B₁ = u ++ [false, true] ++ v` satisfying `b ^ |B₀|₁ < 2 ^ |B₀|`,
+and **every** non-constant selector `s : List Bool` (`true ∈ s ∧ false ∈ s`):
+1. `((2 : ℤ)^|w| - (b : ℤ)^|w|₁)` never divides `C_{2,b}(w)` on `w = genBlocksWord B₀ B₁ s`;
+2. `w` admits no `|w|`-periodic `IsGenAffineStep 2 b 1` integer trajectory. -/
+-- [Manuscript: Section 6, Theorem 6.10 (thm:gen-2b-swap-sync)]
+theorem gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle
+    (b : ℕ) (hb_odd : Odd b) (hb1 : 1 ≤ b) (u v : List Bool)
+    (B₀ B₁ : List Bool)
+    (hB₀ : B₀ = u ++ [true, false] ++ v)
+    (hB₁ : B₁ = u ++ [false, true] ++ v)
+    (hlt : b ^ shortcutOnes B₀ < 2 ^ B₀.length)
+    (s : List Bool) (ht : true ∈ s) (hf : false ∈ s) :
+    let w := genBlocksWord B₀ B₁ s
+    ¬ (((2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) ∣
+        genHornerDrift (2 : ℤ) (b : ℤ) w) ∧
+    ∀ x : ℕ → ℤ,
+      (∀ k, x (k + w.length) = x k) →
+      (∀ k, IsGenAffineStep 2 b 1 (wordAt w (k % w.length)) (x k) (x (k + 1))) →
+      False := by
+  intro w
+  set P := B₀.length
+  set Q := shortcutOnes B₀
+  have hB₁_len : B₁.length = P := by
+    dsimp [P]; rw [hB₀, hB₁]; simp [List.length_append]
+  have hB₁_ones : shortcutOnes B₁ = Q := by
+    dsimp [Q]; rw [hB₀, hB₁]; simp [shortcutOnes_append, shortcutOnes]
+  have hQ_pos : 1 ≤ Q := by
+    dsimp [Q]; rw [hB₀]; simp [shortcutOnes_append, shortcutOnes]; omega
+  have hswap : genHornerDrift (2 : ℤ) (b : ℤ) B₁ - genHornerDrift (2 : ℤ) (b : ℤ) B₀ =
+      (2 : ℤ) ^ u.length * (b : ℤ) ^ shortcutOnes v := by
+    rw [hB₀, hB₁]
+    simpa using genHornerDrift_adjacent_swap (2 : ℤ) (b : ℤ) u v
+  have hdrift := genHornerDrift_genBlocksWord_two_b b P Q B₀ B₁ rfl hB₁_len rfl hB₁_ones s
+  rw [hswap] at hdrift
+  have hw_len : w.length = P * s.length := genBlocksWord_length P B₀ B₁ rfl hB₁_len s
+  have hw_ones : shortcutOnes w = Q * s.length :=
+    genBlocksWord_shortcutOnes Q B₀ B₁ rfl hB₁_ones s
+  have hd_eq : (2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w =
+      ((2 ^ P - b ^ Q : ℕ) : ℤ) * (genGeom2b b P Q s.length : ℤ) := by
+    rw [hw_len, hw_ones]
+    have hmulN := dPQ_mul_genGeom2b b P Q s.length hlt.le
+    have hleN : b ^ (Q * s.length) ≤ 2 ^ (P * s.length) := by
+      rw [Nat.pow_mul, Nat.pow_mul]
+      exact Nat.pow_le_pow_left hlt.le s.length
+    have hmulZ : ((2 ^ P - b ^ Q : ℕ) : ℤ) * (genGeom2b b P Q s.length : ℤ) =
+        ((2 ^ (P * s.length) - b ^ (Q * s.length) : ℕ) : ℤ) := by
+      exact_mod_cast hmulN
+    rw [hmulZ, Nat.cast_sub hleN]
+    push_cast
+    rfl
+  have hnd : ¬ (((2 : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) ∣
+      genHornerDrift (2 : ℤ) (b : ℤ) w) := by
+    intro hdvd
+    rw [hd_eq] at hdvd
+    have hdvd_G : (genGeom2b b P Q s.length : ℤ) ∣ genHornerDrift (2 : ℤ) (b : ℤ) w :=
+      dvd_trans ⟨((2 ^ P - b ^ Q : ℕ) : ℤ), by ring⟩ hdvd
+    change (genGeom2b b P Q s.length : ℤ) ∣ genHornerDrift (2 : ℤ) (b : ℤ) (genBlocksWord B₀ B₁ s)
+      at hdvd_G
+    rw [hdrift] at hdvd_G
+    have hdvd_rem : (genGeom2b b P Q s.length : ℤ) ∣
+        ((2 : ℤ) ^ u.length * (b : ℤ) ^ shortcutOnes v) * (genSelPoly2b b P Q s : ℤ) := by
+      rcases hdvd_G with ⟨q, hq⟩
+      refine ⟨q - genHornerDrift (2 : ℤ) (b : ℤ) B₀, ?_⟩
+      linarith
+    have hdvd_N : genGeom2b b P Q s.length ∣
+        (2 ^ u.length * b ^ shortcutOnes v) * genSelPoly2b b P Q s := by
+      exact Int.natCast_dvd_natCast.mp (by simpa using hdvd_rem)
+    have hs_pos : 1 ≤ s.length := by
+      cases s with
+      | nil => simp at ht
+      | cons _ _ => simp
+    have hcop := genGeom2b_coprime_two_b_pow (e := u.length) (f := shortcutOnes v)
+      hb_odd hQ_pos hlt hs_pos
+    have hdvd_sel : genGeom2b b P Q s.length ∣ genSelPoly2b b P Q s :=
+      hcop.dvd_of_dvd_mul_left hdvd_N
+    have hsel_pos : 0 < genSelPoly2b b P Q s := genSelPoly2b_pos_of_true_mem b P Q hb1 s ht
+    have hsel_lt : genSelPoly2b b P Q s < genGeom2b b P Q s.length :=
+      genSelPoly2b_lt_genGeom2b_of_false_mem b P Q hb1 s hf
+    have hge := Nat.le_of_dvd hsel_pos hdvd_sel
+    omega
+  refine ⟨hnd, ?_⟩
+  intro x hx_per hstep
+  have hcyc := periodic_genAffineStep_cycle_eq (a := 2) (b := b) (c := 1) w x hx_per hstep 0
+  simp only [rotateWordLeft, one_mul] at hcyc
+  exact hnd ⟨x 0, hcyc.symm⟩
+
 end CollatzAnalytic.MultiBlockSynchronousClosure
 
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.kBlocksWord
@@ -818,3 +1060,4 @@ end CollatzAnalytic.MultiBlockSynchronousClosure
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_all_selectors_no_integer_cycle
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.ternary_five_three_subshift_no_integer_cycle
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
+#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle

@@ -441,6 +441,88 @@ def verify_general_ab_cocycle() -> dict:
     }
 
 
+def verify_balanced_2b_and_swap_closure() -> dict:
+    """Verify elementary 2^S - b^A = 1, balanced (2,b,1) classification, and (2,b,1) swap closure."""
+    def gen_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
+        ones = 0
+        d = 0
+        for bit in reversed(w):
+            if bit:
+                d = (b_val ** ones) + a_val * d
+                ones += 1
+            else:
+                d = a_val * d
+        return d
+
+    # 1. Elementary 2^S - b^A = 1 across odd 3 <= b <= 99, 1 <= A <= 12
+    solutions = []
+    for b in range(3, 100, 2):
+        for A in range(1, 13):
+            rhs = (b ** A) + 1
+            if (rhs & (rhs - 1)) == 0:
+                S = rhs.bit_length() - 1
+                solutions.append((b, A, S))
+                assert A == 1 and b == (1 << S) - 1, f"Unexpected solution {(b, A, S)}"
+    assert (3, 1, 2) in solutions and (7, 1, 3) in solutions and (15, 1, 4) in solutions
+    assert (31, 1, 5) in solutions and (63, 1, 6) in solutions
+
+    # 2. Verify Mersenne balanced cycles {1, 2^(S-1), ..., 2} for b in {3, 7, 15, 31}
+    mersenne_verified = []
+    for S in [2, 3, 4, 5]:
+        b = (1 << S) - 1
+        orbit = [1] + [1 << (S - k) for k in range(1, S)]
+        for k in range(S):
+            if k == 0:
+                assert 2 * orbit[(k + 1) % S] == b * orbit[k] + 1
+            else:
+                assert 2 * orbit[(k + 1) % S] == orbit[k]
+        mersenne_verified.append({"b": b, "S": S, "orbit": orbit})
+
+    # 3. Verify b = 5 admits zero primitive balanced (c = 0) cycles for S <= 15
+    checked_b5_pairs = 0
+    for S in range(3, 16):
+        for A in range(1, S):
+            if math.gcd(A, S) == 1 and (5 ** A) < (1 << S):
+                w = tuple(int(((k + 1) * A) // S != (k * A) // S) for k in range(S))
+                D = (1 << S) - (5 ** A)
+                dr = gen_drift(2, 5, w)
+                assert dr % D != 0, f"Unexpected balanced 5x+1 cycle at (A={A}, S={S})"
+                checked_b5_pairs += 1
+    assert checked_b5_pairs > 0
+
+    # 4. Universal (2, b, 1) adjacent-swap synchronous closure for b in {3, 5, 7}
+    swap_cases_checked = 0
+    test_pairs = [
+        (3, (1, 1), (1, 0)),       # B0 = 111010 (6, 4)? wait 3^4=81 > 2^6=64; use u=(1,1), v=(0,1,0) -> (7,4): 3^4=81 < 128
+        (3, (1, 1), (0, 1, 0)),
+        (5, (1,), (0, 0, 0, 0)),   # P=7, Q=2? B0=1100000 -> P=7, Q=2: 5^2=25 < 128
+        (7, (1,), (0, 0, 0, 0)),   # P=7, Q=2: 7^2=49 < 128
+    ]
+    for b, u, v in test_pairs:
+        B0 = u + (1, 0) + v
+        B1 = u + (0, 1) + v
+        P = len(B0)
+        Q = sum(B0)
+        if b ** Q >= (1 << P):
+            continue
+        assert gen_drift(2, b, B1) - gen_drift(2, b, B0) == (2 ** len(u)) * (b ** sum(v))
+        for N in range(2, 5):
+            for mask in range(1, (1 << N) - 1):
+                s = [(mask >> idx) & 1 for idx in range(N)]
+                w = tuple(bit for sel in s for bit in (B1 if sel else B0))
+                Dw = (1 << len(w)) - (b ** sum(w))
+                assert gen_drift(2, b, w) % Dw != 0
+                swap_cases_checked += 1
+    assert swap_cases_checked > 0
+
+    return {
+        "elementary_two_pow_sub_odd_pow_solutions": solutions,
+        "mersenne_balanced_cycles_verified": mersenne_verified,
+        "b5_balanced_pairs_excluded_le15": checked_b5_pairs,
+        "gen_2b_swap_nonconst_selectors_excluded": swap_cases_checked,
+    }
+
+
 def main() -> None:
     base_dir = pathlib.Path(__file__).resolve().parent.parent
     lean_dir = base_dir / "lean4"
@@ -449,6 +531,7 @@ def main() -> None:
     split_res = verify_same_sa_split(lean_dir)
     dioph_res = verify_diophantine_routes(lean_dir)
     gen_ab_res = verify_general_ab_cocycle()
+    balanced_swap_res = verify_balanced_2b_and_swap_closure()
 
     summary = {
         "symbolic_identities": sym_res,
@@ -456,6 +539,7 @@ def main() -> None:
         "same_sa_phase_split": split_res,
         "diophantine_routes": dioph_res,
         "general_ab_cocycle": gen_ab_res,
+        "balanced_2b_and_swap_closure": balanced_swap_res,
     }
     out_path = pathlib.Path(__file__).resolve().parent / "results_summary.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n")
