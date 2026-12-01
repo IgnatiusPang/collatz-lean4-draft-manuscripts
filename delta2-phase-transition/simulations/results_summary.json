@@ -107,5 +107,49 @@
       "c27_c19_excluded": true,
       "five_three_evader_min_QU_over_D": null
     }
-  ]
+  ],
+  "diophantine_routes": {
+    "route2_xmin_bound_sub_17_27": 146,
+    "route2_max_syracuse_steps_1_to_146": 77,
+    "route1_baker_rhin_poly_coeff": "5e55 * S^15",
+    "route1_tower_exponent_cap": 189,
+    "route1_level4_pair": [
+      [
+        485,
+        306
+      ],
+      [
+        1054,
+        665
+      ]
+    ],
+    "route1_level4_det_exp2": 1053,
+    "route1_level4_excluded_max_S": "2^57"
+  },
+  "general_ab_cocycle": {
+    "gen_ab_commutator_residual": 0,
+    "gen_ab_det_base": "a - 1",
+    "gen_ab_stern_brocot_residuals": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_ab_adjacent_swap_residual": 0,
+    "sharpness_3x_minus_1": {
+      "w": "110",
+      "x0": 5,
+      "drift": 5
+    },
+    "sharpness_5x_plus_1": {
+      "w": "1110000",
+      "x0": 13,
+      "drift": 39
+    },
+    "sharpness_3x_plus_5": {
+      "w": "11010",
+      "x0": 23,
+      "drift": 23
+    }
+  }
 }

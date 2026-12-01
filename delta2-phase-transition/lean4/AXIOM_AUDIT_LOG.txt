@@ -1010,3 +1010,360 @@ CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy : (
 'CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.linear_form_kappa14_tight_small : ∀ (S A : ℕ),
+  1 ≤ S → A ≤ S → 1 ≤ |↑S * Real.log 2 - ↑A * Real.log 3| * (15 * 10 ^ 55 * ↑S ^ 14)
+'CollatzAnalytic.linear_form_kappa14_tight_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound : ∀ (w : List Bool),
+  1 ≤ CollatzLean.shortcutOnes w →
+    3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+      ∀ (x : ℕ → ℕ),
+        (∀ (k : ℕ), x (k + w.length) = x k) →
+          (∀ (k : ℕ),
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                (x (k + 1))) →
+            ∃ r₀ < w.length, (∀ (k : ℕ), x r₀ ≤ x k) ∧ x r₀ ≤ 5 * 10 ^ 55 * w.length ^ 15
+'CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6 : ∀ {P Q : ℕ},
+  1 ≤ P →
+    Q ≤ P →
+      3 ^ Q ≤ 2 ^ (P + 1) →
+        CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 (CollatzAnalytic.DiophantineCycleBounds.mechList P Q)
+'CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle : ∀ (U V : List Bool),
+  CollatzAnalytic.AsyncSmoothDetFloor.IsLowerSternBrocotPair U V →
+    1 ≤ CollatzLean.shortcutOnes U →
+      1 ≤ CollatzLean.shortcutOnes V →
+        3 ^ CollatzLean.shortcutOnes U < 2 ^ U.length →
+          2 ^ U.length ≤ 2 * 3 ^ CollatzLean.shortcutOnes U →
+            2 ^ V.length ≤ 3 ^ CollatzLean.shortcutOnes V →
+              ¬2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U ∣ CollatzLean.shortcutWordDrift U →
+                CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 U →
+                  CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 V →
+                    ∀ (s : List Bool),
+                      s ≠ [] →
+                        3 ^ CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) <
+                            2 ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length →
+                          2 ^ 189 * (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length ^ 15 ≤
+                              2 ^ (V.length - 1) →
+                            ∀ (x : ℕ → ℕ),
+                              (∀ (k : ℕ),
+                                  x (k + (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length) = x k) →
+                                (∀ (k : ℕ),
+                                    CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                      (CollatzLean.wordAt (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)
+                                        (k % (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length))
+                                      (x k) (x (k + 1))) →
+                                  False
+'CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle : ∀ (s : List Bool),
+  s ≠ [] →
+    3 ^
+          CollatzLean.shortcutOnes
+            (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+              CollatzAnalytic.DiophantineCycleBounds.c1054List s) <
+        2 ^
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+              CollatzAnalytic.DiophantineCycleBounds.c1054List s).length →
+      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+              CollatzAnalytic.DiophantineCycleBounds.c1054List s).length ≤
+          2 ^ 57 →
+        ∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ),
+              x
+                  (k +
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                        CollatzAnalytic.DiophantineCycleBounds.c1054List s).length) =
+                x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                  (CollatzLean.wordAt
+                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                      CollatzAnalytic.DiophantineCycleBounds.c1054List s)
+                    (k %
+                      (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                          CollatzAnalytic.DiophantineCycleBounds.c1054List s).length))
+                  (x k) (x (k + 1))) →
+              False
+'CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27 : ∀ (w : List Bool),
+  1 ≤ w.length →
+    27 * CollatzLean.shortcutOnes w ≤ 17 * w.length →
+      (∀ (x : ℕ → ℕ),
+          (∀ (k : ℕ), 1 ≤ x k) →
+            (∀ (k : ℕ), x (k + w.length) = x k) →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                    (x (k + 1))) →
+                ∀ (k : ℕ), x k ≤ 2) ∧
+        (w.length < 2 * CollatzLean.shortcutOnes w →
+          ∀ (x : ℕ → ℕ),
+            (∀ (k : ℕ), x (k + w.length) = x k) →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                    (x (k + 1))) →
+                False)
+'CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three : ∀ (S x : ℕ),
+  1 ≤ S →
+    1 ≤ x →
+      CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x = x →
+        ¬(x = 1 ∨ x = 2) →
+          ∃ i j,
+            3 * CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut j x <
+              CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut i x
+'CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_isCollatzStep_cycle_of_spread_le_three : ∀ (w : List Bool),
+  1 ≤ w.length →
+    ∀ (x : ℕ → ℕ),
+      (∀ (k : ℕ), 1 ≤ x k) →
+        (∀ (k : ℕ), x (k + w.length) = x k) →
+          (∀ (k : ℕ),
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                (x (k + 1))) →
+            (∀ (i j : ℕ), x i ≤ 3 * x j) → ∀ (k : ℕ), x k = 1 ∨ x k = 2
+'CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_isCollatzStep_cycle_of_spread_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CircularTwoBalancedStructure.primitive_cycle_odd_count_le : ∀ (w : List Bool),
+  1 ≤ w.length →
+    ∀ (x : ℕ → ℕ) (x_min x_max : ℕ),
+      (∀ (k : ℕ),
+          CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k) (x (k + 1))) →
+        (∀ (i j : ℕ), i < w.length → j < w.length → x i = x j → i = j) →
+          (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) → x_max < 4 * x_min → 2 * CollatzLean.shortcutOnes w ≤ 3 * x_min + 1
+'CollatzAnalytic.CircularTwoBalancedStructure.primitive_cycle_odd_count_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CircularTwoBalancedStructure.primitive_strict_spread_four_forces_global_delta_le_two : ∀
+  (w : List Bool),
+  1 ≤ w.length →
+    ∀ (x : ℕ → ℕ) (x_min x_max : ℕ),
+      1 ≤ x_min →
+        (∀ (k : ℕ), 1 ≤ x k) →
+          (∀ (k : ℕ), x (k + w.length) = x k) →
+            (∀ (k : ℕ),
+                CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                  (x (k + 1))) →
+              (∀ (i j : ℕ), i < w.length → j < w.length → x i = x j → i = j) →
+                (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) →
+                  x_max < 4 * x_min →
+                    ∀ k ≤ w.length,
+                      ∀ (r₁ r₂ : ℕ),
+                        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                            (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w) k r₁ ≤
+                          CollatzAnalytic.MyhillPythagoreanSpread.spanWeight
+                              (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w) k r₂ +
+                            2
+'CollatzAnalytic.CircularTwoBalancedStructure.primitive_strict_spread_four_forces_global_delta_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CircularTwoBalancedStructure.no_cycle_in_110_1110_subshift : ∀ (s : List Bool),
+  s ≠ [] →
+    have w :=
+      CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.CircularTwoBalancedStructure.block110
+        CollatzAnalytic.CircularTwoBalancedStructure.block1110 s;
+    2 ^ w.length < 3 ^ CollatzLean.shortcutOnes w ∧
+      ∀ (x : ℕ → ℕ),
+        (∀ (k : ℕ), x (k + w.length) = x k) →
+          (∀ (k : ℕ),
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                (x (k + 1))) →
+            False
+'CollatzAnalytic.CircularTwoBalancedStructure.no_cycle_in_110_1110_subshift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CircularTwoBalancedStructure.strict_spread_four_parses_three_letter : ∀ (w : List Bool),
+  1 ≤ w.length →
+    ∀ (x : ℕ → ℕ) (x_min x_max : ℕ),
+      (∀ (k : ℕ), 1 ≤ x k) →
+        (∀ (k : ℕ), x (k + w.length) = x k) →
+          (∀ (k : ℕ),
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % w.length)) (x k)
+                (x (k + 1))) →
+            (∀ (j : ℕ), x_min ≤ x j ∧ x j ≤ x_max) →
+              x_max < 4 * x_min →
+                ∃ r < w.length,
+                  CollatzAnalytic.CircularTwoBalancedStructure.InThreeLetterSubshift (CollatzLean.rotateWordLeft r w)
+'CollatzAnalytic.CircularTwoBalancedStructure.strict_spread_four_parses_three_letter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CircularTwoBalancedStructure.delta_le_two_forbids_1110111_and_0101010 : ∀ (w : List Bool),
+  (∀ (r₁ r₂ : ℕ),
+      CollatzAnalytic.MyhillPythagoreanSpread.spanWeight (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w) 7 r₁ ≤
+        CollatzAnalytic.MyhillPythagoreanSpread.spanWeight (CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w) 7 r₂ +
+          2) →
+    (∃ r₁,
+        CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w r₁ = true ∧
+          CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₁ + 1) = true ∧
+            CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₁ + 2) = true ∧
+              CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₁ + 3) = false ∧
+                CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₁ + 4) = true ∧
+                  CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₁ + 5) = true ∧
+                    CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₁ + 6) = true) →
+      (∃ r₂,
+          CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w r₂ = false ∧
+            CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₂ + 1) = true ∧
+              CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₂ + 2) = false ∧
+                CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₂ + 3) = true ∧
+                  CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₂ + 4) = false ∧
+                    CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₂ + 5) = true ∧
+                      CollatzAnalytic.SturmianDiscrepancyCycles.bitAt w (r₂ + 6) = false) →
+        False
+'CollatzAnalytic.CircularTwoBalancedStructure.delta_le_two_forbids_1110111_and_0101010' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineCycleBounds.baker_rhin_upper_stern_brocot_tower_no_cycle : ∀ (U V : List Bool),
+  CollatzAnalytic.AsyncSmoothDetFloor.IsUpperSternBrocotPair U V →
+    1 ≤ CollatzLean.shortcutOnes U →
+      1 ≤ CollatzLean.shortcutOnes V →
+        3 ^ CollatzLean.shortcutOnes U < 2 ^ U.length →
+          2 ^ U.length ≤ 2 * 3 ^ CollatzLean.shortcutOnes U →
+            2 ^ V.length ≤ 3 ^ CollatzLean.shortcutOnes V →
+              ¬2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U ∣ CollatzLean.shortcutWordDrift U →
+                CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 U →
+                  CollatzAnalytic.DiophantineCycleBounds.SuffixBounded6 V →
+                    ∀ (s : List Bool),
+                      s ≠ [] →
+                        3 ^ CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) <
+                            2 ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length →
+                          2 ^ 189 * (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length ^ 15 *
+                                3 ^ CollatzLean.shortcutOnes U ≤
+                              2 ^ (U.length - 1) * 3 ^ (CollatzLean.shortcutOnes V - 1) →
+                            ∀ (x : ℕ → ℕ),
+                              (∀ (k : ℕ),
+                                  x (k + (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length) = x k) →
+                                (∀ (k : ℕ),
+                                    CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                      (CollatzLean.wordAt (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)
+                                        (k % (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length))
+                                      (x k) (x (k + 1))) →
+                                  False
+'CollatzAnalytic.DiophantineCycleBounds.baker_rhin_upper_stern_brocot_tower_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift : {R : Type u_1} → [CommRing R] → R → R → List Bool → R
+'CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift' does not depend on any axioms
+@CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_append : ∀ {R : Type u_1} [inst : CommRing R] (a b : R)
+  (u v : List Bool),
+  CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b (u ++ v) =
+    b ^ CollatzLean.shortcutOnes v * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b u +
+      a ^ u.length * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b v
+'CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_append' depends on axioms: [propext]
+@CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet : {R : Type u_1} →
+  [CommRing R] → R → R → List Bool → List Bool → R
+'CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet' does not depend on any axioms
+@CollatzAnalytic.AffineSternBrocotCocycle.genAsyncBlocksWord_det_identity : ∀ {R : Type u_1} [inst : CommRing R]
+  (a b : R) (U V s : List Bool),
+  (a ^ U.length - b ^ CollatzLean.shortcutOnes U) *
+        CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b
+          (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) -
+      CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U *
+        (a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
+          b ^ CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)) =
+    CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V *
+      CollatzAnalytic.AffineSternBrocotCocycle.genAsyncSelPoly a b U V s
+'CollatzAnalytic.AffineSternBrocotCocycle.genAsyncBlocksWord_det_identity' depends on axioms: [propext, Quot.sound]
+@CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_commutator : ∀ {R : Type u_1} [inst : CommRing R] (a b : R)
+  (U V : List Bool),
+  CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b (U ++ V) -
+      CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b (V ++ U) =
+    CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V
+'CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_commutator' depends on axioms: [propext, Quot.sound]
+@CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_sternBrocot_recurrences : ∀ {R : Type u_1} [inst : CommRing R]
+  (a b : R) (U V : List Bool),
+  CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U (U ++ V) =
+      a ^ U.length * CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V ∧
+    CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b (U ++ V) V =
+        b ^ CollatzLean.shortcutOnes V * CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V ∧
+      CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U (V ++ U) =
+          b ^ CollatzLean.shortcutOnes U * CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V ∧
+        CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b (V ++ U) V =
+          a ^ V.length * CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V
+'CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_sternBrocot_recurrences' depends on axioms: [propext,
+ Quot.sound]
+@CollatzAnalytic.AffineSternBrocotCocycle.lowerSternBrocotPair_genStammerDet : ∀ {R : Type u_1} [inst : CommRing R]
+  (a b : R) {U V : List Bool},
+  CollatzAnalytic.AsyncSmoothDetFloor.IsLowerSternBrocotPair U V →
+    CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V =
+      (a - 1) * a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U
+'CollatzAnalytic.AffineSternBrocotCocycle.lowerSternBrocotPair_genStammerDet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.AffineSternBrocotCocycle.upperSternBrocotPair_genStammerDet : ∀ {R : Type u_1} [inst : CommRing R]
+  (a b : R) {U V : List Bool},
+  CollatzAnalytic.AsyncSmoothDetFloor.IsUpperSternBrocotPair U V →
+    CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet a b U V =
+      (a - 1) * a ^ (U.length - 1) * b ^ (CollatzLean.shortcutOnes V - 1)
+'CollatzAnalytic.AffineSternBrocotCocycle.upperSternBrocotPair_genStammerDet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_adjacent_swap : ∀ {R : Type u_1} [inst : CommRing R] (a b : R)
+  (u v : List Bool),
+  CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b (u ++ [false, true] ++ v) -
+      CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b (u ++ [true, false] ++ v) =
+    (a - 1) * a ^ u.length * b ^ CollatzLean.shortcutOnes v
+'CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_adjacent_swap' depends on axioms: [propext, Quot.sound]
+CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_two_three : ∀ (w : List Bool),
+  CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift 2 3 w = ↑(CollatzLean.shortcutWordDrift w)
+'CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_two_three' depends on axioms: [propext]
+CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_two_three : ∀ (U V : List Bool),
+  CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet 2 3 U V =
+    CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V
+'CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_two_three' depends on axioms: [propext]
+CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floor : ∀ (a b c : ℤ),
+  2 ≤ a →
+    1 ≤ b →
+      c ≠ 0 →
+        IsCoprime a b →
+          ∀ (U V : List Bool),
+            CollatzAnalytic.AsyncSmoothDetFloor.IsLowerSternBrocotPair U V →
+              1 ≤ CollatzLean.shortcutOnes U →
+                ∀ (s : List Bool),
+                  s ≠ [] →
+                    true ∈ s →
+                      ∀ (j : ℕ) (x_j : ℤ),
+                        (a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
+                                b ^
+                                  CollatzLean.shortcutOnes
+                                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)) *
+                              x_j =
+                            c *
+                              CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b
+                                (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V
+                                  (CollatzLean.rotateWordLeft j s)) →
+                          a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
+                                b ^
+                                  CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) ≠
+                              0 →
+                            a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U ∣
+                                (a ^ U.length - b ^ CollatzLean.shortcutOnes U) * x_j -
+                                  c * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U ∧
+                              a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U ≤
+                                ↑((a ^ U.length - b ^ CollatzLean.shortcutOnes U) * x_j -
+                                      c * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U).natAbs
+'CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses : (2 ^ [true, true, false].length -
+        3 ^ CollatzLean.shortcutOnes [true, true, false]) *
+      5 =
+    -1 * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift 2 3 [true, true, false] ∧
+  (2 ^ [true, true, true, false, false, false, false].length -
+          5 ^ CollatzLean.shortcutOnes [true, true, true, false, false, false, false]) *
+        13 =
+      1 * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift 2 5 [true, true, true, false, false, false, false] ∧
+    (2 ^ [true, true, false, true, false].length - 3 ^ CollatzLean.shortcutOnes [true, true, false, true, false]) * 23 =
+      5 * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift 2 3 [true, true, false, true, false]
+'CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses' depends on axioms: [propext]

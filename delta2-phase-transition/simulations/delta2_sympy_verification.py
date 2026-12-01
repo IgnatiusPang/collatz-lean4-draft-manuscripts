@@ -272,17 +272,129 @@ def verify_same_sa_split(lean_dir: pathlib.Path) -> list[dict]:
     return list(map(eval_case, cases))
 
 
+def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
+    """Verify Route 2 (sub-17/27 x_min <= 146) and Route 1 (Baker-Rhin x Stern-Brocot tower)."""
+    # Route 2 exact threshold & Syracuse convergence check up to 146
+    assert (3 * 147 + 1) ** 17 < (1 << 27) * (147 ** 17)
+    assert (3 * 146 + 1) ** 17 >= (1 << 27) * (146 ** 17)
+
+    def syracuse_steps_to_one(n: int) -> int:
+        steps = 0
+        while n != 1:
+            n = (3 * n + 1) // 2 if (n % 2 == 1) else (n // 2)
+            steps += 1
+        return steps
+
+    steps_map = list(map(syracuse_steps_to_one, range(1, 147)))
+    max_steps_146 = max(steps_map)
+    assert max_steps_146 <= 77
+
+    # Route 1 exact Baker-Rhin constant & Level-4 (c485, c1054) Stern-Brocot tower witness
+    assert 30 * (10 ** 55) + 18 < (1 << 189)
+    c485 = extract_lean_bool_list(lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean", "c485List")
+    c84 = extract_lean_bool_list(lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean", "c84List")
+    c1054 = tuple(int(((k + 1) * 665) // 1054 != (k * 665) // 1054) for k in range(1054))
+    assert c485 + c485 + c84 == c1054
+    assert (1 << 1054) < (3 ** 665) <= (1 << 1055)
+    assert (1 << 189) * ((1 << 57) ** 15) == (1 << 1044) <= (1 << 1053)
+
+    return {
+        "route2_xmin_bound_sub_17_27": 146,
+        "route2_max_syracuse_steps_1_to_146": max_steps_146,
+        "route1_baker_rhin_poly_coeff": "5e55 * S^15",
+        "route1_tower_exponent_cap": 189,
+        "route1_level4_pair": [[485, 306], [1054, 665]],
+        "route1_level4_det_exp2": 1053,
+        "route1_level4_excluded_max_S": "2^57",
+    }
+
+
+def verify_general_ab_cocycle() -> dict:
+    """Verify general Z[a, b] cocycle, Stern-Brocot recurrences, swap, and sharpness witnesses."""
+    a, b = sp.symbols("a b")
+    SU, AU, dU = sp.symbols("SU AU dU")
+    SV, AV, dV = sp.symbols("SV AV dV")
+    St, At, dt, Qt = sp.symbols("St At dt Qt")
+    du_sym, dv_sym = sp.symbols("du_sym dv_sym")
+
+    aU, bU = a ** SU, b ** AU
+    aV, bV = a ** SV, b ** AV
+    aT, bT = a ** St, b ** At
+    DU, DV, Dt = aU - bU, aV - bV, aT - bT
+    det_UV = DU * dV - DV * dU
+
+    # 1. General (a, b) commutator identity
+    comm_ab = sp.expand((bV * dU + aU * dV) - (bU * dV + aV * dU) - det_UV)
+    assert comm_ab == 0, f"General (a, b) commutator failed: {comm_ab}"
+
+    # 2. General (a, b) determinant inductive steps
+    lhs_f = DU * (bT * dU + aU * dt) - dU * (aU * aT - bU * bT)
+    rhs_f = aU * (DU * dt - dU * Dt)
+    assert sp.expand(lhs_f - rhs_f) == 0
+
+    lhs_t = DU * (bT * dV + aV * dt) - dU * (aV * aT - bV * bT)
+    rhs_t = aV * (DU * dt - dU * Dt) + det_UV * bT
+    assert sp.expand(lhs_t - rhs_t) == 0
+
+    # 3. Base determinant det_{a,b}([0], [1]) == a - 1
+    det_base = (a ** 1 - b ** 0) * 1 - (a ** 1 - b ** 1) * 0
+    assert sp.expand(det_base - (a - 1)) == 0
+
+    # 4. Four Stern-Brocot (a, b) recurrences
+    sb_ab_res = [
+        sp.expand((DU * (bV * dU + aU * dV) - (aU * aV - bU * bV) * dU) - aU * det_UV),
+        sp.expand(((aU * aV - bU * bV) * dV - DV * (bV * dU + aU * dV)) - bV * det_UV),
+        sp.expand((DU * (bU * dV + aV * dU) - (aV * aU - bV * bU) * dU) - bU * det_UV),
+        sp.expand(((aV * aU - bV * bU) * dV - DV * (bU * dV + aV * dU)) - aV * det_UV),
+    ]
+    assert all(r == 0 for r in sb_ab_res), f"General (a, b) SB recurrences failed: {sb_ab_res}"
+
+    # 5. General (a, b) adjacent-swap formula: (a - 1) * a^SU * b^AV
+    drift_u01v_ab = (bV * b) * du_sym + aU * (bV * a + a * a * dv_sym)
+    drift_u10v_ab = (bV * b) * du_sym + aU * (bV * 1 + a * a * dv_sym)
+    swap_ab_res = sp.expand((drift_u01v_ab - drift_u10v_ab) - (a - 1) * aU * bV)
+    assert swap_ab_res == 0, f"General (a, b) swap residual failed: {swap_ab_res}"
+
+    # 6. Generalized Horner drift & sharpness witnesses (3x - 1, 5x + 1, 3x + 5)
+    def gen_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
+        def step(acc: tuple[int, int], bit: int) -> tuple[int, int]:
+            ones, d = acc
+            return (ones + 1, (b_val ** ones) + a_val * d) if bit else (ones, a_val * d)
+        return reduce(step, reversed(w), (0, 0))[1]
+
+    w_3m1 = (1, 1, 0)
+    assert ((2 ** 3 - 3 ** 2) * 5) == (-1) * gen_drift(2, 3, w_3m1)
+    w_5p1 = (1, 1, 1, 0, 0, 0, 0)
+    assert ((2 ** 7 - 5 ** 3) * 13) == 1 * gen_drift(2, 5, w_5p1)
+    w_3p5 = (1, 1, 0, 1, 0)
+    assert ((2 ** 5 - 3 ** 3) * 23) == 5 * gen_drift(2, 3, w_3p5)
+
+    return {
+        "gen_ab_commutator_residual": 0,
+        "gen_ab_det_base": "a - 1",
+        "gen_ab_stern_brocot_residuals": [0, 0, 0, 0],
+        "gen_ab_adjacent_swap_residual": 0,
+        "sharpness_3x_minus_1": {"w": "110", "x0": 5, "drift": gen_drift(2, 3, w_3m1)},
+        "sharpness_5x_plus_1": {"w": "1110000", "x0": 13, "drift": gen_drift(2, 5, w_5p1)},
+        "sharpness_3x_plus_5": {"w": "11010", "x0": 23, "drift": gen_drift(2, 3, w_3p5)},
+    }
+
+
 def main() -> None:
     base_dir = pathlib.Path(__file__).resolve().parent.parent
     lean_dir = base_dir / "lean4"
     sym_res = verify_symbolic_identities()
     tower_res = verify_cf_tower_smooth_determinants(lean_dir)
     split_res = verify_same_sa_split(lean_dir)
+    dioph_res = verify_diophantine_routes(lean_dir)
+    gen_ab_res = verify_general_ab_cocycle()
 
     summary = {
         "symbolic_identities": sym_res,
         "cf_tower_determinants": tower_res,
         "same_sa_phase_split": split_res,
+        "diophantine_routes": dioph_res,
+        "general_ab_cocycle": gen_ab_res,
     }
     out_path = pathlib.Path(__file__).resolve().parent / "results_summary.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n")

@@ -2,8 +2,11 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import CollatzAnalytic.AffineSternBrocotCocycle
 import CollatzAnalytic.AsyncSmoothDetFloor
+import CollatzAnalytic.CircularTwoBalancedStructure
 import CollatzAnalytic.DeltaTwoPhaseTransition
+import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.LowSelfShiftSwapExclusion
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.MyhillPythagoreanSpread
@@ -11,6 +14,8 @@ import CollatzAnalytic.NoChristoffelCycles
 import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
+import CollatzAnalytic.TwoLogMeasureSharp
+import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzLean.ChristoffelCycles
 import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
 import CollatzSynthesis.CFTowerRenormBarrier
@@ -18,8 +23,8 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 47
-Lean 4 declarations cited in `manuscript/main.tex` (Table 4).
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 74
+Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 -/
 
 -- §1 (`sec:intro`) -> CollatzAnalytic/NoChristoffelCycles.lean:L439-L512
@@ -206,3 +211,92 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 4).
 -- §5 (`tab:regime-overview`) -> CollatzAnalytic/DeltaTwoPhaseTransition.lean
 #check @CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
 #print axioms CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy
+
+-- §4 (`thm:baker-rhin-tower`) -> CollatzAnalytic/TwoLogMeasureSharp.lean
+#check @CollatzAnalytic.linear_form_kappa14_tight_small
+#print axioms CollatzAnalytic.linear_form_kappa14_tight_small
+
+-- §4 (`thm:baker-rhin-tower`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound
+#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound
+
+#check @CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6
+#print axioms CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6
+
+#check @CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle
+#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle
+
+-- §4 (`cor:c485-c1054`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle
+#print axioms CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle
+
+-- §5 (`thm:sub-17-27-no-cycle`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27
+#print axioms CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27
+
+-- §2 (`prop:spread-three-floor`) -> CollatzAnalytic/UniformSpreadCycleExclusion.lean
+#check @CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three
+#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three
+
+#check @CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_isCollatzStep_cycle_of_spread_le_three
+#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_isCollatzStep_cycle_of_spread_le_three
+
+-- §2 (`lem:pigeonhole-odd`, `prop:spread-four-clamp`, `prop:three-letter-structure`) -> CollatzAnalytic/CircularTwoBalancedStructure.lean
+#check @CollatzAnalytic.CircularTwoBalancedStructure.primitive_cycle_odd_count_le
+#print axioms CollatzAnalytic.CircularTwoBalancedStructure.primitive_cycle_odd_count_le
+
+#check @CollatzAnalytic.CircularTwoBalancedStructure.primitive_strict_spread_four_forces_global_delta_le_two
+#print axioms CollatzAnalytic.CircularTwoBalancedStructure.primitive_strict_spread_four_forces_global_delta_le_two
+
+#check @CollatzAnalytic.CircularTwoBalancedStructure.no_cycle_in_110_1110_subshift
+#print axioms CollatzAnalytic.CircularTwoBalancedStructure.no_cycle_in_110_1110_subshift
+
+#check @CollatzAnalytic.CircularTwoBalancedStructure.strict_spread_four_parses_three_letter
+#print axioms CollatzAnalytic.CircularTwoBalancedStructure.strict_spread_four_parses_three_letter
+
+#check @CollatzAnalytic.CircularTwoBalancedStructure.delta_le_two_forbids_1110111_and_0101010
+#print axioms CollatzAnalytic.CircularTwoBalancedStructure.delta_le_two_forbids_1110111_and_0101010
+
+-- §4 (`thm:baker-rhin-tower`) -> CollatzAnalytic/DiophantineCycleBounds.lean
+#check @CollatzAnalytic.DiophantineCycleBounds.baker_rhin_upper_stern_brocot_tower_no_cycle
+#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_upper_stern_brocot_tower_no_cycle
+
+-- §6 (`sec:gen-ab`) -> CollatzAnalytic/AffineSternBrocotCocycle.lean
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_append
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_append
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genAsyncBlocksWord_det_identity
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genAsyncBlocksWord_det_identity
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_commutator
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_commutator
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_sternBrocot_recurrences
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_sternBrocot_recurrences
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.lowerSternBrocotPair_genStammerDet
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.lowerSternBrocotPair_genStammerDet
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.upperSternBrocotPair_genStammerDet
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.upperSternBrocotPair_genStammerDet
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_adjacent_swap
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_adjacent_swap
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_two_three
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_two_three
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_two_three
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_two_three
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floor
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floor
+
+#check @CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses
+#print axioms CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses

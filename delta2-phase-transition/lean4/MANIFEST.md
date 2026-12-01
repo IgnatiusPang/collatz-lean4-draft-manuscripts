@@ -4,20 +4,27 @@
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary $\Delta(w) = 2$ Paper Modules (6 Files)
+## 1. Primary $\Delta(w) = 2$ & $\mathbb{Z}[a, b]$ Paper Modules (10 Files)
 
 | Module Path | Role in Manuscript | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
+| [`CollatzAnalytic/UniformSpreadCycleExclusion.lean`](CollatzAnalytic/UniformSpreadCycleExclusion.lean) | §2 (Unconditional `x_max > 3 * x_min` baseline & `3n - 1` foil) | `nontrivial_cycle_spread_gt_three`, `no_nontrivial_isCollatzStep_cycle_of_spread_le_three`, `minus_foil` |
+| [`CollatzAnalytic/CircularTwoBalancedStructure.lean`](CollatzAnalytic/CircularTwoBalancedStructure.lean) | §2 (Pure pigeonhole spread-4 clamp, `{10, 110, 1110}^*` parsing, `{110, 1110}^*` closure, `1110111` vs `0101010`) | `primitive_cycle_odd_count_le`, `primitive_strict_spread_four_forces_global_delta_le_two`, `no_cycle_in_110_1110_subshift`, `strict_spread_four_parses_three_letter`, `delta_le_two_forbids_1110111_and_0101010` |
 | [`CollatzAnalytic/SynchronousBlockSubshiftClosure.lean`](CollatzAnalytic/SynchronousBlockSubshiftClosure.lean) | §3 (Theorem A: Synchronous & universal adjacent-swap `{B₀, B₁}^N` positive-entropy closure) | `shortcutWordDrift_genBlocksWord_eq`, `selPoly_rotateWordLeft1_ne`, `selPoly_rotateWordLeft1_diff_lt_geomPQ`, `synchronous_subshift_all_selectors_no_integer_cycle`, `adjacent_swap_synchronous_nonconst_no_integer_cycle`, `synchronous_subshift_drift_sandwich`, `five_three_subshift_all_selectors_no_integer_cycle`, `five_three_coprime_subshift_all_selectors_no_integer_cycle` |
 | [`CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean`](CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean) | §3 (Theorem A: Infinite coprime quasi-Sturmian stammers) | `straddling_stammerDet_pos`, `no_stammering_collatz_cycle_of_den_gt_detAbs`, `coprime_five_three_stammer_no_cycle`, `coprime_c27_c19_stammer_no_cycle` |
 | [`CollatzAnalytic/AsyncSmoothDetFloor.lean`](CollatzAnalytic/AsyncSmoothDetFloor.lean) | §4 (Theorem B: Universal `{U, V}^*` determinant identity, commutator sorting, Stern–Brocot `{2,3}`-smoothness, CF-tower floors) | `asyncBlocksWord_drift_det_identity`, `asyncBlocksWord_smooth_det_dvd`, `async_smooth_det_all_block_boundaries_floor`, `drift_UV_sub_drift_VU`, `asyncBlocksWord_drift_le_sorted`, `listStammerDet_sternBrocot_recurrences`, `lowerSternBrocotPair_stammerDet`, `upperSternBrocotPair_stammerDet`, `cf_tower_levels_sternBrocot_witnesses`, `five_three_async_mod_48_and_floor`, `c27_c19_async_floor_6666924`, `c27_c19_485_306_all_selectors_no_integer_cycle`, `c485_c84_async_floor_gt_two_pow_71` |
+| [`CollatzAnalytic/DiophantineCycleBounds.lean`](CollatzAnalytic/DiophantineCycleBounds.lean) | §4–§5 (Baker–Rhin × lower & upper Stern–Brocot tower closures & unconditional sub-`17/27` trajectory exclusion) | `periodic_collatz_exists_min_pow_bound`, `baker_rhin_cycle_min_poly_bound`, `mechList_suffixBounded6`, `baker_rhin_stern_brocot_tower_no_cycle`, `baker_rhin_upper_stern_brocot_tower_no_cycle`, `c485_c1054_sub_two_pow_57_no_cycle`, `no_nontrivial_cycle_of_slope_le_17_27` |
 | [`CollatzAnalytic/DeltaTwoPhaseTransition.lean`](CollatzAnalytic/DeltaTwoPhaseTransition.lean) | §4–§5 (Theorem B, C, D, Infinite Exclusion Rays & Regime Overview) | `async_sorted_below_floor_all_selectors_no_integer_cycle`, `async_sorted_below_floor_infinite_ray_no_integer_cycle`, `c27_c19_65_41_all_selectors_no_integer_cycle`, `c27_c19_149_94_all_selectors_no_integer_cycle`, `cf_tower_infinite_rays_no_integer_cycle`, `asyncBlocksWord_slope_lower_bound`, `no_cf_parsing_of_subcritical_slope`, `no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27`, `cf_tower_critical_floor_summary`, `delta_two_phase_transition_dichotomy` |
-| [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | §5 (Barrier `B-67`: Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65`) | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
-| [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | §5 (Barrier `B-68`: Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149`) | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
+| [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | §5 (Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65`) | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
+| [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | §5 (Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149`) | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
+| [`CollatzAnalytic/AffineSternBrocotCocycle.lean`](CollatzAnalytic/AffineSternBrocotCocycle.lean) | §6 (Universal `ℤ[a, b]` affine cocycle, `{a, b}`-smooth Stern–Brocot determinant law, generalized `(a, b, c)` floor, real-cycle sharpness) | `genHornerDrift`, `genHornerDrift_append`, `genStammerDet`, `genAsyncBlocksWord_det_identity`, `genHornerDrift_commutator`, `genStammerDet_sternBrocot_recurrences`, `lowerSternBrocotPair_genStammerDet`, `upperSternBrocotPair_genStammerDet`, `genHornerDrift_adjacent_swap`, `gen_async_sternBrocot_divisibility_floor`, `gen_affine_sharpness_witnesses` |
 
-## 2. Supporting Foundation Modules Included (10 Files)
+## 2. Supporting Foundation Modules Included (21 Files)
 
-- **Sturmian, Myhill Balance, Narrow-Spread, Swap & Stammering Foundations (`CollatzAnalytic/`):**
+- **Effective Two-Logarithm Padé Linear-Form Stack (`CollatzAnalytic/`, 11 Files):**
+  - [`CollatzAnalytic/TwoLogMeasureSharp.lean`](CollatzAnalytic/TwoLogMeasureSharp.lean) (`linear_form_kappa14_tight_small`)
+  - [`CollatzAnalytic/TwoLogMeasure.lean`](CollatzAnalytic/TwoLogMeasure.lean), [`CollatzAnalytic/TwoLogIntegral.lean`](CollatzAnalytic/TwoLogIntegral.lean), [`CollatzAnalytic/TwoLogBounds.lean`](CollatzAnalytic/TwoLogBounds.lean), [`CollatzAnalytic/PadeCriterion.lean`](CollatzAnalytic/PadeCriterion.lean), [`CollatzAnalytic/RhinBridge.lean`](CollatzAnalytic/RhinBridge.lean), [`CollatzAnalytic/LinearFormBridge.lean`](CollatzAnalytic/LinearFormBridge.lean), [`CollatzAnalytic/LcmBoundSharp.lean`](CollatzAnalytic/LcmBoundSharp.lean), [`CollatzAnalytic/LcmBoundChebyshev.lean`](CollatzAnalytic/LcmBoundChebyshev.lean), [`CollatzAnalytic/LcmBound.lean`](CollatzAnalytic/LcmBound.lean), [`CollatzAnalytic/LcmBase291Cert.lean`](CollatzAnalytic/LcmBase291Cert.lean)
+- **Sturmian, Myhill Balance, Narrow-Spread, Swap & Stammering Foundations (`CollatzAnalytic/`, 8 Files):**
   - [`CollatzAnalytic/NoChristoffelCycles.lean`](CollatzAnalytic/NoChristoffelCycles.lean) (`no_nontrivial_balanced_cycle`)
   - [`CollatzAnalytic/SturmianDiscrepancyCycles.lean`](CollatzAnalytic/SturmianDiscrepancyCycles.lean) (`cycleDen`, `rotC`, `c27`, `c27'`)
   - [`CollatzAnalytic/TwoSwapCutRotation.lean`](CollatzAnalytic/TwoSwapCutRotation.lean) (`onesTotal`, `wordC`, `collatz_block_eq_wordC`)
@@ -26,21 +33,21 @@
   - [`CollatzAnalytic/MyhillDeltaTwoStructure.lean`](CollatzAnalytic/MyhillDeltaTwoStructure.lean) (`strict_spread_four_forbids_double_zero`, `spread_four_forbids_quadruple_one`)
   - [`CollatzAnalytic/LowSelfShiftSwapExclusion.lean`](CollatzAnalytic/LowSelfShiftSwapExclusion.lean) (`shortcutWordDrift_adjacent_swap`, `geomPQ`, bounded self-shift swap exclusion)
   - [`CollatzAnalytic/StammeringSubwordCycles.lean`](CollatzAnalytic/StammeringSubwordCycles.lean) (`stammerWord`, `stammerDet`)
-- **Mathlib-Free Core Collatz Cycle Definitions (`CollatzLean/`):**
+- **Mathlib-Free Core Collatz Cycle Definitions (`CollatzLean/`, 2 Files):**
   - [`CollatzLean/ChristoffelCycles.lean`](CollatzLean/ChristoffelCycles.lean)
   - [`CollatzLean/TwoSwapCycles.lean`](CollatzLean/TwoSwapCycles.lean)
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 17-file transitive `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`) plus the root audit module [`ManuscriptVerification.lean`](ManuscriptVerification.lean) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 32-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`ManuscriptVerification.lean`](ManuscriptVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 14 manuscript modules + ManuscriptVerification.lean fresh from .lean source
-# and assert all 47 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 29 manuscript modules + ManuscriptVerification.lean fresh from .lean source
+# and assert all 74 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 
 # Or full standalone Lake build from a clean clone:
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-01 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-02 -->
