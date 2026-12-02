@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../collatz_lean"
+		},
+		{
+			"path": "../collatz-lean4-blindspot-lab"
+		},
+		{
+			"path": "../collatz-ccchallenge"
+		}
+	],
+	"settings": {}
+}
