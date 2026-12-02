@@ -4,7 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
-import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
+import CollatzAnalytic.StammeringSubwordCycles
 
 /-!
 # Round 6 Side A: `{2, 3}`-Smooth Stammer-Determinant Floor on Asynchronous `{U, V}^*` Subshifts
@@ -47,19 +47,12 @@ open CollatzAnalytic.TwoSwapCutRotation
 open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.StammeringSubwordCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
-open CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 
 /-! ## 1. Asynchronous Concatenation, `listStammerDet`, `fastOnesDrift` & `asyncSelPoly` -/
 
 /-- Unequal-length asynchronous concatenation over `{U, V}^*`: `false ↦ U`, `true ↦ V`. -/
--- [Manuscript: Section 4, Asynchronous Block Word]
 abbrev asyncBlocksWord (U V : List Bool) (s : List Bool) : List Bool :=
   genBlocksWord U V s
-
-theorem asyncBlocksWord_nil (U V : List Bool) : asyncBlocksWord U V [] = [] := rfl
-
-theorem asyncBlocksWord_cons (U V : List Bool) (b : Bool) (bs : List Bool) :
-    asyncBlocksWord U V (b :: bs) = (if b then V else U) ++ asyncBlocksWord U V bs := rfl
 
 theorem asyncBlocksWord_append (U V u v : List Bool) :
     asyncBlocksWord U V (u ++ v) = asyncBlocksWord U V u ++ asyncBlocksWord U V v :=
@@ -87,20 +80,11 @@ theorem asyncBlocksWord_shortcutOnes (U V s : List Bool) :
       List.count_cons_of_ne (by decide : true ≠ false)] <;> ring
 
 /-- Exact stammering determinant on finite block lists `U, V : List Bool`. -/
--- [Manuscript: Section 4, Eq. (stammer-det)]
 def listStammerDet (U V : List Bool) : ℤ :=
   ((2 : ℤ) ^ U.length - (3 : ℤ) ^ shortcutOnes U) * (shortcutWordDrift V : ℤ) -
     ((2 : ℤ) ^ V.length - (3 : ℤ) ^ shortcutOnes V) * (shortcutWordDrift U : ℤ)
 
-/-- Representation bridge to `CollatzAnalytic.StammeringSubwordCycles.stammerDet`. -/
-theorem listStammerDet_eq_stammerDet (U V : List Bool) :
-    listStammerDet U V = stammerDet (CollatzLean.wordAt U) U.length (CollatzLean.wordAt V) V.length := by
-  unfold listStammerDet stammerDet
-  rw [onesTotal_eq_shortcutOnes U, onesTotal_eq_shortcutOnes V,
-    wordC_eq_shortcutWordDrift U, wordC_eq_shortcutWordDrift V]
-
 /-- Linear-time `O(S)` combined `(shortcutOnes, shortcutWordDrift)` evaluator for large blocks. -/
--- [Manuscript: Section 2, O(S) Drift Evaluator (sec:prelim)]
 def fastOnesDrift : List Bool → ℕ × ℕ
   | [] => (0, 0)
   | false :: bs =>
@@ -129,7 +113,6 @@ theorem fastListStammerDet_eq (U V : List Bool) :
   simp [fastListStammerDet, listStammerDet, fastOnesDrift_eq]
 
 /-- Asynchronous selector polynomial `∑_{j : s[j] = true} 2^(offset(j)) * 3^(tailOnes(j))`. -/
--- [Manuscript: Section 4, Eq. (async-sel-poly)]
 def asyncSelPoly (U V : List Bool) : List Bool → ℕ
   | [] => 0
   | false :: bs => 2 ^ U.length * asyncSelPoly U V bs
@@ -156,7 +139,6 @@ theorem asyncSelPoly_pos_iff (U V s : List Bool) :
 /-- **Universal Asynchronous Determinant Identity:**
 for ALL blocks `(U, V)` and ALL selectors `s : List Bool`:
 `(2^|U| - 3^ones(U)) * drift(w) - drift(U) * (2^|w| - 3^ones(w)) = det(U, V) * asyncSelPoly U V s`. -/
--- [Manuscript: Section 4, Theorem 4.1(1) (thm:async-floor)]
 theorem asyncBlocksWord_drift_det_identity (U V s : List Bool) :
     ((2 : ℤ) ^ U.length - (3 : ℤ) ^ shortcutOnes U) * (shortcutWordDrift (asyncBlocksWord U V s) : ℤ) -
       (shortcutWordDrift U : ℤ) *
@@ -277,7 +259,6 @@ private theorem rotateWordLeft1_asyncBlocksWord (U V : List Bool) (b : Bool) (bs
 
 /-- Rotating `asyncBlocksWord U V s` left by `asyncBlockOffset U V j s` equals
 `asyncBlocksWord U V (rotateWordLeft j s)` for every `j`. -/
--- [Manuscript: Section 4, Proof of Theorem 4.1(3) (thm:async-floor)]
 theorem rotateWordLeft_asyncBlockOffset (U V : List Bool) (j : ℕ) (s : List Bool) :
     rotateWordLeft (asyncBlockOffset U V j s) (asyncBlocksWord U V s) =
       asyncBlocksWord U V (rotateWordLeft j s) := by
@@ -313,82 +294,6 @@ theorem rotateWordLeft_asyncBlocksWord_den (U V : List Bool) (j : ℕ) (s : List
   rw [asyncBlocksWord_length, asyncBlocksWord_length,
     asyncBlocksWord_shortcutOnes, asyncBlocksWord_shortcutOnes,
     list_count_rotateWordLeft false j s, list_count_rotateWordLeft true j s]
-
-private theorem dvd_rotateWordLeft1_of_dvd (u v : List Bool)
-    (hle : 3 ^ shortcutOnes (u ++ v) ≤ 2 ^ (u ++ v).length)
-    (hpos : 1 ≤ (u ++ v).length)
-    (hdvd : cycleDen (u ++ v) ∣ shortcutWordDrift (u ++ v)) :
-    cycleDen (u ++ v) ∣ shortcutWordDrift (v ++ u) := by
-  have hS : (u ++ v).length = u.length + v.length := List.length_append
-  have hA : shortcutOnes (u ++ v) = shortcutOnes u + shortcutOnes v := shortcutOnes_append u v
-  have hrot : shortcutWordDrift (v ++ u) =
-      3 ^ shortcutOnes u * shortcutWordDrift v + 2 ^ v.length * shortcutWordDrift u :=
-    shortcutWordDrift_append v u
-  have hw_eq : shortcutWordDrift (u ++ v) =
-      3 ^ shortcutOnes v * shortcutWordDrift u + 2 ^ u.length * shortcutWordDrift v :=
-    shortcutWordDrift_append u v
-  have hrelZ : (2 : ℤ) ^ u.length * (shortcutWordDrift (v ++ u) : ℤ) -
-      (3 : ℤ) ^ shortcutOnes u * (shortcutWordDrift (u ++ v) : ℤ) =
-      (cycleDen (u ++ v) : ℤ) * (shortcutWordDrift u : ℤ) := by
-    have hD_Z : (cycleDen (u ++ v) : ℤ) =
-        (2 : ℤ) ^ (u.length + v.length) - (3 : ℤ) ^ (shortcutOnes u + shortcutOnes v) := by
-      unfold cycleDen
-      rw [Int.ofNat_sub hle, hS, hA]
-      push_cast
-      rfl
-    rw [hrot, hw_eq, hD_Z]
-    push_cast
-    rw [pow_add, pow_add]
-    ring
-  have hdvdZ : (cycleDen (u ++ v) : ℤ) ∣ (2 : ℤ) ^ u.length * (shortcutWordDrift (v ++ u) : ℤ) := by
-    have hd1 : (cycleDen (u ++ v) : ℤ) ∣ (3 : ℤ) ^ shortcutOnes u * (shortcutWordDrift (u ++ v) : ℤ) :=
-      dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hdvd) _
-    have hd2 : (cycleDen (u ++ v) : ℤ) ∣ (cycleDen (u ++ v) : ℤ) * (shortcutWordDrift u : ℤ) :=
-      dvd_mul_right _ _
-    have heq : (2 : ℤ) ^ u.length * (shortcutWordDrift (v ++ u) : ℤ) =
-        (cycleDen (u ++ v) : ℤ) * (shortcutWordDrift u : ℤ) +
-          (3 : ℤ) ^ shortcutOnes u * (shortcutWordDrift (u ++ v) : ℤ) := by linarith
-    rw [heq]
-    exact dvd_add hd2 hd1
-  have hdvd_nat : cycleDen (u ++ v) ∣ 2 ^ u.length * shortcutWordDrift (v ++ u) :=
-    Int.natCast_dvd.mp hdvdZ
-  have hD_odd : cycleDen (u ++ v) % 2 = 1 := by
-    unfold cycleDen
-    obtain ⟨t2, ht2⟩ := dvd_pow_self 2 (by omega : (u ++ v).length ≠ 0)
-    have h3 : 3 ^ shortcutOnes (u ++ v) % 2 = 1 := by
-      induction shortcutOnes (u ++ v) with
-      | zero => decide
-      | succ k ih => rw [pow_succ]; omega
-    omega
-  have hcop : Nat.Coprime (cycleDen (u ++ v)) (2 ^ u.length) :=
-    ((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr fun hd => by
-      have := Nat.mod_eq_zero_of_dvd hd
-      omega).symm.pow_right u.length
-  exact hcop.dvd_of_dvd_mul_left hdvd_nat
-
-theorem dvd_rotateWordLeft_any (r : ℕ) (w : List Bool)
-    (hle : 3 ^ shortcutOnes w ≤ 2 ^ w.length) (hpos : 1 ≤ w.length)
-    (hdvd : cycleDen w ∣ shortcutWordDrift w) :
-    cycleDen w ∣ rotC w r := by
-  unfold rotC
-  induction r generalizing w with
-  | zero => simpa [rotateWordLeft] using hdvd
-  | succ r ih =>
-    cases w with
-    | nil => simp at hpos
-    | cons b bs =>
-      have hrot1 : rotateWordLeft1 (b :: bs) = bs ++ [b] := rfl
-      have hlen1 : (bs ++ [b]).length = (b :: bs).length := by simp
-      have hones1 : shortcutOnes (bs ++ [b]) = shortcutOnes (b :: bs) := by
-        simp [shortcutOnes_append, shortcutOnes, add_comm]
-      have hden1 : cycleDen (bs ++ [b]) = cycleDen (b :: bs) := by
-        unfold cycleDen; rw [hlen1, hones1]
-      have hd1 : cycleDen (bs ++ [b]) ∣ shortcutWordDrift (bs ++ [b]) := by
-        rw [hden1]
-        exact dvd_rotateWordLeft1_of_dvd [b] bs hle hpos hdvd
-      have hrot_succ : rotateWordLeft (r + 1) (b :: bs) = rotateWordLeft r (bs ++ [b]) := rfl
-      rw [hrot_succ, ← hden1]
-      exact ih (bs ++ [b]) (by simpa [hlen1, hones1] using hle) (by rw [hlen1]; exact hpos) hd1
 
 private theorem cycleDen_coprime_two_pow_three_pow (S A a b : ℕ)
     (hS : 1 ≤ S) (hA : 1 ≤ A) (hlt : 3 ^ A < 2 ^ S) :
@@ -530,29 +435,10 @@ theorem async_smooth_det_boundary_floor
     Nat.le_of_dvd (Nat.pos_of_ne_zero hne) hdvd_natAbs
   exact abs_sub_le_add_of_nat (2 ^ a * 3 ^ b) DU x₀ (shortcutWordDrift U) hle_na
 
-/-- Helper converting `2^a * 3^b ≤ D_U * x₀ + d_U` into the ceiling division lower bound. -/
-theorem ceil_floor_of_linear_floor {P d x D : ℕ} (hD : 0 < D) (hP : d ≤ P) (hle : P ≤ D * x + d) :
-    (P - d + D - 1) / D ≤ x := by
-  have hsub : P - d ≤ D * x := by omega
-  by_cases heq0 : P = d
-  · subst heq0
-    simp only [Nat.sub_self, zero_add]
-    have hdiv : (D - 1) / D = 0 := Nat.div_eq_of_lt (by omega)
-    rw [hdiv]
-    exact Nat.zero_le x
-  · have hpos : 0 < P - d := by omega
-    have hlt : P - d + D - 1 < D * x + D := by omega
-    have hdiv_lt : (P - d + D - 1) / D < x + 1 :=
-      (Nat.div_lt_iff_lt_mul hD).mpr (by
-        calc P - d + D - 1 < D * x + D := hlt
-          _ = (x + 1) * D := by ring)
-    omega
-
 /-- **All-Block-Boundaries Smooth-`det` Floor (`async_smooth_det_all_block_boundaries_floor`):**
 under the hypotheses of `async_smooth_det_boundary_floor`, **every** block boundary `j` (`r = asyncBlockOffset U V j s`)
 of an integer cycle (`cycleDen w * x_j = rotC w r`, in particular any `w.length`-periodic `IsCollatzStep`
 trajectory on `fun k => wordAt w (k % w.length)`) satisfies the exact same floor `2^a * 3^b ≤ D_U * x_j + d_U`. -/
--- [Manuscript: Section 4, Theorem 4.1(3) (thm:async-floor)]
 theorem async_smooth_det_all_block_boundaries_floor
     (U V : List Bool) (a b : ℕ)
     (hU_len : 1 ≤ U.length) (hV_len : 1 ≤ V.length)
@@ -600,7 +486,6 @@ theorem async_smooth_det_all_block_boundaries_floor
 
 /-- Corollary connecting any `w.length`-periodic `IsCollatzStep` trajectory on `wordAt w` directly
 to `cycleDen w * x r = rotC w r` at every offset `r`. -/
--- [Manuscript: Section 2, Eq. (rot-cycle-eq) (sec:prelim)]
 theorem periodic_collatz_trajectory_rot_eq (w : List Bool) (_hw_pos : 0 < w.length)
     (hle : 3 ^ shortcutOnes w ≤ 2 ^ w.length)
     (x : ℕ → ℕ) (hx_per : ∀ k, x (k + w.length) = x k)
@@ -661,7 +546,6 @@ theorem periodic_collatz_trajectory_rot_eq (w : List Bool) (_hw_pos : 0 < w.leng
 
 /-! ## 4. Commutator Block-Sorting Upper Bound When `0 ≤ listStammerDet U V` -/
 
--- [Manuscript: Section 4, Theorem 4.1(2) (thm:async-floor)]
 theorem drift_UV_sub_drift_VU (U V : List Bool) :
     (shortcutWordDrift (U ++ V) : ℤ) - (shortcutWordDrift (V ++ U) : ℤ) = listStammerDet U V := by
   rw [shortcutWordDrift_append U V, shortcutWordDrift_append V U]
@@ -753,7 +637,6 @@ theorem five_three_async_det_eq : listStammerDet block5Base tail3 = 48 := by
 
 /-- On `{block5Base, tail3}^*` (`{11010, 110}^*`), every word obeys `48 ∣ (5 * drift - 23 * D)`,
 and every block-boundary integer element `x_j` of any integer cycle satisfies `5 ≤ x_j`. -/
--- [Manuscript: Section 4, Table 1 Level 1 (tab:cf-tower)]
 theorem five_three_async_mod_48_and_floor :
     listStammerDet block5Base tail3 = (2 : ℤ) ^ 4 * (3 : ℤ) ^ 1 ∧
     (∀ s : List Bool, (48 : ℤ) ∣
@@ -803,7 +686,6 @@ theorem c27_c19_list_specs :
   set_option exponentiation.threshold 256 in decide
 
 /-- Every block-boundary element `x_j` of any integer cycle in `{c27List, c19List}^*` satisfies `6,666,924 ≤ x_j`. -/
--- [Manuscript: Section 4, Table 1 Level 2 (tab:cf-tower)]
 theorem c27_c19_async_floor_6666924 :
     ∀ s : List Bool, s ≠ [] →
       let w := asyncBlocksWord c27List c19List s
@@ -834,7 +716,6 @@ theorem c27_c19_sorted_485_lt :
 since `c27List^6 ++ c19List^17` already has `drift < 6,666,924 * (2^485 - 3^306)`, **every**
 asynchronous selector `s` producing `(S = 485, A = 306)` fails `cycleDen w ∣ shortcutWordDrift w`,
 and no `485`-periodic `IsCollatzStep` cycle realizes `wordAt w`. -/
--- [Manuscript: Section 4, CF-Tower Level 2 Closure (thm:async-floor)]
 theorem c27_c19_485_306_all_selectors_no_integer_cycle :
     ∀ s : List Bool,
       (asyncBlocksWord c27List c19List s).length = 485 →
@@ -925,7 +806,6 @@ theorem fastOnesDrift_snd (w : List Bool) : (fastOnesDrift w).2 = shortcutWordDr
 `listStammerDet c485List c84List = 2^83 * 3^306`, forcing `2^92 ≤ x_j` (hence `2^71 < x_j`) at
 every block boundary `x_j` of any integer cycle in `{c485List, c84List}^*`, with explicit
 coprime non-vacuity witness `s = [false, false, false, true]` (`S = 1539, A = 971`). -/
--- [Manuscript: Section 4, Table 1 Level 3 (tab:cf-tower)]
 theorem c485_c84_async_floor_gt_two_pow_71 :
     listStammerDet c485List c84List = (2 : ℤ) ^ 83 * (3 : ℤ) ^ 306 ∧
     (∀ s : List Bool, s ≠ [] →
@@ -990,13 +870,6 @@ inductive IsUpperSternBrocotPair : List Bool → List Bool → Prop
   | left {U V} : IsUpperSternBrocotPair U V → IsUpperSternBrocotPair (V ++ U) V
   | right {U V} : IsUpperSternBrocotPair U V → IsUpperSternBrocotPair U (V ++ U)
 
-theorem listStammerDet_base : listStammerDet [false] [true] = 1 := by
-  decide
-
-theorem listStammerDet_swap (U V : List Bool) : listStammerDet V U = -listStammerDet U V := by
-  unfold listStammerDet
-  ring
-
 theorem listStammerDet_append_right_self (U V : List Bool) :
     listStammerDet U (U ++ V) = (2 : ℤ) ^ U.length * listStammerDet U V := by
   unfold listStammerDet
@@ -1032,7 +905,6 @@ theorem listStammerDet_append_left_swap (U V : List Bool) :
 /-- **Four Universal Stern–Brocot Concatenation Recurrences:**
 for arbitrary blocks `U, V : List Bool`, concatenating `U` and `V` multiplies `listStammerDet U V`
 purely by a power of `2` or `3`. -/
--- [Manuscript: Section 4, Theorem 4.1(5) (thm:async-floor)]
 theorem listStammerDet_sternBrocot_recurrences (U V : List Bool) :
     listStammerDet U (U ++ V) = (2 : ℤ) ^ U.length * listStammerDet U V ∧
     listStammerDet (U ++ V) V = (3 : ℤ) ^ shortcutOnes V * listStammerDet U V ∧
@@ -1068,7 +940,6 @@ private theorem upperSternBrocotPair_pos {U V : List Bool} (h : IsUpperSternBroc
 /-- **Universal Lower Stern–Brocot `{2, 3}`-Smoothness:**
 every consecutive lower Christoffel / Stern–Brocot pair `(U, V)` satisfies
 `listStammerDet U V = 2^(|V| - 1) * 3^ones(U)`. -/
--- [Manuscript: Section 4, Theorem 4.1(5) (thm:async-floor)]
 theorem lowerSternBrocotPair_stammerDet {U V : List Bool} (h : IsLowerSternBrocotPair U V) :
     listStammerDet U V = (2 : ℤ) ^ (V.length - 1) * (3 : ℤ) ^ shortcutOnes U := by
   induction h with
@@ -1086,7 +957,6 @@ theorem lowerSternBrocotPair_stammerDet {U V : List Bool} (h : IsLowerSternBroco
 /-- **Universal Upper Stern–Brocot `{2, 3}`-Smoothness:**
 every consecutive upper Christoffel / Stern–Brocot pair `(U, V)` satisfies
 `listStammerDet U V = 2^(|U| - 1) * 3^(ones(V) - 1)`. -/
--- [Manuscript: Section 4, Theorem 4.1(5) (thm:async-floor)]
 theorem upperSternBrocotPair_stammerDet {U V : List Bool} (h : IsUpperSternBrocotPair U V) :
     listStammerDet U V = (2 : ℤ) ^ (U.length - 1) * (3 : ℤ) ^ (shortcutOnes V - 1) := by
   induction h with
@@ -1137,7 +1007,6 @@ private theorem sbUpperFold_isUpperSternBrocotPair (ds : List Bool) (U V : List 
 /-- Explicit Stern–Brocot tree membership witnesses for Levels 1–3 of Table 1:
 `(11010, 110)` in the upper tree (`LRL`), and `(c27List, c19List)` (`LRLLRRL`) and
 `(c485List, c84List)` (`LRLLRRLLLRLLLLL`) in the lower tree. -/
--- [Manuscript: Section 4, Table 1 Levels 1-3 (tab:cf-tower)]
 theorem cf_tower_levels_sternBrocot_witnesses :
     IsUpperSternBrocotPair block5Base tail3 ∧
     IsLowerSternBrocotPair c27List c19List ∧
@@ -1162,35 +1031,4 @@ theorem cf_tower_levels_sternBrocot_witnesses :
       [false] [true] .base
     rwa [h3] at hw
 
-/-! ## 9. Non-Vacuity & Mandatory Five-Foil Discrimination -/
-
-/-- Non-vacuity (`> 2^27` at `485` and `1539`) and all 5 mandatory foils (`3n-1`, `ℤ[1/6]`,
-`5n+1`, pointwise `> 2^27`, `3n+13`). -/
-example :
-    (listStammerDet c485List c84List = (2 : ℤ) ^ 83 * (3 : ℤ) ^ 306) ∧
-    (2 ^ 27 < 2 ^ 485 - 3 ^ 306) ∧
-    (2 ^ 3 < 3 ^ 2) ∧
-    (¬ ((2 : ℤ) ^ 28 - 9) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 9) ∧
-    (2 ^ 5 < 5 ^ 3 ∧ (2 : ℤ) ^ 10 - 5 ^ 3 = 899) ∧
-    (13 ∣ 13 * 5) := by
-  have h27 : 2 ^ 27 < 2 ^ 485 - 3 ^ 306 := by
-    set_option exponentiation.threshold 1024 in decide
-  exact ⟨c485_c84_async_floor_gt_two_pow_71.1, h27, by decide, ⟨by norm_num, by norm_num⟩,
-    by decide, by decide⟩
-
 end CollatzAnalytic.AsyncSmoothDetFloor
-
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet_eq_stammerDet
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_det_identity
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_smooth_det_dvd
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.async_smooth_det_boundary_floor
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.async_smooth_det_all_block_boundaries_floor
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord_drift_le_sorted
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.five_three_async_mod_48_and_floor
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_async_floor_6666924
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_485_306_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.c485_c84_async_floor_gt_two_pow_71
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet_sternBrocot_recurrences
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.lowerSternBrocotPair_stammerDet
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.upperSternBrocotPair_stammerDet
-#print axioms CollatzAnalytic.AsyncSmoothDetFloor.cf_tower_levels_sternBrocot_witnesses

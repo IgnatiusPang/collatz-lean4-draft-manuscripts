@@ -31,8 +31,6 @@ arbitrary linear-form-in-two-logarithms measure `HasLogMeasure a b C κ`:
 namespace CollatzAnalytic.ParameterizedDiophantineTower
 
 open CollatzLean
-open CollatzAnalytic.NoChristoffelCycles
-open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
 open CollatzAnalytic.DiophantineCycleBounds
@@ -42,13 +40,11 @@ open CollatzAnalytic.AffineSternBrocotCocycle
 
 /-- Effective polynomial lower-bound measure for linear forms `S * log a - A * log b` in two
 logarithms: `1 / (C * S^κ) ≤ S * log a - A * log b` whenever `1 ≤ A` and `b^A < a^S`. -/
--- [Manuscript: Section 4, Theorem 4.4 (thm:param-tower)]
 def HasLogMeasure (a b : ℕ) (C : ℝ) (κ : ℕ) : Prop :=
   ∀ S A : ℕ, 1 ≤ A → b ^ A < a ^ S →
     (1 : ℝ) / (C * (S : ℝ) ^ κ) ≤ (S : ℝ) * Real.log a - (A : ℝ) * Real.log b
 
 /-- Unconditional `κ = 14` Padé/Rhin witness for `(a, b) = (2, 3)` with `C = 15 * 10^55`. -/
--- [Manuscript: Section 4, Theorem 4.4 (thm:param-tower)]
 theorem pade_kappa14_hasLogMeasure : HasLogMeasure 2 3 (15 * (10 : ℝ) ^ 55) 14 := by
   intro S A hA hratio
   have hAS : A < S := CollatzAnalytic.exponent_lt A S hratio
@@ -181,7 +177,6 @@ theorem periodic_genAffine_exists_min_pow_bound {a b : ℕ} (w : List Bool) (hw_
 for any `a ≥ 2`, `b ≥ 1`, any logarithmic measure `HasLogMeasure a b C κ` with `0 < C ≤ K`,
 and any word `w` with `1 ≤ |w|₁` and `b ^ |w|₁ < a ^ |w|`, every positive `|w|`-periodic
 `IsGenAffineStep a b 1` trajectory `x` satisfies `b * x r₀ ≤ K * |w|^(κ + 1)` at its global minimum. -/
--- [Manuscript: Section 4, Theorem 4.4(1) (thm:param-tower)]
 theorem gen_log_measure_cycle_min_poly_bound
     {a b K κ : ℕ} {C : ℝ} (ha : 2 ≤ a) (hb : 1 ≤ b)
     (hC_pos : 0 < C) (hC_le : C ≤ (K : ℝ)) (hmeas : HasLogMeasure a b C κ)
@@ -266,7 +261,6 @@ theorem gen_log_measure_cycle_min_poly_bound
 /-! ## 3. Universal Mechanical Suffix Bound `GenSuffixBounded` -/
 
 /-- Parameterized suffix growth bound `b ^ |v|₁ ≤ a * b * a ^ |v|` across every suffix `v <:+ B`. -/
--- [Manuscript: Section 4, Theorem 4.4(2) (thm:param-tower)]
 def GenSuffixBounded (a b : ℕ) (B : List Bool) : Prop :=
   ∀ v : List Bool, v <:+ B → b ^ shortcutOnes v ≤ a * b * a ^ v.length
 
@@ -396,7 +390,6 @@ private theorem isSuffix_eq_drop_gen {v B : List Bool} (hv : v <:+ B) :
 /-- **Universal Mechanical Suffix Bound (`mechList_gen_suffixBounded`):**
 whenever `1 ≤ a, b`, `1 ≤ S`, `A ≤ S`, and `b ^ A ≤ a ^ (S + 1)`, every suffix
 `v <:+ mechList S A` obeys `b ^ |v|₁ ≤ a * b * a ^ |v|`. -/
--- [Manuscript: Section 4, Lemma for Theorem 4.4 (thm:param-tower)]
 theorem mechList_gen_suffixBounded {a b S A : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b)
     (hS : 1 ≤ S) (hAS : A ≤ S) (hpow : b ^ A ≤ a ^ (S + 1)) :
     GenSuffixBounded a b (mechList S A) := by
@@ -597,7 +590,6 @@ base non-divisibility, and `GenSuffixBounded`, **every** asynchronous selector `
 `w = asyncBlocksWord U V s` satisfies `b ^ |w|₁ < a ^ |w|` and
 `((a - 1) * a * K + (2 * a - 1) * a * b) * |w| ^ (κ + 1) < a ^ (|V| - 1)`
 admits **no** positive `|w|`-periodic `IsGenAffineStep a b 1` trajectory. -/
--- [Manuscript: Section 4, Theorem 4.4(2) (thm:param-tower)]
 theorem gen_measure_stern_brocot_tower_no_cycle
     (a b K κ : ℕ) (C : ℝ)
     (ha : 2 ≤ a) (hb : 2 ≤ b) (hcop : IsCoprime (a : ℤ) (b : ℤ))
@@ -705,7 +697,7 @@ theorem gen_measure_stern_brocot_tower_no_cycle
         simpa [asyncBlockOffset, hper0] using hnext_le
     obtain ⟨j', hx_bdry⟩ := hbdry_bound
     have hfloor := gen_async_sternBrocot_divisibility_floor (a : ℤ) (b : ℤ) 1
-      (by exact_mod_cast ha) (by omega) (by decide) hcop U V hsb hU_ones
+      (by exact_mod_cast ha) (by omega) (by decide) hcop U V hsb
       s hs_ne htrue j' (x (asyncBlockOffset U V j' s) : ℤ)
       (by
         have hcyc := periodic_genAffineStep_cycle_eq w (fun k => (x k : ℤ))
@@ -899,7 +891,6 @@ private theorem c485_c1054_tower_hypotheses :
 /-- **Unconditional Padé Instantiation (`κ = 14`, `K = 15 * 10^55`):**
 closes every positive periodic trajectory in `{c485, c1054}^*` with `3^|w|₁ < 2^|w|`
 up to `S ≤ 2^57`. -/
--- [Manuscript: Section 4, Table 2 Row 1 (tab:param-tower)]
 theorem c485_c1054_unconditional_pade_no_cycle
     (s : List Bool) (hs_ne : s ≠ [])
     (hratio : 3 ^ shortcutOnes (asyncBlocksWord c485List c1054List s) <
@@ -921,7 +912,8 @@ theorem c485_c1054_unconditional_pade_no_cycle
         set_option exponentiation.threshold 2048 in
         exact le_trans hsub.le (Nat.pow_le_pow_right (by decide) (Nat.le_succ 485)))
   have hsuf1054 : GenSuffixBounded 2 3 c1054List :=
-    mechList_gen_suffixBounded (by decide) (by decide) (by decide) (by decide) hbd1054
+    mechList_gen_suffixBounded (by decide) (by decide) (by decide) (by decide)
+      (by set_option exponentiation.threshold 2048 in exact hbd1054)
   have hS_cap : ((2 - 1) * 2 * (15 * 10 ^ 55) + (2 * 2 - 1) * 2 * 3) *
       (asyncBlocksWord c485List c1054List s).length ^ (14 + 1) < 2 ^ (c1054List.length - 1) := by
     rw [hl1054]
@@ -929,6 +921,7 @@ theorem c485_c1054_unconditional_pade_no_cycle
     have hpow : (asyncBlocksWord c485List c1054List s).length ^ 15 ≤ (2 ^ 57) ^ 15 :=
       Nat.pow_le_pow_left hS_le 15
     have hpow_pos : 0 < (2 ^ 57) ^ 15 := by positivity
+    set_option exponentiation.threshold 2048 in
     calc ((2 - 1) * 2 * (15 * 10 ^ 55) + (2 * 2 - 1) * 2 * 3) *
           (asyncBlocksWord c485List c1054List s).length ^ 15
         ≤ ((2 - 1) * 2 * (15 * 10 ^ 55) + (2 * 2 - 1) * 2 * 3) * (2 ^ 57) ^ 15 :=
@@ -947,7 +940,6 @@ theorem c485_c1054_unconditional_pade_no_cycle
 /-- **Conditional Laurent-Type Instantiation (`κ = 2`, `K = 10^6`):**
 any effective `κ = 2` measure `HasLogMeasure 2 3 C 2` (`0 < C ≤ 10^6`) closes `{c485, c1054}^*`
 all the way up to `S ≤ 2^344`. -/
--- [Manuscript: Section 4, Table 2 Row 2 (tab:param-tower)]
 theorem c485_c1054_kappa2_no_cycle
     (C : ℝ) (hC_pos : 0 < C) (hC_le : C ≤ (10 ^ 6 : ℝ))
     (hmeas : HasLogMeasure 2 3 C 2)
@@ -971,7 +963,8 @@ theorem c485_c1054_kappa2_no_cycle
         set_option exponentiation.threshold 2048 in
         exact le_trans hsub.le (Nat.pow_le_pow_right (by decide) (Nat.le_succ 485)))
   have hsuf1054 : GenSuffixBounded 2 3 c1054List :=
-    mechList_gen_suffixBounded (by decide) (by decide) (by decide) (by decide) hbd1054
+    mechList_gen_suffixBounded (by decide) (by decide) (by decide) (by decide)
+      (by set_option exponentiation.threshold 2048 in exact hbd1054)
   have hS_cap : ((2 - 1) * 2 * (10 ^ 6) + (2 * 2 - 1) * 2 * 3) *
       (asyncBlocksWord c485List c1054List s).length ^ (2 + 1) < 2 ^ (c1054List.length - 1) := by
     rw [hl1054]
@@ -979,6 +972,7 @@ theorem c485_c1054_kappa2_no_cycle
     have hpow : (asyncBlocksWord c485List c1054List s).length ^ 3 ≤ (2 ^ 344) ^ 3 :=
       Nat.pow_le_pow_left hS_le 3
     have hpow_pos : 0 < (2 ^ 344) ^ 3 := by positivity
+    set_option exponentiation.threshold 2048 in
     calc ((2 - 1) * 2 * (10 ^ 6) + (2 * 2 - 1) * 2 * 3) *
           (asyncBlocksWord c485List c1054List s).length ^ 3
         ≤ ((2 - 1) * 2 * (10 ^ 6) + (2 * 2 - 1) * 2 * 3) * (2 ^ 344) ^ 3 :=
@@ -996,7 +990,6 @@ theorem c485_c1054_kappa2_no_cycle
 /-- **Conditional Optimal Roth/`abc`-Type Instantiation (`κ = 1`, `K = 10^3`):**
 any effective `κ = 1` measure `HasLogMeasure 2 3 C 1` (`0 < C ≤ 10^3`) closes `{c485, c1054}^*`
 all the way up to `S ≤ 2^521`. -/
--- [Manuscript: Section 4, Table 2 Row 3 (tab:param-tower)]
 theorem c485_c1054_kappa1_no_cycle
     (C : ℝ) (hC_pos : 0 < C) (hC_le : C ≤ (10 ^ 3 : ℝ))
     (hmeas : HasLogMeasure 2 3 C 1)
@@ -1020,7 +1013,8 @@ theorem c485_c1054_kappa1_no_cycle
         set_option exponentiation.threshold 2048 in
         exact le_trans hsub.le (Nat.pow_le_pow_right (by decide) (Nat.le_succ 485)))
   have hsuf1054 : GenSuffixBounded 2 3 c1054List :=
-    mechList_gen_suffixBounded (by decide) (by decide) (by decide) (by decide) hbd1054
+    mechList_gen_suffixBounded (by decide) (by decide) (by decide) (by decide)
+      (by set_option exponentiation.threshold 2048 in exact hbd1054)
   have hS_cap : ((2 - 1) * 2 * (10 ^ 3) + (2 * 2 - 1) * 2 * 3) *
       (asyncBlocksWord c485List c1054List s).length ^ (1 + 1) < 2 ^ (c1054List.length - 1) := by
     rw [hl1054]
@@ -1028,6 +1022,7 @@ theorem c485_c1054_kappa1_no_cycle
     have hpow : (asyncBlocksWord c485List c1054List s).length ^ 2 ≤ (2 ^ 521) ^ 2 :=
       Nat.pow_le_pow_left hS_le 2
     have hpow_pos : 0 < (2 ^ 521) ^ 2 := by positivity
+    set_option exponentiation.threshold 2048 in
     calc ((2 - 1) * 2 * (10 ^ 3) + (2 * 2 - 1) * 2 * 3) *
           (asyncBlocksWord c485List c1054List s).length ^ 2
         ≤ ((2 - 1) * 2 * (10 ^ 3) + (2 * 2 - 1) * 2 * 3) * (2 ^ 521) ^ 2 :=
@@ -1043,12 +1038,3 @@ theorem c485_c1054_kappa1_no_cycle
     hsuf485 hsuf1054 s hs_ne hratio hS_cap
 
 end CollatzAnalytic.ParameterizedDiophantineTower
-
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.HasLogMeasure
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.pade_kappa14_hasLogMeasure
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.gen_log_measure_cycle_min_poly_bound
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.mechList_gen_suffixBounded
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.gen_measure_stern_brocot_tower_no_cycle
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_unconditional_pade_no_cycle
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_kappa2_no_cycle
-#print axioms CollatzAnalytic.ParameterizedDiophantineTower.c485_c1054_kappa1_no_cycle

@@ -4,8 +4,6 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.DiophantineCycleBounds
-import CollatzAnalytic.AsyncSmoothDetFloor
-import CollatzAnalytic.StammeringSubwordCycles
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 
 /-!
@@ -79,7 +77,6 @@ private lemma block_lagarias_shift_eq_fn (V : ℕ → Bool) (p : ℕ) (x : ℕ �
 /-- **Local Block Lagarias Shift Identity:** along any finite parity block `U : List Bool`
 executed by `x` (without periodicity or subshift hypotheses),
 `2^|U| * (D_U * x_|U| - d_U) = 3^|U|₁ * (D_U * x_0 - d_U)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem local_block_lagarias_shift_eq (U : List Bool) (x : ℕ → ℕ)
     (hstep : ∀ k < U.length, IsCollatzStep (wordAt U k) (x k) (x (k + 1))) :
     (2 : ℤ) ^ U.length *
@@ -97,7 +94,6 @@ private lemma isCoprime_two_pow_three_pow (a b : ℕ) :
   exact hnat.isCoprime
 
 /-- **Local `3^|U|₁` Divisibility at Block Exit:** `3^|U|₁ ∣ (D_U * x_|U| - d_U)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem local_block_lagarias_div_three (U : List Bool) (x : ℕ → ℕ)
     (hstep : ∀ k < U.length, IsCollatzStep (wordAt U k) (x k) (x (k + 1))) :
     (3 : ℤ) ^ shortcutOnes U ∣
@@ -115,7 +111,6 @@ theorem local_block_lagarias_div_three (U : List Bool) (x : ℕ → ℕ)
   exact hcop.dvd_of_dvd_mul_left hdvd
 
 /-- **Local `2^|U|` Divisibility at Block Entry:** `2^|U| ∣ (D_U * x_0 - d_U)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem local_block_lagarias_div_two_pow (U : List Bool) (x : ℕ → ℕ)
     (hstep : ∀ k < U.length, IsCollatzStep (wordAt U k) (x k) (x (k + 1))) :
     (2 : ℤ) ^ U.length ∣
@@ -160,7 +155,6 @@ for **any** lower Stern–Brocot pair `(U, V)` and **any** trajectory `x` execut
 (no `{U, V}^*` subshift assumption and no periodicity assumption),
 `2^(|V| - 1) * 3^|U|₁ ∣ (D_U * x_|U| - d_U)` with `D_U * x_|U| - d_U ≠ 0`, forcing
 `2^(|V| - 1) * 3^|U|₁ ≤ |D_U * x_|U| - d_U|`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem subshift_free_lower_sternBrocot_junction_abs_floor
     (U V : List Bool) (hsb : IsLowerSternBrocotPair U V) (x : ℕ → ℕ)
     (hstep : ∀ k < (U ++ V).length, IsCollatzStep (wordAt (U ++ V) k) (x k) (x (k + 1))) :
@@ -249,7 +243,6 @@ theorem subshift_free_lower_sternBrocot_junction_abs_floor
 for **any** lower Stern–Brocot pair `(U, V)` with `3^|U|₁ < 2^|U|` and `d_U < 2^(|V|-1) * 3^|U|₁`,
 **any** trajectory `x` executing `U ++ V` (no `{U, V}^*` subshift assumption and no periodicity)
 satisfies `2^(|V| - 1) * 3^|U|₁ + d_U ≤ (2^|U| - 3^|U|₁) * x_|U|`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem subshift_free_lower_sternBrocot_junction_floor
     (U V : List Bool) (hsb : IsLowerSternBrocotPair U V)
     (hU_sub : 3 ^ shortcutOnes U < 2 ^ U.length)
@@ -297,7 +290,6 @@ theorem subshift_free_lower_sternBrocot_junction_floor
 
 /-- **Subshift-Free `(c27List, c19List)` Junction Floor:** any trajectory `x` executing
 `c27List ++ c19List` satisfies `6,667,547 ≤ x 27`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem c27_c19_subshift_free_junction_floor (x : ℕ → ℕ)
     (hstep : ∀ k < (c27List ++ c19List).length,
       IsCollatzStep (wordAt (c27List ++ c19List) k) (x k) (x (k + 1))) :
@@ -323,7 +315,6 @@ theorem c27_c19_subshift_free_junction_floor (x : ℕ → ℕ)
 
 /-- **Subshift-Free `(c485List, c84List)` Junction Floor:** any trajectory `x` executing
 `c485List ++ c84List` satisfies `2^92 ≤ x 485` and `2^71 < x 485`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem c485_c84_subshift_free_junction_floor (x : ℕ → ℕ)
     (hstep : ∀ k < (c485List ++ c84List).length,
       IsCollatzStep (wordAt (c485List ++ c84List) k) (x k) (x (k + 1))) :
@@ -368,7 +359,6 @@ has prefix `U ++ V` for a lower Stern–Brocot pair `(U, V)` (`3^|U|₁ < 2^|U|`
 `d_U < 2^(|V|-1) * 3^|U|₁`), then no `|w|`-periodic `IsCollatzStep` trajectory with bounded
 spread `∀ i j, x i ≤ K * x j` exists whenever
 `(2^|U| - 3^|U|₁) * K * (5 * 10^55 * |w|^15) < 2^(|V|-1) * 3^|U|₁ + d_U`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem subshift_free_bounded_spread_sternBrocot_no_cycle_tight
     (w U V : List Bool) (K : ℕ)
     (hones : 1 ≤ shortcutOnes w) (hratio : 3 ^ shortcutOnes w < 2 ^ w.length)
@@ -416,7 +406,6 @@ theorem subshift_free_bounded_spread_sternBrocot_no_cycle_tight
 under `2^|U| ≤ 2 * 3^|U|₁` and `K * (5 * 10^55 * |w|^15) < 2^(|V|-1)`, any `|w|`-periodic
 `IsCollatzStep` trajectory on `w` with spread `≤ K` containing `U ++ V` as a contiguous
 cyclic window is impossible. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem subshift_free_bounded_spread_sternBrocot_no_cycle
     (w U V : List Bool) (K : ℕ)
     (hones : 1 ≤ shortcutOnes w) (hratio : 3 ^ shortcutOnes w < 2 ^ w.length)
@@ -463,7 +452,6 @@ every positive `|w|`-periodic `IsCollatzStep` trajectory on **any** parity word 
 (no `{c485List, c1054List}^*` subshift assumption!) with `1 ≤ shortcutOnes w`,
 `3^|w|₁ < 2^|w|`, `|w| ≤ 2^57`, strict spread `< 4` (`∀ k, x k < 4 * x_min`), and containing
 `c485List ++ c1054List` as a contiguous cyclic window anywhere along its orbit is impossible. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem c485_c1054_subshift_free_spread_four_no_cycle
     (w : List Bool)
     (hones : 1 ≤ shortcutOnes w) (hratio : 3 ^ shortcutOnes w < 2 ^ w.length)
@@ -553,7 +541,6 @@ private lemma onesTotal_append_fn (S₁ S₂ : ℕ) (w : ℕ → Bool) :
 
 /-- **Tight Universal `wordC` Upper Bound:**
 for every `t : ℕ` and `w : ℕ → Bool`, `wordC t w + 2^t ≤ 2^(t - onesTotal t w) * 3^(onesTotal t w)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem wordC_add_two_pow_le_two_pow_sub_ones_mul_three_pow' (t : ℕ) (w : ℕ → Bool) :
     wordC t w + 2 ^ t ≤ 2 ^ (t - onesTotal t w) * 3 ^ onesTotal t w := by
   induction t with
@@ -615,7 +602,6 @@ private lemma onesTotal_shift_periodic {S : ℕ} (w : ℕ → Bool)
 /-- **Unrestricted Cycle State Bound (Functional Form):**
 without any spread or subshift assumption, every element `x k` of an `S`-periodic Collatz cycle
 (`1 ≤ S`, `3^A < 2^S`) obeys `2^A * x k < 3^A * (15 * 10^55 * S^14 + 1)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_cycle_state_bound_fn (S : ℕ) (hS : 1 ≤ S) (w : ℕ → Bool)
     (hw_per : ∀ k, w (k + S) = w k)
     (hratio : 3 ^ onesTotal S w < 2 ^ S)
@@ -675,7 +661,6 @@ theorem unrestricted_cycle_state_bound_fn (S : ℕ) (hS : 1 ≤ S) (w : ℕ → 
 without any spread or subshift assumption, every element `x k` of a sub-critical `|w|`-periodic
 Collatz cycle (`1 ≤ |w|`, `3^|w|₁ < 2^|w|`) satisfies
 `2^(onesTotal w.length (wordAt w)) * x k < 3^(onesTotal w.length (wordAt w)) * (15 * 10^55 * |w|^14 + 1)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_cycle_state_bound (w : List Bool) (hw_pos : 1 ≤ w.length)
     (hratio : 3 ^ shortcutOnes w < 2 ^ w.length)
     (x : ℕ → ℕ) (hx_per : ∀ k, x (k + w.length) = x k)
@@ -727,7 +712,6 @@ if any cyclic rotation of `w : List Bool` starts at offset `k₀` with `r` conse
 steps (`∀ j < r, wordAt w ((k₀ + j) % w.length) = false`), then any positive `|w|`-periodic
 `IsCollatzStep` trajectory on `w` (`3^|w|₁ < 2^|w|`) forces
 `2^r * 2^A < 3^A * (15 * 10^55 * |w|^14 + 1)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_cycle_zero_run_cap (w : List Bool) (hw_pos : 1 ≤ w.length)
     (hratio : 3 ^ shortcutOnes w < 2 ^ w.length)
     (x : ℕ → ℕ) (hx_pos : ∀ k, 1 ≤ x k) (hx_per : ∀ k, x (k + w.length) = x k)
@@ -774,7 +758,6 @@ private lemma rem_subcritical_of_stammer_subcritical (V : ℕ → Bool) (p r : �
 /-- **Unrestricted Super-Critical Stammering Determinant Negativity:**
 for any super-critical `V` (`1 ≤ p`, `2^p < 3^onesTotal p V`), any `r : ℕ`, and any unstructured
 remainder `Rem` of length `m` satisfying `3^(r * q + a) < 2^(r * p + m)`, `stammerDet V p Rem m < 0`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_supercritical_stammerDet_neg (V : ℕ → Bool) (p r : ℕ)
     (Rem : ℕ → Bool) (m : ℕ) (hp : 1 ≤ p) (hV_sup : 2 ^ p < 3 ^ onesTotal p V)
     (hratio : 3 ^ (r * onesTotal p V + onesTotal m Rem) < 2 ^ (r * p + m)) :
@@ -806,7 +789,6 @@ theorem unrestricted_supercritical_stammerDet_neg (V : ℕ → Bool) (p r : ℕ)
 for any super-critical `V` (`1 ≤ p`, `2^p < 3^q`), any `r : ℕ`, and any unstructured remainder
 `Rem` of length `m` (`a = onesTotal m Rem`, `3^(r*q + a) < 2^(r*p + m)`),
 `2^a * (stammerDet V p Rem m).natAbs < 2^m * ((3^q - 2^p) * 3^a + 2^a * wordC p V)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_supercritical_stammerDet_natAbs_lt (V : ℕ → Bool) (p r : ℕ)
     (Rem : ℕ → Bool) (m : ℕ) (hp : 1 ≤ p) (hV_sup : 2 ^ p < 3 ^ onesTotal p V)
     (hratio : 3 ^ (r * onesTotal p V + onesTotal m Rem) < 2 ^ (r * p + m)) :
@@ -866,7 +848,6 @@ whenever
 no `(r * p + m)`-periodic `IsCollatzStep` trajectory on **any** parity word `w` matching
 `stammerWord V p r Rem` on a cyclic window of length `r * p + m` exists (zero spread and zero
 subshift hypotheses). -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_supercritical_stammer_no_cycle
     (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m offset : ℕ)
     (hp : 1 ≤ p) (hS : 1 ≤ r * p + m)
@@ -989,7 +970,6 @@ for **any** sub-critical block `V : ℕ → Bool` (`1 ≤ p`, `3^q < 2^p`) that 
 (`(2^p - 3^q) ∤ wordC p V`) or all-`false` (`q = 0`), if any cyclic shift of an `S`-periodic
 positive Collatz cycle (`1 ≤ S`, `3^A < 2^S`) begins with `r` copies of `V` (`∀ k < r * p, w (offset + k) = V (k % p)`),
 then `2^(r * p) * 2^A < ((2^p - 3^q) * 3^A + 2^A * wordC p V) * (15 * 10^55 * S^14 + 1)`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem unrestricted_subcritical_stammer_no_cycle
     (V : ℕ → Bool) (p r S offset : ℕ)
     (hp : 1 ≤ p) (hS : 1 ≤ S)
@@ -1150,7 +1130,6 @@ private lemma sparseGhostList400_specs :
    `c485_c1054_subshift_free_spread_four_no_cycle`.
 3. Non-vacuous super-critical stammering (`p = 2, q = 2, r = 170, m = 250, S = 590`) and
    sub-critical stammering (`p = 5, q = 2, r = 120, m = 10, S = 610`) witnesses above `2^27`. -/
--- [Manuscript: Section 4, Subshift-Free Stern–Brocot Vise (subsec:subshift-free)]
 theorem subshift_free_vise_nonvacuity_witnesses :
     (2 ^ 27 < 2 ^ 400 - 3 ^ 2 ∧
       ¬ ((2 ^ 400 - 3 ^ 2) ∣ wordC 400 sparseGhostWord400) ∧
@@ -1267,23 +1246,3 @@ theorem subshift_free_vise_nonvacuity_witnesses :
     exact ⟨by norm_num, by norm_num⟩
 
 end CollatzAnalytic.SubshiftFreeSubwordVise
-
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_shift_eq
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_div_three
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_div_two_pow
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_lower_sternBrocot_junction_abs_floor
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_lower_sternBrocot_junction_floor
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.c27_c19_subshift_free_junction_floor
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.c485_c84_subshift_free_junction_floor
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_bounded_spread_sternBrocot_no_cycle_tight
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_bounded_spread_sternBrocot_no_cycle
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.c485_c1054_subshift_free_spread_four_no_cycle
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.wordC_add_two_pow_le_two_pow_sub_ones_mul_three_pow'
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_state_bound_fn
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_state_bound
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_zero_run_cap
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammerDet_neg
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammerDet_natAbs_lt
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammer_no_cycle
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_subcritical_stammer_no_cycle
-#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_vise_nonvacuity_witnesses

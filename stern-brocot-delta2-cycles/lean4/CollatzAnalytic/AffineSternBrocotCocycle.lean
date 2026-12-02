@@ -38,21 +38,18 @@ namespace CollatzAnalytic.AffineSternBrocotCocycle
 
 open CollatzLean
 open CollatzAnalytic.NoChristoffelCycles
-open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
 
 /-! ## 1. Universal `CommRing R` Cocycle, Determinant Identity & Commutator Law -/
 
 /-- Generalized Horner drift cocycle `C_{a,b}(w)` over an arbitrary commutative ring `R`. -/
--- [Manuscript: Section 6, Eq. (gen-drift) (sec:gen-ab)]
 def genHornerDrift {R : Type*} [CommRing R] (a b : R) : List Bool → R
   | [] => 0
   | false :: bs => a * genHornerDrift a b bs
   | true :: bs => b ^ shortcutOnes bs + a * genHornerDrift a b bs
 
 /-- Exact affine concatenation law for `genHornerDrift` over any `CommRing R`. -/
--- [Manuscript: Section 6, Proposition 6.1(1) (prop:gen-cocycle)]
 theorem genHornerDrift_append {R : Type*} [CommRing R] (a b : R) (u v : List Bool) :
     genHornerDrift a b (u ++ v) =
       b ^ shortcutOnes v * genHornerDrift a b u + a ^ u.length * genHornerDrift a b v := by
@@ -68,7 +65,6 @@ theorem genHornerDrift_append {R : Type*} [CommRing R] (a b : R) (u v : List Boo
       ring
 
 /-- Generalized stammering determinant `det_{a,b}(U, V)` over any `CommRing R`. -/
--- [Manuscript: Section 6, Eq. (gen-det) (sec:gen-ab)]
 def genStammerDet {R : Type*} [CommRing R] (a b : R) (U V : List Bool) : R :=
   (a ^ U.length - b ^ shortcutOnes U) * genHornerDrift a b V -
     (a ^ V.length - b ^ shortcutOnes V) * genHornerDrift a b U
@@ -82,7 +78,6 @@ def genAsyncSelPoly {R : Type*} [CommRing R] (a b : R) (U V : List Bool) : List 
 /-- **Universal `R`-Algebra Asynchronous Determinant Identity:**
 for any commutative ring `R`, any `a, b : R`, and any `U, V, s : List Bool`,
 `(a^|U| - b^|U|₁) * C_{a,b}(W_{U,V}(s)) - C_{a,b}(U) * (a^|w| - b^|w|₁) = det_{a,b}(U, V) * Q_{U,V}^{(a,b)}(s)`. -/
--- [Manuscript: Section 6, Theorem 6.2(1) (thm:gen-sb-smooth)]
 theorem genAsyncBlocksWord_det_identity {R : Type*} [CommRing R] (a b : R)
     (U V s : List Bool) :
     (a ^ U.length - b ^ shortcutOnes U) * genHornerDrift a b (asyncBlocksWord U V s) -
@@ -130,7 +125,6 @@ theorem genAsyncBlocksWord_det_identity {R : Type*} [CommRing R] (a b : R)
 
 /-- **Universal Commutator Sorting Law over `CommRing R`:**
 `C_{a,b}(U ++ V) - C_{a,b}(V ++ U) = det_{a,b}(U, V)`. -/
--- [Manuscript: Section 6, Proposition 6.1(2) (prop:gen-cocycle)]
 theorem genHornerDrift_commutator {R : Type*} [CommRing R] (a b : R) (U V : List Bool) :
     genHornerDrift a b (U ++ V) - genHornerDrift a b (V ++ U) = genStammerDet a b U V := by
   rw [genHornerDrift_append, genHornerDrift_append]
@@ -146,7 +140,6 @@ theorem genStammerDet_base {R : Type*} [CommRing R] (a b : R) :
 
 /-- **Four Universal Stern–Brocot Recurrences over `CommRing R`:**
 concatenation multiplies `genStammerDet a b U V` strictly by `a^|·|` or `b^|·|₁`. -/
--- [Manuscript: Section 6, Theorem 6.2(2) (thm:gen-sb-smooth)]
 theorem genStammerDet_sternBrocot_recurrences {R : Type*} [CommRing R] (a b : R)
     (U V : List Bool) :
     genStammerDet a b U (U ++ V) = a ^ U.length * genStammerDet a b U V ∧
@@ -177,7 +170,6 @@ private theorem upperSB_pos {U V : List Bool} (h : IsUpperSternBrocotPair U V) :
 /-- **Universal Lower Stern–Brocot `{a, b}`-Smoothness over `CommRing R`:**
 for every consecutive lower Christoffel / Stern–Brocot pair `(U, V)`,
 `genStammerDet a b U V = (a - 1) * a ^ (|V| - 1) * b ^ |U|₁`. -/
--- [Manuscript: Section 6, Theorem 6.2(3) (thm:gen-sb-smooth)]
 theorem lowerSternBrocotPair_genStammerDet {R : Type*} [CommRing R] (a b : R)
     {U V : List Bool} (h : IsLowerSternBrocotPair U V) :
     genStammerDet a b U V = (a - 1) * a ^ (V.length - 1) * b ^ shortcutOnes U := by
@@ -198,7 +190,6 @@ theorem lowerSternBrocotPair_genStammerDet {R : Type*} [CommRing R] (a b : R)
 /-- **Universal Upper Stern–Brocot `{a, b}`-Smoothness over `CommRing R`:**
 for every consecutive upper Christoffel / Stern–Brocot pair `(U, V)`,
 `genStammerDet a b U V = (a - 1) * a ^ (|U| - 1) * b ^ (|V|₁ - 1)`. -/
--- [Manuscript: Section 6, Theorem 6.2(3) (thm:gen-sb-smooth)]
 theorem upperSternBrocotPair_genStammerDet {R : Type*} [CommRing R] (a b : R)
     {U V : List Bool} (h : IsUpperSternBrocotPair U V) :
     genStammerDet a b U V = (a - 1) * a ^ (U.length - 1) * b ^ (shortcutOnes V - 1) := by
@@ -223,7 +214,6 @@ theorem upperSternBrocotPair_genStammerDet {R : Type*} [CommRing R] (a b : R)
 
 /-- **Universal Adjacent-Swap Difference over `CommRing R`:**
 `C_{a,b}(u ++ [0, 1] ++ v) - C_{a,b}(u ++ [1, 0] ++ v) = (a - 1) * a ^ |u| * b ^ |v|₁`. -/
--- [Manuscript: Section 6, Proposition 6.1(3) (prop:gen-cocycle)]
 theorem genHornerDrift_adjacent_swap {R : Type*} [CommRing R] (a b : R) (u v : List Bool) :
     genHornerDrift a b (u ++ [false, true] ++ v) -
       genHornerDrift a b (u ++ [true, false] ++ v) =
@@ -243,7 +233,6 @@ theorem genHornerDrift_adjacent_swap {R : Type*} [CommRing R] (a b : R) (u v : L
   ring
 
 /-- Exact specialization bridge `genHornerDrift (2 : ℤ) (3 : ℤ) w = shortcutWordDrift w`. -/
--- [Manuscript: Section 6, Specialization Bridge (prop:gen-cocycle)]
 theorem genHornerDrift_two_three (w : List Bool) :
     genHornerDrift (2 : ℤ) (3 : ℤ) w = (shortcutWordDrift w : ℤ) := by
   induction w with
@@ -252,7 +241,6 @@ theorem genHornerDrift_two_three (w : List Bool) :
     cases x <;> simp [genHornerDrift, shortcutWordDrift, ih]
 
 /-- Exact specialization bridge `genStammerDet (2 : ℤ) (3 : ℤ) U V = listStammerDet U V`. -/
--- [Manuscript: Section 6, Specialization Bridge (thm:gen-sb-smooth)]
 theorem genStammerDet_two_three (U V : List Bool) :
     genStammerDet (2 : ℤ) (3 : ℤ) U V = listStammerDet U V := by
   unfold genStammerDet listStammerDet
@@ -327,16 +315,15 @@ private theorem count_rotateWordLeft (c : Bool) (j : ℕ) (s : List Bool) :
 
 /-- **Universal Coprime `(a, b, c)` Generalized Affine Stern–Brocot Floor:**
 for **any** coprime integers `a ≥ 2`, `b ≥ 1` (`IsCoprime a b`), any shift `c ≠ 0`, and any
-lower Stern–Brocot pair `(U, V)` (`1 ≤ |U|₁`), any solution `x_j` of the generalized periodic
+lower Stern–Brocot pair `(U, V)`, any solution `x_j` of the generalized periodic
 cycle equation `(a^S - b^A) * x_j = c * C_{a,b}(R_j w)` satisfies the exact `{a, b}`-smooth
 divisibility constraint:
 `a^(|V| - 1) * b^|U|₁ ∣ (a^|U| - b^|U|₁) * x_j - c * C_{a,b}(U)`,
 and whenever `a^S ≠ b^A` and `true ∈ s`, the magnitude floor
 `a^(|V| - 1) * b^|U|₁ ≤ |(a^|U| - b^|U|₁) * x_j - c * C_{a,b}(U)|`. -/
--- [Manuscript: Section 6, Theorem 6.3 (thm:gen-affine-floor)]
 theorem gen_async_sternBrocot_divisibility_floor
     (a b c : ℤ) (ha : 2 ≤ a) (hb : 1 ≤ b) (hc : c ≠ 0) (hcop : IsCoprime a b)
-    (U V : List Bool) (hsb : IsLowerSternBrocotPair U V) (_hU_ones : 1 ≤ shortcutOnes U)
+    (U V : List Bool) (hsb : IsLowerSternBrocotPair U V)
     (s : List Bool) (hs_ne : s ≠ []) (ht : true ∈ s) (j : ℕ) (x_j : ℤ)
     (hcyc_j :
       (a ^ (asyncBlocksWord U V s).length - b ^ shortcutOnes (asyncBlocksWord U V s)) * x_j =
@@ -456,7 +443,6 @@ theorem gen_async_sternBrocot_divisibility_floor
 1. `3x - 1` (`a=2, b=3, c=-1`, `w = 110`): `(2^3 - 3^2) * 5 = (-1) * C_{2,3}(110)` (`{5, 7, 10}`).
 2. `5x + 1` (`a=2, b=5, c=1`, `w = 1110000`): `(2^7 - 5^3) * 13 = 1 * C_{2,5}(1110000)` (`13`).
 3. `3x + 5` (`a=2, b=3, c=5`, `w = 11010`): `(2^5 - 3^3) * 23 = 5 * C_{2,3}(11010)` (`23`). -/
--- [Manuscript: Section 6, Sharpness Witnesses (cor:gen-sharpness)]
 theorem gen_affine_sharpness_witnesses :
     (((2 : ℤ) ^ ([true, true, false] : List Bool).length -
         (3 : ℤ) ^ shortcutOnes [true, true, false]) * 5 =
@@ -473,21 +459,8 @@ theorem gen_affine_sharpness_witnesses :
 
 /-- Generalized affine Collatz-type step predicate over `ℤ`:
 `a * y = b * x + c` when `bit = true`, and `a * y = x` when `bit = false`. -/
--- [Manuscript: Section 6, Eq. (gen-step) (sec:gen-ab)]
 def IsGenAffineStep (a b : ℕ) (c : ℤ) (bit : Bool) (x y : ℤ) : Prop :=
   if bit then (a : ℤ) * y = (b : ℤ) * x + c else (a : ℤ) * y = x
-
-/-- Every `IsCollatzStep` embeds cleanly into `IsGenAffineStep 2 3 1`. -/
-theorem isCollatzStep_to_isGenAffineStep {bit : Bool} {x y : ℕ}
-    (h : IsCollatzStep bit x y) :
-    IsGenAffineStep 2 3 1 bit (x : ℤ) (y : ℤ) := by
-  unfold IsCollatzStep at h
-  unfold IsGenAffineStep
-  cases bit
-  · simp only [Bool.false_eq_true, ↓reduceIte] at h ⊢
-    exact_mod_cast h.2
-  · simp only [↓reduceIte] at h ⊢
-    exact_mod_cast h.2
 
 /-- Block-level affine telescoping along any binary word `w : List Bool`:
 `a^|w| * x(|w|) = b^|w|₁ * x(0) + c * C_{a,b}(w)`. -/
@@ -649,7 +622,6 @@ private theorem genDrift_true_cons_replicate_le (a b : ℤ) (ha : 0 ≤ a) (hb :
 
 /-- **Sorted Upper Extremal Bound (Generalized):** when `0 ≤ a`, `0 ≤ b`, and `0 ≤ genStammerDet a b U V`,
 placing all `U` (`false`) blocks before all `V` (`true`) blocks maximizes `genHornerDrift a b (asyncBlocksWord U V s)`. -/
--- [Manuscript: Section 6, Theorem 6.5 (thm:hh-envelope)]
 theorem genBlocksWord_drift_le_sorted (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (U V : List Bool) (hdet : 0 ≤ genStammerDet a b U V) (s : List Bool) :
     genHornerDrift a b (asyncBlocksWord U V s) ≤
@@ -740,7 +712,6 @@ private theorem genDrift_false_cons_replicate_ge (a b : ℤ) (ha : 0 ≤ a) (hb 
 
 /-- **Reverse-Sorted Lower Extremal Bound (Generalized):** when `0 ≤ a`, `0 ≤ b`, and `0 ≤ genStammerDet a b U V`,
 placing all `V` (`true`) blocks before all `U` (`false`) blocks minimizes `genHornerDrift a b (asyncBlocksWord U V s)`. -/
--- [Manuscript: Section 6, Theorem 6.5 (thm:hh-envelope)]
 theorem genBlocksWord_drift_ge_reverse_sorted (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (U V : List Bool) (hdet : 0 ≤ genStammerDet a b U V) (s : List Bool) :
     genHornerDrift a b (asyncBlocksWord U V
@@ -787,7 +758,6 @@ theorem genBlocksWord_drift_ge_reverse_sorted (a b : ℤ) (ha : 0 ≤ a) (hb : 0
 for any `a ≥ 1`, `b ≥ 0` in `ℤ` and **every** lower or upper Stern–Brocot pair `(U, V)`
 and every block selector `s : List Bool`, `C_{a,b}(W_{U,V}(s))` is trapped tightly between
 its reverse-sorted (`V^q U^p`) and sorted (`U^p V^q`) block rearrangements. -/
--- [Manuscript: Section 6, Theorem 6.5 (thm:hh-envelope)]
 theorem sternBrocot_halbeisen_hungerbuhler_envelope (a b : ℤ) (ha : 1 ≤ a) (hb : 0 ≤ b)
     (U V : List Bool) (hsb : IsLowerSternBrocotPair U V ∨ IsUpperSternBrocotPair U V)
     (s : List Bool) :
@@ -867,7 +837,6 @@ private theorem bool_list_count_add_length (l : List Bool) :
 /-- **Classical Halbeisen–Hungerbühler (1997) Level-0 Corollary:**
 specializing `sternBrocot_halbeisen_hungerbuhler_envelope` to Level 0 (`U = [0], V = [1]`)
 yields the sharp extremal bounds `3^A - 2^A ≤ drift(w) ≤ 2^(S - A) * (3^A - 2^A)` for all words `w`. -/
--- [Manuscript: Section 6, Corollary 6.6 (cor:hh-level0)]
 theorem halbeisen_hungerbuhler_level0_corollary (w : List Bool) :
     3 ^ shortcutOnes w - 2 ^ shortcutOnes w ≤ shortcutWordDrift w ∧
     shortcutWordDrift w ≤ 2 ^ (w.length - shortcutOnes w) * (3 ^ shortcutOnes w - 2 ^ shortcutOnes w) := by
@@ -890,22 +859,3 @@ theorem halbeisen_hungerbuhler_level0_corollary (w : List Bool) :
   exact ⟨hlo, hhi⟩
 
 end CollatzAnalytic.AffineSternBrocotCocycle
-
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_append
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genAsyncBlocksWord_det_identity
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_commutator
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_base
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_sternBrocot_recurrences
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.lowerSternBrocotPair_genStammerDet
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.upperSternBrocotPair_genStammerDet
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_adjacent_swap
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift_two_three
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genStammerDet_two_three
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floor
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.gen_affine_sharpness_witnesses
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.isGenAffineStep_block_eq
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.periodic_genAffineStep_cycle_eq
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genBlocksWord_drift_le_sorted
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.genBlocksWord_drift_ge_reverse_sorted
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.sternBrocot_halbeisen_hungerbuhler_envelope
-#print axioms CollatzAnalytic.AffineSternBrocotCocycle.halbeisen_hungerbuhler_level0_corollary

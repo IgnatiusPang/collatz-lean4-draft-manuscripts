@@ -424,6 +424,81 @@ CollatzAnalytic.AsyncSmoothDetFloor.cf_tower_levels_sternBrocot_witnesses : Coll
     CollatzAnalytic.AsyncSmoothDetFloor.IsLowerSternBrocotPair CollatzAnalytic.AsyncSmoothDetFloor.c485List
       CollatzAnalytic.AsyncSmoothDetFloor.c84List
 'CollatzAnalytic.AsyncSmoothDetFloor.cf_tower_levels_sternBrocot_witnesses' does not depend on any axioms
+CollatzAnalytic.AsyncSmoothDetFloor.five_three_async_mod_48_and_floor : CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet
+      CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3 =
+    2 ^ 4 * 3 ^ 1 ∧
+  (∀ (s : List Bool),
+      48 ∣
+        5 *
+            ↑(CollatzLean.shortcutWordDrift
+                (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                  CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                  CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3 s)) -
+          23 *
+            (2 ^
+                (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                    CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                    CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3 s).length -
+              3 ^
+                CollatzLean.shortcutOnes
+                  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord
+                    CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                    CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3 s))) ∧
+    ∀ (s : List Bool),
+      s ≠ [] →
+        have w :=
+          CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+            CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3 s;
+        3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+          ∀ (j x_j : ℕ),
+            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w * x_j =
+                CollatzAnalytic.SturmianDiscrepancyCycles.rotC w
+                  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlockOffset
+                    CollatzAnalytic.SynchronousBlockSubshiftClosure.block5Base
+                    CollatzAnalytic.SynchronousBlockSubshiftClosure.tail3 j s) →
+              5 ≤ x_j
+'CollatzAnalytic.AsyncSmoothDetFloor.five_three_async_mod_48_and_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_async_floor_6666924 : ∀ (s : List Bool),
+  s ≠ [] →
+    have w :=
+      CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
+        CollatzAnalytic.AsyncSmoothDetFloor.c19List s;
+    3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+      ∀ (j x_j : ℕ),
+        CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w * x_j =
+            CollatzAnalytic.SturmianDiscrepancyCycles.rotC w
+              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlockOffset CollatzAnalytic.AsyncSmoothDetFloor.c27List
+                CollatzAnalytic.AsyncSmoothDetFloor.c19List j s) →
+          6666924 ≤ x_j
+'CollatzAnalytic.AsyncSmoothDetFloor.c27_c19_async_floor_6666924' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AsyncSmoothDetFloor.c485_c84_async_floor_gt_two_pow_71 : CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet
+      CollatzAnalytic.AsyncSmoothDetFloor.c485List CollatzAnalytic.AsyncSmoothDetFloor.c84List =
+    2 ^ 83 * 3 ^ 306 ∧
+  (∀ (s : List Bool),
+      s ≠ [] →
+        have w :=
+          CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+            CollatzAnalytic.AsyncSmoothDetFloor.c84List s;
+        3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+          ∀ (j x_j : ℕ),
+            CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w * x_j =
+                CollatzAnalytic.SturmianDiscrepancyCycles.rotC w
+                  (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlockOffset CollatzAnalytic.AsyncSmoothDetFloor.c485List
+                    CollatzAnalytic.AsyncSmoothDetFloor.c84List j s) →
+              2 ^ 92 ≤ x_j ∧ 2 ^ 71 < x_j) ∧
+    have w :=
+      CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c485List
+        CollatzAnalytic.AsyncSmoothDetFloor.c84List [false, false, false, true];
+    w.length = 1539 ∧
+      CollatzLean.shortcutOnes w = 971 ∧
+        Nat.Coprime 1539 971 ∧ 3 ^ 971 < 2 ^ 1539 ∧ 2 ^ 27 < CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w
+'CollatzAnalytic.AsyncSmoothDetFloor.c485_c84_async_floor_gt_two_pow_71' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle : ∀ (s : List Bool),
   (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord CollatzAnalytic.AsyncSmoothDetFloor.c27List
           CollatzAnalytic.AsyncSmoothDetFloor.c19List s).length =
@@ -1329,30 +1404,27 @@ CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floo
         IsCoprime a b →
           ∀ (U V : List Bool),
             CollatzAnalytic.AsyncSmoothDetFloor.IsLowerSternBrocotPair U V →
-              1 ≤ CollatzLean.shortcutOnes U →
-                ∀ (s : List Bool),
-                  s ≠ [] →
-                    true ∈ s →
-                      ∀ (j : ℕ) (x_j : ℤ),
-                        (a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
-                                b ^
-                                  CollatzLean.shortcutOnes
-                                    (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)) *
-                              x_j =
-                            c *
-                              CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b
-                                (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V
-                                  (CollatzLean.rotateWordLeft j s)) →
-                          a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
-                                b ^
-                                  CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) ≠
-                              0 →
-                            a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U ∣
-                                (a ^ U.length - b ^ CollatzLean.shortcutOnes U) * x_j -
-                                  c * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U ∧
-                              a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U ≤
-                                ↑((a ^ U.length - b ^ CollatzLean.shortcutOnes U) * x_j -
-                                      c * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U).natAbs
+              ∀ (s : List Bool),
+                s ≠ [] →
+                  true ∈ s →
+                    ∀ (j : ℕ) (x_j : ℤ),
+                      (a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
+                              b ^
+                                CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s)) *
+                            x_j =
+                          c *
+                            CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b
+                              (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V
+                                (CollatzLean.rotateWordLeft j s)) →
+                        a ^ (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s).length -
+                              b ^ CollatzLean.shortcutOnes (CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s) ≠
+                            0 →
+                          a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U ∣
+                              (a ^ U.length - b ^ CollatzLean.shortcutOnes U) * x_j -
+                                c * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U ∧
+                            a ^ (V.length - 1) * b ^ CollatzLean.shortcutOnes U ≤
+                              ↑((a ^ U.length - b ^ CollatzLean.shortcutOnes U) * x_j -
+                                    c * CollatzAnalytic.AffineSternBrocotCocycle.genHornerDrift a b U).natAbs
 'CollatzAnalytic.AffineSternBrocotCocycle.gen_async_sternBrocot_divisibility_floor' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

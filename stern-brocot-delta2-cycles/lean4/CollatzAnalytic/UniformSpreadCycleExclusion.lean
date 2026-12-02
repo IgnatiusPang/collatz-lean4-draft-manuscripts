@@ -3,8 +3,6 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
-import CollatzLean.ChristoffelCycles
-import CollatzAnalytic.NoChristoffelCycles
 import CollatzAnalytic.TwoSwapCutRotation
 
 /-!
@@ -16,8 +14,7 @@ the trivial `{1, 2}` orbit. Consequently, every non-trivial positive periodic Co
 satisfies `x_max > 3 * x_min`, uniformly in the period `S` and circuit count.
 
 Also includes the bridge `no_nontrivial_isCollatzStep_cycle_of_spread_le_three` for
-`IsCollatzStep` trajectories along arbitrary parity words `w : List Bool`, and the `3n - 1`
-sharpness foil `{5, 7, 10}` (`minus_foil`, spread `2 ≤ 3`).
+`IsCollatzStep` trajectories along arbitrary parity words `w : List Bool`.
 -/
 
 namespace CollatzAnalytic.UniformSpreadCycleExclusion
@@ -41,15 +38,6 @@ def iterShortcut : ℕ → ℕ → ℕ
 def parityVec : ℕ → ℕ → List Bool
   | 0, _ => []
   | t + 1, x => (x % 2 == 1) :: parityVec t (shortcutStep x)
-
-/-- Shortcut step for the `3n - 1` foil (`T_-(n)`). -/
-def shortcutStepMinus (n : ℕ) : ℕ :=
-  if n % 2 = 0 then n / 2 else (3 * n - 1) / 2
-
-/-- Iterated `3n - 1` shortcut map. -/
-def iterShortcutMinus : ℕ → ℕ → ℕ
-  | 0, x => x
-  | t + 1, x => iterShortcutMinus t (shortcutStepMinus x)
 
 theorem iterShortcut_add (a b x : ℕ) :
     iterShortcut (a + b) x = iterShortcut b (iterShortcut a x) := by
@@ -217,16 +205,6 @@ theorem odd_iff_lt (h : SpreadOrbit f S m M) (k : ℕ) : f k % 2 = 1 ↔ f k < 2
   have := h.step_cases k
   have := h.lo (k + 1)
   have := h.hi (k + 1)
-  have := h.spread
-  omega
-
-/-- Image separation: every even image is below every odd image. -/
-theorem even_image_lt_odd_image (h : SpreadOrbit f S m M) {a b : ℕ}
-    (ha : f a % 2 = 0) (hb : f b % 2 = 1) : f (a + 1) < f (b + 1) := by
-  have := h.step_cases a
-  have := h.step_cases b
-  have := h.hi a
-  have := h.lo b
   have := h.spread
   omega
 
@@ -405,7 +383,6 @@ theorem no_nontrivial_cycle_of_orbit_spread_le_three (S x : ℕ)
 
 /-- **Unconditional `x_max > 3 * x_min` Spread Floor:**
 every non-trivial positive periodic Collatz cycle has `x_max > 3 * x_min`. -/
--- [Manuscript: Section 2, Proposition 2.2 (prop:spread-three-floor)]
 theorem nontrivial_cycle_spread_gt_three (S x : ℕ)
     (hS : 1 ≤ S) (hx : 1 ≤ x) (hcyc : iterShortcut S x = x) (hnontriv : ¬ (x = 1 ∨ x = 2)) :
     ∃ i j, 3 * iterShortcut j x < iterShortcut i x := by
@@ -433,7 +410,6 @@ private theorem isCollatzStep_eq_shortcutStep {b : Bool} {u v : ℕ}
 /-- **`IsCollatzStep` Spread-`≤ 3` Bridge:**
 every positive `w.length`-periodic `IsCollatzStep` trajectory with `∀ i j, x i ≤ 3 * x j`
 collapses to the trivial `{1, 2}` orbit (`∀ k, x k = 1 ∨ x k = 2`). -/
--- [Manuscript: Section 2, Proposition 2.2 (prop:spread-three-floor)]
 theorem no_nontrivial_isCollatzStep_cycle_of_spread_le_three (w : List Bool) (hw_len : 1 ≤ w.length)
     (x : ℕ → ℕ) (hx_pos : ∀ k, 1 ≤ x k) (hx_per : ∀ k, x (k + w.length) = x k)
     (hstep : ∀ k, IsCollatzStep (wordAt w (k % w.length)) (x k) (x (k + 1)))
@@ -453,29 +429,4 @@ theorem no_nontrivial_isCollatzStep_cycle_of_spread_le_three (w : List Bool) (hw
   exact no_nontrivial_cycle_of_orbit_spread_le_three w.length (x k) hw_len (hx_pos k) hcyc
     (fun i j => by rw [hiter i k, hiter j k]; exact hspread (k + i) (k + j))
 
-/-! ## 4. Non-Vacuity & `3n - 1` Sharpness Foil -/
-
-private theorem iterMinus_five : ∀ k n : ℕ, n = 5 ∨ n = 7 ∨ n = 10 →
-    5 ≤ iterShortcutMinus k n ∧ iterShortcutMinus k n ≤ 10
-  | 0, n, h => by show 5 ≤ n ∧ n ≤ 10; omega
-  | k + 1, n, h => by
-    rcases h with rfl | rfl | rfl
-    · exact iterMinus_five k 7 (Or.inr (Or.inl rfl))
-    · exact iterMinus_five k 10 (Or.inr (Or.inr rfl))
-    · exact iterMinus_five k 5 (Or.inl rfl)
-
-/-- **`3n - 1` Foil:** under `3n - 1`, `{5, 7, 10}` is a non-trivial period-`3` cycle
-satisfying spread `10 ≤ 3 * 5` (`minus_foil`). -/
-theorem minus_foil :
-    iterShortcutMinus 3 5 = 5 ∧
-    (∀ k, 5 ≤ iterShortcutMinus k 5) ∧ (∀ k, iterShortcutMinus k 5 ≤ 10) ∧
-    iterShortcutMinus 0 5 = 5 ∧ iterShortcutMinus 2 5 = 10 ∧ 10 ≤ 3 * 5 ∧
-    ¬ ((5 : ℕ) = 1 ∨ (5 : ℕ) = 2) :=
-  ⟨rfl, fun k => (iterMinus_five k 5 (Or.inl rfl)).1,
-    fun k => (iterMinus_five k 5 (Or.inl rfl)).2, rfl, rfl, by decide, by decide⟩
-
 end CollatzAnalytic.UniformSpreadCycleExclusion
-
-#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.nontrivial_cycle_spread_gt_three
-#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.no_nontrivial_isCollatzStep_cycle_of_spread_le_three
-#print axioms CollatzAnalytic.UniformSpreadCycleExclusion.minus_foil

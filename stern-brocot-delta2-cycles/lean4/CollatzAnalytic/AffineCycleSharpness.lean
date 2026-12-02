@@ -33,7 +33,6 @@ namespace CollatzAnalytic.AffineCycleSharpness
 
 open CollatzLean
 open CollatzAnalytic.NoChristoffelCycles
-open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.DiophantineCycleBounds
 open CollatzAnalytic.AffineSternBrocotCocycle
@@ -61,7 +60,7 @@ private theorem genBlocksWord_replicate_true_length (B₀ B₁ : List Bool) (N :
   | zero => simp [genBlocksWord]
   | succ N ih => simp [List.replicate_succ, genBlocksWord, ih]; ring
 
-private theorem wordAt_genBlocksWord_replicate_false (B₀ B₁ : List Bool) (hB : 1 ≤ B₀.length) :
+private theorem wordAt_genBlocksWord_replicate_false (B₀ B₁ : List Bool) (_hB : 1 ≤ B₀.length) :
     ∀ N k : ℕ, k < B₀.length * N →
       wordAt (genBlocksWord B₀ B₁ (List.replicate N false)) k = wordAt B₀ (k % B₀.length) := by
   intro N
@@ -73,8 +72,8 @@ private theorem wordAt_genBlocksWord_replicate_false (B₀ B₁ : List Bool) (hB
         B₀ ++ genBlocksWord B₀ B₁ (List.replicate N false) := rfl
     rw [hrep, wordAt_append_eq]
     by_cases hlt : k < B₀.length
-    · rw [if_pos hlt, Nat.mod_eq_of_lt hlt]
-    · rw [if_neg hlt]
+    · simp [hlt, Nat.mod_eq_of_lt hlt]
+    · simp [hlt]
       have hsub_lt : k - B₀.length < B₀.length * N := by
         rw [Nat.mul_succ] at hk; omega
       rw [ih (k - B₀.length) hsub_lt]
@@ -86,7 +85,7 @@ private theorem wordAt_genBlocksWord_replicate_false (B₀ B₁ : List Bool) (hB
           _ = k % B₀.length := by rw [Nat.sub_add_cancel hk_ge]
       rw [hmod]
 
-private theorem wordAt_genBlocksWord_replicate_true (B₀ B₁ : List Bool) (hB : 1 ≤ B₁.length) :
+private theorem wordAt_genBlocksWord_replicate_true (B₀ B₁ : List Bool) (_hB : 1 ≤ B₁.length) :
     ∀ N k : ℕ, k < B₁.length * N →
       wordAt (genBlocksWord B₀ B₁ (List.replicate N true)) k = wordAt B₁ (k % B₁.length) := by
   intro N
@@ -98,8 +97,8 @@ private theorem wordAt_genBlocksWord_replicate_true (B₀ B₁ : List Bool) (hB 
         B₁ ++ genBlocksWord B₀ B₁ (List.replicate N true) := rfl
     rw [hrep, wordAt_append_eq]
     by_cases hlt : k < B₁.length
-    · rw [if_pos hlt, Nat.mod_eq_of_lt hlt]
-    · rw [if_neg hlt]
+    · simp [hlt, Nat.mod_eq_of_lt hlt]
+    · simp [hlt]
       have hsub_lt : k - B₁.length < B₁.length * N := by
         rw [Nat.mul_succ] at hk; omega
       rw [ih (k - B₁.length) hsub_lt]
@@ -132,7 +131,7 @@ private theorem orbit5Base_step (k : ℕ) :
   have hadd : (k + 1) % 5 = (k % 5 + 1) % 5 := by omega
   rcases (by omega : k % 5 = 0 ∨ k % 5 = 1 ∨ k % 5 = 2 ∨ k % 5 = 3 ∨ k % 5 = 4) with
     h | h | h | h | h <;>
-  · simp [orbit5Base, block5Base, wordAt, IsGenAffineStep, hadd, h] <;> decide
+  · simp [orbit5Base, block5Base, wordAt, IsGenAffineStep, hadd, h]
 
 private theorem orbit5Alt_step (k : ℕ) :
     IsGenAffineStep 2 3 5 (wordAt block5Alt (k % 5)) (orbit5Alt k) (orbit5Alt (k + 1)) := by
@@ -140,7 +139,7 @@ private theorem orbit5Alt_step (k : ℕ) :
   have hadd : (k + 1) % 5 = (k % 5 + 1) % 5 := by omega
   rcases (by omega : k % 5 = 0 ∨ k % 5 = 1 ∨ k % 5 = 2 ∨ k % 5 = 3 ∨ k % 5 = 4) with
     h | h | h | h | h <;>
-  · simp [orbit5Alt, block5Alt, wordAt, IsGenAffineStep, hadd, h] <;> decide
+  · simp [orbit5Alt, block5Alt, wordAt, IsGenAffineStep, hadd, h]
 
 /-- **Sharpness Theorem 1 (`3x + 5` Synchronous `{11010, 10110}^N` Dichotomy):**
 1. Both blocks `block5Base = 11010` and `block5Alt = 10110` are balanced (`Δ = 1`) cyclic rotations
@@ -150,7 +149,6 @@ private theorem orbit5Alt_step (k : ℕ) :
 3. For **every** non-constant selector `s : List Bool` (`true ∈ s ∧ false ∈ s`),
    `(2^|w| - 3^|w|₁) ∤ 5 * C(w)` on `w = genBlocksWord block5Base block5Alt s`, so none of the
    `2^N - 2` non-constant selectors admits any `|w|`-periodic `IsGenAffineStep 2 3 5` trajectory. -/
--- [Manuscript: Section 6, Corollary 6.7 (cor:gen-sharpness)]
 theorem three_x_plus_five_synchronous_sharpness :
     (rotateWordLeft 3 (mechList 5 3) = block5Base ∧
      rotateWordLeft 1 (mechList 5 3) = block5Alt) ∧
@@ -322,7 +320,6 @@ private theorem orbit5xPlus1_17_step (k : ℕ) :
 For `(a, b, c) = (2, 5, 1)` (`5x + 1`):
 1. `w₁₃ = 1110000` is a `1`-circuit word admitting the genuine `7`-periodic orbit `{13, 33, 83, 208, 104, 52, 26}`.
 2. `w₁₇ = 1100100` is a `2`-circuit (`Δ = 2`) word admitting the genuine `7`-periodic orbit `{17, 43, 108, 54, 27, 68, 34}`. -/
--- [Manuscript: Section 6, Corollary 6.7 (cor:gen-sharpness)]
 theorem five_x_plus_one_real_cycles :
     let w13 : List Bool := [true, true, true, false, false, false, false]
     let w17 : List Bool := [true, true, false, false, true, false, false]
@@ -376,7 +373,6 @@ private theorem orbit3xMinus1_step (k : ℕ) :
 /-- **Sharpness Theorem 3 (`3x - 1` Narrow-Spread `Δ = 1` Cycle `{5, 7, 10}`):**
 Under `IsGenAffineStep 2 3 (-1)`, the balanced word `w = [true, true, false] = rotateWordLeft 1 (mechList 3 2)`
 admits the genuine `3`-periodic orbit `{5, 7, 10}` obeying `5 ≤ x k ≤ 10 = 2 * 5 < 3 * 5`. -/
--- [Manuscript: Section 6, Corollary 6.7 (cor:gen-sharpness)]
 theorem three_x_minus_one_spread_two_cycle :
     let w : List Bool := [true, true, false]
     rotateWordLeft 1 (mechList 3 2) = w ∧
@@ -451,7 +447,6 @@ private theorem oddAltSum_ge_seven {b k : ℕ} (hb3 : 3 ≤ b) (hk : 1 ≤ k) :
 /-- **Elementary Solution of `2^S = b^A + 1` (Odd `b ≥ 3`, Zero Catalan/Mihăilescu):**
 For every odd integer `b ≥ 3` and positive exponent `A ≥ 1`, `2^S = b^A + 1` holds if and only
 if `A = 1` and `b = 2^S - 1` (a Mersenne slope). -/
--- [Manuscript: Section 6, Theorem 6.8 (thm:balanced-2b-class)]
 theorem two_pow_sub_odd_pow_eq_one_iff
     {b S A : ℕ} (hb_odd : Odd b) (hb3 : 3 ≤ b) (hA : 1 ≤ A) :
     2 ^ S = b ^ A + 1 ↔ A = 1 ∧ b = 2 ^ S - 1 := by
@@ -677,7 +672,6 @@ private lemma coprime_two_pow_sub_odd_pow_smooth {b S A e f : ℕ}
 For every odd integer `b ≥ 3` and coprime `1 ≤ A < S`, the generalized `(2, b, 1)` map admits a
 positive `S`-periodic trajectory along `isMechOne A S 0` **if and only if** `A = 1` and
 `b = 2^S - 1` (the Mersenne slope family, realized by `{1, 2^(S-1), 2^(S-2), ..., 2}`). -/
--- [Manuscript: Section 6, Theorem 6.8 (thm:balanced-2b-class)]
 theorem balanced_two_b_cycle_classification
     (b A S : ℕ) (hb_odd : Odd b) (hb3 : 3 ≤ b)
     (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) :
@@ -823,7 +817,6 @@ theorem balanced_two_b_cycle_classification
 Every non-Mersenne odd multiplier `b ≥ 3` (`∀ S, b ≠ 2^S - 1`, such as `b = 5, 9, 11, 13, ...`)
 admits zero primitive balanced (`Δ = 1`) positive integer cycles. In particular, `5x + 1`
 admits zero balanced cycles, contrasting with its genuine `Δ = 2` cycle at `17` (`1100100`). -/
--- [Manuscript: Section 6, Corollary 6.9 (cor:non-mersenne-balanced)]
 theorem no_balanced_cycle_of_non_mersenne_odd
     (b : ℕ) (hb_odd : Odd b) (hb3 : 3 ≤ b) (h_non_mersenne : ∀ S : ℕ, b ≠ 2 ^ S - 1)
     (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S)
@@ -833,22 +826,6 @@ theorem no_balanced_cycle_of_non_mersenne_odd
   have hiff := balanced_two_b_cycle_classification b A S hb_odd hb3 hA hAS h_cop
   obtain ⟨_, hb_eq⟩ := hiff.mp ⟨x, hx_pos, h_per, h_step⟩
   exact h_non_mersenne S hb_eq
-
-/-- Explicit `b = 5` instantiation: `5x + 1` is non-Mersenne and admits zero primitive balanced
-(`Δ = 1`) positive cycles. -/
-theorem five_x_plus_one_no_balanced_cycle
-    (A S : ℕ) (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S)
-    (x : ℕ → ℕ) (hx_pos : ∀ k, 1 ≤ x k) (h_per : ∀ k, x (k + S) = x k)
-    (h_step : ∀ k, IsGenAffineStep 2 5 1 (decide (isMechOne A S 0 (k % S))) (x k : ℤ) (x (k + 1) : ℤ)) :
-    False := by
-  apply no_balanced_cycle_of_non_mersenne_odd 5 ⟨2, by ring⟩ (by decide) ?_ A S hA hAS h_cop x hx_pos h_per h_step
-  intro S' hS'
-  rcases le_or_gt S' 2 with hle2 | hge3
-  · interval_cases S' <;> omega
-  · have h8 : 8 ≤ 2 ^ S' := by
-      calc 8 = 2 ^ 3 := by decide
-        _ ≤ 2 ^ S' := Nat.pow_le_pow_right (by decide) hge3
-    omega
 
 private theorem genHornerDrift_rotateWordLeft1_false (b : ℕ) (xs : List Bool) :
     genHornerDrift (2 : ℤ) (b : ℤ) (false :: xs) =
@@ -1241,7 +1218,6 @@ For **every** odd multiplier `b`, **every** primitive mechanical word `w_mech(A,
 the denominator `2^S - b^A` and generalized Horner drift `C_{2,b}(w)` are coprime in `ℤ`
 (showing that the unique rational periodic point `C_{2,b}(w) / (2^S - b^A)` is always in
 lowest terms, connecting directly to Lagarias's reduced rational cycle formulation). -/
--- [Manuscript: Section 6, Theorem 6.7(1) (thm:balanced-2b-class)]
 theorem balanced_two_b_drift_coprime
     (b A S : ℕ) (hb_odd : Odd b)
     (hA : 1 ≤ A) (hAS : A < S) (h_cop : Nat.Coprime A S) (r : ℕ) :
@@ -1311,12 +1287,3 @@ theorem balanced_two_b_drift_coprime
     _ = 1 := by rw [hg_eq1]; norm_num
 
 end CollatzAnalytic.AffineCycleSharpness
-
-#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_plus_five_synchronous_sharpness
-#print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_real_cycles
-#print axioms CollatzAnalytic.AffineCycleSharpness.three_x_minus_one_spread_two_cycle
-#print axioms CollatzAnalytic.AffineCycleSharpness.two_pow_sub_odd_pow_eq_one_iff
-#print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_cycle_classification
-#print axioms CollatzAnalytic.AffineCycleSharpness.no_balanced_cycle_of_non_mersenne_odd
-#print axioms CollatzAnalytic.AffineCycleSharpness.five_x_plus_one_no_balanced_cycle
-#print axioms CollatzAnalytic.AffineCycleSharpness.balanced_two_b_drift_coprime

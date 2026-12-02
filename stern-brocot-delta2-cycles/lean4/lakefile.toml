@@ -1,6 +1,6 @@
 name = "delta2_phase_transition"
 version = "0.1.0"
-defaultTargets = ["ManuscriptVerification"]
+defaultTargets = ["KernelVerification"]
 
 [[require]]
 name = "mathlib"
@@ -20,4 +20,4 @@ name = "CollatzSynthesis"
 globs = ["CollatzSynthesis.*"]
 
 [[lean_lib]]
-name = "ManuscriptVerification"
+name = "KernelVerification"

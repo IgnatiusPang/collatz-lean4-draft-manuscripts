@@ -1,9 +1,9 @@
-collatz-lean4-draft-manuscripts: Standalone Draft Manuscripts, Machine-Checked Lean 4 Formalisations, and Exact Verification Suites
+collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites
 Copyright 2026 Ignatius Pang
 Australian Proteome Analysis Facility (APAF), Macquarie University
 ORCID: https://orcid.org/0000-0001-9703-5741
 
-This product includes Lean 4 formalisations and draft manuscript packages developed by Ignatius Pang and derived from collatz-lean4-verified (DOI: 10.5281/zenodo.24649155).
+This product includes Lean 4 formalisations and verification suites developed by Ignatius Pang and derived from collatz-lean4-verified (DOI: 10.5281/zenodo.24649155).
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 In accordance with Section 4(d) of the Apache License, Version 2.0, any redistribution of this work or derivative works must retain this NOTICE file with attribution.

@@ -2,7 +2,11 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Tactic.ComputeDegree
-import CollatzAnalytic.LcmBoundSharp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import CollatzAnalytic.LcmBound
 
 /-!
 # Phase 40B: integrals giving simultaneous approximations of `log(9/8)` and `log(4/3)`

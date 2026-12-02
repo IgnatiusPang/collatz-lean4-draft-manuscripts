@@ -6,17 +6,16 @@ import Mathlib.Tactic
 import CollatzAnalytic.StammeringSubwordCycles
 
 /-!
-# Stage 2 Side A: Straddling & Coprime Stammering `Δ(w) = 2` Cycle Exclusions
+# Stage 2 Side A: Straddling & Coprime Stern–Brocot Stammering Cycle Exclusions
 
 Couples `StammeringSubwordCycles` (Adamczewski–Bugeaud stammering determinant `stammerDet`)
-to coprime & straddling `Δ(w) = 2` word families:
+to coprime & straddling quasi-Sturmian / Christoffel stammering word families:
 
-1. **`wordC_pos_of_onesTotal_pos` & `straddling_stammerDet_pos`:**
-   Whenever `V` has `3^q < 2^p` (`1 ≤ q`) and `Rem` has `2^m < 3^a`, the sign-straddling cross
-   terms force `0 < stammerDet V p Rem m` unconditionally without evaluating `wordC`.
+1. **`wordC_pos_of_onesTotal_pos`:**
+   Whenever `V` has `1 ≤ onesTotal p V`, `0 < wordC p V` unconditionally.
 2. **`no_stammering_collatz_cycle_of_den_gt_detAbs`:**
    Direct algebraic exclusion whenever `stammerDet ≠ 0` and `(stammerDet).natAbs < 2^S - 3^A`.
-3. **All-`r` (`∀ r ≥ 1`) Unconditional Coprime `Δ = 2` Exclusions:**
+3. **All-`r` (`∀ r ≥ 1`) Unconditional Coprime Stammer Exclusions:**
    - `coprime_five_three_stammer_no_cycle`: `(11010)^r ++ 110` (`S = 5r + 3, A = 3r + 2`,
      `Nat.Coprime (5r + 3) (3r + 2)`), ruling out `r = 1` directly and all `r ≥ 2` via
      `stammerDet = 48 < 1631 ≤ 2^(5r+3) - 3^(3r+2)`.
@@ -52,33 +51,9 @@ theorem wordC_pos_of_onesTotal_pos (p : ℕ) (V : ℕ → Bool) (hpos : 1 ≤ on
       rw [hw_succ]
       exact ih hpos
 
-/-- **Universal Straddling Determinant Positivity:**
-when `V` is sub-critical (`3^q < 2^p`, `1 ≤ q`) and `Rem` is super-critical (`2^m < 3^a`),
-`0 < stammerDet V p Rem m` automatically for **all** `(V, p, Rem, m)`. -/
-theorem straddling_stammerDet_pos (V : ℕ → Bool) (p : ℕ) (Rem : ℕ → Bool) (m : ℕ)
-    (hV_sub : 3 ^ onesTotal p V < 2 ^ p) (hV_one : 1 ≤ onesTotal p V)
-    (hRem_sup : 2 ^ m < 3 ^ onesTotal m Rem) :
-    0 < stammerDet V p Rem m := by
-  have hDV_pos : (0 : ℤ) < (2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V := by
-    have hz : (3 : ℤ) ^ onesTotal p V < (2 : ℤ) ^ p := by exact_mod_cast hV_sub
-    linarith
-  have hDRem_neg : (2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem < 0 := by
-    have hz : (2 : ℤ) ^ m < (3 : ℤ) ^ onesTotal m Rem := by exact_mod_cast hRem_sup
-    linarith
-  have hCV_pos : (0 : ℤ) < (wordC p V : ℤ) := by
-    exact_mod_cast wordC_pos_of_onesTotal_pos p V hV_one
-  have hCRem_nn : (0 : ℤ) ≤ (wordC m Rem : ℤ) := Nat.cast_nonneg _
-  have ht1 : (0 : ℤ) ≤ ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * (wordC m Rem : ℤ) :=
-    mul_nonneg hDV_pos.le hCRem_nn
-  have ht2 : ((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) * (wordC p V : ℤ) < 0 :=
-    mul_neg_of_neg_of_pos hDRem_neg hCV_pos
-  unfold stammerDet
-  linarith
-
 /-- **Direct `|stammerDet| < D` Exclusion (Algebraic, Zero Rhin Needed):**
 if `stammerDet ≠ 0` and `(stammerDet).natAbs < 2^S - 3^A`, no `S`-periodic cycle realizes
 `stammerWord V p r Rem`. -/
--- [Manuscript: Section 3, Proof of Theorem 3.2(3) (thm:sync-closure)]
 theorem no_stammering_collatz_cycle_of_den_gt_detAbs
     (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
     (hS : 1 ≤ r * p + m) (hdet_ne : stammerDet V p Rem m ≠ 0)
@@ -162,10 +137,9 @@ private theorem five_three_r1_not_dvd :
       (wordC (1 * 5 + 3) (stammerWord vFive 5 1 remThree) : ℤ)) := by
   decide
 
-/-- **All-`r` (`∀ r ≥ 1`) Coprime `Δ(w) = 2` Cycle Exclusion (`(11010)^r ++ 110`):**
+/-- **All-`r` (`∀ r ≥ 1`) Coprime Quasi-Sturmian Stammer Cycle Exclusion (`(11010)^r ++ 110`, Christoffel conjugate `Δ(w) = 1`):**
 for **every** `r ≥ 1`, `S = 5r + 3` and `A = 3r + 2` are coprime, and no `S`-periodic Collatz
-cycle realizes `stammerWord vFive 5 r remThree`. -/
--- [Manuscript: Section 3, Theorem 3.2(3) (thm:sync-closure)]
+cycle realises `stammerWord vFive 5 r remThree`. -/
 theorem coprime_five_three_stammer_no_cycle :
     ∀ r : ℕ, 1 ≤ r →
       Nat.Coprime (5 * r + 3) (3 * r + 2) ∧
@@ -291,24 +265,4 @@ theorem coprime_c27_c19_stammer_no_cycle :
     exact no_stammering_collatz_cycle_of_den_gt_detAbs c27Fn 27 r c19Fn 19 (by omega)
       (by rw [c27_c19_stammerDet_eq]; decide) hgt x hx_per hstep hratio
 
-/-! ## 3. Non-Vacuity Above `2^27` & Mandatory Five-Foil Discrimination -/
-
-/-- Non-vacuity (`> 2^27` at `r = 1` of `c27^r ++ c19`, `D = 2^46 - 3^29 = 1,738,366,812,781 > 2^27`),
-automatic straddling `stammerDet > 0`, and all 5 foils (`3n-1`, `ℤ[1/6]`, `5n+1`, pointwise, `3n+13`). -/
-example :
-    ((2 : ℤ) ^ 27 < (2 : ℤ) ^ 46 - 3 ^ 29) ∧
-    (0 < stammerDet vFive 5 remThree 3) ∧
-    (2 ^ 3 < 3 ^ 2) ∧
-    (¬ ((2 : ℤ) ^ 28 - 9) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 9) ∧
-    ((2 : ℤ) ^ 10 - 5 ^ 3 = 899 ∧ (2 : ℤ) ^ 10 - 3 ^ 3 = 997) ∧
-    (13 ∣ 13 * 5) := by
-  refine ⟨by norm_num, ?_, by decide, ⟨by norm_num, by norm_num⟩, by decide, by decide⟩
-  exact straddling_stammerDet_pos vFive 5 remThree 3 (by decide) (by decide) (by decide)
-
 end CollatzAnalytic.QuasiSturmianDeltaTwoStammer
-
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.wordC_pos_of_onesTotal_pos
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.straddling_stammerDet_pos
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.no_stammering_collatz_cycle_of_den_gt_detAbs
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_five_three_stammer_no_cycle
-#print axioms CollatzAnalytic.QuasiSturmianDeltaTwoStammer.coprime_c27_c19_stammer_no_cycle

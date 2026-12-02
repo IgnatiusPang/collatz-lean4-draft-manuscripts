@@ -42,15 +42,7 @@ structure Approximants (C c Q σ : ℝ) where
   decay3 : ∀ n, |(q n : ℝ) * log 3 - (r n : ℝ)| ≤ c / σ ^ n
   nondeg : ∀ n, p n * r (n + 1) ≠ p (n + 1) * r n
 
-/-- Verbatim copy of `CollatzLean.ScaledRhinForm23`. -/
-def ScaledRhinForm23 (K κ : ℕ) : Prop :=
-  ∀ A S : ℕ, 11801 ≤ A → 3 ^ A < 2 ^ S → 3 ^ A ≤ (2 ^ S - 3 ^ A) * (K * S ^ κ)
-
 variable {C c Q σ : ℝ}
-
-theorem Approximants.c_nonneg (a : Approximants C c Q σ) : 0 ≤ c := by
-  have h := le_trans (abs_nonneg _) (a.decay2 0)
-  simpa using h
 
 /-- One of two consecutive approximants gives a nonzero integer combination. -/
 theorem exists_nonvanishing_index (a : Approximants C c Q σ) (S A : ℤ) (hS : S ≠ 0) (n : ℕ) :
@@ -196,23 +188,5 @@ theorem nat_bound_of_linear_form (A S M : ℕ) (hlt : 3 ^ A < 2 ^ S)
   have : ((3 ^ A : ℕ) : ℝ) ≤ (((2 ^ S - 3 ^ A) * M : ℕ) : ℝ) := by
     rw [Nat.cast_mul, hcast]; push_cast; exact key
   exact_mod_cast this
-
-/-- **Approximants imply the scaled integer Rhin form.** -/
-theorem scaledRhinForm_of_approximants (a : Approximants C c Q σ) (hσ : 1 < σ) (hQ : 1 ≤ Q)
-    (hC : 0 < C) (hc : 1 ≤ 4 * c) (κ : ℕ) (hκ : Q ≤ σ ^ κ) (K : ℕ)
-    (hK : 2 * C * (4 * c * σ ^ 2) ^ κ ≤ K) : ScaledRhinForm23 K κ := by
-  intro A S _ hlt
-  have hAS := exponent_lt A S hlt
-  have hpos := linear_form_pos A S hlt
-  have h := linear_form_poly_bound a hσ hQ hC hc κ hκ S A (by omega) (by omega)
-  rw [abs_of_pos hpos] at h
-  have hSk : (0 : ℝ) ≤ (S : ℝ) ^ κ := by positivity
-  have hb : 1 ≤ ((S : ℝ) * log 2 - (A : ℝ) * log 3) * ((K * S ^ κ : ℕ) : ℝ) := by
-    push_cast
-    calc (1 : ℝ) ≤ ((S : ℝ) * log 2 - (A : ℝ) * log 3)
-          * (2 * C * (4 * c * σ ^ 2) ^ κ * (S : ℝ) ^ κ) := h
-      _ ≤ ((S : ℝ) * log 2 - (A : ℝ) * log 3) * ((K : ℝ) * (S : ℝ) ^ κ) :=
-        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hK hSk) hpos.le
-  exact nat_bound_of_linear_form A S (K * S ^ κ) hlt hb
 
 end CollatzAnalytic

@@ -31,8 +31,6 @@ Establishes the asynchronous obstructed phase complementing `DeltaTwoPhaseTransi
 namespace CollatzSynthesis.CFTowerRenormBarrier
 
 open CollatzLean
-open CollatzAnalytic.NoChristoffelCycles
-open CollatzAnalytic.TwoSwapCutRotation
 open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.MyhillPythagoreanSpread
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
@@ -362,7 +360,6 @@ private theorem three_pow_49_lt_two_pow_78 :
 /-- **Symbolic Properties of `wSlopeFamily k` (`∀ k : ℕ`):**
 `S = 78 + 35k`, `A = 49 + 22k`, `Nat.Coprime S A`, `2^27 < cycleDen`, `27 * A < 17 * S`, and
 zero cyclic rotations ever land inside `{c27List, c19List}^*` or `{c485List, c84List}^*`. -/
--- [Manuscript: Section 5, Theorem 5.1(2) (thm:async-barriers)]
 theorem wSlopeFamily_symbolic (k : ℕ) :
     (wSlopeFamily k).length = 78 + 35 * k ∧
     shortcutOnes (wSlopeFamily k) = 49 + 22 * k ∧
@@ -458,8 +455,6 @@ def sHighQ149 : List Bool :=
 /-- `149`-bit word `asyncBlocksWord block5Base tail3 sHighQ149` (`S = 149, A = 94`). -/
 def wHighQ149 : List Bool := asyncBlocksWord block5Base tail3 sHighQ149
 
-private theorem wSlope78_eq_s : wSlope78 = asyncBlocksWord block5Base tail3 (sSlopeFamily 0) := rfl
-
 private theorem wSlope78_basic :
     ¬ ((2 ^ 78 - 3 ^ 49) ∣ (fastOnesDrift wSlope78).2) := by
   set_option exponentiation.threshold 512 in decide
@@ -537,7 +532,6 @@ private theorem wHighQ149_blk_qv_gt : checkAllBlockRotsVMulGtDen sHighQ149 50 = 
    admits coprime `Δ = 2` ghosts (`wHighQ65`: `Δ = 2`, spread `< 4`, `min_self_hamming ≥ 6`,
    `88 * D < Q_U`, `17 * 48 * D < drift + 5 * D`, `D ∤ drift`; `wHighQ149`: `249 * D < Q_U`,
    `50 * 48 * D < drift + 5 * D`, `D ∤ drift`). -/
--- [Manuscript: Section 5, Theorem 5.1(2)-(3) & Table 2 (tab:barriers)]
 theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
     (∀ k : ℕ,
       (wSlopeFamily k).length = 78 + 35 * k ∧
@@ -646,26 +640,4 @@ theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
     exact ⟨checkAllBlockRotsUMulGtDen_sound hratio149 wHighQ149_blk_qu_gt j hj,
       checkAllBlockRotsVMulGtDen_sound wHighQ149_blk_qv_gt j hj⟩
 
-/-! ## 5. Non-Vacuity (`> 2^27`) & Mandatory Five-Foil Discrimination -/
-
-/-- Non-vacuity (`> 2^27` at `wSlope78`, `wHighQ65`, `wHighQ149`, paired with `c27_c19_65_41_all_selectors_no_integer_cycle`)
-and all 5 mandatory foils (`3n-1`, `ℤ[1/6]`, `5n+1`, pointwise `> 2^27`, `3n+13`). -/
-example :
-    (2 ^ 27 < cycleDen wSlope78 ∧ ¬ (cycleDen wSlope78 ∣ shortcutWordDrift wSlope78)) ∧
-    (2 ^ 27 < cycleDen wHighQ65 ∧ ¬ (cycleDen wHighQ65 ∣ shortcutWordDrift wHighQ65)) ∧
-    (2 ^ 27 < cycleDen wHighQ149 ∧ ¬ (cycleDen wHighQ149 ∣ shortcutWordDrift wHighQ149)) ∧
-    (2 ^ 3 < 3 ^ 2) ∧
-    (¬ ((2 : ℤ) ^ 28 - 9) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 9) ∧
-    (2 ^ 5 < 5 ^ 3 ∧ (2 : ℤ) ^ 10 - 5 ^ 3 = 899) ∧
-    (13 ∣ 13 * 5) := by
-  have hmain := cf_tower_renorm_and_high_multiplier_evader_barrier
-  have hD78 : 2 ^ 27 < cycleDen wSlope78 := (hmain.1 0).2.2.2.1
-  exact ⟨⟨hD78, hmain.2.1.2.2.2.2.2.2.2.2⟩,
-    ⟨hmain.2.2.1.2.2.2.1, hmain.2.2.1.2.2.2.2.2.2.2.2.2⟩,
-    ⟨hmain.2.2.2.2.2.2.1, hmain.2.2.2.2.2.2.2.2⟩,
-    by decide, ⟨by norm_num, by norm_num⟩, by decide, by decide⟩
-
 end CollatzSynthesis.CFTowerRenormBarrier
-
-#print axioms CollatzSynthesis.CFTowerRenormBarrier.wSlopeFamily_symbolic
-#print axioms CollatzSynthesis.CFTowerRenormBarrier.cf_tower_renorm_and_high_multiplier_evader_barrier

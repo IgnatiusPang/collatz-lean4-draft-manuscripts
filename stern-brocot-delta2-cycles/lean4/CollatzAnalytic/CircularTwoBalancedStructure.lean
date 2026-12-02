@@ -3,6 +3,7 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Analysis.Complex.ExponentialBounds
+import CollatzAnalytic.MyhillPythagoreanSpread
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.SturmianDiscrepancyCycles
@@ -106,7 +107,6 @@ private theorem spanWeight_bitAt_le_shortcutOnes {w : List Bool} (hw : 1 ≤ w.l
 in any primitive positive periodic Collatz cycle confined to `[x_min, x_max]` with
 `x_max < 4 * x_min`, all `|w|₁` odd iterates are distinct odd integers in `[x_min, x_max]`,
 forcing `2 * |w|₁ ≤ 3 * x_min + 1`. -/
--- [Manuscript: Section 2, Lemma (lem:pigeonhole-odd)]
 theorem primitive_cycle_odd_count_le (w : List Bool) (_hw_len : 1 ≤ w.length)
     (x : ℕ → ℕ) (x_min x_max : ℕ)
     (hstep : ∀ k, IsCollatzStep (wordAt w (k % w.length)) (x k) (x (k + 1)))
@@ -150,7 +150,6 @@ theorem primitive_cycle_odd_count_le (w : List Bool) (_hw_len : 1 ≤ w.length)
 every primitive positive `w.length`-periodic Collatz trajectory with `1 ≤ x_min` and strict spread
 `x_max < 4 * x_min` unconditionally satisfies `spanWeight (bitAt w) k r₁ ≤ spanWeight (bitAt w) k r₂ + 2`
 for **every** window length `k ≤ w.length` and all offsets `r₁, r₂`. -/
--- [Manuscript: Section 2, Proposition 2.3 (prop:spread-four-clamp)]
 theorem primitive_strict_spread_four_forces_global_delta_le_two
     (w : List Bool) (hw_len : 1 ≤ w.length)
     (x : ℕ → ℕ) (x_min x_max : ℕ) (hx_min_pos : 1 ≤ x_min)
@@ -320,7 +319,6 @@ inductive InThreeLetterSubshift : List Bool → Prop
 /-- **Unconditional `{110, 1110}^*` Subshift Closure:**
 every non-empty word `w ∈ {110, 1110}^*` satisfies `2^|w| < 3^|w|₁`, admitting no
 positive periodic Collatz trajectory. -/
--- [Manuscript: Section 2, Proposition 2.4(1) (prop:three-letter-structure)]
 theorem no_cycle_in_110_1110_subshift (s : List Bool) (hs : s ≠ []) :
     let w := asyncBlocksWord block110 block1110 s
     2 ^ w.length < 3 ^ shortcutOnes w ∧
@@ -501,7 +499,6 @@ private theorem list_parse_three_letter :
 /-- **Strict-Spread-`< 4` Three-Letter Alphabet Parsing (`{10, 110, 1110}^*`):**
 every `w.length`-periodic positive Collatz trajectory with `x_max < 4 * x_min` rotates to a
 concatenation of blocks from `{10, 110, 1110}` (`InThreeLetterSubshift (rotateWordLeft r w)`). -/
--- [Manuscript: Section 2, Proposition 2.4(2) (prop:three-letter-structure)]
 theorem strict_spread_four_parses_three_letter
     (w : List Bool) (hw_len : 1 ≤ w.length)
     (x : ℕ → ℕ) (x_min x_max : ℕ)
@@ -592,7 +589,6 @@ private theorem spanWeight_seven_eq (w : List Bool) (r : ℕ) :
 no circular word satisfying `Δ_7(w) ≤ 2` (`spanWeight (bitAt w) 7 r₁ ≤ spanWeight (bitAt w) 7 r₂ + 2`)
 can contain both a `1110111` length-`7` window (weight `6`) and a `0101010` length-`7` window
 (weight `3`). -/
--- [Manuscript: Section 2, Proposition 2.4(3) (prop:three-letter-structure)]
 theorem delta_le_two_forbids_1110111_and_0101010 (w : List Bool)
     (hdelta : ∀ r₁ r₂, spanWeight (bitAt w) 7 r₁ ≤ spanWeight (bitAt w) 7 r₂ + 2)
     (h1110111 : ∃ r₁,
@@ -613,39 +609,4 @@ theorem delta_le_two_forbids_1110111_and_0101010 (w : List Bool)
   have hle := hdelta r₁ r₂
   omega
 
-/-- **Block-Level Corollary (`1110 · 1110` vs `0 · 10 · 10 · 10`):**
-any `Δ_7(w) ≤ 2` circular word containing consecutive `1110` blocks (`11101110`) cannot contain
-the alternating pattern `0101010` (three consecutive `10` blocks preceded by `0`), and vice versa. -/
-theorem delta_le_two_forbids_double1110_and_triple10 (w : List Bool)
-    (hdelta : ∀ r₁ r₂, spanWeight (bitAt w) 7 r₁ ≤ spanWeight (bitAt w) 7 r₂ + 2)
-    (hd1110 : ∃ r₁, ∀ k < 8, bitAt w (r₁ + k) = (block1110 ++ block1110)[k]!)
-    (ht10 : ∃ r₂, ∀ k < 7, bitAt w (r₂ + k) = ([false] ++ block10 ++ block10 ++ block10)[k]!) :
-    False := by
-  obtain ⟨r₁, hr₁⟩ := hd1110
-  obtain ⟨r₂, hr₂⟩ := ht10
-  apply delta_le_two_forbids_1110111_and_0101010 w hdelta
-  · refine ⟨r₁, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · simpa [block1110] using hr₁ 0 (by decide)
-    · simpa [block1110] using hr₁ 1 (by decide)
-    · simpa [block1110] using hr₁ 2 (by decide)
-    · simpa [block1110] using hr₁ 3 (by decide)
-    · simpa [block1110] using hr₁ 4 (by decide)
-    · simpa [block1110] using hr₁ 5 (by decide)
-    · simpa [block1110] using hr₁ 6 (by decide)
-  · refine ⟨r₂, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · simpa [block10] using hr₂ 0 (by decide)
-    · simpa [block10] using hr₂ 1 (by decide)
-    · simpa [block10] using hr₂ 2 (by decide)
-    · simpa [block10] using hr₂ 3 (by decide)
-    · simpa [block10] using hr₂ 4 (by decide)
-    · simpa [block10] using hr₂ 5 (by decide)
-    · simpa [block10] using hr₂ 6 (by decide)
-
 end CollatzAnalytic.CircularTwoBalancedStructure
-
-#print axioms CollatzAnalytic.CircularTwoBalancedStructure.primitive_cycle_odd_count_le
-#print axioms CollatzAnalytic.CircularTwoBalancedStructure.primitive_strict_spread_four_forces_global_delta_le_two
-#print axioms CollatzAnalytic.CircularTwoBalancedStructure.no_cycle_in_110_1110_subshift
-#print axioms CollatzAnalytic.CircularTwoBalancedStructure.strict_spread_four_parses_three_letter
-#print axioms CollatzAnalytic.CircularTwoBalancedStructure.delta_le_two_forbids_1110111_and_0101010
-#print axioms CollatzAnalytic.CircularTwoBalancedStructure.delta_le_two_forbids_double1110_and_triple10

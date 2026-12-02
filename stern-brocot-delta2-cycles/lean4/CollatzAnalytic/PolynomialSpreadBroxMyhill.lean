@@ -2,7 +2,6 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.Complex.ExponentialBounds
 import CollatzAnalytic.MyhillPythagoreanSpread
 
@@ -31,7 +30,6 @@ private lemma spanWeight_le (w : ℕ → Bool) (k r : ℕ) : spanWeight w k r �
 for **every** `x_min ≥ 1` and every Collatz trajectory bounded in `[x_min, 4 * x_min]`,
 any window length `k` with `2 * k ≤ 3 * x_min` satisfies `spanWeight w k r₁ ≤ spanWeight w k r₂ + 2`
 (`Δ_k(w) ≤ 2` globally). -/
--- [Manuscript: Section 2, Proposition 2.2(1) (prop:spread-four-clamp)]
 theorem narrow_spread_four_forces_myhill_dissonance_le_two (w : ℕ → Bool) (x : ℕ → ℕ)
     (x_min x_max k r₁ r₂ : ℕ) (hx_pos : 1 ≤ x_min) (hx_spread : x_max ≤ 4 * x_min)
     (hk : 2 * k ≤ 3 * x_min)
@@ -90,5 +88,3 @@ theorem narrow_spread_four_forces_myhill_dissonance_le_two (w : ℕ → Bool) (x
   linarith
 
 end CollatzAnalytic.PolynomialSpreadBroxMyhill
-
-#print axioms CollatzAnalytic.PolynomialSpreadBroxMyhill.narrow_spread_four_forces_myhill_dissonance_le_two

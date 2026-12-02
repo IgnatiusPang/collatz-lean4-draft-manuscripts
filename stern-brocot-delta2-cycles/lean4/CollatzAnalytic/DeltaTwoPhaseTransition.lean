@@ -39,7 +39,6 @@ namespace CollatzAnalytic.DeltaTwoPhaseTransition
 
 open CollatzLean
 open CollatzAnalytic.NoChristoffelCycles
-open CollatzAnalytic.TwoSwapCutRotation
 open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.StammeringSubwordCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
@@ -60,7 +59,6 @@ block-boundary floor `F ≥ 1` (`(F - 1) * D_U + d_U < 2^a * 3^b`), and counts `
 `shortcutWordDrift (U^{n₀} ++ V^{n₁}) < F * (2^S - 3^A)`, then **every** asynchronous word
 `w = asyncBlocksWord U V s` with `(s.count false, s.count true) = (n₀, n₁)` fails
 `cycleDen w ∣ shortcutWordDrift w` and admits no `S`-periodic `IsCollatzStep` trajectory. -/
--- [Manuscript: Section 4, Theorem 4.1(4) (thm:async-floor)]
 theorem async_sorted_below_floor_all_selectors_no_integer_cycle
     (U V : List Bool) (a b F n₀ n₁ : ℕ)
     (hU_len : 1 ≤ U.length) (hV_len : 1 ≤ V.length)
@@ -130,7 +128,6 @@ if in addition to the sorted sub-floor hypothesis at `(n₀, n₁)` we have
 `U` blocks preserves both `3^A' < 2^S'` and `drift (U^{n₀'} ++ V^{n₁}) < F * (2^S' - 3^A')` for
 **every** `n₀' ≥ n₀`, ruling out all `binom(n₀' + n₁, n₁)` asynchronous words along the entire
 infinite ray `n₀' ≥ n₀`. -/
--- [Manuscript: Section 4, Theorem 4.1(4) (thm:async-floor)]
 theorem async_sorted_below_floor_infinite_ray_no_integer_cycle
     (U V : List Bool) (a b F n₀ n₁ : ℕ)
     (hU_len : 1 ≤ U.length) (hV_len : 1 ≤ V.length)
@@ -234,7 +231,6 @@ private theorem c27_c19_sorted_149_lt :
 /-- **Unconditional `(65, 41)` Closure on `{c27List, c19List}^*`:**
 every selector word in `{c27List, c19List}^*` with `S = 65, A = 41` fails `D ∣ drift` and admits
 no `65`-periodic Collatz trajectory. -/
--- [Manuscript: Section 4, CF-Tower (65,41) Closure]
 theorem c27_c19_65_41_all_selectors_no_integer_cycle :
     ∀ s : List Bool,
       (asyncBlocksWord c27List c19List s).length = 65 →
@@ -283,7 +279,6 @@ theorem c27_c19_65_41_all_selectors_no_integer_cycle :
 /-- **Unconditional `(149, 94)` Closure on `{c27List, c19List}^*`:**
 every selector word in `{c27List, c19List}^*` with `S = 149, A = 94` fails `D ∣ drift` and admits
 no `149`-periodic Collatz trajectory. -/
--- [Manuscript: Section 4, CF-Tower (149,94) Closure]
 theorem c27_c19_149_94_all_selectors_no_integer_cycle :
     ∀ s : List Bool,
       (asyncBlocksWord c27List c19List s).length = 149 →
@@ -351,7 +346,6 @@ private theorem c485_3_c84_sorted_fast_lt :
 2. On `{c485List, c84List}^*`, starting at the coprime witness `(1539, 971)` (`n₀ = 3, n₁ = 1`),
    all selectors along the entire infinite ray `(n₀, 1)` (`n₀ ≥ 3`) fail `D ∣ drift` and admit no
    periodic trajectory. -/
--- [Manuscript: Section 4, Infinite Ray Closures (thm:async-floor)]
 theorem cf_tower_infinite_rays_no_integer_cycle :
     (∀ n₀ n₁ : ℕ,
       ((1 ≤ n₀ ∧ n₁ = 2) ∨ (2 ≤ n₀ ∧ n₁ = 5) ∨ (6 ≤ n₀ ∧ n₁ = 17)) →
@@ -551,7 +545,6 @@ private theorem c485_c84_slope_specs :
 /-- **Exact `17/27` CF-Tower Slope-Cone Exclusion:**
 neither `{c27List, c19List}^*` nor `{c485List, c84List}^*` can parse any cyclic shift of any word
 `w` with `27 * shortcutOnes w < 17 * w.length`. -/
--- [Manuscript: Section 5, Theorem 5.1(1) (thm:async-barriers)]
 theorem no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27 (w : List Bool)
     (hsub : 27 * shortcutOnes w < 17 * w.length) :
     (∀ r : ℕ, ∀ s' : List Bool, rotateWordLeft r w ≠ asyncBlocksWord c27List c19List s') ∧
@@ -601,7 +594,6 @@ theorem cf_tower_critical_floor_summary :
    with `3^A < 2^S` satisfies `2^92 ≤ x_j`.
 4. **Slope-Cone Separation (`< 17/27`):** Every word with `27 * shortcutOnes w < 17 * w.length` is disjoint
    under all cyclic rotations from `{c27List, c19List}^*` and `{c485List, c84List}^*`. -/
--- [Manuscript: Section 5, Overview Table (tab:regime-overview)]
 theorem delta_two_phase_transition_dichotomy :
     (∀ (A S : ℕ), 1 ≤ A → A ≤ S → ¬ (A / Nat.gcd A S = 1 ∧ S / Nat.gcd A S = 2) →
       ∀ x : ℕ → ℕ, (∀ k, 1 ≤ x k) → (∀ k, x (k + S) = x k) →
@@ -645,38 +637,4 @@ theorem delta_two_phase_transition_dichotomy :
       fun s hS hA => (c27_c19_485_306_all_selectors_no_integer_cycle s hS hA).1,
       cf_tower_critical_floor_summary.2.2⟩
 
-/-! ## 5. Non-Vacuity (`> 2^27`) & Mandatory Five-Foil Discrimination -/
-
-/-- Non-vacuity (`> 2^27` on `(c27List ++ c19List ++ c19List)` at `(65, 41)` and `[false, true]` at
-`(46, 29)`) and all 5 mandatory foils (`3n-1`, `ℤ[1/6]`, `5n+1`, pointwise `> 2^27`, `3n+13`). -/
-example :
-    (let w := asyncBlocksWord c27List c19List [false, true, true];
-      w.length = 65 ∧ shortcutOnes w = 41 ∧ Nat.Coprime 65 41 ∧ 2 ^ 27 < cycleDen w ∧
-      ¬ (cycleDen w ∣ shortcutWordDrift w)) ∧
-    (2 ^ 3 < 3 ^ 2) ∧
-    (¬ ((2 : ℤ) ^ 28 - 9) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 9) ∧
-    (2 ^ 5 < 5 ^ 3 ∧ (2 : ℤ) ^ 10 - 5 ^ 3 = 899) ∧
-    (13 ∣ 13 * 5) := by
-  have h1 := c27_c19_65_41_all_selectors_no_integer_cycle [false, true, true]
-  have hs := c27_c19_list_specs
-  have hw_len : (asyncBlocksWord c27List c19List [false, true, true]).length = 65 := by
-    rw [asyncBlocksWord_length, hs.1, hs.2.2.1]; decide
-  have hw_ones : shortcutOnes (asyncBlocksWord c27List c19List [false, true, true]) = 41 := by
-    rw [asyncBlocksWord_shortcutOnes, hs.2.1, hs.2.2.2.1]; decide
-  have hD : 2 ^ 27 < cycleDen (asyncBlocksWord c27List c19List [false, true, true]) := by
-    unfold cycleDen; rw [hw_len, hw_ones]
-    set_option exponentiation.threshold 256 in decide
-  exact ⟨⟨hw_len, hw_ones, by decide, hD, (h1 hw_len hw_ones).1⟩,
-    by decide, ⟨by norm_num, by norm_num⟩, by decide, by decide⟩
-
 end CollatzAnalytic.DeltaTwoPhaseTransition
-
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.async_sorted_below_floor_infinite_ray_no_integer_cycle
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_65_41_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.c27_c19_149_94_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.cf_tower_infinite_rays_no_integer_cycle
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.asyncBlocksWord_slope_lower_bound
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.no_cf_parsing_of_subcritical_slope
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27
-#print axioms CollatzAnalytic.DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy

@@ -1,13 +1,13 @@
-"""Generate 300 DPI publication figures for the Delta(w) = 2 Phase-Transition Manuscript.
+"""Generate 300 DPI diagnostic figures for the Delta(w) = 2 Phase-Transition Suite.
 
 Follows publication typography and Matplotlib mathtext standards:
 - 300 DPI (`savefig.dpi = 300`, `bbox_inches = 'tight'`)
-- Colorblind-safe Okabe-Ito palette
+- Colourblind-safe Okabe-Ito palette
 - Strict Matplotlib mathtext compliance (`\\leq`, `\\geq`, raw strings `r"..."`)
 
 Outputs:
-1. `../manuscript/figures/fig1_delta2_phase_diagram.png`
-2. `../manuscript/figures/fig2_same_sa_split_and_multiplier_scaling.png`
+1. `./figures/fig1_delta2_phase_diagram.png`
+2. `./figures/fig2_same_sa_split_and_multiplier_scaling.png`
 """
 import math
 import pathlib
@@ -97,7 +97,7 @@ def make_figure_1(fig_dir: pathlib.Path) -> pathlib.Path:
     ax1.axvspan(s_27, inv_log2_3, color=C_GREEN, alpha=0.17,
                 label=r"CF-tower cone $[17/27,\, 1/\log_2 3)$")
     ax1.axvspan(23.0 / 37.0, s_27, color=C_VERMILION, alpha=0.14,
-                label=r"Unrenormalizable gap $[23/37,\, 17/27)$")
+                label=r"Unrenormalisable gap $[23/37,\, 17/27)$")
     ax1.axvspan(inv_log2_3, s_max, color=C_GRAY, alpha=0.13,
                 label=r"Supercritical $3^A > 2^S$ ($D < 0$)")
 
@@ -122,8 +122,8 @@ def make_figure_1(fig_dir: pathlib.Path) -> pathlib.Path:
              r"Async. $\{c_{27},c_{19}\}^*$: floor $\geq 6.67\times 10^6$; $\{c_{485},c_{84}\}^*$: floor $\geq 2^{92}$",
              fontsize=8.1, color="#005A40")
 
-    # Track y=1.15: Asynchronous {11010, 110}^* Evaders (B-67 & B-68)
-    slope_fam = [(49 + 22 * k) / (78 + 35 * k) for k in range(5)]
+    # Track y=1.15: Asynchronous {11010, 110}^* Evaders
+    slope_fam = list(map(lambda k: (49 + 22 * k) / (78 + 35 * k), range(5)))
     ax1.scatter([23.0 / 37.0], [1.18], color=C_ORANGE, s=68, marker="^", zorder=5)
     ax1.plot(slope_fam, [1.18] * len(slope_fam), color=C_VERMILION, marker="^",
              markersize=6, linewidth=1.5, zorder=5)
@@ -167,18 +167,32 @@ def make_figure_1(fig_dir: pathlib.Path) -> pathlib.Path:
     ax2.axhline(71.0, color=C_VERMILION, linestyle="--", linewidth=1.4,
                 label=r"Computational verification limit ($2^{71}$)")
 
-    det_offsets = [10, 32, 12]
-    for bar, off in zip(bars1, det_offsets):
-        ax2.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + off,
-                 f"{bar.get_height():.1f}",
-                 ha="center", va="bottom", fontsize=8.0, color="#1B4F72", fontweight="bold")
+    det_offsets = (10, 32, 12)
+    tuple(
+        map(
+            lambda pair: ax2.text(
+                pair[0].get_x() + pair[0].get_width() / 2,
+                pair[0].get_height() + pair[1],
+                f"{pair[0].get_height():.1f}",
+                ha="center", va="bottom", fontsize=8.0, color="#1B4F72", fontweight="bold",
+            ),
+            zip(bars1, det_offsets),
+        )
+    )
 
-    floor_labels = [r"$\geq 5$", r"$\geq 6.67\times 10^6$", r"$\geq 2^{92}$"]
-    floor_offsets = [10, 8, 12]
-    for bar, val, off in zip(bars2, floor_labels, floor_offsets):
-        ax2.text(bar.get_x() + bar.get_width() / 2 + (0.08 if "6.67" in val else 0.0),
-                 bar.get_height() + off, val,
-                 ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#005A40")
+    floor_labels = (r"$\geq 5$", r"$\geq 6.67\times 10^6$", r"$\geq 2^{92}$")
+    floor_offsets = (10, 8, 12)
+    tuple(
+        map(
+            lambda triple: ax2.text(
+                triple[0].get_x() + triple[0].get_width() / 2 + (0.08 if "6.67" in triple[1] else 0.0),
+                triple[0].get_height() + triple[2],
+                triple[1],
+                ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#005A40",
+            ),
+            zip(bars2, floor_labels, floor_offsets),
+        )
+    )
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(levels)
@@ -202,20 +216,23 @@ def make_figure_2(fig_dir: pathlib.Path) -> pathlib.Path:
     # --- Panel A: Same-(S, A) Phase Split at (65, 41), (149, 94), and (485, 306) ---
     c27 = christoffel_word(27, 17)
     c19 = christoffel_word(19, 12)
-    cases = [
+    cases = (
         (r"$(65, 41)$", 1, 2, swap_first_01_to_10(christoffel_word(17, 10))),
         (r"$(149, 94)$", 2, 5, swap_first_01_to_10(christoffel_word(39, 23))),
         (r"$(485, 306)$", 6, 17, swap_first_01_to_10(christoffel_word(127, 75))),
-    ]
-    labels = [c[0] for c in cases]
-    c27_max_ratios = []
-    u5_qu_ratios = []
-    for _, n0, n1, sel_ev in cases:
+    )
+    labels = list(map(lambda c: c[0], cases))
+
+    def eval_split_case(item: tuple) -> tuple[float, float]:
+        _, n0, n1, sel_ev = item
         w_s = c27 * n0 + c19 * n1
         a_s, dr_s = fast_ones_drift(w_s)
         D_s = (1 << len(w_s)) - (3 ** a_s)
-        c27_max_ratios.append(dr_s / D_s)
-        u5_qu_ratios.append(min_qu_over_d(sel_ev))
+        return (dr_s / D_s, min_qu_over_d(sel_ev))
+
+    split_vals = tuple(map(eval_split_case, cases))
+    c27_max_ratios = list(map(lambda v: v[0], split_vals))
+    u5_qu_ratios = list(map(lambda v: v[1], split_vals))
 
     x = np.arange(len(labels))
     w = 0.34
@@ -234,52 +251,64 @@ def make_figure_2(fig_dir: pathlib.Path) -> pathlib.Path:
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
     ax1.set_xlabel(r"Identical coprime cycle signature $(S, A)$")
-    ax1.set_ylabel(r"Normalized cycle ratio / multiplier ($\log_{10}$ scale)")
+    ax1.set_ylabel(r"Normalised cycle ratio / multiplier ($\log_{10}$ scale)")
     ax1.set_title(r"(A) Same-$(S,A)$ Phase Split: $\{c_{27},c_{19}\}^*$ vs. $\{11010,110\}^*$")
 
-    for bar in b_c27:
-        h = bar.get_height()
-        lbl = f"{h:.0f}" if h < 1e4 else f"{h/1e5:.2f}e5"
-        ax1.text(bar.get_x() + bar.get_width() / 2, h * 1.28, lbl,
-                 ha="center", va="bottom", fontsize=7.9, color="#005A40", fontweight="bold")
-    for bar in b_u5:
-        h = bar.get_height()
-        lbl = f"{h:.1f}" if h < 1e3 else f"{h/1e3:.1f}e3"
-        ax1.text(bar.get_x() + bar.get_width() / 2, h * 1.28, lbl,
-                 ha="center", va="bottom", fontsize=7.9, color="#6C3483", fontweight="bold")
+    tuple(
+        map(
+            lambda bar: ax1.text(
+                bar.get_x() + bar.get_width() / 2,
+                bar.get_height() * 1.28,
+                f"{bar.get_height():.0f}" if bar.get_height() < 1e4 else f"{bar.get_height()/1e5:.2f}e5",
+                ha="center", va="bottom", fontsize=7.9, color="#005A40", fontweight="bold",
+            ),
+            b_c27,
+        )
+    )
+    tuple(
+        map(
+            lambda bar: ax1.text(
+                bar.get_x() + bar.get_width() / 2,
+                bar.get_height() * 1.28,
+                f"{bar.get_height():.1f}" if bar.get_height() < 1e3 else f"{bar.get_height()/1e3:.1f}e3",
+                ha="center", va="bottom", fontsize=7.9, color="#6C3483", fontweight="bold",
+            ),
+            b_u5,
+        )
+    )
 
     ax1.legend(loc="upper left", framealpha=0.94, fontsize=7.8)
     ax1.grid(True, which="both", axis="y", linestyle=":", alpha=0.35)
 
     # --- Panel B: Monotonic Escalation Along Best Lower Selector Convergents ---
-    # Selector convergents n1/N -> ln(32/27)/ln(4/3) from below:
-    conv_selectors = [
-        (r"$w_{\mathrm{Evader37}}$", (0, 1, 0, 1, 1, 0, 0, 1, 1)),                 # S=37, A=23
-        (r"$w_{\mathrm{HighQ65}}$", swap_first_01_to_10(christoffel_word(17, 10))), # S=65, A=41
-        (r"$w_{\mathrm{HighQ149}}$", swap_first_01_to_10(christoffel_word(39, 23))),# S=149, A=94
-        (r"$(233,147)$", swap_first_01_to_10(christoffel_word(61, 36))),            # S=233, A=147
-        (r"$(317,200)$", swap_first_01_to_10(christoffel_word(83, 49))),            # S=317, A=200
-        (r"$(401,253)$", swap_first_01_to_10(christoffel_word(105, 62))),           # S=401, A=253
-        (r"$(485,306)$", swap_first_01_to_10(christoffel_word(127, 75))),           # S=485, A=306
-    ]
-    pts_S = []
-    pts_qu = []
-    pts_lbl = []
-    for lbl, sel in conv_selectors:
+    conv_selectors = (
+        (r"$w_{\mathrm{Evader37}}$", (0, 1, 0, 1, 1, 0, 0, 1, 1)),
+        (r"$w_{\mathrm{HighQ65}}$", swap_first_01_to_10(christoffel_word(17, 10))),
+        (r"$w_{\mathrm{HighQ149}}$", swap_first_01_to_10(christoffel_word(39, 23))),
+        (r"$(233,147)$", swap_first_01_to_10(christoffel_word(61, 36))),
+        (r"$(317,200)$", swap_first_01_to_10(christoffel_word(83, 49))),
+        (r"$(401,253)$", swap_first_01_to_10(christoffel_word(105, 62))),
+        (r"$(485,306)$", swap_first_01_to_10(christoffel_word(127, 75))),
+    )
+
+    def eval_conv_point(item: tuple[str, tuple[int, ...]]) -> tuple[int, float, str]:
+        lbl, sel = item
         w0 = build_async(U_BLK, V_BLK, sel)
         S0 = len(w0)
         A0, _ = fast_ones_drift(w0)
         assert (1 << S0) > (3 ** A0)
-        pts_S.append(S0)
-        pts_qu.append(min_qu_over_d(sel))
-        pts_lbl.append(lbl)
+        return (S0, min_qu_over_d(sel), lbl)
 
-    # Also plot wSlope78 (sub-17/27 cone witness) as an distinct star marker
+    pts = tuple(map(eval_conv_point, conv_selectors))
+    pts_S = list(map(lambda p: p[0], pts))
+    pts_qu = list(map(lambda p: p[1], pts))
+    pts_lbl = list(map(lambda p: p[2], pts))
+
     s_slope78 = swap_first_01_to_10(christoffel_word(11, 6)) + christoffel_word(9, 5)
     qu_78 = min_qu_over_d(s_slope78)
 
     ax2.plot(pts_S, pts_qu, color=C_VERMILION, marker="o", markersize=6.2, linewidth=1.9,
-             label=r"1-swap convergents $n_1 / N \nearrow \ln(32/27)/\ln(4/3)$")
+             label=r"1-swap convergents $n_1 / N \nearrow \log(32/27)/\log(4/3)$")
     ax2.scatter([78], [qu_78], color=C_BLUE, marker="*", s=120, zorder=6,
                 label=rf"Sub-$17/27$ witness $w_{{\mathrm{{Slope78}}}}$ ($Q_U/D = {qu_78:.2f}$)")
     ax2.axhline(1.0, color=C_GRAY, linestyle="--", linewidth=1.2,
@@ -292,12 +321,18 @@ def make_figure_2(fig_dir: pathlib.Path) -> pathlib.Path:
         317: (12, 0.65),
         485: (-115, 0.85),
     }
-    for sx, qy, lb in zip(pts_S, pts_qu, pts_lbl):
-        if sx in annot_cfg:
-            dx, mult = annot_cfg[sx]
-            val_str = f"{qy:.1f}" if qy < 1000 else f"{qy:.0f}"
-            ax2.annotate(f"{lb}\n({val_str})", xy=(sx, qy), xytext=(sx + dx, qy * mult),
-                         fontsize=7.8, arrowprops={"arrowstyle": "->", "lw": 0.75, "color": C_GRAY})
+    tuple(
+        map(
+            lambda pt: ax2.annotate(
+                f"{pt[2]}\n({pt[1]:.1f})" if pt[1] < 1000 else f"{pt[2]}\n({pt[1]:.0f})",
+                xy=(pt[0], pt[1]),
+                xytext=(pt[0] + annot_cfg[pt[0]][0], pt[1] * annot_cfg[pt[0]][1]),
+                fontsize=7.8,
+                arrowprops={"arrowstyle": "->", "lw": 0.75, "color": C_GRAY},
+            ),
+            filter(lambda pt: pt[0] in annot_cfg, pts),
+        )
+    )
 
     ax2.set_yscale("log")
     ax2.set_xlim(15, 545)
@@ -316,7 +351,7 @@ def make_figure_2(fig_dir: pathlib.Path) -> pathlib.Path:
 
 
 def main() -> None:
-    fig_dir = pathlib.Path(__file__).resolve().parent.parent / "manuscript" / "figures"
+    fig_dir = pathlib.Path(__file__).resolve().parent / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
     f1 = make_figure_1(fig_dir)
     f2 = make_figure_2(fig_dir)

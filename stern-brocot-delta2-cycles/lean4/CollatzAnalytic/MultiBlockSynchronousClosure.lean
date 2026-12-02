@@ -33,7 +33,6 @@ and ones-count `Q ≥ 1` (`3^Q < 2^P`) whenever the block drifts decompose as
 namespace CollatzAnalytic.MultiBlockSynchronousClosure
 
 open CollatzLean
-open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.LowSelfShiftSwapExclusion
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AffineSternBrocotCocycle
@@ -51,14 +50,12 @@ def rotateListLeft {α : Type*} : ℕ → List α → List α
   | r + 1, s => rotateListLeft r (rotateListLeft1 s)
 
 /-- Concatenation of `k`-ary block alphabet `B : Fin k → List Bool` along selector `s : List (Fin k)`. -/
--- [Manuscript: Section 3, Eq. (k-ary-word) (sec:sync)]
 def kBlocksWord {k : ℕ} (B : Fin k → List Bool) : List (Fin k) → List Bool
   | [] => []
   | i :: is => B i ++ kBlocksWord B is
 
 /-- Weighted `k`-ary selector polynomial
 `∑_{j} m(s[j]) * 2^(P * j) * 3^(Q * (N - 1 - j))`. -/
--- [Manuscript: Section 3, Eq. (weighted-sel-poly) (sec:sync)]
 def weightedSelPoly {k : ℕ} (P Q : ℕ) (m : Fin k → ℕ) : List (Fin k) → ℕ
   | [] => 0
   | i :: is => m i * 3 ^ (Q * is.length) + 2 ^ P * weightedSelPoly P Q m is
@@ -109,51 +106,11 @@ private theorem rotateListLeft_mem_iff {α : Type*} (r : ℕ) (x : α) (s : List
   | zero => rfl
   | succ r ih => simp [rotateListLeft, ih, rotateListLeft1_mem_iff]
 
-private theorem rotateWordLeft_len_append (u v : List Bool) :
-    rotateWordLeft u.length (u ++ v) = v ++ u := by
-  induction u generalizing v with
-  | nil => simp [rotateWordLeft]
-  | cons x xs ih =>
-    simp only [List.length_cons, rotateWordLeft, rotateWordLeft1, List.cons_append, List.append_assoc]
-    simpa [List.append_assoc] using ih (v ++ [x])
-
-private theorem rotateWordLeft_add (m n : ℕ) (w : List Bool) :
-    rotateWordLeft (m + n) w = rotateWordLeft n (rotateWordLeft m w) := by
-  induction m generalizing w with
-  | zero => simp [rotateWordLeft]
-  | succ m ih =>
-    rw [show m + 1 + n = m + n + 1 by omega]
-    simp only [rotateWordLeft]
-    exact ih (rotateWordLeft1 w)
-
-theorem rotateWordLeft_P_kBlocksWord {k : ℕ} (P : ℕ) (B : Fin k → List Bool)
-    (hB : ∀ i, (B i).length = P) (s : List (Fin k)) :
-    rotateWordLeft P (kBlocksWord B s) = kBlocksWord B (rotateListLeft1 s) := by
-  cases s with
-  | nil =>
-    have hnil : ∀ r : ℕ, rotateWordLeft r [] = [] := by
-      intro r; induction r with | zero => rfl | succ r ih => simp [rotateWordLeft, rotateWordLeft1, ih]
-    simp [kBlocksWord, rotateListLeft1, hnil]
-  | cons i is =>
-    simp only [kBlocksWord, rotateListLeft1]
-    rw [← hB i, rotateWordLeft_len_append, kBlocksWord_append]
-    simp [kBlocksWord]
-
-private theorem rotateWordLeft_mul_P_kBlocksWord {k : ℕ} (P : ℕ) (B : Fin k → List Bool)
-    (hB : ∀ i, (B i).length = P) (r : ℕ) (s : List (Fin k)) :
-    rotateWordLeft (r * P) (kBlocksWord B s) = kBlocksWord B (rotateListLeft r s) := by
-  induction r generalizing s with
-  | zero => simp [rotateWordLeft, rotateListLeft]
-  | succ r ih =>
-    rw [Nat.succ_mul, Nat.add_comm (r * P) P, rotateWordLeft_add P (r * P),
-      rotateWordLeft_P_kBlocksWord P B hB, ih, rotateListLeft]
-
 /-! ## 2. Exact `shortcutWordDrift` Decomposition & Weighted Shift Identity -/
 
 /-- **Exact `k`-Ary Drift Decomposition:**
 if every block `B i` has length `P`, weight `Q`, and drift `d₀ + 2^a * 3^b * m i`, then
 `shortcutWordDrift (kBlocksWord B s) = d₀ * geomPQ P Q s.length + 2^a * 3^b * weightedSelPoly P Q m s`. -/
--- [Manuscript: Section 3, Theorem 3.2(1) (thm:kary-sync)]
 theorem shortcutWordDrift_kBlocksWord_eq {k : ℕ} (P Q d₀ a b : ℕ)
     (B : Fin k → List Bool) (m : Fin k → ℕ)
     (h_len : ∀ i, (B i).length = P)
@@ -188,7 +145,6 @@ private theorem weightedSelPoly_append_single {k : ℕ} (P Q : ℕ) (m : Fin k �
 
 /-- **Weighted Selector Shift Identity:** rotating `i :: tail` by one block relates
 `W_m(R₁(i :: tail)) - W_m(i :: tail)` directly to `m i * geomPQ P Q (tail.length + 1) - W_m(i :: tail)`. -/
--- [Manuscript: Section 3, Theorem 3.2(1) (thm:kary-sync)]
 theorem weightedSelPoly_shift_identity {k : ℕ} (P Q : ℕ) (m : Fin k → ℕ)
     (i : Fin k) (tail : List (Fin k)) :
     (2 : ℤ) ^ P * ((weightedSelPoly P Q m (rotateListLeft1 (i :: tail)) : ℤ) -
@@ -534,7 +490,6 @@ given `B : Fin k → List Bool` with shared block length `P ≥ 1`, ones-count `
 and drift decomposition `C(B i) = d₀ + 2^a * 3^b * m i` (`0 ≤ m i ≤ M ≤ 2^P - 3^Q`),
 for **every** `m`-non-constant selector `s : List (Fin k)`, the Collatz denominator does not divide
 the Horner drift of `kBlocksWord B s`. -/
--- [Manuscript: Section 3, Theorem 3.2(1) (thm:kary-sync)]
 theorem multi_block_synchronous_nonconst_no_integer_cycle
     {k : ℕ} (P Q d₀ a b M : ℕ) (hP : 1 ≤ P) (hQ : 1 ≤ Q) (hlt : 3 ^ Q < 2 ^ P)
     (B : Fin k → List Bool) (m : Fin k → ℕ)
@@ -662,7 +617,6 @@ theorem multi_block_synchronous_nonconst_no_integer_cycle
 
 /-- **All-Selector `k`-Ary Synchronous Subshift Closure (`k^N` words):**
 adding `∀ i : Fin k, (2^P - 3^Q) ∤ C(B i)` closes **every** nonempty `s : List (Fin k)` (`s ≠ []`). -/
--- [Manuscript: Section 3, Theorem 3.2(2) (thm:kary-sync)]
 theorem multi_block_synchronous_all_selectors_no_integer_cycle
     {k : ℕ} (P Q d₀ a b M : ℕ) (hP : 1 ≤ P) (hQ : 1 ≤ Q) (hlt : 3 ^ Q < 2 ^ P)
     (B : Fin k → List Bool) (m : Fin k → ℕ)
@@ -729,7 +683,6 @@ def ternaryFiveThreeWeights : Fin 3 → ℕ
 
 /-- **Ternary `(5, 3)` Positive-Entropy Closure (`3^N` words):**
 every nonempty word over `{11010, 10110, 11001}` (`M = 4 ≤ 5 = 2^5 - 3^3`) fails integer-cycle divisibility. -/
--- [Manuscript: Section 3, Corollary 3.3(1) (cor:high-entropy)]
 theorem ternary_five_three_subshift_no_integer_cycle :
     Function.Injective ternaryFiveThreeBlocks ∧
     (∀ s : List (Fin 3), s ≠ [] →
@@ -788,7 +741,6 @@ def sevenFourWeights : Fin 13 → ℕ
    with `2 ^ 7 < 13 ^ 2` so topological entropy strictly exceeds `1/2` bit per symbol.
 2. Every nonempty word over `sevenFourBlocks` (`13^N` sequences per block count `N`) fails
    integer-cycle divisibility. -/
--- [Manuscript: Section 3, Corollary 3.3(2) (cor:high-entropy)]
 theorem high_entropy_seven_four_subshift_no_integer_cycle :
     Function.Injective sevenFourBlocks ∧
     2 ^ 7 < 13 ^ 2 ∧
@@ -968,7 +920,6 @@ For **every** odd multiplier `b ≥ 1`, any adjacent-swap block pair
 and **every** non-constant selector `s : List Bool` (`true ∈ s ∧ false ∈ s`):
 1. `((2 : ℤ)^|w| - (b : ℤ)^|w|₁)` never divides `C_{2,b}(w)` on `w = genBlocksWord B₀ B₁ s`;
 2. `w` admits no `|w|`-periodic `IsGenAffineStep 2 b 1` integer trajectory. -/
--- [Manuscript: Section 6, Theorem 6.10 (thm:gen-2b-swap-sync)]
 theorem gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle
     (b : ℕ) (hb_odd : Odd b) (hb1 : 1 ≤ b) (u v : List Bool)
     (B₀ B₁ : List Bool)
@@ -1051,13 +1002,3 @@ theorem gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle
   exact hnd ⟨x 0, hcyc.symm⟩
 
 end CollatzAnalytic.MultiBlockSynchronousClosure
-
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.kBlocksWord
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.weightedSelPoly
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.shortcutWordDrift_kBlocksWord_eq
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.weightedSelPoly_shift_identity
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_nonconst_no_integer_cycle
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.multi_block_synchronous_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.ternary_five_three_subshift_no_integer_cycle
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.high_entropy_seven_four_subshift_no_integer_cycle
-#print axioms CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle

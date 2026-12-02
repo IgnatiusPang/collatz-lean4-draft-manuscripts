@@ -367,16 +367,6 @@ theorem collatz_block_eq_christoffelC
   rw [h_card_S] at hS_inst
   exact hS_inst
 
-theorem collatz_period_fixed_point_eq_christoffelC
-    {A S c : ℕ} (hA : 1 ≤ A) (hAS : A ≤ S) (hc : c < S)
-    (x : ℕ → ℕ)
-    (h_step : ∀ k < S, IsCollatzStep (decide (isMechOne A S c k)) (x k) (x (k + 1)))
-    (h_per : x S = x 0) :
-    3 ^ A * x 0 + christoffelC A S c = 2 ^ S * x 0 := by
-  have h := collatz_block_eq_christoffelC hA hAS hc x h_step
-  rw [h_per] at h
-  exact h.symm
-
 /-- **Master Theorem 1 (Primitive Christoffel Cycles):**
 For any coprime `1 ≤ A ≤ S` with `(A, S) ≠ (1, 2)`, no positive-integer `S`-periodic
 Collatz trajectory follows `isMechOne A S 0`. -/
@@ -435,7 +425,6 @@ theorem no_nontrivial_primitive_christoffel_cycle
 /-- **Master Theorem 2 (All Balanced / Christoffel-Power Cycles for Arbitrary `1 ≤ A ≤ S`):**
 Non-primitive balanced cycles (`d = Nat.gcd A S ≥ 1`) collapse to primitive period `S' = S / d`
 by monotonicity and determinism, contradicting `no_nontrivial_primitive_christoffel_cycle`. -/
--- [Manuscript: Section 2, Proposition 2.1 (prop:christoffel)]
 theorem no_nontrivial_balanced_cycle
     (A S : ℕ) (hA : 1 ≤ A) (hAS : A ≤ S)
     (h_nontriv : ¬ (A / Nat.gcd A S = 1 ∧ S / Nat.gcd A S = 2))
@@ -510,67 +499,5 @@ theorem no_nontrivial_balanced_cycle
       exact isCollatzStep_det hs1 hs2
   exact no_nontrivial_primitive_christoffel_cycle A' S' hA'_pos hAS' h_cop' h_nontriv
     x hx_pos h_per' h_step
-
-/-!
-## 5. Exact Bridge to Root Mathlib-Free `CollatzLean.ChristoffelCycles`
--/
-
-/-- Expresses `CollatzLean.christoffelTailSum` directly as a `Finset.range` sum. -/
-theorem christoffelTailSum_eq_finset_sum (A S c r : ℕ) :
-    CollatzLean.christoffelTailSum A S c r =
-      ∑ j ∈ Finset.range r, 3 ^ j * 2 ^ (((A - 1 - j) * S + c) / A) := by
-  induction r with
-  | zero => simp [CollatzLean.christoffelTailSum]
-  | succ r ih =>
-    simp only [CollatzLean.christoffelTailSum, Finset.sum_range_succ, ih]
-    rw [add_comm]
-
-/-- Exact equality between the Mathlib4 `Finset.range` numerator `christoffelC A S c` and the root
-Mathlib-free `CollatzLean.shortcutWordDrift (CollatzLean.mechanicalWord A S (S - 1 - c))`. -/
-theorem christoffelC_eq_shortcutWordDrift {A S c : ℕ}
-    (hA : 1 ≤ A) (hAS : A < S) (hc : c < S) :
-    christoffelC A S c =
-      CollatzLean.shortcutWordDrift (CollatzLean.mechanicalWord A S (S - 1 - c)) := by
-  have hdrift := (CollatzLean.mechanicalWord_shortcutOnes_and_drift hA hAS hc).2
-  rw [hdrift, christoffelTailSum_eq_finset_sum]
-  unfold christoffelC mechPos
-  rw [← Finset.sum_range_reflect (fun j => 3 ^ j * 2 ^ (((A - 1 - j) * S + c) / A)) A]
-  apply Finset.sum_congr rfl
-  intro j hj
-  have hj_lt : j < A := Finset.mem_range.mp hj
-  have h_sub : A - 1 - (A - 1 - j) = j := by omega
-  rw [h_sub]
-
-/-- Exact equivalence between `isMechOne A S c k` and `CollatzLean.mechanicalBit A S (S - 1 - c) k = true`. -/
-theorem isMechOne_iff_mechanicalBit {A S c k : ℕ}
-    (hA : 1 ≤ A) (hAS : A ≤ S) (hc : c < S) (hk : k < S) :
-    isMechOne A S c k ↔ CollatzLean.mechanicalBit A S (S - 1 - c) k = true := by
-  rw [isMechOne_iff_mod hA hAS hc hk]
-  unfold CollatzLean.mechanicalBit
-  rw [decide_eq_true_iff]
-  have hS0 : 0 < S := by omega
-  set M := k * A + (S - 1 - c) with hM_def
-  have h_dm : M = S * (M / S) + M % S := (Nat.div_add_mod M S).symm
-  have h_rem_lt : M % S < S := Nat.mod_lt M hS0
-  have h_succ_eq : (k + 1) * A + (S - 1 - c) = M + A := by
-    rw [hM_def, Nat.add_mul, Nat.one_mul]; omega
-  rw [h_succ_eq]
-  constructor
-  · intro h_ge
-    have h_div_ge : M / S + 1 ≤ (M + A) / S := by
-      have h_le : (M / S + 1) * S ≤ M + A := by
-        rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm (M / S) S]
-        omega
-      calc M / S + 1 = (M / S + 1) * S / S := (Nat.mul_div_cancel _ hS0).symm
-        _ ≤ (M + A) / S := Nat.div_le_div_right h_le
-    omega
-  · intro h_lt
-    by_contra h_not
-    have h_small : M % S + A < S := by omega
-    have h_eq : M + A = (M % S + A) + (M / S) * S := by
-      calc M + A = S * (M / S) + M % S + A := by rw [← h_dm]
-        _ = (M % S + A) + (M / S) * S := by rw [Nat.mul_comm S (M / S)]; omega
-    rw [h_eq, Nat.add_mul_div_right _ _ hS0, Nat.div_eq_of_lt h_small, zero_add] at h_lt
-    omega
 
 end CollatzAnalytic.NoChristoffelCycles

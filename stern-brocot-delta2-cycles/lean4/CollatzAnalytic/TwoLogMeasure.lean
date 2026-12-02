@@ -104,74 +104,6 @@ theorem twor_spec (n : ℕ) :
 
 theorem lcm_cast_pos (N : ℕ) : (0 : ℝ) < lcmUpTo N := by exact_mod_cast lcmUpTo_pos N
 
-theorem twoq_growth (n : ℕ) :
-    |(twoq n : ℝ)| ≤ ((18 / 5 : ℝ) ^ 6 * 237081600) * (((18 / 5 : ℝ) ^ 6 * 237081600) ^ 2) ^ n := by
-  unfold twoq
-  rw [abs_of_nonneg (by positivity)]
-  have h1 := lcmUpTo_six_mul_le_pow (2 * n + 1)
-  have h2 : (twoQ (2 * n + 1) : ℝ) ≤ (237081600 : ℝ) ^ (2 * n + 1) := by
-    exact_mod_cast twoQ_le (2 * n + 1)
-  push_cast
-  calc (lcmUpTo (6 * (2 * n + 1)) : ℝ) * (twoQ (2 * n + 1) : ℝ)
-      ≤ (18 / 5 : ℝ) ^ (6 * (2 * n + 1)) * (237081600 : ℝ) ^ (2 * n + 1) :=
-        mul_le_mul h1 h2 (by positivity) (by positivity)
-    _ = ((18 / 5 : ℝ) ^ 6 * 237081600) * (((18 / 5 : ℝ) ^ 6 * 237081600) ^ 2) ^ n := by
-        rw [pow_mul, ← mul_pow, ← pow_mul, pow_succ]; ring
-
-/-- Error bound: `D · m · 3000^(-ν) ≤ (11/8) · ρ^ν`, `ρ = 1417176/1953125`. -/
-theorem two_err_bound (ν : ℕ) (x m : ℝ) (hx : |x| ≤ m * (1 / 3000 : ℝ) ^ ν) (hm : m ≤ 11 / 8) :
-    (lcmUpTo (6 * ν) : ℝ) * |x| ≤ 11 / 8 * (1417176 / 1953125 : ℝ) ^ ν := by
-  have h1 := lcmUpTo_six_mul_le_pow ν
-  have hp : (0 : ℝ) ≤ (1 / 3000 : ℝ) ^ ν := by positivity
-  have h2 : |x| ≤ 11 / 8 * (1 / 3000 : ℝ) ^ ν :=
-    le_trans hx (mul_le_mul_of_nonneg_right hm hp)
-  calc (lcmUpTo (6 * ν) : ℝ) * |x|
-      ≤ (18 / 5 : ℝ) ^ (6 * ν) * (11 / 8 * (1 / 3000 : ℝ) ^ ν) :=
-        mul_le_mul h1 h2 (abs_nonneg _) (by positivity)
-    _ = 11 / 8 * (1417176 / 1953125 : ℝ) ^ ν := by
-        rw [pow_mul, show (1417176 / 1953125 : ℝ) = (18 / 5) ^ 6 * (1 / 3000) by norm_num,
-          mul_pow]
-        ring
-
-theorem two_sigma_pow (n : ℕ) :
-    ((1953125 / 1417176 : ℝ) ^ 2) ^ n = ((1417176 / 1953125 : ℝ) ^ (2 * n))⁻¹ := by
-  rw [pow_mul, ← inv_pow]
-  congr 1
-  norm_num
-
-theorem two_decay_form (n : ℕ) (y : ℝ)
-    (hy : y ≤ 11 / 8 * (1417176 / 1953125 : ℝ) ^ (2 * n + 1)) :
-    y ≤ (11 / 8 * (1417176 / 1953125 : ℝ)) / ((1953125 / 1417176 : ℝ) ^ 2) ^ n := by
-  rw [two_sigma_pow, div_inv_eq_mul]
-  calc y ≤ 11 / 8 * (1417176 / 1953125 : ℝ) ^ (2 * n + 1) := hy
-    _ = 11 / 8 * (1417176 / 1953125 : ℝ) * (1417176 / 1953125 : ℝ) ^ (2 * n) := by
-        rw [pow_succ]; ring
-
-theorem twop_decay (n : ℕ) :
-    |(twoq n : ℝ) * log 2 - (twop n : ℝ)|
-      ≤ (11 / 8 * (1417176 / 1953125 : ℝ)) / ((1953125 / 1417176 : ℝ) ^ 2) ^ n := by
-  apply two_decay_form
-  rw [twop_spec, abs_neg, abs_mul, abs_of_pos (lcm_cast_pos _)]
-  apply two_err_bound (2 * n + 1) _ (7 / 8) _ (by norm_num)
-  have h1 := twoJ1_abs_le (2 * n + 1)
-  have h2 := twoJ2_abs_le (2 * n + 1)
-  have h3 := abs_add_le (twoJ1 (2 * n + 1)) (2 * twoJ2 (2 * n + 1))
-  rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at h3
-  linarith
-
-theorem twor_decay (n : ℕ) :
-    |(twoq n : ℝ) * log 3 - (twor n : ℝ)|
-      ≤ (11 / 8 * (1417176 / 1953125 : ℝ)) / ((1953125 / 1417176 : ℝ) ^ 2) ^ n := by
-  apply two_decay_form
-  rw [twor_spec, abs_neg, abs_mul, abs_of_pos (lcm_cast_pos _)]
-  apply two_err_bound (2 * n + 1) _ (11 / 8) _ le_rfl
-  have h1 := twoJ1_abs_le (2 * n + 1)
-  have h2 := twoJ2_abs_le (2 * n + 1)
-  have h3 := abs_add_le (2 * twoJ1 (2 * n + 1)) (3 * twoJ2 (2 * n + 1))
-  rw [abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2),
-    abs_of_pos (by norm_num : (0 : ℝ) < 3)] at h3
-  linarith
-
 /-! ## Nondegeneracy -/
 
 theorem two_small (ν : ℕ) (hν : 1 ≤ ν) : |2 * twoJ1 ν + 3 * twoJ2 ν| ≤ 1 / 100 := by
@@ -276,31 +208,5 @@ theorem two_nondeg (n : ℕ) : twop n * twor (n + 1) ≠ twop (n + 1) * twor n :
   have h5 : 1 / 9000000 * W * (Q * log 3 + 1 / 100)
       = W * (1 / 9000000 * (Q * log 3 + 1 / 100)) := by ring
   linarith
-
-/-! ## The approximants and the theorem -/
-
-/-- Explicit simultaneous approximations of `log 2` and `log 3`. -/
-noncomputable def twoLogApproximants :
-    Approximants ((18 / 5 : ℝ) ^ 6 * 237081600) (11 / 8 * (1417176 / 1953125 : ℝ))
-      (((18 / 5 : ℝ) ^ 6 * 237081600) ^ 2) ((1953125 / 1417176 : ℝ) ^ 2) where
-  q := twoq
-  p := twop
-  r := twor
-  growth := twoq_growth
-  decay2 := twop_decay
-  decay3 := twor_decay
-  nondeg := two_nondeg
-
-/-- **Unconditional scaled Rhin form.** For `A ≥ 11801` and `3^A < 2^S`:
-    `3^A ≤ (2^S - 3^A) * (11801^28 * S^85)`. -/
-theorem scaledRhinForm23_unconditional : ScaledRhinForm23 (11801 ^ 28) 85 := by
-  apply scaledRhinForm_of_approximants twoLogApproximants
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · norm_num
-  · push_cast
-    norm_num
 
 end CollatzAnalytic

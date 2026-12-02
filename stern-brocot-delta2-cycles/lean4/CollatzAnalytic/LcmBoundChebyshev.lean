@@ -3,15 +3,15 @@ import Mathlib.Data.Nat.Choose.Sum
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Tactic
-import CollatzAnalytic.LcmBoundSharp
 import CollatzAnalytic.LcmBase291Cert
 
 /-!
-# Phase 52A: Sharp Chebyshev `lcm(1..n)` Cascade (`2.91 ^ n`)
+# Phase 52A / 69A: Sharp Chebyshev `lcm(1..n)` Cascade (`2.91 ^ n`)
 
-Proves the unconditional bound
-`lcmUpTo n ≤ 11801 ^ 1525 * (291 / 100) ^ n` for all `n : ℕ`,
-via a zero-`ofReduceBool`, zero-Stirling two-gear algebraic Chebyshev factorial-quotient engine:
+Proves the unconditional prefactor-free bound
+`lcmUpTo n ≤ (291 / 100) ^ n` for all `n : ℕ`,
+via a zero-`ofReduceBool`, zero-Stirling Chebyshev factorial-quotient engine (`L = 1260, M₁ = 84 → base 291 / 100`)
+anchored by the pure-`ℕ` base-range certificate `lcmUpTo_le_291_pow_of_le` (`n ≤ 212940`):
 
 1. **Pure `ℕ` 1D Binomial Max-Term & List Factorial Splitters:**
    Bounds arbitrary balanced list factorial quotients
@@ -19,9 +19,8 @@ via a zero-`ofReduceBool`, zero-Stirling two-gear algebraic Chebyshev factorial-
 2. **Parametric Chebyshev `lcmUpTo` Divisibility:**
    Via Legendre's formula (`Nat.factorization_factorial`) and period-`L` floor-sum periodicity,
    any certified divisor configuration satisfies `lcmUpTo n ∣ lcmUpTo (n / M₁) * F(n)`.
-3. **Gear 1 (`L = 42, M₁ = 42` → base `31 / 10`) & Gear 2 (`L = 1260, M₁ = 84` → base `291 / 100`):**
-   Upgrades `LcmBoundSharp`'s `(18 / 5) ^ n` cleanly to `(291 / 100) ^ n` using monotone
-   round-up `T := (n + L - 1) / L`.
+3. **Gear 2 (`L = 1260, M₁ = 84` → base `291 / 100`):**
+   Inducts downward from `n > 212940` using monotone round-up `T := (n + L - 1) / L`.
 -/
 
 namespace CollatzAnalytic
@@ -199,11 +198,6 @@ def listFactProd (Ks : List ℕ) (T : ℕ) : ℕ :=
 
 def listSelfPow (Ks : List ℕ) : ℕ :=
   Ks.foldr (fun k acc => k ^ k * acc) 1
-
-theorem listFactProd_pos (Ks : List ℕ) (T : ℕ) : 0 < listFactProd Ks T := by
-  induction Ks with
-  | nil => simp [listFactProd]
-  | cons k rest ih => exact Nat.mul_pos (Nat.factorial_pos _) ih
 
 theorem listSelfPow_pos (Ks : List ℕ) : 0 < listSelfPow Ks := by
   induction Ks with
@@ -657,109 +651,7 @@ theorem chebyshev_mul_lcm_le {L M1 : ℕ} {pos neg : List ℕ}
   rw [show Ks.length = pos.length by simp [Ks]] at h_quot_le
   exact le_trans h_lcm_dvd (Nat.mul_le_mul_left _ h_quot_le)
 
-/-! ## 3. Gear 1 (`L = 42 → base 31 / 10`) & Gear 2 (`L = 1260 → base 291 / 100`) -/
-
-private lemma chebyshev_42_valid : chebyshevValidB 42 42 [1] [2, 3, 7, 42] = true := by
-  decide
-
-private def R42 : ℕ := 2 ^ 22 * 3 ^ 15 * 7 ^ 7
-
-private theorem listSelfPow_42_eq :
-    listSelfPow ([1].map (42 / ·)) = R42 * listSelfPow ([2, 3, 7, 42].map (42 / ·)) := by
-  norm_num [listSelfPow, R42]
-
-theorem lcmUpTo_42_mul_le (T : ℕ) : lcmUpTo (42 * T) ≤ lcmUpTo T * R42 ^ T := by
-  have h := chebyshev_mul_lcm_le chebyshev_42_valid (by simp) listSelfPow_42_eq T
-  simp only [List.length_singleton, Nat.sub_self, pow_zero, one_mul,
-    show 42 * T / 42 = T by omega] at h
-  exact h
-
-private theorem R42_pow_dom_82 : R42 ^ 2 * 10 ^ 81 ≤ 31 ^ 81 := by
-  norm_num [R42]
-
-private theorem R42_pow_dom_41 : R42 * 10 ^ 41 ≤ 31 ^ 41 := by
-  norm_num [R42]
-
-private theorem R42_pow_dom {T : ℕ} (hT : 82 ≤ T) :
-    R42 ^ T * 10 ^ (41 * T - 41) ≤ 31 ^ (41 * T - 41) := by
-  have h82 : R42 ^ 82 * 10 ^ 3321 ≤ 31 ^ 3321 := by
-    calc R42 ^ 82 * 10 ^ 3321
-        = (R42 ^ 2) ^ 41 * (10 ^ 81) ^ 41 := by rw [← pow_mul, ← pow_mul]
-      _ = (R42 ^ 2 * 10 ^ 81) ^ 41 := (mul_pow _ _ _).symm
-      _ ≤ (31 ^ 81) ^ 41 := Nat.pow_le_pow_left R42_pow_dom_82 41
-      _ = 31 ^ 3321 := by rw [← pow_mul]
-  have hrem : R42 ^ (T - 82) * 10 ^ (41 * (T - 82)) ≤ 31 ^ (41 * (T - 82)) := by
-    calc R42 ^ (T - 82) * 10 ^ (41 * (T - 82))
-        = (R42 * 10 ^ 41) ^ (T - 82) := by rw [pow_mul, ← mul_pow]
-      _ ≤ (31 ^ 41) ^ (T - 82) := Nat.pow_le_pow_left R42_pow_dom_41 _
-      _ = 31 ^ (41 * (T - 82)) := by rw [← pow_mul]
-  have h_mul := Nat.mul_le_mul h82 hrem
-  have e1 : 82 + (T - 82) = T := by omega
-  have e2 : 3321 + 41 * (T - 82) = 41 * T - 41 := by omega
-  calc R42 ^ T * 10 ^ (41 * T - 41)
-      = R42 ^ (82 + (T - 82)) * 10 ^ (3321 + 41 * (T - 82)) := by rw [e1, e2]
-    _ = (R42 ^ 82 * 10 ^ 3321) * (R42 ^ (T - 82) * 10 ^ (41 * (T - 82))) := by
-        rw [pow_add, pow_add]; ring
-    _ ≤ 31 ^ 3321 * 31 ^ (41 * (T - 82)) := h_mul
-    _ = 31 ^ (41 * T - 41) := by rw [← pow_add, e2]
-
-theorem lcmUpTo_le_31_div_10_pow (n : ℕ) :
-    (lcmUpTo n : ℝ) ≤ (11801 ^ 56 : ℝ) * (31 / 10 : ℝ) ^ n := by
-  induction n using Nat.strong_induction_on with
-  | ind n ih =>
-    rcases le_or_gt n 3402 with h_base | h_big
-    · have hU_le : n ≤ 6 * ((n + 5) / 6) := by omega
-      have hU_exp : 6 * ((n + 5) / 6) ≤ n + 5 := by omega
-      have h_lcm1 : (lcmUpTo n : ℝ) ≤ (18 / 5 : ℝ) ^ (n + 5) := by
-        calc (lcmUpTo n : ℝ)
-            ≤ (lcmUpTo (6 * ((n + 5) / 6)) : ℝ) := by exact_mod_cast lcmUpTo_mono hU_le
-          _ ≤ (18 / 5 : ℝ) ^ (6 * ((n + 5) / 6)) := lcmUpTo_six_mul_le_pow _
-          _ ≤ (18 / 5 : ℝ) ^ (n + 5) := pow_le_pow_right₀ (by norm_num) hU_exp
-      have h_pow_5 : (18 / 5 : ℝ) ^ 5 ≤ 11801 := by norm_num
-      have h_36_31 : (36 : ℕ) ^ 62 ≤ 11801 * 31 ^ 62 := by norm_num
-      have h_36_3410 : (36 : ℕ) ^ 3410 ≤ 11801 ^ 55 * 31 ^ 3410 := by
-        calc (36 : ℕ) ^ 3410
-            = (36 ^ 62) ^ 55 := by rw [← pow_mul]
-          _ ≤ (11801 * 31 ^ 62) ^ 55 := Nat.pow_le_pow_left h_36_31 55
-          _ = 11801 ^ 55 * 31 ^ 3410 := by rw [mul_pow, ← pow_mul]
-      have h_ratio_3410 : ((36 / 31 : ℝ)) ^ 3410 ≤ (11801 ^ 55 : ℝ) := by
-        rw [div_pow, div_le_iff₀ (by positivity)]
-        exact_mod_cast h_36_3410
-      have h_ratio_n : ((18 / 5 : ℝ) / (31 / 10 : ℝ)) ^ n ≤ (11801 ^ 55 : ℝ) := by
-        have e_rat : ((18 / 5 : ℝ) / (31 / 10 : ℝ)) = 36 / 31 := by norm_num
-        rw [e_rat]
-        exact le_trans (pow_le_pow_right₀ (by norm_num) (by omega : n ≤ 3410)) h_ratio_3410
-      have h_split : (18 / 5 : ℝ) ^ n = ((18 / 5 : ℝ) / (31 / 10 : ℝ)) ^ n * (31 / 10 : ℝ) ^ n := by
-        rw [← mul_pow, div_mul_cancel₀ _ (by norm_num)]
-      calc (lcmUpTo n : ℝ)
-          ≤ (18 / 5 : ℝ) ^ 5 * (18 / 5 : ℝ) ^ n := by rw [← pow_add, add_comm 5 n]; exact h_lcm1
-        _ ≤ 11801 * (11801 ^ 55 * (31 / 10 : ℝ) ^ n) := by
-            rw [h_split]
-            exact mul_le_mul h_pow_5 (mul_le_mul_of_nonneg_right h_ratio_n (by positivity))
-              (by positivity) (by positivity)
-        _ = (11801 ^ 56 : ℝ) * (31 / 10 : ℝ) ^ n := by rw [pow_succ']; ring
-    · set T := (n + 41) / 42
-      have hT_ge : 82 ≤ T := by dsimp [T]; omega
-      have hT_lt : T < n := by dsimp [T]; omega
-      have hn_le : n ≤ 42 * T := by dsimp [T]; omega
-      have hexp_le : 41 * T - 41 ≤ n - T := by dsimp [T]; omega
-      have h_lcm_nat : lcmUpTo n ≤ lcmUpTo T * R42 ^ T :=
-        le_trans (lcmUpTo_mono hn_le) (lcmUpTo_42_mul_le T)
-      have h_dom_real : (R42 : ℝ) ^ T ≤ (31 / 10 : ℝ) ^ (41 * T - 41) := by
-        rw [div_pow, le_div_iff₀ (by positivity)]
-        exact_mod_cast R42_pow_dom hT_ge
-      have h_dom_n : (R42 : ℝ) ^ T ≤ (31 / 10 : ℝ) ^ (n - T) :=
-        le_trans h_dom_real (pow_le_pow_right₀ (by norm_num) hexp_le)
-      have h_ih := ih T hT_lt
-      calc (lcmUpTo n : ℝ)
-          ≤ (lcmUpTo T : ℝ) * (R42 : ℝ) ^ T := by exact_mod_cast h_lcm_nat
-        _ ≤ ((11801 ^ 56 : ℝ) * (31 / 10 : ℝ) ^ T) * (31 / 10 : ℝ) ^ (n - T) :=
-            mul_le_mul h_ih h_dom_n (by positivity) (by positivity)
-        _ = (11801 ^ 56 : ℝ) * (31 / 10 : ℝ) ^ (T + (n - T)) := by rw [mul_assoc, ← pow_add]
-        _ = (11801 ^ 56 : ℝ) * (31 / 10 : ℝ) ^ n := by
-            congr 2; omega
-
-/-! ### Gear 2 (`L = 1260, M₁ = 84 → 291 / 100`) -/
+/-! ## 3. Gear 2 (`L = 1260, M₁ = 84 → 291 / 100`) -/
 
 private def pos1260 : List ℕ := [1, 6, 10, 15, 28, 36, 126, 210, 315]
 private def neg1260 : List ℕ := [2, 3, 5, 7, 12, 18, 30, 42, 45, 105, 140, 1260, 1260]
@@ -966,66 +858,6 @@ private theorem cheb1260_dom_all {T : ℕ} (hT : 170 ≤ T) :
     _ ≤ 291 ^ (1237 * T) * 291 ^ (8 * T - 1259) := Nat.mul_le_mul h1 h2
     _ = 291 ^ (1245 * T - 1259) := by rw [← pow_add, e]
 
-private theorem ratio_310_291_step : (310 : ℕ) ^ 145 ≤ 11801 * 291 ^ 145 := by
-  norm_num
-
-/-- **Phase 52 Sharpened LCM Bound (`2.91 ^ n`):**
-For every `n : ℕ`, `lcm(1, …, n) ≤ 11801 ^ 1525 * (291 / 100) ^ n`. -/
-theorem lcmUpTo_le_291_div_100_pow (n : ℕ) :
-    (lcmUpTo n : ℝ) ≤ (11801 ^ 1525 : ℝ) * (291 / 100 : ℝ) ^ n := by
-  induction n using Nat.strong_induction_on with
-  | ind n ih =>
-    rcases le_or_gt n 212940 with h_base | h_big
-    · have h31 := lcmUpTo_le_31_div_10_pow n
-      have h_pow_big : (310 : ℕ) ^ 213005 ≤ 11801 ^ 1469 * 291 ^ 213005 := by
-        calc (310 : ℕ) ^ 213005
-            = (310 ^ 145) ^ 1469 := by rw [← pow_mul]
-          _ ≤ (11801 * 291 ^ 145) ^ 1469 := Nat.pow_le_pow_left ratio_310_291_step 1469
-          _ = 11801 ^ 1469 * 291 ^ 213005 := by rw [mul_pow, ← pow_mul]
-      have h_ratio_213005 : ((310 / 291 : ℝ)) ^ 213005 ≤ (11801 ^ 1469 : ℝ) := by
-        rw [div_pow, div_le_iff₀ (by positivity)]
-        exact_mod_cast h_pow_big
-      have h_ratio_n : ((31 / 10 : ℝ) / (291 / 100 : ℝ)) ^ n ≤ (11801 ^ 1469 : ℝ) := by
-        have e_rat : ((31 / 10 : ℝ) / (291 / 100 : ℝ)) = 310 / 291 := by norm_num
-        rw [e_rat]
-        exact le_trans (pow_le_pow_right₀ (by norm_num) (by omega : n ≤ 213005)) h_ratio_213005
-      have h_split : (31 / 10 : ℝ) ^ n =
-          ((31 / 10 : ℝ) / (291 / 100 : ℝ)) ^ n * (291 / 100 : ℝ) ^ n := by
-        rw [← mul_pow, div_mul_cancel₀ _ (by norm_num)]
-      calc (lcmUpTo n : ℝ)
-          ≤ (11801 ^ 56 : ℝ) * (((31 / 10 : ℝ) / (291 / 100 : ℝ)) ^ n * (291 / 100 : ℝ) ^ n) := by
-            rw [← h_split]; exact h31
-        _ ≤ (11801 ^ 56 : ℝ) * ((11801 ^ 1469 : ℝ) * (291 / 100 : ℝ) ^ n) :=
-            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right h_ratio_n (by positivity))
-              (by positivity)
-        _ = (11801 ^ 1525 : ℝ) * (291 / 100 : ℝ) ^ n := by
-            rw [← mul_assoc, ← pow_add]
-    · set T := (n + 1259) / 1260
-      have hT_ge : 170 ≤ T := by dsimp [T]; omega
-      have hsub_lt : 15 * T < n := by dsimp [T]; omega
-      have hn_le : n ≤ 1260 * T := by dsimp [T]; omega
-      have hexp_le : 1245 * T - 1259 ≤ n - 15 * T := by dsimp [T]; omega
-      have h_lcm_nat : lcmUpTo n ≤ lcmUpTo (15 * T) * ((1780 * T + 1) ^ 8 * R1260 ^ T) :=
-        le_trans (lcmUpTo_mono hn_le) (lcmUpTo_1260_mul_le T)
-      have h_dom_real : (((1780 * T + 1) ^ 8 * R1260 ^ T : ℕ) : ℝ) ≤
-          (291 / 100 : ℝ) ^ (1245 * T - 1259) := by
-        rw [div_pow, le_div_iff₀ (by positivity)]
-        exact_mod_cast cheb1260_dom_all hT_ge
-      have h_dom_n : (((1780 * T + 1) ^ 8 * R1260 ^ T : ℕ) : ℝ) ≤
-          (291 / 100 : ℝ) ^ (n - 15 * T) :=
-        le_trans h_dom_real (pow_le_pow_right₀ (by norm_num) hexp_le)
-      have h_ih := ih (15 * T) hsub_lt
-      calc (lcmUpTo n : ℝ)
-          ≤ (lcmUpTo (15 * T) : ℝ) * (((1780 * T + 1) ^ 8 * R1260 ^ T : ℕ) : ℝ) := by
-            exact_mod_cast h_lcm_nat
-        _ ≤ ((11801 ^ 1525 : ℝ) * (291 / 100 : ℝ) ^ (15 * T)) *
-              (291 / 100 : ℝ) ^ (n - 15 * T) :=
-            mul_le_mul h_ih h_dom_n (by positivity) (by positivity)
-        _ = (11801 ^ 1525 : ℝ) * (291 / 100 : ℝ) ^ (15 * T + (n - 15 * T)) := by
-            rw [mul_assoc, ← pow_add]
-        _ = (11801 ^ 1525 : ℝ) * (291 / 100 : ℝ) ^ n := by
-            congr 2; omega
-
 /-- **Phase 69A Tight LCM Bound (`2.91 ^ n`, no prefactor):**
 For every `n : ℕ`, `lcm(1, …, n) ≤ (291 / 100) ^ n`. The base range `n ≤ 212940` is the kernel
 certificate `lcmUpTo_le_291_pow_of_le`; above it the Gear-2 Chebyshev step applies verbatim. -/
@@ -1059,10 +891,4 @@ theorem lcmUpTo_le_291_div_100_pow_tight (n : ℕ) :
         _ = (291 / 100 : ℝ) ^ (15 * T + (n - 15 * T)) := by rw [← pow_add]
         _ = (291 / 100 : ℝ) ^ n := by congr 1; omega
 
-/-- Non-vacuity above the certified base range. -/
-example : (lcmUpTo 1000000 : ℝ) ≤ (291 / 100 : ℝ) ^ 1000000 :=
-  lcmUpTo_le_291_div_100_pow_tight 1000000
-
 end CollatzAnalytic
-
-#print axioms CollatzAnalytic.lcmUpTo_le_291_div_100_pow_tight

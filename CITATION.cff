@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use these draft manuscripts, Lean 4 formalisations, or verification suites, please cite them using this metadata."
-title: "collatz-lean4-draft-manuscripts: Standalone Draft Manuscripts, Machine-Checked Lean 4 Formalisations, and Exact Verification Suites"
+message: "If you use these Lean 4 formalisations or verification suites, please cite them using this metadata."
+title: "collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites"
 type: software
 authors:
   - family-names: "Pang"

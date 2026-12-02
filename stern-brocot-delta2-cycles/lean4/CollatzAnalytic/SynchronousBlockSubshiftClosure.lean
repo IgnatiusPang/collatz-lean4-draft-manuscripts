@@ -3,6 +3,7 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
+import CollatzAnalytic.SturmianDiscrepancyCycles
 import CollatzAnalytic.LowSelfShiftSwapExclusion
 
 /-!
@@ -33,13 +34,11 @@ open CollatzAnalytic.LowSelfShiftSwapExclusion
 /-! ## 1. Block Words and the Selector Polynomial `selPoly` -/
 
 /-- Concatenation of `B₀` (`false`) and `B₁` (`true`) indexed by selector `s : List Bool`. -/
--- [Manuscript: Section 3, Eq. (sync-word)]
 def genBlocksWord (B₀ B₁ : List Bool) : List Bool → List Bool
   | [] => []
   | b :: bs => (if b then B₁ else B₀) ++ genBlocksWord B₀ B₁ bs
 
 /-- Selector polynomial `∑_{j : s[j] = true} 2^(P*j) * 3^(Q*(N - 1 - j))`. -/
--- [Manuscript: Section 3, Eq. (sel-poly)]
 def selPoly (P Q : ℕ) : List Bool → ℕ
   | [] => 0
   | b :: bs => (if b then 3 ^ (Q * bs.length) else 0) + 2 ^ P * selPoly P Q bs
@@ -98,7 +97,6 @@ theorem rotateWordLeft_P_genBlocksWord (P : ℕ) (B₀ B₁ : List Bool)
     cases b <;> simp [blk, genBlocksWord]
 
 /-- Exact affine decomposition of `shortcutWordDrift (genBlocksWord B₀ B₁ s)` in `selPoly P Q s`. -/
--- [Manuscript: Section 3, Lemma 3.1(1) (lem:sel-poly)]
 theorem shortcutWordDrift_genBlocksWord_eq (P Q : ℕ) (B₀ B₁ : List Bool)
     (h₀_len : B₀.length = P) (h₁_len : B₁.length = P)
     (h₀_ones : shortcutOnes B₀ = Q) (h₁_ones : shortcutOnes B₁ = Q)
@@ -122,7 +120,6 @@ theorem shortcutWordDrift_genBlocksWord_eq (P Q : ℕ) (B₀ B₁ : List Bool)
 
 /-! ## 2. Complementarity, Positivity, Sub-Modulus Bound & Non-Vanishing -/
 
--- [Manuscript: Section 3, Lemma 3.1(2) (lem:sel-poly)]
 theorem selPoly_add_map_not (P Q : ℕ) (s : List Bool) :
     selPoly P Q s + selPoly P Q (s.map Bool.not) = geomPQ P Q s.length := by
   induction s with
@@ -219,7 +216,6 @@ private theorem rotateWordLeft1_map (f : Bool → Bool) (s : List Bool) :
   cases s <;> simp [rotateWordLeft1]
 
 /-- Under `3^Q < 2^P`, shifting ANY non-constant selector `s` strictly changes `selPoly P Q s`. -/
--- [Manuscript: Section 3, Proof of Lemma 3.1(3) (lem:sel-poly)]
 theorem selPoly_rotateWordLeft1_ne (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
     (s : List Bool) (ht : true ∈ s) (hf : false ∈ s) :
     selPoly P Q (rotateWordLeft1 s) ≠ selPoly P Q s := by
@@ -265,7 +261,6 @@ theorem selPoly_rotateWordLeft1_ne (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
       omega
 
 /-- Discrepancy `|selPoly (rot s) - selPoly s|` stays strictly inside `(0, geomPQ P Q s.length)`. -/
--- [Manuscript: Section 3, Lemma 3.1(3) (lem:sel-poly)]
 theorem selPoly_rotateWordLeft1_diff_lt_geomPQ (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
     (s : List Bool) (ht : true ∈ s) (hf : false ∈ s) :
     0 < |(selPoly P Q (rotateWordLeft1 s) : ℤ) - (selPoly P Q s : ℤ)| ∧
@@ -516,7 +511,6 @@ theorem synchronous_subshift_nonconst_no_integer_cycle
 /-- **Complete All-Selector Positive-Entropy `{B₀, B₁}^N` Subshift Closure:**
 combining `synchronous_subshift_nonconst_no_integer_cycle` with single-block non-divisibility
 `(2^P - 3^Q) ∤ drift B₀` and `(2^P - 3^Q) ∤ drift B₁` rules out **all** $2^N$ words (`s ≠ []`). -/
--- [Manuscript: Section 3, Theorem 3.2(1) (thm:sync-closure)]
 theorem synchronous_subshift_all_selectors_no_integer_cycle
     (P Q a b m : ℕ) (hP : 1 ≤ P) (hQ : 1 ≤ Q) (hlt : 3 ^ Q < 2 ^ P)
     (hm_pos : 1 ≤ m) (hm_le : m ≤ 2 ^ P - 3 ^ Q)
@@ -635,20 +629,6 @@ theorem coprime5Word_shortcutOnes (s : List Bool) :
     shortcutOnes (coprime5Word s) = 3 * s.length + 2 := by
   simp [coprime5Word, shortcutOnes_append, tail3_specs.2.1,
     genBlocksWord_shortcutOnes 3 block5Base block5Slip block5_specs.2.1 block5_specs.2.2.2.1 s]
-
-theorem coprime5Word_coprime (s : List Bool) :
-    Nat.Coprime (coprime5Word s).length (shortcutOnes (coprime5Word s)) := by
-  rw [coprime5Word_length, coprime5Word_shortcutOnes, Nat.coprime_iff_gcd_eq_one]
-  apply Nat.eq_one_of_dvd_one
-  have hz : ((Nat.gcd (5 * s.length + 3) (3 * s.length + 2) : ℕ) : ℤ) ∣
-      (5 : ℤ) * ((3 * s.length + 2 : ℕ) : ℤ) - (3 : ℤ) * ((5 * s.length + 3 : ℕ) : ℤ) :=
-    dvd_sub (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr (Nat.gcd_dvd_right _ _)) _)
-      (dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr (Nat.gcd_dvd_left _ _)) _)
-  have heq : (5 : ℤ) * ((3 * s.length + 2 : ℕ) : ℤ) -
-      (3 : ℤ) * ((5 * s.length + 3 : ℕ) : ℤ) = 1 := by
-    push_cast; ring
-  rw [heq] at hz
-  exact Int.natCast_dvd.mp hz
 
 private theorem five_three_coprime_ratio : ∀ N : ℕ, 1 ≤ N →
     3 ^ (3 * N + 2) < 2 ^ (5 * N + 3) := by
@@ -829,7 +809,6 @@ for ANY decomposition `B₀ = u ++ [true, false] ++ v` and `B₁ = u ++ [false, 
 `3^Q < 2^P`, `B₁` and `B₀` automatically differ by `2^|u| * 3^ones(v) * 1` (`m = 1 ≤ 2^P - 3^Q`),
 so **every non-constant selector** `s` (`true ∈ s ∧ false ∈ s`) fails `cycleDen w ∣ drift w`
 without needing single-block non-divisibility hypotheses `(2^P - 3^Q) ∤ drift Bᵢ`. -/
--- [Manuscript: Section 3, Theorem 3.2(2) (thm:sync-closure)]
 theorem adjacent_swap_synchronous_nonconst_no_integer_cycle
     (u v : List Bool)
     (hlt : 3 ^ shortcutOnes (u ++ [true, false] ++ v) < 2 ^ (u ++ [true, false] ++ v).length) :
@@ -861,7 +840,6 @@ theorem adjacent_swap_synchronous_nonconst_no_integer_cycle
 /-- **Uniform Rational Height Sandwich on Synchronous Subshifts:**
 for any equal-`(P, Q)` pair `(B₀, B₁)` with `3^Q < 2^P` and `drift B₀ ≤ drift B₁`, every selector
 `s : List Bool` obeys `drift B₀ / (2^P - 3^Q) ≤ drift(W(s)) / D(W(s)) ≤ drift B₁ / (2^P - 3^Q)`. -/
--- [Manuscript: Section 3, Remark 3.3 (rem:sync-height)]
 theorem synchronous_subshift_drift_sandwich
     (P Q : ℕ) (hlt : 3 ^ Q < 2 ^ P)
     (B₀ B₁ : List Bool)
@@ -898,39 +876,4 @@ theorem synchronous_subshift_drift_sandwich
   · have hm := mul_le_mul_of_nonneg_left h2 hd_pos
     linarith
 
-/-! ## 7. Non-Vacuity (`> 2^27`, length `35` & coprime length `33`) and 5-foil verification:
-1. Paley-like 7-block `{11010, 10110}^7` word (`35` bits, `21` ones, `D = 2^35 - 3^21 > 2^27`) excluded;
-2. Coprime 6-block `{11010, 10110}^6 ++ 110` word (`33` bits, `20` ones, `gcd = 1`, `D > 2^27`) excluded;
-3. `3n - 1` at `5` (`2^3 < 3^2`);
-4. `ℤ[1/6]` `ghostWord28` (`D = 2^28 - 9 > 2^27`, `D ∤ 5`);
-5. `5n + 1` at `13` (`2^10 - 5^3 ≠ 2^10 - 3^3`);
-6. `3n + 13` at `211` (`13 ∣ 13 * 5`). -/
-example :
-    (2 ^ 27 < cycleDen (genBlocksWord block5Base block5Slip
-      [true, false, true, true, false, false, true])) ∧
-    ¬ (cycleDen (genBlocksWord block5Base block5Slip [true, false, true, true, false, false, true]) ∣
-      shortcutWordDrift (genBlocksWord block5Base block5Slip
-        [true, false, true, true, false, false, true])) ∧
-    (2 ^ 27 < cycleDen (coprime5Word [true, false, true, false, true, true])) ∧
-    ¬ (cycleDen (coprime5Word [true, false, true, false, true, true]) ∣
-      shortcutWordDrift (coprime5Word [true, false, true, false, true, true])) ∧
-    (2 ^ 3 < 3 ^ 2) ∧
-    (¬ ((2 : ℤ) ^ 28 - 9) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 9) ∧
-    ((2 : ℤ) ^ 10 - 5 ^ 3 = 899 ∧ (2 : ℤ) ^ 10 - 3 ^ 3 = 997) ∧
-    (13 ∣ 13 * 5) := by
-  refine ⟨by decide, five_three_subshift_all_selectors_no_integer_cycle _ (by simp),
-    by decide, five_three_coprime_subshift_all_selectors_no_integer_cycle _ (by simp),
-    by decide, ⟨by norm_num, by norm_num⟩, by decide, by decide⟩
-
 end CollatzAnalytic.SynchronousBlockSubshiftClosure
-
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.shortcutWordDrift_genBlocksWord_eq
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_ne
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.selPoly_rotateWordLeft1_diff_lt_geomPQ
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_nonconst_no_integer_cycle
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_subshift_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_mul_drift_coprime5Word_eq
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.five_three_coprime_subshift_all_selectors_no_integer_cycle
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.adjacent_swap_synchronous_nonconst_no_integer_cycle
-#print axioms CollatzAnalytic.SynchronousBlockSubshiftClosure.synchronous_subshift_drift_sandwich

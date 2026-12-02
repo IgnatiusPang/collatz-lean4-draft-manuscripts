@@ -39,27 +39,6 @@ theorem wordAt_append_ge {u v : List Bool} {i : Nat} (hi : u.length ≤ i) :
       rw [hsub]
       exact ih (by simp at hi; omega)
 
-theorem list_eq_of_wordAt_eq :
-    ∀ (u v : List Bool), u.length = v.length →
-      (∀ i, i < u.length → wordAt u i = wordAt v i) → u = v := by
-  intro u
-  induction u with
-  | nil =>
-    intro v hv _
-    cases v with
-    | nil => rfl
-    | cons _ _ => simp at hv
-  | cons b1 u' ih =>
-    intro v hv hbit
-    cases v with
-    | nil => simp at hv
-    | cons b2 v' =>
-      have h0 : b1 = b2 := hbit 0 (by simp)
-      have htail : u' = v' := ih v' (by simp at hv; exact hv) (fun i hi => by
-        have := hbit (i + 1) (by simp; omega)
-        exact this)
-      rw [h0, htail]
-
 theorem wordAt_take {w : List Bool} {n i : Nat} (hi : i < n) :
     wordAt (w.take n) i = wordAt w i := by
   induction w generalizing n i with
@@ -73,17 +52,6 @@ theorem wordAt_take {w : List Bool} {n i : Nat} (hi : i < n) :
       | succ i =>
         simp only [List.take_succ_cons, wordAt]
         exact ih (by omega)
-
-theorem wordAt_drop (w : List Bool) (n i : Nat) :
-    wordAt (w.drop n) i = wordAt w (n + i) := by
-  induction w generalizing n i with
-  | nil => simp [wordAt]
-  | cons b bs ih =>
-    cases n with
-    | zero => simp only [List.drop_zero, Nat.zero_add]
-    | succ n =>
-      simp only [List.drop_succ_cons]
-      rw [ih n i, show n + 1 + i = (n + i) + 1 by omega, wordAt]
 
 theorem rotateWordLeft1_length (w : List Bool) : (rotateWordLeft1 w).length = w.length := by
   cases w with
@@ -151,20 +119,5 @@ theorem shortcutOnes_le_length (w : List Bool) : shortcutOnes w ≤ w.length := 
   | nil => simp [shortcutOnes]
   | cons b bs ih =>
     cases b <;> simp [shortcutOnes] <;> omega
-
-/-- Two length-2 Boolean blocks differ by a single adjacent transposition `10 <-> 01`. -/
-def IsAdjSwapPair (p q : Bool × Bool) : Prop :=
-  (p = (true, false) ∧ q = (false, true)) ∨ (p = (false, true) ∧ q = (true, false))
-
-/-- `w'` is obtained from `w` by two disjoint adjacent swaps on the circle `ℤ / S ℤ`. -/
-def CircularTwoSwap (w w' : List Bool) : Prop :=
-  let S := w.length
-  4 ≤ S ∧ w'.length = S ∧
-  ∃ p1 p2 : Nat, p1 < p2 ∧ p2 < S ∧ 2 ≤ p2 - p1 ∧ 2 ≤ p1 + S - p2 ∧
-    IsAdjSwapPair (wordAt w p1, wordAt w (p1 + 1)) (wordAt w' p1, wordAt w' (p1 + 1)) ∧
-    IsAdjSwapPair (wordAt w p2, wordAt w ((p2 + 1) % S))
-      (wordAt w' p2, wordAt w' ((p2 + 1) % S)) ∧
-    ∀ i : Nat, i < S → i ≠ p1 → i ≠ p1 + 1 → i ≠ p2 → i ≠ (p2 + 1) % S →
-      wordAt w i = wordAt w' i
 
 end CollatzLean

@@ -5,7 +5,6 @@ SPDX-License-Identifier: Apache-2.0
 import Mathlib.Tactic
 import CollatzAnalytic.TwoLogMeasureSharp
 import CollatzAnalytic.AsyncSmoothDetFloor
-import CollatzAnalytic.DeltaTwoPhaseTransition
 
 /-!
 # Diophantine Cycle Bounds (`CollatzAnalytic.DiophantineCycleBounds`)
@@ -36,10 +35,8 @@ namespace CollatzAnalytic.DiophantineCycleBounds
 open CollatzLean
 open CollatzAnalytic.NoChristoffelCycles
 open CollatzAnalytic.TwoSwapCutRotation
-open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
-open CollatzAnalytic.DeltaTwoPhaseTransition
 
 /-! ## 1. Positivity & Universal Crandall–Eliahou Telescoping Product Inequality -/
 
@@ -380,7 +377,6 @@ for every parity word `w : List Bool` with `1 ≤ w.length` and `27 * shortcutOn
 2. Whenever `w.length < 2 * shortcutOnes w` (including the entire `(1/2, 17/27]` slope band and
    every `(23/37, 17/27)` CF-renormalization barrier family), **zero** `w.length`-periodic
    `IsCollatzStep` trajectories exist. -/
--- [Manuscript: Section 5, Theorem 5.2 (thm:sub-17-27-no-cycle)]
 theorem no_nontrivial_cycle_of_slope_le_17_27 (w : List Bool)
     (hw_len : 1 ≤ w.length) (hslope : 27 * shortcutOnes w ≤ 17 * w.length) :
     (∀ x : ℕ → ℕ, (∀ k, 1 ≤ x k) → (∀ k, x (k + w.length) = x k) →
@@ -476,7 +472,6 @@ theorem no_nontrivial_cycle_of_slope_le_17_27 (w : List Bool)
 for **every** parity word `w : List Bool` with `1 ≤ shortcutOnes w` and `3 ^ shortcutOnes w < 2 ^ w.length`,
 every `w.length`-periodic `IsCollatzStep` trajectory `x` along `wordAt w` satisfies
 `x r₀ ≤ 5 * 10 ^ 55 * w.length ^ 15` at its global minimum `x r₀`. -/
--- [Manuscript: Section 4, Theorem 4.2(1) (thm:baker-rhin-tower)]
 theorem baker_rhin_cycle_min_poly_bound (w : List Bool)
     (hones : 1 ≤ shortcutOnes w) (hratio : 3 ^ shortcutOnes w < 2 ^ w.length)
     (x : ℕ → ℕ) (hx_per : ∀ k, x (k + w.length) = x k)
@@ -678,7 +673,6 @@ private theorem isSuffix_eq_drop {v B : List Bool} (hv : v <:+ B) :
 whenever `1 ≤ P`, `Q ≤ P`, and `3 ^ Q ≤ 2 ^ (P + 1)` (which holds for **every** convergent of
 `log₃ 2`, both lower and upper!), every suffix `v <:+ mechList P Q` satisfies
 `3 ^ shortcutOnes v ≤ 6 * 2 ^ v.length`. -/
--- [Manuscript: Section 4, Lemma for Theorem 4.2 (thm:baker-rhin-tower)]
 theorem mechList_suffixBounded6 {P Q : ℕ} (hP : 1 ≤ P) (hQP : Q ≤ P) (hpow : 3 ^ Q ≤ 2 ^ (P + 1)) :
     SuffixBounded6 (mechList P Q) := by
   intro v hv
@@ -978,7 +972,6 @@ for **any** lower Stern–Brocot convergent pair `(U, V)` (`IsLowerSternBrocotPa
 **every** asynchronous selector `s ≠ []` whose word `w = asyncBlocksWord U V s` satisfies
 `3 ^ |w|₁ < 2 ^ |w|` and `2 ^ 189 * |w| ^ 15 ≤ 2 ^ (|V| - 1)` admits **no** `|w|`-periodic
 `IsCollatzStep` Collatz trajectory. -/
--- [Manuscript: Section 4, Theorem 4.2(2) (thm:baker-rhin-tower)]
 theorem baker_rhin_stern_brocot_tower_no_cycle
     (U V : List Bool)
     (hsb : IsLowerSternBrocotPair U V)
@@ -1022,7 +1015,6 @@ the same straddling-slope, base non-divisibility, and suffix hypotheses, **every
 selector `s ≠ []` whose word `w = asyncBlocksWord U V s` satisfies `3 ^ |w|₁ < 2 ^ |w|` and
 `2 ^ 189 * |w| ^ 15 * 3 ^ |U|₁ ≤ 2 ^ (|U| - 1) * 3 ^ (|V|₁ - 1)` admits **no** `|w|`-periodic
 `IsCollatzStep` Collatz trajectory. -/
--- [Manuscript: Section 4, Theorem 4.2(3) (thm:baker-rhin-tower)]
 theorem baker_rhin_upper_stern_brocot_tower_no_cycle
     (U V : List Bool)
     (hsb : IsUpperSternBrocotPair U V)
@@ -1059,7 +1051,7 @@ theorem baker_rhin_upper_stern_brocot_tower_no_cycle
   exact absurd hlt (not_lt_of_ge hS_cap)
 
 /-- Stern–Brocot Level 4 upper partner `c1054List := mechList 1054 665` (`2^1054 < 3^665 ≤ 2^1055`),
-paired with `c485List` (`(1539, 971)`? No: `|U| = 485, |V| = 1054`, `(c485List, c1054List)` is 2 right steps
+paired with `c485List` (`|U| = 485, |V| = 1054`, `(c485List, c1054List)` is 2 right steps
 past `(c485List, c84List)`). -/
 def c1054List : List Bool := mechList 1054 665
 
@@ -1082,7 +1074,6 @@ combining `baker_rhin_stern_brocot_tower_no_cycle` with `(c485List, c1054List)` 
 excludes **every** asynchronous word `w = asyncBlocksWord c485List c1054List s` (`s ≠ []`) with
 `3 ^ |w|₁ < 2 ^ |w|` and total length `|w| ≤ 2 ^ 57 ≈ 1.44 × 10^17` (across arbitrary block counts
 and slopes accumulating near `log₃ 2`, where `x₀` exceeds `2^92`). -/
--- [Manuscript: Section 4, Corollary 4.3 (cor:c485-c1054)]
 theorem c485_c1054_sub_two_pow_57_no_cycle
     (s : List Bool) (hs_ne : s ≠ [])
     (hratio : 3 ^ shortcutOnes (asyncBlocksWord c485List c1054List s) <
@@ -1129,11 +1120,3 @@ theorem c485_c1054_sub_two_pow_57_no_cycle
     hnd_485 hsuf_485 hsuf_1054 s hs_ne hratio hS_cap
 
 end CollatzAnalytic.DiophantineCycleBounds
-
-#print axioms CollatzAnalytic.DiophantineCycleBounds.periodic_collatz_exists_min_pow_bound
-#print axioms CollatzAnalytic.DiophantineCycleBounds.no_nontrivial_cycle_of_slope_le_17_27
-#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_cycle_min_poly_bound
-#print axioms CollatzAnalytic.DiophantineCycleBounds.mechList_suffixBounded6
-#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_stern_brocot_tower_no_cycle
-#print axioms CollatzAnalytic.DiophantineCycleBounds.baker_rhin_upper_stern_brocot_tower_no_cycle
-#print axioms CollatzAnalytic.DiophantineCycleBounds.c485_c1054_sub_two_pow_57_no_cycle

@@ -1,8 +1,8 @@
-"""Exact SymPy & Arbitrary-Precision Verification Suite for the Delta(w) = 2 Paper.
+"""Exact SymPy & Arbitrary-Precision Verification Suite for the Delta(w) = 2 Formalisation.
 
 Verifies and emits `results_summary.json` for all algebraic identities, {2,3}-smooth
 stammer determinants, block-boundary height floors, sorted commutator bounds, and
-CF-tower slope-cone evader invariants appearing in the manuscript:
+CF-tower slope-cone evader invariants across the formalisation suite:
 
 1. Symbolic affine selector-polynomial decomposition & block-shift discrepancy
    (`SynchronousBlockSubshiftClosure`).
@@ -18,10 +18,14 @@ CF-tower slope-cone evader invariants appearing in the manuscript:
 4. Exact rational & integer audit of `(65, 41)`, `(149, 94)`, `(485, 306)` closures
    vs. `{11010, 110}^*` evaders (`wEvader37`, `wHighQ65`, `wHighQ149`, `wSlope78`,
    and symbolic `wSlopeFamily(k)`).
+5. Universal `Z[a, b]` cocycles, generalised `(2, b, 1)` Mersenne classification,
+   full reduced-rational coprimality, and subshift-free Lagarias-shift checks.
 """
+import itertools
 import json
 import math
 import pathlib
+import re
 from functools import reduce
 import sympy as sp
 
@@ -47,6 +51,15 @@ def fast_ones_drift(w: tuple[int, ...]) -> tuple[int, int]:
     return reduce(step, reversed(w), (0, 0))
 
 
+def gen_horner_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
+    """Exact mirror of Lean's `genHornerDrift : a -> b -> List Bool -> R`."""
+    def step(acc: tuple[int, int], bit: int) -> tuple[int, int]:
+        ones, d = acc
+        return (ones + 1, (b_val ** ones) + a_val * d) if bit else (ones, a_val * d)
+
+    return reduce(step, reversed(w), (0, 0))[1]
+
+
 def list_stammer_det(U: tuple[int, ...], V: tuple[int, ...]) -> int:
     """Exact mirror of Lean's `listStammerDet U V`."""
     aU, dU = fast_ones_drift(U)
@@ -58,11 +71,9 @@ def list_stammer_det(U: tuple[int, ...], V: tuple[int, ...]) -> int:
 
 def verify_symbolic_identities() -> dict:
     """Prove the universal synchronous & asynchronous identities symbolically in SymPy."""
-    P, Q = sp.symbols("P Q", integer=True, positive=True)
-    TwoP, ThreeQ = sp.symbols("TwoP ThreeQ", positive=True)
     SU, AU, dU = sp.symbols("SU AU dU")
     SV, AV, dV = sp.symbols("SV AV dV")
-    St, At, dt, Qt = sp.symbols("St At dt Qt")
+    St, At, dt = sp.symbols("St At dt")
 
     # 1. Commutator sorting identity: drift(U ++ V) - drift(V ++ U) == det(U, V)
     TwoU, ThreeU = sp.Integer(2) ** SU, sp.Integer(3) ** AU
@@ -73,19 +84,16 @@ def verify_symbolic_identities() -> dict:
     comm_diff = sp.simplify(drift_UV - drift_VU - det_UV)
     assert comm_diff == 0, f"Commutator identity failed: {comm_diff}"
 
-    # 2. Universal inductive step for `asyncBlocksWord_drift_det_identity`:
-    # Assume `DU * dt - dU * Dt == det_UV * Qt` for `tail`.
+    # 2. Universal inductive step for `asyncBlocksWord_drift_det_identity`
     DU = TwoU - ThreeU
     DV = TwoV - ThreeV
     TwoT, ThreeT = sp.Integer(2) ** St, sp.Integer(3) ** At
     Dt = TwoT - ThreeT
 
-    # Case false :: bs -> U ++ tail, asyncSelPoly = TwoU * Qt
     lhs_false = DU * (ThreeT * dU + TwoU * dt) - dU * (TwoU * TwoT - ThreeU * ThreeT)
     rhs_false = TwoU * (DU * dt - dU * Dt)
     assert sp.expand(lhs_false - rhs_false) == 0
 
-    # Case true :: bs -> V ++ tail, asyncSelPoly = ThreeT + TwoV * Qt
     lhs_true = DU * (ThreeT * dV + TwoV * dt) - dU * (TwoV * TwoT - ThreeV * ThreeT)
     rhs_true = TwoV * (DU * dt - dU * Dt) + det_UV * ThreeT
     assert sp.expand(lhs_true - rhs_true) == 0
@@ -103,12 +111,9 @@ def verify_symbolic_identities() -> dict:
         int(sp.expand(det_U_VU - ThreeU * det_UV)),
         int(sp.expand(det_VU_V - TwoV * det_UV)),
     ]
-    assert all(r == 0 for r in sb_res), f"Stern-Brocot recurrence failed: {sb_res}"
+    assert all(map(lambda r: r == 0, sb_res)), f"Stern-Brocot recurrence failed: {sb_res}"
 
-    du_sym, au_sym, dv_sym, F_sym = sp.symbols("du_sym au_sym dv_sym F_sym")
-    swap_10 = ThreeV * (3**au_sym * (2 * dv_sym) + 2**SU * (3**sp.Integer(0) * 1 + 2 * 0))
-    # Direct adjacent swap residual for u ++ [0,1] ++ v vs u ++ [1,0] ++ v:
-    # drift(u ++ [0,1] ++ v) - drift(u ++ [1,0] ++ v) = 2^SU * 3^AV
+    du_sym, dv_sym, F_sym = sp.symbols("du_sym dv_sym F_sym")
     drift_u01v = (ThreeV * 3**1) * du_sym + 2**SU * (ThreeV * 2 + 4 * dv_sym)
     drift_u10v = (ThreeV * 3**1) * du_sym + 2**SU * (ThreeV * 1 + 4 * dv_sym)
     swap_res = int(sp.expand((drift_u01v - drift_u10v) - TwoU * ThreeV))
@@ -121,12 +126,12 @@ def verify_symbolic_identities() -> dict:
     )
     assert ray_res == 0, f"Infinite ray step residual failed: {ray_res}"
 
-    # 4. Symbolic sub-17/27 slope cone for `wSlopeFamily(k)`:
+    # 4. Symbolic sub-17/27 slope cone for `wSlopeFamily(k)`
     k = sp.Symbol("k", integer=True, nonnegative=True)
     S_k = 78 + 35 * k
     A_k = 49 + 22 * k
-    bezout = sp.simplify(22 * S_k - 35 * A_k)  #Wait: 22*78 - 35*49 = 1716 - 1715 = 1!
-    slope_gap = sp.expand(17 * S_k - 27 * A_k)  # 3 + k > 0 for all k >= 0!
+    bezout = sp.simplify(22 * S_k - 35 * A_k)
+    slope_gap = sp.expand(17 * S_k - 27 * A_k)
     assert bezout == 1, f"Bezout failed: {bezout}"
     assert slope_gap == k + 3, f"Slope gap mismatch: {slope_gap}"
 
@@ -144,7 +149,6 @@ def verify_symbolic_identities() -> dict:
 
 def extract_lean_bool_list(lean_path: pathlib.Path, def_name: str) -> tuple[int, ...]:
     """Read exact `def <def_name> : List Bool := ...` from the verified Lean file."""
-    import re
     txt = lean_path.read_text()
     marker = f"def {def_name} : List Bool :="
     idx = txt.index(marker) + len(marker)
@@ -163,7 +167,7 @@ def extract_lean_bool_list(lean_path: pathlib.Path, def_name: str) -> tuple[int,
 
 
 def verify_cf_tower_smooth_determinants(lean_dir: pathlib.Path) -> list[dict]:
-    """Verify exact {2, 3}-smooth factorization and cycle height floors from Lean lists."""
+    """Verify exact {2, 3}-smooth factorisation and cycle height floors from Lean lists."""
     async_lean = lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean"
     u5 = (1, 1, 0, 1, 0)
     v3 = (1, 1, 0)
@@ -178,12 +182,11 @@ def verify_cf_tower_smooth_determinants(lean_dir: pathlib.Path) -> list[dict]:
         ("(c485, c84)", c485, c84, 83, 306, 1 << 92),
     )
 
-    def audit_pair(spec):
+    def audit_pair(spec: tuple) -> dict:
         label, U, V, exp2, exp3, expected_floor = spec
         aU, dU = fast_ones_drift(U)
-        aV, dV = fast_ones_drift(V)
+        aV, _ = fast_ones_drift(V)
         DU = (1 << len(U)) - (3 ** aU)
-        DV = (1 << len(V)) - (3 ** aV)
         det_val = list_stammer_det(U, V)
         expected_det = (1 << exp2) * (3 ** exp3)
         assert det_val == expected_det, f"{label}: det={det_val} != 2^{exp2}*3^{exp3}"
@@ -195,7 +198,6 @@ def verify_cf_tower_smooth_determinants(lean_dir: pathlib.Path) -> list[dict]:
         if label != "(c485, c84)":
             assert exact_ceil_floor == expected_floor
         else:
-            # Verify base of infinite Level-3 exclusion ray (n0 >= 3, n1 = 1 at (1539, 971))
             _, dr_1539 = fast_ones_drift(U * 3 + V)
             D_1539 = (1 << 1539) - (3 ** 971)
             assert dr_1539 < (1 << 92) * D_1539
@@ -225,16 +227,16 @@ def verify_same_sa_split(lean_dir: pathlib.Path) -> list[dict]:
     s65 = extract_lean_bool_list(b68_lean, "sHighQ65")
     s149 = extract_lean_bool_list(b68_lean, "sHighQ149")
 
-    def build_async(U, V, sel):
+    def build_async(U: tuple[int, ...], V: tuple[int, ...], sel: tuple[int, ...]) -> tuple[int, ...]:
         return reduce(lambda acc, b: acc + (V if b else U), sel, ())
 
-    def min_qu_ratio(sel):
+    def min_qu_ratio(sel: tuple[int, ...]) -> sp.Rational:
         w0 = build_async(u5, v3, sel)
         S = len(w0)
         A, _ = fast_ones_drift(w0)
         D = (1 << S) - (3 ** A)
 
-        def rot_qu(j):
+        def rot_qu(j: int) -> sp.Rational:
             sj = sel[j:] + sel[:j]
             _, dr = fast_ones_drift(build_async(u5, v3, sj))
             qu, rem = divmod(5 * dr - 23 * D, 48)
@@ -249,7 +251,7 @@ def verify_same_sa_split(lean_dir: pathlib.Path) -> list[dict]:
         (485, 306, 6, 17, None),
     )
 
-    def eval_case(item):
+    def eval_case(item: tuple) -> dict:
         S, A, n0, n1, evader_sel = item
         w_sorted = c27 * n0 + c19 * n1
         a_s, dr_s = fast_ones_drift(w_sorted)
@@ -272,33 +274,28 @@ def verify_same_sa_split(lean_dir: pathlib.Path) -> list[dict]:
     return list(map(eval_case, cases))
 
 
+def syracuse_steps_to_one(n: int) -> int:
+    """Count recursive shortcut Syracuse steps from positive integer `n` to `1`."""
+    return 0 if n == 1 else 1 + syracuse_steps_to_one((3 * n + 1) // 2 if (n % 2 == 1) else (n // 2))
+
+
 def verify_diophantine_routes(lean_dir: pathlib.Path) -> dict:
     """Verify Route 2 (sub-17/27 x_min <= 146) and Route 1 (Baker-Rhin x Stern-Brocot tower)."""
-    # Route 2 exact threshold & Syracuse convergence check up to 146
     assert (3 * 147 + 1) ** 17 < (1 << 27) * (147 ** 17)
     assert (3 * 146 + 1) ** 17 >= (1 << 27) * (146 ** 17)
 
-    def syracuse_steps_to_one(n: int) -> int:
-        steps = 0
-        while n != 1:
-            n = (3 * n + 1) // 2 if (n % 2 == 1) else (n // 2)
-            steps += 1
-        return steps
-
-    steps_map = list(map(syracuse_steps_to_one, range(1, 147)))
-    max_steps_146 = max(steps_map)
+    max_steps_146 = max(map(syracuse_steps_to_one, range(1, 147)))
     assert max_steps_146 <= 77
 
-    # Route 1 exact Baker-Rhin constant & Level-4 (c485, c1054) Stern-Brocot tower witness
     assert 30 * (10 ** 55) + 18 < (1 << 189)
     c485 = extract_lean_bool_list(lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean", "c485List")
     c84 = extract_lean_bool_list(lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean", "c84List")
-    c1054 = tuple(int(((k + 1) * 665) // 1054 != (k * 665) // 1054) for k in range(1054))
+    c1054 = christoffel_bits(1054, 665)
     assert c485 + c485 + c84 == c1054
     assert (1 << 1054) < (3 ** 665) <= (1 << 1055)
     assert (1 << 189) * ((1 << 57) ** 15) == (1 << 1044) <= (1 << 1053)
 
-    # Point 2: Parameterized (a=2, b=3, kappa, K) tower caps at (c485, c1054)
+    # Parameterised (a=2, b=3, kappa, K) tower caps at (c485, c1054)
     assert (2 * (10 ** 6) + 18) < (1 << 21)
     assert (2 * (10 ** 6) + 18) * ((1 << 344) ** 3) < (1 << 1053)
     assert (2 * (10 ** 3) + 18) < (1 << 11)
@@ -322,7 +319,7 @@ def verify_general_ab_cocycle() -> dict:
     a, b = sp.symbols("a b")
     SU, AU, dU = sp.symbols("SU AU dU")
     SV, AV, dV = sp.symbols("SV AV dV")
-    St, At, dt, Qt = sp.symbols("St At dt Qt")
+    St, At, dt = sp.symbols("St At dt")
     du_sym, dv_sym = sp.symbols("du_sym dv_sym")
 
     aU, bU = a ** SU, b ** AU
@@ -331,11 +328,9 @@ def verify_general_ab_cocycle() -> dict:
     DU, DV, Dt = aU - bU, aV - bV, aT - bT
     det_UV = DU * dV - DV * dU
 
-    # 1. General (a, b) commutator identity
     comm_ab = sp.expand((bV * dU + aU * dV) - (bU * dV + aV * dU) - det_UV)
     assert comm_ab == 0, f"General (a, b) commutator failed: {comm_ab}"
 
-    # 2. General (a, b) determinant inductive steps
     lhs_f = DU * (bT * dU + aU * dt) - dU * (aU * aT - bU * bT)
     rhs_f = aU * (DU * dt - dU * Dt)
     assert sp.expand(lhs_f - rhs_f) == 0
@@ -344,68 +339,60 @@ def verify_general_ab_cocycle() -> dict:
     rhs_t = aV * (DU * dt - dU * Dt) + det_UV * bT
     assert sp.expand(lhs_t - rhs_t) == 0
 
-    # 3. Base determinant det_{a,b}([0], [1]) == a - 1
     det_base = (a ** 1 - b ** 0) * 1 - (a ** 1 - b ** 1) * 0
     assert sp.expand(det_base - (a - 1)) == 0
 
-    # 4. Four Stern-Brocot (a, b) recurrences
-    sb_ab_res = [
+    sb_ab_res = (
         sp.expand((DU * (bV * dU + aU * dV) - (aU * aV - bU * bV) * dU) - aU * det_UV),
         sp.expand(((aU * aV - bU * bV) * dV - DV * (bV * dU + aU * dV)) - bV * det_UV),
         sp.expand((DU * (bU * dV + aV * dU) - (aV * aU - bV * bU) * dU) - bU * det_UV),
         sp.expand(((aV * aU - bV * bU) * dV - DV * (bU * dV + aV * dU)) - aV * det_UV),
-    ]
-    assert all(r == 0 for r in sb_ab_res), f"General (a, b) SB recurrences failed: {sb_ab_res}"
+    )
+    assert all(map(lambda r: r == 0, sb_ab_res)), f"General (a, b) SB recurrences failed: {sb_ab_res}"
 
-    # 5. General (a, b) adjacent-swap formula: (a - 1) * a^SU * b^AV
     drift_u01v_ab = (bV * b) * du_sym + aU * (bV * a + a * a * dv_sym)
     drift_u10v_ab = (bV * b) * du_sym + aU * (bV * 1 + a * a * dv_sym)
     swap_ab_res = sp.expand((drift_u01v_ab - drift_u10v_ab) - (a - 1) * aU * bV)
     assert swap_ab_res == 0, f"General (a, b) swap residual failed: {swap_ab_res}"
 
-    # 6. Generalized Horner drift & sharpness witnesses (3x - 1, 5x + 1, 3x + 5)
-    def gen_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
-        def step(acc: tuple[int, int], bit: int) -> tuple[int, int]:
-            ones, d = acc
-            return (ones + 1, (b_val ** ones) + a_val * d) if bit else (ones, a_val * d)
-        return reduce(step, reversed(w), (0, 0))[1]
-
     w_3m1 = (1, 1, 0)
-    assert ((2 ** 3 - 3 ** 2) * 5) == (-1) * gen_drift(2, 3, w_3m1)
+    assert ((2 ** 3 - 3 ** 2) * 5) == (-1) * gen_horner_drift(2, 3, w_3m1)
     w_5p1_13 = (1, 1, 1, 0, 0, 0, 0)
-    assert ((2 ** 7 - 5 ** 3) * 13) == 1 * gen_drift(2, 5, w_5p1_13)
+    assert ((2 ** 7 - 5 ** 3) * 13) == 1 * gen_horner_drift(2, 5, w_5p1_13)
     w_5p1_17 = (1, 1, 0, 0, 1, 0, 0)
-    assert ((2 ** 7 - 5 ** 3) * 17) == 1 * gen_drift(2, 5, w_5p1_17)
+    assert ((2 ** 7 - 5 ** 3) * 17) == 1 * gen_horner_drift(2, 5, w_5p1_17)
     w_3p5_base = (1, 1, 0, 1, 0)
     w_3p5_alt = (1, 0, 1, 1, 0)
-    assert ((2 ** 5 - 3 ** 3) * 23) == 5 * gen_drift(2, 3, w_3p5_base)
-    assert ((2 ** 5 - 3 ** 3) * 29) == 5 * gen_drift(2, 3, w_3p5_alt)
+    assert ((2 ** 5 - 3 ** 3) * 23) == 5 * gen_horner_drift(2, 3, w_3p5_base)
+    assert ((2 ** 5 - 3 ** 3) * 29) == 5 * gen_horner_drift(2, 3, w_3p5_alt)
 
-    # Point 1: Halbeisen-Hungerbuhler envelope spot-checks (Level-0 & (11010, 110))
-    for A_w, p_w in [(3, 2), (4, 3)]:
+    def check_hh_level0(pair: tuple[int, int]) -> bool:
+        A_w, p_w = pair
         w_rev = (1,) * A_w + (0,) * p_w
         w_srt = (0,) * p_w + (1,) * A_w
         w_mix = (1, 0) * min(A_w, p_w) + (1,) * max(0, A_w - p_w) + (0,) * max(0, p_w - A_w)
-        assert gen_drift(2, 3, w_rev) == (3 ** A_w - 2 ** A_w)
-        assert gen_drift(2, 3, w_srt) == (2 ** p_w) * (3 ** A_w - 2 ** A_w)
-        assert gen_drift(2, 3, w_rev) <= gen_drift(2, 3, w_mix) <= gen_drift(2, 3, w_srt)
+        assert gen_horner_drift(2, 3, w_rev) == (3 ** A_w - 2 ** A_w)
+        assert gen_horner_drift(2, 3, w_srt) == (2 ** p_w) * (3 ** A_w - 2 ** A_w)
+        assert gen_horner_drift(2, 3, w_rev) <= gen_horner_drift(2, 3, w_mix) <= gen_horner_drift(2, 3, w_srt)
+        return True
+
+    assert all(map(check_hh_level0, ((3, 2), (4, 3))))
 
     U5 = (1, 1, 0, 1, 0)
     V3 = (1, 1, 0)
-    assert gen_drift(5, 7, V3 + V3 + U5) <= gen_drift(5, 7, U5 + V3 + V3)
+    assert gen_horner_drift(5, 7, V3 + V3 + U5) <= gen_horner_drift(5, 7, U5 + V3 + V3)
 
-    # Point 4: Multi-block k-ary synchronous subshifts
-    ternary_5_3 = [
+    ternary_5_3 = (
         (1, 1, 0, 1, 0),
         (1, 0, 1, 1, 0),
         (1, 1, 0, 0, 1),
-    ]
-    t_drifts = [gen_drift(2, 3, blk) for blk in ternary_5_3]
+    )
+    t_drifts = list(map(lambda blk: gen_horner_drift(2, 3, blk), ternary_5_3))
     assert t_drifts == [23, 29, 31]
-    assert all((d - 23) % 2 == 0 and 0 <= (d - 23) // 2 <= 5 for d in t_drifts)
-    assert all(d % 5 != 0 for d in t_drifts)
+    assert all(map(lambda d: (d - 23) % 2 == 0 and 0 <= (d - 23) // 2 <= 5, t_drifts))
+    assert all(map(lambda d: d % 5 != 0, t_drifts))
 
-    blocks_7_4 = [
+    blocks_7_4 = (
         (1, 1, 1, 1, 0, 0, 0),
         (1, 1, 1, 0, 1, 0, 0),
         (1, 1, 0, 1, 1, 0, 0),
@@ -419,20 +406,20 @@ def verify_general_ab_cocycle() -> dict:
         (1, 0, 1, 0, 1, 1, 0),
         (1, 0, 1, 1, 0, 0, 1),
         (1, 1, 0, 0, 1, 0, 1),
-    ]
+    )
     assert len(set(blocks_7_4)) == 13 and (1 << 7) < (13 ** 2)
-    b74_drifts = [gen_drift(2, 3, blk) for blk in blocks_7_4]
-    assert all(len(blk) == 7 and sum(blk) == 4 and d % 47 != 0 for blk, d in zip(blocks_7_4, b74_drifts))
-    assert all((d - 65) % 2 == 0 and 0 <= (d - 65) // 2 <= 46 for d in b74_drifts)
+    b74_drifts = list(map(lambda blk: gen_horner_drift(2, 3, blk), blocks_7_4))
+    assert all(map(lambda bd: len(bd[0]) == 7 and sum(bd[0]) == 4 and bd[1] % 47 != 0, zip(blocks_7_4, b74_drifts)))
+    assert all(map(lambda d: (d - 65) % 2 == 0 and 0 <= (d - 65) // 2 <= 46, b74_drifts))
 
     return {
         "gen_ab_commutator_residual": 0,
         "gen_ab_det_base": "a - 1",
         "gen_ab_stern_brocot_residuals": [0, 0, 0, 0],
         "gen_ab_adjacent_swap_residual": 0,
-        "sharpness_3x_minus_1": {"w": "110", "x0": 5, "drift": gen_drift(2, 3, w_3m1)},
-        "sharpness_5x_plus_1_13": {"w": "1110000", "x0": 13, "drift": gen_drift(2, 5, w_5p1_13)},
-        "sharpness_5x_plus_1_17": {"w": "1100100", "x0": 17, "drift": gen_drift(2, 5, w_5p1_17)},
+        "sharpness_3x_minus_1": {"w": "110", "x0": 5, "drift": gen_horner_drift(2, 3, w_3m1)},
+        "sharpness_5x_plus_1_13": {"w": "1110000", "x0": 13, "drift": gen_horner_drift(2, 5, w_5p1_13)},
+        "sharpness_5x_plus_1_17": {"w": "1100100", "x0": 17, "drift": gen_horner_drift(2, 5, w_5p1_17)},
         "sharpness_3x_plus_5": {"w0": "11010", "x0": 23, "w1": "10110", "x1": 29},
         "ternary_5_3_drifts": t_drifts,
         "seven_four_13ary_count": len(blocks_7_4),
@@ -443,91 +430,113 @@ def verify_general_ab_cocycle() -> dict:
 
 def verify_balanced_2b_and_swap_closure() -> dict:
     """Verify elementary 2^S - b^A = 1, balanced (2,b,1) classification, and (2,b,1) swap closure."""
-    def gen_drift(a_val: int, b_val: int, w: tuple[int, ...]) -> int:
-        ones = 0
-        d = 0
-        for bit in reversed(w):
-            if bit:
-                d = (b_val ** ones) + a_val * d
-                ones += 1
-            else:
-                d = a_val * d
-        return d
-
     # 1. Elementary 2^S - b^A = 1 across odd 3 <= b <= 99, 1 <= A <= 12
-    solutions = []
-    for b in range(3, 100, 2):
-        for A in range(1, 13):
-            rhs = (b ** A) + 1
-            if (rhs & (rhs - 1)) == 0:
-                S = rhs.bit_length() - 1
-                solutions.append((b, A, S))
-                assert A == 1 and b == (1 << S) - 1, f"Unexpected solution {(b, A, S)}"
+    def check_pow_eq_one(pair: tuple[int, int]) -> tuple[int, int, int] | None:
+        b, A = pair
+        rhs = (b ** A) + 1
+        if (rhs & (rhs - 1)) != 0:
+            return None
+        S = rhs.bit_length() - 1
+        assert A == 1 and b == (1 << S) - 1, f"Unexpected solution {(b, A, S)}"
+        return (b, A, S)
+
+    solutions = list(
+        filter(
+            None,
+            map(check_pow_eq_one, itertools.product(range(3, 100, 2), range(1, 13))),
+        )
+    )
     assert (3, 1, 2) in solutions and (7, 1, 3) in solutions and (15, 1, 4) in solutions
     assert (31, 1, 5) in solutions and (63, 1, 6) in solutions
 
-    # 2. Verify Mersenne balanced cycles {1, 2^(S-1), ..., 2} for b in {3, 7, 15, 31}
-    mersenne_verified = []
-    for S in [2, 3, 4, 5]:
+    # 2. Verify Mersenne balanced cycles {1, 2^(S-1), ..., 2} for S in {2, 3, 4, 5}
+    def check_mersenne_orbit(S: int) -> dict:
         b = (1 << S) - 1
-        orbit = [1] + [1 << (S - k) for k in range(1, S)]
-        for k in range(S):
+        orbit = [1] + list(map(lambda k: 1 << (S - k), range(1, S)))
+
+        def step_ok(k: int) -> bool:
             if k == 0:
                 assert 2 * orbit[(k + 1) % S] == b * orbit[k] + 1
             else:
                 assert 2 * orbit[(k + 1) % S] == orbit[k]
-        mersenne_verified.append({"b": b, "S": S, "orbit": orbit})
+            return True
+
+        assert all(map(step_ok, range(S)))
+        return {"b": b, "S": S, "orbit": orbit}
+
+    mersenne_verified = list(map(check_mersenne_orbit, (2, 3, 4, 5)))
 
     # 3. Verify b = 5 admits zero primitive balanced (c = 0) cycles for S <= 15
-    checked_b5_pairs = 0
-    for S in range(3, 16):
-        for A in range(1, S):
-            if math.gcd(A, S) == 1 and (5 ** A) < (1 << S):
-                w = tuple(int(((k + 1) * A) // S != (k * A) // S) for k in range(S))
-                D = (1 << S) - (5 ** A)
-                dr = gen_drift(2, 5, w)
-                assert dr % D != 0, f"Unexpected balanced 5x+1 cycle at (A={A}, S={S})"
-                checked_b5_pairs += 1
+    def check_b5_balanced(pair: tuple[int, int]) -> int:
+        S, A = pair
+        w = christoffel_bits(S, A)
+        D = (1 << S) - (5 ** A)
+        dr = gen_horner_drift(2, 5, w)
+        assert dr % D != 0, f"Unexpected balanced 5x+1 cycle at (A={A}, S={S})"
+        return 1
+
+    b5_pairs = filter(
+        lambda sa: sa[1] < sa[0] and math.gcd(sa[1], sa[0]) == 1 and (5 ** sa[1]) < (1 << sa[0]),
+        itertools.product(range(3, 16), range(1, 15)),
+    )
+    checked_b5_pairs = sum(map(check_b5_balanced, b5_pairs))
     assert checked_b5_pairs > 0
 
     # 4. Universal (2, b, 1) adjacent-swap synchronous closure for b in {3, 5, 7}
-    swap_cases_checked = 0
-    test_pairs = [
-        (3, (1, 1), (1, 0)),       # B0 = 111010 (6, 4)? wait 3^4=81 > 2^6=64; use u=(1,1), v=(0,1,0) -> (7,4): 3^4=81 < 128
+    test_pairs = (
+        (3, (1, 1), (1, 0)),
         (3, (1, 1), (0, 1, 0)),
-        (5, (1,), (0, 0, 0, 0)),   # P=7, Q=2? B0=1100000 -> P=7, Q=2: 5^2=25 < 128
-        (7, (1,), (0, 0, 0, 0)),   # P=7, Q=2: 7^2=49 < 128
-    ]
-    for b, u, v in test_pairs:
+        (5, (1,), (0, 0, 0, 0)),
+        (7, (1,), (0, 0, 0, 0)),
+    )
+
+    def check_swap_family(spec: tuple[int, tuple[int, ...], tuple[int, ...]]) -> int:
+        b, u, v = spec
         B0 = u + (1, 0) + v
         B1 = u + (0, 1) + v
         P = len(B0)
         Q = sum(B0)
         if b ** Q >= (1 << P):
-            continue
-        assert gen_drift(2, b, B1) - gen_drift(2, b, B0) == (2 ** len(u)) * (b ** sum(v))
-        for N in range(2, 5):
-            for mask in range(1, (1 << N) - 1):
-                s = [(mask >> idx) & 1 for idx in range(N)]
-                w = tuple(bit for sel in s for bit in (B1 if sel else B0))
-                Dw = (1 << len(w)) - (b ** sum(w))
-                assert gen_drift(2, b, w) % Dw != 0
-                swap_cases_checked += 1
+            return 0
+        assert gen_horner_drift(2, b, B1) - gen_horner_drift(2, b, B0) == (2 ** len(u)) * (b ** sum(v))
+
+        def check_mask(n_mask: tuple[int, int]) -> int:
+            N, mask = n_mask
+            s = map(lambda idx: (mask >> idx) & 1, range(N))
+            w = reduce(lambda acc, sel: acc + (B1 if sel else B0), s, ())
+            Dw = (1 << len(w)) - (b ** sum(w))
+            assert gen_horner_drift(2, b, w) % Dw != 0
+            return 1
+
+        pairs_n_mask = reduce(
+            lambda acc, N: acc + list(map(lambda m: (N, m), range(1, (1 << N) - 1))),
+            range(2, 5),
+            [],
+        )
+        return sum(map(check_mask, pairs_n_mask))
+
+    swap_cases_checked = sum(map(check_swap_family, test_pairs))
     assert swap_cases_checked > 0
 
-    # 5. Full balanced (2, b, 1) coprimality gcd(2^S - b^A, C_{2,b}(rot)) == 1 (Lagarias 1990 reduced rational cycles)
-    coprime_rotations_checked = 0
-    for b in [3, 5, 7, 9, 11, 15]:
-        for S in range(2, 13):
-            for A in range(1, S):
-                if math.gcd(A, S) != 1:
-                    continue
-                ml = tuple(int(((k + 1) * A) // S != (k * A) // S) for k in range(S))
-                D = (1 << S) - (b ** A)
-                for r in range(S):
-                    rot = ml[r:] + ml[:r]
-                    assert math.gcd(D, gen_drift(2, b, rot)) == 1
-                    coprime_rotations_checked += 1
+    # 5. Full balanced (2, b, 1) coprimality gcd(2^S - b^A, C_{2,b}(rot)) == 1
+    coprime_base = filter(
+        lambda bsa: bsa[2] < bsa[1] and math.gcd(bsa[2], bsa[1]) == 1,
+        itertools.product((3, 5, 7, 9, 11, 15), range(2, 13), range(1, 12)),
+    )
+
+    def check_coprime_rotations(bsa: tuple[int, int, int]) -> int:
+        b, S, A = bsa
+        ml = christoffel_bits(S, A)
+        D = (1 << S) - (b ** A)
+
+        def rot_ok(r: int) -> int:
+            rot = ml[r:] + ml[:r]
+            assert math.gcd(D, gen_horner_drift(2, b, rot)) == 1
+            return 1
+
+        return sum(map(rot_ok, range(S)))
+
+    coprime_rotations_checked = sum(map(check_coprime_rotations, coprime_base))
     assert coprime_rotations_checked > 0
 
     return {
@@ -579,7 +588,6 @@ def verify_subshift_free_vise(lean_dir: pathlib.Path) -> dict:
     assert DU485 < (3 ** 306)
     assert 20 * (10 ** 55) * ((1 << 57) ** 15) < (1 << 1053)
 
-    # Exact 2^a-scaled super-critical stammer determinant check on V = 011, Rem = 0^14 1^6
     V_sup = (0, 1, 1)
     Rem_sup = (0,) * 14 + (1,) * 6
     det_sup = abs(list_stammer_det(V_sup, Rem_sup))
@@ -589,7 +597,6 @@ def verify_subshift_free_vise(lean_dir: pathlib.Path) -> dict:
     rhs_scaled = (1 << len(Rem_sup)) * (((3 ** q_V) - (1 << len(V_sup))) * (3 ** a_rem) + (1 << a_rem) * c_V)
     assert lhs_scaled < rhs_scaled
 
-    # Non-vacuity witnesses matching `subshift_free_vise_nonvacuity_witnesses`
     sparse_400 = (1, 1) + (0,) * 398
     a_sp, c_sp = fast_ones_drift(sparse_400)
     D_sp = (1 << 400) - (3 ** a_sp)

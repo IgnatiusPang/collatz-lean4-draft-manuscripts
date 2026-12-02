@@ -1,4 +1,5 @@
-import CollatzAnalytic.LcmBoundSharp
+import Mathlib.Tactic.NormNum
+import CollatzAnalytic.LcmBound
 
 /-!
 # Phase 69A: kernel certificate `lcm(1..n) ≤ (291 / 100) ^ n` for `n ≤ 212940`
@@ -104,13 +105,4 @@ theorem lcmUpTo_le_291_pow_of_le (n : ℕ) (h : n ≤ 212940) : lcmUpTo n * 100 
   · exact chainOk_sound lcm291Depths 1 1 212940 le_rfl Nat.one_pos (by simp [lcmUpTo])
       lcm291Depths_ok n hn h
 
-/-- Non-vacuity at the top of the range. -/
-example : lcmUpTo 212940 * 100 ^ 212940 ≤ 291 ^ 212940 := lcmUpTo_le_291_pow_of_le 212940 le_rfl
-
-/-- Non-vacuity at the extremal point `n = 113` (where `lcm(1..n) ^ (1 / n) ≈ 2.8259`). -/
-example : lcmUpTo 113 * 100 ^ 113 ≤ 291 ^ 113 := lcmUpTo_le_291_pow_of_le 113 (by norm_num)
-
 end CollatzAnalytic
-
-#print axioms CollatzAnalytic.lcm291Depths_ok
-#print axioms CollatzAnalytic.lcmUpTo_le_291_pow_of_le

@@ -99,7 +99,6 @@ theorem block_upper_bound (w : ℕ → Bool) (x : ℕ → ℕ) (x_min k r : ℕ)
 if two `k`-spans at shifts `r₁` and `r₂` exhibit Myhill interval dissonance
 `spanWeight w k r₂ + d ≤ spanWeight w k r₁`, then any Collatz orbit bounded in `[x_min, x_max]`
 obeys `3 ^ d * (3 * x_min) ^ spanWeight w k r₂ * x_min ^ 2 ≤ (3 * x_min + 1) ^ spanWeight w k r₂ * x_max ^ 2`. -/
--- [Manuscript: Section 2, Proof of Proposition 2.2 (prop:spread-four-clamp)]
 theorem pythagorean_comma_myhill_spread_pump (w : ℕ → Bool) (x : ℕ → ℕ)
     (x_min x_max k r₁ r₂ d : ℕ)
     (hstep : ∀ j, IsCollatzStep (w j) (x j) (x (j + 1)))
@@ -142,48 +141,4 @@ theorem pythagorean_comma_myhill_spread_pump (w : ℕ → Bool) (x : ℕ → ℕ
     exact hmul
   exact Nat.le_of_mul_le_mul_left h_rearr h2k_pos
 
-/-- **Dissonance `Δ_k ≥ 3` with an all-zero `k`-block forces spread `> 5` (`5 * x_min < x_max`):**
-rules out narrow-spread cycles (`x_max ≤ 4 * x_min` and `20 * x_max ≤ 61 * x_min`) unconditionally
-without any `x_min`-dependent error factor. -/
-theorem myhill_zero_block_three_ones_forces_spread_gt_five (w : ℕ → Bool) (x : ℕ → ℕ)
-    (x_min x_max k r₁ r₂ : ℕ) (hx_pos : 1 ≤ x_min)
-    (hstep : ∀ j, IsCollatzStep (w j) (x j) (x (j + 1)))
-    (hbounds : ∀ j, x_min ≤ x j ∧ x j ≤ x_max)
-    (hzero : spanWeight w k r₂ = 0) (hthree : 3 ≤ spanWeight w k r₁) :
-    27 * x_min ^ 2 ≤ x_max ^ 2 ∧ 5 * x_min < x_max := by
-  have hpump := pythagorean_comma_myhill_spread_pump w x x_min x_max k r₁ r₂ 3 hstep hbounds
-    (by omega)
-  rw [hzero, pow_zero, pow_zero, mul_one, one_mul] at hpump
-  have h27 : 27 * x_min ^ 2 ≤ x_max ^ 2 := by simpa using hpump
-  have hlt_sq : (5 * x_min) ^ 2 < x_max ^ 2 := by nlinarith
-  have hlt : 5 * x_min < x_max := by nlinarith
-  exact ⟨h27, hlt⟩
-
-/-- Non-vacuity (`> 2^27`) + 5-foil verification:
-exercises `spanWeight` on `w65_slip` (1-swap perturbation of `B-40` `(65, 41)`), `ghostWord28`
-(`D = 2^28 - 9 > 2^27`, `Δ_2 = 2`), trivial `1 ↔ 2` cycle, `3n-1` (`5`, `D = 2^3 - 3^2 < 0`),
-`5n+1` (`13`, `D = 2^10 - 5^3 = 899`), and `3n+13` (`211`, `D = 2^8 - 3^5 = 13`). -/
-example :
-    ((2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 9) ∧
-    spanWeight (fun k => decide (k % 28 < 2)) 2 0 = 2 ∧
-    spanWeight (fun k => decide (k % 28 < 2)) 2 2 = 0 ∧
-    (∀ k, IsCollatzStep (decide (k % 2 = 0)) (if k % 2 = 0 then 1 else 2)
-      (if (k + 1) % 2 = 0 then 1 else 2)) ∧
-    ((2 : ℤ) ^ 3 - 3 ^ 2 < 0) ∧
-    ((2 : ℤ) ^ 10 - 5 ^ 3 = 899) ∧
-    ((2 : ℤ) ^ 8 - 3 ^ 5 = 13) := by
-  refine ⟨by norm_num, by decide, by decide, ?_, by norm_num, by norm_num, by norm_num⟩
-  intro k
-  unfold IsCollatzStep
-  rcases Nat.mod_two_eq_zero_or_one k with hk | hk
-  · have hk1 : (k + 1) % 2 = 1 := by omega
-    simp [hk, hk1]
-  · have hk1 : (k + 1) % 2 = 0 := by omega
-    simp [hk, hk1]
-
 end CollatzAnalytic.MyhillPythagoreanSpread
-
-#print axioms CollatzAnalytic.MyhillPythagoreanSpread.block_lower_bound
-#print axioms CollatzAnalytic.MyhillPythagoreanSpread.block_upper_bound
-#print axioms CollatzAnalytic.MyhillPythagoreanSpread.pythagorean_comma_myhill_spread_pump
-#print axioms CollatzAnalytic.MyhillPythagoreanSpread.myhill_zero_block_three_ones_forces_spread_gt_five

@@ -193,64 +193,6 @@ theorem stammer_cycle_den_dvd_det (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → 
   have hcop : IsCoprime D ((2 : ℤ) ^ (r * p)) := hcop_base.pow_right
   exact hcop.dvd_of_dvd_mul_left hdvd_lhs
 
-/-- **Sub-cycle collapse when `stammerDet = 0`:** any rational/integer solution `D * x₀ = wordC S W`
-(`D ≠ 0`) simultaneously solves the `p`-step cycle equation for `V` and the `m`-step cycle equation for
-`Rem`. -/
-theorem stammer_cycle_det_zero_subcycle (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
-    (x₀ : ℤ) (hD_ne : (2 : ℤ) ^ (r * p + m) -
-      (3 : ℤ) ^ onesTotal (r * p + m) (stammerWord V p r Rem) ≠ 0)
-    (heq : ((2 : ℤ) ^ (r * p + m) -
-      (3 : ℤ) ^ onesTotal (r * p + m) (stammerWord V p r Rem)) * x₀ =
-        (wordC (r * p + m) (stammerWord V p r Rem) : ℤ))
-    (hdet0 : stammerDet V p Rem m = 0) :
-    ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * x₀ = (wordC p V : ℤ) ∧
-    ((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) * x₀ = (wordC m Rem : ℤ) := by
-  have hid := stammerWord_det_identity V p r Rem m
-  rw [hdet0, mul_zero, ← heq] at hid
-  set D : ℤ := (2 : ℤ) ^ (r * p + m) - (3 : ℤ) ^ onesTotal (r * p + m) (stammerWord V p r Rem)
-  have hid_fac : D * (((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * x₀ - (wordC p V : ℤ)) = 0 := by
-    linarith
-  have hV : ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * x₀ = (wordC p V : ℤ) := by
-    rcases mul_eq_zero.mp hid_fac with hz | hz
-    · exact absurd hz hD_ne
-    · linarith
-  have hdet_eq : ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * (wordC m Rem : ℤ) =
-      ((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) * (wordC p V : ℤ) := by
-    unfold stammerDet at hdet0
-    linarith
-  by_cases hDV : (2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V = 0
-  · refine ⟨hV, ?_⟩
-    rw [hDV, zero_mul] at hV hdet_eq
-    have hCV0 : (wordC p V : ℤ) = 0 := hV.symm
-    -- If `wordC p V = 0`, all digits in `V` are false so `onesTotal p V = 0`, contradicting `2^p = 1`?
-    -- No! `p = 0` gives `2^0 - 3^0 = 0`, in which case `r * p = 0`, `D = 2^m - 3^a`, `W = Rem`!
-    by_cases hp0 : p = 0
-    · subst hp0
-      have hm_eq : stammerWord V 0 r Rem = Rem := by
-        funext k
-        simp [stammerWord]
-      have hD_eq : D = (2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem := by
-        dsimp only [D]
-        simp [hm_eq]
-      simp only [Nat.mul_zero, zero_add, hm_eq] at heq
-      simpa [hD_eq] using heq
-    · have hp_odd := two_pow_sub_three_pow_odd (S := p) (A := onesTotal p V) (Nat.pos_of_ne_zero hp0)
-      exfalso
-      omega
-  · have hmul : ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) *
-        (((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) * x₀ - (wordC m Rem : ℤ)) = 0 := by
-      calc ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) *
-            (((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) * x₀ - (wordC m Rem : ℤ))
-          = ((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) *
-              (((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * x₀) -
-            ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * (wordC m Rem : ℤ) := by ring
-        _ = ((2 : ℤ) ^ m - (3 : ℤ) ^ onesTotal m Rem) * (wordC p V : ℤ) -
-              ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) * (wordC m Rem : ℤ) := by rw [hV]
-        _ = 0 := by linarith
-    rcases mul_eq_zero.mp hmul with hz | hz
-    · exact absurd hz hDV
-    · exact ⟨hV, by linarith⟩
-
 /-- **Non-zero determinant `D ≤ |stammerDet|` bound:** when `stammerDet ≠ 0` and
 `3^A < 2^S` (`S = r * p + m ≥ 1`), any `S`-periodic positive Collatz cycle with parity word
 `stammerWord V p r Rem` enforces `2^S - 3^A ≤ (stammerDet V p Rem m).natAbs`. -/
@@ -286,33 +228,4 @@ theorem stammer_cycle_den_le_detAbs (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ �
   have hdet_pos : 0 < (stammerDet V p Rem m).natAbs := Int.natAbs_pos.mpr hdet_ne
   exact Nat.le_of_dvd hdet_pos hdvd_abs
 
-/-! ## 3. Non-Vacuity Above `2^27` & Mandatory Five-Foil Discrimination -/
-
-/-- Non-vacuity & 5-foil verification:
-1. Stammering identity + non-zero determinant works for arbitrary `(V, Rem)` (`V = 101`, `Rem = 1101`,
-   `stammerDet = 54 ≠ 0`);
-2. On `ghostWord28` (stammered `0` prefix / tail `(1, 1)`) `D = 2^28 - 9 > 2^27` does NOT divide
-   `wordC = 5`, rejecting the `ℤ[1/6]` ghost;
-3. `3n - 1` at `5` (`w = 110`) has `D_V = 2^3 - 3^2 < 0` (`hratio` fails) and `stammerDet = 0`;
-4. `5n + 1` at `13` (`2^10 - 5^3 = 899`) changes the multiplier;
-5. `3n + 13` at `211` rescales `wordC` by `13`. -/
-example :
-    (stammerDet (fun k => decide (k % 3 ≠ 1)) 3 (fun k => decide (k < 2 ∨ k = 3)) 4 = 54) ∧
-    (¬ ((2 : ℤ) ^ 28 - 3 ^ 2) ∣ 5 ∧ (2 : ℤ) ^ 27 < (2 : ℤ) ^ 28 - 3 ^ 2) ∧
-    ((2 : ℤ) ^ 3 - 3 ^ 2 < 0 ∧
-      stammerDet (fun k => decide (k < 2)) 3 (fun k => decide (k < 2)) 3 = 0) ∧
-    ((2 : ℤ) ^ 10 - 5 ^ 3 = 899 ∧ (2 : ℤ) ^ 10 - 3 ^ 3 = 997) ∧
-    (13 * 5 = 65) := by
-  have hdet : stammerDet (fun k => decide (k % 3 ≠ 1)) 3 (fun k => decide (k < 2 ∨ k = 3)) 4 = 54 := by
-    decide
-  have hdet0_neg5 : stammerDet (fun k => decide (k < 2)) 3 (fun k => decide (k < 2)) 3 = 0 := by
-    decide
-  refine ⟨hdet, ⟨by norm_num, by norm_num⟩, ⟨by norm_num, hdet0_neg5⟩, by decide, by decide⟩
-
 end CollatzAnalytic.StammeringSubwordCycles
-
-#print axioms CollatzAnalytic.StammeringSubwordCycles.onesTotal_stammerWord
-#print axioms CollatzAnalytic.StammeringSubwordCycles.stammerWord_det_identity
-#print axioms CollatzAnalytic.StammeringSubwordCycles.stammer_cycle_den_dvd_det
-#print axioms CollatzAnalytic.StammeringSubwordCycles.stammer_cycle_det_zero_subcycle
-#print axioms CollatzAnalytic.StammeringSubwordCycles.stammer_cycle_den_le_detAbs

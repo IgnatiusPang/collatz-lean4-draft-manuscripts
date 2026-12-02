@@ -2,7 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
-import CollatzAnalytic.PolynomialSpreadBroxMyhill
+import CollatzAnalytic.NoChristoffelCycles
 
 /-!
 # Direction #2 (Side A): Structure of `Δ(w) = 2` & Strict Spread `< 4` Orbits
@@ -20,7 +20,6 @@ open CollatzAnalytic.NoChristoffelCycles
 
 /-- Under strict spread `x_max < 4 * x_min` (`1 ≤ x_min`), consecutive `false, false` (`00`) steps
 cannot occur anywhere along a positive Collatz trajectory. -/
--- [Manuscript: Section 2, Proposition 2.2(2) (prop:spread-four-clamp)]
 theorem strict_spread_four_forbids_double_zero (w : ℕ → Bool) (x : ℕ → ℕ)
     (x_min x_max : ℕ) (_hx_pos : 1 ≤ x_min) (hx_lt : x_max < 4 * x_min)
     (hstep : ∀ j, IsCollatzStep (w j) (x j) (x (j + 1)))
@@ -61,6 +60,3 @@ theorem spread_four_forbids_quadruple_one (w : ℕ → Bool) (x : ℕ → ℕ)
   omega
 
 end CollatzAnalytic.MyhillDeltaTwoStructure
-
-#print axioms CollatzAnalytic.MyhillDeltaTwoStructure.strict_spread_four_forbids_double_zero
-#print axioms CollatzAnalytic.MyhillDeltaTwoStructure.spread_four_forbids_quadruple_one

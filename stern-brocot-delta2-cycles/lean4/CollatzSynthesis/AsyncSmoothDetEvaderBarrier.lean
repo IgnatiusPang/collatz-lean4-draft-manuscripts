@@ -356,7 +356,6 @@ once `x_min` exceeds `(2^a * 3^b - d_U) / D_U`:
 2. `wEvader65` (`S = 65, A = 41, gcd = 1, D > 2^27`) simultaneously defeats BOTH `U` (`Q_U / D > 1`)
    and `V` (`|Q_V| / D > 1`) smooth-`det` sub-modulus squeezes across all `17` block rotations while
    maintaining `Δ = 2`, spread `< 4`, `NoCyclicTripleRun`, `min_self_hamming ≥ 8`, and `D ∤ drift`. -/
--- [Manuscript: Section 5, Table 2 (tab:barriers)]
 theorem async_smooth_det_submodulus_evader_barrier :
     (wEvader37.length = 37 ∧ shortcutOnes wEvader37 = 23 ∧ Nat.Coprime 37 23 ∧
       2 ^ 27 < cycleDen wEvader37 ∧
@@ -451,20 +450,4 @@ theorem async_smooth_det_submodulus_evader_barrier :
       exact ⟨checkAllBlockRotsUGtDen_sound hratio65 wEvader65_blk_qu_gt j hj,
         checkAllBlockRotsVGtDen_sound wEvader65_blk_qv_gt j hj⟩
 
-/-- Non-vacuity (`> 2^27` for both `wEvader37` and `wEvader65`) and 5-foil verification. -/
-example :
-    (2 ^ 27 < cycleDen wEvader37 ∧ ¬ (cycleDen wEvader37 ∣ shortcutWordDrift wEvader37)) ∧
-    (2 ^ 27 < cycleDen wEvader65 ∧ ¬ (cycleDen wEvader65 ∣ shortcutWordDrift wEvader65)) ∧
-    (2 ^ 3 < 3 ^ 2) ∧
-    ((2 : ℤ) ^ 10 - 5 ^ 3 = 899) ∧
-    (13 ∣ 13 * 5) :=
-  ⟨⟨async_smooth_det_submodulus_evader_barrier.1.2.2.2.1,
-      async_smooth_det_submodulus_evader_barrier.1.2.2.2.2.2.2.2.2.2.2.2⟩,
-    ⟨async_smooth_det_submodulus_evader_barrier.2.2.2.2.1,
-      async_smooth_det_submodulus_evader_barrier.2.2.2.2.2.2.2.2.2.2.2⟩,
-    by decide, by decide, by decide⟩
-
 end CollatzSynthesis.AsyncSmoothDetEvaderBarrier
-
-#print axioms CollatzSynthesis.AsyncSmoothDetEvaderBarrier.NoCyclicTripleRun
-#print axioms CollatzSynthesis.AsyncSmoothDetEvaderBarrier.async_smooth_det_submodulus_evader_barrier
