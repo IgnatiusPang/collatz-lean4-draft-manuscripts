@@ -1,0 +1,6 @@
+.agents export-ignore
+GEMINI.md export-ignore
+*.code-workspace export-ignore
+notes export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore

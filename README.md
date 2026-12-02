@@ -17,4 +17,12 @@ Each paper folder `<paper-slug>/` is organised into three self-contained subdire
 
 See [`PRE_ADVERTISEMENT_CHECKLIST.md`](PRE_ADVERTISEMENT_CHECKLIST.md) for the pre-release verification gates required before publishing or advertising any draft manuscript.
 
+## Citation
+
+If you use these manuscripts, Lean 4 extracts, or verification suites, please cite [`CITATION.cff`](CITATION.cff) (derived from `collatz-lean4-verified`, DOI `10.5281/zenodo.24649155`, key `collatz-lean4-verified` in [`references.md`](references.md)).
+
+## Licence & Attribution
+
+Licensed under the **Apache License, Version 2.0** ([LICENSE](LICENSE)) (`SPDX-License-Identifier: Apache-2.0`). Any redistribution must retain the attribution notices in [`NOTICE`](NOTICE) and [`CITATION.cff`](CITATION.cff).
+
 <!-- APAF Bioinformatics | README.md | Approved | 2026-12-02 -->

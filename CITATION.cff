@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use these draft manuscripts, Lean 4 formalisations, or verification suites, please cite them using this metadata."
+title: "collatz-lean4-draft-manuscripts: Standalone Draft Manuscripts, Machine-Checked Lean 4 Formalisations, and Exact Verification Suites"
+type: software
+authors:
+  - family-names: "Pang"
+    given-names: "Ignatius"
+    affiliation: "Australian Proteome Analysis Facility (APAF), Macquarie University"
+    orcid: "https://orcid.org/0000-0001-9703-5741"
+license: Apache-2.0
+version: "1.0.0"
+date-released: "2026-12-02"
+repository-code: "https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts"
+keywords:
+  - lean4
+  - formal-verification
+  - collatz-conjecture
+  - stern-brocot
+  - diophantine-approximation
+  - number-theory
+references:
+  - type: software
+    title: "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas"
+    authors:
+      - family-names: "Pang"
+        given-names: "Ignatius"
+    doi: "10.5281/zenodo.24649155"
+    license: Apache-2.0
