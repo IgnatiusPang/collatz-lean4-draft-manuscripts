@@ -1,10 +1,10 @@
-# Lean 4 Formalization Manifest (`delta2-phase-transition/lean4/`)
+# Lean 4 Formalisation Manifest (`stern-brocot-delta2-cycles/lean4/`)
 
 - **Toolchain:** `leanprover/lean4:v4.36.0` ([`lean-toolchain`](lean-toolchain))
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary $\Delta(w) = 2$ & $\mathbb{Z}[a, b]$ Paper Modules (13 Files)
+## 1. Primary $\Delta(w) = 2$ & $\mathbb{Z}[a, b]$ Paper Modules (14 Files)
 
 | Module Path | Role in Manuscript | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -17,6 +17,7 @@
 | [`CollatzAnalytic/DiophantineCycleBounds.lean`](CollatzAnalytic/DiophantineCycleBounds.lean) | §4–§5 (Baker–Rhin × lower & upper Stern–Brocot tower closures & unconditional sub-`17/27` trajectory exclusion) | `periodic_collatz_exists_min_pow_bound`, `baker_rhin_cycle_min_poly_bound`, `mechList_suffixBounded6`, `baker_rhin_stern_brocot_tower_no_cycle`, `baker_rhin_upper_stern_brocot_tower_no_cycle`, `c485_c1054_sub_two_pow_57_no_cycle`, `no_nontrivial_cycle_of_slope_le_17_27` |
 | [`CollatzAnalytic/ParameterizedDiophantineTower.lean`](CollatzAnalytic/ParameterizedDiophantineTower.lean) | §4 (Parameterized `(a, b, κ, C)` Diophantine tower & `(c485, c1054)` instantiations across `κ ∈ {14, 2, 1}`) | `HasLogMeasure`, `pade_kappa14_hasLogMeasure`, `gen_log_measure_cycle_min_poly_bound`, `mechList_gen_suffixBounded`, `gen_measure_stern_brocot_tower_no_cycle`, `c485_c1054_unconditional_pade_no_cycle`, `c485_c1054_kappa2_no_cycle`, `c485_c1054_kappa1_no_cycle` |
 | [`CollatzAnalytic/DeltaTwoPhaseTransition.lean`](CollatzAnalytic/DeltaTwoPhaseTransition.lean) | §4–§5 (Theorem B, C, D, Infinite Exclusion Rays & Regime Overview) | `async_sorted_below_floor_all_selectors_no_integer_cycle`, `async_sorted_below_floor_infinite_ray_no_integer_cycle`, `c27_c19_65_41_all_selectors_no_integer_cycle`, `c27_c19_149_94_all_selectors_no_integer_cycle`, `cf_tower_infinite_rays_no_integer_cycle`, `asyncBlocksWord_slope_lower_bound`, `no_cf_parsing_of_subcritical_slope`, `no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27`, `cf_tower_critical_floor_summary`, `delta_two_phase_transition_dichotomy` |
+| [`CollatzAnalytic/SubshiftFreeSubwordVise.lean`](CollatzAnalytic/SubshiftFreeSubwordVise.lean) | §4 (`subsec:subshift-free`: Subshift-free Stern–Brocot junction floor & unrestricted periodic-subword run caps) | `local_block_lagarias_shift_eq`, `local_block_lagarias_div_three`, `local_block_lagarias_div_two_pow`, `subshift_free_lower_sternBrocot_junction_floor`, `c27_c19_subshift_free_junction_floor`, `c485_c84_subshift_free_junction_floor`, `subshift_free_bounded_spread_sternBrocot_no_cycle`, `c485_c1054_subshift_free_spread_four_no_cycle`, `unrestricted_cycle_state_bound`, `unrestricted_cycle_zero_run_cap`, `unrestricted_supercritical_stammerDet_natAbs_lt`, `unrestricted_supercritical_stammer_no_cycle`, `unrestricted_subcritical_stammer_no_cycle`, `subshift_free_vise_nonvacuity_witnesses` |
 | [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | §5 (Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65`) | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
 | [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | §5 (Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149`) | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
 | [`CollatzAnalytic/AffineSternBrocotCocycle.lean`](CollatzAnalytic/AffineSternBrocotCocycle.lean) | §6 (Universal `ℤ[a, b]` affine cocycle, `{a, b}`-smooth Stern–Brocot determinant law, generalized `(a, b, c)` floor, Higher-Order Halbeisen–Hungerbühler envelope & Level-0 recovery) | `genHornerDrift`, `genHornerDrift_append`, `genStammerDet`, `genAsyncBlocksWord_det_identity`, `genHornerDrift_commutator`, `genStammerDet_sternBrocot_recurrences`, `lowerSternBrocotPair_genStammerDet`, `upperSternBrocotPair_genStammerDet`, `genHornerDrift_adjacent_swap`, `gen_async_sternBrocot_divisibility_floor`, `gen_affine_sharpness_witnesses`, `isGenAffineStep_block_eq`, `periodic_genAffineStep_cycle_eq`, `genBlocksWord_drift_le_sorted`, `genBlocksWord_drift_ge_reverse_sorted`, `sternBrocot_halbeisen_hungerbuhler_envelope`, `halbeisen_hungerbuhler_level0_corollary` |
@@ -42,11 +43,11 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 35-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`ManuscriptVerification.lean`](ManuscriptVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 36-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`ManuscriptVerification.lean`](ManuscriptVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 32 manuscript modules + ManuscriptVerification.lean fresh from .lean source
-# and assert all 104 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 33 manuscript modules + ManuscriptVerification.lean fresh from .lean source
+# and assert all 118 cited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 
 # Or full standalone Lake build from a clean clone:

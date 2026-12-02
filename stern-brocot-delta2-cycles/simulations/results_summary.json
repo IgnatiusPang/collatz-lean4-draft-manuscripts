@@ -239,5 +239,14 @@
     "b5_balanced_pairs_excluded_le15": 31,
     "gen_2b_swap_nonconst_selectors_excluded": 66,
     "balanced_2b_full_coprime_rotations_verified": 2244
+  },
+  "subshift_free_vise": {
+    "local_lagarias_shift_residual": 0,
+    "c27_c19_boosted_junction_floor": 6667547,
+    "c485_c84_exceeds_2_pow_92": true,
+    "c485_c1054_spread4_horizon_S": "2^57",
+    "supercritical_v011_rem14_6_det_abs": 21373830,
+    "supercritical_2a_scaled_bound_holds": true,
+    "sparse_ghost_400_drift": 5
   }
 }

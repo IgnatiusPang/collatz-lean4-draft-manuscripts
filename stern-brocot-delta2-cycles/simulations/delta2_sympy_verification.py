@@ -539,6 +539,76 @@ def verify_balanced_2b_and_swap_closure() -> dict:
     }
 
 
+def verify_subshift_free_vise(lean_dir: pathlib.Path) -> dict:
+    """Verify subshift-free Lagarias-shift identity, boosted floors, and unrestricted stammer bounds."""
+    p_sym, q_sym, x0_sym, d_sym = sp.symbols("p q x0 d", positive=True)
+    TwoP = sp.Integer(2) ** p_sym
+    ThreeQ = sp.Integer(3) ** q_sym
+    x_exit = (ThreeQ * x0_sym + d_sym) / TwoP
+    shift_res = sp.simplify(
+        TwoP * ((TwoP - ThreeQ) * x_exit - d_sym)
+        - ThreeQ * ((TwoP - ThreeQ) * x0_sym - d_sym)
+    )
+    assert shift_res == 0, f"Local block Lagarias shift residual failed: {shift_res}"
+
+    async_lean = lean_dir / "CollatzAnalytic/AsyncSmoothDetFloor.lean"
+    c27 = extract_lean_bool_list(async_lean, "c27List")
+    c19 = extract_lean_bool_list(async_lean, "c19List")
+    c485 = extract_lean_bool_list(async_lean, "c485List")
+    c84 = extract_lean_bool_list(async_lean, "c84List")
+    c1054 = c485 + c485 + c84
+
+    def boosted_floor(U: tuple[int, ...], V: tuple[int, ...]) -> tuple[int, int, int, int]:
+        aU, dU = fast_ones_drift(U)
+        DU = (1 << len(U)) - (3 ** aU)
+        det_uv = list_stammer_det(U, V)
+        assert dU < det_uv
+        floor_val = (det_uv + dU + DU - 1) // DU
+        return DU, dU, det_uv, floor_val
+
+    _, _, _, floor_27_19 = boosted_floor(c27, c19)
+    assert floor_27_19 == 6667547, f"Expected 6667547, got {floor_27_19}"
+
+    DU485, dU485, det_485_84, floor_485_84 = boosted_floor(c485, c84)
+    assert floor_485_84 >= (1 << 92) and DU485 * (1 << 92) <= det_485_84 + dU485
+
+    a1054, _ = fast_ones_drift(c1054)
+    assert len(c1054) == 1054 and a1054 == 665
+    det_485_1054 = list_stammer_det(c485, c1054)
+    assert det_485_1054 == (1 << 1053) * (3 ** 306)
+    assert DU485 < (3 ** 306)
+    assert 20 * (10 ** 55) * ((1 << 57) ** 15) < (1 << 1053)
+
+    # Exact 2^a-scaled super-critical stammer determinant check on V = 011, Rem = 0^14 1^6
+    V_sup = (0, 1, 1)
+    Rem_sup = (0,) * 14 + (1,) * 6
+    det_sup = abs(list_stammer_det(V_sup, Rem_sup))
+    a_rem = sum(Rem_sup)
+    q_V, c_V = fast_ones_drift(V_sup)
+    lhs_scaled = (1 << a_rem) * det_sup
+    rhs_scaled = (1 << len(Rem_sup)) * (((3 ** q_V) - (1 << len(V_sup))) * (3 ** a_rem) + (1 << a_rem) * c_V)
+    assert lhs_scaled < rhs_scaled
+
+    # Non-vacuity witnesses matching `subshift_free_vise_nonvacuity_witnesses`
+    sparse_400 = (1, 1) + (0,) * 398
+    a_sp, c_sp = fast_ones_drift(sparse_400)
+    D_sp = (1 << 400) - (3 ** a_sp)
+    assert c_sp == 5 and D_sp > (1 << 27) and c_sp % D_sp != 0
+    assert (3 ** 2) * (15 * (10 ** 55) * (400 ** 14) + 1) < (1 << 398) * (1 << 2)
+    assert ((3 ** 2 - 2 ** 2) * 1 + 5) * (15 * (10 ** 55) * (590 ** 14) + 1) <= (1 << 340)
+    assert ((2 ** 5 - 3 ** 2) * (3 ** 240) + (1 << 240) * 5) * (15 * (10 ** 55) * (610 ** 14) + 1) <= (1 << 600) * (1 << 240)
+
+    return {
+        "local_lagarias_shift_residual": int(shift_res),
+        "c27_c19_boosted_junction_floor": floor_27_19,
+        "c485_c84_exceeds_2_pow_92": True,
+        "c485_c1054_spread4_horizon_S": "2^57",
+        "supercritical_v011_rem14_6_det_abs": det_sup,
+        "supercritical_2a_scaled_bound_holds": True,
+        "sparse_ghost_400_drift": c_sp,
+    }
+
+
 def main() -> None:
     base_dir = pathlib.Path(__file__).resolve().parent.parent
     lean_dir = base_dir / "lean4"
@@ -548,6 +618,7 @@ def main() -> None:
     dioph_res = verify_diophantine_routes(lean_dir)
     gen_ab_res = verify_general_ab_cocycle()
     balanced_swap_res = verify_balanced_2b_and_swap_closure()
+    subshift_free_res = verify_subshift_free_vise(lean_dir)
 
     summary = {
         "symbolic_identities": sym_res,
@@ -556,6 +627,7 @@ def main() -> None:
         "diophantine_routes": dioph_res,
         "general_ab_cocycle": gen_ab_res,
         "balanced_2b_and_swap_closure": balanced_swap_res,
+        "subshift_free_vise": subshift_free_res,
     }
     out_path = pathlib.Path(__file__).resolve().parent / "results_summary.json"
     out_path.write_text(json.dumps(summary, indent=2) + "\n")

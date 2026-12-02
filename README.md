@@ -6,12 +6,12 @@ Standalone draft manuscripts, machine-checked Lean 4 (`v4.36.0`) formalisation e
 
 | Folder | Title / Scope | Lean 4 Modules | Verification Suite |
 | :--- | :--- | :--- | :--- |
-| [`delta2-phase-transition/`](delta2-phase-transition/) | *The $\Delta(w) = 2$ Phase Transition for Collatz Cycles: Synchronous Positive-Entropy Closure, $\{2,3\}$-Smooth Stammer Determinants, and Asynchronous Renormalization Barriers* | `delta2-phase-transition/lean4/` (`zero sorry`, `zero admit`, `zero ofReduceBool`) | `delta2-phase-transition/simulations/` (SymPy + 300 DPI figures + claim auditor) |
+| [`stern-brocot-delta2-cycles/`](stern-brocot-delta2-cycles/) | *Universal $\mathbb{Z}[a,b]$ Stern–Brocot Cocycles, Balanced Classifications, and the $\Delta(w) = 2$ Transition for Generalized Collatz Cycles: Spread Floors, Positive-Entropy Closure, and Baker–Rhin Tower Bounds* | `stern-brocot-delta2-cycles/lean4/` (`zero sorry`, `zero admit`, `zero ofReduceBool`, 118 `#print axioms` checks) | `stern-brocot-delta2-cycles/simulations/` (SymPy + 300 DPI figures + claim auditor) |
 
 ## Repository Conventions
 
 Each paper folder `<paper-slug>/` is organised into three self-contained subdirectories:
-1. `lean4/` — Machine-checked Lean 4 source files (`leanprover/lean4:v4.36.0`), [`MANIFEST.md`](delta2-phase-transition/lean4/MANIFEST.md), [`CROSSREF.md`](delta2-phase-transition/lean4/CROSSREF.md), `ManuscriptVerification.lean`, and `AXIOM_AUDIT_LOG.txt` mapping manuscript citations to exact declarations and kernel axiom footprints.
+1. `lean4/` — Machine-checked Lean 4 source files (`leanprover/lean4:v4.36.0`), [`MANIFEST.md`](stern-brocot-delta2-cycles/lean4/MANIFEST.md), [`CROSSREF.md`](stern-brocot-delta2-cycles/lean4/CROSSREF.md), `ManuscriptVerification.lean`, and `AXIOM_AUDIT_LOG.txt` mapping manuscript citations to exact declarations and kernel axiom footprints.
 2. `manuscript/` — LaTeX manuscript (`main.tex`, `references.bib`, `Makefile`, `main.pdf`, and `figures/`).
 3. `simulations/` — Exact integer and SymPy symbolic verification scripts, 300 DPI publication figure generators, and automated manuscript-to-Lean claim auditors.
 

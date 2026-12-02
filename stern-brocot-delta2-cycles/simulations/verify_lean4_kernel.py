@@ -5,7 +5,7 @@ Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel:
    `.lean` source (when `--rebuild` is passed, or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `ManuscriptVerification.lean`.
-3. Asserts that ALL 104 manuscript declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 118 manuscript declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -50,6 +50,7 @@ PAPER_TARGETS = [
     "CollatzAnalytic/AffineSternBrocotCocycle.lean",
     "CollatzAnalytic/ParameterizedDiophantineTower.lean",
     "CollatzAnalytic/AffineCycleSharpness.lean",
+    "CollatzAnalytic/SubshiftFreeSubwordVise.lean",
     "ManuscriptVerification.lean",
 ]
 
@@ -96,7 +97,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 47) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 118) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -121,13 +122,13 @@ def audit_axiom_log(log_txt: str, expected_count: int = 47) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--rebuild", action="store_true", help="Recompile all 33 paper modules from source")
+    parser.add_argument("--rebuild", action="store_true", help="Recompile all 34 paper targets from source")
     args = parser.parse_args()
 
     lean4_dir = pathlib.Path(__file__).resolve().parent.parent / "lean4"
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=104)
+    audit_axiom_log(log_txt, expected_count=118)
 
 
 if __name__ == "__main__":

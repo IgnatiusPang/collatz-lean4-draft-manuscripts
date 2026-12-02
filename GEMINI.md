@@ -10,11 +10,11 @@
   - Never write `` `\leanref` `` or `` `\simref` `` outside `.tex` files.
 
 ## 2. Lean 4 Build & Manuscript Sync Discipline
-- Run plain `lake build` inside `delta2-phase-transition/lean4/` (builds `defaultTargets = ["ManuscriptVerification"]`; do not pass library names such as `CollatzLean`).
-- Keep zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`) across all formalizations.
-- Keep `lean4/ManuscriptVerification.lean`, `simulations/verify_lean4_kernel.py`, `simulations/sync_lean_manuscript.py`, `simulations/verify_manuscript_claims.py`, `lean4/MANIFEST.md`, and `manuscript/main.tex` synchronized whenever theorem declarations change.
+- Run plain `lake build` inside `stern-brocot-delta2-cycles/lean4/` (builds `defaultTargets = ["ManuscriptVerification"]`; do not pass library names such as `CollatzLean`).
+- Keep zero `sorryAx` and zero `Lean.ofReduceBool` (`native_decide`) across all formalisations.
+- Keep `lean4/ManuscriptVerification.lean`, `simulations/verify_lean4_kernel.py`, `simulations/sync_lean_manuscript.py`, `simulations/verify_manuscript_claims.py`, `lean4/MANIFEST.md`, and `manuscript/main.tex` synchronised whenever theorem declarations change.
 
 ## 3. Anti-Treadmill Structural Gate (`collatz-anti-treadmill`)
-- Before proposing, planning, or formalizing any new Collatz theorem or discovery track, read and enforce [`.agents/skills/collatz-anti-treadmill/SKILL.md`](.agents/skills/collatz-anti-treadmill/SKILL.md): reject incremental finite-`m` Hercher bumps, `+k`-bit sieve extensions, and bounded-`S` `decide` tables in favor of universal (`m \to \infty`, `\forall S`, `\forall n`, `\forall p`) structural theorems and sharp barriers.
+- Before proposing, planning, or formalising any new Collatz theorem or discovery track, read and enforce [`.agents/skills/collatz-anti-treadmill/SKILL.md`](.agents/skills/collatz-anti-treadmill/SKILL.md): reject incremental finite-`m` Hercher bumps, `+k`-bit sieve extensions, and bounded-`S` `decide` tables in favour of universal (`m \to \infty`, `\forall S`, `\forall n`, `\forall p`) structural theorems and sharp barriers.
 
 <!-- APAF Bioinformatics | GEMINI.md | Approved | 2026-12-02 -->

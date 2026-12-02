@@ -16,6 +16,7 @@ import CollatzAnalytic.NoChristoffelCycles
 import CollatzAnalytic.ParameterizedDiophantineTower
 import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
+import CollatzAnalytic.SubshiftFreeSubwordVise
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
 import CollatzAnalytic.TwoLogMeasureSharp
 import CollatzAnalytic.UniformSpreadCycleExclusion
@@ -26,7 +27,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # Manuscript End-to-End Kernel Verification (`ManuscriptVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 104
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 118
 Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 -/
 
@@ -399,3 +400,47 @@ Lean 4 declarations cited in `manuscript/main.tex` (Table 5).
 -- §6 (`thm:gen-2b-swap-sync`) -> CollatzAnalytic/MultiBlockSynchronousClosure.lean
 #check @CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle
 #print axioms CollatzAnalytic.MultiBlockSynchronousClosure.gen_two_b_adjacent_swap_synchronous_nonconst_no_cycle
+
+-- §4 (`subsec:subshift-free`, `thm:subshift-free-vise`) -> CollatzAnalytic/SubshiftFreeSubwordVise.lean
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_shift_eq
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_shift_eq
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_div_three
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_div_three
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_div_two_pow
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.local_block_lagarias_div_two_pow
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_lower_sternBrocot_junction_floor
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_lower_sternBrocot_junction_floor
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.c27_c19_subshift_free_junction_floor
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.c27_c19_subshift_free_junction_floor
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.c485_c84_subshift_free_junction_floor
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.c485_c84_subshift_free_junction_floor
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_bounded_spread_sternBrocot_no_cycle
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_bounded_spread_sternBrocot_no_cycle
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.c485_c1054_subshift_free_spread_four_no_cycle
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.c485_c1054_subshift_free_spread_four_no_cycle
+
+-- §4 (`subsec:subshift-free`, `thm:unrestricted-subword-caps`) -> CollatzAnalytic/SubshiftFreeSubwordVise.lean
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_state_bound
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_state_bound
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_zero_run_cap
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_cycle_zero_run_cap
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammerDet_natAbs_lt
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammerDet_natAbs_lt
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammer_no_cycle
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_supercritical_stammer_no_cycle
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_subcritical_stammer_no_cycle
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.unrestricted_subcritical_stammer_no_cycle
+
+#check @CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_vise_nonvacuity_witnesses
+#print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_vise_nonvacuity_witnesses
