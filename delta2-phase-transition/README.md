@@ -1,10 +1,10 @@
 # The $\Delta(w) = 2$ Phase Transition for Collatz Cycles
 
-This directory contains the draft manuscript, machine-checked Lean 4 formalization modules, and Python/SymPy verification and figure generation suite for the $\Delta(w) = 2$ Collatz cycle phase-transition paper.
+This directory contains the draft manuscript, machine-checked Lean 4 formalisation modules, and Python/SymPy verification and figure generation suite for the $\Delta(w) = 2$ Collatz cycle phase-transition paper.
 
 ## Scope & Principal Machine-Checked Results
 
-This formalization establishes a collection of partial cycle-exclusion and renormalization-barrier results (summarized in `DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy` and supporting barrier theorems; Myhill discrepancy $\Delta(w)$ is verified separately on concrete witness families rather than appearing in `delta_two_phase_transition_dichotomy` itself):
+This formalisation establishes a collection of partial cycle-exclusion and renormalisation-barrier results (summarised in `DeltaTwoPhaseTransition.delta_two_phase_transition_dichotomy` and supporting barrier theorems; Myhill discrepancy $\Delta(w)$ is verified separately on concrete witness families rather than appearing in `delta_two_phase_transition_dichotomy` itself):
 
 - **Balanced / mechanical words:** No non-trivial periodic positive Collatz trajectory follows a balanced mechanical parity word (`NoChristoffelCycles.no_nontrivial_balanced_cycle`).
 - **Synchronous `{11010, 10110}^N` & universal single-swap closure:** Every non-empty selector fails `cycleDen w ∣ shortcutWordDrift w` (`five_three_subshift_all_selectors_no_integer_cycle`, ruling out periodic natural-number trajectories via `periodic_collatz_trajectory_rot_eq`), and any arbitrary single adjacent swap `(u ++ 10 ++ v, u ++ 01 ++ v)` with $3^Q < 2^P$ closes all non-constant selectors automatically (`adjacent_swap_synchronous_nonconst_no_integer_cycle`), with rational heights trapped inside $[\mathcal{C}(B_0)/(2^P-3^Q), \mathcal{C}(B_1)/(2^P-3^Q)]$ (`synchronous_subshift_drift_sandwich`).

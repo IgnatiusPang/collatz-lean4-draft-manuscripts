@@ -1,0 +1,14 @@
+# Research Notes & Archive (`notes/`)
+
+This directory archives completed or superseded scoping plans for `collatz-lean4-draft-manuscripts`.
+
+## Archived Plans (`archive/`)
+
+| File | Status | Notes |
+| :--- | :--- | :--- |
+| [`archive/pointwise_entropy_rigidity_and_target2_plan_20261202.md`](archive/pointwise_entropy_rigidity_and_target2_plan_20261202.md) | **Completed & Archived** | Executed across `LogarithmicWindowImbalance.lean`, `MultiBlockSynchronousClosure.lean`, `ParameterizedDiophantineTower.lean`, and barriers `B-71`–`B-74`. |
+| [`archive/general_abc_structure_and_boundary_plan_20261202.md`](archive/general_abc_structure_and_boundary_plan_20261202.md) | **Superseded & Archived** | Substantially covered by `GenSpreadAndDiscrepancy.lean`, `GenSynchronousCycleBoundary.lean` (`B-75`), and the `N1–N3` tracks (`B-76`). Remaining sibling-map variants were pruned under the anti-treadmill gate. |
+
+Unstarted sub-`17/27` procedural notes were pruned in accordance with [`.agents/skills/collatz-anti-treadmill/SKILL.md`](../.agents/skills/collatz-anti-treadmill/SKILL.md).
+
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-02 -->
