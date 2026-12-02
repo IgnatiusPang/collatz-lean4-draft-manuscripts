@@ -19,7 +19,7 @@ See [`PRE_ADVERTISEMENT_CHECKLIST.md`](PRE_ADVERTISEMENT_CHECKLIST.md) for the p
 
 ## Citation
 
-If you use these manuscripts, Lean 4 extracts, or verification suites, please cite [`CITATION.cff`](CITATION.cff) (derived from `collatz-lean4-verified`, DOI `10.5281/zenodo.24649155`, key `collatz-lean4-verified` in [`references.md`](references.md)).
+If you use these manuscripts, Lean 4 extracts, or verification suites, please cite [`CITATION.cff`](CITATION.cff) (Concept DOI `10.5281/zenodo.24750297`, `v1.0.0` Version DOI `10.5281/zenodo.24750298`, key `collatz-lean4-draft-manuscripts` in [`references.md`](references.md); derived from `collatz-lean4-verified`, DOI `10.5281/zenodo.24649155`).
 
 ## Licence & Attribution
 

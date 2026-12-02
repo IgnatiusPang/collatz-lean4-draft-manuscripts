@@ -11,6 +11,7 @@ license: Apache-2.0
 version: "1.0.0"
 date-released: "2026-12-02"
 repository-code: "https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts"
+doi: "10.5281/zenodo.24750297"
 keywords:
   - lean4
   - formal-verification
