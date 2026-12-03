@@ -10,13 +10,18 @@ import InvariantFilterSoundness.MultistepCarryRigidity
 import InvariantFilterSoundness.PigeonholeRunSliceClosure
 import InvariantFilterSoundness.ArchimedeanCarryIslands
 import InvariantFilterSoundness.InjectiveHammingCarryPinch
+import InvariantFilterSoundness.BalancedInteriorCompleteness
+import InvariantFilterSoundness.DualRadixCarryConservation
+import InvariantFilterSoundness.GeneralisedAffineCarryEnvelope
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `70` principal
-soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, and Wave-5
-sharp island / orbit-injective Hamming-ball pinch declarations in `InvariantFilterSoundness`.
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `91` principal
+soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, Wave-5
+sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
+Track 2 dual-radix carry conservation, and Track 3 generalised `3n + d` declarations in
+`InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -236,3 +241,69 @@ sharp island / orbit-injective Hamming-ball pinch declarations in `InvariantFilt
 
 #check @InvariantFilterSoundness.f3_rational_dyadic_shell_telescoping_barrier
 #print axioms InvariantFilterSoundness.f3_rational_dyadic_shell_telescoping_barrier
+
+-- InvariantFilterSoundness/BalancedInteriorCompleteness.lean (Track 1 `F6` Balanced Interior Completeness)
+#check @InvariantFilterSoundness.balancedWitnessW_exact_profile
+#print axioms InvariantFilterSoundness.balancedWitnessW_exact_profile
+
+#check @InvariantFilterSoundness.balancedWitnessU_exact_profile
+#print axioms InvariantFilterSoundness.balancedWitnessU_exact_profile
+
+#check @InvariantFilterSoundness.balancedWitnessQ_exact_profile
+#print axioms InvariantFilterSoundness.balancedWitnessQ_exact_profile
+
+#check @InvariantFilterSoundness.balancedWitnessW_strict_island_interior
+#print axioms InvariantFilterSoundness.balancedWitnessW_strict_island_interior
+
+#check @InvariantFilterSoundness.balanced_interior_completeness_no_go_barrier
+#print axioms InvariantFilterSoundness.balanced_interior_completeness_no_go_barrier
+
+-- InvariantFilterSoundness/DualRadixCarryConservation.lean (Track 2 Dual Base-2 / Base-3 Carry Conservation)
+#check @InvariantFilterSoundness.syracuse_ternary_upward_zero_carry
+#print axioms InvariantFilterSoundness.syracuse_ternary_upward_zero_carry
+
+#check @InvariantFilterSoundness.popcount3_mod_two_eq
+#print axioms InvariantFilterSoundness.popcount3_mod_two_eq
+
+#check @InvariantFilterSoundness.popcount3_succ_add_two_mul_padicValNat
+#print axioms InvariantFilterSoundness.popcount3_succ_add_two_mul_padicValNat
+
+#check @InvariantFilterSoundness.kummer_base3_carry_conservation
+#print axioms InvariantFilterSoundness.kummer_base3_carry_conservation
+
+#check @InvariantFilterSoundness.popcount3_add_le_tritLength3_duality
+#print axioms InvariantFilterSoundness.popcount3_add_le_tritLength3_duality
+
+#check @InvariantFilterSoundness.carries3_add_one_le_tritLength3
+#print axioms InvariantFilterSoundness.carries3_add_one_le_tritLength3
+
+#check @InvariantFilterSoundness.tritLength3_bitLength2_cross_radix_bounds
+#print axioms InvariantFilterSoundness.tritLength3_bitLength2_cross_radix_bounds
+
+#check @InvariantFilterSoundness.syracuse_dual_radix_step_conservation
+#print axioms InvariantFilterSoundness.syracuse_dual_radix_step_conservation
+
+#check @InvariantFilterSoundness.syracuse_dual_radix_cycle_conservation
+#print axioms InvariantFilterSoundness.syracuse_dual_radix_cycle_conservation
+
+-- InvariantFilterSoundness/GeneralisedAffineCarryEnvelope.lean (Track 3 Generalised `3n + d` Carry & Real Cycles)
+#check @InvariantFilterSoundness.odd_add_carries2_decomp
+#print axioms InvariantFilterSoundness.odd_add_carries2_decomp
+
+#check @InvariantFilterSoundness.gen_syracuse_two_stage_carry_conservation
+#print axioms InvariantFilterSoundness.gen_syracuse_two_stage_carry_conservation
+
+#check @InvariantFilterSoundness.gen_syracuse_valuation_le_two_stage_carries
+#print axioms InvariantFilterSoundness.gen_syracuse_valuation_le_two_stage_carries
+
+#check @InvariantFilterSoundness.gen_syracuse_archimedean_carry_ceiling
+#print axioms InvariantFilterSoundness.gen_syracuse_archimedean_carry_ceiling
+
+#check @InvariantFilterSoundness.gen_syracuse_double_zero_island_split
+#print axioms InvariantFilterSoundness.gen_syracuse_double_zero_island_split
+
+#check @InvariantFilterSoundness.gen_syracuse_cycle_carry_and_hamming_pinch
+#print axioms InvariantFilterSoundness.gen_syracuse_cycle_carry_and_hamming_pinch
+
+#check @InvariantFilterSoundness.real_nontrivial_cycles_3n_plus_5_and_7_sharpness
+#print axioms InvariantFilterSoundness.real_nontrivial_cycles_3n_plus_5_and_7_sharpness

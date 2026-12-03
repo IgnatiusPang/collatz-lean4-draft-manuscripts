@@ -1,0 +1,38 @@
+[
+  {
+    "family": "CARRY_DIGIT_POTENTIAL",
+    "ansatz_class": "w6_refuted_hybrid_s2_plus_s3_direct_descent",
+    "ansatz_structure": {
+      "operator": "s2_plus_s3_step_descent",
+      "threshold": 0
+    },
+    "ansatz_claim": "Linear dual-radix potential s_2(n) + s_3(n) decreases strictly on every odd Syracuse step.",
+    "kind": {
+      "CarryDigitPotential": {
+        "a2": 1,
+        "b3": 1,
+        "bitlen_w": 0,
+        "v2_w": 0,
+        "carry_deficit_mode": false
+      }
+    }
+  },
+  {
+    "family": "CARRY_DIGIT_POTENTIAL",
+    "ansatz_class": "w6_refuted_hybrid_2s3_sub_s2_step_descent",
+    "ansatz_structure": {
+      "operator": "twice_s3_sub_s2_step_descent",
+      "threshold": 0
+    },
+    "ansatz_claim": "Linear dual-radix potential 2*s_3(n) - s_2(n) decreases strictly on every odd Syracuse step.",
+    "kind": {
+      "CarryDigitPotential": {
+        "a2": -1,
+        "b3": 2,
+        "bitlen_w": 0,
+        "v2_w": 0,
+        "carry_deficit_mode": false
+      }
+    }
+  }
+]

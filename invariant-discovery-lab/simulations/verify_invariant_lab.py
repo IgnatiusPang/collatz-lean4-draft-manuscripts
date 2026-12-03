@@ -24,6 +24,7 @@ from registry_gate import (
 from scan_carry_asymmetry import run_carry_asymmetry_scan
 from scan_prime_order_conflict import run_prime_order_scan
 from scan_shift_lattice import run_shift_lattice_scan
+from sympy_tracks_completeness_radix_affine import run_tracks_verification
 
 
 def ast_forbidden_nodes(py_path: pathlib.Path) -> list[str]:
@@ -61,6 +62,7 @@ def main() -> None:
     i1_res = run_shift_lattice_scan()
     i2_res = run_carry_asymmetry_scan()
     i3_res = run_prime_order_scan()
+    tracks_res = run_tracks_verification()
 
     final_registry = load_registry()
     assert REGISTRY_MD_PATH.exists(), "FAILED_INVARIANT_REGISTRY.md was not generated"
@@ -92,6 +94,7 @@ def main() -> None:
         "I1_wEvader65_ternary_sum_over_D": i1_res["survivors"]["I1b_ternary_short_vectors"]["wEvader65"]["ratio_to_D"],
         "I2_verified_count": i2_res["survivors"]["I2a_carry_deficit_verified_count"],
         "I3_ghosts_checked": len(i3_res["F3_ghost_prime_analyses"]),
+        "tracks_1_2_3_status": tracks_res["status"],
         "status": "PASSED",
     }
     (SIM_DIR / "invariant_lab_summary.json").write_text(
