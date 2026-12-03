@@ -1,0 +1,22 @@
+{
+  "family": "I2_CARRY_ASYMMETRY",
+  "naive_popcount_auto_logged": "FI-007",
+  "survivors": {
+    "I2a_carry_deficit_verified_count": 2054,
+    "I2b_parity_complementarity_verified_count": 1030,
+    "I2b_odd_run_2r_minus_1_always_v2_3np1_eq_1": 38,
+    "F1_3x_minus_1_comparison": [
+      {
+        "x0": 5,
+        "v2_3x_minus_1": 1,
+        "v2_3x_plus_1": 4
+      },
+      {
+        "x0": 17,
+        "v2_3x_minus_1": 1,
+        "v2_3x_plus_1": 2
+      }
+    ]
+  },
+  "status": "PASSED"
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "total_entries": 4,
+  "entries": [
+    {
+      "id": "AF-0001",
+      "family": "W2_RENORM_QUOTIENT",
+      "ansatz_class": "w3b_refuted_vu2_floor_ge_5121",
+      "canonical_signature": "af78d6dd2e15b136b53cecd8207969286e08377ae1b4fe5de1c99ee7b986dad1",
+      "gate": "F-Gate",
+      "refutation_certificate": {
+        "cert_type": "ConcreteFoilCounterexample",
+        "foil_tag": "F3_compressed_orbit_congruence_witness",
+        "witness": "transition V->U (1->0): (q_j, q_{j+1}) = (199, 224) satisfies 9*199 + 1 = 8*224 and 32 | 224",
+        "metric": "minimal_peak=224 < claimed_floor=5121"
+      },
+      "autopsy": "Compressed (2,3)-adic boundary step admits exact modular witness with peak 224 < 5121.",
+      "ansatz_claim": "Every mixed {11010, 110}^N cycle satisfies max_j q_j >= 5121.",
+      "foil_fail_mask": 4,
+      "foil_fail_signature": "F3",
+      "minimal_counterexample": {
+        "foil_id": "F3",
+        "witness": "transition V->U (1->0): (q_j, q_{j+1}) = (199, 224)",
+        "complexity_key": 8,
+        "metric": "minimal_peak=224 < claimed_floor=5121"
+      },
+      "diagnostic_root_cause": "Asynchronous Z_{(6)} block alternation (F3) pushes all fixed-span cyclic quotients above sub-modulus bound.",
+      "claim_equiv_hash": "09142e0fd0aa0759",
+      "observable_affine_hash": "ca30e4fae736ede2",
+      "ordinal_rank_hash": "f8563635e27068a9"
+    },
+    {
+      "id": "AF-0002",
+      "family": "W2_SYRACUSE_CARRY",
+      "ansatz_class": "w3a_refuted_weighted_carry_3c_sub_2v2_ge_2",
+      "canonical_signature": "13441aec290021894fe2e231f9b47ea65eb1b4dcc0569593f2b60320d1883cc9",
+      "gate": "F-Gate",
+      "refutation_certificate": {
+        "cert_type": "ConcreteFoilCounterexample",
+        "foil_tag": "Tier2_tier2_dense_odd",
+        "witness": "odd integer n = 9",
+        "metric": "LHS = 0 < RHS = 2"
+      },
+      "autopsy": "Linear carry-valuation inequality violated on odd integer n = 9.",
+      "ansatz_claim": "For every odd n >= 3, 3*c(n) + v2(n+1) - 2*v2(3n+1) >= 2.",
+      "foil_fail_mask": 24,
+      "foil_fail_signature": "F4|F5",
+      "minimal_counterexample": {
+        "foil_id": "F4",
+        "witness": "odd integer n = 9 (F4_2pow3_plus1)",
+        "complexity_key": 4,
+        "metric": "LHS = 0 < RHS = 2"
+      },
+      "diagnostic_root_cause": "Fails under Mersenne trailing-1 carry cascades (F4) and sparse high-glide odd steps (F5).",
+      "claim_equiv_hash": "a39b51525879c985",
+      "observable_affine_hash": "f7999d17bac7e074",
+      "ordinal_rank_hash": "ad854231fb3f384f"
+    },
+    {
+      "id": "AF-0003",
+      "family": "CARRY_DIGIT_POTENTIAL",
+      "ansatz_class": "w3a_refuted_hybrid_bitlen_ternary_carry",
+      "canonical_signature": "4cbd75e8512124f3cb850d60f9c7eb2f05cc368fdc59291bf4e30d94826a23b7",
+      "gate": "F-Gate",
+      "refutation_certificate": {
+        "cert_type": "ConcreteFoilCounterexample",
+        "foil_tag": "small_odd_5",
+        "witness": "odd integer n = 5",
+        "metric": "Phi(T_odd(n)) = 0 > Phi(n) = -1"
+      },
+      "autopsy": "Potential increases strictly along odd Syracuse step from n = 5 (-1 -> 0).",
+      "ansatz_claim": "Hybrid 2/3-adic potential 3*s2 - 2*s3 + bit_len - v2 decreases on every odd Syracuse step.",
+      "foil_fail_mask": 24,
+      "foil_fail_signature": "F4|F5",
+      "minimal_counterexample": {
+        "foil_id": "F5",
+        "witness": "odd integer n = 5 (small_odd_5)",
+        "complexity_key": 3,
+        "metric": "Phi(T_odd(n)) = 0 > Phi(n) = -1"
+      },
+      "diagnostic_root_cause": "Fails under Mersenne trailing-1 carry cascades (F4) and sparse high-glide odd steps (F5).",
+      "claim_equiv_hash": "db5cc1a5f01465cf",
+      "observable_affine_hash": "a25c9da0838d8698",
+      "ordinal_rank_hash": "ff79d8ff5a5a3c56"
+    },
+    {
+      "id": "AF-0004",
+      "family": "LOCAL_LOOKAHEAD_LYAPUNOV",
+      "ansatz_class": "w3c_refuted_5bit_debruijn_pair_gauge",
+      "canonical_signature": "291909e45fff6cd652ff9f5c67240699770bb69b64b86bb501a408efc7080b4d",
+      "gate": "L-Gate",
+      "refutation_certificate": {
+        "cert_type": "NonnegStateCycleObstruction",
+        "scope": "ALL_GAUGE_POTENTIALS_PHI",
+        "window_bits": 5,
+        "cycle_states": [
+          31,
+          31
+        ],
+        "exact_cycle_sum": {
+          "num": [
+            1,
+            [
+              1
+            ]
+          ],
+          "den": [
+            1,
+            [
+              2
+            ]
+          ]
+        }
+      },
+      "autopsy": "De Bruijn 5-bit state graph admits non-negative closed cycle with exact rational sum 1/2 >= 0; by Farkas/chainSum telescoping, NO gauge potential phi can make all edges strictly negative.",
+      "ansatz_claim": "5-bit De Bruijn lookahead gauge (-5/4 on 0, +3/4 on 1, pair bonus [0,1,1,-1]) forces strict negative cycle sums.",
+      "foil_fail_mask": 7,
+      "foil_fail_signature": "L-Gate:F1|F2|F3",
+      "minimal_counterexample": {
+        "foil_id": "F1",
+        "witness": "F1_3x_minus_1 x0=1 (S=2, A=2)",
+        "complexity_key": 2,
+        "metric": "cycle_sum=4/4 >= 0"
+      },
+      "diagnostic_root_cause": "Local k-bit De Bruijn graph contains non-negative closed cycles mirroring F1/F3 trajectories.",
+      "claim_equiv_hash": "ed109c5dec704dd2",
+      "observable_affine_hash": "24258c75bfb79420",
+      "ordinal_rank_hash": "de4ca9a030c0182f"
+    }
+  ]
+}

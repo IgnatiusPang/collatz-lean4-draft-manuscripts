@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzAnalytic.AffineCycleSharpness
 import CollatzAnalytic.AffineSternBrocotCocycle
+import CollatzAnalytic.AsyncPositiveEntropyDensity
 import CollatzAnalytic.AsyncSmoothDetFloor
 import CollatzAnalytic.CircularTwoBalancedStructure
 import CollatzAnalytic.DeltaTwoPhaseTransition
@@ -12,22 +13,26 @@ import CollatzAnalytic.LowSelfShiftSwapExclusion
 import CollatzAnalytic.MultiBlockSynchronousClosure
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.MyhillPythagoreanSpread
+import CollatzAnalytic.MultiPrimeTransferExclusion
 import CollatzAnalytic.NoChristoffelCycles
+import CollatzAnalytic.PadicPrimeGrowth
 import CollatzAnalytic.ParameterizedDiophantineTower
 import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
+import CollatzAnalytic.RenormalizedBroxCascade
 import CollatzAnalytic.SubshiftFreeSubwordVise
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
 import CollatzAnalytic.TwoLogMeasureSharp
 import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzLean.ChristoffelCycles
+import CollatzSynthesis.AdjacentShiftEvaderBarrier
 import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
 import CollatzSynthesis.CFTowerRenormBarrier
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 121
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 175
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -453,3 +458,170 @@ principal Lean 4 declarations across this formalisation workspace.
 
 #check @CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_vise_nonvacuity_witnesses
 #print axioms CollatzAnalytic.SubshiftFreeSubwordVise.subshift_free_vise_nonvacuity_witnesses
+
+-- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
+#check @CollatzAnalytic.RenormalizedBroxCascade.repeatBlock
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.repeatBlock
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.repeatBlock_lagarias_shift_eq
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.repeatBlock_lagarias_shift_eq
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.multirun_smooth_det_valley_divisibility
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.multirun_smooth_det_valley_divisibility
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.multirun_lower_sternBrocot_valley_bounds
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.multirun_lower_sternBrocot_valley_bounds
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.circuitWord
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.circuitWord
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.circuitValleyOffset
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.circuitValleyOffset
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.circuit_valley_log_cascade
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.circuit_valley_log_cascade
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.nonperiodic_level0_stopping_time_circuit_lower_bound
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.nonperiodic_level0_stopping_time_circuit_lower_bound
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.gen_measure_effective_brox_level0_bound
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.gen_measure_effective_brox_level0_bound
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.effective_brox_level0_cycle_bound
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.effective_brox_level0_cycle_bound
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.renormalized_sternBrocot_brox_cycle_bound
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.renormalized_sternBrocot_brox_cycle_bound
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.mech01_011_renormalized_brox_no_cycle
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.mech01_011_renormalized_brox_no_cycle
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.c27_c19_renormalized_brox_no_cycle
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.c27_c19_renormalized_brox_no_cycle
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.c485_c84_renormalized_brox_no_cycle
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.c485_c84_renormalized_brox_no_cycle
+
+#check @CollatzAnalytic.RenormalizedBroxCascade.renormalized_brox_nonvacuity_witness
+#print axioms CollatzAnalytic.RenormalizedBroxCascade.renormalized_brox_nonvacuity_witness
+
+-- §6 (`sec:async-pos-entropy`, Positive-Entropy Asynchronous Cycle Exception Decay) -> CollatzAnalytic/AsyncPositiveEntropyDensity.lean
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.cycleSlice
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.cycleSlice
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.cycleExceptions
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.cycleExceptions
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.asyncSelPoly_injective_on_slice
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.asyncSelPoly_injective_on_slice
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.asyncSelPoly_sorted_closed_form
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.asyncSelPoly_sorted_closed_form
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.asyncSelPoly_le_sorted_bound
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.asyncSelPoly_le_sorted_bound
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.cycle_forces_cycleDen_dvd_asyncSelPoly
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.cycle_forces_cycleDen_dvd_asyncSelPoly
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.log_measure_cycleDen_lower_bound
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.log_measure_cycleDen_lower_bound
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.async_slice_cycle_count_le
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.async_slice_cycle_count_le
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.async_subshift_cycle_exception_density_le
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.async_subshift_cycle_exception_density_le
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.async_subshift_cycle_exception_density_tendsto_zero
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.async_subshift_cycle_exception_density_tendsto_zero
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.five_three_async_exponential_cycle_decay
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.five_three_async_exponential_cycle_decay
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.c27_c19_and_c485_c84_exponential_cycle_decay
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.c27_c19_and_c485_c84_exponential_cycle_decay
+
+#check @CollatzAnalytic.AsyncPositiveEntropyDensity.async_positive_entropy_nonvacuity_witness
+#print axioms CollatzAnalytic.AsyncPositiveEntropyDensity.async_positive_entropy_nonvacuity_witness
+
+-- §7 (`FI-005` Adjacent-Shift Barrier & `I1-b` Ternary Short Vector) -> CollatzSynthesis/AdjacentShiftEvaderBarrier.lean
+#check @CollatzSynthesis.AdjacentShiftEvaderBarrier.blkSelQ
+#print axioms CollatzSynthesis.AdjacentShiftEvaderBarrier.blkSelQ
+
+#check @CollatzSynthesis.AdjacentShiftEvaderBarrier.adjShiftDiffU
+#print axioms CollatzSynthesis.AdjacentShiftEvaderBarrier.adjShiftDiffU
+
+#check @CollatzSynthesis.AdjacentShiftEvaderBarrier.evader65TernaryCoeffs
+#print axioms CollatzSynthesis.AdjacentShiftEvaderBarrier.evader65TernaryCoeffs
+
+#check @CollatzSynthesis.AdjacentShiftEvaderBarrier.ternaryLatticeSum
+#print axioms CollatzSynthesis.AdjacentShiftEvaderBarrier.ternaryLatticeSum
+
+#check @CollatzSynthesis.AdjacentShiftEvaderBarrier.adjacent_shift_diff_evader65_barrier
+#print axioms CollatzSynthesis.AdjacentShiftEvaderBarrier.adjacent_shift_diff_evader65_barrier
+
+#check @CollatzSynthesis.AdjacentShiftEvaderBarrier.ternary_lattice_short_vector_evader65_witness
+#print axioms CollatzSynthesis.AdjacentShiftEvaderBarrier.ternary_lattice_short_vector_evader65_witness
+
+-- §8 (`R2.1` p-Adic Prime Growth & Effective Padé κ = 14) -> CollatzAnalytic/PadicPrimeGrowth.lean
+#check @CollatzAnalytic.PadicPrimeGrowth.two_pow_sub_three_pow_coprime_six
+#print axioms CollatzAnalytic.PadicPrimeGrowth.two_pow_sub_three_pow_coprime_six
+
+#check @CollatzAnalytic.PadicPrimeGrowth.prime_ge_five_of_dvd_two_pow_sub_three_pow
+#print axioms CollatzAnalytic.PadicPrimeGrowth.prime_ge_five_of_dvd_two_pow_sub_three_pow
+
+#check @CollatzAnalytic.PadicPrimeGrowth.padicValNat_two_pow_sub_three_pow_zero
+#print axioms CollatzAnalytic.PadicPrimeGrowth.padicValNat_two_pow_sub_three_pow_zero
+
+#check @CollatzAnalytic.PadicPrimeGrowth.prime_dvd_two_pow_sub_three_pow_zmod
+#print axioms CollatzAnalytic.PadicPrimeGrowth.prime_dvd_two_pow_sub_three_pow_zmod
+
+#check @CollatzAnalytic.PadicPrimeGrowth.prime_dvd_two_pow_sub_three_pow_diff
+#print axioms CollatzAnalytic.PadicPrimeGrowth.prime_dvd_two_pow_sub_three_pow_diff
+
+#check @CollatzAnalytic.PadicPrimeGrowth.coprime_two_pow_sub_add_three_pow
+#print axioms CollatzAnalytic.PadicPrimeGrowth.coprime_two_pow_sub_add_three_pow
+
+#check @CollatzAnalytic.PadicPrimeGrowth.dyadic_tower_distinct_primes_ge
+#print axioms CollatzAnalytic.PadicPrimeGrowth.dyadic_tower_distinct_primes_ge
+
+#check @CollatzAnalytic.PadicPrimeGrowth.unconditional_unbounded_prime_divisors
+#print axioms CollatzAnalytic.PadicPrimeGrowth.unconditional_unbounded_prime_divisors
+
+#check @CollatzAnalytic.PadicPrimeGrowth.HasPadicTwoLogBound
+#print axioms CollatzAnalytic.PadicPrimeGrowth.HasPadicTwoLogBound
+
+#check @CollatzAnalytic.PadicPrimeGrowth.bugeaud_laurent_pade14_gpf_tendsto_atTop
+#print axioms CollatzAnalytic.PadicPrimeGrowth.bugeaud_laurent_pade14_gpf_tendsto_atTop
+
+-- §9 (`R2.2` Multi-Prime Transfer Matrices & CRT Exclusion) -> CollatzAnalytic/MultiPrimeTransferExclusion.lean
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.blockTransferMat
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.blockTransferMat
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.blockTransferMat_append
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.blockTransferMat_append
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.transferMat_eq_one_of_prime_dvd
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.transferMat_eq_one_of_prime_dvd
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.cycle_implies_blockTransferMat_eq_one
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.cycle_implies_blockTransferMat_eq_one
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.smooth_det_prime_dvd_selPoly_of_dvd_drift
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.smooth_det_prime_dvd_selPoly_of_dvd_drift
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.prod_primes_dvd_of_forall_dvd
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.prod_primes_dvd_of_forall_dvd
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.crt_multiprime_selPoly_exclusion
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.crt_multiprime_selPoly_exclusion
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.wSinglePrimeMod5Seed
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.wSinglePrimeMod5Seed
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.wSinglePrimeMod5
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.wSinglePrimeMod5
+
+#check @CollatzAnalytic.MultiPrimeTransferExclusion.single_prime_congruence_insufficient_barrier
+#print axioms CollatzAnalytic.MultiPrimeTransferExclusion.single_prime_congruence_insufficient_barrier

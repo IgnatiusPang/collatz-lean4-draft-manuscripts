@@ -1,0 +1,92 @@
+{
+  "version": "0.3.0",
+  "mode": "SNIPER_ONLY_UNIVERSAL_PROOFS",
+  "wall_clock_seconds": 0.069791667,
+  "target_a": {
+    "trajectories_probed": 150652,
+    "counterexamples_found": 0,
+    "min_three_step_carry": 5,
+    "minimal_witness_n0": 7,
+    "minimal_witness_seq": [
+      1,
+      3,
+      1
+    ],
+    "implied_cycle_rate": "5/3",
+    "lean4_targets": [
+      "InvariantFilterSoundness.double_unit_carry_forces_sum_ge_five",
+      "InvariantFilterSoundness.syracuse_3k_step_carry_sum_ge_five_mul",
+      "InvariantFilterSoundness.syracuse_nontrivial_cycle_carry_rate_five_thirds"
+    ]
+  },
+  "target_b": {
+    "pairs_checked": 564,
+    "formula_mismatches": 0,
+    "canonical_5_3_q_min": 224,
+    "recorded_af_ids": [
+      "AF-0001",
+      "AF-0002",
+      "AF-0003",
+      "AF-0004"
+    ],
+    "lean4_target": "InvariantFilterSoundness.general_smooth_det_run_mixed_radix_dvd"
+  },
+  "depth_evaders": [
+    {
+      "depth_d": 1,
+      "kind": "minimal_convergent",
+      "n0": 25,
+      "n1": 36,
+      "period_s": 233,
+      "ones_a": 147,
+      "m_over_d_floor": "9561",
+      "crt_ceiling_288_pow_d": "288",
+      "evades_depth_d_tree": true
+    },
+    {
+      "depth_d": 1,
+      "kind": "parametric_coprime_evader",
+      "n0": 75,
+      "n1": 76,
+      "period_s": 603,
+      "ones_a": 377,
+      "m_over_d_floor": "7897",
+      "crt_ceiling_288_pow_d": "288",
+      "evades_depth_d_tree": true
+    },
+    {
+      "depth_d": 2,
+      "kind": "parametric_coprime_evader",
+      "n0": 147,
+      "n1": 148,
+      "period_s": 1179,
+      "ones_a": 737,
+      "m_over_d_floor": "37222317",
+      "crt_ceiling_288_pow_d": "82944",
+      "evades_depth_d_tree": true
+    },
+    {
+      "depth_d": 3,
+      "kind": "parametric_coprime_evader",
+      "n0": 219,
+      "n1": 220,
+      "period_s": 1755,
+      "ones_a": 1097,
+      "m_over_d_floor": "179291762097",
+      "crt_ceiling_288_pow_d": "23887872",
+      "evades_depth_d_tree": true
+    },
+    {
+      "depth_d": 4,
+      "kind": "parametric_coprime_evader",
+      "n0": 291,
+      "n1": 292,
+      "period_s": 2331,
+      "ones_a": 1457,
+      "m_over_d_floor": "864045636393559",
+      "crt_ceiling_288_pow_d": "6879707136",
+      "evades_depth_d_tree": true
+    }
+  ],
+  "convergent_25_36_evades_6560": true
+}

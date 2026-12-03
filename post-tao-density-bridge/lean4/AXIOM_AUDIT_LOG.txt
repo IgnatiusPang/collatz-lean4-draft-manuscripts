@@ -1,0 +1,205 @@
+CollatzAnalytic.pow_sub_ge_linear_form : ∀ (A S : ℕ), 3 ^ A * (↑S * Real.log 2 - ↑A * Real.log 3) ≤ 2 ^ S - 3 ^ A
+'CollatzAnalytic.pow_sub_ge_linear_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.linear_form_kappa14_tight_small : ∀ (S A : ℕ),
+  1 ≤ S → A ≤ S → 1 ≤ |↑S * Real.log 2 - ↑A * Real.log 3| * (15 * 10 ^ 55 * ↑S ^ 14)
+'CollatzAnalytic.linear_form_kappa14_tight_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.logWeight : Set ℕ → ℕ → ℝ
+'PostTaoBridge.DyadicShellNaturalDensity.logWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.logNorm : ℕ → ℝ
+'PostTaoBridge.DyadicShellNaturalDensity.logNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.logDensityAt : Set ℕ → ℕ → ℝ
+'PostTaoBridge.DyadicShellNaturalDensity.logDensityAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.natCount : Set ℕ → ℕ → ℕ
+'PostTaoBridge.DyadicShellNaturalDensity.natCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.natDensity : Set ℕ → ℕ → ℝ
+'PostTaoBridge.DyadicShellNaturalDensity.natDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.dyadicShell : Set ℕ → ℕ → Finset ℕ
+'PostTaoBridge.DyadicShellNaturalDensity.dyadicShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity : Set ℕ → ℕ → ℝ
+'PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero : Set ℕ → Prop
+'PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero : Set ℕ → Prop
+'PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay : Set ℕ → Prop
+'PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion : Set ℕ
+'PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion' depends on axioms: [propext]
+PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut : ℕ → ℕ
+'PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut' does not depend on any axioms
+PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin : ℕ → ℕ
+'PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet : (ℕ → ℝ) → Set ℕ
+'PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_logWeight_bounds : ∀ (E : Set ℕ) (k K : ℕ),
+  (PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E k / 2 ≤
+        ∑ n ∈ PostTaoBridge.DyadicShellNaturalDensity.dyadicShell E k, 1 / ↑n ∧
+      ∑ n ∈ PostTaoBridge.DyadicShellNaturalDensity.dyadicShell E k, 1 / ↑n ≤
+        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E k) ∧
+    (1 ≤ K → ↑K / 2 ≤ PostTaoBridge.DyadicShellNaturalDensity.logNorm (2 ^ K - 1)) ∧
+      (1 ≤ K → PostTaoBridge.DyadicShellNaturalDensity.logNorm (2 ^ K - 1) ≤ ↑K)
+'PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_logWeight_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.logDensity_zero_implies_cesaro_dyadic_shell_zero : ∀ (E : Set ℕ),
+  PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero E →
+    Filter.Tendsto
+      (fun K => (∑ k ∈ Finset.range K, PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E k) / ↑K)
+      Filter.atTop (nhds 0)
+'PostTaoBridge.DyadicShellNaturalDensity.logDensity_zero_implies_cesaro_dyadic_shell_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_decay_implies_natural_density_zero : ∀ (E : Set ℕ),
+  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E →
+    PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E
+'PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_decay_implies_natural_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_weighted_barrier_sharpness : PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero
+    PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion ∧
+  (∀ (j : ℕ),
+      1 / 2 ≤
+        PostTaoBridge.DyadicShellNaturalDensity.natDensity PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion
+          (2 ^ (2 ^ j + 1) - 1)) ∧
+    ¬PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+        PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion
+'PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_weighted_barrier_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DyadicShellNaturalDensity.tao_interface_collatz_orbit_natural_density_criterion : ∀ (f : ℕ → ℝ),
+  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+      (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) →
+    PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+      (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f)
+'PostTaoBridge.DyadicShellNaturalDensity.tao_interface_collatz_orbit_natural_density_criterion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith : ℕ → ℕ → ℕ → Prop
+'PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.GeomCycleParameterExplosion.cycleDen_pade_kappa14_lower_bound : ∀ (S A : ℕ),
+  1 ≤ S → 3 ^ A < 2 ^ S → 2 ^ S / (30 * 10 ^ 55 * ↑S ^ 14) ≤ ↑(2 ^ S - 3 ^ A)
+'PostTaoBridge.GeomCycleParameterExplosion.cycleDen_pade_kappa14_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.GeomCycleParameterExplosion.collatz_cycle_unconditional_kappa14_min_cap : ∀ (n A S : ℕ),
+  PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S → 3 ^ A < 2 ^ S ∧ ↑n ≤ 5 * 10 ^ 55 * ↑S ^ 15
+'PostTaoBridge.GeomCycleParameterExplosion.collatz_cycle_unconditional_kappa14_min_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.GeomCycleParameterExplosion.cycle_min_dyadic_shell_parameter_explosion : ∀ (n k A S : ℕ),
+  2 ^ k ≤ n → PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S → 2 ^ k ≤ 5 * 10 ^ 55 * ↑S ^ 15
+'PostTaoBridge.GeomCycleParameterExplosion.cycle_min_dyadic_shell_parameter_explosion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.GeomCycleParameterExplosion.bounded_period_cycle_minima_natural_density_zero : ∀ (S₀ : ℕ),
+  have E_S := {n | ∃ A, ∃ S ≤ S₀, PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S};
+  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_S ∧
+    PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_S
+'PostTaoBridge.GeomCycleParameterExplosion.bounded_period_cycle_minima_natural_density_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.GeomCycleParameterExplosion.polylog_period_collatz_cycle_shell_exclusion : ∀ (C : ℝ),
+  0 ≤ C →
+    ∀ (m : ℕ),
+      ∃ k₀,
+        ∀ k ≥ k₀,
+          ∀ (n A S : ℕ),
+            2 ^ k ≤ n → ↑S ≤ C * ↑(k + 1) ^ m → ¬PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S
+'PostTaoBridge.GeomCycleParameterExplosion.polylog_period_collatz_cycle_shell_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.CondEntropyCarryFlattening.finEntropy : {α : Type u_1} → [Fintype α] → (α → ℝ) → ℝ
+'PostTaoBridge.CondEntropyCarryFlattening.finEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy : {α : Type u_1} → [Fintype α] → (α → ℝ) → ℝ
+'PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.marginal3 : (N k : ℕ) → k ≤ N → (ZMod (3 ^ N) → ℝ) → ZMod (3 ^ k) → ℝ
+'PostTaoBridge.CondEntropyCarryFlattening.marginal3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 : (N k : ℕ) → k ≤ N → (ZMod (3 ^ N) → ℝ) → ℝ
+'PostTaoBridge.CondEntropyCarryFlattening.condEntropy3' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.marginal3_prob : ∀ (N k : ℕ) (hk : k ≤ N) (p : ZMod (3 ^ N) → ℝ),
+  (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+    ∑ x, p x = 1 →
+      (∀ (y : ZMod (3 ^ k)), 0 ≤ PostTaoBridge.CondEntropyCarryFlattening.marginal3 N k hk p y) ∧
+        ∑ y, PostTaoBridge.CondEntropyCarryFlattening.marginal3 N k hk p y = 1
+'PostTaoBridge.CondEntropyCarryFlattening.marginal3_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PostTaoBridge.CondEntropyCarryFlattening.finEntropy_nonneg : ∀ {α : Type u_1} [inst : Fintype α] (p : α → ℝ),
+  (∀ (x : α), 0 ≤ p x) → ∑ x, p x = 1 → 0 ≤ PostTaoBridge.CondEntropyCarryFlattening.finEntropy p
+'PostTaoBridge.CondEntropyCarryFlattening.finEntropy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PostTaoBridge.CondEntropyCarryFlattening.finEntropy_le_log_card : ∀ {α : Type u_1} [inst : Fintype α] [Nonempty α]
+  (p : α → ℝ),
+  (∀ (x : α), 0 ≤ p x) →
+    ∑ x, p x = 1 → PostTaoBridge.CondEntropyCarryFlattening.finEntropy p ≤ Real.log ↑(Fintype.card α)
+'PostTaoBridge.CondEntropyCarryFlattening.finEntropy_le_log_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.CondEntropyCarryFlattening.neg_log_collisionEnergy_le_finEntropy : ∀ {α : Type u_1} [inst : Fintype α]
+  (p : α → ℝ),
+  (∀ (x : α), 0 ≤ p x) →
+    ∑ x, p x = 1 →
+      -Real.log (PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p) ≤
+        PostTaoBridge.CondEntropyCarryFlattening.finEntropy p
+'PostTaoBridge.CondEntropyCarryFlattening.neg_log_collisionEnergy_le_finEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.CondEntropyCarryFlattening.condEntropy3_ge_of_collisionEnergy : ∀ {N k : ℕ} (hk : k ≤ N)
+  (p : ZMod (3 ^ N) → ℝ),
+  (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+    ∑ x, p x = 1 →
+      ∀ {ε : ℝ},
+        0 ≤ ε →
+          PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤ (1 + ε) / 3 ^ N →
+            ↑(N - k) * Real.log 3 - Real.log (1 + ε) ≤ PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 N k hk p
+'PostTaoBridge.CondEntropyCarryFlattening.condEntropy3_ge_of_collisionEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne : (ℕ → Prop) → Prop
+'PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.hasNatDensityOne_of_shell_energy_flattening : ∀ (P : ℕ → Prop) (ε : ℕ → ℝ),
+  Filter.Tendsto ε Filter.atTop (nhds 0) →
+    (∀ (k : ℕ), PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n} k ≤ ε k) →
+      PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay {n | ¬P n} ∧
+        PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne P
+'PostTaoBridge.CondEntropyCarryFlattening.hasNatDensityOne_of_shell_energy_flattening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.log_three_div_log_four_lt_four_fifths : Real.log 3 / Real.log 4 < 4 / 5
+'PostTaoBridge.CondEntropyCarryFlattening.log_three_div_log_four_lt_four_fifths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.popcount2 : ℕ → ℕ
+'PostTaoBridge.CondEntropyCarryFlattening.popcount2' depends on axioms: [propext]
+PostTaoBridge.CondEntropyCarryFlattening.popcount2_succ_add_padicValNat : ∀ (n : ℕ),
+  PostTaoBridge.CondEntropyCarryFlattening.popcount2 (n + 1) + padicValNat 2 (n + 1) =
+    PostTaoBridge.CondEntropyCarryFlattening.popcount2 n + 1
+'PostTaoBridge.CondEntropyCarryFlattening.popcount2_succ_add_padicValNat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.popcount2_add_le : ∀ (a b : ℕ),
+  PostTaoBridge.CondEntropyCarryFlattening.popcount2 (a + b) ≤
+    PostTaoBridge.CondEntropyCarryFlattening.popcount2 a + PostTaoBridge.CondEntropyCarryFlattening.popcount2 b
+'PostTaoBridge.CondEntropyCarryFlattening.popcount2_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.carries2 : ℕ → ℕ → ℕ
+'PostTaoBridge.CondEntropyCarryFlattening.carries2' depends on axioms: [propext]
+PostTaoBridge.CondEntropyCarryFlattening.carries2_three_mul_add_one_eq : ∀ (n : ℕ),
+  PostTaoBridge.CondEntropyCarryFlattening.carries2 (2 * n) (n + 1) +
+      PostTaoBridge.CondEntropyCarryFlattening.popcount2 (3 * n + 1) =
+    PostTaoBridge.CondEntropyCarryFlattening.popcount2 n + PostTaoBridge.CondEntropyCarryFlattening.popcount2 (n + 1)
+'PostTaoBridge.CondEntropyCarryFlattening.carries2_three_mul_add_one_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.carry_asymmetry_three_mul_add_vs_sub : ∀ (n : ℕ),
+  n % 2 = 1 → min (padicValNat 2 (3 * n + 1)) (padicValNat 2 (3 * n - 1)) = 1
+'PostTaoBridge.CondEntropyCarryFlattening.carry_asymmetry_three_mul_add_vs_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one : ∀ (r : ℕ),
+  2 ≤ r → padicValNat 2 (3 * (2 ^ r - 1) + 1) = 1
+'PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

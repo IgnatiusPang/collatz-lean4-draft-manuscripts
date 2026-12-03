@@ -1,0 +1,147 @@
+{
+  "track": "R2.2_MULTIPRIME_TRANSFER_EXCLUSION",
+  "cocycle_primes_verified": [
+    5,
+    7,
+    11,
+    13,
+    19,
+    37,
+    67
+  ],
+  "single_prime_mod5_family_k0_to_12": [
+    {
+      "k": 0,
+      "S": 6,
+      "A": 2,
+      "drift": 10,
+      "D": 55,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 1,
+      "S": 10,
+      "A": 2,
+      "drift": 10,
+      "D": 1015,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 2,
+      "S": 14,
+      "A": 2,
+      "drift": 10,
+      "D": 16375,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 3,
+      "S": 18,
+      "A": 2,
+      "drift": 10,
+      "D": 262135,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 4,
+      "S": 22,
+      "A": 2,
+      "drift": 10,
+      "D": 4194295,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 5,
+      "S": 26,
+      "A": 2,
+      "drift": 10,
+      "D": 67108855,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 6,
+      "S": 30,
+      "A": 2,
+      "drift": 10,
+      "D": 1073741815,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 7,
+      "S": 34,
+      "A": 2,
+      "drift": 10,
+      "D": 17179869175,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 8,
+      "S": 38,
+      "A": 2,
+      "drift": 10,
+      "D": 274877906935,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 9,
+      "S": 42,
+      "A": 2,
+      "drift": 10,
+      "D": 4398046511095,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 10,
+      "S": 46,
+      "A": 2,
+      "drift": 10,
+      "D": 70368744177655,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 11,
+      "S": 50,
+      "A": 2,
+      "drift": 10,
+      "D": 1125899906842615,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    },
+    {
+      "k": 12,
+      "S": 54,
+      "A": 2,
+      "drift": 10,
+      "D": 18014398509481975,
+      "M_5_is_identity": true,
+      "cycleDen_divides_drift": false
+    }
+  ],
+  "crt_prime_products": {
+    "S37_A23_primes": [
+      5,
+      31727,
+      272927
+    ],
+    "S37_A23_rad": 43295774645,
+    "S65_A41_primes": [
+      19,
+      29,
+      17021,
+      44835377399
+    ],
+    "S65_A41_rad": 420491770248316829
+  },
+  "status": "PASSED"
+}

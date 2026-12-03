@@ -1,0 +1,35 @@
+# `invariant-discovery-lab/`
+
+Registry-gated 5-Foil invariant discovery laboratory implementing **Part B** (`I1`–`I3`) with automated AST-canonicalised refutation logging (`FAILED_INVARIANT_REGISTRY.md`) and zero-imperative-loop verification scripts.
+
+## Modules & Registry
+
+- [`FAILED_INVARIANT_REGISTRY.md`](FAILED_INVARIANT_REGISTRY.md) & [`simulations/failed_invariants_registry.json`](simulations/failed_invariants_registry.json) — Persistent ledger tracking refuted ansatz classes (`FI-001`..`FI-008`), canonical structural signatures, killing foils (`F1`–`F5`), minimal counterexamples, and Lean 4 barrier targets.
+- [`simulations/registry_gate.py`](simulations/registry_gate.py) — Pre-flight gate (`check_preflight`), structural AST canonicaliser (`canonical_signature`), idempotent refutation logger (`record_refutation`), and 5-Foil oracle.
+- [`simulations/scan_shift_lattice.py`](simulations/scan_shift_lattice.py) — **Family I1**: blocks `FI-005`, tests pairwise differences, verifies orbit-collapse (`I1-a`), and solves exact ternary lattice short vectors $\sum_{j=0}^{N-1} c_j Q_j \in (0, \mathcal{D})$ ($c_j \in \{-1, 0, 1\}$, `I1-b`).
+- [`simulations/scan_carry_asymmetry.py`](simulations/scan_carry_asymmetry.py) — **Family I2**: filters naive `popcount` monotonicity and verifies binary carry-deficit (`I2-a`) and `3n + 1` vs `3n - 1` valuation complementarity (`I2-b`).
+- [`simulations/scan_prime_order_conflict.py`](simulations/scan_prime_order_conflict.py) — **Family I3**: SymPy factorisation of $\mathcal{D} = 2^S - 3^A$, `(2, q)`-adic transfer matrix cocycle verification, and CRT multi-prime ghost blocking (`I3-a`).
+- [`simulations/verify_invariant_lab.py`](simulations/verify_invariant_lab.py), [`simulations/verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py), & [`simulations/sympy_archimedean_carry_bridge.py`](simulations/sympy_archimedean_carry_bridge.py) — Consolidated Python runner, SymPy Archimedean–carry–zero-bit & Hamming-ball bridge prover, AST loop-free auditor, and Lean 4 kernel axiom verifier (`70` declarations across `9` `.lean` files).
+- [`rust_sieve/`](rust_sieve/Cargo.toml) (`v0.3.0`) & [`lean4/InvariantFilterSoundness/`](lean4/InvariantFilterSoundness/Soundness.lean) — Rayon-parallelised, strictly loop-free `ExactRat` 4-gate sieve (`R`, `E`, `F`, `L`), exact 5-Foil semantic failure profiler (`profile.rs`), anti-treadmill `sniper` falsification engine (`sniper.rs`), and Lean-certified soundness + universal `∀` carry-rate / `∀ d` boundary-barrier / Archimedean carry-island & injective Hamming-ball pinch proofs (`RenormQuotientBoundaryFloor.lean`, `SyracuseCarryConservation.lean`, `FixedPrimeSetBarrier.lean`, `MultistepCarryRigidity.lean`, `PigeonholeRunSliceClosure.lean`, `ArchimedeanCarryIslands.lean`, `InjectiveHammingCarryPinch.lean`).
+- [`MASS_FAILED_INVARIANT_REGISTRY.md`](MASS_FAILED_INVARIANT_REGISTRY.md), [`WAVE2_LEADERBOARD.md`](WAVE2_LEADERBOARD.md), [`SNIPER_VERIFICATION_REPORT.md`](SNIPER_VERIFICATION_REPORT.md), & [`AGENT_FAILED_INVARIANT_LEDGER.md`](AGENT_FAILED_INVARIANT_LEDGER.md) — Generated mass-sieve taxonomy, independent Wave-2 basis leaderboard, surgical sniper falsification report (`C_min(3k) >= 5k`, `∀ (U, V)` congruence, `∀ d` depth-`d` CRT barrier `M > 288^d · D`), and persistent append-only `AF-*` ledger populated by `collatz_invariant_sieve check <batch.json> --record` and `sniper`.
+
+## CLI Commands (`rust_sieve` & Lean 4 Verification)
+
+```bash
+# Full Rayon mass sweep (`26,880` candidates -> taxonomy, semantic index & independent Wave-2 basis)
+cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml
+
+# Anti-treadmill sniper falsification (Targets A/B/C -> SNIPER_VERIFICATION_REPORT.md & AF-*)
+cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- sniper
+
+# Query consolidated failure taxonomy (`FI-*`, `MR-*`, `AF-*`) without loading 18 MB JSON
+cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- query-profile --foil F3
+
+# Screen ad-hoc candidate JSON batch and append new certified refutations (`AF-*`)
+cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- check <batch.json> --record
+
+# Rebuild & audit all 9 Lean 4 modules (70 declarations, zero sorryAx, zero ofReduceBool)
+python3 invariant-discovery-lab/simulations/verify_lean4_kernel.py --rebuild
+```
+
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-04 -->

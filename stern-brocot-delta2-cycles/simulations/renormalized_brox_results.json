@@ -1,0 +1,316 @@
+{
+  "ast_loop_free_scripts": [
+    "delta2_sympy_verification.py",
+    "delta_two_phase_transition_lab.py",
+    "generate_delta2_figures.py",
+    "verify_async_positive_entropy.py",
+    "verify_lean4_kernel.py",
+    "verify_renormalized_brox_cascade.py"
+  ],
+  "multirun_valley_sharpness_count": 22,
+  "multirun_valley_sharpness_all_passed": true,
+  "multirun_valley_samples": [
+    {
+      "pair": "mech_01_011",
+      "a": 1,
+      "b": 1,
+      "det_stam": 12,
+      "exact_L_gcd": 12,
+      "exact_R_gcd": 24,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01_011",
+      "a": 2,
+      "b": 1,
+      "det_stam": 12,
+      "exact_L_gcd": 36,
+      "exact_R_gcd": 24,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01_011",
+      "a": 3,
+      "b": 1,
+      "det_stam": 12,
+      "exact_L_gcd": 108,
+      "exact_R_gcd": 24,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01_011",
+      "a": 1,
+      "b": 2,
+      "det_stam": 12,
+      "exact_L_gcd": 12,
+      "exact_R_gcd": 192,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01_011",
+      "a": 2,
+      "b": 3,
+      "det_stam": 12,
+      "exact_L_gcd": 36,
+      "exact_R_gcd": 1536,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01_011",
+      "a": 3,
+      "b": 2,
+      "det_stam": 12,
+      "exact_L_gcd": 108,
+      "exact_R_gcd": 192,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01011_011",
+      "a": 1,
+      "b": 1,
+      "det_stam": 108,
+      "exact_L_gcd": 108,
+      "exact_R_gcd": 216,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01011_011",
+      "a": 2,
+      "b": 1,
+      "det_stam": 108,
+      "exact_L_gcd": 2916,
+      "exact_R_gcd": 216,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01011_011",
+      "a": 3,
+      "b": 1,
+      "det_stam": 108,
+      "exact_L_gcd": 78732,
+      "exact_R_gcd": 216,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01011_011",
+      "a": 1,
+      "b": 2,
+      "det_stam": 108,
+      "exact_L_gcd": 108,
+      "exact_R_gcd": 1728,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01011_011",
+      "a": 2,
+      "b": 3,
+      "det_stam": 108,
+      "exact_L_gcd": 2916,
+      "exact_R_gcd": 13824,
+      "sharp_verified": true
+    },
+    {
+      "pair": "mech_01011_011",
+      "a": 3,
+      "b": 2,
+      "det_stam": 108,
+      "exact_L_gcd": 78732,
+      "exact_R_gcd": 1728,
+      "sharp_verified": true
+    },
+    {
+      "pair": "async_11010_110",
+      "a": 1,
+      "b": 1,
+      "det_stam": 48,
+      "exact_L_gcd": 216,
+      "exact_R_gcd": 24,
+      "sharp_verified": true
+    },
+    {
+      "pair": "async_11010_110",
+      "a": 2,
+      "b": 1,
+      "det_stam": 48,
+      "exact_L_gcd": 5832,
+      "exact_R_gcd": 24,
+      "sharp_verified": true
+    },
+    {
+      "pair": "async_11010_110",
+      "a": 3,
+      "b": 1,
+      "det_stam": 48,
+      "exact_L_gcd": 157464,
+      "exact_R_gcd": 24,
+      "sharp_verified": true
+    },
+    {
+      "pair": "async_11010_110",
+      "a": 1,
+      "b": 2,
+      "det_stam": 48,
+      "exact_L_gcd": 432,
+      "exact_R_gcd": 192,
+      "sharp_verified": true
+    },
+    {
+      "pair": "async_11010_110",
+      "a": 2,
+      "b": 3,
+      "det_stam": 48,
+      "exact_L_gcd": 11664,
+      "exact_R_gcd": 1536,
+      "sharp_verified": true
+    },
+    {
+      "pair": "async_11010_110",
+      "a": 3,
+      "b": 2,
+      "det_stam": 48,
+      "exact_L_gcd": 314928,
+      "exact_R_gcd": 192,
+      "sharp_verified": true
+    },
+    {
+      "pair": "sb_c27_c19",
+      "a": 1,
+      "b": 1,
+      "det_stam": 33853318889472,
+      "exact_L_gcd": 33853318889472,
+      "exact_R_gcd": 67706637778944,
+      "sharp_verified": true
+    },
+    {
+      "pair": "sb_c27_c19",
+      "a": 2,
+      "b": 1,
+      "det_stam": 33853318889472,
+      "exact_L_gcd": 4371823119477393063936,
+      "exact_R_gcd": 67706637778944,
+      "sharp_verified": true
+    },
+    {
+      "pair": "sb_c27_c19",
+      "a": 1,
+      "b": 2,
+      "det_stam": 33853318889472,
+      "exact_L_gcd": 33853318889472,
+      "exact_R_gcd": 35497777707846991872,
+      "sharp_verified": true
+    },
+    {
+      "pair": "sb_c27_c19",
+      "a": 2,
+      "b": 2,
+      "det_stam": 33853318889472,
+      "exact_L_gcd": 4371823119477393063936,
+      "exact_R_gcd": 35497777707846991872,
+      "sharp_verified": true
+    }
+  ],
+  "level0_effective_brox_caps_kappa14": [
+    {
+      "m_circuits": 1,
+      "max_unconditional_log2_S": 9.31
+    },
+    {
+      "m_circuits": 2,
+      "max_unconditional_log2_S": 11.08
+    },
+    {
+      "m_circuits": 3,
+      "max_unconditional_log2_S": 12.41
+    },
+    {
+      "m_circuits": 5,
+      "max_unconditional_log2_S": 14.59
+    },
+    {
+      "m_circuits": 10,
+      "max_unconditional_log2_S": 19.13
+    },
+    {
+      "m_circuits": 20,
+      "max_unconditional_log2_S": 27.09
+    },
+    {
+      "m_circuits": 50,
+      "max_unconditional_log2_S": 48.97
+    },
+    {
+      "m_circuits": 91,
+      "max_unconditional_log2_S": 77.62
+    }
+  ],
+  "stern_brocot_cascade_constants": [
+    {
+      "level": "Level_0_0_1",
+      "U_SA": [
+        1,
+        0
+      ],
+      "V_SA": [
+        1,
+        1
+      ],
+      "gamma_V": 1.584962501,
+      "asymptotic_c_n_ln_S_coeff": 2.17
+    },
+    {
+      "level": "Level_2_01_011",
+      "U_SA": [
+        2,
+        1
+      ],
+      "V_SA": [
+        3,
+        2
+      ],
+      "gamma_V": 1.056641667,
+      "asymptotic_c_n_ln_S_coeff": 18.15
+    },
+    {
+      "level": "Level_3_c27_c19",
+      "U_SA": [
+        27,
+        17
+      ],
+      "V_SA": [
+        19,
+        12
+      ],
+      "gamma_V": 1.001028948,
+      "asymptotic_c_n_ln_S_coeff": 972.37
+    },
+    {
+      "level": "Level_4_c485_c84",
+      "U_SA": [
+        485,
+        306
+      ],
+      "V_SA": [
+        84,
+        53
+      ],
+      "gamma_V": 1.000035864,
+      "asymptotic_c_n_ln_S_coeff": 27883.96
+    }
+  ],
+  "nonvacuity_witness_L0_S1000": {
+    "S": 1000,
+    "A": 630,
+    "m": 1,
+    "D_gt_2_pow_27": true,
+    "lhs": 693.1472,
+    "rhs": 463.7359
+  },
+  "nonvacuity_witness_L3_S2198": {
+    "S": 2198,
+    "A": 1384,
+    "m": 2,
+    "D_gt_2_pow_27": true,
+    "rhs": 1619.6728,
+    "S_gt_rhs": true
+  }
+}

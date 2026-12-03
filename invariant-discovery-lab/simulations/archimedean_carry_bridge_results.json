@@ -1,0 +1,35 @@
+{
+  "symbolic_derivation": {
+    "zero_bit_conservation_identity": "z_next + v_3np1 + s_n + 1 == z_n + tau_n + v_np1 + c_n",
+    "zero_bit_conservation_residual": "0",
+    "carry_ceiling_slack_formula": "2*tau_n - v_3np1 + 2*z_n - z_next - 2",
+    "carry_ceiling_slack_residual": "0",
+    "cycle_mean_bitlength_floor": "13/6",
+    "cycle_tau2_count_formula": "S - m",
+    "f3_telescoping_residual": "0",
+    "k_island_inductive_step_residual": "0"
+  },
+  "empirical_verification": {
+    "odd_range_max": 49999,
+    "odd_count": 25000,
+    "kummer_pairs_checked": 14400,
+    "island_triples_checked": 9906,
+    "wEvader37_tau2_count": 14,
+    "hamming_pairs_checked": 90,
+    "violations": {
+      "kummer_duality_part1": 0,
+      "kummer_duality_part2": 0,
+      "archimedean_carry_ceiling": 0,
+      "bitlen_step_and_dyadic_shell": 0,
+      "zerobits_conservation_and_doubling": 0,
+      "dual_halving_pinch": 0,
+      "double_zero_carry_island_split": 0,
+      "nontrivial_mersenne_escape": 0,
+      "k_island_carry_ceiling": 0,
+      "k_island_sharpness_witnesses": 0,
+      "f3_ghost_wEvader37_telescoping": 0,
+      "hamming_ball_and_zerobit_shell": 0
+    }
+  },
+  "status": "PASSED"
+}

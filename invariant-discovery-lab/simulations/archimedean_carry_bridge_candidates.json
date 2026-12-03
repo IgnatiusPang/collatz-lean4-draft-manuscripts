@@ -1,0 +1,60 @@
+[
+  {
+    "family": "CARRY_DIGIT_POTENTIAL",
+    "ansatz_class": "w4_refuted_zerobits_direct_lyapunov",
+    "ansatz_structure": {
+      "operator": "zeroBits2_step_descent",
+      "threshold": 0
+    },
+    "ansatz_claim": "Internal zero-bit count z_2(n) = L_2(n) - s_2(n) decreases strictly on every odd Syracuse step.",
+    "kind": {
+      "CarryDigitPotential": {
+        "a2": -1,
+        "b3": 0,
+        "bitlen_w": 1,
+        "v2_w": 0,
+        "carry_deficit_mode": false
+      }
+    }
+  },
+  {
+    "family": "W2_SYRACUSE_CARRY",
+    "ansatz_class": "w4_refuted_unpadded_valuation_le_carries",
+    "ansatz_structure": {
+      "operator": "v2_3np1_le_carries2_unpadded",
+      "threshold": 0
+    },
+    "ansatz_claim": "2-adic halving v_2(3n+1) is bounded by carries_2(2n, n+1) without the +1 slack.",
+    "kind": {
+      "W2SyracuseCarryLinear": {
+        "w_s2_next": 0,
+        "w_s2_cur": 0,
+        "w_v2_np1": 0,
+        "w_v2_3np1": -1,
+        "w_carries": 1,
+        "rhs_const": 0,
+        "require_equality": false
+      }
+    }
+  },
+  {
+    "family": "W2_SYRACUSE_CARRY",
+    "ansatz_class": "w4_survivor_halving_le_twice_popcount",
+    "ansatz_structure": {
+      "operator": "v2_3np1_le_2_popcount2",
+      "threshold": 0
+    },
+    "ansatz_claim": "Universal upper pinch v_2(3n+1) <= 2 * s_2(n) on every odd Syracuse step.",
+    "kind": {
+      "W2SyracuseCarryLinear": {
+        "w_s2_next": 0,
+        "w_s2_cur": 2,
+        "w_v2_np1": 0,
+        "w_v2_3np1": -1,
+        "w_carries": 0,
+        "rhs_const": 0,
+        "require_equality": false
+      }
+    }
+  }
+]

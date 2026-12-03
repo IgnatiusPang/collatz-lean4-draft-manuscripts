@@ -1,0 +1,19 @@
+# Agent-Logged Failed Invariant Ledger (`invariant-discovery-lab`)
+
+Append-only record of candidate invariants screened and certified refuted by `collatz_invariant_sieve check --record` (`AF-0001` onwards).
+
+## Certified Agent Refutations (`4` entries)
+
+| Agent ID | Family | Ansatz Class | Gate | 5-Foil Signature | Sig (8 hex) | Claim Hash | Minimal Counterexample | Root Cause |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `AF-0001` | `W2_RENORM_QUOTIENT` | `w3b_refuted_vu2_floor_ge_5121` | `F-Gate` | `F3` | `af78d6dd` | `09142e0fd0aa0759` | [F3] transition V->U (1->0): (q_j, q_{j+1}) = (199, 224) | Asynchronous Z_{(6)} block alternation (F3) pushes all fixed-span cyclic quotients above sub-modulus bound. |
+| `AF-0002` | `W2_SYRACUSE_CARRY` | `w3a_refuted_weighted_carry_3c_sub_2v2_ge_2` | `F-Gate` | `F4|F5` | `13441aec` | `a39b51525879c985` | [F4] odd integer n = 9 (F4_2pow3_plus1) | Fails under Mersenne trailing-1 carry cascades (F4) and sparse high-glide odd steps (F5). |
+| `AF-0003` | `CARRY_DIGIT_POTENTIAL` | `w3a_refuted_hybrid_bitlen_ternary_carry` | `F-Gate` | `F4|F5` | `4cbd75e8` | `db5cc1a5f01465cf` | [F5] odd integer n = 5 (small_odd_5) | Fails under Mersenne trailing-1 carry cascades (F4) and sparse high-glide odd steps (F5). |
+| `AF-0004` | `LOCAL_LOOKAHEAD_LYAPUNOV` | `w3c_refuted_5bit_debruijn_pair_gauge` | `L-Gate` | `L-Gate:F1|F2|F3` | `291909e4` | `ed109c5dec704dd2` | [F1] F1_3x_minus_1 x0=1 (S=2, A=2) | Local k-bit De Bruijn graph contains non-negative closed cycles mirroring F1/F3 trajectories. |
+
+## Non-Blacklisted Empirical Quarantine Warnings (`0` entries)
+
+| Family | Ansatz Class | Sig (8 hex) | Empirical Diagnostic |
+| :--- | :--- | :--- | :--- |
+
+<!-- APAF Bioinformatics | AGENT_FAILED_INVARIANT_LEDGER.md | Approved | 2026-12-03 -->

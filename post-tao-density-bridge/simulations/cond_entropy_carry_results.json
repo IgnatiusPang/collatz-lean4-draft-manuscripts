@@ -1,0 +1,59 @@
+{
+  "track": "R2.3_COND_ENTROPY_CARRY_FLATTENING",
+  "korec_log4_3": 0.7924812503605781,
+  "beats_korec_benchmark": true,
+  "entropy_levels": [
+    {
+      "n_pow": 1,
+      "mod": 3,
+      "H1_shannon": -0.0,
+      "H2_renyi": -0.0,
+      "collision_energy": 1.0,
+      "eps_excess": 2.0
+    },
+    {
+      "n_pow": 2,
+      "mod": 9,
+      "H1_shannon": 1.0986122886681096,
+      "H2_renyi": 1.0986122886681098,
+      "collision_energy": 0.3333333333333333,
+      "eps_excess": 2.0
+    },
+    {
+      "n_pow": 3,
+      "mod": 27,
+      "H1_shannon": 2.1972245773362196,
+      "H2_renyi": 2.1972245773362196,
+      "collision_energy": 0.1111111111111111,
+      "eps_excess": 2.0
+    },
+    {
+      "n_pow": 4,
+      "mod": 81,
+      "H1_shannon": 3.2958368660043287,
+      "H2_renyi": 3.295836866004329,
+      "collision_energy": 0.037037037037037035,
+      "eps_excess": 2.0
+    },
+    {
+      "n_pow": 5,
+      "mod": 243,
+      "H1_shannon": 4.394449154672438,
+      "H2_renyi": 4.394449154672439,
+      "collision_energy": 0.012345679012345677,
+      "eps_excess": 1.9999999999999996
+    },
+    {
+      "n_pow": 6,
+      "mod": 729,
+      "H1_shannon": 5.493061443340548,
+      "H2_renyi": 5.493061443340548,
+      "collision_energy": 0.00411522633744856,
+      "eps_excess": 2.0000000000000004
+    }
+  ],
+  "carry_identities_verified_n_le_4096": 4096,
+  "odd_complementarity_verified": 2048,
+  "odd_run_exit_r_2_to_59_verified": true,
+  "status": "PASSED"
+}

@@ -1,0 +1,19 @@
+name = "post_tao_density_bridge"
+version = "0.1.0"
+defaultTargets = ["KernelVerification"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "CollatzAnalytic"
+globs = ["CollatzAnalytic.*"]
+
+[[lean_lib]]
+name = "PostTaoBridge"
+globs = ["PostTaoBridge.*"]
+
+[[lean_lib]]
+name = "KernelVerification"

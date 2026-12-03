@@ -1,0 +1,15 @@
+name = "invariant_filter_soundness"
+version = "0.1.0"
+defaultTargets = ["KernelVerification"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "InvariantFilterSoundness"
+globs = ["InvariantFilterSoundness.*"]
+
+[[lean_lib]]
+name = "KernelVerification"

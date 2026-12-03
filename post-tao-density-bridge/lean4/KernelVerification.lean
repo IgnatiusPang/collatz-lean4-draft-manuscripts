@@ -1,0 +1,157 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import CollatzAnalytic.TwoLogMeasureSharp
+import PostTaoBridge.DyadicShellNaturalDensity
+import PostTaoBridge.GeomCycleParameterExplosion
+import PostTaoBridge.CondEntropyCarryFlattening
+
+/-!
+# End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
+
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 46
+principal declarations across `PostTaoBridge` and its Padé `κ = 14` linear-form interface.
+-/
+
+-- CollatzAnalytic linear-form prerequisites
+#check @CollatzAnalytic.pow_sub_ge_linear_form
+#print axioms CollatzAnalytic.pow_sub_ge_linear_form
+
+#check @CollatzAnalytic.linear_form_kappa14_tight_small
+#print axioms CollatzAnalytic.linear_form_kappa14_tight_small
+
+-- PostTaoBridge.DyadicShellNaturalDensity
+#check @PostTaoBridge.DyadicShellNaturalDensity.logWeight
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.logWeight
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.logNorm
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.logNorm
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.natCount
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.natCount
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.natDensity
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.natDensity
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.dyadicShell
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.dyadicShell
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_logWeight_bounds
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_logWeight_bounds
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.logDensity_zero_implies_cesaro_dyadic_shell_zero
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.logDensity_zero_implies_cesaro_dyadic_shell_zero
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_decay_implies_natural_density_zero
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_decay_implies_natural_density_zero
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_weighted_barrier_sharpness
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.dyadic_shell_weighted_barrier_sharpness
+
+#check @PostTaoBridge.DyadicShellNaturalDensity.tao_interface_collatz_orbit_natural_density_criterion
+#print axioms PostTaoBridge.DyadicShellNaturalDensity.tao_interface_collatz_orbit_natural_density_criterion
+
+-- PostTaoBridge.GeomCycleParameterExplosion
+#check @PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith
+#print axioms PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith
+
+#check @PostTaoBridge.GeomCycleParameterExplosion.cycleDen_pade_kappa14_lower_bound
+#print axioms PostTaoBridge.GeomCycleParameterExplosion.cycleDen_pade_kappa14_lower_bound
+
+#check @PostTaoBridge.GeomCycleParameterExplosion.collatz_cycle_unconditional_kappa14_min_cap
+#print axioms PostTaoBridge.GeomCycleParameterExplosion.collatz_cycle_unconditional_kappa14_min_cap
+
+#check @PostTaoBridge.GeomCycleParameterExplosion.cycle_min_dyadic_shell_parameter_explosion
+#print axioms PostTaoBridge.GeomCycleParameterExplosion.cycle_min_dyadic_shell_parameter_explosion
+
+#check @PostTaoBridge.GeomCycleParameterExplosion.bounded_period_cycle_minima_natural_density_zero
+#print axioms PostTaoBridge.GeomCycleParameterExplosion.bounded_period_cycle_minima_natural_density_zero
+
+#check @PostTaoBridge.GeomCycleParameterExplosion.polylog_period_collatz_cycle_shell_exclusion
+#print axioms PostTaoBridge.GeomCycleParameterExplosion.polylog_period_collatz_cycle_shell_exclusion
+
+-- PostTaoBridge.CondEntropyCarryFlattening (`R2.3`)
+#check @PostTaoBridge.CondEntropyCarryFlattening.finEntropy
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.finEntropy
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.marginal3
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.marginal3
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.condEntropy3
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.condEntropy3
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.marginal3_prob
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.marginal3_prob
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.finEntropy_nonneg
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.finEntropy_nonneg
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.finEntropy_le_log_card
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.finEntropy_le_log_card
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.neg_log_collisionEnergy_le_finEntropy
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.neg_log_collisionEnergy_le_finEntropy
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.condEntropy3_ge_of_collisionEnergy
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.condEntropy3_ge_of_collisionEnergy
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.hasNatDensityOne_of_shell_energy_flattening
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.hasNatDensityOne_of_shell_energy_flattening
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.log_three_div_log_four_lt_four_fifths
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.log_three_div_log_four_lt_four_fifths
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.popcount2
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.popcount2
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.popcount2_succ_add_padicValNat
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.popcount2_succ_add_padicValNat
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.popcount2_add_le
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.popcount2_add_le
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.carries2
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.carries2
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.carries2_three_mul_add_one_eq
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.carries2_three_mul_add_one_eq
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.carry_asymmetry_three_mul_add_vs_sub
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.carry_asymmetry_three_mul_add_vs_sub
+
+#check @PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one
+#print axioms PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one

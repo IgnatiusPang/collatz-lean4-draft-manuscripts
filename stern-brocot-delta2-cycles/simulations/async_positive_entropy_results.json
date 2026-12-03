@@ -1,0 +1,160 @@
+{
+  "track": "C05A_ASYNC_POSITIVE_ENTROPY_DENSITY",
+  "exhaustive_N_1_to_12": [
+    {
+      "N": 1,
+      "total_words": 2,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 2,
+      "total_words": 4,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 3,
+      "total_words": 8,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 4,
+      "total_words": 16,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 5,
+      "total_words": 32,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 6,
+      "total_words": 64,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 7,
+      "total_words": 128,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 8,
+      "total_words": 256,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 9,
+      "total_words": 512,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 10,
+      "total_words": 1024,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 11,
+      "total_words": 2048,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    },
+    {
+      "N": 12,
+      "total_words": 4096,
+      "slice_injectivity_ok": true,
+      "cycle_exceptions_count": 0
+    }
+  ],
+  "subshift_pairs": {
+    "pairs": [
+      {
+        "name": "five_three_async_11010_110",
+        "U_specs": [
+          5,
+          3,
+          23,
+          5
+        ],
+        "V_specs": [
+          3,
+          2,
+          5,
+          -1
+        ],
+        "det_pow2": 4,
+        "det_pow3": 1,
+        "decay_base_exact": "9/16",
+        "decay_base_float": 0.5625,
+        "decay_bits_per_block": 0.8300749985576876
+      },
+      {
+        "name": "sb_c27_c19",
+        "U_specs": [
+          27,
+          17,
+          1583289514,
+          5077565
+        ],
+        "V_specs": [
+          19,
+          12,
+          4436782,
+          -7153
+        ],
+        "det_pow2": 18,
+        "det_pow3": 17,
+        "decay_base_exact": "531441/1048576",
+        "decay_base_float": 0.5068216323852539,
+        "decay_bits_per_block": 0.9804499913461259
+      },
+      {
+        "name": "sb_c485_c84",
+        "U_specs": [
+          485,
+          306,
+          22014054702635216311229077717483666387690895631288777825052926084892156162024230637127737577888035807990564344248162650349373165786121338007871412478,
+          102065376400825306534437391838939444403106454408085639783964140880896699835673006969445010534504805079858638689074275443284439551032910142670903
+        ],
+        "V_specs": [
+          84,
+          53,
+          735438554372440462658460362,
+          -40432553845953101497907
+        ],
+        "det_pow2": 83,
+        "det_pow3": 306,
+        "decay_base_exact": "19383245667680019896796723/38685626227668133590597632",
+        "decay_base_float": 0.5010451570205431,
+        "decay_bits_per_block": 0.9969874617787224
+      }
+    ],
+    "nonvacuity_n500": {
+      "S": 2000,
+      "A": 1250,
+      "D_gt_2_pow_27": true,
+      "D_log2_approx": 1999.9999968322413,
+      "density_bound_exact_lt_2_neg50": true,
+      "tail_upper_bounds": {
+        "500": 6.434499510330113e-19,
+        "501": 3.7295215583413714e-19,
+        "600": 1.019732218826837e-42,
+        "1000": 2.4278849265922992e-139,
+        "2000": 0.0
+      }
+    }
+  },
+  "ast_loop_audit": {
+    "files_checked": 6,
+    "total_violations": 0
+  },
+  "status": "PASSED"
+}

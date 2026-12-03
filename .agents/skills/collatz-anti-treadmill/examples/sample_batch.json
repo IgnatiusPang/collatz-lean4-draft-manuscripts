@@ -1,0 +1,56 @@
+[
+  {
+    "family": "W2_SYRACUSE_CARRY",
+    "ansatz_class": "demo_disguised_w2_b2_plus_w2_b1",
+    "ansatz_structure": {
+      "operator": "w2_syracuse_carry_linear",
+      "demo": "disguised_equivalent_check"
+    },
+    "ansatz_claim": "Disguised W2-B2 shifted by 2*W2-B1.",
+    "kind": {
+      "W2SyracuseCarryLinear": {
+        "w_s2_next": -2,
+        "w_s2_cur": 4,
+        "w_v2_np1": -2,
+        "w_v2_3np1": -1,
+        "w_carries": -1,
+        "rhs_const": -3,
+        "require_equality": false
+      }
+    }
+  },
+  {
+    "family": "SHIFT_LATTICE_STENCIL",
+    "ansatz_class": "demo_rotated_adj_stencil_k50",
+    "ansatz_structure": {
+      "operator": "rotated_stencil_demo",
+      "threshold": 50
+    },
+    "ansatz_claim": "Rotated scaled adjacent difference drops below 50*D.",
+    "kind": {
+      "ShiftLatticeStencil": {
+        "coeffs": [0, -7, 7],
+        "scale_k": 50
+      }
+    }
+  },
+  {
+    "family": "W2_RENORM_QUOTIENT",
+    "ansatz_class": "demo_slack_boundary_floor_200",
+    "ansatz_structure": {
+      "operator": "boundary_floor_demo",
+      "bound": 200
+    },
+    "ansatz_claim": "V -> U boundary forces q >= 200 (subsumed below sharp 224).",
+    "kind": {
+      "W2RenormQuotientLaw": {
+        "law_kind": {
+          "BoundaryCongruenceFloor": {
+            "claimed_q_floor": 200,
+            "transition_1_to_0": true
+          }
+        }
+      }
+    }
+  }
+]

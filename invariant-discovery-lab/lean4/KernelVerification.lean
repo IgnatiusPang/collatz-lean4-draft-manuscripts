@@ -1,0 +1,238 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import InvariantFilterSoundness.Soundness
+import InvariantFilterSoundness.SyracuseCarryConservation
+import InvariantFilterSoundness.RenormQuotientBoundaryFloor
+import InvariantFilterSoundness.FixedPrimeSetBarrier
+import InvariantFilterSoundness.MultistepCarryRigidity
+import InvariantFilterSoundness.PigeonholeRunSliceClosure
+import InvariantFilterSoundness.ArchimedeanCarryIslands
+import InvariantFilterSoundness.InjectiveHammingCarryPinch
+
+/-!
+# Kernel Verification (`KernelVerification`)
+
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `70` principal
+soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, and Wave-5
+sharp island / orbit-injective Hamming-ball pinch declarations in `InvariantFilterSoundness`.
+-/
+
+-- InvariantFilterSoundness/Soundness.lean
+#check @InvariantFilterSoundness.exact_twin_collision_no_false_rejection
+#print axioms InvariantFilterSoundness.exact_twin_collision_no_false_rejection
+
+#check @InvariantFilterSoundness.exact_twin_collision_blocks_all_predicates
+#print axioms InvariantFilterSoundness.exact_twin_collision_blocks_all_predicates
+
+#check @InvariantFilterSoundness.convex_hull_overlap_blocks_affine_separation
+#print axioms InvariantFilterSoundness.convex_hull_overlap_blocks_affine_separation
+
+#check @InvariantFilterSoundness.nonlinear_escapes_convex_hull_witness
+#print axioms InvariantFilterSoundness.nonlinear_escapes_convex_hull_witness
+
+#check @InvariantFilterSoundness.concrete_foil_counterexample_sound
+#print axioms InvariantFilterSoundness.concrete_foil_counterexample_sound
+
+#check @InvariantFilterSoundness.int_non_divisibility_of_lt_natAbs
+#print axioms InvariantFilterSoundness.int_non_divisibility_of_lt_natAbs
+
+#check @InvariantFilterSoundness.chainSum_potential_diff_telescopes
+#print axioms InvariantFilterSoundness.chainSum_potential_diff_telescopes
+
+#check @InvariantFilterSoundness.chainSum_add
+#print axioms InvariantFilterSoundness.chainSum_add
+
+#check @InvariantFilterSoundness.chainSum_neg_of_allEdgesNeg
+#print axioms InvariantFilterSoundness.chainSum_neg_of_allEdgesNeg
+
+#check @InvariantFilterSoundness.nonneg_state_cycle_blocks_all_gauge_potentials
+#print axioms InvariantFilterSoundness.nonneg_state_cycle_blocks_all_gauge_potentials
+
+#check @InvariantFilterSoundness.finite_horizon_slope_not_sound_barrier
+#print axioms InvariantFilterSoundness.finite_horizon_slope_not_sound_barrier
+
+#check @InvariantFilterSoundness.certified_refutation_soundness
+#print axioms InvariantFilterSoundness.certified_refutation_soundness
+
+-- InvariantFilterSoundness/SyracuseCarryConservation.lean (`W2-B1`, `W2-B2`, `W2-B3`)
+#check @InvariantFilterSoundness.popcount2_succ_add_padicValNat
+#print axioms InvariantFilterSoundness.popcount2_succ_add_padicValNat
+
+#check @InvariantFilterSoundness.popcount2_add_le
+#print axioms InvariantFilterSoundness.popcount2_add_le
+
+#check @InvariantFilterSoundness.popcount2_div_two_pow_padicValNat
+#print axioms InvariantFilterSoundness.popcount2_div_two_pow_padicValNat
+
+#check @InvariantFilterSoundness.syracuse_hamming_carry_run_conservation
+#print axioms InvariantFilterSoundness.syracuse_hamming_carry_run_conservation
+
+#check @InvariantFilterSoundness.carries_four_mul_add_one_decomposition
+#print axioms InvariantFilterSoundness.carries_four_mul_add_one_decomposition
+
+#check @InvariantFilterSoundness.syracuse_valuation_le_carries_succ
+#print axioms InvariantFilterSoundness.syracuse_valuation_le_carries_succ
+
+#check @InvariantFilterSoundness.syracuse_odd_cycle_halving_budget
+#print axioms InvariantFilterSoundness.syracuse_odd_cycle_halving_budget
+
+-- InvariantFilterSoundness/RenormQuotientBoundaryFloor.lean (`W2-A1`, `W2-A2`, Stencil Dichotomy)
+#check @InvariantFilterSoundness.exists_true_to_false_cyclic_transition
+#print axioms InvariantFilterSoundness.exists_true_to_false_cyclic_transition
+
+#check @InvariantFilterSoundness.five_three_cycle_boundary_floor_224
+#print axioms InvariantFilterSoundness.five_three_cycle_boundary_floor_224
+
+#check @InvariantFilterSoundness.five_three_cycle_boundary_floor_160
+#print axioms InvariantFilterSoundness.five_three_cycle_boundary_floor_160
+
+#check @InvariantFilterSoundness.renorm_run_transition_mixed_radix_dvd
+#print axioms InvariantFilterSoundness.renorm_run_transition_mixed_radix_dvd
+
+#check @InvariantFilterSoundness.distinct_pos_multiples_max_floor
+#print axioms InvariantFilterSoundness.distinct_pos_multiples_max_floor
+
+#check @InvariantFilterSoundness.fixed_span_stencil_U_run_dichotomy
+#print axioms InvariantFilterSoundness.fixed_span_stencil_U_run_dichotomy
+
+-- InvariantFilterSoundness/FixedPrimeSetBarrier.lean (`W2-C`, Fixed-Modulus Barrier)
+#check @InvariantFilterSoundness.fixed_coprime6_modulus_infinite_evader_barrier
+#print axioms InvariantFilterSoundness.fixed_coprime6_modulus_infinite_evader_barrier
+
+#check @InvariantFilterSoundness.dynamic_pairwise_coprime_crt_exclusion
+#print axioms InvariantFilterSoundness.dynamic_pairwise_coprime_crt_exclusion
+
+-- InvariantFilterSoundness/MultistepCarryRigidity.lean (`W3-A1`, Multi-Step Carry Rigidity)
+#check @InvariantFilterSoundness.syracuseOdd_pos_and_odd
+#print axioms InvariantFilterSoundness.syracuseOdd_pos_and_odd
+
+#check @InvariantFilterSoundness.carries_eight_mul_add_three_decomposition
+#print axioms InvariantFilterSoundness.carries_eight_mul_add_three_decomposition
+
+#check @InvariantFilterSoundness.carries_eight_mul_add_seven_reduction
+#print axioms InvariantFilterSoundness.carries_eight_mul_add_seven_reduction
+
+#check @InvariantFilterSoundness.fibbinary_mul_three_carries_ne_one
+#print axioms InvariantFilterSoundness.fibbinary_mul_three_carries_ne_one
+
+#check @InvariantFilterSoundness.odd_step_carries_one_or_ge_three
+#print axioms InvariantFilterSoundness.odd_step_carries_one_or_ge_three
+
+#check @InvariantFilterSoundness.odd_step_carries_pos
+#print axioms InvariantFilterSoundness.odd_step_carries_pos
+
+#check @InvariantFilterSoundness.two_step_carries_ge_two
+#print axioms InvariantFilterSoundness.two_step_carries_ge_two
+
+#check @InvariantFilterSoundness.mod_eight_seven_no_double_unit_carry
+#print axioms InvariantFilterSoundness.mod_eight_seven_no_double_unit_carry
+
+#check @InvariantFilterSoundness.double_unit_carry_forces_sum_ge_five
+#print axioms InvariantFilterSoundness.double_unit_carry_forces_sum_ge_five
+
+#check @InvariantFilterSoundness.three_step_carry_five_witness_seven
+#print axioms InvariantFilterSoundness.three_step_carry_five_witness_seven
+
+#check @InvariantFilterSoundness.fermat_sparse_chain_carry_sum_identity
+#print axioms InvariantFilterSoundness.fermat_sparse_chain_carry_sum_identity
+
+#check @InvariantFilterSoundness.syracuse_3k_step_carry_sum_ge_five_mul
+#print axioms InvariantFilterSoundness.syracuse_3k_step_carry_sum_ge_five_mul
+
+#check @InvariantFilterSoundness.syracuse_nontrivial_cycle_carry_rate_five_thirds
+#print axioms InvariantFilterSoundness.syracuse_nontrivial_cycle_carry_rate_five_thirds
+
+-- InvariantFilterSoundness/PigeonholeRunSliceClosure.lean (`W3-B1`, `W3-B2`, `W3-C1`, `(25, 36)` Barrier)
+#check @InvariantFilterSoundness.five_three_v2u_boundary_floor_1376
+#print axioms InvariantFilterSoundness.five_three_v2u_boundary_floor_1376
+
+#check @InvariantFilterSoundness.five_three_vu2_boundary_floor_5120
+#print axioms InvariantFilterSoundness.five_three_vu2_boundary_floor_5120
+
+#check @InvariantFilterSoundness.five_three_v2uv_boundary_floor_6560
+#print axioms InvariantFilterSoundness.five_three_v2uv_boundary_floor_6560
+
+#check @InvariantFilterSoundness.exists_vu2_or_v2uv_of_lt_true_count
+#print axioms InvariantFilterSoundness.exists_vu2_or_v2uv_of_lt_true_count
+
+#check @InvariantFilterSoundness.five_three_v_heavy_cycle_floor_5120
+#print axioms InvariantFilterSoundness.five_three_v_heavy_cycle_floor_5120
+
+#check @InvariantFilterSoundness.slice_16_23_unconditionally_closed
+#print axioms InvariantFilterSoundness.slice_16_23_unconditionally_closed
+
+#check @InvariantFilterSoundness.general_smooth_det_cycle_boundary_congruence
+#print axioms InvariantFilterSoundness.general_smooth_det_cycle_boundary_congruence
+
+#check @InvariantFilterSoundness.convergent_slice_25_36_evades_depth3_floor_barrier
+#print axioms InvariantFilterSoundness.convergent_slice_25_36_evades_depth3_floor_barrier
+
+#check @InvariantFilterSoundness.general_smooth_det_run_mixed_radix_dvd
+#print axioms InvariantFilterSoundness.general_smooth_det_run_mixed_radix_dvd
+
+#check @InvariantFilterSoundness.bounded_depth_congruence_admits_solution_le_288_pow
+#print axioms InvariantFilterSoundness.bounded_depth_congruence_admits_solution_le_288_pow
+
+#check @InvariantFilterSoundness.unbounded_coprime_slices_evade_every_fixed_depth_floor
+#print axioms InvariantFilterSoundness.unbounded_coprime_slices_evade_every_fixed_depth_floor
+
+-- InvariantFilterSoundness/ArchimedeanCarryIslands.lean (`W4-1`..`W4-8`, Archimedean–Carry–Zero-Bit Bridge)
+#check @InvariantFilterSoundness.popcount2_le_bitLength2
+#print axioms InvariantFilterSoundness.popcount2_le_bitLength2
+
+#check @InvariantFilterSoundness.popcount2_add_le_bitLength2_add_popcount2
+#print axioms InvariantFilterSoundness.popcount2_add_le_bitLength2_add_popcount2
+
+#check @InvariantFilterSoundness.syracuse_archimedean_carry_ceiling
+#print axioms InvariantFilterSoundness.syracuse_archimedean_carry_ceiling
+
+#check @InvariantFilterSoundness.syracuse_bitLength2_step_and_dyadic_shell
+#print axioms InvariantFilterSoundness.syracuse_bitLength2_step_and_dyadic_shell
+
+#check @InvariantFilterSoundness.syracuse_zeroBits2_step_conservation_and_doubling
+#print axioms InvariantFilterSoundness.syracuse_zeroBits2_step_conservation_and_doubling
+
+#check @InvariantFilterSoundness.syracuse_halving_dual_pinch
+#print axioms InvariantFilterSoundness.syracuse_halving_dual_pinch
+
+#check @InvariantFilterSoundness.popcount2_shift_add_of_lt_two_pow
+#print axioms InvariantFilterSoundness.popcount2_shift_add_of_lt_two_pow
+
+#check @InvariantFilterSoundness.double_zero_barrier_splits_syracuse_carries
+#print axioms InvariantFilterSoundness.double_zero_barrier_splits_syracuse_carries
+
+#check @InvariantFilterSoundness.two_step_zeroBits2_pos_of_ge_three
+#print axioms InvariantFilterSoundness.two_step_zeroBits2_pos_of_ge_three
+
+#check @InvariantFilterSoundness.syracuse_nontrivial_cycle_archimedean_carry_synthesis
+#print axioms InvariantFilterSoundness.syracuse_nontrivial_cycle_archimedean_carry_synthesis
+
+-- InvariantFilterSoundness/InjectiveHammingCarryPinch.lean (`W5-1`..`W5-9`, Sharp Island Ceiling, Hamming-Ball Pinch & F3 Mirage Barrier)
+#check @InvariantFilterSoundness.carries_mul_three_add_two_le_bitLength2
+#print axioms InvariantFilterSoundness.carries_mul_three_add_two_le_bitLength2
+
+#check @InvariantFilterSoundness.k_island_archimedean_carry_ceiling
+#print axioms InvariantFilterSoundness.k_island_archimedean_carry_ceiling
+
+#check @InvariantFilterSoundness.k_island_carry_ceiling_is_sharp
+#print axioms InvariantFilterSoundness.k_island_carry_ceiling_is_sharp
+
+#check @InvariantFilterSoundness.card_odd_bitLength2_le_pow
+#print axioms InvariantFilterSoundness.card_odd_bitLength2_le_pow
+
+#check @InvariantFilterSoundness.injective_cycle_bitLength2_sum_lower_bound
+#print axioms InvariantFilterSoundness.injective_cycle_bitLength2_sum_lower_bound
+
+#check @InvariantFilterSoundness.card_lt_two_pow_popcount2_le_sum_choose
+#print axioms InvariantFilterSoundness.card_lt_two_pow_popcount2_le_sum_choose
+
+#check @InvariantFilterSoundness.card_dyadic_shell_zeroBits2_le_sum_choose
+#print axioms InvariantFilterSoundness.card_dyadic_shell_zeroBits2_le_sum_choose
+
+#check @InvariantFilterSoundness.injective_cycle_hamming_carry_pinch
+#print axioms InvariantFilterSoundness.injective_cycle_hamming_carry_pinch
+
+#check @InvariantFilterSoundness.f3_rational_dyadic_shell_telescoping_barrier
+#print axioms InvariantFilterSoundness.f3_rational_dyadic_shell_telescoping_barrier

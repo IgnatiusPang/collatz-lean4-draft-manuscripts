@@ -1,0 +1,141 @@
+{
+  "track": "R2.1_PADIC_PRIME_GROWTH",
+  "pair_factorisations": [
+    {
+      "S": 5,
+      "A": 3,
+      "D_bits": 3,
+      "num_distinct_primes": 1,
+      "smallest_prime": 5,
+      "largest_prime": 5,
+      "primes_gt_100": 0
+    },
+    {
+      "S": 8,
+      "A": 5,
+      "D_bits": 4,
+      "num_distinct_primes": 1,
+      "smallest_prime": 13,
+      "largest_prime": 13,
+      "primes_gt_100": 0
+    },
+    {
+      "S": 27,
+      "A": 17,
+      "D_bits": 23,
+      "num_distinct_primes": 3,
+      "smallest_prime": 5,
+      "largest_prime": 14303,
+      "primes_gt_100": 1
+    },
+    {
+      "S": 37,
+      "A": 23,
+      "D_bits": 36,
+      "num_distinct_primes": 3,
+      "smallest_prime": 5,
+      "largest_prime": 272927,
+      "primes_gt_100": 2
+    },
+    {
+      "S": 46,
+      "A": 29,
+      "D_bits": 41,
+      "num_distinct_primes": 2,
+      "smallest_prime": 39409,
+      "largest_prime": 44110909,
+      "primes_gt_100": 2
+    },
+    {
+      "S": 65,
+      "A": 41,
+      "D_bits": 59,
+      "num_distinct_primes": 4,
+      "smallest_prime": 19,
+      "largest_prime": 44835377399,
+      "primes_gt_100": 2
+    },
+    {
+      "S": 78,
+      "A": 49,
+      "D_bits": 76,
+      "num_distinct_primes": 4,
+      "smallest_prime": 431,
+      "largest_prime": 378347894423,
+      "primes_gt_100": 4
+    },
+    {
+      "S": 111,
+      "A": 70,
+      "D_bits": 107,
+      "num_distinct_primes": 5,
+      "smallest_prime": 47,
+      "largest_prime": 1889206303097,
+      "primes_gt_100": 4
+    },
+    {
+      "S": 149,
+      "A": 94,
+      "D_bits": 143,
+      "num_distinct_primes": 5,
+      "smallest_prime": 7,
+      "largest_prime": 353617911534038093791,
+      "primes_gt_100": 4
+    }
+  ],
+  "dyadic_tower_5_3_r0_to_4": [
+    {
+      "r": 0,
+      "S": 5,
+      "A": 3,
+      "omega": 1,
+      "bound_r_plus_1": 1,
+      "P_plus": 5
+    },
+    {
+      "r": 1,
+      "S": 10,
+      "A": 6,
+      "omega": 2,
+      "bound_r_plus_1": 2,
+      "P_plus": 59
+    },
+    {
+      "r": 2,
+      "S": 20,
+      "A": 12,
+      "omega": 3,
+      "bound_r_plus_1": 3,
+      "P_plus": 1753
+    },
+    {
+      "r": 3,
+      "S": 40,
+      "A": 24,
+      "omega": 6,
+      "bound_r_plus_1": 4,
+      "P_plus": 1753
+    },
+    {
+      "r": 4,
+      "S": 80,
+      "A": 48,
+      "omega": 8,
+      "bound_r_plus_1": 5,
+      "P_plus": 81290656721
+    }
+  ],
+  "bugeaud_laurent_pade14_crossover": {
+    "B": 29,
+    "C_padic": 2.0,
+    "K_B": 41.5972701217752,
+    "margins_by_S": {
+      "500": -1477.0171877876226,
+      "1000": -1518.5051615794341,
+      "5000": 198.87853086055839,
+      "20000": 9514.430018618135,
+      "100000": 63509.88152549612
+    }
+  },
+  "status": "PASSED"
+}

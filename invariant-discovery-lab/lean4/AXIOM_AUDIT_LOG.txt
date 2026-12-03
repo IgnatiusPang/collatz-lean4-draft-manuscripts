@@ -1,0 +1,445 @@
+@InvariantFilterSoundness.exact_twin_collision_no_false_rejection : ∀ {α : Type u_1} {β : Type u_2} (Φ : α → β)
+  {a b : α}, Φ a = Φ b → ∀ (P : β → Prop), ¬(P (Φ a) ∧ ¬P (Φ b))
+'InvariantFilterSoundness.exact_twin_collision_no_false_rejection' does not depend on any axioms
+@InvariantFilterSoundness.exact_twin_collision_blocks_all_predicates : ∀ {α : Type u_1} {β : Type u_2}
+  (Valid Foil : α → Prop) (Φ : α → β),
+  (∃ a b, Valid a ∧ Foil b ∧ Φ a = Φ b) →
+    ∀ (P : β → Prop), ¬((∀ (a : α), Valid a → P (Φ a)) ∧ ∀ (b : α), Foil b → ¬P (Φ b))
+'InvariantFilterSoundness.exact_twin_collision_blocks_all_predicates' does not depend on any axioms
+@InvariantFilterSoundness.convex_hull_overlap_blocks_affine_separation : ∀ {m d : ℕ} (v : Fin m → Fin d → ℚ)
+  (u : Fin d → ℚ) (lam : Fin m → ℚ),
+  (∀ (i : Fin m), 0 ≤ lam i) →
+    ∑ i, lam i = 1 →
+      (∀ (j : Fin d), u j = ∑ i, lam i * v i j) →
+        ∀ (c₀ : ℚ) (w : Fin d → ℚ), ¬((∀ (i : Fin m), c₀ + ∑ j, w j * v i j ≤ 0) ∧ 0 < c₀ + ∑ j, w j * u j)
+'InvariantFilterSoundness.convex_hull_overlap_blocks_affine_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.nonlinear_escapes_convex_hull_witness : ∃ v u lam P,
+  (∀ (i : Fin 2), 0 ≤ lam i) ∧
+    ∑ i, lam i = 1 ∧ (∀ (j : Fin 1), u j = ∑ i, lam i * v i j) ∧ (∀ (i : Fin 2), P (v i)) ∧ ¬P u
+'InvariantFilterSoundness.nonlinear_escapes_convex_hull_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.concrete_foil_counterexample_sound : ∀ {α : Type u_1} (Foil Claim : α → Prop),
+  (∃ b, Foil b ∧ ¬Claim b) → ¬∀ (x : α), Foil x → Claim x
+'InvariantFilterSoundness.concrete_foil_counterexample_sound' does not depend on any axioms
+InvariantFilterSoundness.int_non_divisibility_of_lt_natAbs : ∀ (D : ℕ) {val : ℤ},
+  0 < val.natAbs → val.natAbs < D → ¬↑D ∣ val
+'InvariantFilterSoundness.int_non_divisibility_of_lt_natAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.chainSum_potential_diff_telescopes : ∀ {S : Type u_1} (φ : S → ℚ) (start : S) (path : List S)
+  (finish : S), InvariantFilterSoundness.chainSum (fun u v => φ v - φ u) start path finish = φ finish - φ start
+'InvariantFilterSoundness.chainSum_potential_diff_telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.chainSum_add : ∀ {S : Type u_1} (g h : S → S → ℚ) (start : S) (path : List S) (finish : S),
+  InvariantFilterSoundness.chainSum (fun u v => g u v + h u v) start path finish =
+    InvariantFilterSoundness.chainSum g start path finish + InvariantFilterSoundness.chainSum h start path finish
+'InvariantFilterSoundness.chainSum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.chainSum_neg_of_allEdgesNeg : ∀ {S : Type u_1} (h : S → S → ℚ) (start : S) (path : List S)
+  (finish : S),
+  InvariantFilterSoundness.AllEdgesNeg h start path finish → InvariantFilterSoundness.chainSum h start path finish < 0
+'InvariantFilterSoundness.chainSum_neg_of_allEdgesNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.nonneg_state_cycle_blocks_all_gauge_potentials : ∀ {S : Type u_1} (g : S → S → ℚ) (s₀ : S)
+  (path : List S),
+  0 ≤ InvariantFilterSoundness.chainSum g s₀ path s₀ →
+    ∀ (φ : S → ℚ), ¬InvariantFilterSoundness.AllEdgesNeg (fun u v => g u v + (φ v - φ u)) s₀ path s₀
+'InvariantFilterSoundness.nonneg_state_cycle_blocks_all_gauge_potentials' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.finite_horizon_slope_not_sound_barrier : ∃ f,
+  (∀ (N : ℕ), 1 ≤ N → N ≤ 199 → f N < 0) ∧ ∀ (N : ℕ), 201 ≤ N → 0 < f N
+'InvariantFilterSoundness.finite_horizon_slope_not_sound_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.certified_refutation_soundness : ∀ (cert : InvariantFilterSoundness.RefutationCert),
+  InvariantFilterSoundness.CertRefutesClaim cert
+'InvariantFilterSoundness.certified_refutation_soundness' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.popcount2_succ_add_padicValNat : ∀ (n : ℕ),
+  InvariantFilterSoundness.popcount2 (n + 1) + padicValNat 2 (n + 1) = InvariantFilterSoundness.popcount2 n + 1
+'InvariantFilterSoundness.popcount2_succ_add_padicValNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.popcount2_add_le : ∀ (a b : ℕ),
+  InvariantFilterSoundness.popcount2 (a + b) ≤
+    InvariantFilterSoundness.popcount2 a + InvariantFilterSoundness.popcount2 b
+'InvariantFilterSoundness.popcount2_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.popcount2_div_two_pow_padicValNat : ∀ (m : ℕ),
+  InvariantFilterSoundness.popcount2 (m / 2 ^ padicValNat 2 m) = InvariantFilterSoundness.popcount2 m
+'InvariantFilterSoundness.popcount2_div_two_pow_padicValNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.syracuse_hamming_carry_run_conservation : ∀ (k : ℕ),
+  InvariantFilterSoundness.popcount2 (InvariantFilterSoundness.syracuseOdd (2 * k + 1)) + padicValNat 2 (2 * k + 2) +
+      InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2) =
+    2 * InvariantFilterSoundness.popcount2 (2 * k + 1) + 1
+'InvariantFilterSoundness.syracuse_hamming_carry_run_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.carries_four_mul_add_one_decomposition : ∀ (y : ℕ),
+  InvariantFilterSoundness.carries2 (2 * (4 * y + 1)) (4 * y + 2) =
+    InvariantFilterSoundness.carries2 (2 * y) y + padicValNat 2 (3 * y + 1) + 1
+'InvariantFilterSoundness.carries_four_mul_add_one_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_valuation_le_carries_succ : ∀ (k : ℕ),
+  padicValNat 2 (3 * (2 * k + 1) + 1) ≤ InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2) + 1
+'InvariantFilterSoundness.syracuse_valuation_le_carries_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.syracuse_odd_cycle_halving_budget : ∀ (orb : ℕ → ℕ) (m : ℕ),
+  orb m = orb 0 →
+    (∀ t < m, orb t % 2 = 1 ∧ orb (t + 1) = InvariantFilterSoundness.syracuseOdd (orb t)) →
+      ∑ t ∈ Finset.range m, (padicValNat 2 (orb t + 1) + InvariantFilterSoundness.carries2 (2 * orb t) (orb t + 1)) =
+          ∑ t ∈ Finset.range m, (InvariantFilterSoundness.popcount2 (orb t) + 1) ∧
+        ∑ t ∈ Finset.range m, (padicValNat 2 (3 * orb t + 1) + padicValNat 2 (orb t + 1)) ≤
+          ∑ t ∈ Finset.range m, (InvariantFilterSoundness.popcount2 (orb t) + 2)
+'InvariantFilterSoundness.syracuse_odd_cycle_halving_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.exists_true_to_false_cyclic_transition : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool),
+  (∃ i, sel i = true) → (∃ k, sel k = false) → ∃ j, sel j = true ∧ sel ⟨(↑j + 1) % N, ⋯⟩ = false
+'InvariantFilterSoundness.exists_true_to_false_cyclic_transition' depends on axioms: [propext, Quot.sound]
+InvariantFilterSoundness.five_three_cycle_boundary_floor_224 : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool)
+  (q : Fin N → ℕ),
+  InvariantFilterSoundness.IsFiveThreeQuotientOrbit N hN sel q →
+    (∃ i, sel i = true) → (∃ k, sel k = false) → ∃ j', 224 ≤ q j'
+'InvariantFilterSoundness.five_three_cycle_boundary_floor_224' depends on axioms: [propext, Quot.sound]
+InvariantFilterSoundness.five_three_cycle_boundary_floor_160 : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool)
+  (q : Fin N → ℕ),
+  InvariantFilterSoundness.IsFiveThreeQuotientOrbit N hN sel q →
+    (∃ i, sel i = true) → (∃ k, sel k = false) → ∃ i, 160 ≤ q i
+'InvariantFilterSoundness.five_three_cycle_boundary_floor_160' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.renorm_run_transition_mixed_radix_dvd : ∀ (q : ℕ → ℕ) (s r : ℕ),
+  (∀ t < s, 8 * q (t + 1) = 9 * q t + 1) →
+    (∀ t < r, 32 * q (s + t + 1) = 27 * q (s + t)) →
+      8 ^ s * (q s + 1) = 9 ^ s * (q 0 + 1) ∧ 9 ^ s ∣ q s + 1 ∧ 32 ^ r * q (s + r) = 27 ^ r * q s ∧ 32 ^ r ∣ q s
+'InvariantFilterSoundness.renorm_run_transition_mixed_radix_dvd' depends on axioms: [propext, Quot.sound]
+InvariantFilterSoundness.distinct_pos_multiples_max_floor : ∀ (N D : ℕ),
+  0 < N →
+    0 < D →
+      ∀ (Q : Fin N → ℕ), Function.Injective Q → (∀ (j : Fin N), 0 < Q j) → (∀ (j : Fin N), D ∣ Q j) → ∃ j, N * D ≤ Q j
+'InvariantFilterSoundness.distinct_pos_multiples_max_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.fixed_span_stencil_U_run_dichotomy : ∀ (L : ℕ) (hL2 : 2 ≤ L) (q : ℕ → ℕ),
+  (∀ (t : ℕ), t + 1 < L → 32 * q (t + 1) = 27 * q t) →
+    ∀ (c : Fin L → ℤ),
+      0 < (c ⟨0, ⋯⟩).natAbs →
+        (c ⟨0, ⋯⟩).natAbs < 27 →
+          32 ^ (L - 1) * ∑ r, c r * ↑(q ↑r) = ↑(q 0) * ∑ r, c r * 32 ^ (L - 1 - ↑r) * 27 ^ ↑r ∧
+            ∑ r, c r * 32 ^ (L - 1 - ↑r) * 27 ^ ↑r ≠ 0
+'InvariantFilterSoundness.fixed_span_stencil_U_run_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.fixed_coprime6_modulus_infinite_evader_barrier : ∀ (M : ℕ),
+  2 ≤ M →
+    Nat.Coprime 6 M →
+      ∀ (k : ℕ),
+        have φ := M.totient;
+        have S := (2 + M + k) * φ;
+        have A := φ;
+        have C := M;
+        3 ^ A < 2 ^ S ∧ M ∣ 2 ^ S - 3 ^ A ∧ M ∣ C ∧ 0 < C ∧ C < 2 ^ S - 3 ^ A ∧ ¬2 ^ S - 3 ^ A ∣ C
+'InvariantFilterSoundness.fixed_coprime6_modulus_infinite_evader_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.dynamic_pairwise_coprime_crt_exclusion : ∀ (P : Finset ℕ) (Q : ℕ),
+  0 < Q → (↑P).Pairwise Nat.Coprime → (∀ m ∈ P, m ∣ Q) → Q < ∏ m ∈ P, m → False
+'InvariantFilterSoundness.dynamic_pairwise_coprime_crt_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuseOdd_pos_and_odd : ∀ (n : ℕ),
+  1 ≤ InvariantFilterSoundness.syracuseOdd n ∧ InvariantFilterSoundness.syracuseOdd n % 2 = 1
+'InvariantFilterSoundness.syracuseOdd_pos_and_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.carries_eight_mul_add_three_decomposition : ∀ (y : ℕ),
+  InvariantFilterSoundness.carries2 (2 * (8 * y + 3)) (8 * y + 4) =
+    InvariantFilterSoundness.carries2 (2 * y) y + padicValNat 2 (3 * y + 1) + 1
+'InvariantFilterSoundness.carries_eight_mul_add_three_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.carries_eight_mul_add_seven_reduction : ∀ (y : ℕ),
+  InvariantFilterSoundness.carries2 (2 * (8 * y + 7)) (8 * y + 8) =
+    InvariantFilterSoundness.carries2 (2 * (2 * y + 1)) (2 * y + 2)
+'InvariantFilterSoundness.carries_eight_mul_add_seven_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.fibbinary_mul_three_carries_ne_one : ∀ (y : ℕ),
+  InvariantFilterSoundness.carries2 (2 * y) y = 0 ∨ 2 ≤ InvariantFilterSoundness.carries2 (2 * y) y
+'InvariantFilterSoundness.fibbinary_mul_three_carries_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.odd_step_carries_one_or_ge_three : ∀ (k : ℕ),
+  InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2) = 1 ∨
+    3 ≤ InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2)
+'InvariantFilterSoundness.odd_step_carries_one_or_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.odd_step_carries_pos : ∀ (k : ℕ),
+  1 ≤ InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2)
+'InvariantFilterSoundness.odd_step_carries_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.two_step_carries_ge_two : ∀ (k : ℕ),
+  2 ≤
+    InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2) +
+      InvariantFilterSoundness.carries2 (2 * InvariantFilterSoundness.syracuseOdd (2 * k + 1))
+        (InvariantFilterSoundness.syracuseOdd (2 * k + 1) + 1)
+'InvariantFilterSoundness.two_step_carries_ge_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.mod_eight_seven_no_double_unit_carry : ∀ (z : ℕ),
+  ¬(InvariantFilterSoundness.carries2 (2 * (8 * z + 7)) (8 * z + 8) = 1 ∧
+      InvariantFilterSoundness.carries2 (2 * InvariantFilterSoundness.syracuseOdd (8 * z + 7))
+          (InvariantFilterSoundness.syracuseOdd (8 * z + 7) + 1) =
+        1)
+'InvariantFilterSoundness.mod_eight_seven_no_double_unit_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.double_unit_carry_forces_sum_ge_five : ∀ (k : ℕ),
+  1 ≤ k →
+    have n0 := 2 * k + 1;
+    have n1 := InvariantFilterSoundness.syracuseOdd n0;
+    have n2 := InvariantFilterSoundness.syracuseOdd n1;
+    5 ≤
+      InvariantFilterSoundness.carries2 (2 * n0) (n0 + 1) + InvariantFilterSoundness.carries2 (2 * n1) (n1 + 1) +
+        InvariantFilterSoundness.carries2 (2 * n2) (n2 + 1)
+'InvariantFilterSoundness.double_unit_carry_forces_sum_ge_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.three_step_carry_five_witness_seven : have n0 := 7;
+have n1 := InvariantFilterSoundness.syracuseOdd n0;
+have n2 := InvariantFilterSoundness.syracuseOdd n1;
+InvariantFilterSoundness.carries2 (2 * n0) (n0 + 1) + InvariantFilterSoundness.carries2 (2 * n1) (n1 + 1) +
+    InvariantFilterSoundness.carries2 (2 * n2) (n2 + 1) =
+  5
+'InvariantFilterSoundness.three_step_carry_five_witness_seven' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.fermat_sparse_chain_carry_sum_identity : ∀ (k : ℕ),
+  2 ≤ k → InvariantFilterSoundness.carries2 (2 * (2 ^ (2 * k) + 1)) (2 ^ (2 * k) + 2) = 1
+'InvariantFilterSoundness.fermat_sparse_chain_carry_sum_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_3k_step_carry_sum_ge_five_mul : ∀ (orb : ℕ → ℕ) (k : ℕ),
+  (∀ (t : ℕ), 3 ≤ orb t ∧ orb t % 2 = 1 ∧ orb (t + 1) = InvariantFilterSoundness.syracuseOdd (orb t)) →
+    5 * k ≤ ∑ t ∈ Finset.range (3 * k), InvariantFilterSoundness.carries2 (2 * orb t) (orb t + 1)
+'InvariantFilterSoundness.syracuse_3k_step_carry_sum_ge_five_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_nontrivial_cycle_carry_rate_five_thirds : ∀ (orb : ℕ → ℕ) (m : ℕ),
+  (∀ (t : ℕ), orb (t + m) = orb t) →
+    (∀ (t : ℕ), 3 ≤ orb t ∧ orb t % 2 = 1 ∧ orb (t + 1) = InvariantFilterSoundness.syracuseOdd (orb t)) →
+      5 * m ≤ 3 * ∑ t ∈ Finset.range m, InvariantFilterSoundness.carries2 (2 * orb t) (orb t + 1) ∧
+        5 * m ≤ 3 * ∑ t ∈ Finset.range m, InvariantFilterSoundness.popcount2 (orb t)
+'InvariantFilterSoundness.syracuse_nontrivial_cycle_carry_rate_five_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.five_three_v2u_boundary_floor_1376 : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool)
+  (q : Fin N → ℕ),
+  InvariantFilterSoundness.IsFiveThreeQuotientOrbit N hN sel q →
+    ∀ (j : Fin N),
+      sel j = true →
+        sel ⟨(↑j + 1) % N, ⋯⟩ = true → sel ⟨((↑j + 1) % N + 1) % N, ⋯⟩ = false → 1376 ≤ q ⟨((↑j + 1) % N + 1) % N, ⋯⟩
+'InvariantFilterSoundness.five_three_v2u_boundary_floor_1376' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.five_three_vu2_boundary_floor_5120 : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool)
+  (q : Fin N → ℕ),
+  InvariantFilterSoundness.IsFiveThreeQuotientOrbit N hN sel q →
+    ∀ (j : Fin N),
+      sel j = true →
+        sel ⟨(↑j + 1) % N, ⋯⟩ = false → sel ⟨((↑j + 1) % N + 1) % N, ⋯⟩ = false → 5120 ≤ q ⟨(↑j + 1) % N, ⋯⟩
+'InvariantFilterSoundness.five_three_vu2_boundary_floor_5120' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.five_three_v2uv_boundary_floor_6560 : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool)
+  (q : Fin N → ℕ),
+  InvariantFilterSoundness.IsFiveThreeQuotientOrbit N hN sel q →
+    ∀ (j : Fin N),
+      sel j = true →
+        sel ⟨(↑j + 1) % N, ⋯⟩ = true →
+          sel ⟨((↑j + 1) % N + 1) % N, ⋯⟩ = false →
+            sel ⟨(((↑j + 1) % N + 1) % N + 1) % N, ⋯⟩ = true → 6560 ≤ q ⟨((↑j + 1) % N + 1) % N, ⋯⟩
+'InvariantFilterSoundness.five_three_v2uv_boundary_floor_6560' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.exists_vu2_or_v2uv_of_lt_true_count : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool),
+  {j | sel j = false}.card < {j | sel j = true}.card →
+    (∃ k, sel k = false) →
+      (∃ j, sel j = true ∧ sel ⟨(↑j + 1) % N, ⋯⟩ = false ∧ sel ⟨((↑j + 1) % N + 1) % N, ⋯⟩ = false) ∨
+        ∃ j,
+          sel j = true ∧
+            sel ⟨(↑j + 1) % N, ⋯⟩ = true ∧
+              sel ⟨((↑j + 1) % N + 1) % N, ⋯⟩ = false ∧ sel ⟨(((↑j + 1) % N + 1) % N + 1) % N, ⋯⟩ = true
+'InvariantFilterSoundness.exists_vu2_or_v2uv_of_lt_true_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.five_three_v_heavy_cycle_floor_5120 : ∀ (N : ℕ) (hN : 0 < N) (sel : Fin N → Bool)
+  (q : Fin N → ℕ),
+  InvariantFilterSoundness.IsFiveThreeQuotientOrbit N hN sel q →
+    (∃ k, sel k = false) → {j | sel j = false}.card < {j | sel j = true}.card → ∃ j, 5120 ≤ q j
+'InvariantFilterSoundness.five_three_v_heavy_cycle_floor_5120' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.slice_16_23_unconditionally_closed : ∀ (sel : Fin 39 → Bool) (q : Fin 39 → ℕ),
+  {j | sel j = false}.card = 16 →
+    InvariantFilterSoundness.IsFiveThreeQuotientOrbit 39 ⋯ sel q →
+      3 ^ 94 < 2 ^ 149 ∧ ¬∀ (j : Fin 39), q j * (2 ^ 149 - 3 ^ 94) ≤ 2 ^ 80 * 3 ^ 46
+'InvariantFilterSoundness.slice_16_23_unconditionally_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.general_smooth_det_cycle_boundary_congruence : ∀ (s0 a0 s1 a1 q0 q1 q2 : ℕ),
+  (2 ^ s0).Coprime (3 ^ a0) →
+    2 ^ s1 * q1 = 3 ^ a1 * q0 + 1 →
+      2 ^ s0 * q2 = 3 ^ a0 * q1 → 2 ^ s0 ∣ q1 ∧ 2 ^ (s0 + s1) * (q1 / 2 ^ s0) % 3 ^ a1 = 1 % 3 ^ a1
+'InvariantFilterSoundness.general_smooth_det_cycle_boundary_congruence' depends on axioms: [propext, Quot.sound]
+InvariantFilterSoundness.convergent_slice_25_36_evades_depth3_floor_barrier : 3 ^ 147 < 2 ^ 233 ∧
+  6560 * (2 ^ 233 - 3 ^ 147) < 2 ^ 125 * 3 ^ 72
+'InvariantFilterSoundness.convergent_slice_25_36_evades_depth3_floor_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.general_smooth_det_run_mixed_radix_dvd : ∀ (a2 a3 b2 b3 c : ℕ),
+  a2 ≤ a3 →
+    a3.Coprime a2 →
+      b2.Coprime b3 →
+        ∀ (q : ℕ → ℕ) (s r : ℕ),
+          (∀ t < s, a2 * q (t + 1) = a3 * q t + (a3 - a2) * c) →
+            (∀ t < r, b2 * q (s + t + 1) = b3 * q (s + t)) →
+              a2 ^ s * (q s + c) = a3 ^ s * (q 0 + c) ∧
+                a3 ^ s ∣ q s + c ∧ b2 ^ r * q (s + r) = b3 ^ r * q s ∧ b2 ^ r ∣ q s
+'InvariantFilterSoundness.general_smooth_det_run_mixed_radix_dvd' depends on axioms: [propext, Quot.sound]
+InvariantFilterSoundness.bounded_depth_congruence_admits_solution_le_288_pow : ∀ (d r : ℕ),
+  ∃ q, 1 ≤ q ∧ q ≤ 288 ^ d ∧ 32 ^ d ∣ q ∧ q % 9 ^ d = r % 9 ^ d
+'InvariantFilterSoundness.bounded_depth_congruence_admits_solution_le_288_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.unbounded_coprime_slices_evade_every_fixed_depth_floor : ∀ (d N0 : ℕ),
+  ∃ n0,
+    N0 ≤ n0 ∧
+      n0.Coprime (n0 + 1) ∧
+        3 ^ (3 * n0 + 2 * (n0 + 1)) < 2 ^ (5 * n0 + 3 * (n0 + 1)) ∧
+          288 ^ d * (2 ^ (5 * n0 + 3 * (n0 + 1)) - 3 ^ (3 * n0 + 2 * (n0 + 1))) < 2 ^ (5 * n0) * 3 ^ (2 * (n0 + 1))
+'InvariantFilterSoundness.unbounded_coprime_slices_evade_every_fixed_depth_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.popcount2_le_bitLength2 : ∀ (n : ℕ),
+  InvariantFilterSoundness.popcount2 n ≤ InvariantFilterSoundness.bitLength2 n
+'InvariantFilterSoundness.popcount2_le_bitLength2' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.popcount2_add_le_bitLength2_add_popcount2 : ∀ (a b : ℕ),
+  (0 < a + b →
+      InvariantFilterSoundness.popcount2 a + InvariantFilterSoundness.popcount2 b + 1 ≤
+        InvariantFilterSoundness.bitLength2 (a + b) + InvariantFilterSoundness.popcount2 (a + b)) ∧
+    InvariantFilterSoundness.popcount2 a + InvariantFilterSoundness.popcount2 b + 2 ≤
+      InvariantFilterSoundness.bitLength2 (a + b + 1) + InvariantFilterSoundness.popcount2 (a + b + 1)
+'InvariantFilterSoundness.popcount2_add_le_bitLength2_add_popcount2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_archimedean_carry_ceiling : ∀ (k : ℕ),
+  InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2) + padicValNat 2 (2 * k + 2) + 1 ≤
+    InvariantFilterSoundness.bitLength2 (3 * (2 * k + 1) + 1)
+'InvariantFilterSoundness.syracuse_archimedean_carry_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.syracuse_bitLength2_step_and_dyadic_shell : ∀ (k : ℕ),
+  InvariantFilterSoundness.bitLength2 (InvariantFilterSoundness.syracuseOdd (2 * k + 1)) +
+        padicValNat 2 (3 * (2 * k + 1) + 1) =
+      InvariantFilterSoundness.bitLength2 (2 * k + 1) + InvariantFilterSoundness.topCarry (2 * k + 1) ∧
+    (InvariantFilterSoundness.topCarry (2 * k + 1) = 1 ∨ InvariantFilterSoundness.topCarry (2 * k + 1) = 2) ∧
+      (InvariantFilterSoundness.topCarry (2 * k + 1) = 2 ↔
+        2 ^ (InvariantFilterSoundness.bitLength2 (2 * k + 1) + 1) ≤ 3 * (2 * k + 1) + 1)
+'InvariantFilterSoundness.syracuse_bitLength2_step_and_dyadic_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_zeroBits2_step_conservation_and_doubling : ∀ (k : ℕ),
+  InvariantFilterSoundness.zeroBits2 (InvariantFilterSoundness.syracuseOdd (2 * k + 1)) +
+            padicValNat 2 (3 * (2 * k + 1) + 1) +
+          InvariantFilterSoundness.popcount2 (2 * k + 1) +
+        1 =
+      InvariantFilterSoundness.zeroBits2 (2 * k + 1) + InvariantFilterSoundness.topCarry (2 * k + 1) +
+          padicValNat 2 (2 * k + 2) +
+        InvariantFilterSoundness.carries2 (2 * (2 * k + 1)) (2 * k + 2) ∧
+    InvariantFilterSoundness.zeroBits2 (InvariantFilterSoundness.syracuseOdd (2 * k + 1)) +
+          padicValNat 2 (3 * (2 * k + 1) + 1) +
+        2 ≤
+      2 * InvariantFilterSoundness.zeroBits2 (2 * k + 1) + 2 * InvariantFilterSoundness.topCarry (2 * k + 1)
+'InvariantFilterSoundness.syracuse_zeroBits2_step_conservation_and_doubling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_halving_dual_pinch : ∀ (k : ℕ),
+  padicValNat 2 (3 * (2 * k + 1) + 1) ≤ 2 * InvariantFilterSoundness.popcount2 (2 * k + 1) ∧
+    padicValNat 2 (3 * (2 * k + 1) + 1) ≤ 2 * InvariantFilterSoundness.zeroBits2 (2 * k + 1) + 2
+'InvariantFilterSoundness.syracuse_halving_dual_pinch' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.popcount2_shift_add_of_lt_two_pow : ∀ (m q r : ℕ),
+  r < 2 ^ m →
+    InvariantFilterSoundness.popcount2 (2 ^ m * q + r) =
+      InvariantFilterSoundness.popcount2 q + InvariantFilterSoundness.popcount2 r
+'InvariantFilterSoundness.popcount2_shift_add_of_lt_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.double_zero_barrier_splits_syracuse_carries : ∀ (m q r : ℕ),
+  3 ≤ m →
+    r < 2 ^ (m - 2) →
+      InvariantFilterSoundness.popcount2 (3 * (2 ^ m * q + r) + 1) =
+          InvariantFilterSoundness.popcount2 (3 * q) + InvariantFilterSoundness.popcount2 (3 * r + 1) ∧
+        InvariantFilterSoundness.carries2 (2 * (2 ^ m * q + r)) (2 ^ m * q + r + 1) =
+          InvariantFilterSoundness.carries2 (2 * q) q + InvariantFilterSoundness.carries2 (2 * r) (r + 1)
+'InvariantFilterSoundness.double_zero_barrier_splits_syracuse_carries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.two_step_zeroBits2_pos_of_ge_three : ∀ (n : ℕ),
+  3 ≤ n →
+    n % 2 = 1 →
+      1 ≤
+        InvariantFilterSoundness.zeroBits2 n +
+          InvariantFilterSoundness.zeroBits2 (InvariantFilterSoundness.syracuseOdd n)
+'InvariantFilterSoundness.two_step_zeroBits2_pos_of_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.syracuse_nontrivial_cycle_archimedean_carry_synthesis : ∀ (orb : ℕ → ℕ) (m : ℕ),
+  (∀ (t : ℕ), orb (t + m) = orb t) →
+    (∀ (t : ℕ), 3 ≤ orb t ∧ orb t % 2 = 1 ∧ orb (t + 1) = InvariantFilterSoundness.syracuseOdd (orb t)) →
+      ∑ t ∈ Finset.range m, padicValNat 2 (3 * orb t + 1) =
+          ∑ t ∈ Finset.range m, InvariantFilterSoundness.topCarry (orb t) ∧
+        m ≤ 2 * ∑ t ∈ Finset.range m, InvariantFilterSoundness.zeroBits2 (orb t) ∧
+          13 * m ≤ 6 * ∑ t ∈ Finset.range m, InvariantFilterSoundness.bitLength2 (orb t) ∧
+            5 * m + 3 * ∑ t ∈ Finset.range m, (padicValNat 2 (orb t + 1) + 1) ≤
+              3 * ∑ t ∈ Finset.range m, InvariantFilterSoundness.bitLength2 (3 * orb t + 1)
+'InvariantFilterSoundness.syracuse_nontrivial_cycle_archimedean_carry_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.carries_mul_three_add_two_le_bitLength2 : ∀ {q : ℕ},
+  1 ≤ q → InvariantFilterSoundness.carries2 (2 * q) q + 2 ≤ InvariantFilterSoundness.bitLength2 (3 * q)
+'InvariantFilterSoundness.carries_mul_three_add_two_le_bitLength2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.k_island_archimedean_carry_ceiling : ∀ {k n : ℕ},
+  InvariantFilterSoundness.HasKCarryIslands k n →
+    1 ≤ k ∧
+      n % 2 = 1 ∧
+        InvariantFilterSoundness.carries2 (2 * n) (n + 1) + padicValNat 2 (n + 1) + (2 * k - 1) ≤
+          InvariantFilterSoundness.bitLength2 (3 * n + 1)
+'InvariantFilterSoundness.k_island_archimedean_carry_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.k_island_carry_ceiling_is_sharp : ∀ (k : ℕ),
+  InvariantFilterSoundness.HasKCarryIslands (k + 1) (InvariantFilterSoundness.islandSharpWitness k) ∧
+    InvariantFilterSoundness.islandSharpWitness k < 2 ^ (4 * k + 1) ∧
+      InvariantFilterSoundness.bitLength2 (3 * InvariantFilterSoundness.islandSharpWitness k + 1) = 4 * k + 3 ∧
+        InvariantFilterSoundness.carries2 (2 * InvariantFilterSoundness.islandSharpWitness k)
+                (InvariantFilterSoundness.islandSharpWitness k + 1) +
+              padicValNat 2 (InvariantFilterSoundness.islandSharpWitness k + 1) +
+            (2 * (k + 1) - 1) =
+          InvariantFilterSoundness.bitLength2 (3 * InvariantFilterSoundness.islandSharpWitness k + 1)
+'InvariantFilterSoundness.k_island_carry_ceiling_is_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.card_odd_bitLength2_le_pow : ∀ (S : Finset ℕ) (B : ℕ),
+  (∀ x ∈ S, x % 2 = 1) → (∀ x ∈ S, InvariantFilterSoundness.bitLength2 x ≤ B + 1) → S.card ≤ 2 ^ B
+'InvariantFilterSoundness.card_odd_bitLength2_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.injective_cycle_bitLength2_sum_lower_bound : ∀ (orb : ℕ → ℕ) (m B : ℕ),
+  Set.InjOn orb ↑(Finset.range m) →
+    (∀ t < m, orb t % 2 = 1) → (B + 2) * (m - 2 ^ B) ≤ ∑ t ∈ Finset.range m, InvariantFilterSoundness.bitLength2 (orb t)
+'InvariantFilterSoundness.injective_cycle_bitLength2_sum_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.card_lt_two_pow_popcount2_le_sum_choose : ∀ (L K : ℕ),
+  {n ∈ Finset.range (2 ^ L) | InvariantFilterSoundness.popcount2 n ≤ K}.card ≤ ∑ j ∈ Finset.range (K + 1), L.choose j
+'InvariantFilterSoundness.card_lt_two_pow_popcount2_le_sum_choose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.card_dyadic_shell_zeroBits2_le_sum_choose : ∀ (L K : ℕ),
+  {n ∈ Finset.Ico (2 ^ L) (2 ^ (L + 1)) | InvariantFilterSoundness.zeroBits2 n ≤ K}.card ≤
+    ∑ j ∈ Finset.range (K + 1), L.choose j
+'InvariantFilterSoundness.card_dyadic_shell_zeroBits2_le_sum_choose' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.injective_cycle_hamming_carry_pinch : ∀ (orb : ℕ → ℕ) (m L K : ℕ),
+  (∀ (t : ℕ), orb t % 2 = 1) →
+    (∀ (t : ℕ), orb (t + 1) = InvariantFilterSoundness.syracuseOdd (orb t)) →
+      orb m = orb 0 →
+        Set.InjOn orb ↑(Finset.range m) →
+          (∀ t < m, InvariantFilterSoundness.bitLength2 (orb t) ≤ L) →
+            (K + 1) * (m - ∑ j ∈ Finset.range (K + 1), L.choose j) ≤
+                ∑ t ∈ Finset.range m, InvariantFilterSoundness.popcount2 (orb t) ∧
+              (K + 1) * (m - ∑ j ∈ Finset.range (K + 1), L.choose j) + m ≤
+                  ∑ t ∈ Finset.range m,
+                    (padicValNat 2 (orb t + 1) + InvariantFilterSoundness.carries2 (2 * orb t) (orb t + 1)) ∧
+                (K + 1) * (m - L * ∑ j ∈ Finset.range (K + 1), L.choose j) ≤
+                  ∑ t ∈ Finset.range m, InvariantFilterSoundness.zeroBits2 (orb t)
+'InvariantFilterSoundness.injective_cycle_hamming_carry_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.f3_rational_dyadic_shell_telescoping_barrier : ∀ (x : ℕ → ℚ) (v : ℕ → ℕ) (fl : ℚ → ℤ) (m : ℕ),
+  x m = x 0 →
+    (∀ t < m, fl (3 * x t + 1) = ↑(v t) + fl (x (t + 1))) →
+      (∀ t < m, fl (3 * x t + 1) - fl (x t) = 1 ∨ fl (3 * x t + 1) - fl (x t) = 2) →
+        ∑ t ∈ Finset.range m, (fl (3 * x t + 1) - fl (x t)) = ∑ t ∈ Finset.range m, ↑(v t) ∧
+          {t ∈ Finset.range m | fl (3 * x t + 1) - fl (x t) = 2}.card + m = ∑ t ∈ Finset.range m, v t
+'InvariantFilterSoundness.f3_rational_dyadic_shell_telescoping_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
