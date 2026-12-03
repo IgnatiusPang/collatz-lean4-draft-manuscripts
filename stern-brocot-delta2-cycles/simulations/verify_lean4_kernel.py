@@ -1,12 +1,12 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 40 `.lean` targets (39 formalisation modules +
+1. Checks exact disk parity across all 41 `.lean` targets (40 formalisation modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification.lean`.
-3. Asserts that ALL 175 principal declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 183 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -59,6 +59,7 @@ PAPER_TARGETS = (
     "CollatzAnalytic/AsyncPositiveEntropyDensity.lean",
     "CollatzAnalytic/PadicPrimeGrowth.lean",
     "CollatzAnalytic/MultiPrimeTransferExclusion.lean",
+    "CollatzAnalytic/LorenzBraidKnotRigidity.lean",
     "KernelVerification.lean",
 )
 
@@ -145,7 +146,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 175) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 183) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -176,7 +177,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 37 Lean targets (36 formalisation modules + KernelVerification.lean) from source",
+        help="Recompile all 41 Lean targets (40 formalisation modules + KernelVerification.lean) from source",
     )
     args = parser.parse_args()
 
@@ -184,7 +185,7 @@ def main() -> None:
     assert_disk_parity(lean4_dir)
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=175)
+    audit_axiom_log(log_txt, expected_count=183)
 
 
 if __name__ == "__main__":

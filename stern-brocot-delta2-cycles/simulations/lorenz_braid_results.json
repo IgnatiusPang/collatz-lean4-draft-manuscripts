@@ -1,0 +1,17 @@
+{
+  "suite": "lorenz_braid_knot_rigidity",
+  "max_S": 13,
+  "primitive_necklaces_checked": 1131,
+  "wide_spread_necklaces": 996,
+  "total_violations": 0,
+  "f1_torus_braid_foil": {
+    "orbit": [
+      5,
+      7,
+      10
+    ],
+    "w_minus": 2,
+    "expected_torus_writhe": 2
+  },
+  "status": "PASSED"
+}

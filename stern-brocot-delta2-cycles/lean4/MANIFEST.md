@@ -4,7 +4,7 @@
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion & Barrier Modules (19 Files)
+## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid & Barrier Modules (20 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -22,6 +22,7 @@
 | [`CollatzAnalytic/AsyncPositiveEntropyDensity.lean`](CollatzAnalytic/AsyncPositiveEntropyDensity.lean) | Positive-entropy asynchronous `{U, V}^N` cycle-exception decay via strict slice injectivity, sorted upper bound, smooth-`det` divisibility, and Padé `κ = 14` log-measure bounds (`(9/16)^N`, `(3^12/2^20)^N`, `(3^53/2^85)^N`) | `cycleSlice`, `cycleExceptions`, `asyncSelPoly_injective_on_slice`, `asyncSelPoly_sorted_closed_form`, `asyncSelPoly_le_sorted_bound`, `cycle_forces_cycleDen_dvd_asyncSelPoly`, `log_measure_cycleDen_lower_bound`, `async_slice_cycle_count_le`, `async_subshift_cycle_exception_density_le`, `async_subshift_cycle_exception_density_tendsto_zero`, `five_three_async_exponential_cycle_decay`, `c27_c19_and_c485_c84_exponential_cycle_decay`, `async_positive_entropy_nonvacuity_witness` |
 | [`CollatzAnalytic/PadicPrimeGrowth.lean`](CollatzAnalytic/PadicPrimeGrowth.lean) | Track `R2.1`: `{2, 3}`-coprimality of `2^S - 3^A`, modular order lattice, unconditional dyadic-tower distinct prime growth (`omega >= r`), and effective Bugeaud–Laurent + Padé `κ = 14` `P^+(2^S - 3^A) → ∞` bridge | `two_pow_sub_three_pow_coprime_six`, `prime_ge_five_of_dvd_two_pow_sub_three_pow`, `padicValNat_two_pow_sub_three_pow_zero`, `prime_dvd_two_pow_sub_three_pow_zmod`, `prime_dvd_two_pow_sub_three_pow_diff`, `coprime_two_pow_sub_add_three_pow`, `dyadic_tower_distinct_primes_ge`, `unconditional_unbounded_prime_divisors`, `HasPadicTwoLogBound`, `bugeaud_laurent_pade14_gpf_tendsto_atTop` |
 | [`CollatzAnalytic/MultiPrimeTransferExclusion.lean`](CollatzAnalytic/MultiPrimeTransferExclusion.lean) | Track `R2.2`: `(2, q)`-adic upper-triangular block transfer matrix cocycle law, smooth-`det` CRT multi-prime cycle exclusion, and infinite Side B single-prime congruence barrier (`FI-008`) | `blockTransferMat`, `blockTransferMat_append`, `transferMat_eq_one_of_prime_dvd`, `cycle_implies_blockTransferMat_eq_one`, `smooth_det_prime_dvd_selPoly_of_dvd_drift`, `prod_primes_dvd_of_forall_dvd`, `crt_multiprime_selPoly_exclusion`, `wSinglePrimeMod5Seed`, `wSinglePrimeMod5`, `single_prime_congruence_insufficient_barrier` |
+| [`CollatzAnalytic/LorenzBraidKnotRigidity.lean`](CollatzAnalytic/LorenzBraidKnotRigidity.lean) | **Pillar 2 (Birman–Williams Lorenz Braid & Torus-Knot Rigidity):** Intra-branch monotonicity (`W_00 = W_11 = 0`), crossing-defect partition `W + δ_under + δ_over = z * m`, cyclic shortcut injectivity, `3 x_min + 3 ≤ x_max` non-trivial cycle gap, exact torus-braid unknot theorem `W = z * m ↔ x₀ ∈ {1, 2}`, dyadic-shell overshoot defect floor `d + 1 ≤ δ_over`, and Foil `F1` `(5, 7, 10)` torus-braid saturation `W_- = 2 = 1 * 2` | `lorenz_intrabranch_crossings_zero`, `lorenz_writhe_plus_defects_partition`, `periodic_shortcutStep_injective_on_orbit`, `nontrivial_cycle_max_gt_three_min_add_one`, `unknot_unique_torus_braid_collatz_cycle`, `lorenz_torus_saturation_forces_threshold_separation`, `dyadic_spread_lorenz_overshoot_lower_bound`, `f1_three_n_minus_one_torus_braid_foil_sharpness` |
 | [`CollatzSynthesis/AdjacentShiftEvaderBarrier.lean`](CollatzSynthesis/AdjacentShiftEvaderBarrier.lean) | Side B `FI-005` adjacent 1-shift lower bound (`> 10.82 * D`) and Side A `I1-b` ternary short lattice witness (`< D / 360000`) on `wEvader65` | `blkSelQ`, `adjShiftDiffU`, `evader65TernaryCoeffs`, `ternaryLatticeSum`, `adjacent_shift_diff_evader65_barrier`, `ternary_lattice_short_vector_evader65_witness` |
 | [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65` | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
 | [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149` | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
@@ -48,15 +49,15 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 40-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 41-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 39 library modules + KernelVerification.lean fresh from .lean source
-# and assert all 175 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 40 library modules + KernelVerification.lean fresh from .lean source
+# and assert all 183 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 
 # Or full standalone Lake build from a clean clone:
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-03 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-04 -->

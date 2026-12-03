@@ -672,3 +672,177 @@ InvariantFilterSoundness.real_nontrivial_cycles_3n_plus_5_and_7_sharpness : (Inv
 'InvariantFilterSoundness.real_nontrivial_cycles_3n_plus_5_and_7_sharpness' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+InvariantFilterSoundness.binPoly_coeff_zero_or_one_and_evals : ∀ (n : ℕ),
+  (∀ (i : ℕ), (InvariantFilterSoundness.binPoly n).coeff i = 0 ∨ (InvariantFilterSoundness.binPoly n).coeff i = 1) ∧
+    Polynomial.eval 2 (InvariantFilterSoundness.binPoly n) = ↑n ∧
+      Polynomial.eval 1 (InvariantFilterSoundness.binPoly n) = ↑(InvariantFilterSoundness.popcount2 n) ∧
+        Polynomial.eval 0 (InvariantFilterSoundness.binPoly n) = ↑(n % 2) ∧
+          (Polynomial.eval (-1) (InvariantFilterSoundness.binPoly n) - ↑n) % 3 = 0
+'InvariantFilterSoundness.binPoly_coeff_zero_or_one_and_evals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.binPoly_add_rippleCarry_curve_eq : ∀ (a b : ℕ) (c : Bool),
+  (InvariantFilterSoundness.binPoly a + InvariantFilterSoundness.binPoly b + if c = true then 1 else 0) -
+      InvariantFilterSoundness.binPoly (a + b + if c = true then 1 else 0) =
+    (2 - Polynomial.X) * InvariantFilterSoundness.binPoly (InvariantFilterSoundness.rippleCarryBits a b c)
+'InvariantFilterSoundness.binPoly_add_rippleCarry_curve_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.syracuse_frey_carry_curve_identity_and_unique : ∀ {n : ℕ},
+  n % 2 = 1 →
+    (Polynomial.X + 1) * InvariantFilterSoundness.binPoly n + 1 -
+          Polynomial.X ^ padicValNat 2 (3 * n + 1) *
+            InvariantFilterSoundness.binPoly (InvariantFilterSoundness.syracuseOdd n) =
+        (2 - Polynomial.X) * InvariantFilterSoundness.syracuseCarryPoly n ∧
+      (∀ (Q : Polynomial ℤ),
+          (Polynomial.X + 1) * InvariantFilterSoundness.binPoly n + 1 -
+                Polynomial.X ^ padicValNat 2 (3 * n + 1) *
+                  InvariantFilterSoundness.binPoly (InvariantFilterSoundness.syracuseOdd n) =
+              (2 - Polynomial.X) * Q →
+            Q = InvariantFilterSoundness.syracuseCarryPoly n) ∧
+        Polynomial.eval 0 (InvariantFilterSoundness.syracuseCarryPoly n) = 1
+'InvariantFilterSoundness.syracuse_frey_carry_curve_identity_and_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.syracuse_frey_curve_multifiber_unification : ∀ {n : ℕ},
+  n % 2 = 1 →
+    InvariantFilterSoundness.popcount2 (InvariantFilterSoundness.syracuseCarryInt n) =
+        InvariantFilterSoundness.carries2 (2 * n) (n + 1) + padicValNat 2 (n + 1) ∧
+      3 * Polynomial.eval (-1) (InvariantFilterSoundness.syracuseCarryPoly n) =
+        1 -
+          (-1) ^ padicValNat 2 (3 * n + 1) *
+            Polynomial.eval (-1) (InvariantFilterSoundness.binPoly (InvariantFilterSoundness.syracuseOdd n))
+'InvariantFilterSoundness.syracuse_frey_curve_multifiber_unification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.syracuse_carry_cyclotomic_prefix_decomp : ∀ {n : ℕ},
+  n % 2 = 1 →
+    InvariantFilterSoundness.syracuseCarryPoly n =
+        InvariantFilterSoundness.geomPoly (padicValNat 2 (3 * n + 1)) +
+          Polynomial.X ^ padicValNat 2 (3 * n + 1) *
+            InvariantFilterSoundness.binPoly
+              (InvariantFilterSoundness.syracuseCarryInt n / 2 ^ padicValNat 2 (3 * n + 1)) ∧
+      2 ^ padicValNat 2 (3 * n + 1) ∣ InvariantFilterSoundness.syracuseCarryInt n + 1 ∧
+        2 ^ padicValNat 2 (3 * n + 1) - 1 ≤ InvariantFilterSoundness.syracuseCarryInt n
+'InvariantFilterSoundness.syracuse_carry_cyclotomic_prefix_decomp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.syracuse_zariski_tangent_jet_step_conservation : ∀ {n : ℕ},
+  n % 2 = 1 →
+    ↑(InvariantFilterSoundness.syracuseCarryInt n) + ↑n +
+        3 * Polynomial.eval 2 (Polynomial.derivative (InvariantFilterSoundness.binPoly n)) =
+      ↑(padicValNat 2 (3 * n + 1)) * 2 ^ (padicValNat 2 (3 * n + 1) - 1) * ↑(InvariantFilterSoundness.syracuseOdd n) +
+        2 ^ padicValNat 2 (3 * n + 1) *
+          Polynomial.eval 2
+            (Polynomial.derivative (InvariantFilterSoundness.binPoly (InvariantFilterSoundness.syracuseOdd n)))
+'InvariantFilterSoundness.syracuse_zariski_tangent_jet_step_conservation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.syracuse_cycle_curve_and_zariski_jet_divisibility : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (x : ℕ → ℕ),
+      (∀ (t : ℕ), x t % 2 = 1) →
+        (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+          x m = x 0 →
+            have partHalving := fun t => ∑ j ∈ Finset.range t, padicValNat 2 (3 * x j + 1);
+            have S := partHalving m;
+            have cycleBohmPoly := ∑ t ∈ Finset.range m, (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ partHalving t;
+            have cycleCarryPoly :=
+              ∑ t ∈ Finset.range m,
+                (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ partHalving t *
+                  InvariantFilterSoundness.syracuseCarryPoly (x t);
+            ((Polynomial.X + 1) ^ m - Polynomial.X ^ S) * InvariantFilterSoundness.binPoly (x 0) + cycleBohmPoly =
+                (2 - Polynomial.X) * cycleCarryPoly ∧
+              2 ^ S - 3 ^ m ∣
+                (↑S * 2 ^ (S - 1) - ↑m * 3 ^ (m - 1)) * ↑(x 0) -
+                    Polynomial.eval 2 (Polynomial.derivative cycleBohmPoly) -
+                  Polynomial.eval 2 cycleCarryPoly
+'InvariantFilterSoundness.syracuse_cycle_curve_and_zariski_jet_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.perron_frobenius_characteristic_root_unique : ∀ {S m : ℕ},
+  1 ≤ m → 3 ^ m < 2 ^ S → (∃! ρ, 0 < ρ ∧ ρ ^ S = (ρ + 1) ^ m) ∧ ∃ ρ, 1 < ρ ∧ ρ < 2 ∧ ρ ^ S = (ρ + 1) ^ m
+'InvariantFilterSoundness.perron_frobenius_characteristic_root_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.f1_minus_foil_fibbinary_carry_free_iff : ∀ {n : ℕ},
+  n % 2 = 1 →
+    (Polynomial.X + 1) * InvariantFilterSoundness.binPoly n - 1 - InvariantFilterSoundness.binPoly (3 * n - 1) =
+        (2 - Polynomial.X) * InvariantFilterSoundness.f1CarryPoly n ∧
+      Polynomial.eval 0 (InvariantFilterSoundness.f1CarryPoly n) = 0 ∧
+        (InvariantFilterSoundness.f1CarryPoly n = 0 ↔ InvariantFilterSoundness.f1CarryInt n = 0) ∧
+          InvariantFilterSoundness.f1CarryInt 5 = 0 ∧
+            InvariantFilterSoundness.f1CarryInt 17 = 0 ∧ InvariantFilterSoundness.f1CarryInt 37 = 0
+'InvariantFilterSoundness.f1_minus_foil_fibbinary_carry_free_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.worldsheetPartition_summable : ∀ (χ : ℕ → ℕ),
+  (∀ (n : ℕ), χ n ≤ 1) → ∀ {z : ℝ}, |z| < 1 → Summable fun n => ↑(χ n) * z ^ n
+'InvariantFilterSoundness.worldsheetPartition_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.worldsheet_two_mahler_identity : ∀ {d : ℕ} {χ : ℕ → ℕ},
+  InvariantFilterSoundness.IsGenCollatzInvariant d χ →
+    (∀ (n : ℕ), χ n ≤ 1) →
+      ∀ {z : ℝ},
+        |z| < 1 →
+          InvariantFilterSoundness.worldsheetPartition χ z + InvariantFilterSoundness.worldsheetPartition χ (-z) =
+            2 * InvariantFilterSoundness.worldsheetPartition χ (z ^ 2)
+'InvariantFilterSoundness.worldsheet_two_mahler_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.worldsheet_three_mahler_odd_lift_identity : ∀ {d : ℕ} {χ : ℕ → ℕ},
+  InvariantFilterSoundness.IsGenCollatzInvariant d χ →
+    (∀ (n : ℕ), χ n ≤ 1) →
+      ∀ {z : ℝ},
+        |z| < 1 →
+          ∑' (k : ℕ), ↑(χ (6 * k + 3 + d)) * z ^ (6 * k + 3 + d) =
+            z ^ d / 2 *
+              (InvariantFilterSoundness.worldsheetPartition χ (z ^ 3) -
+                InvariantFilterSoundness.worldsheetPartition χ (-z ^ 3))
+'InvariantFilterSoundness.worldsheet_three_mahler_odd_lift_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.worldsheet_collatz_conjecture_iff_rational_pole : ∀ {χ : ℕ → ℕ},
+  χ 0 = 0 →
+    (∀ (n : ℕ), χ n ≤ 1) →
+      ((∀ (n : ℕ), 1 ≤ n → χ n = 1) ↔ ∃ z ∈ Set.Ioo 0 1, InvariantFilterSoundness.worldsheetPartition χ z = z / (1 - z))
+'InvariantFilterSoundness.worldsheet_collatz_conjecture_iff_rational_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.two_and_three_adic_contraction_modulus_reduction : ∀ {α : Type u_1} (f : ℤ → α),
+  (∀ (e M_odd : ℕ),
+      (∀ (r : ℤ), f (r + ↑(2 ^ e * M_odd)) = f r) → (∀ (r : ℤ), f (2 * r) = f r) → ∀ (r : ℤ), f (r + ↑M_odd) = f r) ∧
+    ∀ (c M' : ℕ) (d : ℤ),
+      (∀ (x : ℤ), f (x + ↑(3 ^ c * M')) = f x) → (∀ (x : ℤ), f (3 * x + d) = f x) → ∀ (x : ℤ), f (x + ↑M') = f x
+'InvariantFilterSoundness.two_and_three_adic_contraction_modulus_reduction' depends on axioms: [propext, Quot.sound]
+@InvariantFilterSoundness.metabelian_affine_commutator_shift_invariance : ∀ {α : Type u_1} (f : ℤ → α) (M' : ℕ),
+  1 ≤ M' →
+    Nat.Coprime 6 M' →
+      ∀ (d : ℤ),
+        (∀ (x : ℤ), f (x + ↑M') = f x) →
+          (∀ (x : ℤ), f (2 * x) = f x) →
+            (∀ (x : ℤ), f (3 * x + d) = f x) →
+              (∀ (z : ℤ), f (z + d) = f z) ∧ (d.natAbs.Coprime M' → ∀ (z : ℤ), f z = f 0)
+'InvariantFilterSoundness.metabelian_affine_commutator_shift_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.collatz_invariant_ultimately_periodic_rigidity : ∀ (a : ℕ) (χ : ℕ → ℕ),
+  InvariantFilterSoundness.IsGenCollatzInvariant (3 ^ a) χ →
+    ∀ (M N₀ : ℕ), 1 ≤ M → (∀ (n : ℕ), N₀ ≤ n → χ (n + M) = χ n) → ∀ (n : ℕ), 1 ≤ n → χ n = χ 1
+'InvariantFilterSoundness.collatz_invariant_ultimately_periodic_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow : ∀ {d : ℕ},
+  1 ≤ d →
+    d % 2 = 1 →
+      ((∃ χ,
+            (∀ (n : ℕ), χ n ≤ 1) ∧
+              InvariantFilterSoundness.IsGenCollatzInvariant d χ ∧
+                (∃ M, 1 ≤ M ∧ ∀ (n : ℕ), 1 ≤ n → χ (n + M) = χ n) ∧ ∃ n, 1 ≤ n ∧ χ n ≠ χ 1) ↔
+          ¬∃ a, d = 3 ^ a) ∧
+        ∀ (p : ℕ),
+          1 < p →
+            p.Coprime 6 →
+              p ∣ d →
+                have χp := fun n => if n = 0 then 0 else if p ∣ n then 1 else 0;
+                InvariantFilterSoundness.IsGenCollatzInvariant d χp ∧
+                  (∀ (n : ℕ), χp n ≤ 1) ∧
+                    ∀ (z : ℝ), |z| < 1 → InvariantFilterSoundness.worldsheetPartition χp z = z ^ p / (1 - z ^ p)
+'InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

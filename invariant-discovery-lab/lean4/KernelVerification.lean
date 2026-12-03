@@ -13,15 +13,17 @@ import InvariantFilterSoundness.InjectiveHammingCarryPinch
 import InvariantFilterSoundness.BalancedInteriorCompleteness
 import InvariantFilterSoundness.DualRadixCarryConservation
 import InvariantFilterSoundness.GeneralisedAffineCarryEnvelope
+import InvariantFilterSoundness.FreyCarryPolynomialCurve
+import InvariantFilterSoundness.MahlerMetabelianPartitionRigidity
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `91` principal
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `108` principal
 soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
-Track 2 dual-radix carry conservation, and Track 3 generalised `3n + d` declarations in
-`InvariantFilterSoundness`.
+Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey–carry curve,
+and Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity declarations in `InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -307,3 +309,56 @@ Track 2 dual-radix carry conservation, and Track 3 generalised `3n + d` declarat
 
 #check @InvariantFilterSoundness.real_nontrivial_cycles_3n_plus_5_and_7_sharpness
 #print axioms InvariantFilterSoundness.real_nontrivial_cycles_3n_plus_5_and_7_sharpness
+
+-- InvariantFilterSoundness/FreyCarryPolynomialCurve.lean (Pillar 1 Scheme-Theoretic `{0, 1}[X]` Frey–Carry Curve)
+#check @InvariantFilterSoundness.binPoly_coeff_zero_or_one_and_evals
+#print axioms InvariantFilterSoundness.binPoly_coeff_zero_or_one_and_evals
+
+#check @InvariantFilterSoundness.binPoly_add_rippleCarry_curve_eq
+#print axioms InvariantFilterSoundness.binPoly_add_rippleCarry_curve_eq
+
+#check @InvariantFilterSoundness.syracuse_frey_carry_curve_identity_and_unique
+#print axioms InvariantFilterSoundness.syracuse_frey_carry_curve_identity_and_unique
+
+#check @InvariantFilterSoundness.syracuse_frey_curve_multifiber_unification
+#print axioms InvariantFilterSoundness.syracuse_frey_curve_multifiber_unification
+
+#check @InvariantFilterSoundness.syracuse_carry_cyclotomic_prefix_decomp
+#print axioms InvariantFilterSoundness.syracuse_carry_cyclotomic_prefix_decomp
+
+#check @InvariantFilterSoundness.syracuse_zariski_tangent_jet_step_conservation
+#print axioms InvariantFilterSoundness.syracuse_zariski_tangent_jet_step_conservation
+
+#check @InvariantFilterSoundness.syracuse_cycle_curve_and_zariski_jet_divisibility
+#print axioms InvariantFilterSoundness.syracuse_cycle_curve_and_zariski_jet_divisibility
+
+#check @InvariantFilterSoundness.perron_frobenius_characteristic_root_unique
+#print axioms InvariantFilterSoundness.perron_frobenius_characteristic_root_unique
+
+#check @InvariantFilterSoundness.f1_minus_foil_fibbinary_carry_free_iff
+#print axioms InvariantFilterSoundness.f1_minus_foil_fibbinary_carry_free_iff
+
+-- InvariantFilterSoundness/MahlerMetabelianPartitionRigidity.lean (Pillar 3 Metabelian `(2, 3)`-Mahler Rigidity)
+#check @InvariantFilterSoundness.worldsheetPartition_summable
+#print axioms InvariantFilterSoundness.worldsheetPartition_summable
+
+#check @InvariantFilterSoundness.worldsheet_two_mahler_identity
+#print axioms InvariantFilterSoundness.worldsheet_two_mahler_identity
+
+#check @InvariantFilterSoundness.worldsheet_three_mahler_odd_lift_identity
+#print axioms InvariantFilterSoundness.worldsheet_three_mahler_odd_lift_identity
+
+#check @InvariantFilterSoundness.worldsheet_collatz_conjecture_iff_rational_pole
+#print axioms InvariantFilterSoundness.worldsheet_collatz_conjecture_iff_rational_pole
+
+#check @InvariantFilterSoundness.two_and_three_adic_contraction_modulus_reduction
+#print axioms InvariantFilterSoundness.two_and_three_adic_contraction_modulus_reduction
+
+#check @InvariantFilterSoundness.metabelian_affine_commutator_shift_invariance
+#print axioms InvariantFilterSoundness.metabelian_affine_commutator_shift_invariance
+
+#check @InvariantFilterSoundness.collatz_invariant_ultimately_periodic_rigidity
+#print axioms InvariantFilterSoundness.collatz_invariant_ultimately_periodic_rigidity
+
+#check @InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow
+#print axioms InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow

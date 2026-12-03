@@ -10,6 +10,7 @@ import CollatzAnalytic.CircularTwoBalancedStructure
 import CollatzAnalytic.DeltaTwoPhaseTransition
 import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.LowSelfShiftSwapExclusion
+import CollatzAnalytic.LorenzBraidKnotRigidity
 import CollatzAnalytic.MultiBlockSynchronousClosure
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.MyhillPythagoreanSpread
@@ -32,7 +33,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 175
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 183
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -625,3 +626,28 @@ principal Lean 4 declarations across this formalisation workspace.
 
 #check @CollatzAnalytic.MultiPrimeTransferExclusion.single_prime_congruence_insufficient_barrier
 #print axioms CollatzAnalytic.MultiPrimeTransferExclusion.single_prime_congruence_insufficient_barrier
+
+-- CollatzAnalytic/LorenzBraidKnotRigidity.lean (Pillar 2 Birman–Williams Lorenz Braid & Torus-Knot Rigidity)
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.lorenz_intrabranch_crossings_zero
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.lorenz_intrabranch_crossings_zero
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.lorenz_writhe_plus_defects_partition
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.lorenz_writhe_plus_defects_partition
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.periodic_shortcutStep_injective_on_orbit
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.periodic_shortcutStep_injective_on_orbit
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.nontrivial_cycle_max_gt_three_min_add_one
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.nontrivial_cycle_max_gt_three_min_add_one
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.unknot_unique_torus_braid_collatz_cycle
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.unknot_unique_torus_braid_collatz_cycle
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.lorenz_torus_saturation_forces_threshold_separation
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.lorenz_torus_saturation_forces_threshold_separation
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.dyadic_spread_lorenz_overshoot_lower_bound
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.dyadic_spread_lorenz_overshoot_lower_bound
+
+#check @CollatzAnalytic.LorenzBraidKnotRigidity.f1_three_n_minus_one_torus_braid_foil_sharpness
+#print axioms CollatzAnalytic.LorenzBraidKnotRigidity.f1_three_n_minus_one_torus_braid_foil_sharpness

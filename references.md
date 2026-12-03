@@ -32,5 +32,9 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `monks2006` | K. M. Monks, "The sufficiency of arithmetic progressions for the 3x+1 conjecture", *Proceedings of the American Mathematical Society* **134**(10) (2006), 2861–2872 | https://doi.org/10.1090/S0002-9939-06-08567-4 |
 | `andaloro2000` | P. Andaloro, "On Total Stopping Times Under 3x + 1 Iteration", *The Fibonacci Quarterly* **38**(1) (2000), 73–78 | https://www.fq.math.ca/Scanned/38-1/andaloro.pdf |
 | `kurtz-simon2007` | S. A. Kurtz and J. Simon, "The Undecidability of the Generalized Collatz Problem", *TAMC 2007*, LNCS **4484**, Springer, 2007, 542–553 | https://doi.org/10.1007/978-3-540-72504-6_49 |
+| `birman-williams1983` | J. S. Birman and R. F. Williams, "Knotted periodic orbits in dynamical systems — I: Lorenz's equations", *Topology* **22** (1983), no. 1, 47–82 | https://doi.org/10.1016/0040-9383(83)90045-9 |
+| `ghys2006` | É. Ghys, "Knots and dynamics", *Proceedings of the International Congress of Mathematicians (Madrid 2006)*, Vol. I, EMS, 2007, 247–277 | https://doi.org/10.4171/022-1/11 |
+| `carlson1921` | F. Carlson, "Über Potenzreihen mit ganzzahligen Koeffizienten", *Mathematische Zeitschrift* **9** (1921), 1–13 | https://doi.org/10.1007/BF01378331 |
+| `schafke-singer2019` | R. Schäfke and M. F. Singer, "Consistent systems of linear differential and difference equations", *Inventiones Mathematicae* **217** (2019), 601–643 | https://doi.org/10.1007/s00222-019-00874-5 |
 
-<!-- APAF Bioinformatics | references.md | Approved | 2026-12-03 -->
+<!-- APAF Bioinformatics | references.md | Approved | 2026-12-04 -->
