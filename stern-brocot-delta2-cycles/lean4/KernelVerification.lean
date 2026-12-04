@@ -17,6 +17,7 @@ import CollatzAnalytic.MyhillPythagoreanSpread
 import CollatzAnalytic.MultiPrimeTransferExclusion
 import CollatzAnalytic.NoChristoffelCycles
 import CollatzAnalytic.PadicPrimeGrowth
+import CollatzAnalytic.PadicTwoLogUnconditional
 import CollatzAnalytic.ParameterizedDiophantineTower
 import CollatzAnalytic.PolynomialSpreadBroxMyhill
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
@@ -33,7 +34,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 183
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 189
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -651,3 +652,22 @@ principal Lean 4 declarations across this formalisation workspace.
 
 #check @CollatzAnalytic.LorenzBraidKnotRigidity.f1_three_n_minus_one_torus_braid_foil_sharpness
 #print axioms CollatzAnalytic.LorenzBraidKnotRigidity.f1_three_n_minus_one_torus_braid_foil_sharpness
+
+-- CollatzAnalytic/PadicTwoLogUnconditional.lean:L101-L3257 (Campaign 3 Pillar 1)
+#check @CollatzAnalytic.PadicTwoLogUnconditional.lte_two_pow_sub_three_pow_gcd_strip
+#print axioms CollatzAnalytic.PadicTwoLogUnconditional.lte_two_pow_sub_three_pow_gcd_strip
+
+#check @CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_archimedean_bound
+#print axioms CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_archimedean_bound
+
+#check @CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_valuation_lower_bound
+#print axioms CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_valuation_lower_bound
+
+#check @CollatzAnalytic.PadicTwoLogUnconditional.unconditional_hasPadicTwoLogBound
+#print axioms CollatzAnalytic.PadicTwoLogUnconditional.unconditional_hasPadicTwoLogBound
+
+#check @CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop
+#print axioms CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop
+
+#check @CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_crt_cycle_seed_pinch
+#print axioms CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_crt_cycle_seed_pinch

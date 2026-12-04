@@ -20,18 +20,20 @@ import InvariantFilterSoundness.NewmanQuotientCycleRigidity
 import InvariantFilterSoundness.SzegoMahlerSparsity
 import InvariantFilterSoundness.BiRadixFrobeniusHankel
 import InvariantFilterSoundness.PhantomGateSoundness
+import InvariantFilterSoundness.SchafkeSingerDifferenceGalois
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `141` principal
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `147` principal
 soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean-carry-zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
 Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey-carry curve,
 Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity, multi-root spectral / Parseval /
 Böhm-Sontacchi / `F7`-barrier, `{0, 1}[X]` Newman quotient & unit-circle pole elimination,
-Szegő-Mahler sparsity (`W6`), bi-radix Frobenius / Hankel rigidity, and `F8` phantom-gate /
-Farkas-Positivstellensatz soundness declarations in `InvariantFilterSoundness`.
+Szegő-Mahler sparsity (`W6`), bi-radix Frobenius / Hankel rigidity, `F8` phantom-gate /
+Farkas-Positivstellensatz soundness, and Campaign 3 Pillar 3 Schäfke-Singer difference-Galois /
+Cobham-Kronecker-Hankel rigidity declarations in `InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -474,3 +476,22 @@ Farkas-Positivstellensatz soundness declarations in `InvariantFilterSoundness`.
 
 #check @InvariantFilterSoundness.open_glide_super_two_root_and_carry_pinch
 #print axioms InvariantFilterSoundness.open_glide_super_two_root_and_carry_pinch
+
+-- Campaign 3 Pillar 3: Schäfke-Singer Difference Galois & Cobham-Kronecker-Hankel Rigidity (`SchafkeSingerDifferenceGalois`)
+#check @InvariantFilterSoundness.kronecker_bounded_hankel_rank_iff_rational_series
+#print axioms InvariantFilterSoundness.kronecker_bounded_hankel_rank_iff_rational_series
+
+#check @InvariantFilterSoundness.mahler_two_three_rational_pole_root_of_unity_pinch
+#print axioms InvariantFilterSoundness.mahler_two_three_rational_pole_root_of_unity_pinch
+
+#check @InvariantFilterSoundness.schafke_singer_sigma2_sigma3_hankel_rank_one_collapse
+#print axioms InvariantFilterSoundness.schafke_singer_sigma2_sigma3_hankel_rank_one_collapse
+
+#check @InvariantFilterSoundness.cobham_biradix_automatic_orbit_exclusion
+#print axioms InvariantFilterSoundness.cobham_biradix_automatic_orbit_exclusion
+
+#check @InvariantFilterSoundness.foil_f2_d5_hankel_rank_five_rational_witness
+#print axioms InvariantFilterSoundness.foil_f2_d5_hankel_rank_five_rational_witness
+
+#check @InvariantFilterSoundness.campaign3_padic_tao_mahler_tier3_synthesis
+#print axioms InvariantFilterSoundness.campaign3_padic_tao_mahler_tier3_synthesis

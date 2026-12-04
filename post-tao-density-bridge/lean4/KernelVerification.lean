@@ -11,11 +11,12 @@ import PostTaoBridge.CycleWordEntropyAnnihilation
 import PostTaoBridge.ConditionalCycleFiniteness
 import PostTaoBridge.SubQuinticNecklaceCollapse
 import PostTaoBridge.DirichletOrbitMultiPrimeProbe
+import PostTaoBridge.TaoSyracuseRenewalCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 73
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 79
 principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
 linear-form interfaces.
 -/
@@ -247,3 +248,22 @@ linear-form interfaces.
 
 #check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail
 #print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail
+
+-- PostTaoBridge.TaoSyracuseRenewalCore (Decls 74-79)
+#check @PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp
+#print axioms PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp
+
+#check @PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_fourier_valuation_shift
+#print axioms PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_fourier_valuation_shift
+
+#check @PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_pow_eq_stationary_pi
+#print axioms PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_pow_eq_stationary_pi
+
+#check @PostTaoBridge.TaoSyracuseRenewalCore.coarse_mod_three_collision_floor_barrier
+#print axioms PostTaoBridge.TaoSyracuseRenewalCore.coarse_mod_three_collision_floor_barrier
+
+#check @PostTaoBridge.TaoSyracuseRenewalCore.tao2019_fine_coset_condEntropy3_saturation_and_log_density
+#print axioms PostTaoBridge.TaoSyracuseRenewalCore.tao2019_fine_coset_condEntropy3_saturation_and_log_density
+
+#check @PostTaoBridge.TaoSyracuseRenewalCore.three_adic_resonance_isolation_to_nat_density_bridge
+#print axioms PostTaoBridge.TaoSyracuseRenewalCore.three_adic_resonance_isolation_to_nat_density_bridge

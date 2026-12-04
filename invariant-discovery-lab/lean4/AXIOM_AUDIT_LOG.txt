@@ -1489,3 +1489,96 @@ InvariantFilterSoundness.open_glide_super_two_root_and_carry_pinch : (∀ (t : �
 'InvariantFilterSoundness.open_glide_super_two_root_and_carry_pinch' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@InvariantFilterSoundness.kronecker_bounded_hankel_rank_iff_rational_series : ∀ {F : Type u_1} [inst : Field F]
+  (a : ℕ → F) (N₀ r : ℕ),
+  InvariantFilterSoundness.HasBoundedHankelRank a N₀ r ↔
+    ∃ P Q, Q ≠ 0 ∧ Q.natDegree ≤ r ∧ P.degree < ↑(N₀ + r) ∧ ↑Q * PowerSeries.mk a = ↑P
+'InvariantFilterSoundness.kronecker_bounded_hankel_rank_iff_rational_series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.mahler_two_three_rational_pole_root_of_unity_pinch : ∀ (d : ℕ),
+  1 ≤ d →
+    d % 2 = 1 →
+      ∀ (χ : ℕ → ℕ),
+        (∀ (n : ℕ), χ n ≤ 1) →
+          InvariantFilterSoundness.IsGenCollatzInvariant d χ →
+            (∃ N₀ r, InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) N₀ r) →
+              (∃ M₀, 1 ≤ M₀ ∧ M₀.Coprime 6 ∧ M₀ ∣ d ∧ ∀ (n : ℕ), 1 ≤ n → χ (n + M₀) = χ n) ∧
+                ∀ (M₀ : ℕ),
+                  1 ≤ M₀ →
+                    (∀ (n : ℕ), 1 ≤ n → χ (n + M₀) = χ n) →
+                      ∀ (P Q : Polynomial ℚ),
+                        IsCoprime P Q →
+                          Q ≠ 0 →
+                            (↑Q * PowerSeries.mk fun n => ↑(χ n)) = ↑P →
+                              Q ∣ 1 - Polynomial.X ^ M₀ ∧ ∀ (ζ : ℂ), (Polynomial.aeval ζ) Q = 0 → ζ ^ M₀ = 1 ∧ ζ ≠ 0
+'InvariantFilterSoundness.mahler_two_three_rational_pole_root_of_unity_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.schafke_singer_sigma2_sigma3_hankel_rank_one_collapse : ∀ (a : ℕ) (χ : ℕ → ℕ),
+  (∀ (n : ℕ), χ n ≤ 1) →
+    InvariantFilterSoundness.IsGenCollatzInvariant (3 ^ a) χ →
+      (∃ N₀ r, InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) N₀ r) →
+        (∀ (n : ℕ), 1 ≤ n → χ n = χ 1) ∧
+          InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) 1 1 ∧
+            ∀ (z : ℝ), |z| < 1 → InvariantFilterSoundness.worldsheetPartition χ z = ↑(χ 1) * (z / (1 - z))
+'InvariantFilterSoundness.schafke_singer_sigma2_sigma3_hankel_rank_one_collapse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.cobham_biradix_automatic_orbit_exclusion : (∀ (χ : ℕ → ℕ),
+    (∀ (n : ℕ), χ n ≤ 1) →
+      InvariantFilterSoundness.IsGenCollatzInvariant 1 χ →
+        χ 1 = 0 → (∃ N₀ r, InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) N₀ r) → ∀ (n : ℕ), χ n = 0) ∧
+  (∀ (χ : ℕ → ℕ),
+      (∀ (n : ℕ), χ n ≤ 1) →
+        InvariantFilterSoundness.IsGenCollatzInvariant 1 χ →
+          χ 1 = 0 →
+            (∃ n, 1 ≤ n ∧ χ n = 1) →
+              ∀ (N₀ r : ℕ), ¬InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) N₀ r) ∧
+    ∀ (n : ℕ),
+      1 ≤ n →
+        have D := InvariantFilterSoundness.bitLength2 n - 1;
+        |(InvariantFilterSoundness.hankelMatrix (InvariantFilterSoundness.binPoly n) D).det| = 1
+'InvariantFilterSoundness.cobham_biradix_automatic_orbit_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.foil_f2_d5_hankel_rank_five_rational_witness : (InvariantFilterSoundness.IsGenCollatzInvariant
+      5 InvariantFilterSoundness.foilChi5 ∧
+    ∀ (n : ℕ), InvariantFilterSoundness.foilChi5 n ≤ 1) ∧
+  (∀ (z : ℝ),
+      |z| < 1 →
+        InvariantFilterSoundness.worldsheetPartition InvariantFilterSoundness.foilChi5 z = z ^ 5 / (1 - z ^ 5)) ∧
+    ((InvariantFilterSoundness.genHankelMatrix (fun n => ↑(InvariantFilterSoundness.foilChi5 n)) 1 5 Fin.val
+              Fin.val).det =
+          1 ∧
+        ¬InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(InvariantFilterSoundness.foilChi5 n)) 1 4) ∧
+      InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(InvariantFilterSoundness.foilChi5 n)) 1 5
+'InvariantFilterSoundness.foil_f2_d5_hankel_rank_five_rational_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.campaign3_padic_tao_mahler_tier3_synthesis : (∀ (P : Finset ℕ) (Q : ℕ),
+    0 < Q → (↑P).Pairwise Nat.Coprime → (∀ m ∈ P, m ∣ Q) → Q < ∏ m ∈ P, m → False) ∧
+  (∀ (B : ℕ), ∃ S A q, 1 ≤ S ∧ 1 ≤ A ∧ 3 ^ A < 2 ^ S ∧ Nat.Prime q ∧ B < q ∧ q ∣ 2 ^ S - 3 ^ A) ∧
+    (∀ (N : ℕ) (c : ℕ → ZMod (3 ^ N)) (x y : ZMod (3 ^ N)),
+        InvariantFilterSoundness.syracuseZModFold N c N x = InvariantFilterSoundness.syracuseZModFold N c N y) ∧
+      (∀ (a : ℕ) (χ : ℕ → ℕ),
+          (∀ (n : ℕ), χ n ≤ 1) →
+            InvariantFilterSoundness.IsGenCollatzInvariant (3 ^ a) χ →
+              (∃ N₀ r, InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) N₀ r) →
+                (∀ (n : ℕ), 1 ≤ n → χ n = χ 1) ∧
+                  InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(χ n)) 1 1 ∧
+                    ∀ (z : ℝ), |z| < 1 → InvariantFilterSoundness.worldsheetPartition χ z = ↑(χ 1) * (z / (1 - z))) ∧
+        (InvariantFilterSoundness.IsGenCollatzInvariant 5 InvariantFilterSoundness.foilChi5 ∧
+            ∀ (n : ℕ), InvariantFilterSoundness.foilChi5 n ≤ 1) ∧
+          (∀ (z : ℝ),
+              |z| < 1 →
+                InvariantFilterSoundness.worldsheetPartition InvariantFilterSoundness.foilChi5 z =
+                  z ^ 5 / (1 - z ^ 5)) ∧
+            ((InvariantFilterSoundness.genHankelMatrix (fun n => ↑(InvariantFilterSoundness.foilChi5 n)) 1 5 Fin.val
+                      Fin.val).det =
+                  1 ∧
+                ¬InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(InvariantFilterSoundness.foilChi5 n)) 1 4) ∧
+              InvariantFilterSoundness.HasBoundedHankelRank (fun n => ↑(InvariantFilterSoundness.foilChi5 n)) 1 5
+'InvariantFilterSoundness.campaign3_padic_tao_mahler_tier3_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

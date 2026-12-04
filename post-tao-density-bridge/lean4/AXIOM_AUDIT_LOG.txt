@@ -579,3 +579,103 @@ PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution
 'PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp : (N : ℕ) → (ZMod (3 ^ N) → ℝ) → ZMod (3 ^ N) → ℝ
+'PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_fourier_valuation_shift : ∀ (N : ℕ),
+  (∀ (p : ZMod (3 ^ N) → ℝ) (ξ : ZMod (3 ^ N)),
+      PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N (PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp N p)
+          ξ =
+        ∑ k ∈ Finset.Icc 1 (PostTaoBridge.TaoSyracuseRenewalCore.syracusePeriod N),
+          ↑(PostTaoBridge.TaoSyracuseRenewalCore.syracuseWeight N k) *
+              PostTaoBridge.TaoSyracuseRenewalCore.zmodChar3 N ξ
+                (2 ^ (PostTaoBridge.TaoSyracuseRenewalCore.syracusePeriod N - k)) *
+            PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N p
+              (3 * ξ * 2 ^ (PostTaoBridge.TaoSyracuseRenewalCore.syracusePeriod N - k))) ∧
+    (∀ t ≤ N, ∀ (ξ u : ZMod (3 ^ N)), 3 ^ t ∣ (3 ^ t * u * ξ).val) ∧
+      (∀ (t : ℕ) (p q : ZMod (3 ^ N) → ℝ),
+          ∑ x, p x = ∑ x, q x →
+            ∀ (ξ : ZMod (3 ^ N)),
+              3 ^ t * ξ = 0 →
+                PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                    ((PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp N)^[t] p) ξ =
+                  PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                    ((PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp N)^[t] q) ξ) ∧
+        ∀ (ξ : ZMod (3 ^ N)), 3 ^ N * ξ = 0
+'PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_fourier_valuation_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_pow_eq_stationary_pi : ∀ {N : ℕ},
+  1 ≤ N →
+    ∀ (p : ZMod (3 ^ N) → ℝ),
+      (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+        ∑ x, p x = 1 →
+          (PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp N)^[N] p =
+            PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N
+'PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp_pow_eq_stationary_pi' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.TaoSyracuseRenewalCore.coarse_mod_three_collision_floor_barrier : ∀ {N : ℕ},
+  1 ≤ N →
+    5 / 3 ≤
+      3 ^ N *
+        PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy
+          (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N)
+'PostTaoBridge.TaoSyracuseRenewalCore.coarse_mod_three_collision_floor_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TaoSyracuseRenewalCore.tao2019_fine_coset_condEntropy3_saturation_and_log_density : (∀ {N : ℕ}
+    (hN : 1 ≤ N) (p : ZMod (3 ^ N) → ℝ),
+    (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+      ∑ x, p x = 1 →
+        PostTaoBridge.CondEntropyCarryFlattening.marginal3 N 1 hN p =
+            PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure 1 →
+          ∀ {ε : ℝ},
+            0 ≤ ε →
+              PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤ 5 / 3 * (1 + ε) / 3 ^ N →
+                ↑(N - 1) * Real.log 3 + (2 / 3 * Real.log 2 - Real.log (5 / 3)) - Real.log (1 + ε) ≤
+                  PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 N 1 hN p) ∧
+  ∀ {N : ℕ},
+    2 ≤ N →
+      ∑ k ∈ Finset.Icc 1 (PostTaoBridge.TaoSyracuseRenewalCore.syracusePeriod N),
+          PostTaoBridge.TaoSyracuseRenewalCore.syracuseWeight N k * (Real.log 3 - ↑k * Real.log 2) <
+        0
+'PostTaoBridge.TaoSyracuseRenewalCore.tao2019_fine_coset_condEntropy3_saturation_and_log_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TaoSyracuseRenewalCore.three_adic_resonance_isolation_to_nat_density_bridge : ∀ (N k : ℕ) (hk : k ≤ N)
+  (p : ZMod (3 ^ N) → ℝ),
+  (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+    ∑ x, p x = 1 →
+      ∀ (η : ℝ),
+        PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤ (1 + 3 ^ (-η * ↑N)) / 3 ^ N →
+          ∀ (P : ℕ → Prop) (ε : ℕ → ℝ),
+            Filter.Tendsto ε Filter.atTop (nhds 0) →
+              (∀ (m : ℕ), PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n} m ≤ ε m) →
+                ∀ (k₁ : ℕ) (δ : ℝ),
+                  1 < δ →
+                    (∀ m ≥ k₁,
+                        ↑{n ∈ Finset.Ico (2 ^ m) (2 ^ (m + 1)) |
+                                ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card ≤
+                          2 ^ ((1 - δ) * ↑m)) →
+                      PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤
+                          2 *
+                              PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy
+                                (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) +
+                            2 * PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p ∧
+                        (PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay {n | ¬P n} ∧
+                            PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne P) ∧
+                          ↑(N - k) * Real.log 3 - 3 ^ (-η * ↑N) ≤
+                              PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 N k hk p ∧
+                            (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                                ¬(1 ≤ n ∧
+                                    ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                              ∃ S_max,
+                                ∀ (n S : ℕ),
+                                  1 ≤ n →
+                                    1 ≤ S →
+                                      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                                        (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                                          PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max
+'PostTaoBridge.TaoSyracuseRenewalCore.three_adic_resonance_isolation_to_nat_density_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

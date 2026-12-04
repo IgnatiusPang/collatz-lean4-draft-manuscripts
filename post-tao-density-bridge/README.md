@@ -1,6 +1,6 @@
 # Post-Tao Logarithmic-to-Natural Density Bridge, Padé $\kappa = 13 / 14$ Cycle Bounds & Conditional Tier-3 Triad
 
-This directory contains the Lean 4 (`v4.36.0`) formalisation (`19` `.lean` files, `73/73` `#print axioms`-verified declarations) and AST loop-free Python verifiers for `post-tao-density-bridge/`, characterising the exact dyadic-shell obstruction separating logarithmic density zero (Tao 2022) from natural density zero and extending it through unconditional $\kappa = 14 \to 13$ two-logarithm sharpening, cycle-word entropy annihilation, conditional Tier-3 finiteness, sub-sextic necklace bounds, `(65, 41)` bi-radix phantom certification, and Dirichlet / multi-prime CRT probes.
+This directory contains the Lean 4 (`v4.36.0`) formalisation (`20` `.lean` files, `79/79` `#print axioms`-verified declarations) and AST loop-free Python verifiers for `post-tao-density-bridge/`, characterising the exact dyadic-shell obstruction separating logarithmic density zero (Tao 2022) from natural density zero and extending it through unconditional $\kappa = 14 \to 13$ two-logarithm sharpening, cycle-word entropy annihilation, conditional Tier-3 finiteness, sub-sextic necklace bounds, `(65, 41)` bi-radix phantom certification, Dirichlet / multi-prime CRT probes, and `ZMod (3^N)` Syracusan renewal memory erasure.
 
 ## Scope & Principal Machine-Checked Results
 
@@ -22,11 +22,13 @@ This directory contains the Lean 4 (`v4.36.0`) formalisation (`19` `.lean` files
   - Exact `mod 2^S` Terras parity bijection (`terras_parity_vector_bijection_mod_pow2`), `B = 16` non-dropping survival (`58651 / 65536`), `κ = 5` sub-sextic necklace dominance, Brox exponential denominator finiteness (`c_ex > η`), and exact-$\mathbb{Q}$ `41`-step `(65, 41)` coupled binary-ternary convex phantom witness (`coupled_biradix_tight_carry_phantom_evader65`).
 - **Dirichlet $\kappa \ge 1$ Barrier, Factorisations, Multi-Prime CRT Sieve & Cramér Open-Glide Probe (`DirichletOrbitMultiPrimeProbe`):**
   - Dirichlet box obstruction forbidding `0 < κ < 1`, direct $\mathbb{N}$ orbit-return elimination, complete factorisation `2^65 - 3^41 = 19 * 29 * 17021 * 44835377399` (kernel Lucas primality on `44835377399`) and `929 ∣ 2^485 - 3^306` composite cofactor, short-interval multi-prime CRT sieve, Cramér open-glide witness `x₀ = 35655` (`t ≤ 128` non-dropping, `= 1` at `t = 204`) with `δ ≤ 1` survival barrier, and power-saving Horner equidistribution bridge.
+- **Tao Syracuse Renewal Core & 3-Adic Resonance Isolation (`TaoSyracuseRenewalCore`):**
+  - Exact period-folded Markov renewal operator `syracuseRenewalOp` on `ZMod (3^N)` with Fourier `3`-adic valuation shift (`syracuseRenewalOp_fourier_valuation_shift`), exact $N$-step memory erasure to `stationarySyracuseMeasure N` (`syracuseRenewalOp_pow_eq_stationary_pi`), anti-trap coarse mod-`3` collision floor barrier `(5/3) ≤ 3^N * E_2(π_N)` (`coarse_mod_three_collision_floor_barrier`), fine-coset `condEntropy3` saturation with strict negative period-folded drift for all $N \ge 2$ (`tao2019_fine_coset_condEntropy3_saturation_and_log_density`), and `L^2` resonance isolation bridging into `HasNatDensityOne` (`three_adic_resonance_isolation_to_nat_density_bridge`).
 
 ## Directory Layout
 
 - [`lean4/`](lean4/): Lean 4 (`v4.36.0`) Lake workspace (`CollatzAnalytic/`, `PostTaoBridge/`, [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt)).
-- [`simulations/`](simulations/): Exact AST loop-free verifiers [`verify_post_tao_bridge.py`](simulations/verify_post_tao_bridge.py), [`verify_cond_entropy_carry.py`](simulations/verify_cond_entropy_carry.py), [`verify_conditional_tier3_and_necklaces.py`](simulations/verify_conditional_tier3_and_necklaces.py), and kernel axiom auditor [`verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py).
+- [`simulations/`](simulations/): Exact AST loop-free verifiers [`verify_post_tao_bridge.py`](simulations/verify_post_tao_bridge.py), [`verify_cond_entropy_carry.py`](simulations/verify_cond_entropy_carry.py), [`verify_conditional_tier3_and_necklaces.py`](simulations/verify_conditional_tier3_and_necklaces.py), [`verify_campaign3_padic_tao_mahler.py`](simulations/verify_campaign3_padic_tao_mahler.py), and kernel axiom auditor [`verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py).
 
 ## Quick Reproduction
 
@@ -34,6 +36,7 @@ This directory contains the Lean 4 (`v4.36.0`) formalisation (`19` `.lean` files
 python3 simulations/verify_post_tao_bridge.py
 python3 simulations/verify_cond_entropy_carry.py
 python3 simulations/verify_conditional_tier3_and_necklaces.py
+python3 simulations/verify_campaign3_padic_tao_mahler.py
 python3 simulations/verify_lean4_kernel.py --rebuild
 ```
 

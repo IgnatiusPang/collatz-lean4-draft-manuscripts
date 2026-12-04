@@ -3032,3 +3032,116 @@ CollatzAnalytic.LorenzBraidKnotRigidity.iterShortcutMinus 3 5 = 5 ∧
 'CollatzAnalytic.LorenzBraidKnotRigidity.f1_three_n_minus_one_torus_braid_foil_sharpness' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.PadicTwoLogUnconditional.lte_two_pow_sub_three_pow_gcd_strip : ∀ (p S A : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      1 ≤ S →
+        1 ≤ A →
+          3 ^ A < 2 ^ S →
+            padicValNat p (2 ^ S - 3 ^ A) ≤
+                padicValNat p (2 ^ ((p - 1) * (S / S.gcd A)) - 3 ^ ((p - 1) * (A / S.gcd A))) +
+                  padicValNat p (S.gcd A) ∧
+              padicValNat p (S.gcd A) ≤ Nat.log p S
+'CollatzAnalytic.PadicTwoLogUnconditional.lte_two_pow_sub_three_pow_gcd_strip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_archimedean_bound : ∀ (S A d K R L : ℕ),
+  1 ≤ L →
+    1 ≤ A + S →
+      ∀ (rows : Fin (K * R) → ℕ × ℕ),
+        (∀ (idx : Fin (K * R)), (rows idx).1 ≤ L ∧ (rows idx).2 ≤ L) →
+          (CollatzAnalytic.PadicTwoLogUnconditional.laurentInterpMatrix S A d K R rows).det.natAbs ≤
+            (K * R).factorial * ((L * (A + S)) ^ K * 6 ^ (d * L * R)) ^ (K * R)
+'CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_archimedean_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_valuation_lower_bound : ∀ (p S A K R E : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      S.Coprime A →
+        1 ≤ S →
+          1 ≤ A →
+            3 ^ A < 2 ^ S →
+              1 ≤ K →
+                2 ≤ R →
+                  E ≤ padicValNat p (2 ^ ((p - 1) * S) - 3 ^ ((p - 1) * A)) →
+                    K * (R - 1) ≤ E →
+                      ∀ (rows : Fin (K * R) → ℕ × ℕ),
+                        (CollatzAnalytic.PadicTwoLogUnconditional.laurentInterpMatrix S A (p - 1) K R rows).det ≠ 0 →
+                          K * (R - 1) * (K * (R - 1) + 1) / 2 ≤
+                            padicValNat p
+                              (CollatzAnalytic.PadicTwoLogUnconditional.laurentInterpMatrix S A (p - 1) K R
+                                    rows).det.natAbs
+'CollatzAnalytic.PadicTwoLogUnconditional.laurent_padic_interp_matrix_valuation_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PadicTwoLogUnconditional.unconditional_hasPadicTwoLogBound : ∀ (B : ℕ),
+  5 ≤ B → ∃ C, 0 ≤ C ∧ CollatzAnalytic.PadicPrimeGrowth.HasPadicTwoLogBound B C
+'CollatzAnalytic.PadicTwoLogUnconditional.unconditional_hasPadicTwoLogBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop : ∀ (B : ℕ),
+  ∃ S₀, ∀ (S A : ℕ), S₀ ≤ S → 1 ≤ A → 3 ^ A < 2 ^ S → ∃ q, Nat.Prime q ∧ B < q ∧ q ∣ 2 ^ S - 3 ^ A
+'CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_crt_cycle_seed_pinch : ∀ (U V : List Bool) (a b : ℕ),
+  CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V = 2 ^ a * 3 ^ b →
+    0 < CollatzAnalytic.AsyncSmoothDetFloor.listStammerDet U V →
+      3 ^ CollatzLean.shortcutOnes U < 2 ^ U.length →
+        2 ^ V.length < 3 ^ CollatzLean.shortcutOnes V →
+          1 ≤ CollatzLean.shortcutOnes V →
+            ∀ (B : ℕ),
+              ∃ S₀,
+                ∀ (s : List Bool),
+                  true ∈ s →
+                    have w := CollatzAnalytic.AsyncSmoothDetFloor.asyncBlocksWord U V s;
+                    S₀ ≤ w.length →
+                      2 ≤ w.length →
+                        3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+                          ∀ (P : Finset ℕ),
+                            (∀ r ∈ P, Nat.Prime r ∧ 5 ≤ r) →
+                              (∀ r ∈ P, r ∣ CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w) →
+                                ∃ q,
+                                  Nat.Prime q ∧
+                                    max 5 B ≤ q ∧
+                                      B < q ∧
+                                        q ∣ CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w ∧
+                                          2 ^ w.length / (30 * 10 ^ 55 * ↑w.length ^ 14) ≤
+                                              ↑(CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w) ∧
+                                            (∀ (x₀ X_cap : ℕ),
+                                                2 ^ 71 + 1 ≤ x₀ →
+                                                  x₀ ≤ X_cap →
+                                                    x₀ * CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w =
+                                                        CollatzLean.shortcutWordDrift w →
+                                                      (∀ [inst : Fact (Nat.Prime q)],
+                                                          CollatzAnalytic.MultiPrimeTransferExclusion.blockTransferMat q
+                                                              w =
+                                                            1) ∧
+                                                        ∏ r ∈ insert q P, r ∣
+                                                            CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly U V s ∧
+                                                          (2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U) *
+                                                                  (2 ^ 71 + 1) -
+                                                                ↑(CollatzLean.shortcutWordDrift U) ≤
+                                                              2 ^ a * 3 ^ b *
+                                                                ↑(CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly U V
+                                                                      s /
+                                                                    CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                                                      w) ∧
+                                                            2 ^ a * 3 ^ b *
+                                                                ↑(CollatzAnalytic.AsyncSmoothDetFloor.asyncSelPoly U V
+                                                                      s /
+                                                                    CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                                                                      w) ≤
+                                                              (2 ^ U.length - 3 ^ CollatzLean.shortcutOnes U) * ↑X_cap -
+                                                                ↑(CollatzLean.shortcutWordDrift U)) ∧
+                                              (2 ^ (List.count false s * U.length) *
+                                                    3 ^ (List.count true s * CollatzLean.shortcutOnes V) ≤
+                                                  (3 ^ CollatzLean.shortcutOnes V - 2 ^ V.length) *
+                                                    ∏ r ∈ insert q P, r →
+                                                ∀ (x₀ : ℕ),
+                                                  ¬x₀ * CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w =
+                                                      CollatzLean.shortcutWordDrift w)
+'CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_crt_cycle_seed_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -3,7 +3,7 @@
 - **Toolchain:** `leanprover/lean4:v4.36.0` ([`lean-toolchain`](lean-toolchain))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends strictly on `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (7 Files)
+## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (8 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -14,18 +14,20 @@
 | [`PostTaoBridge/ConditionalCycleFiniteness.lean`](PostTaoBridge/ConditionalCycleFiniteness.lean) | Conditional Tier-3 Triad & `F1` (`3x - 1`) witness: asymptotic `c * S^β` (`β > 15`) period exclusion, Lagarias `δ > 1` exponential stopping-tail cycle finiteness, `F1` (`n = 5, 17`) sign-sensitivity witness, effective `abc` cycle-denominator separation, Horner-fibre `condEntropy3` bridge, and master triad synthesis | `sub_fifteenth_power_period_excludes_large_cycles`, `lagarias_exponential_stopping_tail_implies_cycle_finiteness`, `f1_minus_foil_violates_stopping_tail_hypothesis`, `effective_abc_implies_exponential_radical_of_cycle_denom`, `horner_fibre_entropy_threshold_implies_cycle_finiteness`, `conditional_tier3_triad_master_synthesis` |
 | [`PostTaoBridge/SubQuinticNecklaceCollapse.lean`](PostTaoBridge/SubQuinticNecklaceCollapse.lean) | Terras `mod 2^S` parity-vector bijection, `B = 16` non-dropping survival (`58651 / 65536`, `γ = 76899 / 100000`), `κ = 5` sub-sextic necklace dominance, Brox exponential denominator finiteness (`c_ex > η`), and exact-`ℚ` `41`-step `(65, 41)` coupled binary-ternary convex phantom witness (`wEvader65`) | `terras_parity_vector_bijection_mod_pow2`, `block16_non_dropping_word_survival_exponent`, `sub_sextic_necklace_count_under_kappa5`, `brox_exponential_denom_implies_finitely_many_nontrivial_cycles`, `coupled_biradix_tight_carry_phantom_evader65` |
 | [`PostTaoBridge/DirichletOrbitMultiPrimeProbe.lean`](PostTaoBridge/DirichletOrbitMultiPrimeProbe.lean) | Dirichlet pigeonhole barrier (`0 < κ < 1` impossible), direct `ℕ` Böhm–Sontacchi orbit-return elimination, exact factorisation `2^65 - 3^41 = 19 * 29 * 17021 * 44835377399` (Lucas primality) + `929 ∣ 2^485 - 3^306` composite cofactor, short-interval multi-prime CRT sieve, Cramér open-glide witness `x₀ = 35655` (`t ≤ 128` non-dropping, `= 1` at `t = 204`) with `δ ≤ 1` barrier, and power-saving Horner equidistribution bridge | `dirichlet_box_forbids_sublinear_two_log_kappa`, `orbit_return_divisibility_eliminates_padic_valuation`, `convergent_denom_65_485_prime_obstruction`, `multi_prime_crt_sieve_implies_cycle_exclusion`, `cramer_record_glide_witness_and_delta_gt_one_barrier`, `power_saving_horner_equidistribution_implies_stopping_tail` |
+| [`PostTaoBridge/TaoSyracuseRenewalCore.lean`](PostTaoBridge/TaoSyracuseRenewalCore.lean) | Campaign 3 Pillar 2: `ZMod (3^N)` period-folded Syracuse renewal Markov operator (`syracusePeriod N = 2 * 3^(N - 1)`), additive Fourier valuation shift & `3^N`-annihilation, exact `N`-step rank-1 memory erasure to `stationarySyracuseMeasure N`, coarse mod-`3` collision floor `(5 / 3) ≤ 3^N * E₂`, fine-coset `condEntropy3` saturation + strict negative logarithmic drift for `2 ≤ N`, and `L²` resonance discrepancy bridge to `HasNatDensityOne` | `syracuseRenewalOp`, `syracuseRenewalOp_fourier_valuation_shift`, `syracuseRenewalOp_pow_eq_stationary_pi`, `coarse_mod_three_collision_floor_barrier`, `tao2019_fine_coset_condEntropy3_saturation_and_log_density`, `three_adic_resonance_isolation_to_nat_density_bridge` |
 
 ## 2. Effective Two-Logarithm Padé & Beukers–Rhin Supporting Stack (`CollatzAnalytic/`, 11 Files)
 
 - [`CollatzAnalytic/TwoLogPadeBeukersSharp.lean`](CollatzAnalytic/TwoLogPadeBeukersSharp.lean) (Beukers–Rhin 2D rational kernel identity & saddle bound, Gear-3 `L = 27720` sharpening `κ = 14 → 13`, and parametric cycle minimum cap: `beukers_rhin_2d_rational_kernel_identity`, `beukers_rhin_2d_kernel_saddle_upper_bound`, `linear_form_two_log_kappa13_unconditional`, `collatz_cycle_kappa13_and_parametric_min_cap`), [`CollatzAnalytic/TwoLogMeasureSharp.lean`](CollatzAnalytic/TwoLogMeasureSharp.lean) (`linear_form_kappa14_tight_small`), [`CollatzAnalytic/LinearFormBridge.lean`](CollatzAnalytic/LinearFormBridge.lean) (`pow_sub_ge_linear_form`), [`CollatzAnalytic/TwoLogMeasure.lean`](CollatzAnalytic/TwoLogMeasure.lean), [`CollatzAnalytic/TwoLogIntegral.lean`](CollatzAnalytic/TwoLogIntegral.lean), [`CollatzAnalytic/TwoLogBounds.lean`](CollatzAnalytic/TwoLogBounds.lean), [`CollatzAnalytic/PadeCriterion.lean`](CollatzAnalytic/PadeCriterion.lean), [`CollatzAnalytic/RhinBridge.lean`](CollatzAnalytic/RhinBridge.lean), [`CollatzAnalytic/LcmBoundChebyshev.lean`](CollatzAnalytic/LcmBoundChebyshev.lean), [`CollatzAnalytic/LcmBound.lean`](CollatzAnalytic/LcmBound.lean), [`CollatzAnalytic/LcmBase291Cert.lean`](CollatzAnalytic/LcmBase291Cert.lean).
 
-## 3. Verification (`73/73` Audited Declarations across `19` Files)
+## 3. Verification (`79/79` Audited Declarations across `20` Files)
 
 ```bash
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 python3 ../simulations/verify_post_tao_bridge.py
 python3 ../simulations/verify_cond_entropy_carry.py
 python3 ../simulations/verify_conditional_tier3_and_necklaces.py
+python3 ../simulations/verify_campaign3_padic_tao_mahler.py
 ```
 
 <!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-04 -->

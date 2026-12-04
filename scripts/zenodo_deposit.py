@@ -257,6 +257,32 @@ def delete_draft_files(host: str, token: str, draft_id: int, draft_data: dict) -
     print(f"Removed {len(files)} inherited file(s) from draft {draft_id}.")
 
 
+def create_or_recover_newversion_draft(host: str, token: str, latest_pub_id: int) -> dict:
+    """Create a new-version draft via InvenioRDM `/api/records/{id}/versions`, falling back to legacy."""
+    rdm_url = api_url(host, f"/api/records/{latest_pub_id}/versions")
+    req_headers = {"Authorization": f"Bearer {token}"}
+    req = urllib.request.Request(rdm_url, data=b"", headers=req_headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+            rdm_resp = json.loads(raw.decode("utf-8")) if raw else {}
+        draft_id = int(rdm_resp["id"])
+        return make_request(api_url(host, f"/api/deposit/depositions/{draft_id}"), token, method="GET")
+    except urllib.error.HTTPError:
+        nv_url = api_url(host, f"/api/deposit/depositions/{latest_pub_id}/actions/newversion")
+        nv_resp = make_request(nv_url, token, method="POST")
+        latest_draft_url = nv_resp.get("links", {}).get("latest_draft")
+        if not latest_draft_url:
+            refreshed = find_concept_depositions(host, token)
+            refreshed_drafts = tuple(filter(lambda d: not bool(d.get("submitted")), refreshed))
+            if not refreshed_drafts:
+                print("ERROR: Could not locate newly created draft after actions/newversion.", file=sys.stderr)
+                sys.exit(1)
+            draft_id_fb = max(refreshed_drafts, key=lambda d: int(d["id"]))["id"]
+            latest_draft_url = api_url(host, f"/api/deposit/depositions/{draft_id_fb}")
+        return make_request(latest_draft_url, token, method="GET")
+
+
 def run_deposition(args: argparse.Namespace) -> None:
     """Run idempotent Zenodo new-version upload and optional publication."""
     host = SANDBOX_HOST if args.sandbox else PROD_HOST
@@ -284,18 +310,7 @@ def run_deposition(args: argparse.Namespace) -> None:
         existing_draft = max(drafts, key=lambda d: int(d["id"]))
         draft_data = make_request(api_url(host, f"/api/deposit/depositions/{existing_draft['id']}"), token, method="GET")
     elif latest_pub is not None:
-        nv_url = api_url(host, f"/api/deposit/depositions/{latest_pub['id']}/actions/newversion")
-        nv_resp = make_request(nv_url, token, method="POST")
-        latest_draft_url = nv_resp.get("links", {}).get("latest_draft")
-        if not latest_draft_url:
-            refreshed = find_concept_depositions(host, token)
-            refreshed_drafts = tuple(filter(lambda d: not bool(d.get("submitted")), refreshed))
-            if not refreshed_drafts:
-                print("ERROR: Could not locate newly created draft after actions/newversion.", file=sys.stderr)
-                sys.exit(1)
-            draft_id_fb = max(refreshed_drafts, key=lambda d: int(d["id"]))["id"]
-            latest_draft_url = api_url(host, f"/api/deposit/depositions/{draft_id_fb}")
-        draft_data = make_request(latest_draft_url, token, method="GET")
+        draft_data = create_or_recover_newversion_draft(host, token, int(latest_pub["id"]))
     elif args.initial_create or args.sandbox:
         draft_data = make_request(
             api_url(host, "/api/deposit/depositions"),
