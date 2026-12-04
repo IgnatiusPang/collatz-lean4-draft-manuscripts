@@ -2,7 +2,7 @@
   "suite": "invariant-discovery-lab",
   "registry_entries": 8,
   "ast_loop_audit": {
-    "files_checked": 9,
+    "files_checked": 10,
     "total_violations": 0
   },
   "I1_wEvader65_ternary_sum_over_D": 2.7776969664477644e-06,
@@ -10,5 +10,6 @@
   "I3_ghosts_checked": 4,
   "tracks_1_2_3_status": "PASSED",
   "frey_mahler_status": "PASSED",
+  "multiroot_spectral_status": "PASSED",
   "status": "PASSED"
 }

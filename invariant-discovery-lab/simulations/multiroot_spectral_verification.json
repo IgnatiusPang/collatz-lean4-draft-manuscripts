@@ -1,0 +1,31 @@
+{
+  "suite": "sympy_multiroot_spectral_rigidity",
+  "separability_pairs_checked": 120,
+  "separability_violations": 0,
+  "perron_frobenius_pairs_checked": 91,
+  "perron_frobenius_violations": 0,
+  "unit_circle_pairs_checked": 276,
+  "unit_circle_eisenstein_hits": 44,
+  "unit_circle_violations": 0,
+  "bezout_pairs_checked": 66,
+  "bezout_violations": 0,
+  "bohm_sontacchi_compositions_checked": 1357,
+  "bohm_sontacchi_integral_cycles": 5,
+  "bohm_sontacchi_violations": 0,
+  "parseval_integers_checked": 1024,
+  "parseval_violations": 0,
+  "f7_mahler_barrier": {
+    "x0_rational": "1/5",
+    "S": 3,
+    "m": 1,
+    "N2": -3,
+    "M2": -81,
+    "den2": -15,
+    "Q2_value": "27/5",
+    "M1_pole_numerator": 2,
+    "rho_3_1": 1.3247179572447458,
+    "Q_rho_3_1": 1.4808627161472354,
+    "max_complex_root_residual": 2.3209734300115605e-15
+  },
+  "status": "PASSED"
+}

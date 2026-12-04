@@ -25,6 +25,7 @@ from scan_carry_asymmetry import run_carry_asymmetry_scan
 from scan_prime_order_conflict import run_prime_order_scan
 from scan_shift_lattice import run_shift_lattice_scan
 from sympy_frey_mahler_functors import run_frey_mahler_verification
+from sympy_multiroot_spectral_rigidity import run_multiroot_spectral_verification
 from sympy_tracks_completeness_radix_affine import run_tracks_verification
 
 
@@ -65,6 +66,7 @@ def main() -> None:
     i3_res = run_prime_order_scan()
     tracks_res = run_tracks_verification()
     frey_mahler_res = run_frey_mahler_verification()
+    multiroot_res = run_multiroot_spectral_verification()
 
     final_registry = load_registry()
     assert REGISTRY_MD_PATH.exists(), "FAILED_INVARIANT_REGISTRY.md was not generated"
@@ -98,6 +100,7 @@ def main() -> None:
         "I3_ghosts_checked": len(i3_res["F3_ghost_prime_analyses"]),
         "tracks_1_2_3_status": tracks_res["status"],
         "frey_mahler_status": frey_mahler_res["status"],
+        "multiroot_spectral_status": multiroot_res["status"],
         "status": "PASSED",
     }
     (SIM_DIR / "invariant_lab_summary.json").write_text(

@@ -846,3 +846,105 @@ InvariantFilterSoundness.collatz_invariant_ultimately_periodic_rigidity : ∀ (a
 'InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@InvariantFilterSoundness.power_split_strict_lt_and_characteristic_poly_separable : ∀ {S m : ℕ},
+  1 ≤ m →
+    m < S →
+      m ^ m * (S - m) ^ (S - m) < S ^ S ∧ ∀ (z : ℂ), z ^ S = (z + 1) ^ m → ↑S * z ^ (S - 1) ≠ ↑m * (z + 1) ^ (m - 1)
+'InvariantFilterSoundness.power_split_strict_lt_and_characteristic_poly_separable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.perron_frobenius_complex_root_dominance : ∀ {S m : ℕ},
+  1 ≤ m →
+    3 ^ m < 2 ^ S →
+      ∀ {ρ : ℝ}, 1 < ρ → ρ < 2 → ρ ^ S = (ρ + 1) ^ m → ∀ (z : ℂ), z ^ S = (z + 1) ^ m → ‖z‖ ≤ ρ ∧ (‖z‖ = ρ ↔ z = ↑ρ)
+'InvariantFilterSoundness.perron_frobenius_complex_root_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.unit_circle_roots_iff_eisenstein_seven_divisibility : ∀ {S m : ℕ},
+  1 ≤ m →
+    (∀ (z : ℂ), ‖z‖ = 1 ∧ z ^ S = (z + 1) ^ m ↔ z ^ 2 + z + 1 = 0 ∧ m % 2 = 0 ∧ (S + m) % 3 = 0) ∧
+      (Polynomial.X ^ 2 + Polynomial.X + 1 ∣ Polynomial.X ^ S - (Polynomial.X + 1) ^ m ↔ m % 2 = 0 ∧ (S + m) % 3 = 0) ∧
+        (m % 2 = 0 ∧ (S + m) % 3 = 0 → 7 ∣ 2 ^ S - 3 ^ m)
+'InvariantFilterSoundness.unit_circle_roots_iff_eisenstein_seven_divisibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.bezout_adjoint_and_perron_frobenius_gap_bounds : (∀ (S m : ℕ),
+    (2 - Polynomial.X) * InvariantFilterSoundness.bezoutAdjointPoly S m =
+      Polynomial.C (2 ^ S - 3 ^ m) - (Polynomial.X ^ S - (Polynomial.X + 1) ^ m)) ∧
+  ∀ {S m : ℕ},
+    1 ≤ m →
+      3 ^ m < 2 ^ S →
+        ∀ {ρ : ℝ},
+          1 < ρ →
+            ρ < 2 →
+              ρ ^ S = (ρ + 1) ^ m →
+                (2 - ρ) * (Polynomial.aeval ρ) (InvariantFilterSoundness.bezoutAdjointPoly S m) = 2 ^ S - 3 ^ m ∧
+                  ↑(S - m) * ρ ^ (S - 1) ≤ (Polynomial.aeval ρ) (InvariantFilterSoundness.bezoutAdjointPoly S m) ∧
+                    (Polynomial.aeval ρ) (InvariantFilterSoundness.bezoutAdjointPoly S m) ≤ ↑S * 2 ^ (S - 1)
+'InvariantFilterSoundness.bezout_adjoint_and_perron_frobenius_gap_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.perron_frobenius_gibbs_carry_expectation_and_peak : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (x : ℕ → ℕ),
+      (∀ (t : ℕ), x t % 2 = 1) →
+        (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+          x m = x 0 →
+            ∀ {ρ : ℝ},
+              1 < ρ →
+                ρ < 2 →
+                  ρ ^ ∑ j ∈ Finset.range m, padicValNat 2 (3 * x j + 1) = (ρ + 1) ^ m →
+                    have partHalving := fun t => ∑ j ∈ Finset.range t, padicValNat 2 (3 * x j + 1);
+                    have w := fun t => (ρ + 1) ^ (m - 1 - t) * ρ ^ partHalving t;
+                    (2 - ρ) *
+                          ∑ t ∈ Finset.range m,
+                            w t * (Polynomial.aeval ρ) (InvariantFilterSoundness.syracuseCarryPoly (x t)) =
+                        ∑ t ∈ Finset.range m, w t ∧
+                      (∃ t ∈ Finset.range m,
+                          1 ≤ (2 - ρ) * (Polynomial.aeval ρ) (InvariantFilterSoundness.syracuseCarryPoly (x t))) ∧
+                        (∃ t' ∈ Finset.range m,
+                            (2 - ρ) * (Polynomial.aeval ρ) (InvariantFilterSoundness.syracuseCarryPoly (x t')) ≤ 1) ∧
+                          ∃ t ∈ Finset.range m,
+                            ρ - 1 ≤ (2 - ρ) * (ρ ^ InvariantFilterSoundness.bitLength2 (3 * x t + 1) - 1)
+'InvariantFilterSoundness.perron_frobenius_gibbs_carry_expectation_and_peak' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.bohm_sontacchi_iff_syracuse_cycle : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (k : ℕ → ℕ),
+      (∀ t < m, 1 ≤ k t) →
+        3 ^ m < 2 ^ ∑ j ∈ Finset.range m, k j →
+          have P := fun t => ∑ j ∈ Finset.range t, k j;
+          have S := P m;
+          have B2 := ∑ t ∈ Finset.range m, 3 ^ (m - 1 - t) * 2 ^ P t;
+          2 ^ S - 3 ^ m ∣ B2 ↔
+            ∃ x,
+              (∀ (t : ℕ), x t % 2 = 1) ∧
+                (∀ (t : ℕ), 0 < x t) ∧
+                  (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) ∧
+                    (∀ t < m, padicValNat 2 (3 * x t + 1) = k t) ∧ x m = x 0 ∧ ↑(x 0) * (2 ^ S - 3 ^ m) = B2
+'InvariantFilterSoundness.bohm_sontacchi_iff_syracuse_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.parseval_ising_carry_energy_identity : ∀ (m : ℕ),
+  InvariantFilterSoundness.polyEnergy2 (InvariantFilterSoundness.binPoly m) = ↑(InvariantFilterSoundness.popcount2 m) ∧
+    InvariantFilterSoundness.polyEnergy2 ((2 - Polynomial.X) * InvariantFilterSoundness.binPoly m) +
+          4 * ↑(InvariantFilterSoundness.adjOnes2 m) =
+        5 * ↑(InvariantFilterSoundness.popcount2 m) ∧
+      ↑(InvariantFilterSoundness.popcount2 m) ≤
+          InvariantFilterSoundness.polyEnergy2 ((2 - Polynomial.X) * InvariantFilterSoundness.binPoly m) ∧
+        InvariantFilterSoundness.polyEnergy2 ((2 - Polynomial.X) * InvariantFilterSoundness.binPoly m) ≤
+          5 * ↑(InvariantFilterSoundness.popcount2 m)
+'InvariantFilterSoundness.parseval_ising_carry_energy_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier : have N :=
+  1 + Polynomial.X ^ 2 + Polynomial.X ^ 3 - Polynomial.X ^ 4;
+have M := 1 + Polynomial.X + Polynomial.X ^ 2 + Polynomial.X ^ 3 - Polynomial.X ^ 5 - Polynomial.X ^ 6;
+(Polynomial.X + 1) * N + (1 - Polynomial.X ^ 4) - Polynomial.X ^ 3 * N = (2 - Polynomial.X) * M ∧
+  (Polynomial.eval 2 N = -3 ∧
+      Polynomial.eval 2 M = -81 ∧ 1 - 2 ^ 4 = -15 ∧ Polynomial.eval 1 M = 2 ∧ Polynomial.eval 1 N = 2) ∧
+    (∀ (z : ℂ), z ^ 3 = z + 1 → 1 - z ^ 4 ≠ 0 ∧ (2 - z) * ((Polynomial.aeval z) M / (1 - z ^ 4)) = 1) ∧
+      (∀ (ρ : ℝ), 1 < ρ → ρ < 2 → ρ ^ 3 = ρ + 1 → 0 < (Polynomial.aeval ρ) M / (1 - ρ ^ 4)) ∧
+        ¬∃ Q, (1 - Polynomial.X ^ 4) * Q = M
+'InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

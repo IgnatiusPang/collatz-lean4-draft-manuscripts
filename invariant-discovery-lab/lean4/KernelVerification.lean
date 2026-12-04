@@ -15,15 +15,17 @@ import InvariantFilterSoundness.DualRadixCarryConservation
 import InvariantFilterSoundness.GeneralisedAffineCarryEnvelope
 import InvariantFilterSoundness.FreyCarryPolynomialCurve
 import InvariantFilterSoundness.MahlerMetabelianPartitionRigidity
+import InvariantFilterSoundness.MultiRootSpectralRigidity
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `108` principal
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `116` principal
 soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
 Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey–carry curve,
-and Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity declarations in `InvariantFilterSoundness`.
+Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity, and multi-root spectral / Parseval /
+Böhm–Sontacchi / `F7`-barrier declarations in `InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -362,3 +364,28 @@ and Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity declarations in `Inva
 
 #check @InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow
 #print axioms InvariantFilterSoundness.gen_collatz_periodic_partition_iff_not_three_pow
+
+-- InvariantFilterSoundness/MultiRootSpectralRigidity.lean (Multi-Root Spectrum, Parseval & `F7` Barrier)
+#check @InvariantFilterSoundness.power_split_strict_lt_and_characteristic_poly_separable
+#print axioms InvariantFilterSoundness.power_split_strict_lt_and_characteristic_poly_separable
+
+#check @InvariantFilterSoundness.perron_frobenius_complex_root_dominance
+#print axioms InvariantFilterSoundness.perron_frobenius_complex_root_dominance
+
+#check @InvariantFilterSoundness.unit_circle_roots_iff_eisenstein_seven_divisibility
+#print axioms InvariantFilterSoundness.unit_circle_roots_iff_eisenstein_seven_divisibility
+
+#check @InvariantFilterSoundness.bezout_adjoint_and_perron_frobenius_gap_bounds
+#print axioms InvariantFilterSoundness.bezout_adjoint_and_perron_frobenius_gap_bounds
+
+#check @InvariantFilterSoundness.perron_frobenius_gibbs_carry_expectation_and_peak
+#print axioms InvariantFilterSoundness.perron_frobenius_gibbs_carry_expectation_and_peak
+
+#check @InvariantFilterSoundness.bohm_sontacchi_iff_syracuse_cycle
+#print axioms InvariantFilterSoundness.bohm_sontacchi_iff_syracuse_cycle
+
+#check @InvariantFilterSoundness.parseval_ising_carry_energy_identity
+#print axioms InvariantFilterSoundness.parseval_ising_carry_energy_identity
+
+#check @InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier
+#print axioms InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier
