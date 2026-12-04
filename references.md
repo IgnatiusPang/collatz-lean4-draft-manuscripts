@@ -4,8 +4,9 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 
 | Key | Source | URL |
 | :--- | :--- | :--- |
-| `collatz-lean4-verified` | I. Pang, "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas", Apache-2.0 (`v1.0.0`, reserved DOI `10.5281/zenodo.24649155`) | https://github.com/IgnatiusPang/collatz-lean4-verified |
-| `collatz-lean4-draft-manuscripts` | I. Pang, "collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites" (`v1.0.0`, Concept DOI `10.5281/zenodo.24750297`, Version DOI `10.5281/zenodo.24750298`) | https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts |
+| `collatz-lean4-verified` | I. Pang, "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas", Apache-2.0 (Concept DOI `10.5281/zenodo.24649154`, `v1.0.0` DOI `10.5281/zenodo.24649155`) | https://github.com/IgnatiusPang/collatz-lean4-verified |
+| `collatz-lean4-draft-manuscripts` | I. Pang, "collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites" (Concept DOI `10.5281/zenodo.24750297`, `v1.0.0` Version DOI `10.5281/zenodo.24750298`) | https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts |
+| `collatz-ccchallenge` | I. Pang, "collatz-ccchallenge: Standalone Lean 4 Formalisations of Nine Collatz Conjecture Literature Papers", Apache-2.0 (Concept DOI `10.5281/zenodo.24682230`, `v1.0.0` Version DOI `10.5281/zenodo.24682231`) | https://github.com/IgnatiusPang/collatz-ccchallenge |
 | `steiner1977` | R. P. Steiner, "A theorem on the syracuse problem", *Proceedings of the 7th Manitoba Conference on Numerical Mathematics and Computing* (1977), 553–559 | https://zbmath.org/?q=an:0393.10007 |
 | `simons-deweger2005` | J. Simons and B. de Weger, "Theoretical and computational bounds for m-cycles of the 3n+1 problem", *Acta Arithmetica* **117** (2005), 51–70 | https://doi.org/10.4064/aa117-1-3 |
 | `hercher2023` | C. Hercher, "There are no Collatz m-Cycles with m <= 91", *Journal of Integer Sequences* **26** (2023), Art. 23.3.5 | https://arxiv.org/abs/2201.00406 |

@@ -4,9 +4,11 @@ __pycache__/
 .pytest_cache/
 .venv/
 
-# Lean 4 build artifacts
+# Lean 4 & Rust build / distribution artifacts
 .lake/
 build/
+**/target/
+dist/
 
 # macOS / OS / IDE
 .DS_Store
