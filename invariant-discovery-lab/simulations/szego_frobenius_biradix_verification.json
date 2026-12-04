@@ -1,0 +1,22 @@
+{
+  "status": "PASSED",
+  "mu_smyth": 0.32306594696753393,
+  "smyth_pairs_checked": 210,
+  "max_smyth_dev_S_le_21": 0.16746549057828797,
+  "min_sparsity_ratio_vs_1_908145_pow_m": 0.715388398422343,
+  "max_quadratic_mahler_formula_err": 8.881784197001252e-16,
+  "parseval_frobenius_samples": 67,
+  "biradix_odd_checked": 1001,
+  "min_ternary_downward_carry_c0": 1,
+  "hankel_det_samples_checked": 131,
+  "twin_msb_verified_count": 1365,
+  "f8_exact_defect_s5_m3": "-1359/25600",
+  "problem_ii_open_glide_x0_27": {
+    "x0": 27,
+    "t": 4,
+    "P_t": 5,
+    "x_t": 71,
+    "rho_t": 3.0795956234914392,
+    "sign_flip_2_minus_rho_t": -1.0795956234914392
+  }
+}

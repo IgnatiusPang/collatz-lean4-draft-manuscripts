@@ -1,0 +1,11 @@
+{
+  "name": "s5_m3_convex_newman_f8",
+  "word": [1, 2, 2],
+  "degree_schedule": [6, 15, 30],
+  "radix_2_constraints": true,
+  "archimedean_bitcap": false,
+  "boolean_quadratic_ties": true,
+  "radix_3_binary_trit_gluing": false,
+  "hankel_psd": false,
+  "truncate_at_degree": false
+}

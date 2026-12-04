@@ -1,7 +1,7 @@
 {
   "version": "0.3.0",
   "mode": "SNIPER_ONLY_UNIVERSAL_PROOFS",
-  "wall_clock_seconds": 0.077332125,
+  "wall_clock_seconds": 0.056937083,
   "target_a": {
     "trajectories_probed": 150652,
     "counterexamples_found": 0,

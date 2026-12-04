@@ -10,9 +10,11 @@ pub mod foils;
 pub mod gates;
 pub mod generator;
 pub mod ledger;
+pub mod phantom_gate;
 pub mod profile;
 pub mod registry;
 pub mod sniper;
+pub mod sos_dual;
 
 use thiserror::Error;
 

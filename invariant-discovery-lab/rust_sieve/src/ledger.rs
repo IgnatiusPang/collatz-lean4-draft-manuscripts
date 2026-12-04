@@ -210,7 +210,7 @@ pub fn parse_candidate_specs_json(raw_json: &str) -> Result<Vec<CandidateSpec>, 
     }
 }
 
-fn load_agent_failed_ledger(path: &Path) -> Result<Vec<MassFailedRecord>, SieveError> {
+pub(crate) fn load_agent_failed_ledger(path: &Path) -> Result<Vec<MassFailedRecord>, SieveError> {
     if !path.exists() {
         return Ok(Vec::new());
     }
@@ -219,7 +219,7 @@ fn load_agent_failed_ledger(path: &Path) -> Result<Vec<MassFailedRecord>, SieveE
     Ok(parsed.entries)
 }
 
-fn load_agent_quarantine_ledger(path: &Path) -> Result<Vec<QuarantinedRecord>, SieveError> {
+pub(crate) fn load_agent_quarantine_ledger(path: &Path) -> Result<Vec<QuarantinedRecord>, SieveError> {
     if !path.exists() {
         return Ok(Vec::new());
     }
@@ -713,7 +713,7 @@ pub fn check_and_record_candidates(
     })
 }
 
-fn render_agent_ledger_markdown(
+pub(crate) fn render_agent_ledger_markdown(
     failed: &[MassFailedRecord],
     quarantined: &[QuarantinedRecord],
 ) -> String {

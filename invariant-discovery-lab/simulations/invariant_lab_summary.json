@@ -2,7 +2,7 @@
   "suite": "invariant-discovery-lab",
   "registry_entries": 8,
   "ast_loop_audit": {
-    "files_checked": 11,
+    "files_checked": 12,
     "total_violations": 0
   },
   "I1_wEvader65_ternary_sum_over_D": 2.7776969664477644e-06,
@@ -12,5 +12,6 @@
   "frey_mahler_status": "PASSED",
   "multiroot_spectral_status": "PASSED",
   "newman_quotient_status": "PASSED",
+  "szego_frobenius_biradix_status": "PASSED",
   "status": "PASSED"
 }

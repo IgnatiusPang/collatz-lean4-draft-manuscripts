@@ -27,6 +27,7 @@ from scan_shift_lattice import run_shift_lattice_scan
 from sympy_frey_mahler_functors import run_frey_mahler_verification
 from sympy_multiroot_spectral_rigidity import run_multiroot_spectral_verification
 from sympy_newman_quotient_rigidity import run_newman_quotient_verification
+from sympy_szego_frobenius_biradix import run_szego_frobenius_biradix_verification
 from sympy_tracks_completeness_radix_affine import run_tracks_verification
 
 
@@ -69,6 +70,7 @@ def main() -> None:
     frey_mahler_res = run_frey_mahler_verification()
     multiroot_res = run_multiroot_spectral_verification()
     newman_res = run_newman_quotient_verification()
+    szego_res = run_szego_frobenius_biradix_verification()
 
     final_registry = load_registry()
     assert REGISTRY_MD_PATH.exists(), "FAILED_INVARIANT_REGISTRY.md was not generated"
@@ -104,6 +106,7 @@ def main() -> None:
         "frey_mahler_status": frey_mahler_res["status"],
         "multiroot_spectral_status": multiroot_res["status"],
         "newman_quotient_status": newman_res["status"],
+        "szego_frobenius_biradix_status": szego_res["status"],
         "status": "PASSED",
     }
     (SIM_DIR / "invariant_lab_summary.json").write_text(

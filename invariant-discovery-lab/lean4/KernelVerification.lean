@@ -17,17 +17,21 @@ import InvariantFilterSoundness.FreyCarryPolynomialCurve
 import InvariantFilterSoundness.MahlerMetabelianPartitionRigidity
 import InvariantFilterSoundness.MultiRootSpectralRigidity
 import InvariantFilterSoundness.NewmanQuotientCycleRigidity
+import InvariantFilterSoundness.SzegoMahlerSparsity
+import InvariantFilterSoundness.BiRadixFrobeniusHankel
+import InvariantFilterSoundness.PhantomGateSoundness
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `125` principal
-soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, Wave-5
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `141` principal
+soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean-carry-zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
-Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey–carry curve,
+Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey-carry curve,
 Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity, multi-root spectral / Parseval /
-Böhm–Sontacchi / `F7`-barrier, and `{0, 1}[X]` Newman quotient & unit-circle pole elimination
-declarations in `InvariantFilterSoundness`.
+Böhm-Sontacchi / `F7`-barrier, `{0, 1}[X]` Newman quotient & unit-circle pole elimination,
+Szegő-Mahler sparsity (`W6`), bi-radix Frobenius / Hankel rigidity, and `F8` phantom-gate /
+Farkas-Positivstellensatz soundness declarations in `InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -419,3 +423,54 @@ declarations in `InvariantFilterSoundness`.
 
 #check @InvariantFilterSoundness.cycle_residual_carry_exclusion_and_spectral_pinch
 #print axioms InvariantFilterSoundness.cycle_residual_carry_exclusion_and_spectral_pinch
+
+-- Szegő-Mahler Sparsity & Littlewood-Perron Bounds (`SzegoMahlerSparsity`)
+#check @InvariantFilterSoundness.szego_vieta_mahler_inner_outer_balance
+#print axioms InvariantFilterSoundness.szego_vieta_mahler_inner_outer_balance
+
+#check @InvariantFilterSoundness.szego_lsb_msb_dual_arc_coupling
+#print axioms InvariantFilterSoundness.szego_lsb_msb_dual_arc_coupling
+
+#check @InvariantFilterSoundness.szego_multiroot_resultant_norm_identity
+#print axioms InvariantFilterSoundness.szego_multiroot_resultant_norm_identity
+
+#check @InvariantFilterSoundness.smyth_mahler_measure_and_littlewood_sparsity_bound
+#print axioms InvariantFilterSoundness.smyth_mahler_measure_and_littlewood_sparsity_bound
+
+#check @InvariantFilterSoundness.littlewood_multiple_perron_degree_floor
+#print axioms InvariantFilterSoundness.littlewood_multiple_perron_degree_floor
+
+-- Bi-Radix Frobenius, Autocorrelation, & Hankel Rigidity (`BiRadixFrobeniusHankel`)
+#check @InvariantFilterSoundness.parseval_boolean_defect_iff_zero_one_coeffs
+#print axioms InvariantFilterSoundness.parseval_boolean_defect_iff_zero_one_coeffs
+
+#check @InvariantFilterSoundness.frobenius_defect_autocorrelation_and_char_zero_clash
+#print axioms InvariantFilterSoundness.frobenius_defect_autocorrelation_and_char_zero_clash
+
+#check @InvariantFilterSoundness.ternary_frey_carry_curve_step_identity
+#print axioms InvariantFilterSoundness.ternary_frey_carry_curve_step_identity
+
+#check @InvariantFilterSoundness.biradix_downward_ternary_carry_floor_and_asymmetry
+#print axioms InvariantFilterSoundness.biradix_downward_ternary_carry_floor_and_asymmetry
+
+#check @InvariantFilterSoundness.biradix_glued_cycle_characteristic_system
+#print axioms InvariantFilterSoundness.biradix_glued_cycle_characteristic_system
+
+#check @InvariantFilterSoundness.hankel_determinant_unit_antidiagonal_rigidity
+#print axioms InvariantFilterSoundness.hankel_determinant_unit_antidiagonal_rigidity
+
+#check @InvariantFilterSoundness.gowers_u2_bit_energy_and_biradix_hankel_synthesis
+#print axioms InvariantFilterSoundness.gowers_u2_bit_energy_and_biradix_hankel_synthesis
+
+-- Twin-MSB Gibbs Pinch, `F8` Phantom Gate, Farkas & SOS Soundness (`PhantomGateSoundness`)
+#check @InvariantFilterSoundness.golden_ratio_gibbs_and_twin_msb_boltzmann_pinch
+#print axioms InvariantFilterSoundness.golden_ratio_gibbs_and_twin_msb_boltzmann_pinch
+
+#check @InvariantFilterSoundness.f8_convex_newman_lp_phantom_barrier
+#print axioms InvariantFilterSoundness.f8_convex_newman_lp_phantom_barrier
+
+#check @InvariantFilterSoundness.farkas_positivstellensatz_dual_exclusion_soundness
+#print axioms InvariantFilterSoundness.farkas_positivstellensatz_dual_exclusion_soundness
+
+#check @InvariantFilterSoundness.open_glide_super_two_root_and_carry_pinch
+#print axioms InvariantFilterSoundness.open_glide_super_two_root_and_carry_pinch

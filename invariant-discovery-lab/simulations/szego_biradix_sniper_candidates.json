@@ -1,0 +1,20 @@
+[
+  {
+    "family": "CARRY_DIGIT_POTENTIAL",
+    "ansatz_class": "szego_linear_hybrid_carry_trit_test",
+    "ansatz_structure": {
+      "operator": "linear_s2_s3_bitlen_v2",
+      "weights": { "a2": 2, "b3": -1, "bitlen_w": 0, "v2_w": 1 }
+    },
+    "ansatz_claim": "Linear combination 2*s2 - s3 + v2 decreases monotonically on odd Syracuse steps.",
+    "kind": {
+      "CarryDigitPotential": {
+        "a2": 2,
+        "b3": -1,
+        "bitlen_w": 0,
+        "v2_w": 1,
+        "carry_deficit_mode": false
+      }
+    }
+  }
+]

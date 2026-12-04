@@ -5,13 +5,25 @@
 //! - `sniper`: runs surgical falsification probes against universal `\forall` conjectures (`SNIPER_VERIFICATION_REPORT.md`).
 //! - `check <spec.json> [--record]`: screens ad-hoc candidate specs and optionally persists failures.
 //! - `query-profile [--foil <tag>]`: prints the compact multi-layer failure taxonomy profile.
+//! - `phantom-gate <spec.json> [--record]`: runs Gate-1 ExactRat LP phantom check (`F8`/`F9`).
+//! - `verify-sos-dual <cert.json>`: validates an exact rational Farkas/`LDL^T` SOS certificate.
+//! - `scaling-audit <spec.json>`: sweeps `degree_schedule` to detect `AsymptoticDegreeLeak`.
+//! - `export-lean-cert <cert.json>`: exports a verified rational dual certificate as Lean 4 syntax.
 
 use collatz_invariant_sieve::SieveError;
 use collatz_invariant_sieve::ledger::{
     check_and_record_candidates, parse_candidate_specs_json, query_failure_profile,
 };
+use collatz_invariant_sieve::phantom_gate::{
+    PhantomGateSpec, evaluate_phantom_gate, record_phantom_refutation_to_ledger,
+    run_scaling_audit,
+};
 use collatz_invariant_sieve::registry::run_mass_sieve;
 use collatz_invariant_sieve::sniper::run_sniper_campaign;
+use collatz_invariant_sieve::sos_dual::{
+    SosDualCertificate, export_lean_certificate, verify_sos_dual_certificate,
+};
+use serde_json::json;
 use std::fs;
 use std::path::PathBuf;
 
@@ -69,12 +81,85 @@ fn main() -> Result<(), SieveError> {
             println!("{}", serde_json::to_string_pretty(&profile)?);
             Ok(())
         }
+        "phantom-gate" => {
+            let spec_path = args.get(1).ok_or_else(|| {
+                SieveError::InvalidParameter(
+                    "missing <spec.json>; usage: collatz_invariant_sieve phantom-gate <spec.json> [--record]".to_string(),
+                )
+            })?;
+            let record_failures = args.iter().any(|a| a == "--record");
+            let raw = fs::read_to_string(spec_path)?;
+            let spec: PhantomGateSpec = serde_json::from_str(&raw)?;
+            let result = evaluate_phantom_gate(&spec)?;
+            let recorded_id = if record_failures {
+                record_phantom_refutation_to_ledger(&spec, &result, &output_dir, &agent_md_path)?
+            } else {
+                None
+            };
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "spec_name": spec.name,
+                    "record_mode": record_failures,
+                    "recorded_id": recorded_id,
+                    "result": result,
+                }))?
+            );
+            Ok(())
+        }
+        "verify-sos-dual" => {
+            let cert_path = args.get(1).ok_or_else(|| {
+                SieveError::InvalidParameter(
+                    "missing <cert.json>; usage: collatz_invariant_sieve verify-sos-dual <cert.json>".to_string(),
+                )
+            })?;
+            let raw = fs::read_to_string(cert_path)?;
+            let cert: SosDualCertificate = serde_json::from_str(&raw)?;
+            verify_sos_dual_certificate(&cert)?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&json!({
+                    "status": "VALID_EXACT_SOS_DUAL",
+                    "word": cert.word,
+                    "degree": cert.degree,
+                    "gram_blocks": cert.gram_blocks.len(),
+                }))?
+            );
+            Ok(())
+        }
+        "scaling-audit" => {
+            let spec_path = args.get(1).ok_or_else(|| {
+                SieveError::InvalidParameter(
+                    "missing <spec.json>; usage: collatz_invariant_sieve scaling-audit <spec.json>".to_string(),
+                )
+            })?;
+            let raw = fs::read_to_string(spec_path)?;
+            let spec: PhantomGateSpec = serde_json::from_str(&raw)?;
+            let report = run_scaling_audit(&spec)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+            Ok(())
+        }
+        "export-lean-cert" => {
+            let cert_path = args.get(1).ok_or_else(|| {
+                SieveError::InvalidParameter(
+                    "missing <cert.json>; usage: collatz_invariant_sieve export-lean-cert <cert.json>".to_string(),
+                )
+            })?;
+            let thm_name = args.get(2).map(String::as_str).unwrap_or("exported_dual_cert");
+            let raw = fs::read_to_string(cert_path)?;
+            let cert: SosDualCertificate = serde_json::from_str(&raw)?;
+            let lean_src = export_lean_certificate(&cert, thm_name)?;
+            println!("{lean_src}");
+            Ok(())
+        }
         "-h" | "--help" | "help" => {
-            println!("Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>]]");
+            println!(
+                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json>]"
+            );
             Ok(())
         }
         other => Err(SieveError::InvalidParameter(format!(
-            "unknown subcommand '{other}'; usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>]]"
+            "unknown subcommand '{other}'; usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json>]"
         ))),
     }
 }

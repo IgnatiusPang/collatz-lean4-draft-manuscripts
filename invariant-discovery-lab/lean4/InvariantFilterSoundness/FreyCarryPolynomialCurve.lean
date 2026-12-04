@@ -507,7 +507,8 @@ theorem syracuse_zariski_tangent_jet_step_conservation {n : ℕ} (hodd : n % 2 =
   rw [hderiv_l, hderiv_r] at hdiff
   linarith
 
-private theorem syracuse_open_trajectory_curve (x : ℕ → ℕ)
+/-- Open `t`-step odd Syracuse polynomial trajectory curve over `ℤ[X]`. -/
+lemma syracuse_open_trajectory_curve (x : ℕ → ℕ)
     (hodd : ∀ t, x t % 2 = 1) (hstep : ∀ t, x (t + 1) = syracuseOdd (x t)) :
     ∀ t : ℕ,
       (Polynomial.X + 1) ^ t * binPoly (x 0) +

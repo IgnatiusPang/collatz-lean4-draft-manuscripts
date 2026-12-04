@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "total_entries": 4,
+  "total_entries": 5,
   "entries": [
     {
       "id": "AF-0001",
@@ -126,6 +126,33 @@
       "claim_equiv_hash": "ed109c5dec704dd2",
       "observable_affine_hash": "24258c75bfb79420",
       "ordinal_rank_hash": "de4ca9a030c0182f"
+    },
+    {
+      "id": "AF-0005",
+      "family": "PHANTOM_LP_GATE",
+      "ansatz_class": "s5_m3_convex_newman_f8_convex_newman_phantom",
+      "canonical_signature": "92325960af50077b8aee756c1b12ed30bf41ac2e5106608fe362483ba17eecf4",
+      "gate": "PhantomGate",
+      "refutation_certificate": {
+        "cert_type": "ConcreteFoilCounterexample",
+        "foil_tag": "F8",
+        "witness": "s5_m3_convex_newman_f8 word=[1, 2, 2] D=6 F_0(2)=23/5",
+        "metric": "boolean_defect=-14/25"
+      },
+      "autopsy": "Convex [0, 1]-LP admits exact rational phantom F_0(2)=23/5 with Boolean defect -14/25.",
+      "ansatz_claim": "Pure convex [0, 1] polynomial relaxation on [1, 2, 2] up to degree 6 excludes non-trivial cycles.",
+      "foil_fail_mask": 128,
+      "foil_fail_signature": "F8",
+      "minimal_counterexample": {
+        "foil_id": "F8",
+        "witness": "s5_m3_convex_newman_f8 word=[1, 2, 2] D=6 F_0(2)=23/5",
+        "complexity_key": 6,
+        "metric": "boolean_defect=-14/25"
+      },
+      "diagnostic_root_cause": "Convex [0, 1] relaxation without Boolean c_i(1-c_i)=0 or Archimedean bit-caps admits fractional Newman phantoms (Barrier F8).",
+      "claim_equiv_hash": "a0fb6b82dfc13991",
+      "observable_affine_hash": "a0fb6b82dfc13991",
+      "ordinal_rank_hash": "a0fb6b82dfc13991"
     }
   ]
 }
