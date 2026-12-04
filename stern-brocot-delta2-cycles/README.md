@@ -20,6 +20,8 @@ This formalisation establishes a collection of partial cycle-exclusion and renor
 
 - **Birman–Williams Lorenz Braid & Torus-Knot Rigidity (`LorenzBraidKnotRigidity`):** Intra-branch monotonicity (`lorenz_intrabranch_crossings_zero`), exact crossing-defect partition `W + \delta_{\mathrm{under}} + \delta_{\mathrm{over}} = z m` (`lorenz_writhe_plus_defects_partition`), non-trivial extremum gap `x_u \ge 3 x_v + 3` (`nontrivial_cycle_max_gt_three_min_add_one`), topological classification `W = z m \iff x_0 \in \{1, 2\}` (`unknot_unique_torus_braid_collatz_cycle`), dyadic-shell overshoot floor `d + 1 \le \delta_{\mathrm{over}}` (`dyadic_spread_lorenz_overshoot_lower_bound`), and Foil `F1` `(5, 7, 10)` torus-braid sharpness (`f1_three_n_minus_one_torus_braid_foil_sharpness`).
 - **Unconditional $p$-Adic Two-Logarithm Measures & $P^+(2^S - 3^A) \to \infty$ (`PadicTwoLogUnconditional`):** Lifting-the-Exponent `gcd` stripping (`lte_two_pow_sub_three_pow_gcd_strip`), exact integer Laurent interpolation Archimedean and $p$-adic valuation bounds (`laurent_padic_interp_matrix_archimedean_bound`, `laurent_padic_interp_matrix_valuation_lower_bound`), unconditional discharge of `HasPadicTwoLogBound B C` for all $B \ge 5$ (`unconditional_hasPadicTwoLogBound`), unconditional divergence $P^+(2^S - 3^A) \to \infty$ (`unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop`), and CRT cycle-seed pinching (`unconditional_gpf_crt_cycle_seed_pinch`).
+- **Multi-Block Tandem-Run Finiteness & Weak-$*$ Solenoid Barrier (`MultiBlockTandemRunFiniteness`):** Proper sub-block non-vanishing offset along primitive cycles (`primitive_cycle_proper_block_offset_ne_zero`), arbitrary block tandem-run divisibility and height step (`arbitrary_block_tandem_run_divisibility_and_height_step`), universal $r$-block cycle bound and asymptotic exclusion for $r \le 1.046 \log_2(S / L)$ (`universal_multiblock_tandem_run_cycle_bound`), 3-block non-Stern–Brocot $S = 5300$ certificate (`three_block_non_stern_brocot_tandem_exclusion_witness`), $\{2, 3\}$-solenoidal horseshoe embedding vs occupation-density decay (`solenoidal_z2_z3_weak_star_horseshoe_barrier`), and 4-term $\{2, 3\}$-unit sub-sum / LZ frontier synthesis (`four_term_two_three_unit_subsum_and_lz_frontier_synthesis`).
+- **Bidirectional Subword Collision Vise & Superlinear Height Bound (`BidirectionalSubwordCollisionVise`):** Bidirectional $(w_{\mathrm{past}}, w_{\mathrm{fut}})$ CRT state lock (`bidirectional_local_subword_crt_state_lock`), distinct cyclic collision floor (`distinct_cycle_states_bidirectional_collision_floor`), `wEvader65Short` length-$(29, 10)$ certificate with $2^{10} \cdot 3^{19} = 1190155742208$ (`evader65_bidirectional_subword_433m_exclusion`), shell-weighted Hamming entropy pigeonhole (`adversarial_weight_shell_entropy_pigeonhole`), unconditional superlinear cycle maximum height lower bound $x_{\max} \ge c_\varepsilon S^{1 / h(\log 2 / \log 3) - \varepsilon}$ with $1 / h(\log 2 / \log 3) > 1.0526$ (`unconditional_superlinear_cycle_max_height_bound`), and Witt-Frobenius mod-$2^k$ Terras equivalence barrier (`witt_frobenius_mod_two_pow_terras_equivalence_barrier`).
 
 ## Directory Layout
 
@@ -41,9 +43,9 @@ python3 simulations/verify_lorenz_braid_rigidity.py
 # 2. Regenerate 300 DPI diagnostic figures into simulations/figures/
 python3 simulations/generate_delta2_figures.py
 
-# 3. Verify Lean 4 kernel compilation & #print axioms footprint across all 189 declarations
+# 3. Verify Lean 4 kernel compilation & #print axioms footprint across all 201 declarations
 python3 simulations/verify_lean4_kernel.py           # fast audit of lean4/AXIOM_AUDIT_LOG.txt
-python3 simulations/verify_lean4_kernel.py --rebuild # recompiles all 41 library modules + KernelVerification.lean (42 .lean files)
+python3 simulations/verify_lean4_kernel.py --rebuild # recompiles all 43 library modules + KernelVerification.lean (44 .lean files)
 
 # Clean build from scratch (builds defaultTargets = ["KernelVerification"]):
 cd lean4 && lake exe cache get && lake build

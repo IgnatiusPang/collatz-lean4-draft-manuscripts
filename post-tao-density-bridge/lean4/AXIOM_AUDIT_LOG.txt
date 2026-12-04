@@ -679,3 +679,636 @@ PostTaoBridge.TaoSyracuseRenewalCore.three_adic_resonance_isolation_to_nat_densi
 'PostTaoBridge.TaoSyracuseRenewalCore.three_adic_resonance_isolation_to_nat_density_bridge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.ShortIntervalBranchReturnSieve.global_cycle_abc_collapses_to_denom_radical : ∀ (S m x₀ C_short : ℕ),
+  1 ≤ x₀ →
+    3 ^ m < 2 ^ S →
+      3 ^ m * x₀ + C_short = 2 ^ S * x₀ →
+        (3 ^ m * x₀).gcd ((2 ^ S - 3 ^ m) * x₀) = x₀ ∧
+          C_short = (2 ^ S - 3 ^ m) * x₀ ∧
+            3 ^ m + (2 ^ S - 3 ^ m) = 2 ^ S ∧
+              (3 ^ m).Coprime (2 ^ S - 3 ^ m) ∧
+                PostTaoBridge.ConditionalCycleFiniteness.primeRadical ((2 ^ S - 3 ^ m) * 3 ^ m * 2 ^ S) ≤
+                  6 * PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ S - 3 ^ m)
+'PostTaoBridge.ShortIntervalBranchReturnSieve.global_cycle_abc_collapses_to_denom_radical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ShortIntervalBranchReturnSieve.squarefree_d65_and_f1_step_abc_insufficiency_barrier : Squarefree
+    (2 ^ 65 - 3 ^ 41) ∧
+  PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 65 - 3 ^ 41) = 2 ^ 65 - 3 ^ 41 ∧
+    ((∀ (t : Fin 41),
+          3 * PostTaoBridge.SubQuinticNecklaceCollapse.x65 t + 1 =
+            2 ^ PostTaoBridge.SubQuinticNecklaceCollapse.ks65.getD (↑t) 0 *
+              PostTaoBridge.SubQuinticNecklaceCollapse.x65 ⟨(↑t + 1) % 41, ⋯⟩) ∧
+        ¬∃ m, PostTaoBridge.SubQuinticNecklaceCollapse.x65 0 = ↑m) ∧
+      (3 * 17 - 1 = 2 ^ 1 * 25 ∧
+          3 * 17 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 1 * 25 * (3 * 17))) ∧
+        (3 * 25 - 1 = 2 ^ 1 * 37 ∧
+            3 * 25 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 1 * 37 * (3 * 25))) ∧
+          (3 * 37 - 1 = 2 ^ 1 * 55 ∧
+              3 * 37 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 1 * 55 * (3 * 37))) ∧
+            (3 * 55 - 1 = 2 ^ 2 * 41 ∧
+                3 * 55 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 2 * 41 * (3 * 55))) ∧
+              (3 * 41 - 1 = 2 ^ 1 * 61 ∧
+                  3 * 41 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 1 * 61 * (3 * 41))) ∧
+                (3 * 61 - 1 = 2 ^ 1 * 91 ∧
+                    3 * 61 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 1 * 91 * (3 * 61))) ∧
+                  3 * 91 - 1 = 2 ^ 4 * 17 ∧
+                    3 * 91 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (2 ^ 4 * 17 * (3 * 91))
+'PostTaoBridge.ShortIntervalBranchReturnSieve.squarefree_d65_and_f1_step_abc_insufficiency_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ShortIntervalBranchReturnSieve.short_interval_seed_to_parity_word_injective : ∀ (S L₀ X : ℕ),
+  1 ≤ L₀ →
+    X ≤ 2 ^ S →
+      Set.InjOn (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S) (Set.Icc 1 X) ∧
+        (Finset.image (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S) (Finset.Icc L₀ X)).card =
+          (Finset.Icc L₀ X).card
+'PostTaoBridge.ShortIntervalBranchReturnSieve.short_interval_seed_to_parity_word_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ShortIntervalBranchReturnSieve.prefix_branch_dyadic_affine_progression : ∀ (H r u : ℕ),
+  PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H (r + 2 ^ H * u) =
+      PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H r ∧
+    PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[H] (r + 2 ^ H * u) =
+      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[H] r +
+        3 ^
+            PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+              (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H r) *
+          u
+'PostTaoBridge.ShortIntervalBranchReturnSieve.prefix_branch_dyadic_affine_progression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ShortIntervalBranchReturnSieve.short_interval_affine_preimage_nonintersection_iff_no_cycle : ∀
+  (S H L₀ X : ℕ),
+  1 ≤ S →
+    H ≤ S →
+      1 ≤ L₀ →
+        X ≤ 2 ^ S →
+          ((∀ x₀ ∈ Finset.Icc L₀ X,
+                ¬(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ ∧
+                    3 ^
+                        PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                          (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) <
+                      2 ^ S)) ↔
+              ∀ r < 2 ^ H,
+                (fun u =>
+                      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[H] r +
+                        3 ^
+                            PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                              (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H r) *
+                          u) ''
+                    {u |
+                      r + 2 ^ H * u ∈ Finset.Icc L₀ X ∧
+                        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S - H]
+                              (PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[H] r +
+                                3 ^
+                                    PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                      (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H r) *
+                                  u) =
+                            r + 2 ^ H * u ∧
+                          3 ^
+                              PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S (r + 2 ^ H * u)) <
+                            2 ^ S} =
+                  ∅) ∧
+            ∀ (P : Finset ℕ) (e : ℕ → ℕ) (r u m : ℕ),
+              ∏ q ∈ P, q ^ e q ∣ 2 ^ S - 3 ^ m →
+                m =
+                    PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                      (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S (r + 2 ^ H * u)) →
+                  3 ^ m < 2 ^ S →
+                    ¬∏ q ∈ P, q ^ e q ∣
+                          PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                            (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S (r + 2 ^ H * u)) →
+                      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S - H]
+                          (PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[H] r +
+                            3 ^
+                                PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                  (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H r) *
+                              u) ≠
+                        r + 2 ^ H * u
+'PostTaoBridge.ShortIntervalBranchReturnSieve.short_interval_affine_preimage_nonintersection_iff_no_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ShortIntervalBranchReturnSieve.lock_a_branch_equidistribution_implies_tier3a : ∀ (C₅ : ℝ),
+  CollatzAnalytic.HasTwoLogMeasure 5 C₅ →
+    (∀ (B : ℕ), ∃ S₀, ∀ (S m : ℕ), S₀ ≤ S → 1 ≤ m → 3 ^ m < 2 ^ S → ∃ p, Nat.Prime p ∧ p ∣ 2 ^ S - 3 ^ m ∧ B < p) →
+      (∀ (B : ℕ),
+          ∃ S₁,
+            ∀ (S H m : ℕ),
+              S₁ ≤ S →
+                H ≤ S →
+                  1 ≤ m →
+                    3 ^ m < 2 ^ S →
+                      (∃ p, Nat.Prime p ∧ p ∣ 2 ^ S - 3 ^ m ∧ B < p) →
+                        ∀ r < 2 ^ H,
+                          ∀ (u : ℕ),
+                            r + 2 ^ H * u ∈ Finset.Icc (2 ^ 71) ⌊C₅ / 3 * ↑S ^ 6⌋₊ →
+                              PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                    (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S (r + 2 ^ H * u)) =
+                                  m →
+                                PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S - H]
+                                    (PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[H] r +
+                                      3 ^
+                                          PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                            (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary H r) *
+                                        u) ≠
+                                  r + 2 ^ H * u) →
+        ∃ N_max S_max,
+          ∀ (x₀ S : ℕ),
+            2 ^ 71 ≤ x₀ →
+              1 ≤ S →
+                PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+                  1 ≤
+                      PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                        (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) →
+                    3 ^
+                          PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                            (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) <
+                        2 ^ S →
+                      (∀ (t : ℕ), x₀ ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x₀) →
+                        x₀ ≤ N_max ∧ S ≤ S_max ∧ ↑x₀ ≤ C₅ / 3 * ↑S ^ 6
+'PostTaoBridge.ShortIntervalBranchReturnSieve.lock_a_branch_equidistribution_implies_tier3a' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuse_halving_tuple_locks_three_adic_state : ∀ (t x₀ N : ℕ),
+  1 ≤ x₀ →
+    x₀ % 2 = 1 →
+      N ≤ t →
+        have ks := PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x₀;
+        have K := ks.sum;
+        have x_t := PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x₀;
+        ks.length = t ∧
+          (∀ c ∈ ks, 1 ≤ c) ∧
+            2 ^ K * x_t = 3 ^ t * x₀ + PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks ∧
+              ↑x_t = (2 ^ K)⁻¹ * ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks)
+'PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuse_halving_tuple_locks_three_adic_state' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TwoThreeAdicResonanceDecoupling.dyadic_shell_halving_tuple_uniform_discrepancy : ∀ (k : ℕ),
+  2 ≤ k →
+    ∀ (ks : List ℕ),
+      (∀ c ∈ ks, 1 ≤ c) →
+        ks.sum ≤ k - 2 →
+          have K := ks.sum;
+          have hits :=
+            {x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k |
+              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple ks.length x = ks};
+          (∃! r,
+              r < 2 ^ (K + 1) ∧
+                r % 2 = 1 ∧
+                  ∀ x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k,
+                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple ks.length x = ks ↔
+                      x % 2 ^ (K + 1) = r) ∧
+            hits.card = 2 ^ (k - 2 - K) ∧
+              ↑hits.card / ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k).card = 2 ^ (-↑K) ∧
+                |↑hits.card / ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k).card - 2 ^ (-↑K)| ≤
+                  2 ^ (-↑(k - 2))
+'PostTaoBridge.TwoThreeAdicResonanceDecoupling.dyadic_shell_halving_tuple_uniform_discrepancy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TwoThreeAdicResonanceDecoupling.pre_exhaustion_dyadic_shell_exponential_renewal_convergence : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (k : ℕ),
+      2 ≤ k →
+        ∑ y,
+            |PostTaoBridge.TwoThreeAdicResonanceDecoupling.shellSyrDist N k y -
+                PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N y| ≤
+          4 * ↑k ^ N * 2 ^ (-↑k / 2)
+'PostTaoBridge.TwoThreeAdicResonanceDecoupling.pre_exhaustion_dyadic_shell_exponential_renewal_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TwoThreeAdicResonanceDecoupling.absorbing_fixed_point_one_bias_barrier : ∀ (N : ℕ),
+  1 ≤ N →
+    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep 1 = 1 ∧
+      PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N 1 < 1 ∧
+        ∀ (p : ZMod (3 ^ N) → ℝ) (α : ℝ),
+          ∑ y, p y = 1 →
+            α ≤ p 1 →
+              2 * (α - PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N 1) ≤
+                ∑ y, |p y - PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N y|
+'PostTaoBridge.TwoThreeAdicResonanceDecoupling.absorbing_fixed_point_one_bias_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TwoThreeAdicResonanceDecoupling.stopped_syracuse_carry_regeneration_coupling : ∀ (N : ℕ),
+  1 ≤ N →
+    ∀ (Ω : Finset ℕ),
+      (∀ x ∈ Ω, 1 ≤ x) →
+        ∀ (w : ℕ → ℝ),
+          (∀ x ∈ Ω, 0 ≤ w x) →
+            ∑ x ∈ Ω, w x = 1 →
+              (∀ (s : ℕ) (y : ZMod (3 ^ N)),
+                  0 ≤ PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w s y) ∧
+                (∀ (s : ℕ), ∑ y, PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w s y = 1) ∧
+                  (∀ (s : ℕ),
+                      (∀ x ∈ Ω, 1 < PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] x) →
+                        ∀ (y : ZMod (3 ^ N)),
+                          PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w s y =
+                            ∑ x ∈ Ω,
+                              if ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] x) = y then w x
+                              else 0) ∧
+                    ∀ (s : ℕ),
+                      (∀ x ∈ Ω, PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] x = 1) →
+                        (∀ (t : ℕ),
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w (s + t) =
+                              (PostTaoBridge.TaoSyracuseRenewalCore.syracuseRenewalOp N)^[t]
+                                (PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w s)) ∧
+                          PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w (s + N) =
+                            PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N
+'PostTaoBridge.TwoThreeAdicResonanceDecoupling.stopped_syracuse_carry_regeneration_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TwoThreeAdicResonanceDecoupling.lock_b_post_exhaustion_decay_dichotomy : (∀ (P : ℕ → Prop) (C δ : ℝ)
+    (k₁ : ℕ),
+    0 < C →
+      0 < δ →
+        (∀ k ≥ k₁, PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n} k ≤ C * 2 ^ (-δ * ↑k)) →
+          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay {n | ¬P n} ∧
+            PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne P) ∧
+  ∀ (C δ : ℝ) (k₁ : ℕ),
+    0 < C →
+      1 < δ →
+        (∀ k ≥ k₁,
+            ↑{n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                    ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card ≤
+              C * 2 ^ ((1 - δ) * ↑k)) →
+          (∃ k₀ ≥ k₁,
+              ∀ k ≥ k₀,
+                {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                      ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card =
+                  0) ∧
+            (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+              ∃ S_max,
+                ∀ (n S : ℕ),
+                  1 ≤ n →
+                    1 ≤ S →
+                      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                        (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                          PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max
+'PostTaoBridge.TwoThreeAdicResonanceDecoupling.lock_b_post_exhaustion_decay_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SmoothBiRadixCrtTailPinch.prime_divisor_fixed_word_slope_one_translation_barrier : ∀ (q S m : ℕ)
+  (hq : Nat.Prime q),
+  3 ^ m < 2 ^ S →
+    q ∣ 2 ^ S - 3 ^ m →
+      ∀ (C : ZMod q),
+        have c := (2 ^ S)⁻¹ * C;
+        IsUnit (2 ^ S) ∧
+          2 ^ S = 3 ^ m ∧
+            (∀ (z : ZMod q), (2 ^ S)⁻¹ * (3 ^ m * z + C) = z + c) ∧
+              {z | (2 ^ S)⁻¹ * (3 ^ m * z + C) = z}.card = if c = 0 then q else 0
+'PostTaoBridge.SmoothBiRadixCrtTailPinch.prime_divisor_fixed_word_slope_one_translation_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SmoothBiRadixCrtTailPinch.smooth_biradix_crt_cycle_iff_equal_remainders : (∀ (S m C : ℕ),
+    1 ≤ S →
+      1 ≤ m →
+        3 ^ m < 2 ^ S →
+          C < 2 ^ S * 3 ^ m →
+            (2 ^ S - 3 ^ m ∣ C ∧ C < (2 ^ S - 3 ^ m) * 3 ^ m ↔
+              PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm S m C =
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm S m C)) ∧
+  (PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word.length = 65 ∧
+      PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word = 41 ∧
+        PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) =
+            505460902900470770 ∧
+          PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+                (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) =
+              499699936385115704 ∧
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+                (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) ≠
+              PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+                (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word)) ∧
+    (PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65.length = 65 ∧
+        PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65 = 41 ∧
+          PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65) ≠
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65)) ∧
+      2 ^ 5 - 3 ^ 3 ∣ 95 ∧
+        95 < (2 ^ 5 - 3 ^ 3) * 3 ^ 3 ∧
+          PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 5 3 95 = 19 ∧
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 5 3 95 = 19
+'PostTaoBridge.SmoothBiRadixCrtTailPinch.smooth_biradix_crt_cycle_iff_equal_remainders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SmoothBiRadixCrtTailPinch.logarithmic_three_adic_tail_pinch_necessary_condition : ∀ (S N x₀ : ℕ),
+  1 ≤ S →
+    N ≤
+        PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+          (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) →
+      x₀ < 3 ^ N →
+        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+          ((2 ^ S)⁻¹ *
+                ↑(PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                    (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀))).val =
+            x₀
+'PostTaoBridge.SmoothBiRadixCrtTailPinch.logarithmic_three_adic_tail_pinch_necessary_condition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SmoothBiRadixCrtTailPinch.single_atom_dyadic_shell_grain_floor_and_cycle_shift_amplification : (∀
+    (B₀ : ℕ),
+    2 ≤ B₀ →
+      ∀ A ⊆ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell B₀,
+        A.Nonempty →
+          1 / 2 ^ (B₀ - 2) ≤ ↑A.card / ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell B₀).card) ∧
+  ∀ (C₅ : ℝ),
+    CollatzAnalytic.HasTwoLogMeasure 5 C₅ →
+      ∀ (S x₀ : ℕ),
+        1 ≤ x₀ →
+          1 ≤ S →
+            PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod x₀ = S →
+              PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+                (∀ (t : ℕ), x₀ ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x₀) →
+                  have m :=
+                    PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                      (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀);
+                  1 ≤ m →
+                    3 ^ m < 2 ^ S →
+                      (∀ j < S, PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[j] x₀ < 3 ^ m) →
+                        (∃ seeds Cs,
+                            Function.Injective seeds ∧
+                              Function.Injective Cs ∧
+                                ∀ (i : Fin m),
+                                  PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm S m (Cs i) =
+                                      PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm S m (Cs i) ∧
+                                    PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm S m (Cs i) = seeds i) ∧
+                          (↑x₀ / (C₅ / 3)) ^ (1 / 6) ≤ ↑S
+'PostTaoBridge.SmoothBiRadixCrtTailPinch.single_atom_dyadic_shell_grain_floor_and_cycle_shift_amplification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SmoothBiRadixCrtTailPinch.parseval_singleton_splitting_barrier_and_signed_convolution_bridge : ((∀
+      r ∈ Finset.range 16,
+      (Finset.image (fun u => PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary 10 (r + 16 * u))
+            (Finset.range 64)).card =
+        64) ∧
+    (∀ (B H r : ℕ),
+        H ≤ B →
+          r < 2 ^ H →
+            (Finset.image (fun u => PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary B (r + 2 ^ H * u))
+                  (Finset.range (2 ^ (B - H)))).card =
+              2 ^ (B - H)) ∧
+      ∀ (Q : ℕ) [inst : NeZero Q],
+        2 ≤ Q →
+          ∀ (A : Finset (ZMod Q)),
+            have M := ↑A.card;
+            have S := fun ξ => ∑ a ∈ A, PostTaoBridge.SmoothBiRadixCrtTailPinch.zmodCharQ Q ξ a;
+            ∑ ξ ∈ Finset.univ.erase 0, ‖S ξ‖ ^ 2 = M * (↑Q - M) ∧ ∃ ξ, ξ ≠ 0 ∧ M * (↑Q - M) / (↑Q - 1) ≤ ‖S ξ‖ ^ 2) ∧
+  (∀ (w₁ w₂ : List Bool),
+      PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum (w₁ ++ w₂) =
+        3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w₂ *
+            PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w₁ +
+          2 ^ w₁.length * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w₂) ∧
+    ∀ (Q : ℕ) [inst : NeZero Q],
+      1 ≤ Q →
+        ∀ (A : Finset (ZMod Q)) (Φ μ : ZMod Q → ℝ),
+          (∀ (x : ZMod Q), 0 ≤ Φ x) →
+            (∀ x ∈ A, 1 ≤ Φ x) →
+              (∀ (x : ZMod Q), 0 ≤ μ x) →
+                ∑ x, μ x = 1 →
+                  (1 / ↑Q *
+                          ∑ ξ,
+                            (starRingEnd ℂ) (PostTaoBridge.SmoothBiRadixCrtTailPinch.fourierZMod Q Φ ξ) *
+                              PostTaoBridge.SmoothBiRadixCrtTailPinch.fourierZMod Q μ ξ).re <
+                      1 →
+                    ∑ x ∈ A, μ x < 1
+'PostTaoBridge.SmoothBiRadixCrtTailPinch.parseval_singleton_splitting_barrier_and_signed_convolution_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SmoothBiRadixCrtTailPinch.phase2_smooth_biradix_open_gap_tier3a_synthesis : (∀ (q S m : ℕ),
+    Nat.Prime q →
+      3 ^ m < 2 ^ S →
+        q ∣ 2 ^ S - 3 ^ m →
+          ∀ (C : ZMod q), 2 ^ S = 3 ^ m ∧ ∀ (z : ZMod q), (2 ^ S)⁻¹ * (3 ^ m * z + C) = z + (2 ^ S)⁻¹ * C) ∧
+  (∀ (S m C : ℕ),
+      1 ≤ S →
+        1 ≤ m →
+          3 ^ m < 2 ^ S →
+            C < 2 ^ S * 3 ^ m →
+              (2 ^ S - 3 ^ m ∣ C ∧ C < (2 ^ S - 3 ^ m) * 3 ^ m ↔
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm S m C =
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm S m C)) ∧
+    (PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+            (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+              PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) ≠
+          PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+            (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+              PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) ∧
+        PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65) ≠
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65) ∧
+          PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 5 3 95 = 19 ∧
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 5 3 95 = 19) ∧
+      (∀ (S N x₀ : ℕ),
+          1 ≤ S →
+            N ≤
+                PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                  (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) →
+              x₀ < 3 ^ N →
+                PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+                  ((2 ^ S)⁻¹ *
+                        ↑(PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                            (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀))).val =
+                    x₀) ∧
+        (∀ (B₀ : ℕ),
+            2 ≤ B₀ →
+              ∀ A ⊆ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell B₀,
+                A.Nonempty →
+                  1 / 2 ^ (B₀ - 2) ≤
+                    ↑A.card / ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell B₀).card) ∧
+          (∀ r ∈ Finset.range 16,
+              (Finset.image (fun u => PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary 10 (r + 16 * u))
+                    (Finset.range 64)).card =
+                64) ∧
+            (∀ (w₁ w₂ : List Bool),
+                PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum (w₁ ++ w₂) =
+                  3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w₂ *
+                      PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w₁ +
+                    2 ^ w₁.length * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w₂) ∧
+              ∀ (Q : ℕ) [inst : NeZero Q],
+                1 ≤ Q →
+                  ∀ (A : Finset (ZMod Q)) (Φ μ : ZMod Q → ℝ),
+                    (∀ (x : ZMod Q), 0 ≤ Φ x) →
+                      (∀ x ∈ A, 1 ≤ Φ x) →
+                        (∀ (x : ZMod Q), 0 ≤ μ x) →
+                          ∑ x, μ x = 1 →
+                            (1 / ↑Q *
+                                    ∑ ξ,
+                                      (starRingEnd ℂ) (PostTaoBridge.SmoothBiRadixCrtTailPinch.fourierZMod Q Φ ξ) *
+                                        PostTaoBridge.SmoothBiRadixCrtTailPinch.fourierZMod Q μ ξ).re <
+                                1 →
+                              ∑ x ∈ A, μ x < 1
+'PostTaoBridge.SmoothBiRadixCrtTailPinch.phase2_smooth_biradix_open_gap_tier3a_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet_mem_units : ∀ (N : ℕ),
+  1 ≤ N → ∀ y ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N, IsUnit y
+'PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet_mem_units' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ThreeAdicClimbingCantorPinch.strict_climbing_cantor_binomial_exponential_sparsity : (∀ (N : ℕ),
+    (PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N).card ≤
+      (PostTaoBridge.ThreeAdicClimbingCantorPinch.strictMaxHalvingBudget N).choose N) ∧
+  ∀ (N : ℕ),
+    1 ≤ N →
+      ↑(PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N).card / (2 * 3 ^ (N - 1)) ≤
+        3 / 2 * 3 ^ (-(50 / 1000) * ↑N)
+'PostTaoBridge.ThreeAdicClimbingCantorPinch.strict_climbing_cantor_binomial_exponential_sparsity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ThreeAdicClimbingCantorPinch.cycle_min_to_max_segment_strict_cantor_membership : (∀ (N_star x_min : ℕ),
+    1 ≤ N_star →
+      have y := fun r => PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min;
+      x_min % 2 = 1 →
+        1 ≤ x_min →
+          (∀ r < N_star, y r < y (r + 1)) →
+            have ks := PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple N_star x_min;
+            2 ^ ks.sum < 3 ^ N_star ∧
+              ks.sum ≤ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictMaxHalvingBudget N_star ∧
+                ↑(y N_star) ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N_star) ∧
+  ∀ (N_star x_min x_max : ℕ),
+    1 ≤ N_star →
+      have y := fun r => PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min;
+      x_min % 2 = 1 →
+        1 ≤ x_min →
+          y N_star = x_max →
+            x_min * ∏ r ∈ Finset.range N_star, (3 * y r + 1) < 3 ^ N_star * x_max * ∏ r ∈ Finset.range N_star, y r →
+              2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple N_star x_min).sum < 3 ^ N_star ∧
+                (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple N_star x_min).sum ≤
+                    PostTaoBridge.ThreeAdicClimbingCantorPinch.strictMaxHalvingBudget N_star ∧
+                  ↑x_max ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N_star
+'PostTaoBridge.ThreeAdicClimbingCantorPinch.cycle_min_to_max_segment_strict_cantor_membership' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ThreeAdicClimbingCantorPinch.strict_cantor_small_box_zero_hits_and_glide_bijection_cert : (∀ (N : ℕ)
+    (y : ZMod (3 ^ N)),
+    y ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N ↔
+      PostTaoBridge.ThreeAdicClimbingCantorPinch.backwardCantorReachable N y.val
+          (PostTaoBridge.ThreeAdicClimbingCantorPinch.strictMaxHalvingBudget N) =
+        true) ∧
+  (∀ N ∈ [6, 7, 8, 9, 10, 11, 12, 13, 14],
+      ∀ (y : ℕ),
+        1 ≤ y →
+          y ≤ 3 ^ (N / 3) → y % 2 = 1 → ↑y ∉ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N) ∧
+    (PostTaoBridge.ThreeAdicClimbingCantorPinch.oddHitsInBox✝ 10 243 = [103, 137, 155, 167, 175, 233] ∧
+        ∀ p ∈ [(27, 103), (73, 137), (41, 155), (91, 167), (47, 175), (31, 233)],
+          p.1 % 2 = 1 ∧
+            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[10] p.1 = p.2 ∧
+              (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple 10 p.1).sum ≤
+                  PostTaoBridge.ThreeAdicClimbingCantorPinch.strictMaxHalvingBudget 10 ∧
+                ↑p.2 ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet 10) ∧
+      PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 3 13 = true ∧
+        PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 4 13 = true ∧
+          PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 5 91 = true ∧
+            PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 6 91 = true ∧
+              PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 7 91 = true ∧
+                PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 8 91 = true ∧
+                  PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 9 91 = true ∧
+                    PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 10 103 = true ∧
+                      PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 11 103 = true ∧
+                        PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 12 103 = true ∧
+                          PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 13 155 = true ∧
+                            PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 14 155 = true ∧
+                              PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 15 167 = true ∧
+                                PostTaoBridge.ThreeAdicClimbingCantorPinch.oddHitsInBox✝ 15 243 = [167, 175, 233]
+'PostTaoBridge.ThreeAdicClimbingCantorPinch.strict_cantor_small_box_zero_hits_and_glide_bijection_cert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ThreeAdicClimbingCantorPinch.cantor_exponential_min_floor_excludes_slow_climbing_cycles : ∀ (c δ : ℝ),
+  0 < c →
+    0 < δ →
+      δ < 1 →
+        ∀ (N₀ : ℕ),
+          (∀ (N : ℕ),
+              N₀ ≤ N →
+                ∀ (y : ℕ),
+                  y % 2 = 1 →
+                    y < 3 ^ N →
+                      ↑y ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N →
+                        c * 3 ^ (δ * ↑N) ≤ ↑y) →
+            (∀ (N_star x_min x_max : ℕ),
+                max 1 N₀ ≤ N_star →
+                  x_min % 2 = 1 →
+                    1 ≤ x_min →
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[N_star] x_min = x_max →
+                        (∀ r < N_star,
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min <
+                              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r + 1] x_min) →
+                          x_max < 3 ^ N_star → ¬↑x_max < c * 3 ^ (δ * ↑N_star)) ∧
+              ∀ (N_star x_min x_max : ℕ),
+                max 1 N₀ ≤ N_star →
+                  x_min % 2 = 1 →
+                    1 ≤ x_min →
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[N_star] x_min = x_max →
+                        x_min *
+                              ∏ r ∈ Finset.range N_star,
+                                (3 * PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min + 1) <
+                            3 ^ N_star * x_max *
+                              ∏ r ∈ Finset.range N_star,
+                                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min →
+                          x_max < 3 ^ N_star → ¬↑x_max < c * 3 ^ (δ * ↑N_star)
+'PostTaoBridge.ThreeAdicClimbingCantorPinch.cantor_exponential_min_floor_excludes_slow_climbing_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ThreeAdicClimbingCantorPinch.campaign4_five_phase_tier3_master_synthesis : (∀ (q S m : ℕ),
+    Nat.Prime q →
+      3 ^ m < 2 ^ S →
+        q ∣ 2 ^ S - 3 ^ m →
+          ∀ (C : ZMod q), 2 ^ S = 3 ^ m ∧ ∀ (z : ZMod q), (2 ^ S)⁻¹ * (3 ^ m * z + C) = z + (2 ^ S)⁻¹ * C) ∧
+  (∀ (N : ℕ),
+      1 ≤ N →
+        ↑(PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N).card / (2 * 3 ^ (N - 1)) ≤
+          3 / 2 * 3 ^ (-(50 / 1000) * ↑N)) ∧
+    (∀ (N : ℕ) (y : ZMod (3 ^ N)),
+        1 ≤ N → y ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N → IsUnit y) ∧
+      (PostTaoBridge.ThreeAdicClimbingCantorPinch.oddHitsInBox✝ 10 243 = [103, 137, 155, 167, 175, 233] ∧
+          PostTaoBridge.ThreeAdicClimbingCantorPinch.isMinOddCantor✝ 15 167 = true ∧
+            PostTaoBridge.ThreeAdicClimbingCantorPinch.oddHitsInBox✝ 15 243 = [167, 175, 233]) ∧
+        ∀ (H : PostTaoBridge.ThreeAdicClimbingCantorPinch.Campaign4ThreeGateSoundnessHyp),
+          (∃ N_max S_max,
+              ∀ (x₀ S : ℕ),
+                2 ^ 71 ≤ x₀ →
+                  1 ≤ S →
+                    PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+                      1 ≤
+                          PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                            (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) →
+                        3 ^
+                              PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) <
+                            2 ^ S →
+                          (∀ (t : ℕ), x₀ ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x₀) →
+                            x₀ ≤ N_max ∧ S ≤ S_max ∧ ↑x₀ ≤ H.C₅ / 3 * ↑S ^ 6) ∧
+            ((PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                  ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                ∃ S_max,
+                  ∀ (n S : ℕ),
+                    1 ≤ n →
+                      1 ≤ S →
+                        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                          (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                            PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max) ∧
+              ∀ (N_star x_min x_max : ℕ),
+                max 1 H.cantorMinFloor_N0 ≤ N_star →
+                  x_min % 2 = 1 →
+                    1 ≤ x_min →
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[N_star] x_min = x_max →
+                        (∀ r < N_star,
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min <
+                              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r + 1] x_min) →
+                          x_max < 3 ^ N_star → ¬↑x_max < H.cantorMinFloor_c * 3 ^ (H.cantorMinFloor_delta * ↑N_star)
+'PostTaoBridge.ThreeAdicClimbingCantorPinch.campaign4_five_phase_tier3_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

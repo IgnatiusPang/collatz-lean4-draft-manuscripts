@@ -210,7 +210,7 @@ def make_request(
     req_headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=300) as resp:
             raw = resp.read()
             return json.loads(raw.decode("utf-8")) if raw else {}
     except urllib.error.HTTPError as err:
@@ -263,7 +263,7 @@ def create_or_recover_newversion_draft(host: str, token: str, latest_pub_id: int
     req_headers = {"Authorization": f"Bearer {token}"}
     req = urllib.request.Request(rdm_url, data=b"", headers=req_headers, method="POST")
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=300) as resp:
             raw = resp.read()
             rdm_resp = json.loads(raw.decode("utf-8")) if raw else {}
         draft_id = int(rdm_resp["id"])

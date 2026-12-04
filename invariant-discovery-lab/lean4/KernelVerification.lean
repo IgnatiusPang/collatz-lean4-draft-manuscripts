@@ -21,19 +21,21 @@ import InvariantFilterSoundness.SzegoMahlerSparsity
 import InvariantFilterSoundness.BiRadixFrobeniusHankel
 import InvariantFilterSoundness.PhantomGateSoundness
 import InvariantFilterSoundness.SchafkeSingerDifferenceGalois
+import InvariantFilterSoundness.CuttingPlaneMahlerIntegralityGate
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `147` principal
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `153` principal
 soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean-carry-zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
 Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey-carry curve,
 Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity, multi-root spectral / Parseval /
 Böhm-Sontacchi / `F7`-barrier, `{0, 1}[X]` Newman quotient & unit-circle pole elimination,
 Szegő-Mahler sparsity (`W6`), bi-radix Frobenius / Hankel rigidity, `F8` phantom-gate /
-Farkas-Positivstellensatz soundness, and Campaign 3 Pillar 3 Schäfke-Singer difference-Galois /
-Cobham-Kronecker-Hankel rigidity declarations in `InvariantFilterSoundness`.
+Farkas-Positivstellensatz soundness, Campaign 3 Pillar 3 Schäfke-Singer difference-Galois /
+Cobham-Kronecker-Hankel rigidity, and Campaign 4 Pillar 3 cutting-plane integrality / bi-radix
+periodicity / 3-gate sniper declarations in `InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -495,3 +497,22 @@ Cobham-Kronecker-Hankel rigidity declarations in `InvariantFilterSoundness`.
 
 #check @InvariantFilterSoundness.campaign3_padic_tao_mahler_tier3_synthesis
 #print axioms InvariantFilterSoundness.campaign3_padic_tao_mahler_tier3_synthesis
+
+-- Campaign 4 Pillar 3: Cutting-Plane Integrality, Bi-Radix Periodicity & Three-Gate Sniper (`CuttingPlaneMahlerIntegralityGate`)
+#check @InvariantFilterSoundness.z6_rational_cycle_nonterminating_biradix_periodicity
+#print axioms InvariantFilterSoundness.z6_rational_cycle_nonterminating_biradix_periodicity
+
+#check @InvariantFilterSoundness.fixed_word_chvatal_gomory_rank_one_collapse
+#print axioms InvariantFilterSoundness.fixed_word_chvatal_gomory_rank_one_collapse
+
+#check @InvariantFilterSoundness.branch_convex_hull_absorbs_cg_rank_one_barrier
+#print axioms InvariantFilterSoundness.branch_convex_hull_absorbs_cg_rank_one_barrier
+
+#check @InvariantFilterSoundness.transcendental_mahler_finite_support_cycle_criterion
+#print axioms InvariantFilterSoundness.transcendental_mahler_finite_support_cycle_criterion
+
+#check @InvariantFilterSoundness.Tier3NinetyPercentGateSpec
+#print axioms InvariantFilterSoundness.Tier3NinetyPercentGateSpec
+
+#check @InvariantFilterSoundness.tier3_three_gate_sniper_soundness_and_campaign4_synthesis
+#print axioms InvariantFilterSoundness.tier3_three_gate_sniper_soundness_and_campaign4_synthesis

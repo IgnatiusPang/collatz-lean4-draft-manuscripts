@@ -1,0 +1,94 @@
+{
+  "suite": "campaign4-preflight",
+  "ast_loop_violations": 0,
+  "lock_a_branch_sieve": {
+    "d65_squarefree": true,
+    "f1_x0_17_abc_ratios_max": 0.614,
+    "f1_x0_17_abc_ratios_min": 0.5003,
+    "f1_x0_17_step_rad_ratios_min": 0.5593,
+    "f1_x0_17_step_rad_ratios_max": 0.7656,
+    "prefix_affine_B10_H6_mismatches": 0,
+    "short_interval_return_hits": {
+      "(8,5)_D=13": 0,
+      "(13,8)_D=1631": 0,
+      "(16,10)_D=6487": 0,
+      "(27,17)_D=5077565": 0
+    }
+  },
+  "lock_b_renewal_decoupling": {
+    "decoupling_mismatches": {
+      "N=2": 0,
+      "N=3": 0,
+      "N=4": 0
+    },
+    "k16_N2_t4_L1": 0.0021,
+    "k18_N2_t18_L1_all": 0.17981,
+    "k18_N2_t18_L1_active": 0.02687
+  },
+  "lock_c_three_gate": {
+    "evader65_cg_floor_shift0": 1082,
+    "evader65_cg_floor_min": 826,
+    "evader65_cg_rank1_empty": true,
+    "gate_g1_foils_verified": true
+  },
+  "phase2_smooth_biradix_crt": {
+    "exhaustive_S2_12_mismatches": 0,
+    "sturmian65_R2_ne_R3": true,
+    "evader65_R2_ne_R3": true,
+    "foil_f2_equal_19": true,
+    "s28_non_dropping_mod3N_hits": {
+      "N=3": 0,
+      "N=4": 0,
+      "N=5": 0,
+      "N=6": 0
+    },
+    "epoch1_B10_H4_unique_branches": 64,
+    "parseval_max_nonzero_ge_floor": 7.2111
+  },
+  "phase3_multiblock_solenoidal": {
+    "y0_644245099_delta0": 3221225472,
+    "v2_delta0": 30,
+    "r3_witness_S": 5300,
+    "brox_level0_log10_rhs": 360.03,
+    "four_term_unit_subsum": 0
+  },
+  "phase4_bidirectional_subword_vise": {
+    "bidirectional_lock_violations_20k": 0,
+    "evader65_crt_floor": 1190155742208,
+    "evader65_max_x": 2743.71,
+    "evader65_exclusion_ratio": 433775791.1,
+    "shell_lp_S1e9_L31_beta10603_max_slope": 0.618675,
+    "witt_v2_d65_denom": 0,
+    "witt_v2_r2_low11_1915": 13
+  },
+  "phase5_strict_climbing_cantor": {
+    "N13_density": 0.0422,
+    "N13_min_odd": 155,
+    "N15_density": 0.0291,
+    "N15_min_odd": 167,
+    "N15_box_n3_open_glide_hits": [
+      167,
+      175,
+      233
+    ],
+    "N10_box_n2_hits": [
+      103,
+      137,
+      155,
+      167,
+      175,
+      233
+    ],
+    "N10_positive_orbit_bijection_verified": true
+  },
+  "section9_higher_math_probes": {
+    "eta0_65_41_carry_ratio": 1192.09,
+    "s16_m10_mod499_hits": 56,
+    "s16_m10_mod499_signed_sum": 56,
+    "s16_m10_mod6487_hits": 0,
+    "bs_nontrivial_hits_S3_17": 0,
+    "roots_8_5_min_abs": 0.5808,
+    "roots_8_5_max_abs": 1.977818
+  },
+  "status": "PASSED"
+}

@@ -3145,3 +3145,356 @@ CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_crt_cycle_seed_pinch 
 'CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_crt_cycle_seed_pinch' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.MultiBlockTandemRunFiniteness.primitive_cycle_proper_block_offset_ne_zero : ∀ (S x₀ t : ℕ),
+  2 < S →
+    1 ≤ x₀ →
+      CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+        (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+          ∀ (B : List Bool),
+            1 ≤ B.length →
+              B.length < S →
+                (∀ k < B.length,
+                    CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt B k)
+                      (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut (t + k) x₀)
+                      (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut (t + k + 1) x₀)) →
+                  (2 ^ B.length - 3 ^ CollatzLean.shortcutOnes B) *
+                        ↑(CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀) -
+                      ↑(CollatzLean.shortcutWordDrift B) ≠
+                    0
+'CollatzAnalytic.MultiBlockTandemRunFiniteness.primitive_cycle_proper_block_offset_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiBlockTandemRunFiniteness.arbitrary_block_tandem_run_divisibility_and_height_step : (∀
+    (B : List Bool) (e : ℕ) (x : ℕ → ℕ),
+    1 ≤ B.length →
+      1 ≤ e →
+        1 ≤ x 0 →
+          (∀ k < (CollatzAnalytic.RenormalizedBroxCascade.repeatBlock B e).length,
+              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                (CollatzLean.wordAt (CollatzAnalytic.RenormalizedBroxCascade.repeatBlock B e) k) (x k) (x (k + 1))) →
+            have Δ := (2 ^ B.length - 3 ^ CollatzLean.shortcutOnes B) * ↑(x 0) - ↑(CollatzLean.shortcutWordDrift B);
+            Δ ≠ 0 →
+              2 ^ (e * B.length) ∣ Δ ∧
+                2 ^ (e * B.length) ≤ Δ.natAbs ∧
+                  Real.log ↑(x (e * B.length)) / Real.log 2 ≤
+                    Real.log 3 / Real.log 2 * (Real.log ↑(x 0) / Real.log 2 + 2 * ↑B.length)) ∧
+  have B := [true, true, false, true, false];
+  have e := 6;
+  have y₀ := 644245099;
+  have Δ := (2 ^ B.length - 3 ^ CollatzLean.shortcutOnes B) * ↑y₀ - ↑(CollatzLean.shortcutWordDrift B);
+  Δ = 3221225472 ∧
+    2 ^ (e * B.length) ∣ Δ ∧
+      ∀ k < (CollatzAnalytic.RenormalizedBroxCascade.repeatBlock B e).length,
+        CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+          (CollatzLean.wordAt (CollatzAnalytic.RenormalizedBroxCascade.repeatBlock B e) k)
+          (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k y₀)
+          (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut (k + 1) y₀)
+'CollatzAnalytic.MultiBlockTandemRunFiniteness.arbitrary_block_tandem_run_divisibility_and_height_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiBlockTandemRunFiniteness.universal_multiblock_tandem_run_cycle_bound : ∀ (K κ : ℕ) (C : ℝ),
+  0 < C →
+    C ≤ ↑K →
+      CollatzAnalytic.ParameterizedDiophantineTower.HasLogMeasure 2 3 C κ →
+        (∃ C_run,
+            0 < C_run ∧
+              ∀ (S x₀ : ℕ) (runs : List (List Bool × ℕ)),
+                2 < S →
+                  1 ≤ x₀ →
+                    CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                        1 ≤ runs.length →
+                          (∀ p ∈ runs, 1 ≤ p.1.length ∧ p.1.length < S ∧ 1 ≤ p.2) →
+                            (CollatzAnalytic.MultiBlockTandemRunFiniteness.runsWord runs).length = S →
+                              (∀ k < S,
+                                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                    (CollatzLean.wordAt (CollatzAnalytic.MultiBlockTandemRunFiniteness.runsWord runs) k)
+                                    (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀)
+                                    (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut (k + 1) x₀)) →
+                                ↑S ≤
+                                  C_run * ↑runs.length * (Real.log 3 / Real.log 2) ^ runs.length *
+                                    (Real.log ↑S / Real.log 2 +
+                                      ↑(CollatzAnalytic.MultiBlockTandemRunFiniteness.maxBlockLen runs))) ∧
+          ∃ M₀,
+            1 ≤ M₀ ∧
+              ∀ (S x₀ : ℕ) (runs : List (List Bool × ℕ)),
+                2 < S →
+                  1 ≤ x₀ →
+                    CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                        1 ≤ runs.length →
+                          (∀ p ∈ runs, 1 ≤ p.1.length ∧ p.1.length < S ∧ 1 ≤ p.2) →
+                            (CollatzAnalytic.MultiBlockTandemRunFiniteness.runsWord runs).length = S →
+                              (∀ k < S,
+                                  CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                    (CollatzLean.wordAt (CollatzAnalytic.MultiBlockTandemRunFiniteness.runsWord runs) k)
+                                    (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀)
+                                    (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut (k + 1) x₀)) →
+                                ↑runs.length ≤
+                                    1046 / 1000 *
+                                      (Real.log
+                                          (↑S / ↑(CollatzAnalytic.MultiBlockTandemRunFiniteness.maxBlockLen runs)) /
+                                        Real.log 2) →
+                                  M₀ ≤ ↑S / ↑(CollatzAnalytic.MultiBlockTandemRunFiniteness.maxBlockLen runs) → False
+'CollatzAnalytic.MultiBlockTandemRunFiniteness.universal_multiblock_tandem_run_cycle_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiBlockTandemRunFiniteness.three_block_non_stern_brocot_tandem_exclusion_witness : have w :=
+  CollatzAnalytic.RenormalizedBroxCascade.repeatBlock [true, true, false, true, false] 400 ++
+      CollatzAnalytic.RenormalizedBroxCascade.repeatBlock [true, true, true, false, true, false, false] 300 ++
+    CollatzAnalytic.RenormalizedBroxCascade.repeatBlock [true, false, true, true, false, false] 200;
+have γ := Real.log 3 / Real.log 2;
+have u₀ := Real.log ↑(5 * 10 ^ 55 * 5300 ^ 15) / Real.log 2;
+have u₁ := γ * (u₀ + 2 * 5);
+have u₂ := γ * (u₁ + 2 * 7);
+have tandemBound := u₀ + 2 * 5 + (u₁ + 2 * 7) + (u₂ + 2 * 6);
+w.length = 5300 ∧
+  CollatzLean.shortcutOnes w = 3000 ∧
+    3 ^ 3000 < 2 ^ 5300 ∧
+      (∃ circuits,
+          circuits.length = 1800 ∧
+            (∀ c ∈ circuits, 1 ≤ c.1 ∧ 1 ≤ c.2) ∧
+              w = CollatzAnalytic.RenormalizedBroxCascade.circuitWord [false] [true] circuits) ∧
+        (3 / 5 ≠ 4 / 7 ∧ 4 / 7 ≠ 3 / 6 ∧ 3 / 5 ≠ 3 / 6) ∧
+          tandemBound < 2023 ∧
+            2023 < 5300 ∧
+              (∀ (x : ℕ → ℕ),
+                  (∀ (k : ℕ), 1 ≤ x k) →
+                    (∀ (k : ℕ), x (k + 5300) = x k) →
+                      (∀ (k : ℕ),
+                          CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt w (k % 5300)) (x k)
+                            (x (k + 1))) →
+                        False) ∧
+                10 ^ 360 < 2 * 1800 * γ ^ 1799 * Real.log ↑(5 * 10 ^ 55 * 5300 ^ 15 + 1)
+'CollatzAnalytic.MultiBlockTandemRunFiniteness.three_block_non_stern_brocot_tandem_exclusion_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiBlockTandemRunFiniteness.solenoidal_z2_z3_weak_star_horseshoe_barrier : (∀ (w : List Bool),
+    1 ≤ w.length →
+      1 ≤ CollatzLean.shortcutOnes w →
+        (2 ^ w.length - 3 ^ CollatzLean.shortcutOnes w).natAbs.Coprime 6 ∧
+          ∀ (K : ℕ),
+            1 ≤ K →
+              ∃ z₂ z₃,
+                ↑(2 ^ w.length - 3 ^ CollatzLean.shortcutOnes w) * z₂ = ↑(CollatzLean.shortcutWordDrift w) ∧
+                  ↑(2 ^ w.length - 3 ^ CollatzLean.shortcutOnes w) * z₃ = ↑(CollatzLean.shortcutWordDrift w)) ∧
+  (∀ (S : ℕ) (u v : List Bool),
+      u.length = S →
+        v.length = S →
+          ↑(CollatzLean.shortcutWordDrift u) * (↑(2 ^ S - 3 ^ CollatzLean.shortcutOnes u))⁻¹ =
+              ↑(CollatzLean.shortcutWordDrift v) * (↑(2 ^ S - 3 ^ CollatzLean.shortcutOnes v))⁻¹ →
+            u = v) ∧
+    (∀ (S x₀ H : ℕ),
+        1 ≤ S →
+          1 ≤ x₀ →
+            CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+              (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                {t ∈ Finset.range S | CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀ ≤ H}.card ≤ H ∧
+                  ↑{t ∈ Finset.range S | CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀ ≤ H}.card / ↑S ≤
+                    ↑H / ↑S) ∧
+      ∀ (H : ℕ), Filter.Tendsto (fun S => ↑H / ↑S) Filter.atTop (nhds 0)
+'CollatzAnalytic.MultiBlockTandemRunFiniteness.solenoidal_z2_z3_weak_star_horseshoe_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiBlockTandemRunFiniteness.four_term_two_three_unit_subsum_and_lz_frontier_synthesis : 3 ^ 2 -
+          2 ^ 3 -
+        3 ^ 1 +
+      2 ^ 1 =
+    0 ∧
+  (∀ (a b : ℕ), 2 ^ a * 3 ^ (b + 2) - 2 ^ (a + 3) * 3 ^ b - 2 ^ a * 3 ^ (b + 1) + 2 ^ (a + 1) * 3 ^ b = 0) ∧
+    (∃ M₀,
+        1 ≤ M₀ ∧
+          ∀ (S x₀ : ℕ) (runs : List (List Bool × ℕ)),
+            2 < S →
+              1 ≤ x₀ →
+                CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+                  (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                    1 ≤ runs.length →
+                      (∀ p ∈ runs, 1 ≤ p.1.length ∧ p.1.length < S ∧ 1 ≤ p.2) →
+                        (CollatzAnalytic.MultiBlockTandemRunFiniteness.runsWord runs).length = S →
+                          (∀ k < S,
+                              CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                                (CollatzLean.wordAt (CollatzAnalytic.MultiBlockTandemRunFiniteness.runsWord runs) k)
+                                (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀)
+                                (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut (k + 1) x₀)) →
+                            ↑runs.length ≤
+                                1046 / 1000 *
+                                  (Real.log (↑S / ↑(CollatzAnalytic.MultiBlockTandemRunFiniteness.maxBlockLen runs)) /
+                                    Real.log 2) →
+                              M₀ ≤ ↑S / ↑(CollatzAnalytic.MultiBlockTandemRunFiniteness.maxBlockLen runs) → False) ∧
+      (∀ (S x₀ H : ℕ),
+          1 ≤ S →
+            1 ≤ x₀ →
+              CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+                (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                  {t ∈ Finset.range S | CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀ ≤ H}.card ≤ H) ∧
+        CollatzAnalytic.MultiBlockTandemRunFiniteness.w5300✝.length = 5300 ∧
+          CollatzLean.shortcutOnes CollatzAnalytic.MultiBlockTandemRunFiniteness.w5300✝ = 3000 ∧
+            3 ^ 3000 < 2 ^ 5300 ∧
+              ∀ (x : ℕ → ℕ),
+                (∀ (k : ℕ), 1 ≤ x k) →
+                  (∀ (k : ℕ), x (k + 5300) = x k) →
+                    (∀ (k : ℕ),
+                        CollatzAnalytic.NoChristoffelCycles.IsCollatzStep
+                          (CollatzLean.wordAt CollatzAnalytic.MultiBlockTandemRunFiniteness.w5300✝ (k % 5300)) (x k)
+                          (x (k + 1))) →
+                      False
+'CollatzAnalytic.MultiBlockTandemRunFiniteness.four_term_two_three_unit_subsum_and_lz_frontier_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BidirectionalSubwordCollisionVise.bidirectional_local_subword_crt_state_lock : ∀
+  (w_past w_fut : List Bool) (x y : ℕ → ℕ),
+  (∀ k < (w_past ++ w_fut).length,
+      CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt (w_past ++ w_fut) k) (x k) (x (k + 1))) →
+    (∀ k < (w_past ++ w_fut).length,
+        CollatzAnalytic.NoChristoffelCycles.IsCollatzStep (CollatzLean.wordAt (w_past ++ w_fut) k) (y k) (y (k + 1))) →
+      have x_mid := x w_past.length;
+      have y_mid := y w_past.length;
+      have M := CollatzLean.shortcutOnes w_past;
+      have W := w_fut.length;
+      2 ^ W * 3 ^ M ∣ ↑x_mid - ↑y_mid ∧ x_mid % (2 ^ W * 3 ^ M) = y_mid % (2 ^ W * 3 ^ M)
+'CollatzAnalytic.BidirectionalSubwordCollisionVise.bidirectional_local_subword_crt_state_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BidirectionalSubwordCollisionVise.distinct_cycle_states_bidirectional_collision_floor : ∀
+  (S x₀ P W t₁ t₂ x_max : ℕ),
+  1 ≤ S →
+    1 ≤ x₀ →
+      CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+        (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+          t₁ < S →
+            t₂ < S →
+              t₁ ≠ t₂ →
+                (∀ t < S, CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀ ≤ x_max) →
+                  ∀ (w_past w_fut : List Bool),
+                    w_past.length = P →
+                      w_fut.length = W →
+                        CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+                              (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) (t₁ + P * S - P) P =
+                            w_past →
+                          CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+                                (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) (t₂ + P * S - P) P =
+                              w_past →
+                            CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+                                  (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) t₁ W =
+                                w_fut →
+                              CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+                                    (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) t₂ W =
+                                  w_fut →
+                                2 ^ W * 3 ^ CollatzLean.shortcutOnes w_past <
+                                    max (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t₁ x₀)
+                                      (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t₂ x₀) ∧
+                                  max (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t₁ x₀)
+                                      (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t₂ x₀) ≤
+                                    x_max
+'CollatzAnalytic.BidirectionalSubwordCollisionVise.distinct_cycle_states_bidirectional_collision_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BidirectionalSubwordCollisionVise.evader65_bidirectional_subword_433m_exclusion : CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short.length =
+    65 ∧
+  CollatzLean.shortcutOnes CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short = 41 ∧
+    CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+          CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short ((5 + 65 - 29) % 65) 29 =
+        CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+          CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short ((59 + 65 - 29) % 65) 29 ∧
+      CollatzLean.shortcutOnes
+            (CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+              CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short ((5 + 65 - 29) % 65) 29) =
+          19 ∧
+        CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+              CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short 5 10 =
+            CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+              CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short 59 10 ∧
+          2 ^ 10 * 3 ^ 19 = 1190155742208 ∧
+            433730226 * 2744 < 2 ^ 10 * 3 ^ 19 ∧
+              (∀ r < 65,
+                  CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                      CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short r <
+                    2744 *
+                      CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                        CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short) ∧
+                (∀ r < 65,
+                    433775791 *
+                        CollatzAnalytic.SturmianDiscrepancyCycles.rotC
+                          CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short r <
+                      2 ^ 10 * 3 ^ 19 *
+                        CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                          CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short) ∧
+                  ∀ (x₀ : ℕ),
+                    1 ≤ x₀ →
+                      CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut 65 x₀ = x₀ →
+                        (∀ (p : ℕ),
+                            1 ≤ p → p < 65 → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                          CollatzAnalytic.UniformSpreadCycleExclusion.parityVec 65 x₀ =
+                              CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short →
+                            2 ^ 10 * 3 ^ 19 <
+                              max (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut 5 x₀)
+                                (CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut 59 x₀)
+'CollatzAnalytic.BidirectionalSubwordCollisionVise.evader65_bidirectional_subword_433m_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BidirectionalSubwordCollisionVise.adversarial_weight_shell_entropy_pigeonhole : (∀ (w : List Bool)
+    (L : ℕ),
+    1 ≤ w.length →
+      ∑ t ∈ Finset.range w.length,
+          CollatzLean.shortcutOnes (CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword w t L) =
+        L * CollatzLean.shortcutOnes w) ∧
+  ∀ (w : List Bool) (L M₀ : ℕ),
+    1 ≤ w.length →
+      M₀ ≤ L →
+        (M₀ - 1) * w.length + L * ∑ M ∈ Finset.Icc M₀ L, L.choose M < L * CollatzLean.shortcutOnes w →
+          ∃ t₁ t₂,
+            t₁ < w.length ∧
+              t₂ < w.length ∧
+                t₁ ≠ t₂ ∧
+                  CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword w t₁ L =
+                      CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword w t₂ L ∧
+                    M₀ ≤
+                      CollatzLean.shortcutOnes (CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword w t₁ L)
+'CollatzAnalytic.BidirectionalSubwordCollisionVise.adversarial_weight_shell_entropy_pigeonhole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BidirectionalSubwordCollisionVise.unconditional_superlinear_cycle_max_height_bound : 10526 / 10000 <
+    1 / CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) ∧
+  (∀ (S x₀ x_max : ℕ),
+      1 ≤ S →
+        1 ≤ x₀ →
+          CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+            (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+              (∀ t < S, CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀ ≤ x_max) →
+                2 ^ S ≤
+                  3 ^ CollatzLean.shortcutOnes (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) *
+                    (x_max + 2)) ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ c_ε,
+          0 < c_ε ∧
+            ∀ (S x₀ x_max : ℕ),
+              1 ≤ S →
+                1 ≤ x₀ →
+                  ¬(x₀ = 1 ∨ x₀ = 2) →
+                    CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut p x₀ ≠ x₀) →
+                        (∀ t < S, CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut t x₀ ≤ x_max) →
+                          c_ε *
+                              ↑S ^
+                                (1 /
+                                    CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy
+                                      (Real.log 2 / Real.log 3) -
+                                  ε) ≤
+                            ↑x_max
+'CollatzAnalytic.BidirectionalSubwordCollisionVise.unconditional_superlinear_cycle_max_height_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BidirectionalSubwordCollisionVise.witt_frobenius_mod_two_pow_terras_equivalence_barrier : (∀ (k : ℕ)
+    (P : Polynomial (ZMod (2 ^ k))), Polynomial.C 2 - Polynomial.X ∣ P ↔ Polynomial.eval 2 P = 0) ∧
+  CollatzLean.shortcutWordDrift CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short % 2 = 1 ∧
+    2 ^ 13 ∣
+        (3 ^ 41 - 2 ^ 65) * 1915 +
+          ↑(CollatzLean.shortcutWordDrift CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short) ∧
+      ¬2 ^ 14 ∣
+          (3 ^ 41 - 2 ^ 65) * 1915 +
+            ↑(CollatzLean.shortcutWordDrift CollatzAnalytic.BidirectionalSubwordCollisionVise.wEvader65Short)
+'CollatzAnalytic.BidirectionalSubwordCollisionVise.witt_frobenius_mod_two_pow_terras_equivalence_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
