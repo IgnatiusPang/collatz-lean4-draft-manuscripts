@@ -948,3 +948,178 @@ have M := 1 + Polynomial.X + Polynomial.X ^ 2 + Polynomial.X ^ 3 - Polynomial.X 
 'InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+InvariantFilterSoundness.newman_poly_canonical_uniqueness : ∀ (P Q : Polynomial ℤ),
+  (InvariantFilterSoundness.isNewmanPoly P ↔ ∃ n, P = InvariantFilterSoundness.binPoly n) ∧
+    (InvariantFilterSoundness.isNewmanPoly P → 0 ≤ Polynomial.eval 2 P) ∧
+      (InvariantFilterSoundness.isNewmanPoly P →
+        InvariantFilterSoundness.isNewmanPoly Q → Polynomial.eval 2 P = Polynomial.eval 2 Q → P = Q)
+'InvariantFilterSoundness.newman_poly_canonical_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+InvariantFilterSoundness.mahler_unit_circle_pole_eliminates_all_f1_f3_f7_ghosts : ∀ (m S r p : ℕ),
+  1 ≤ m →
+    1 ≤ p →
+      ∀ (A R B M : Polynomial ℤ),
+        InvariantFilterSoundness.isNewmanPoly A →
+          InvariantFilterSoundness.isNewmanPoly R →
+            have N := (1 - Polynomial.X ^ p) * A + Polynomial.X ^ r * R;
+            (R = 0 ↔ N = (1 - Polynomial.X ^ p) * A) ∧
+              (R ≠ 0 → 1 ≤ Polynomial.eval 1 R ∧ Polynomial.eval 1 N = Polynomial.eval 1 R) ∧
+                (R ≠ 0 →
+                    ((Polynomial.X + 1) ^ m - Polynomial.X ^ S) * N + (1 - Polynomial.X ^ p) * B =
+                        (2 - Polynomial.X) * M →
+                      Polynomial.eval 1 M = (2 ^ m - 1) * Polynomial.eval 1 R ∧
+                        2 ^ m - 1 ≤ Polynomial.eval 1 M ∧
+                          1 ≤ Polynomial.eval 1 M ∧
+                            (¬∃ Q, (1 - Polynomial.X) * Q = M) ∧ ¬∃ Q, (1 - Polynomial.X ^ p) * Q = M) ∧
+                  ∀ (a : ℕ),
+                    A = InvariantFilterSoundness.binPoly a →
+                      a < 2 ^ r →
+                        R = InvariantFilterSoundness.geomPoly p →
+                          Polynomial.eval 2 N = (1 - 2 ^ p) * (↑a - 2 ^ r) ∧ ↑a - 2 ^ r < 0
+'InvariantFilterSoundness.mahler_unit_circle_pole_eliminates_all_f1_f3_f7_ghosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.newman_quotient_iff_syracuse_cycle : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (k : ℕ → ℕ),
+      (∀ t < m, 1 ≤ k t) →
+        3 ^ m < 2 ^ ∑ j ∈ Finset.range m, k j →
+          have P := fun t => ∑ j ∈ Finset.range t, k j;
+          have S := P m;
+          have B_poly := ∑ t ∈ Finset.range m, (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ P t;
+          (∃ Φ Q,
+              InvariantFilterSoundness.isNewmanPoly Φ ∧
+                Φ ≠ 0 ∧ ((Polynomial.X + 1) ^ m - Polynomial.X ^ S) * Φ + B_poly = (2 - Polynomial.X) * Q) ↔
+            ∃ x,
+              (∀ (t : ℕ), x t % 2 = 1) ∧
+                (∀ (t : ℕ), 0 < x t) ∧
+                  (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) ∧
+                    (∀ t < m, padicValNat 2 (3 * x t + 1) = k t) ∧
+                      x m = x 0 ∧
+                        ∀ (Φ Q : Polynomial ℤ),
+                          InvariantFilterSoundness.isNewmanPoly Φ →
+                            ((Polynomial.X + 1) ^ m - Polynomial.X ^ S) * Φ + B_poly = (2 - Polynomial.X) * Q →
+                              Φ = InvariantFilterSoundness.binPoly (x 0) ∧
+                                Q =
+                                  ∑ t ∈ Finset.range m,
+                                    (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ P t *
+                                      InvariantFilterSoundness.syracuseCarryPoly (x t)
+'InvariantFilterSoundness.newman_quotient_iff_syracuse_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@InvariantFilterSoundness.characteristic_roots_inner_radius_and_open_annulus : ∀ {S m : ℕ},
+  1 ≤ m →
+    m < S →
+      (∃! η, 0 < η ∧ η < 1 ∧ η ^ S = (1 - η) ^ m) ∧
+        (∃ η, 1 / 2 < η ∧ η < 1 ∧ η ^ S = (1 - η) ^ m) ∧
+          ∀ (η : ℝ),
+            0 < η →
+              η < 1 →
+                η ^ S = (1 - η) ^ m →
+                  ∀ (z : ℂ), z ^ S = (z + 1) ^ m → η ≤ ‖z‖ ∧ 1 / 2 < ‖z‖ ∧ (‖z‖ = η ↔ S % 2 = 0 ∧ z = -↑η)
+'InvariantFilterSoundness.characteristic_roots_inner_radius_and_open_annulus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.parseval_characteristic_poly_and_newman_cauchy_schwarz : (∀ (S m : ℕ),
+    m < S →
+      InvariantFilterSoundness.polyEnergy2 (Polynomial.X ^ S - (Polynomial.X + 1) ^ m) = 1 + ↑((2 * m).choose m)) ∧
+  (∀ (H : Polynomial ℤ) (D : ℕ),
+      (∀ i ∈ H.support, i < D) → Polynomial.eval 1 H ^ 2 ≤ ↑D * InvariantFilterSoundness.polyEnergy2 H) ∧
+    ∀ (m : ℕ),
+      1 ≤ m →
+        ∀ (x : ℕ → ℕ),
+          (∀ (t : ℕ), x t % 2 = 1) →
+            (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+              x m = x 0 →
+                have partHalving := fun t => ∑ j ∈ Finset.range t, padicValNat 2 (3 * x j + 1);
+                have S := partHalving m;
+                have cycleBohmPoly :=
+                  ∑ t ∈ Finset.range m, (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ partHalving t;
+                have cycleCarryPoly :=
+                  ∑ t ∈ Finset.range m,
+                    (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ partHalving t *
+                      InvariantFilterSoundness.syracuseCarryPoly (x t);
+                ((2 ^ m - 1) * ↑(InvariantFilterSoundness.popcount2 (x 0))) ^ 2 ≤
+                  ↑(S + InvariantFilterSoundness.bitLength2 (x 0)) *
+                    InvariantFilterSoundness.polyEnergy2 ((2 - Polynomial.X) * cycleCarryPoly - cycleBohmPoly)
+'InvariantFilterSoundness.parseval_characteristic_poly_and_newman_cauchy_schwarz' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.top_carry_twin_bit_and_degree_dichotomy : ∀ {n : ℕ},
+  n % 2 = 1 →
+    have L := InvariantFilterSoundness.bitLength2 n;
+    (InvariantFilterSoundness.syracuseCarryPoly n).coeff (L - 1) = ↑(InvariantFilterSoundness.topCarry n) - 1 ∧
+      (InvariantFilterSoundness.syracuseCarryPoly n).coeff L = ↑(InvariantFilterSoundness.topCarry n) - 1 ∧
+        (∀ i > L, (InvariantFilterSoundness.syracuseCarryPoly n).coeff i = 0) ∧
+          (InvariantFilterSoundness.syracuseCarryPoly n).coeff (L - 1) =
+            (InvariantFilterSoundness.syracuseCarryPoly n).coeff L
+'InvariantFilterSoundness.top_carry_twin_bit_and_degree_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.cycle_carry_top_telescoping_and_coeff_S_pred_recovery : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (x : ℕ → ℕ),
+      (∀ (t : ℕ), x t % 2 = 1) →
+        (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+          x m = x 0 →
+            have partHalving := fun t => ∑ j ∈ Finset.range t, padicValNat 2 (3 * x j + 1);
+            have S := partHalving m;
+            have cycleCarryPoly :=
+              ∑ t ∈ Finset.range m,
+                (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ partHalving t *
+                  InvariantFilterSoundness.syracuseCarryPoly (x t);
+            cycleCarryPoly.coeff (S - 1) +
+                  ∑ d ∈ Finset.range (m + InvariantFilterSoundness.bitLength2 (x 0)),
+                    2 ^ d * ((Polynomial.X + 1) ^ m * InvariantFilterSoundness.binPoly (x 0)).coeff (S + d) =
+                ↑(x 0) ∧
+              cycleCarryPoly.coeff (S - 1) ≤ ↑(x 0) ∧
+                (m ≤ S → x 0 < 2 ^ (S - m) → cycleCarryPoly.coeff (S - 1) = ↑(x 0))
+'InvariantFilterSoundness.cycle_carry_top_telescoping_and_coeff_S_pred_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@InvariantFilterSoundness.residual_carry_fibbinary_and_paired_run_rigidity : ∀ {n : ℕ},
+  n % 2 = 1 →
+    (InvariantFilterSoundness.syracuseResidualCarryPoly n = 0 ↔ InvariantFilterSoundness.adjOnes2 n = 0) ∧
+      (InvariantFilterSoundness.syracuseResidualCarryInt n = 0 ↔ InvariantFilterSoundness.adjOnes2 n = 0) ∧
+        Polynomial.eval 1 (InvariantFilterSoundness.syracuseResidualCarryPoly n) ≠ 1 ∧
+          (1 ≤ InvariantFilterSoundness.adjOnes2 n →
+            ↑(InvariantFilterSoundness.adjOnes2 n) + 1 ≤
+              Polynomial.eval 1 (InvariantFilterSoundness.syracuseResidualCarryPoly n))
+'InvariantFilterSoundness.residual_carry_fibbinary_and_paired_run_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.cycle_residual_carry_exclusion_and_spectral_pinch : ∀ (m : ℕ),
+  1 ≤ m →
+    ∀ (x : ℕ → ℕ),
+      (∀ (t : ℕ), x t % 2 = 1) →
+        (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+          x m = x 0 →
+            have S := ∑ j ∈ Finset.range m, padicValNat 2 (3 * x j + 1);
+            ∑ t ∈ Finset.range m, InvariantFilterSoundness.popcount2 (x t) + m =
+                S +
+                  ∑ t ∈ Finset.range m,
+                    InvariantFilterSoundness.popcount2 (InvariantFilterSoundness.syracuseResidualCarryInt (x t)) ∧
+              (1 < x 0 →
+                  (∀ t < m, 3 ≤ x t) ∧
+                    S < 2 * m ∧
+                      m + 1 ≤
+                          ∑ t ∈ Finset.range m,
+                            InvariantFilterSoundness.popcount2
+                              (InvariantFilterSoundness.syracuseResidualCarryInt (x t)) ∧
+                        ¬∀ t < m, InvariantFilterSoundness.adjOnes2 (x t) = 0) ∧
+                (∀ (L K : ℕ),
+                    Set.InjOn x ↑(Finset.range m) →
+                      (∀ t < m, InvariantFilterSoundness.bitLength2 (x t) ≤ L) →
+                        (K + 1) * (m - ∑ j ∈ Finset.range (K + 1), L.choose j) ≤
+                          S - m +
+                            ∑ t ∈ Finset.range m,
+                              InvariantFilterSoundness.popcount2
+                                (InvariantFilterSoundness.syracuseResidualCarryInt (x t))) ∧
+                  ∀ (ρ : ℝ),
+                    3 ^ m < 2 ^ S →
+                      1 < ρ →
+                        ρ < 2 →
+                          ρ ^ S = (ρ + 1) ^ m →
+                            ∃ t ∈ Finset.range m,
+                              ↑(S - m) * (ρ - 1) * ρ ^ (S - 1) ≤
+                                (2 ^ S - 3 ^ m) * (ρ ^ InvariantFilterSoundness.bitLength2 (3 * x t + 1) - 1)
+'InvariantFilterSoundness.cycle_residual_carry_exclusion_and_spectral_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

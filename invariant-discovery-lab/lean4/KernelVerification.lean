@@ -16,16 +16,18 @@ import InvariantFilterSoundness.GeneralisedAffineCarryEnvelope
 import InvariantFilterSoundness.FreyCarryPolynomialCurve
 import InvariantFilterSoundness.MahlerMetabelianPartitionRigidity
 import InvariantFilterSoundness.MultiRootSpectralRigidity
+import InvariantFilterSoundness.NewmanQuotientCycleRigidity
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `116` principal
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `125` principal
 soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean–carry–zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
 Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey–carry curve,
-Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity, and multi-root spectral / Parseval /
-Böhm–Sontacchi / `F7`-barrier declarations in `InvariantFilterSoundness`.
+Pillar 3 metabelian `(2, 3)`-Mahler partition rigidity, multi-root spectral / Parseval /
+Böhm–Sontacchi / `F7`-barrier, and `{0, 1}[X]` Newman quotient & unit-circle pole elimination
+declarations in `InvariantFilterSoundness`.
 -/
 
 -- InvariantFilterSoundness/Soundness.lean
@@ -389,3 +391,31 @@ Böhm–Sontacchi / `F7`-barrier declarations in `InvariantFilterSoundness`.
 
 #check @InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier
 #print axioms InvariantFilterSoundness.f7_mahler_rational_ghost_continuation_barrier
+
+-- InvariantFilterSoundness/NewmanQuotientCycleRigidity.lean
+#check @InvariantFilterSoundness.newman_poly_canonical_uniqueness
+#print axioms InvariantFilterSoundness.newman_poly_canonical_uniqueness
+
+#check @InvariantFilterSoundness.mahler_unit_circle_pole_eliminates_all_f1_f3_f7_ghosts
+#print axioms InvariantFilterSoundness.mahler_unit_circle_pole_eliminates_all_f1_f3_f7_ghosts
+
+#check @InvariantFilterSoundness.newman_quotient_iff_syracuse_cycle
+#print axioms InvariantFilterSoundness.newman_quotient_iff_syracuse_cycle
+
+#check @InvariantFilterSoundness.characteristic_roots_inner_radius_and_open_annulus
+#print axioms InvariantFilterSoundness.characteristic_roots_inner_radius_and_open_annulus
+
+#check @InvariantFilterSoundness.parseval_characteristic_poly_and_newman_cauchy_schwarz
+#print axioms InvariantFilterSoundness.parseval_characteristic_poly_and_newman_cauchy_schwarz
+
+#check @InvariantFilterSoundness.top_carry_twin_bit_and_degree_dichotomy
+#print axioms InvariantFilterSoundness.top_carry_twin_bit_and_degree_dichotomy
+
+#check @InvariantFilterSoundness.cycle_carry_top_telescoping_and_coeff_S_pred_recovery
+#print axioms InvariantFilterSoundness.cycle_carry_top_telescoping_and_coeff_S_pred_recovery
+
+#check @InvariantFilterSoundness.residual_carry_fibbinary_and_paired_run_rigidity
+#print axioms InvariantFilterSoundness.residual_carry_fibbinary_and_paired_run_rigidity
+
+#check @InvariantFilterSoundness.cycle_residual_carry_exclusion_and_spectral_pinch
+#print axioms InvariantFilterSoundness.cycle_residual_carry_exclusion_and_spectral_pinch

@@ -1,0 +1,95 @@
+{
+  "suite": "sympy_newman_quotient_rigidity",
+  "newman_canonical_checked": 1024,
+  "newman_canonical_violations": 0,
+  "ghost_pole_witnesses_checked": 8,
+  "ghost_pole_violations": 0,
+  "ghost_pole_witnesses": [
+    {
+      "label": "F1_x0=-1",
+      "x0": "-1",
+      "p": 1,
+      "m": 1,
+      "S": 1,
+      "R1": 1,
+      "M1": 1
+    },
+    {
+      "label": "F1_x0=-5",
+      "x0": "-5",
+      "p": 1,
+      "m": 2,
+      "S": 2,
+      "R1": 1,
+      "M1": 3
+    },
+    {
+      "label": "F1_x0=-17",
+      "x0": "-17",
+      "p": 1,
+      "m": 3,
+      "S": 4,
+      "R1": 1,
+      "M1": 7
+    },
+    {
+      "label": "F3_x0=1/5",
+      "x0": "1/5",
+      "p": 4,
+      "m": 1,
+      "S": 3,
+      "R1": 2,
+      "M1": 2
+    },
+    {
+      "label": "F3_x0=1/7",
+      "x0": "1/7",
+      "p": 3,
+      "m": 2,
+      "S": 4,
+      "R1": 2,
+      "M1": 6
+    },
+    {
+      "label": "F3_x0=5/7",
+      "x0": "5/7",
+      "p": 3,
+      "m": 2,
+      "S": 4,
+      "R1": 1,
+      "M1": 3
+    },
+    {
+      "label": "F3_x0=19/5",
+      "x0": "19/5",
+      "p": 4,
+      "m": 3,
+      "S": 5,
+      "R1": 2,
+      "M1": 14
+    },
+    {
+      "label": "F3_x0=11/23",
+      "x0": "11/23",
+      "p": 11,
+      "m": 2,
+      "S": 5,
+      "R1": 4,
+      "M1": 12
+    }
+  ],
+  "annulus_pairs_checked": 105,
+  "annulus_violations": 0,
+  "parseval_cs_triples_checked": 196,
+  "parseval_cs_violations": 0,
+  "top_carry_twin_odd_checked": 1024,
+  "top_carry_twin_violations": 0,
+  "residual_carry_odd_checked": 2048,
+  "residual_carry_violations": 0,
+  "cycle_top_telescoping_checked": 464,
+  "cycle_top_telescoping_violations": 0,
+  "newman_cycle_compositions_checked": 1357,
+  "newman_cycle_integral_hits": 5,
+  "newman_cycle_violations": 0,
+  "status": "PASSED"
+}

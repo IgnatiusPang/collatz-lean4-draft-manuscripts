@@ -2,10 +2,10 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`invariant-discovery-lab`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (strictly loop-free AST):
-1. Checks exact disk parity across all 15 `.lean` targets (14 library modules +
+1. Checks exact disk parity across all 16 `.lean` targets (15 library modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
-2. Asserts that all 116 principal declarations are kernel-verified and depend strictly on
+2. Asserts that all 125 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}` — zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -34,6 +34,7 @@ PAPER_TARGETS = (
     "InvariantFilterSoundness/FreyCarryPolynomialCurve.lean",
     "InvariantFilterSoundness/MahlerMetabelianPartitionRigidity.lean",
     "InvariantFilterSoundness/MultiRootSpectralRigidity.lean",
+    "InvariantFilterSoundness/NewmanQuotientCycleRigidity.lean",
     "KernelVerification.lean",
 )
 
@@ -102,7 +103,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 116) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 125) -> None:
     """Audit `#print axioms` output for zero `sorryAx`, zero `ofReduceBool`, and allowed axioms only."""
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
@@ -135,7 +136,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 15 Lean targets from source",
+        help="Recompile all 16 Lean targets from source",
     )
     args = parser.parse_args()
 
@@ -143,7 +144,7 @@ def main() -> None:
     assert_disk_parity(lean4_dir)
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=116)
+    audit_axiom_log(log_txt, expected_count=125)
 
 
 if __name__ == "__main__":
