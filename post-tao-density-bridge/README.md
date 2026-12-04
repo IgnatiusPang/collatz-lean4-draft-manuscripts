@@ -1,6 +1,6 @@
-# Post-Tao Logarithmic-to-Natural Density Bridge & Padé $\kappa = 14$ Cycle Parameter Explosion
+# Post-Tao Logarithmic-to-Natural Density Bridge, Padé $\kappa = 13 / 14$ Cycle Bounds & Conditional Tier-3 Triad
 
-This directory contains the Lean 4 (`v4.36.0`) formalisation and AST loop-free Python verifier for the `B01` track (`post-tao-density-bridge/`), characterising the exact dyadic-shell obstruction separating logarithmic density zero (Tao 2022) from natural density zero and coupling it to the unconditional Padé $\kappa = 14$ two-logarithm measure.
+This directory contains the Lean 4 (`v4.36.0`) formalisation (`19` `.lean` files, `73/73` `#print axioms`-verified declarations) and AST loop-free Python verifiers for `post-tao-density-bridge/`, characterising the exact dyadic-shell obstruction separating logarithmic density zero (Tao 2022) from natural density zero and extending it through unconditional $\kappa = 14 \to 13$ two-logarithm sharpening, cycle-word entropy annihilation, conditional Tier-3 finiteness, sub-sextic necklace bounds, `(65, 41)` bi-radix phantom certification, and Dirichlet / multi-prime CRT probes.
 
 ## Scope & Principal Machine-Checked Results
 
@@ -9,22 +9,32 @@ This directory contains the Lean 4 (`v4.36.0`) formalisation and AST loop-free P
 - **Sharp Counterexample (`dyadic_shell_weighted_barrier_sharpness`):** The sparse dyadic-shell union `sparseDyadicUnion` ($\bigcup_{j \ge 0} [2^{2^j}, 2^{2^j+1})$) has logarithmic density $0$ (`HasLogDensityZero`), yet maintains natural density $\ge 1/2$ along $N_j = 2^{2^j + 1} - 1$ (`¬ HasNaturalDensityZero`).
 - **Collatz Orbit Criterion (`tao_interface_collatz_orbit_natural_density_criterion`):** Standalone `collatzOrbitMin` interface showing dyadic-shell decay of exceptional sets upgrades almost-everywhere orbit bounds to natural density $1$.
 - **Unconditional Padé $\kappa = 14$ Cycle Parameter Explosion (`GeomCycleParameterExplosion`):**
-  - Lower denominator bound `2^S / (30 * 10^55 * S^14) ≤ (2^S - 3^A : ℝ)` (`cycleDen_pade_kappa14_lower_bound`).
-  - Universal Collatz cycle minimum bound `(n : ℝ) ≤ 5 * 10^55 * S^15` (`collatz_cycle_unconditional_kappa14_min_cap`), forcing dyadic-shell parameter explosion `2^k ≤ 5 * 10^55 * S^15` (`cycle_min_dyadic_shell_parameter_explosion`), natural density $0$ for bounded periods (`bounded_period_cycle_minima_natural_density_zero`), and full asymptotic exclusion of polylogarithmic-period cycle families (`polylog_period_collatz_cycle_shell_exclusion`).
+  - Lower denominator bound `2^S / (30 * 10^55 * S^14) ≤ (2^S - 3^A : ℝ)` (`cycleDen_pade_kappa14_lower_bound`), universal cycle minimum bound `(n : ℝ) ≤ 5 * 10^55 * S^15` (`collatz_cycle_unconditional_kappa14_min_cap`), dyadic-shell parameter explosion, and asymptotic polylogarithmic period shell exclusion.
 - **Round 2 (`R2.3`) Conditional Entropy Flattening & Base-2/3 Carry Asymmetry (`CondEntropyCarryFlattening`):**
-  - Elementary Rényi $H_2 \le H_1$ collision-energy bound (`neg_log_collisionEnergy_le_finEntropy`), `condEntropy3` flattening lower bound (`condEntropy3_ge_of_collisionEnergy`), dyadic-shell upgrade (`hasNatDensityOne_of_shell_energy_flattening`), Korec exponent `log 3 / log 4 < 4 / 5` (`log_three_div_log_four_lt_four_fifths`), and universal base-2 carry-deficit & `3n + 1` vs `3n - 1` valuation complementarity (`popcount2_succ_add_padicValNat`, `popcount2_add_le`, `carries2_three_mul_add_one_eq`, `carry_asymmetry_three_mul_add_vs_sub`, `odd_run_two_pow_sub_one_v2_eq_one`).
+  - Elementary Rényi $H_2 \le H_1$ collision-energy bound, `condEntropy3` flattening lower bound, `HasNatDensityOne` dyadic-shell upgrade, Korec exponent $\log 3 / \log 4 < 4/5$, and universal base-2/3 `3n + 1` vs `3n - 1` carry-deficit complementarity.
+- **Track `2.8A + 2.8B` Cycle-Word Entropy Annihilation (`CycleWordEntropyAnnihilation`):**
+  - Exact Böhm–Sontacchi shortcut-cycle iff (`shortcut_bohm_sontacchi_iff_collatz_cycle`), deterministic suffix-excess numerator bound, ballot/saddle-point bit saving (`η ≥ 583824 / 1000000`), Everett coin-flip tail (`≤ 2^{0.951 S}`), `O(S^{61/4})` cycle-word compression (`polynomial_cycle_word_entropy_annihilation`), and modular Rényi collision decay modulo `2^S - 3^m`.
+- **Conditional Tier-3 Triad & `F1` (`3x - 1`) Sign-Sensitivity Witness (`ConditionalCycleFiniteness`):**
+  - Asymptotic `c * S^β` (`β > 15`) period exclusion, Lagarias `δ > 1` exponential stopping-tail cycle finiteness, `F1` (`n = 5, 17`) non-dropping cycle foil proving sign sensitivity, effective `abc` cycle-denominator separation, Horner-fibre `condEntropy3` finiteness bridge, and master triad synthesis (`conditional_tier3_triad_master_synthesis`).
+- **Beukers–Rhin 2D Kernel & Unconditional $\kappa = 14 \to 13$ Sharpening (`TwoLogPadeBeukersSharp`):**
+  - Gear-3 (`L = 27720`, `2848/1000`) Chebyshev LCM certification and 2D rational kernel estimates proving `∃ C₁₃ > 0, HasTwoLogMeasure 13 C₁₃` (`linear_form_two_log_kappa13_unconditional`) and parametric / `κ = 13` cycle minimum bound `(n : ℝ) ≤ (C₁₃ / 3) * S^14` (`collatz_cycle_kappa13_and_parametric_min_cap`).
+- **Terras Bijection, Sub-Sextic Necklaces, Brox Exclusion & `(65, 41)` Bi-Radix Phantom (`SubQuinticNecklaceCollapse`):**
+  - Exact `mod 2^S` Terras parity bijection (`terras_parity_vector_bijection_mod_pow2`), `B = 16` non-dropping survival (`58651 / 65536`), `κ = 5` sub-sextic necklace dominance, Brox exponential denominator finiteness (`c_ex > η`), and exact-$\mathbb{Q}$ `41`-step `(65, 41)` coupled binary-ternary convex phantom witness (`coupled_biradix_tight_carry_phantom_evader65`).
+- **Dirichlet $\kappa \ge 1$ Barrier, Factorisations, Multi-Prime CRT Sieve & Cramér Open-Glide Probe (`DirichletOrbitMultiPrimeProbe`):**
+  - Dirichlet box obstruction forbidding `0 < κ < 1`, direct $\mathbb{N}$ orbit-return elimination, complete factorisation `2^65 - 3^41 = 19 * 29 * 17021 * 44835377399` (kernel Lucas primality on `44835377399`) and `929 ∣ 2^485 - 3^306` composite cofactor, short-interval multi-prime CRT sieve, Cramér open-glide witness `x₀ = 35655` (`t ≤ 128` non-dropping, `= 1` at `t = 204`) with `δ ≤ 1` survival barrier, and power-saving Horner equidistribution bridge.
 
 ## Directory Layout
 
-- [`lean4/`](lean4/) — Lean 4 (`v4.36.0`) Lake workspace (`CollatzAnalytic/`, `PostTaoBridge/`, [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt)).
-- [`simulations/`](simulations/) — Exact AST loop-free verifiers [`verify_post_tao_bridge.py`](simulations/verify_post_tao_bridge.py), [`verify_cond_entropy_carry.py`](simulations/verify_cond_entropy_carry.py), and kernel axiom auditor [`verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py).
+- [`lean4/`](lean4/): Lean 4 (`v4.36.0`) Lake workspace (`CollatzAnalytic/`, `PostTaoBridge/`, [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt)).
+- [`simulations/`](simulations/): Exact AST loop-free verifiers [`verify_post_tao_bridge.py`](simulations/verify_post_tao_bridge.py), [`verify_cond_entropy_carry.py`](simulations/verify_cond_entropy_carry.py), [`verify_conditional_tier3_and_necklaces.py`](simulations/verify_conditional_tier3_and_necklaces.py), and kernel axiom auditor [`verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py).
 
 ## Quick Reproduction
 
 ```bash
 python3 simulations/verify_post_tao_bridge.py
 python3 simulations/verify_cond_entropy_carry.py
+python3 simulations/verify_conditional_tier3_and_necklaces.py
 python3 simulations/verify_lean4_kernel.py --rebuild
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-03 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-04 -->

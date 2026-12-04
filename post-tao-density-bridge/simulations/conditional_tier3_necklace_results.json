@@ -1,0 +1,60 @@
+{
+  "track": "CONDITIONAL_TIER3_AND_CYCLE_DENSITY",
+  "bohm_sontacchi_and_suffix": {
+    "S_range": [
+      2,
+      12
+    ],
+    "trivial_1_2_cycle_words_found": 12,
+    "suffix_excess_violations": 0
+  },
+  "saddle_compression_and_cramer": {
+    "H_log3_2": 0.949956,
+    "c_crit": 19.9822,
+    "everett_tilt_u": "1709/1000",
+    "tilted_base": 1.931814,
+    "two_pow_0_95": 1.931873,
+    "h_alpha_0_205": 0.731816
+  },
+  "chebyshev_27720_and_2d_beukers": {
+    "L": 27720,
+    "M1": 220,
+    "balance_sum": 47756,
+    "eff_base": 2.836905,
+    "kappa13_exact_int_ok": true,
+    "single_log_discriminant": -879,
+    "beukers_2d_135_ok": true
+  },
+  "evader65_coupled_biradix_witness": {
+    "S": 65,
+    "A": 41,
+    "D65_factorisation": [
+      19,
+      29,
+      17021,
+      44835377399
+    ],
+    "x_min_float": 826.013316502897,
+    "x_max_float": 1828.8078446826823,
+    "coupled_steps_verified": 41,
+    "sample_step0": {
+      "t": 0,
+      "k": 1,
+      "x_t": "455344705857717359471/420491770248316829",
+      "lam_bin": "1738617239513757839/30695899228127128517",
+      "d0": 1,
+      "lam_tern": "75820702347911507107/153059004370387325756"
+    }
+  },
+  "phase3_witnesses": {
+    "d65_verified": true,
+    "d485_929_composite_cofactor_bits": 466,
+    "f1_cycles_verified": [
+      5,
+      17
+    ],
+    "open_glide_35655_reaches_one_step": 204,
+    "open_glide_35655_non_dropping_128": true
+  },
+  "status": "PASSED"
+}

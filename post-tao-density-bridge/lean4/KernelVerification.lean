@@ -3,15 +3,21 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzAnalytic.TwoLogMeasureSharp
+import CollatzAnalytic.TwoLogPadeBeukersSharp
 import PostTaoBridge.DyadicShellNaturalDensity
 import PostTaoBridge.GeomCycleParameterExplosion
 import PostTaoBridge.CondEntropyCarryFlattening
+import PostTaoBridge.CycleWordEntropyAnnihilation
+import PostTaoBridge.ConditionalCycleFiniteness
+import PostTaoBridge.SubQuinticNecklaceCollapse
+import PostTaoBridge.DirichletOrbitMultiPrimeProbe
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 46
-principal declarations across `PostTaoBridge` and its Padé `κ = 14` linear-form interface.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 73
+principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
+linear-form interfaces.
 -/
 
 -- CollatzAnalytic linear-form prerequisites
@@ -155,3 +161,89 @@ principal declarations across `PostTaoBridge` and its Padé `κ = 14` linear-for
 
 #check @PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one
 #print axioms PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one
+
+-- PostTaoBridge.CycleWordEntropyAnnihilation (Decls 47-52)
+#check @PostTaoBridge.CycleWordEntropyAnnihilation.shortcut_bohm_sontacchi_iff_collatz_cycle
+#print axioms PostTaoBridge.CycleWordEntropyAnnihilation.shortcut_bohm_sontacchi_iff_collatz_cycle
+
+#check @PostTaoBridge.CycleWordEntropyAnnihilation.suffix_excess_bohm_numerator_upper_bound
+#print axioms PostTaoBridge.CycleWordEntropyAnnihilation.suffix_excess_bohm_numerator_upper_bound
+
+#check @PostTaoBridge.CycleWordEntropyAnnihilation.saddle_point_ballot_exponential_word_saving
+#print axioms PostTaoBridge.CycleWordEntropyAnnihilation.saddle_point_ballot_exponential_word_saving
+
+#check @PostTaoBridge.CycleWordEntropyAnnihilation.everett_coin_flip_stopping_tail_bound
+#print axioms PostTaoBridge.CycleWordEntropyAnnihilation.everett_coin_flip_stopping_tail_bound
+
+#check @PostTaoBridge.CycleWordEntropyAnnihilation.polynomial_cycle_word_entropy_annihilation
+#print axioms PostTaoBridge.CycleWordEntropyAnnihilation.polynomial_cycle_word_entropy_annihilation
+
+#check @PostTaoBridge.CycleWordEntropyAnnihilation.mod_divisor_renyi_collision_ghost_decay
+#print axioms PostTaoBridge.CycleWordEntropyAnnihilation.mod_divisor_renyi_collision_ghost_decay
+
+-- PostTaoBridge.ConditionalCycleFiniteness (Decls 53-58)
+#check @PostTaoBridge.ConditionalCycleFiniteness.sub_fifteenth_power_period_excludes_large_cycles
+#print axioms PostTaoBridge.ConditionalCycleFiniteness.sub_fifteenth_power_period_excludes_large_cycles
+
+#check @PostTaoBridge.ConditionalCycleFiniteness.lagarias_exponential_stopping_tail_implies_cycle_finiteness
+#print axioms PostTaoBridge.ConditionalCycleFiniteness.lagarias_exponential_stopping_tail_implies_cycle_finiteness
+
+#check @PostTaoBridge.ConditionalCycleFiniteness.f1_minus_foil_violates_stopping_tail_hypothesis
+#print axioms PostTaoBridge.ConditionalCycleFiniteness.f1_minus_foil_violates_stopping_tail_hypothesis
+
+#check @PostTaoBridge.ConditionalCycleFiniteness.effective_abc_implies_exponential_radical_of_cycle_denom
+#print axioms PostTaoBridge.ConditionalCycleFiniteness.effective_abc_implies_exponential_radical_of_cycle_denom
+
+#check @PostTaoBridge.ConditionalCycleFiniteness.horner_fibre_entropy_threshold_implies_cycle_finiteness
+#print axioms PostTaoBridge.ConditionalCycleFiniteness.horner_fibre_entropy_threshold_implies_cycle_finiteness
+
+#check @PostTaoBridge.ConditionalCycleFiniteness.conditional_tier3_triad_master_synthesis
+#print axioms PostTaoBridge.ConditionalCycleFiniteness.conditional_tier3_triad_master_synthesis
+
+-- CollatzAnalytic.TwoLogPadeBeukersSharp (Decls 59-62)
+#check @CollatzAnalytic.beukers_rhin_2d_rational_kernel_identity
+#print axioms CollatzAnalytic.beukers_rhin_2d_rational_kernel_identity
+
+#check @CollatzAnalytic.beukers_rhin_2d_kernel_saddle_upper_bound
+#print axioms CollatzAnalytic.beukers_rhin_2d_kernel_saddle_upper_bound
+
+#check @CollatzAnalytic.linear_form_two_log_kappa13_unconditional
+#print axioms CollatzAnalytic.linear_form_two_log_kappa13_unconditional
+
+#check @CollatzAnalytic.collatz_cycle_kappa13_and_parametric_min_cap
+#print axioms CollatzAnalytic.collatz_cycle_kappa13_and_parametric_min_cap
+
+-- PostTaoBridge.SubQuinticNecklaceCollapse (Decls 63-67)
+#check @PostTaoBridge.SubQuinticNecklaceCollapse.terras_parity_vector_bijection_mod_pow2
+#print axioms PostTaoBridge.SubQuinticNecklaceCollapse.terras_parity_vector_bijection_mod_pow2
+
+#check @PostTaoBridge.SubQuinticNecklaceCollapse.block16_non_dropping_word_survival_exponent
+#print axioms PostTaoBridge.SubQuinticNecklaceCollapse.block16_non_dropping_word_survival_exponent
+
+#check @PostTaoBridge.SubQuinticNecklaceCollapse.sub_sextic_necklace_count_under_kappa5
+#print axioms PostTaoBridge.SubQuinticNecklaceCollapse.sub_sextic_necklace_count_under_kappa5
+
+#check @PostTaoBridge.SubQuinticNecklaceCollapse.brox_exponential_denom_implies_finitely_many_nontrivial_cycles
+#print axioms PostTaoBridge.SubQuinticNecklaceCollapse.brox_exponential_denom_implies_finitely_many_nontrivial_cycles
+
+#check @PostTaoBridge.SubQuinticNecklaceCollapse.coupled_biradix_tight_carry_phantom_evader65
+#print axioms PostTaoBridge.SubQuinticNecklaceCollapse.coupled_biradix_tight_carry_phantom_evader65
+
+-- PostTaoBridge.DirichletOrbitMultiPrimeProbe (Decls 68-73)
+#check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.dirichlet_box_forbids_sublinear_two_log_kappa
+#print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.dirichlet_box_forbids_sublinear_two_log_kappa
+
+#check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.orbit_return_divisibility_eliminates_padic_valuation
+#print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.orbit_return_divisibility_eliminates_padic_valuation
+
+#check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.convergent_denom_65_485_prime_obstruction
+#print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.convergent_denom_65_485_prime_obstruction
+
+#check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.multi_prime_crt_sieve_implies_cycle_exclusion
+#print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.multi_prime_crt_sieve_implies_cycle_exclusion
+
+#check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.cramer_record_glide_witness_and_delta_gt_one_barrier
+#print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.cramer_record_glide_witness_and_delta_gt_one_barrier
+
+#check @PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail
+#print axioms PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail

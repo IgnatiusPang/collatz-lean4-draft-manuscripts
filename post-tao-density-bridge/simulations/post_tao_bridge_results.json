@@ -234,7 +234,7 @@
     ]
   },
   "ast_loop_audit": {
-    "files_checked": 2,
+    "files_checked": 4,
     "total_violations": 0
   },
   "status": "PASSED"

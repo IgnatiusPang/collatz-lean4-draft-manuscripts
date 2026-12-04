@@ -203,3 +203,379 @@ PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one : ∀
 'PostTaoBridge.CondEntropyCarryFlattening.odd_run_two_pow_sub_one_v2_eq_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.CycleWordEntropyAnnihilation.shortcut_bohm_sontacchi_iff_collatz_cycle : ∀ (w : List Bool) (x₀ : ℕ),
+  1 ≤ w.length →
+    3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w < 2 ^ w.length →
+      (w = PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary w.length x₀ ∧
+          PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[w.length] x₀ = x₀ ↔
+        2 ^ w.length - 3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w ∣
+            PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w ∧
+          x₀ * (2 ^ w.length - 3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w) =
+            PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w)
+'PostTaoBridge.CycleWordEntropyAnnihilation.shortcut_bohm_sontacchi_iff_collatz_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CycleWordEntropyAnnihilation.suffix_excess_bohm_numerator_upper_bound : ∀ (w : List Bool) (Δ : ℝ),
+  (∀ j < w.length,
+      ↑(PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes (List.drop (j + 1) w)) -
+          Real.log 2 / Real.log 3 * ↑(w.length - 1 - j) ≤
+        Δ) →
+    ↑(PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w) ≤
+      ↑(PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w) * 2 ^ (↑w.length + Real.log 3 / Real.log 2 * Δ)
+'PostTaoBridge.CycleWordEntropyAnnihilation.suffix_excess_bohm_numerator_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CycleWordEntropyAnnihilation.saddle_point_ballot_exponential_word_saving : ∀ (S S₁ S₂ : ℕ),
+  S₁ + S₂ = S →
+    have θ := Real.log 2 / Real.log 3;
+    have α := 205 / 1000;
+    have preSet := {w₁ | ↑{i | w₁ i = true}.card ≤ θ * ↑S₁ - α * ↑S};
+    have sufSet := {w₂ | θ * ↑S₂ + α * ↑S ≤ ↑{i | w₂ i = true}.card};
+    ↑preSet.card * ↑sufSet.card ≤ 2 ^ (399570 / 1000000 * ↑S)
+'PostTaoBridge.CycleWordEntropyAnnihilation.saddle_point_ballot_exponential_word_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CycleWordEntropyAnnihilation.everett_coin_flip_stopping_tail_bound : ∀ (S : ℕ),
+  ↑{w | ↑S * Real.log 2 ≤ ↑{i | w i = true}.card * Real.log 3}.card ≤ 2 ^ (95 / 100 * ↑S)
+'PostTaoBridge.CycleWordEntropyAnnihilation.everett_coin_flip_stopping_tail_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CycleWordEntropyAnnihilation.polynomial_cycle_word_entropy_annihilation : ∀ (S : ℕ),
+  1 ≤ S →
+    have realizedSeeds :=
+      {n ∈ Finset.Icc 1 (5 * 10 ^ 55 * S ^ 15) |
+        ∃ A, PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S};
+    ∃ C_poly,
+      0 < C_poly ∧
+        ↑realizedSeeds.card ≤ C_poly * ↑S ^ (61 / 4) ∧
+          ∀ (w : Fin S → Bool),
+            ↑S * Real.log 2 ≤ ↑{i | w i = true}.card * Real.log 3 → ↑realizedSeeds.card ≤ C_poly * ↑S ^ (61 / 4)
+'PostTaoBridge.CycleWordEntropyAnnihilation.polynomial_cycle_word_entropy_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CycleWordEntropyAnnihilation.mod_divisor_renyi_collision_ghost_decay : ∀ (S m : ℕ)
+  [inst : NeZero (2 ^ S - 3 ^ m)],
+  1 ≤ S →
+    3 ^ m < 2 ^ S →
+      ∀ (p : ZMod (2 ^ S - 3 ^ m) → ℝ),
+        (∀ (x : ZMod (2 ^ S - 3 ^ m)), 0 ≤ p x) →
+          ∑ x, p x = 1 →
+            ∀ {ε : ℝ},
+              0 ≤ ε →
+                PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤ (1 + ε) / ↑(2 ^ S - 3 ^ m) →
+                  Real.log ↑(2 ^ S - 3 ^ m) - Real.log (1 + ε) ≤ PostTaoBridge.CondEntropyCarryFlattening.finEntropy p ∧
+                    p 0 ^ 2 ≤ (1 + ε) * (30 * 10 ^ 55 * ↑S ^ 14) / 2 ^ S
+'PostTaoBridge.CycleWordEntropyAnnihilation.mod_divisor_renyi_collision_ghost_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ConditionalCycleFiniteness.sub_fifteenth_power_period_excludes_large_cycles : ∀ (c β : ℝ),
+  0 < c →
+    15 < β →
+      ∀ (S₁ : ℕ),
+        (∀ (n A S : ℕ),
+            S₁ ≤ S → PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S → c * ↑S ^ β ≤ ↑n) →
+          ∃ S₀, ∀ (n A S : ℕ), S₀ ≤ S → ¬PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S
+'PostTaoBridge.ConditionalCycleFiniteness.sub_fifteenth_power_period_excludes_large_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ConditionalCycleFiniteness.lagarias_exponential_stopping_tail_implies_cycle_finiteness : ∀ (k₁ : ℕ)
+  (δ : ℝ),
+  1 < δ →
+    (∀ k ≥ k₁,
+        ↑{n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card ≤
+          2 ^ ((1 - δ) * ↑k)) →
+      ∃ S_max,
+        ∀ (n S : ℕ),
+          1 ≤ n →
+            1 ≤ S →
+              PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                  PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max
+'PostTaoBridge.ConditionalCycleFiniteness.lagarias_exponential_stopping_tail_implies_cycle_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ConditionalCycleFiniteness.f1_minus_foil_violates_stopping_tail_hypothesis : (PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[3]
+        5 =
+      5 ∧
+    ∀ (t : ℕ), 5 ≤ PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[t] 5) ∧
+  PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[11] 17 = 17 ∧
+    ∀ (t : ℕ), 17 ≤ PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[t] 17
+'PostTaoBridge.ConditionalCycleFiniteness.f1_minus_foil_violates_stopping_tail_hypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ConditionalCycleFiniteness.effective_abc_implies_exponential_radical_of_cycle_denom : ∀ (K_abc ε : ℝ),
+  1 ≤ K_abc →
+    0 < ε →
+      (∀ (a b c : ℕ),
+          1 ≤ a →
+            1 ≤ b →
+              a + b = c →
+                a.Coprime b →
+                  ↑c ≤ K_abc * ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical (a * b * c)) ^ (1 + ε)) →
+        ∀ (S A : ℕ), 1 ≤ S → 1 ≤ A → 3 ^ A < 2 ^ S → (2 ^ S / K_abc) ^ (1 / (1 + ε)) / 6 ≤ ↑(2 ^ S - 3 ^ A)
+'PostTaoBridge.ConditionalCycleFiniteness.effective_abc_implies_exponential_radical_of_cycle_denom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ConditionalCycleFiniteness.horner_fibre_entropy_threshold_implies_cycle_finiteness : ∀ (N k : ℕ)
+  (hk : k ≤ N) (p : ZMod (3 ^ N) → ℝ),
+  (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+    ∑ x, p x = 1 →
+      ∀ {ε₀ : ℝ},
+        0 ≤ ε₀ →
+          PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤ (1 + ε₀) / 3 ^ N →
+            ∀ (k₁ : ℕ) (δ : ℝ),
+              1 < δ →
+                (∀ m ≥ k₁,
+                    ↑{n ∈ Finset.Ico (2 ^ m) (2 ^ (m + 1)) |
+                            ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card ≤
+                      2 ^ ((1 - δ) * ↑m)) →
+                  ↑(N - k) * Real.log 3 - Real.log (1 + ε₀) ≤
+                      PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 N k hk p ∧
+                    (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                        ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                      ∃ S_max,
+                        ∀ (n S : ℕ),
+                          1 ≤ n →
+                            1 ≤ S →
+                              PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                                (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                                  PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max
+'PostTaoBridge.ConditionalCycleFiniteness.horner_fibre_entropy_threshold_implies_cycle_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ConditionalCycleFiniteness.conditional_tier3_triad_master_synthesis : (∀ (k₁ : ℕ) (δ : ℝ),
+    1 < δ →
+      (∀ k ≥ k₁,
+          ↑{n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                  ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card ≤
+            2 ^ ((1 - δ) * ↑k)) →
+        ∃ S_max,
+          ∀ (n S : ℕ),
+            1 ≤ n →
+              1 ≤ S →
+                PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                  (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                    PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max) ∧
+  (∀ (K_abc ε : ℝ),
+      1 ≤ K_abc →
+        0 < ε →
+          (∀ (a b c : ℕ),
+              1 ≤ a →
+                1 ≤ b →
+                  a + b = c →
+                    a.Coprime b →
+                      ↑c ≤ K_abc * ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical (a * b * c)) ^ (1 + ε)) →
+            ∀ (S A : ℕ), 1 ≤ S → 1 ≤ A → 3 ^ A < 2 ^ S → (2 ^ S / K_abc) ^ (1 / (1 + ε)) / 6 ≤ ↑(2 ^ S - 3 ^ A)) ∧
+    (PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[3] 5 = 5 ∧
+        ∀ (t : ℕ), 5 ≤ PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[t] 5) ∧
+      PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[11] 17 = 17 ∧
+        ∀ (t : ℕ), 17 ≤ PostTaoBridge.ConditionalCycleFiniteness.f1MinusShortcut^[t] 17
+'PostTaoBridge.ConditionalCycleFiniteness.conditional_tier3_triad_master_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.beukers_rhin_2d_rational_kernel_identity : ∫ (x : ℝ) (y : ℝ) in 0..1, 1 / (2 + x + y) ^ 2 =
+    2 * Real.log 3 - 3 * Real.log 2 ∧
+  ∀ (n : ℕ) (u : ℝ), ((u - 2) * (3 - u)) ^ n = (u - 2) ^ n * (3 - u) ^ n
+'CollatzAnalytic.beukers_rhin_2d_rational_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.beukers_rhin_2d_kernel_saddle_upper_bound : (∀ (x y : ℝ),
+    0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → 135 * x * (1 - x) * y * (1 - y) ≤ (2 + x + y) ^ 2) ∧
+  ∀ (u : ℝ), 2 ≤ u → u ≤ 3 → 989 * (u - 2) * (3 - u) ≤ 100 * u
+'CollatzAnalytic.beukers_rhin_2d_kernel_saddle_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.linear_form_two_log_kappa13_unconditional : ∃ C₁₃, CollatzAnalytic.HasTwoLogMeasure 13 C₁₃
+'CollatzAnalytic.linear_form_two_log_kappa13_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.collatz_cycle_kappa13_and_parametric_min_cap : (∀ (κ C_κ : ℝ),
+    CollatzAnalytic.HasTwoLogMeasure κ C_κ →
+      ∀ (n A S : ℕ),
+        PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S →
+          3 ^ A < 2 ^ S ∧ ↑n ≤ C_κ / 3 * ↑S ^ (κ + 1)) ∧
+  ∃ C₁₃,
+    0 < C₁₃ ∧
+      ∀ (n A S : ℕ),
+        PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S → 3 ^ A < 2 ^ S ∧ ↑n ≤ C₁₃ / 3 * ↑S ^ 14
+'CollatzAnalytic.collatz_cycle_kappa13_and_parametric_min_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubQuinticNecklaceCollapse.terras_parity_vector_bijection_mod_pow2 : ∀ (S : ℕ),
+  (Finset.image (PostTaoBridge.SubQuinticNecklaceCollapse.terrasVec S) (Finset.range (2 ^ S))).card = 2 ^ S ∧
+    Function.Bijective fun x => PostTaoBridge.SubQuinticNecklaceCollapse.terrasVec S ↑x
+'PostTaoBridge.SubQuinticNecklaceCollapse.terras_parity_vector_bijection_mod_pow2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubQuinticNecklaceCollapse.block16_non_dropping_word_survival_exponent : {b |
+        3 ^ {i | b i = true}.card < 2 ^ 16}.card =
+    58651 ∧
+  58651 < 2 ^ 16 ∧
+    ∀ (B q r M : ℕ) (γ : ℝ),
+      1 ≤ B →
+        r < B →
+          0 ≤ γ →
+            γ ≤ 1 →
+              ↑M ≤ 2 ^ (γ * ↑B) →
+                ∀ (W : Finset (Fin (q * B + r) → Bool)),
+                  ↑W.card ≤ ↑M ^ q * 2 ^ r → ↑W.card ≤ 2 ^ ((1 - γ) * ↑B) * 2 ^ (γ * ↑(q * B + r))
+'PostTaoBridge.SubQuinticNecklaceCollapse.block16_non_dropping_word_survival_exponent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubQuinticNecklaceCollapse.sub_sextic_necklace_count_under_kappa5 : ∀ (C₅ : ℝ),
+  CollatzAnalytic.HasTwoLogMeasure 5 C₅ →
+    ∀ (S : ℕ),
+      1 ≤ S →
+        ∀ (realizedSeeds : Finset ℕ),
+          (∀ n ∈ realizedSeeds, ∃ A, PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n A S) →
+            ∀ (K_s γ : ℝ),
+              0 < K_s →
+                ↑realizedSeeds.card ≤ K_s * 2 ^ (γ * ↑S) →
+                  (∀ n ∈ realizedSeeds, 1 ≤ n ∧ ↑n ≤ C₅ / 3 * ↑S ^ 6) ∧
+                    ↑realizedSeeds.card ≤ min (C₅ / 3 * ↑S ^ 6) (K_s * 2 ^ (γ * ↑S))
+'PostTaoBridge.SubQuinticNecklaceCollapse.sub_sextic_necklace_count_under_kappa5' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubQuinticNecklaceCollapse.brox_exponential_denom_implies_finitely_many_nontrivial_cycles : ∀
+  (c_den η c_ex : ℝ),
+  0 < c_den →
+    η < c_ex →
+      ∀ (S₁ : ℕ),
+        (∀ (w : List Bool),
+            S₁ ≤ w.length →
+              3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w < 2 ^ w.length →
+                (∃ x₀,
+                    1 ≤ x₀ ∧
+                      w = PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary w.length x₀ ∧
+                        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[w.length] x₀ = x₀) →
+                  c_den * 2 ^ ((1 - η) * ↑w.length) ≤
+                    ↑(2 ^ w.length - 3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w)) →
+          (∀ (w : List Bool),
+              S₁ ≤ w.length →
+                3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w < 2 ^ w.length →
+                  (∃ x₀,
+                      1 ≤ x₀ ∧
+                        w = PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary w.length x₀ ∧
+                          PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[w.length] x₀ = x₀) →
+                    ∃ Δ,
+                      Real.log 3 / Real.log 2 * Δ ≤ -c_ex * ↑w.length ∧
+                        ∀ j < w.length,
+                          ↑(PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes (List.drop (j + 1) w)) -
+                              Real.log 2 / Real.log 3 * ↑(w.length - 1 - j) ≤
+                            Δ) →
+            ∃ S₀,
+              ∀ (w : List Bool),
+                S₀ ≤ w.length →
+                  3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w < 2 ^ w.length →
+                    ¬∃ x₀,
+                        1 ≤ x₀ ∧
+                          w = PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary w.length x₀ ∧
+                            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[w.length] x₀ = x₀
+'PostTaoBridge.SubQuinticNecklaceCollapse.brox_exponential_denom_implies_finitely_many_nontrivial_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubQuinticNecklaceCollapse.coupled_biradix_tight_carry_phantom_evader65 : (∀ (t : Fin 41),
+    3 * PostTaoBridge.SubQuinticNecklaceCollapse.x65 t + 1 =
+      2 ^ PostTaoBridge.SubQuinticNecklaceCollapse.ks65.getD (↑t) 0 *
+        PostTaoBridge.SubQuinticNecklaceCollapse.x65 ⟨(↑t + 1) % 41, ⋯⟩) ∧
+  (∀ (t : Fin 41),
+      826 < PostTaoBridge.SubQuinticNecklaceCollapse.x65 t ∧ PostTaoBridge.SubQuinticNecklaceCollapse.x65 t < 1829) ∧
+    (∀ (t : Fin 41) (i : Fin 11),
+        0 ≤ PostTaoBridge.SubQuinticNecklaceCollapse.binDigit65 t i ∧
+          PostTaoBridge.SubQuinticNecklaceCollapse.binDigit65 t i ≤ 1) ∧
+      (∀ (t : Fin 41), PostTaoBridge.SubQuinticNecklaceCollapse.binDigit65 t 0 = 1) ∧
+        (∀ (t : Fin 41),
+            ∑ i, PostTaoBridge.SubQuinticNecklaceCollapse.binDigit65 t i * 2 ^ ↑i =
+              PostTaoBridge.SubQuinticNecklaceCollapse.x65 t) ∧
+          (∀ (t : Fin 41) (j : Fin 7),
+              0 ≤ PostTaoBridge.SubQuinticNecklaceCollapse.ternDigit65 t j ∧
+                PostTaoBridge.SubQuinticNecklaceCollapse.ternDigit65 t j ≤ 2) ∧
+            (∀ (t : Fin 41),
+                PostTaoBridge.SubQuinticNecklaceCollapse.ternDigit65 t 0 = 1 ∨
+                  PostTaoBridge.SubQuinticNecklaceCollapse.ternDigit65 t 0 = 2) ∧
+              (∀ (t : Fin 41),
+                  ∑ j, PostTaoBridge.SubQuinticNecklaceCollapse.ternDigit65 t j * 3 ^ ↑j =
+                    PostTaoBridge.SubQuinticNecklaceCollapse.x65 t) ∧
+                ¬∃ m, PostTaoBridge.SubQuinticNecklaceCollapse.x65 0 = ↑m
+'PostTaoBridge.SubQuinticNecklaceCollapse.coupled_biradix_tight_carry_phantom_evader65' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DirichletOrbitMultiPrimeProbe.dirichlet_box_forbids_sublinear_two_log_kappa : ∀ (κ C_κ : ℝ),
+  0 < κ → κ < 1 → ¬CollatzAnalytic.HasTwoLogMeasure κ C_κ
+'PostTaoBridge.DirichletOrbitMultiPrimeProbe.dirichlet_box_forbids_sublinear_two_log_kappa' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DirichletOrbitMultiPrimeProbe.orbit_return_divisibility_eliminates_padic_valuation : ∀ (S x₀ : ℕ),
+  1 ≤ S →
+    1 ≤ x₀ →
+      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+        3 ^
+              PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) <
+            2 ^ S →
+          2 ^ S -
+                3 ^
+                  PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                    (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) ∣
+              PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) ∧
+            x₀ =
+              PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                  (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) /
+                (2 ^ S -
+                  3 ^
+                    PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                      (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀))
+'PostTaoBridge.DirichletOrbitMultiPrimeProbe.orbit_return_divisibility_eliminates_padic_valuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DirichletOrbitMultiPrimeProbe.convergent_denom_65_485_prime_obstruction : 2 ^ 65 - 3 ^ 41 =
+    19 * 29 * 17021 * 44835377399 ∧
+  Nat.Prime 19 ∧
+    Nat.Prime 29 ∧
+      Nat.Prime 17021 ∧
+        Nat.Prime 44835377399 ∧
+          929 ∣ 2 ^ 485 - 3 ^ 306 ∧
+            Nat.Prime 929 ∧ 1 < (2 ^ 485 - 3 ^ 306) / 929 ∧ ¬Nat.Prime ((2 ^ 485 - 3 ^ 306) / 929)
+'PostTaoBridge.DirichletOrbitMultiPrimeProbe.convergent_denom_65_485_prime_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DirichletOrbitMultiPrimeProbe.multi_prime_crt_sieve_implies_cycle_exclusion : ∀ (P : Finset ℕ),
+  (↑P).Pairwise Nat.Coprime →
+    ∀ X < ∏ p ∈ P, p,
+      (∀ (x₀ x₁ : ℕ), x₀ ∈ Finset.Icc 1 X → x₁ ∈ Finset.Icc 1 X → (∀ p ∈ P, x₀ ≡ x₁ [MOD p]) → x₀ = x₁) ∧
+        ∀ (w : List Bool) (D : ℕ),
+          (∀ p ∈ P, p ∣ D) →
+            ¬∏ p ∈ P, p ∣ PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w →
+              ¬∃ x₀, x₀ * D = PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w
+'PostTaoBridge.DirichletOrbitMultiPrimeProbe.multi_prime_crt_sieve_implies_cycle_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DirichletOrbitMultiPrimeProbe.cramer_record_glide_witness_and_delta_gt_one_barrier : (2 ^ 15 ≤ 35655 ∧
+    35655 < 2 ^ 16 ∧
+      (∀ t ≤ 128, 35655 ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] 35655) ∧
+        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[204] 35655 = 1) ∧
+  ∀ δ ≤ 1, ∀ (k : ℕ), 1 ≤ 2 ^ ((1 - δ) * ↑k)
+'PostTaoBridge.DirichletOrbitMultiPrimeProbe.cramer_record_glide_witness_and_delta_gt_one_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail : ∀ (N k : ℕ)
+  (hk : k ≤ N) (p : ZMod (3 ^ N) → ℝ),
+  (∀ (x : ZMod (3 ^ N)), 0 ≤ p x) →
+    ∑ x, p x = 1 →
+      ∀ (η : ℝ),
+        PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy p ≤ (1 + 3 ^ (-η * ↑N)) / 3 ^ N →
+          ∀ (k₁ : ℕ) (δ : ℝ),
+            1 < δ →
+              (∀ m ≥ k₁,
+                  ↑{n ∈ Finset.Ico (2 ^ m) (2 ^ (m + 1)) |
+                          ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card ≤
+                    2 ^ ((1 - δ) * ↑m)) →
+                ↑(N - k) * Real.log 3 - 3 ^ (-η * ↑N) ≤ PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 N k hk p ∧
+                  (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                      ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                    ∃ S_max,
+                      ∀ (n S : ℕ),
+                        1 ≤ n →
+                          1 ≤ S →
+                            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                              (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                                PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max
+'PostTaoBridge.DirichletOrbitMultiPrimeProbe.power_saving_horner_equidistribution_implies_stopping_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

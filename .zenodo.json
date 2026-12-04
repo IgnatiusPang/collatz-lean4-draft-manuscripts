@@ -1,7 +1,7 @@
 {
   "title": "Universal Z[a,b] Stern-Brocot Cocycles, Balanced Classifications, and the Delta(w) = 2 Transition for Generalised Collatz Cycles: Lean 4 Formalisation and Verification Suite",
   "upload_type": "software",
-  "description": "<p><strong>collatz-lean4-draft-manuscripts</strong> provides standalone, self-contained Lean 4 (<code>v4.36.0</code>) formalisation extracts, exact Python/SymPy/HiGHS verification suites, and an adversarial Rust invariant-discovery laboratory distilled from <code>collatz-lean4-verified</code>. Release <code>v1.1.0</code> spans four audited Lean 4 suites (<code>428</code> total <code>#print axioms</code>-verified declarations, zero <code>sorryAx</code>, zero <code>Lean.ofReduceBool</code>): <code>stern-brocot-delta2-cycles/</code> (41 modules, 183 declarations), <code>post-tao-density-bridge/</code> (14 modules, 46 declarations), <code>krasikov-lagarias-reachability/</code> (8 modules, 58 declarations), and <code>invariant-discovery-lab/</code> (19 Lean 4 files, 141 declarations, paired with <code>rust_sieve v0.4.0</code> anti-treadmill sniper and Tier-3 exact rational Farkas/SOS phantom gate). These results establish partial cycle-exclusion theorems, logarithmic-to-natural density bridges, dual-LP reachability bounds, and formal renormalisation barriers; they do not claim a proof of the full Collatz conjecture.</p><p><strong>AI-Assistance Disclosure:</strong> Developed with AI assistance (Claude Opus 4.6 and Gemini via Antigravity IDE) and machine-checked end-to-end by the Lean <code>v4.36.0</code> kernel. Licensed under Apache-2.0.</p>",
+  "description": "<p><strong>collatz-lean4-draft-manuscripts</strong> provides standalone, self-contained Lean 4 (<code>v4.36.0</code>) formalisation extracts, exact Python/SymPy/HiGHS verification suites, and an adversarial Rust invariant-discovery laboratory distilled from <code>collatz-lean4-verified</code>. Release <code>v1.2.0</code> spans four audited Lean 4 suites (<code>455</code> total <code>#print axioms</code>-verified declarations, zero <code>sorryAx</code>, zero <code>Lean.ofReduceBool</code>): <code>stern-brocot-delta2-cycles/</code> (41 modules, 183 declarations), <code>post-tao-density-bridge/</code> (19 modules, 73 declarations), <code>krasikov-lagarias-reachability/</code> (8 modules, 58 declarations), and <code>invariant-discovery-lab/</code> (19 Lean 4 files, 141 declarations, paired with <code>rust_sieve v0.4.0</code> anti-treadmill sniper and Tier-3 exact rational Farkas/SOS phantom gate). These results establish partial cycle-exclusion theorems, logarithmic-to-natural density bridges, dual-LP reachability bounds, and formal renormalisation barriers; they do not claim a proof of the full Collatz conjecture.</p><p><strong>AI-Assistance Disclosure:</strong> Developed with AI assistance (Claude Opus 4.6 and Gemini via Antigravity IDE) and machine-checked end-to-end by the Lean <code>v4.36.0</code> kernel. Licensed under Apache-2.0.</p>",
   "creators": [
     {
       "name": "Pang, Ignatius",
@@ -23,7 +23,7 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.24649154",
