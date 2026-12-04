@@ -1,0 +1,75 @@
+{
+  "scanner": "P1_scan_frey_mahler_multiroot_gram",
+  "ast_loop_violations": 0,
+  "multiroot_gram_benchmarks": [
+    {
+      "S": 8,
+      "m": 5,
+      "min_root_abs": 0.58079,
+      "max_root_abs": 1.977818,
+      "deg_cap": 6,
+      "overdet_ratio": 1.143,
+      "vander_cond": 361.5604,
+      "low_deg_q_rel_residual": 0.000462
+    },
+    {
+      "S": 16,
+      "m": 10,
+      "min_root_abs": 0.58079,
+      "max_root_abs": 1.977818,
+      "deg_cap": 8,
+      "overdet_ratio": 1.778,
+      "vander_cond": 252.8787,
+      "low_deg_q_rel_residual": 0.030893
+    },
+    {
+      "S": 27,
+      "m": 17,
+      "min_root_abs": 0.580787,
+      "max_root_abs": 1.995084,
+      "deg_cap": 9,
+      "overdet_ratio": 2.7,
+      "vander_cond": 552.1274,
+      "low_deg_q_rel_residual": 0.436106
+    },
+    {
+      "S": 41,
+      "m": 26,
+      "min_root_abs": 0.578858,
+      "max_root_abs": 2.012291,
+      "deg_cap": 10,
+      "overdet_ratio": 3.727,
+      "vander_cond": 1392.5125,
+      "low_deg_q_rel_residual": 0.639808
+    },
+    {
+      "S": 65,
+      "m": 41,
+      "min_root_abs": 0.411944,
+      "max_root_abs": 1.999391,
+      "deg_cap": 12,
+      "overdet_ratio": 5.0,
+      "vander_cond": 4278.1411,
+      "low_deg_q_rel_residual": 0.748129
+    }
+  ],
+  "integer_hankel_controls": {
+    "x0=1": {
+      "bit_len": 1,
+      "det": 1
+    },
+    "x0=27": {
+      "bit_len": 5,
+      "det": 1
+    },
+    "x0=31": {
+      "bit_len": 5,
+      "det": 1
+    },
+    "x0=35655": {
+      "bit_len": 16,
+      "det": 1
+    }
+  },
+  "status": "PASSED"
+}

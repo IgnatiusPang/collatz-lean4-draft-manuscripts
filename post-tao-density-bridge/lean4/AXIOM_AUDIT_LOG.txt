@@ -1312,3 +1312,383 @@ PostTaoBridge.ThreeAdicClimbingCantorPinch.campaign4_five_phase_tier3_master_syn
 'PostTaoBridge.ThreeAdicClimbingCantorPinch.campaign4_five_phase_tier3_master_synthesis' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.PostExhaustionCarryTransferMixing.joint_biradix_carry_state_transition_identity : ∀ (B N x : ℕ),
+  1 < x →
+    x % 2 = 1 →
+      have v := PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + 1);
+      have x' := PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep x;
+      (1 ≤ v ∧ x' % 2 = 1 ∧ 1 ≤ x' ∧ 2 ^ v * x' = 3 * x + 1) ∧
+        (v ≤ B →
+            (v < B → PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * (x % 2 ^ B) + 1) = v) ∧
+              x' =
+                  PostTaoBridge.PostExhaustionCarryTransferMixing.biradixActiveStepLowBits B x +
+                      3 * 2 ^ (B - v) * PostTaoBridge.PostExhaustionCarryTransferMixing.biradixCarryRegenBits B x +
+                    2 ^ B * (3 * (x / 2 ^ (B + v))) ∧
+                ↑x' =
+                  ↑(PostTaoBridge.PostExhaustionCarryTransferMixing.biradixActiveStepLowBits B x) +
+                    3 * 2 ^ (B - v) * ↑(PostTaoBridge.PostExhaustionCarryTransferMixing.biradixCarryRegenBits B x)) ∧
+          ↑x' = (2 ^ v)⁻¹ * (3 * ↑x + 1) ∧
+            ∀ (t : ℕ),
+              N ≤ t →
+                have ks := PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x;
+                have K := ks.sum;
+                have x_t := PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x;
+                2 ^ K * x_t = 3 ^ t * x + PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks ∧
+                  ↑x_t = (2 ^ K)⁻¹ * ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks) ∧
+                    (K ≤ B →
+                      2 ^ K ∣ 3 ^ t * (x % 2 ^ B) + PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks ∧
+                        ↑x_t =
+                          ↑((3 ^ t * (x % 2 ^ B) + PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks) /
+                                2 ^ K) +
+                            3 ^ t * 2 ^ (B - K) * ↑(x / 2 ^ B % 2 ^ K))
+'PostTaoBridge.PostExhaustionCarryTransferMixing.joint_biradix_carry_state_transition_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PostExhaustionCarryTransferMixing.post_exhaustion_active_l2_variance_decomposition : (∀ (N : ℕ)
+    (p : ZMod (3 ^ N) → ℝ),
+    ∑ x, p x = 1 →
+      PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p =
+        1 / 3 ^ N *
+          ∑ ξ ∈ Finset.univ.erase 0,
+            ‖PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N p ξ -
+                  PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                    (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) ξ‖ ^
+              2) ∧
+  (∀ (t N : ℕ),
+      1 ≤ N →
+        N ≤ t →
+          ∀ (Ω : Finset ℕ),
+            (∀ x ∈ Ω, 1 ≤ x ∧ x % 2 = 1) →
+              ∀ (w : ℕ → ℝ),
+                (∀ x ∈ Ω, 0 ≤ w x) →
+                  ∑ x ∈ Ω, w x = 1 →
+                    (∀ (ξ : ZMod (3 ^ N)),
+                        PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                            (PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w) ξ =
+                          ∑ x ∈ Ω,
+                            ↑(w x) *
+                              PostTaoBridge.TaoSyracuseRenewalCore.zmodChar3 N ξ
+                                (PostTaoBridge.ThreeAdicClimbingCantorPinch.cantorTupleState N
+                                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x))) ∧
+                      (PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                            (PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w) ≤
+                          2 *
+                              PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                                (PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t) +
+                            2 *
+                              PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N fun y =>
+                                PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w y -
+                                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t y) ∧
+                        ((∀ x ∈ Ω, 1 < PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x) →
+                            PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w =
+                                PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t ∧
+                              PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                                  (PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w) =
+                                PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t)) ∧
+                          ∑ y,
+                              |PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w y -
+                                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t y| ≤
+                            2 *
+                              ∑ x ∈ Ω,
+                                if PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x = 1 then w x else 0) ∧
+    (∀ (H : PostTaoBridge.ThreeAdicClimbingCantorPinch.Campaign4ThreeGateSoundnessHyp),
+        (∀ (N_star x_min x_max : ℕ),
+            max 1 H.cantorMinFloor_N0 ≤ N_star →
+              x_min % 2 = 1 →
+                1 ≤ x_min →
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[N_star] x_min = x_max →
+                    x_min *
+                          ∏ r ∈ Finset.range N_star,
+                            (3 * PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min + 1) <
+                        3 ^ N_star * x_max *
+                          ∏ r ∈ Finset.range N_star,
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min →
+                      x_max < 3 ^ N_star →
+                        ↑x_max ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N_star ∧
+                          ¬↑x_max < H.cantorMinFloor_c * 3 ^ (H.cantorMinFloor_delta * ↑N_star)) ∧
+          ∀ (N_star x_min x_max : ℕ),
+            max 1 H.cantorMinFloor_N0 ≤ N_star →
+              x_min % 2 = 1 →
+                1 ≤ x_min →
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[N_star] x_min = x_max →
+                    (∀ r < N_star, x_min ≤ PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min) →
+                      (3 * x_min + 1) ^ N_star * x_min < x_max * (3 * x_min) ^ N_star →
+                        x_max < 3 ^ N_star →
+                          ↑x_max ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N_star ∧
+                            ¬↑x_max < H.cantorMinFloor_c * 3 ^ (H.cantorMinFloor_delta * ↑N_star)) ∧
+      have y := fun r => PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] 31;
+      y 5 < y 4 ∧
+        Set.InjOn y ↑(Finset.range 10) ∧
+          31 * ∏ r ∈ Finset.range 10, (3 * y r + 1) < 3 ^ 10 * 233 * ∏ r ∈ Finset.range 10, y r ∧
+            233 ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet 10
+'PostTaoBridge.PostExhaustionCarryTransferMixing.post_exhaustion_active_l2_variance_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PostExhaustionCarryTransferMixing.carry_regeneration_bilinear_fourier_contractivity_step : ∀ (N : ℕ)
+  (ρ_N : ℝ),
+  0 ≤ ρ_N →
+    ρ_N < 1 →
+      ∀ (K : (ZMod (3 ^ N) → ℝ) →ₗ[ℝ] ZMod (3 ^ N) → ℝ),
+        K (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) =
+            PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N →
+          (∀ (f : ZMod (3 ^ N) → ℝ),
+              PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N f →
+                PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N (K f) ∧
+                  PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N (K f) ≤
+                    ρ_N ^ 2 * PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N f) →
+            ∀ (p : ZMod (3 ^ N) → ℝ),
+              ∑ x, p x = 1 →
+                (∀ (r : ℕ),
+                    have diff := fun x =>
+                      (⇑K)^[r] p x - PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N x;
+                    PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N diff ∧
+                      PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N ((⇑K)^[r] p) ≤
+                          ρ_N ^ (2 * r) * PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p ∧
+                        √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N ((⇑K)^[r] p)) ≤
+                            ρ_N ^ r * √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p) ∧
+                          1 / 3 ^ N *
+                                ∑ ξ ∈ Finset.univ.erase 0,
+                                  ‖PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N ((⇑K)^[r] p) ξ -
+                                        PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                                          (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) ξ‖ ^
+                                    2 ≤
+                              ρ_N ^ (2 * r) * PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p ∧
+                            ∑ x, |diff x| ≤
+                                √(3 ^ N) * ρ_N ^ r *
+                                  √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p) ∧
+                              ∀ (g : ZMod (3 ^ N) → ℝ),
+                                PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N g →
+                                  PostTaoBridge.PostExhaustionCarryTransferMixing.inner3 N g diff =
+                                      1 / 3 ^ N *
+                                        ∑ ξ ∈ Finset.univ.erase 0,
+                                          ((starRingEnd ℂ) (PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N g ξ) *
+                                              (PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N ((⇑K)^[r] p) ξ -
+                                                PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                                                  (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N)
+                                                  ξ)).re ∧
+                                    |PostTaoBridge.PostExhaustionCarryTransferMixing.inner3 N g diff| ≤
+                                      ρ_N ^ r * √(PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N g) *
+                                        √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p)) ∧
+                  Filter.Tendsto (fun r => ρ_N ^ r * √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N p))
+                    Filter.atTop (nhds 0)
+'PostTaoBridge.PostExhaustionCarryTransferMixing.carry_regeneration_bilinear_fourier_contractivity_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PostExhaustionCarryTransferMixing.rungs_5b1_spectral_gap_implies_unconditional_nat_density_one : ∀ (N : ℕ)
+  (ρ_N : ℝ),
+  0 ≤ ρ_N →
+    ρ_N < 1 →
+      ∀ (K : (ZMod (3 ^ N) → ℝ) →ₗ[ℝ] ZMod (3 ^ N) → ℝ),
+        K (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) =
+            PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N →
+          (∀ (f : ZMod (3 ^ N) → ℝ),
+              PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N f →
+                PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N (K f) ∧
+                  PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N (K f) ≤
+                    ρ_N ^ 2 * PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N f) →
+            ∀ (P : ℕ → Prop) (p₀ : ℕ → ZMod (3 ^ N) → ℝ) (B₀ : ℝ),
+              0 ≤ B₀ →
+                (∀ (k : ℕ), ∑ x, p₀ k x = 1) →
+                  (∀ (k : ℕ), PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N (p₀ k) ≤ B₀) →
+                    ∀ (r : ℕ → ℕ) (c : ℝ),
+                      0 < c →
+                        ∀ (k₁ : ℕ),
+                          (∀ k ≥ k₁, c * ↑k ≤ ↑(r k)) →
+                            ∀ (C₁ C₂ δ₀ : ℝ),
+                              0 ≤ C₁ →
+                                0 ≤ C₂ →
+                                  0 < δ₀ →
+                                    (∀ k ≥ k₁,
+                                        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n} k ≤
+                                          C₁ *
+                                              √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                                                  ((⇑K)^[r k] (p₀ k))) +
+                                            C₂ * 2 ^ (-δ₀ * ↑k)) →
+                                      (∃ C δ,
+                                          0 < C ∧
+                                            0 < δ ∧
+                                              ∃ k₂ ≥ k₁,
+                                                ∀ k ≥ k₂,
+                                                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n}
+                                                      k ≤
+                                                    C * 2 ^ (-δ * ↑k)) ∧
+                                        (PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay {n | ¬P n} ∧
+                                            PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne P) ∧
+                                          ∀ (k : ℕ),
+                                            PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy
+                                                ((⇑K)^[r k] (p₀ k)) ≤
+                                              2 *
+                                                  PostTaoBridge.CondEntropyCarryFlattening.collisionEnergy
+                                                    (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) +
+                                                2 * ρ_N ^ (2 * r k) * B₀
+'PostTaoBridge.PostExhaustionCarryTransferMixing.rungs_5b1_spectral_gap_implies_unconditional_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PostExhaustionCarryTransferMixing.cramer_carry_large_deviation_shell_exclusion_floor : (2 ^ 4 ≤ 31 ∧
+    31 < 2 ^ 5 ∧
+      31 % 2 = 1 ∧
+        PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[10] 31 = 233 ∧
+          233 ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet 10 ∧
+            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[67] 31 = 1) ∧
+  ((2 ^ 15 ≤ 35655 ∧
+        35655 < 2 ^ 16 ∧
+          (∀ t ≤ 128, 35655 ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] 35655) ∧
+            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[204] 35655 = 1) ∧
+      ∀ δ ≤ 1, ∀ (k : ℕ), 1 ≤ 2 ^ ((1 - δ) * ↑k)) ∧
+    (∀ (E : Set ℕ) (k : ℕ),
+        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E k < 2 ^ (-↑k) →
+          (PostTaoBridge.DyadicShellNaturalDensity.dyadicShell E k).card = 0) ∧
+      (∀ (E : Set ℕ) (C δ : ℝ) (k₁ : ℕ),
+          0 < C →
+            1 < δ →
+              (∀ k ≥ k₁, PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E k ≤ C * 2 ^ (-δ * ↑k)) →
+                ∃ k₀ ≥ k₁,
+                  ∀ k ≥ k₀,
+                    PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E k < 2 ^ (-↑k) ∧
+                      (PostTaoBridge.DyadicShellNaturalDensity.dyadicShell E k).card = 0) ∧
+        ∀ (C δ : ℝ) (k₁ : ℕ),
+          0 < C →
+            1 < δ →
+              (∀ k ≥ k₁,
+                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                      {n | ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} k ≤
+                    C * 2 ^ (-δ * ↑k)) →
+                (∃ k₀ ≥ k₁,
+                    ∀ k ≥ k₀,
+                      {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                            ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card =
+                        0) ∧
+                  (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                      ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                    ∃ S_max,
+                      ∀ (n S : ℕ),
+                        1 ≤ n →
+                          1 ≤ S →
+                            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                              (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                                PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max
+'PostTaoBridge.PostExhaustionCarryTransferMixing.cramer_carry_large_deviation_shell_exclusion_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis : (∀ (B N x : ℕ),
+    1 < x →
+      x % 2 = 1 →
+        PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + 1) ≤ B →
+          ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep x) =
+              ↑(PostTaoBridge.PostExhaustionCarryTransferMixing.biradixActiveStepLowBits B x) +
+                3 * 2 ^ (B - PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + 1)) *
+                  ↑(PostTaoBridge.PostExhaustionCarryTransferMixing.biradixCarryRegenBits B x) ∧
+            ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep x) =
+              (2 ^ PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + 1))⁻¹ * (3 * ↑x + 1)) ∧
+  (∀ (t N : ℕ),
+      1 ≤ N →
+        N ≤ t →
+          ∀ (Ω : Finset ℕ),
+            (∀ x ∈ Ω, 1 ≤ x ∧ x % 2 = 1) →
+              ∀ (w : ℕ → ℝ),
+                (∀ x ∈ Ω, 0 ≤ w x) →
+                  ∑ x ∈ Ω, w x = 1 →
+                    (∀ x ∈ Ω, 1 < PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x) →
+                      PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w =
+                          PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t ∧
+                        PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                            (PostTaoBridge.PostExhaustionCarryTransferMixing.detSyrDist t N Ω w) =
+                          PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                            (PostTaoBridge.TwoThreeAdicResonanceDecoupling.stoppedCoupledDist N Ω w t)) ∧
+    (∀ (N : ℕ) (ρ_N : ℝ),
+        0 ≤ ρ_N →
+          ρ_N < 1 →
+            ∀ (K : (ZMod (3 ^ N) → ℝ) →ₗ[ℝ] ZMod (3 ^ N) → ℝ),
+              K (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N) =
+                  PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure N →
+                (∀ (f : ZMod (3 ^ N) → ℝ),
+                    PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N f →
+                      PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N (K f) ∧
+                        PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N (K f) ≤
+                          ρ_N ^ 2 * PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N f) →
+                  ∀ (P : ℕ → Prop) (p₀ : ℕ → ZMod (3 ^ N) → ℝ) (B₀ : ℝ),
+                    0 ≤ B₀ →
+                      (∀ (k : ℕ), ∑ x, p₀ k x = 1) →
+                        (∀ (k : ℕ), PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N (p₀ k) ≤ B₀) →
+                          ∀ (r : ℕ → ℕ) (c : ℝ),
+                            0 < c →
+                              ∀ (k₁ : ℕ),
+                                (∀ k ≥ k₁, c * ↑k ≤ ↑(r k)) →
+                                  ∀ (C₁ C₂ δ₀ : ℝ),
+                                    0 ≤ C₁ →
+                                      0 ≤ C₂ →
+                                        0 < δ₀ →
+                                          (∀ k ≥ k₁,
+                                              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n} k ≤
+                                                C₁ *
+                                                    √(PostTaoBridge.TaoSyracuseRenewalCore.resonanceDiscrepancyL2 N
+                                                        ((⇑K)^[r k] (p₀ k))) +
+                                                  C₂ * 2 ^ (-δ₀ * ↑k)) →
+                                            PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay {n | ¬P n} ∧
+                                              PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne P) ∧
+      (∀ (C δ : ℝ) (k₁ : ℕ),
+          0 < C →
+            1 < δ →
+              (∀ k ≥ k₁,
+                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                      {n | ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} k ≤
+                    C * 2 ^ (-δ * ↑k)) →
+                (∃ k₀ ≥ k₁,
+                    ∀ k ≥ k₀,
+                      PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                            {n | ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} k <
+                          2 ^ (-↑k) ∧
+                        {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                              ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n}.card =
+                          0) ∧
+                  (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                      ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                    ∃ S_max,
+                      ∀ (n S : ℕ),
+                        1 ≤ n →
+                          1 ≤ S →
+                            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                              (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                                PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max) ∧
+        ∀ (H : PostTaoBridge.ThreeAdicClimbingCantorPinch.Campaign4ThreeGateSoundnessHyp),
+          (∃ N_max S_max,
+              ∀ (x₀ S : ℕ),
+                2 ^ 71 ≤ x₀ →
+                  1 ≤ S →
+                    PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+                      1 ≤
+                          PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                            (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) →
+                        3 ^
+                              PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                (PostTaoBridge.CycleWordEntropyAnnihilation.shortcutItinerary S x₀) <
+                            2 ^ S →
+                          (∀ (t : ℕ), x₀ ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x₀) →
+                            x₀ ≤ N_max ∧ S ≤ S_max ∧ ↑x₀ ≤ H.C₅ / 3 * ↑S ^ 6) ∧
+            ((PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                  ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+                ∃ S_max,
+                  ∀ (n S : ℕ),
+                    1 ≤ n →
+                      1 ≤ S →
+                        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] n = n →
+                          (∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) →
+                            PostTaoBridge.ConditionalCycleFiniteness.minimalShortcutPeriod n ≤ S_max) ∧
+              ∀ (N_star x_min x_max : ℕ),
+                max 1 H.cantorMinFloor_N0 ≤ N_star →
+                  x_min % 2 = 1 →
+                    1 ≤ x_min →
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[N_star] x_min = x_max →
+                        x_min *
+                              ∏ r ∈ Finset.range N_star,
+                                (3 * PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min + 1) <
+                            3 ^ N_star * x_max *
+                              ∏ r ∈ Finset.range N_star,
+                                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[r] x_min →
+                          x_max < 3 ^ N_star →
+                            ↑x_max ∈ PostTaoBridge.ThreeAdicClimbingCantorPinch.strictClimbingCantorSet N_star ∧
+                              ¬↑x_max < H.cantorMinFloor_c * 3 ^ (H.cantorMinFloor_delta * ↑N_star)
+'PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

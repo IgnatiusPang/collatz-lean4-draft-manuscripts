@@ -1,0 +1,24 @@
+{
+  "suite": "campaign5-preflight-seven-scanner-gate",
+  "python_scripts_ast_verified": 5,
+  "ast_loop_violations": 0,
+  "python_p1_ev65_rel_resid": 0.748129,
+  "python_p2_min_spectral_gap": 0.992876,
+  "python_p3_max_t_over_log2_x0": 12.4083,
+  "python_p4_stage0a_passed": true,
+  "python_p4_top_config": {
+    "A": 20,
+    "alpha": 0.3,
+    "B": 6,
+    "N": 3,
+    "spectral_gap": 0.997897,
+    "p1_ev65_resid": 0.748129,
+    "p3_max_t_ratio": 12.4083,
+    "composite_margin": 1.156043
+  },
+  "rust_r1_loaded_and_passed": true,
+  "rust_r2_closed_loop_survivors": 0,
+  "rust_r3_total_words_probed": 10500,
+  "rust_r3_integer_hits": 0,
+  "status": "PASSED"
+}

@@ -9,17 +9,21 @@
 //! - `verify-sos-dual <cert.json>`: validates an exact rational Farkas/`LDL^T` SOS certificate.
 //! - `scaling-audit <spec.json>`: sweeps `degree_schedule` to detect `AsymptoticDegreeLeak`.
 //! - `export-lean-cert <cert.json>`: exports a verified rational dual certificate as Lean 4 syntax.
+//! - `frey-biradix-cg [<spec.json> | --battery] [--record]`: Campaign 5 Scanner `R1` RLT + Stokes engine.
+//! - `cantor-intersection-sieve [--max-n <N>]`: Campaign 5 Scanner `R2` `3`-adic Cantor pinch.
+//! - `scrambled-word-sniper [<batch.json>] [--record]`: Campaign 5 Scanner `R3` `r(w) = Theta(S)` sniper.
 
 use collatz_invariant_sieve::SieveError;
+use collatz_invariant_sieve::cantor_sieve::run_cantor_intersection_sieve;
 use collatz_invariant_sieve::ledger::{
     check_and_record_candidates, parse_candidate_specs_json, query_failure_profile,
 };
 use collatz_invariant_sieve::phantom_gate::{
     PhantomGateSpec, evaluate_phantom_gate, record_phantom_refutation_to_ledger,
-    run_scaling_audit,
+    run_frey_biradix_cg_battery, run_scaling_audit,
 };
 use collatz_invariant_sieve::registry::run_mass_sieve;
-use collatz_invariant_sieve::sniper::run_sniper_campaign;
+use collatz_invariant_sieve::sniper::{run_scrambled_word_sniper, run_sniper_campaign};
 use collatz_invariant_sieve::sos_dual::{
     SosDualCertificate, export_lean_certificate, verify_sos_dual_certificate,
 };
@@ -152,9 +156,65 @@ fn main() -> Result<(), SieveError> {
             println!("{lean_src}");
             Ok(())
         }
+        "frey-biradix-cg" => {
+            let record_failures = args.iter().any(|a| a == "--record");
+            let use_battery = args.iter().any(|a| a == "--battery")
+                || args.get(1).is_none_or(|a| a.starts_with("--"));
+            if use_battery {
+                let summary = run_frey_biradix_cg_battery(&output_dir)?;
+                println!("{}", serde_json::to_string_pretty(&summary)?);
+            } else {
+                let spec_path = &args[1];
+                let raw = fs::read_to_string(spec_path)?;
+                let mut spec: PhantomGateSpec = serde_json::from_str(&raw)?;
+                spec.rlt_mccormick_stokes = true;
+                let report = run_scaling_audit(&spec)?;
+                if record_failures && report.verdict != collatz_invariant_sieve::phantom_gate::ScalingVerdict::UniformUnsat {
+                    let first_res = evaluate_phantom_gate(&spec)?;
+                    let _ = record_phantom_refutation_to_ledger(&spec, &first_res, &output_dir, &agent_md_path)?;
+                }
+                println!("{}", serde_json::to_string_pretty(&report)?);
+            }
+            Ok(())
+        }
+        "cantor-intersection-sieve" => {
+            let max_n = args
+                .windows(2)
+                .find_map(|w| if w[0] == "--max-n" { w[1].parse::<usize>().ok() } else { None })
+                .unwrap_or(19);
+            let summary = run_cantor_intersection_sieve(max_n, &output_dir)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+            Ok(())
+        }
+        "scrambled-word-sniper" => {
+            let record_failures = args.iter().any(|a| a == "--record");
+            let spec_opt = args.get(1).filter(|a| !a.starts_with("--"));
+            let summary = run_scrambled_word_sniper(&output_dir)?;
+            if let Some(spec_path) = spec_opt {
+                let raw = fs::read_to_string(spec_path)?;
+                let specs = parse_candidate_specs_json(&raw)?;
+                let report = check_and_record_candidates(
+                    &specs,
+                    record_failures,
+                    &prior_path,
+                    &output_dir,
+                    &agent_md_path,
+                )?;
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&json!({
+                        "scrambled_sniper": summary,
+                        "candidate_audit": report,
+                    }))?
+                );
+            } else {
+                println!("{}", serde_json::to_string_pretty(&summary)?);
+            }
+            Ok(())
+        }
         "-h" | "--help" | "help" => {
             println!(
-                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json>]"
+                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json> | frey-biradix-cg [<spec.json> | --battery] | cantor-intersection-sieve [--max-n <N>] | scrambled-word-sniper [<spec.json>] [--record]]"
             );
             Ok(())
         }

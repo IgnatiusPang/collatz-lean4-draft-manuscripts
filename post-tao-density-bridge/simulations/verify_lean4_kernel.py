@@ -1,10 +1,10 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 24 `.lean` targets (23 library modules +
+1. Checks exact disk parity across all 25 `.lean` targets (24 library modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
-2. Asserts that all 103 principal declarations are kernel-verified and depend strictly on
+2. Asserts that all 109 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`; zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -41,6 +41,7 @@ PAPER_TARGETS = (
     "PostTaoBridge/TwoThreeAdicResonanceDecoupling.lean",
     "PostTaoBridge/SmoothBiRadixCrtTailPinch.lean",
     "PostTaoBridge/ThreeAdicClimbingCantorPinch.lean",
+    "PostTaoBridge/PostExhaustionCarryTransferMixing.lean",
     "KernelVerification.lean",
 )
 
@@ -99,7 +100,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 103) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 109) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -130,7 +131,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 23 Lean library targets and KernelVerification.lean from source",
+        help="Recompile all 24 Lean library targets and KernelVerification.lean from source",
     )
     args = parser.parse_args()
 
@@ -142,7 +143,7 @@ def main() -> None:
         log_path.write_text(log_txt, encoding="utf-8")
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=103)
+    audit_axiom_log(log_txt, expected_count=109)
 
 
 if __name__ == "__main__":

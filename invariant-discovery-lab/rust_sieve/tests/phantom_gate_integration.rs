@@ -28,8 +28,45 @@ fn base_spec(name: &str, word: Vec<usize>, schedule: Vec<usize>) -> PhantomGateS
         radix_3_binary_trit_gluing: false,
         hankel_psd: false,
         truncate_at_degree: false,
+        shift_d: 1,
+        rlt_mccormick_stokes: false,
         sdp_dual_proposal: None,
     }
+}
+
+#[test]
+fn test_r1_r2_r3_campaign5_scanners() -> Result<(), SieveError> {
+    use collatz_invariant_sieve::cantor_sieve::{
+        backward_cantor_reachable, exact_forward_cantor_card, strict_max_halving_budget,
+    };
+    use collatz_invariant_sieve::phantom_gate::wevader65_syracuse_word;
+    use collatz_invariant_sieve::sniper::run_scrambled_word_sniper;
+
+    // R1: Sherali-Adams Level-1 RLT uniformly rejects wEvader65 across D = 8, 11, 16 while accepting x0 = 27
+    let mut rlt_ev65 = base_spec("wEvader65_it", wevader65_syracuse_word(), vec![8, 11, 16]);
+    rlt_ev65.rlt_mccormick_stokes = true;
+    let rep_ev = run_scaling_audit(&rlt_ev65)?;
+    assert_eq!(rep_ev.verdict, ScalingVerdict::UniformUnsat);
+
+    let mut rlt_27 = base_spec("open27_it", vec![1], vec![8, 11]);
+    rlt_27.open_orbit_x0 = Some(27);
+    rlt_27.rlt_mccormick_stokes = true;
+    let rep_27 = run_scaling_audit(&rlt_27)?;
+    assert_eq!(rep_27.verdict, ScalingVerdict::UniformPhantomFeasible);
+
+    // R2: Cantor backward tree agrees with expected box emptiness at N = 14 and [167, 175, 233] at N = 15
+    assert!(!backward_cantor_reachable(14, 81, strict_max_halving_budget(14)));
+    assert!(backward_cantor_reachable(15, 167, strict_max_halving_budget(15)));
+    assert_eq!(exact_forward_cantor_card(10), 1915);
+
+    // R3: Scrambled word sniper checks 10,500 high-LZ words with zero integer cycle hits
+    let tmp_dir = std::env::temp_dir().join("collatz_r3_it_test");
+    let _ = fs::remove_dir_all(&tmp_dir);
+    let r3 = run_scrambled_word_sniper(&tmp_dir)?;
+    assert!(r3.total_words_probed >= 10_500);
+    assert_eq!(r3.total_integer_hits, 0);
+    let _ = fs::remove_dir_all(&tmp_dir);
+    Ok(())
 }
 
 #[test]

@@ -57,7 +57,13 @@ pub fn exact_dot(lhs: &[ExactRat], rhs: &[ExactRat]) -> Result<ExactRat, SieveEr
     Ok(lhs
         .iter()
         .zip(rhs.iter())
-        .fold(ExactRat::from_int(0), |acc, (a, b)| acc.add(&a.mul(b))))
+        .fold(ExactRat::from_int(0), |acc, (a, b)| {
+            if a.is_zero() || b.is_zero() {
+                acc
+            } else {
+                acc.add(&a.mul(b))
+            }
+        }))
 }
 
 /// Validates an exact rational [`FarkasDualCertificate`].
@@ -112,7 +118,11 @@ pub fn verify_farkas_certificate(cert: &FarkasDualCertificate) -> Result<(), Sie
             .iter()
             .zip(cert.y.iter())
             .fold(ExactRat::from_int(0), |acc, (row, y_i)| {
-                acc.add(&row[j].mul(y_i))
+                if row[j].is_zero() || y_i.is_zero() {
+                    acc
+                } else {
+                    acc.add(&row[j].mul(y_i))
+                }
             });
         let balance = col_dot.add(&cert.u_upper[j]).sub(&cert.u_lower[j]);
         if !balance.is_zero() {

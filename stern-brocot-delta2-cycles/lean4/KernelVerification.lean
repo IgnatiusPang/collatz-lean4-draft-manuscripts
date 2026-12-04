@@ -10,6 +10,7 @@ import CollatzAnalytic.BidirectionalSubwordCollisionVise
 import CollatzAnalytic.CircularTwoBalancedStructure
 import CollatzAnalytic.DeltaTwoPhaseTransition
 import CollatzAnalytic.DiophantineCycleBounds
+import CollatzAnalytic.ExcursionSpreadReturnPinch
 import CollatzAnalytic.LowSelfShiftSwapExclusion
 import CollatzAnalytic.LorenzBraidKnotRigidity
 import CollatzAnalytic.MultiBlockSynchronousClosure
@@ -36,7 +37,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 201
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 207
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -711,3 +712,22 @@ principal Lean 4 declarations across this formalisation workspace.
 
 #check @CollatzAnalytic.BidirectionalSubwordCollisionVise.witt_frobenius_mod_two_pow_terras_equivalence_barrier
 #print axioms CollatzAnalytic.BidirectionalSubwordCollisionVise.witt_frobenius_mod_two_pow_terras_equivalence_barrier
+
+-- CollatzAnalytic/ExcursionSpreadReturnPinch.lean (Campaign 5 Track 5C)
+#check @CollatzAnalytic.ExcursionSpreadReturnPinch.cycle_two_regime_poly_vs_large_excursion_dichotomy
+#print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.cycle_two_regime_poly_vs_large_excursion_dichotomy
+
+#check @CollatzAnalytic.ExcursionSpreadReturnPinch.scale_inverted_exponential_return_glide_duration
+#print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.scale_inverted_exponential_return_glide_duration
+
+#check @CollatzAnalytic.ExcursionSpreadReturnPinch.large_excursion_lorenz_overdefect_logarithmic_floor
+#print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.large_excursion_lorenz_overdefect_logarithmic_floor
+
+#check @CollatzAnalytic.ExcursionSpreadReturnPinch.peak_descent_forced_excess_halving_ratio
+#print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.peak_descent_forced_excess_halving_ratio
+
+#check @CollatzAnalytic.ExcursionSpreadReturnPinch.p_adic_prime_divisibility_vs_excursion_peak_floor
+#print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.p_adic_prime_divisibility_vs_excursion_peak_floor
+
+#check @CollatzAnalytic.ExcursionSpreadReturnPinch.track5c_excursion_return_pinch_synthesis
+#print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.track5c_excursion_return_pinch_synthesis

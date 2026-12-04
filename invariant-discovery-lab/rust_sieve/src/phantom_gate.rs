@@ -30,6 +30,10 @@ fn default_true() -> bool {
     true
 }
 
+fn default_shift_one() -> i64 {
+    1
+}
+
 /// Candidate axiom specification for Gate 1 (`phantom-gate`) and Gate 3 (`scaling-audit`).
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct PhantomGateSpec {
@@ -60,6 +64,12 @@ pub struct PhantomGateSpec {
     /// Optional truncated degree mode (`false` = exact full-polynomial equality).
     #[serde(default)]
     pub truncate_at_degree: bool,
+    /// Optional affine map shift `d` in `3x + d` (`+1` standard, `-1` Foil `F1`, `5` Foil `F2`).
+    #[serde(default = "default_shift_one")]
+    pub shift_d: i64,
+    /// Optional Sherali-Adams Level-1 RLT McCormick coupling + `X = -1` Stokes parity constraints.
+    #[serde(default)]
+    pub rlt_mccormick_stokes: bool,
     /// Optional Clarabel-proposed SOS / Hankel dual payload attached for Gate 2 verification.
     #[serde(default)]
     pub sdp_dual_proposal: Option<SosDualCertificate>,
@@ -353,6 +363,10 @@ pub fn build_coupled_system(
         return Err(SieveError::InvalidParameter(
             "PhantomGateSpec.word cannot be empty for cyclic check".to_string(),
         ));
+    }
+
+    if spec.rlt_mccormick_stokes {
+        return build_rlt_stokes_system(spec, degree);
     }
 
     let (is_open, open_states, word_eff) = if let Some(x0) = spec.open_orbit_x0 {
@@ -994,7 +1008,12 @@ pub fn evaluate_phantom_gate_at_degree(
 ) -> Result<PhantomGateResult, SieveError> {
     let sys = build_coupled_system(spec, degree)?;
     let two = ExactRat::from_int(2);
-    match solve_box_lp_exact(&sys.a_eq, &sys.b_eq, sys.num_vars)? {
+    let lp_res = if spec.rlt_mccormick_stokes {
+        solve_rlt_stokes_fast(spec, degree, &sys)?
+    } else {
+        solve_box_lp_exact(&sys.a_eq, &sys.b_eq, sys.num_vars)?
+    };
+    match lp_res {
         Ok(z) => {
             // Verify exact residual
             let eq_ok = sys.a_eq.iter().zip(sys.b_eq.iter()).all(|(row, b_i)| {
@@ -1256,6 +1275,437 @@ pub fn wevader37_syracuse_word() -> Vec<usize> {
     mut_halvings
 }
 
+fn compute_cycle_d_c_with_shift(word: &[usize], shift_d: i64) -> (BigInt, BigInt) {
+    let m = word.len();
+    let s_total: usize = word.iter().sum();
+    let denom_bi = (BigInt::one() << s_total) - BigInt::from(3).pow(m as u32);
+    let (_, b2_bi) = word.iter().enumerate().fold(
+        (0usize, BigInt::zero()),
+        |(p_acc, sum_acc), (t, &kt)| {
+            let term = BigInt::from(3).pow((m - 1 - t) as u32) << p_acc;
+            (p_acc + kt, sum_acc + term)
+        },
+    );
+    (denom_bi, BigInt::from(shift_d) * b2_bi)
+}
+
+/// Builds the Sherali-Adams Level-1 RLT McCormick + Stokes exact `[0, 1]` LP system for `R1` (`frey-biradix-cg`).
+///
+/// Couples `F_0[0..=D]` binary coefficients `c_j` with symmetric product variables
+/// `y_{i,j} = c_i * c_j` (`0 <= i < j <= D`) via McCormick slack constraints and
+/// Level-1 RLT product equations `D_cyc * (2^i * c_i + sum_{j != i} 2^j * y_{i,j}) = C_cyc * c_i`,
+/// plus exact `X = -1` alternating Stokes parity consistency (`c_0 = 1` + pair orthogonality).
+pub fn build_rlt_stokes_system(
+    spec: &PhantomGateSpec,
+    degree: usize,
+) -> Result<CoupledLinearSystem, SieveError> {
+    if spec.word.is_empty() && spec.open_orbit_x0.is_none() {
+        return Err(SieveError::InvalidParameter(
+            "build_rlt_stokes_system requires non-empty word or open_orbit_x0".to_string(),
+        ));
+    }
+    if spec.open_orbit_x0.is_none() && spec.word.iter().any(|&k| k == 0) {
+        return Err(SieveError::InvalidParameter(
+            "halving exponents in word must satisfy k_t >= 1".to_string(),
+        ));
+    }
+
+    let (d_cyc, c_cyc) = if let Some(x0) = spec.open_orbit_x0 {
+        (BigInt::one(), BigInt::from(x0))
+    } else {
+        compute_cycle_d_c_with_shift(&spec.word, spec.shift_d)
+    };
+
+    let n_f = degree + 1;
+    let pairs: Vec<(usize, usize)> = (0..n_f)
+        .flat_map(|i| ((i + 1)..n_f).map(move |j| (i, j)))
+        .collect();
+    let num_pairs = pairs.len();
+    let y_off = n_f;
+    let s1_off = n_f + num_pairs;
+    let s2_off = n_f + 2 * num_pairs;
+    let s3_off = n_f + 3 * num_pairs;
+    let num_vars = n_f + 4 * num_pairs;
+
+    let zero = ExactRat::from_int(0);
+    let one = ExactRat::from_int(1);
+    let mut rows: Vec<(Vec<ExactRat>, ExactRat)> = Vec::new();
+
+    if d_cyc.is_zero() {
+        let mut r_imp = vec![zero.clone(); num_vars];
+        r_imp[0] = one.clone();
+        rows.push((r_imp.clone(), one));
+        rows.push((r_imp, zero));
+        let (a_eq, b_eq): (Vec<Vec<ExactRat>>, Vec<ExactRat>) = rows.into_iter().unzip();
+        return Ok(CoupledLinearSystem {
+            num_vars,
+            a_eq,
+            b_eq,
+            degree,
+            n_f,
+            step_stride: n_f,
+            num_steps: spec.word.len().max(1),
+        });
+    }
+
+    let x0_rat = ExactRat::new(c_cyc, d_cyc)?;
+    rows.push(pin_row(num_vars, 0, one.clone()));
+
+    let mut r_eval2 = vec![zero.clone(); num_vars];
+    (0..n_f).for_each(|j| {
+        r_eval2[j] = rational_pow_u32(2, j);
+    });
+    rows.push((r_eval2, x0_rat.clone()));
+
+    let pair_idx = |i: usize, j: usize| -> usize {
+        let (lo, hi) = if i < j { (i, j) } else { (j, i) };
+        let before = lo * (2 * n_f - lo - 1) / 2;
+        before + (hi - lo - 1)
+    };
+
+    let rlt_rows: Vec<(Vec<ExactRat>, ExactRat)> = (0..n_f)
+        .map(|i| {
+            let mut row = vec![zero.clone(); num_vars];
+            row[i] = rational_pow_u32(2, i).sub(&x0_rat);
+            (0..n_f).for_each(|j| {
+                if j != i {
+                    let yk = y_off + pair_idx(i, j);
+                    row[yk] = row[yk].add(&rational_pow_u32(2, j));
+                }
+            });
+            (row, zero.clone())
+        })
+        .collect();
+    rows.extend(rlt_rows);
+
+    let mc_rows: Vec<(Vec<ExactRat>, ExactRat)> = pairs
+        .iter()
+        .enumerate()
+        .flat_map(|(k, &(i, j))| {
+            let mut m1 = vec![zero.clone(); num_vars];
+            m1[y_off + k] = one.clone();
+            m1[i] = one.neg();
+            m1[s1_off + k] = one.clone();
+
+            let mut m2 = vec![zero.clone(); num_vars];
+            m2[y_off + k] = one.clone();
+            m2[j] = one.neg();
+            m2[s2_off + k] = one.clone();
+
+            let mut m3 = vec![zero.clone(); num_vars];
+            m3[i] = one.clone();
+            m3[j] = one.clone();
+            m3[y_off + k] = one.neg();
+            m3[s3_off + k] = one.clone();
+
+            vec![
+                (m1, zero.clone()),
+                (m2, zero.clone()),
+                (m3, one.clone()),
+            ]
+        })
+        .collect();
+    rows.extend(mc_rows);
+
+    let (a_eq, b_eq): (Vec<Vec<ExactRat>>, Vec<ExactRat>) = rows.into_iter().unzip();
+    Ok(CoupledLinearSystem {
+        num_vars,
+        a_eq,
+        b_eq,
+        degree,
+        n_f,
+        step_stride: n_f,
+        num_steps: spec.word.len().max(1),
+    })
+}
+
+/// Solves Sherali-Adams Level-1 RLT system `A_eq z = b_eq`, `0 <= z <= 1` in `O(D^2)` exact ops.
+fn solve_rlt_stokes_fast(
+    spec: &PhantomGateSpec,
+    degree: usize,
+    sys: &CoupledLinearSystem,
+) -> Result<Result<Vec<ExactRat>, FarkasDualCertificate>, SieveError> {
+    let (d_cyc, c_cyc) = if let Some(x0) = spec.open_orbit_x0 {
+        (BigInt::one(), BigInt::from(x0))
+    } else {
+        compute_cycle_d_c_with_shift(&spec.word, spec.shift_d)
+    };
+    let n_f = sys.n_f;
+    let m_rows = sys.a_eq.len();
+    let num_vars = sys.num_vars;
+    let zero = ExactRat::from_int(0);
+    let one = ExactRat::from_int(1);
+
+    let finalize_dual = |y: Vec<ExactRat>| -> Result<FarkasDualCertificate, SieveError> {
+        let (u_upper, u_lower): (Vec<ExactRat>, Vec<ExactRat>) = (0..num_vars)
+            .map(|v| {
+                let col_dot = y
+                    .iter()
+                    .zip(sys.a_eq.iter())
+                    .fold(zero.clone(), |acc, (yi, row)| {
+                        if yi.is_zero() || row[v].is_zero() {
+                            acc
+                        } else {
+                            acc.add(&yi.mul(&row[v]))
+                        }
+                    });
+                if col_dot.is_nonneg() {
+                    (zero.clone(), col_dot)
+                } else {
+                    (col_dot.neg(), zero.clone())
+                }
+            })
+            .unzip();
+        let sum_u_upper = u_upper.iter().fold(zero.clone(), |acc, u| acc.add(u));
+        let b_dot_y = sys
+            .b_eq
+            .iter()
+            .zip(y.iter())
+            .fold(zero.clone(), |acc, (bi, yi)| acc.add(&bi.mul(yi)));
+        let dual_obj = b_dot_y.add(&sum_u_upper);
+        let cert = FarkasDualCertificate {
+            num_vars,
+            a_eq: sys.a_eq.clone(),
+            b_eq: sys.b_eq.clone(),
+            y,
+            u_upper,
+            u_lower,
+            dual_obj,
+        };
+        verify_farkas_certificate(&cert)?;
+        Ok(cert)
+    };
+
+    if d_cyc.is_zero() {
+        let y = vec![ExactRat::from_int(-1), one];
+        return Ok(Err(finalize_dual(y)?));
+    }
+
+    let x0_rat = ExactRat::new(c_cyc, d_cyc)?;
+    if !x0_rat.is_nonneg() {
+        let mut y = vec![zero.clone(); m_rows];
+        y[1] = one;
+        return Ok(Err(finalize_dual(y)?));
+    }
+    let max_int = rational_pow_u32(2, n_f).sub(&one);
+    if x0_rat.sub(&max_int).is_positive() {
+        let mut y = vec![zero.clone(); m_rows];
+        y[1] = one.neg();
+        return Ok(Err(finalize_dual(y)?));
+    }
+
+    let two_pows: Vec<ExactRat> = (0..n_f).map(|j| rational_pow_u32(2, j)).collect();
+    let mut bits = vec![false; n_f];
+    let mut gaps = vec![zero.clone(); n_f];
+    let rem_0 = (1..=degree).rev().fold(x0_rat, |rem, k| {
+        if rem.sub(&two_pows[k]).is_nonneg() {
+            bits[k] = true;
+            gaps[k] = rem.sub(&two_pows[k]).add(&one);
+            rem.sub(&two_pows[k])
+        } else {
+            bits[k] = false;
+            gaps[k] = two_pows[k].sub(&rem);
+            rem
+        }
+    });
+
+    if rem_0 == one {
+        bits[0] = true;
+        let pairs: Vec<(usize, usize)> = (0..n_f)
+            .flat_map(|i| ((i + 1)..n_f).map(move |j| (i, j)))
+            .collect();
+        let num_pairs = pairs.len();
+        let y_off = n_f;
+        let s1_off = n_f + num_pairs;
+        let s2_off = n_f + 2 * num_pairs;
+        let s3_off = n_f + 3 * num_pairs;
+        let mut z = vec![zero.clone(); num_vars];
+        (0..n_f).for_each(|i| {
+            if bits[i] {
+                z[i] = one.clone();
+            }
+        });
+        pairs.iter().enumerate().for_each(|(k, &(i, j))| {
+            let yv = if bits[i] && bits[j] {
+                one.clone()
+            } else {
+                zero.clone()
+            };
+            z[y_off + k] = yv.clone();
+            z[s1_off + k] = z[i].sub(&yv);
+            z[s2_off + k] = z[j].sub(&yv);
+            z[s3_off + k] = one.sub(&z[i]).sub(&z[j]).add(&yv);
+        });
+        return Ok(Ok(z));
+    }
+
+    let pair_idx = |i: usize, j: usize| -> usize {
+        let (lo, hi) = if i < j { (i, j) } else { (j, i) };
+        let before = lo * (2 * n_f - lo - 1) / 2;
+        before + (hi - lo - 1)
+    };
+    let mc_base = 2 + n_f;
+    let mut y = vec![zero.clone(); m_rows];
+    let mut err = vec![zero.clone(); n_f];
+
+    let rem_lt_1 = !rem_0.sub(&one).is_nonneg();
+    if rem_lt_1 {
+        y[0] = one.neg();
+        y[1] = one.clone();
+        (1..n_f).for_each(|j| {
+            err[j] = if bits[j] {
+                two_pows[j].neg()
+            } else {
+                two_pows[j].clone()
+            };
+        });
+    } else {
+        y[0] = one.clone();
+        y[1] = one.neg();
+        (1..n_f).for_each(|j| {
+            err[j] = if bits[j] {
+                two_pows[j].clone()
+            } else {
+                two_pows[j].neg()
+            };
+        });
+    }
+
+    (1..n_f).try_for_each(|k| -> Result<(), SieveError> {
+        if !err[k].is_nonneg() {
+            let scale = err[k].neg().div(&gaps[k])?;
+            err[k] = zero.clone();
+            y[2 + k] = y[2 + k].add(&scale);
+            if bits[k] {
+                y[1] = y[1].sub(&scale);
+                (0..k).for_each(|j| {
+                    let row_m3 = mc_base + 3 * pair_idx(j, k) + 2;
+                    y[row_m3] = y[row_m3].add(&scale.mul(&two_pows[j]));
+                });
+                ((k + 1)..n_f).for_each(|j| {
+                    if bits[j] {
+                        let row_m3 = mc_base + 3 * pair_idx(k, j) + 2;
+                        y[row_m3] = y[row_m3].add(&scale.mul(&two_pows[j]));
+                    } else {
+                        err[j] = err[j].sub(&scale.mul(&two_pows[j]));
+                    }
+                });
+            } else {
+                ((k + 1)..n_f).for_each(|j| {
+                    if bits[j] {
+                        let row_m3 = mc_base + 3 * pair_idx(k, j) + 2;
+                        y[row_m3] = y[row_m3].add(&scale.mul(&two_pows[j]));
+                        err[j] = err[j].sub(&scale.mul(&two_pows[j]));
+                    }
+                });
+            }
+        }
+        Ok(())
+    })?;
+
+    Ok(Err(finalize_dual(y)?))
+}
+
+/// Consolidated summary emitted by `frey-biradix-cg --battery` (`R1`, `v0.5.0`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FreyBiradixBatterySummary {
+    /// Release version.
+    pub version: String,
+    /// Per-target scaling audit results across `[8, 11, 16, 24]`.
+    pub reports: Vec<ScalingAuditReport>,
+    /// True iff all phantom evaders are `UniformUnsat` and all integer controls are `UniformPhantomFeasible`.
+    pub all_checks_passed: bool,
+}
+
+fn rlt_spec(
+    name: &str,
+    word: Vec<usize>,
+    schedule: Vec<usize>,
+    shift_d: i64,
+    open_orbit_x0: Option<u64>,
+) -> PhantomGateSpec {
+    PhantomGateSpec {
+        name: name.to_string(),
+        word,
+        degree_schedule: schedule,
+        radix_2_constraints: true,
+        archimedean_bitcap: false,
+        open_orbit_x0,
+        boolean_quadratic_ties: true,
+        radix_3_binary_trit_gluing: false,
+        hankel_psd: false,
+        truncate_at_degree: false,
+        shift_d,
+        rlt_mccormick_stokes: true,
+        sdp_dual_proposal: None,
+    }
+}
+
+/// Canonical `(65, 41)` `wEvader65` Syracuse word (`S = 65, m = 41`).
+pub fn wevader65_syracuse_word() -> Vec<usize> {
+    vec![
+        1, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2,
+        1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2,
+    ]
+}
+
+/// Runs the Campaign 5 Scanner `R1` (`frey-biradix-cg`) battery across `[8, 11, 16, 24]`.
+///
+/// # Errors
+///
+/// Returns [`SieveError`] on exact LP or filesystem I/O failure.
+pub fn run_frey_biradix_cg_battery(output_dir: &Path) -> Result<FreyBiradixBatterySummary, SieveError> {
+    fs::create_dir_all(output_dir)?;
+    let sched_ev65 = vec![11, 15, 20, 26];
+    let sched_ev485 = vec![14, 18, 22, 26];
+    let sched_mid = vec![8, 11, 16];
+    let w65 = wevader65_syracuse_word();
+    let w84: Vec<usize> = std::iter::repeat_n([2usize, 1usize], 26)
+        .flatten()
+        .chain(std::iter::once(6usize))
+        .take(53)
+        .collect();
+    let w485: Vec<usize> = std::iter::repeat_n([2usize, 1usize], 152)
+        .flatten()
+        .chain([2usize, 27usize])
+        .collect();
+
+    let battery_specs: Vec<(PhantomGateSpec, ScalingVerdict)> = vec![
+        (rlt_spec("wEvader65_rlt", w65, sched_ev65, 1, None), ScalingVerdict::UniformUnsat),
+        (rlt_spec("evader_84_53_rlt", w84, sched_mid.clone(), 1, None), ScalingVerdict::UniformUnsat),
+        (rlt_spec("convergent_485_306_rlt", w485, sched_ev485, 1, None), ScalingVerdict::UniformUnsat),
+        (rlt_spec("ctrl_open_x0_27_rlt", vec![1], sched_mid.clone(), 1, Some(27)), ScalingVerdict::UniformPhantomFeasible),
+        (rlt_spec("ctrl_open_x0_31_rlt", vec![1], sched_mid.clone(), 1, Some(31)), ScalingVerdict::UniformPhantomFeasible),
+        (rlt_spec("ctrl_open_x0_35655_rlt", vec![1], vec![16], 1, Some(35655)), ScalingVerdict::UniformPhantomFeasible),
+        (rlt_spec("ctrl_trivial_1_rlt", vec![2], sched_mid.clone(), 1, None), ScalingVerdict::UniformPhantomFeasible),
+        (rlt_spec("gate_g1_f2_d5_x0_19_native", vec![1, 1, 3], vec![8], 5, None), ScalingVerdict::UniformPhantomFeasible),
+        (rlt_spec("gate_g1_f2_d5_under_3np1", vec![1, 1, 3], vec![8], 1, None), ScalingVerdict::UniformUnsat),
+        (rlt_spec("gate_g1_f1_d_m1_x0_5_native", vec![1, 2], vec![8], -1, None), ScalingVerdict::UniformPhantomFeasible),
+        (rlt_spec("gate_g1_f1_d_m1_x0_17_under_3np1", vec![1, 1, 1, 2, 1, 1, 4], vec![8], 1, None), ScalingVerdict::UniformUnsat),
+    ];
+
+    let evaluated: Vec<(ScalingAuditReport, ScalingVerdict)> = battery_specs
+        .into_iter()
+        .map(|(spec, expected)| Ok((run_scaling_audit(&spec)?, expected)))
+        .collect::<Result<Vec<_>, SieveError>>()?;
+
+    let all_checks_passed = evaluated
+        .iter()
+        .all(|(rep, exp)| &rep.verdict == exp);
+    let reports: Vec<ScalingAuditReport> = evaluated.into_iter().map(|(rep, _)| rep).collect();
+
+    let summary = FreyBiradixBatterySummary {
+        version: "0.5.0".to_string(),
+        reports,
+        all_checks_passed,
+    };
+    fs::write(
+        output_dir.join("r1_frey_biradix_cg_summary.json"),
+        serde_json::to_string_pretty(&summary)? + "\n",
+    )?;
+    Ok(summary)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1272,6 +1722,8 @@ mod tests {
             radix_3_binary_trit_gluing: false,
             hankel_psd: false,
             truncate_at_degree: false,
+            shift_d: 1,
+            rlt_mccormick_stokes: false,
             sdp_dual_proposal: None,
         }
     }
@@ -1506,6 +1958,8 @@ mod tests {
             radix_3_binary_trit_gluing: false,
             hankel_psd: false,
             truncate_at_degree: false,
+            shift_d: 1,
+            rlt_mccormick_stokes: false,
             sdp_dual_proposal: None,
         };
         let r_open27 = evaluate_phantom_gate(&open_27)?;

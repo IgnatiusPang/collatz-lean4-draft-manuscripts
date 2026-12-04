@@ -16,11 +16,12 @@ import PostTaoBridge.ShortIntervalBranchReturnSieve
 import PostTaoBridge.TwoThreeAdicResonanceDecoupling
 import PostTaoBridge.SmoothBiRadixCrtTailPinch
 import PostTaoBridge.ThreeAdicClimbingCantorPinch
+import PostTaoBridge.PostExhaustionCarryTransferMixing
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 103
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 109
 principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
 linear-form interfaces.
 -/
@@ -347,3 +348,22 @@ linear-form interfaces.
 
 #check @PostTaoBridge.ThreeAdicClimbingCantorPinch.campaign4_five_phase_tier3_master_synthesis
 #print axioms PostTaoBridge.ThreeAdicClimbingCantorPinch.campaign4_five_phase_tier3_master_synthesis
+
+-- PostTaoBridge.PostExhaustionCarryTransferMixing (Campaign 5 Track 5B Decls 1-6)
+#check @PostTaoBridge.PostExhaustionCarryTransferMixing.joint_biradix_carry_state_transition_identity
+#print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.joint_biradix_carry_state_transition_identity
+
+#check @PostTaoBridge.PostExhaustionCarryTransferMixing.post_exhaustion_active_l2_variance_decomposition
+#print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.post_exhaustion_active_l2_variance_decomposition
+
+#check @PostTaoBridge.PostExhaustionCarryTransferMixing.carry_regeneration_bilinear_fourier_contractivity_step
+#print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.carry_regeneration_bilinear_fourier_contractivity_step
+
+#check @PostTaoBridge.PostExhaustionCarryTransferMixing.rungs_5b1_spectral_gap_implies_unconditional_nat_density_one
+#print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.rungs_5b1_spectral_gap_implies_unconditional_nat_density_one
+
+#check @PostTaoBridge.PostExhaustionCarryTransferMixing.cramer_carry_large_deviation_shell_exclusion_floor
+#print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.cramer_carry_large_deviation_shell_exclusion_floor
+
+#check @PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis
+#print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis

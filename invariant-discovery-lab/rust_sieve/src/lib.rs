@@ -5,6 +5,7 @@
 //! Lean-4-certified refutation gates (`R-Gate`, `E-Gate`, `F-Gate`, `L-Gate`)
 //! without imperative `for`, `while`, or `loop` constructs.
 
+pub mod cantor_sieve;
 pub mod exact_rat;
 pub mod foils;
 pub mod gates;

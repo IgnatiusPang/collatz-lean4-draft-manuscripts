@@ -1,0 +1,87 @@
+{
+  "scanner": "P4_run_phase0_adaptive_tournament",
+  "ast_loop_violations": 0,
+  "stage0a": {
+    "positive_controls_passed": true,
+    "negative_targets_passed": true,
+    "comb_8_5_total": 56,
+    "g3a_8_5_divisible_ghost_hits": 0,
+    "r2_closed_loop_survivors": 0,
+    "r3_integer_hits": 0,
+    "passed": true
+  },
+  "stage0b_portfolio_count": 18,
+  "stage0b_top_config": {
+    "A": 20,
+    "alpha": 0.3,
+    "B": 6,
+    "N": 3,
+    "spectral_gap": 0.997897,
+    "p1_ev65_resid": 0.748129,
+    "p3_max_t_ratio": 12.4083,
+    "composite_margin": 1.156043
+  },
+  "stage0b_ranked_portfolio": [
+    {
+      "A": 20,
+      "alpha": 0.3,
+      "B": 6,
+      "N": 3,
+      "spectral_gap": 0.997897,
+      "p1_ev65_resid": 0.748129,
+      "p3_max_t_ratio": 12.4083,
+      "composite_margin": 1.156043
+    },
+    {
+      "A": 20,
+      "alpha": 0.3,
+      "B": 8,
+      "N": 3,
+      "spectral_gap": 0.992876,
+      "p1_ev65_resid": 0.748129,
+      "p3_max_t_ratio": 12.4083,
+      "composite_margin": 1.151022
+    },
+    {
+      "A": 20,
+      "alpha": 0.33,
+      "B": 6,
+      "N": 3,
+      "spectral_gap": 0.997897,
+      "p1_ev65_resid": 0.748129,
+      "p3_max_t_ratio": 12.4083,
+      "composite_margin": 1.148467
+    },
+    {
+      "A": 20,
+      "alpha": 0.33,
+      "B": 8,
+      "N": 3,
+      "spectral_gap": 0.992876,
+      "p1_ev65_resid": 0.748129,
+      "p3_max_t_ratio": 12.4083,
+      "composite_margin": 1.143446
+    },
+    {
+      "A": 20,
+      "alpha": 0.4,
+      "B": 6,
+      "N": 3,
+      "spectral_gap": 0.997897,
+      "p1_ev65_resid": 0.748129,
+      "p3_max_t_ratio": 12.4083,
+      "composite_margin": 1.13521
+    },
+    {
+      "A": 20,
+      "alpha": 0.4,
+      "B": 8,
+      "N": 3,
+      "spectral_gap": 0.992876,
+      "p1_ev65_resid": 0.748129,
+      "p3_max_t_ratio": 12.4083,
+      "composite_margin": 1.130189
+    }
+  ],
+  "status": "PASSED"
+}

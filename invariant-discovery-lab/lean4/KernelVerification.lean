@@ -22,11 +22,12 @@ import InvariantFilterSoundness.BiRadixFrobeniusHankel
 import InvariantFilterSoundness.PhantomGateSoundness
 import InvariantFilterSoundness.SchafkeSingerDifferenceGalois
 import InvariantFilterSoundness.CuttingPlaneMahlerIntegralityGate
+import InvariantFilterSoundness.ClosedLoopMahlerCarryRigidity
 
 /-!
 # Kernel Verification (`KernelVerification`)
 
-Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `153` principal
+Type-checks and prints exact Lean 4 (`v4.36.0`) kernel axiom footprints for all `159` principal
 soundness, Wave-2/sniper universal, sharp-barrier, Wave-4 Archimedean-carry-zero-bit, Wave-5
 sharp island / orbit-injective Hamming-ball pinch, Track 1 `F6` balanced-interior completeness,
 Track 2 dual-radix carry conservation, Track 3 generalised `3n + d`, Pillar 1 Frey-carry curve,
@@ -516,3 +517,22 @@ periodicity / 3-gate sniper declarations in `InvariantFilterSoundness`.
 
 #check @InvariantFilterSoundness.tier3_three_gate_sniper_soundness_and_campaign4_synthesis
 #print axioms InvariantFilterSoundness.tier3_three_gate_sniper_soundness_and_campaign4_synthesis
+
+-- Campaign 5 Track 5A: Closed-Loop Multi-Root `(2, 3)`-Mahler & Non-Negative Carry Rigidity (`ClosedLoopMahlerCarryRigidity`)
+#check @InvariantFilterSoundness.closed_loop_biradix_polynomial_degree_bound
+#print axioms InvariantFilterSoundness.closed_loop_biradix_polynomial_degree_bound
+
+#check @InvariantFilterSoundness.z6_noninteger_phantom_lacks_finite_biradix_polynomial
+#print axioms InvariantFilterSoundness.z6_noninteger_phantom_lacks_finite_biradix_polynomial
+
+#check @InvariantFilterSoundness.multi_root_characteristic_pinning_vs_low_degree_carry
+#print axioms InvariantFilterSoundness.multi_root_characteristic_pinning_vs_low_degree_carry
+
+#check @InvariantFilterSoundness.biradix_nonneg_carry_defect_positivity_pinch
+#print axioms InvariantFilterSoundness.biradix_nonneg_carry_defect_positivity_pinch
+
+#check @InvariantFilterSoundness.polynomial_height_cycle_three_adic_box_embedding
+#print axioms InvariantFilterSoundness.polynomial_height_cycle_three_adic_box_embedding
+
+#check @InvariantFilterSoundness.track5a_closed_loop_mahler_gate_synthesis
+#print axioms InvariantFilterSoundness.track5a_closed_loop_mahler_gate_synthesis

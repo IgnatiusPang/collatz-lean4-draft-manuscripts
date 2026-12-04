@@ -1731,3 +1731,250 @@ InvariantFilterSoundness.tier3_three_gate_sniper_soundness_and_campaign4_synthes
 'InvariantFilterSoundness.tier3_three_gate_sniper_soundness_and_campaign4_synthesis' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+InvariantFilterSoundness.closed_loop_biradix_polynomial_degree_bound : ∀ (m A x_max : ℕ),
+  1 ≤ m →
+    ∀ (x : ℕ → ℕ),
+      (∀ (t : ℕ), 1 ≤ x t ∧ x t % 2 = 1) →
+        (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+          x m = x 0 →
+            (∀ (t : ℕ), x t ≤ x_max) →
+              x_max ≤ (∑ j ∈ Finset.range m, padicValNat 2 (3 * x j + 1)) ^ A →
+                have P := fun t => ∑ j ∈ Finset.range t, padicValNat 2 (3 * x j + 1);
+                have S := P m;
+                have B2 := ∑ t ∈ Finset.range m, (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ P t;
+                have Q2 :=
+                  ∑ t ∈ Finset.range m,
+                    (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ P t *
+                      InvariantFilterSoundness.syracuseCarryPoly (x t);
+                have B3 := ∑ t ∈ Finset.range m, Polynomial.X ^ (m - 1 - t) * 2 ^ P t;
+                have C3 :=
+                  ∑ t ∈ Finset.range m,
+                    Polynomial.X ^ (m - 1 - t) * 2 ^ P t * InvariantFilterSoundness.ternSyracuseCarryPoly (x t);
+                1 ≤ S ∧
+                  (∀ (t : ℕ),
+                      (∀ (i : ℕ),
+                          (InvariantFilterSoundness.binPoly (x t)).coeff i = 0 ∨
+                            (InvariantFilterSoundness.binPoly (x t)).coeff i = 1) ∧
+                        (∀ (i : ℕ),
+                            0 ≤ (InvariantFilterSoundness.ternPoly (x t)).coeff i ∧
+                              (InvariantFilterSoundness.ternPoly (x t)).coeff i ≤ 2) ∧
+                          (InvariantFilterSoundness.binPoly (x t)).natDegree ≤ Nat.log 2 (S ^ A) ∧
+                            (InvariantFilterSoundness.binPoly (x t)).natDegree ≤ ⌊↑A * Real.logb 2 ↑S⌋₊ ∧
+                              (InvariantFilterSoundness.ternPoly (x t)).natDegree ≤ Nat.log 3 (S ^ A) ∧
+                                (InvariantFilterSoundness.ternPoly (x t)).natDegree ≤ ⌊↑A * Real.logb 3 ↑S⌋₊ ∧
+                                  Polynomial.eval 2 (InvariantFilterSoundness.binPoly (x t)) =
+                                      Polynomial.eval 3 (InvariantFilterSoundness.ternPoly (x t)) ∧
+                                    Polynomial.eval 3 (InvariantFilterSoundness.ternPoly (x t)) = ↑(x t)) ∧
+                    ((Polynomial.X + 1) ^ m - Polynomial.X ^ S) * InvariantFilterSoundness.binPoly (x 0) + B2 =
+                        (2 - Polynomial.X) * Q2 ∧
+                      (2 ^ S - Polynomial.X ^ m) * InvariantFilterSoundness.ternPoly (x 0) - B3 =
+                        (3 - Polynomial.X) * C3
+'InvariantFilterSoundness.closed_loop_biradix_polynomial_degree_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.z6_noninteger_phantom_lacks_finite_biradix_polynomial : (∀ (S m C : ℕ),
+    1 ≤ m →
+      3 ^ m < 2 ^ S →
+        ¬2 ^ S - 3 ^ m ∣ C →
+          have D := 2 ^ S - 3 ^ m;
+          1 < D ∧
+            D.Coprime 6 ∧
+              (¬∃ z, ↑z = ↑C / ↑D) ∧
+                (∀ (f : Polynomial ℤ), ↑(Polynomial.eval 2 f) ≠ ↑C / ↑D) ∧
+                  (∀ (f B₂ Q₂ : Polynomial ℤ),
+                      Polynomial.eval 2 B₂ = ↑C →
+                        ((Polynomial.X + 1) ^ m - Polynomial.X ^ S) * f + B₂ ≠ (2 - Polynomial.X) * Q₂) ∧
+                    (∀ (K : ℕ) (b : ℕ → ℕ), ∑ i ∈ Finset.range K, ↑(b i) * 2 ^ i ≠ ↑C / ↑D) ∧
+                      ∀ (K : ℕ) (b : ℕ → ℕ), ∑ i ∈ Finset.range K, ↑(b i) * 3 ^ i ≠ ↑C / ↑D) ∧
+  (have D₆₅ := 2 ^ 65 - 3 ^ 41;
+    have C₆₅ := InvariantFilterSoundness.C_short (List.replicate 41 true ++ List.replicate 24 false);
+    have P₆₅ := fun t => ∑ j ∈ Finset.range t, InvariantFilterSoundness.wEvader65Word.getD j 0;
+    have B₆₅ := ∑ t ∈ Finset.range 41, 3 ^ (40 - t) * 2 ^ P₆₅ t;
+    1 < D₆₅ ∧
+      D₆₅.Coprime 6 ∧
+        ¬D₆₅ ∣ C₆₅ ∧
+          ¬D₆₅ ∣ B₆₅ ∧
+            (∀ (f : Polynomial ℤ), ↑(Polynomial.eval 2 f) ≠ ↑C₆₅ / ↑D₆₅) ∧
+              ∀ (f : Polynomial ℤ), ↑(Polynomial.eval 2 f) ≠ ↑B₆₅ / ↑D₆₅) ∧
+    ∀ (D : ℕ) (c : ℕ → ℚ) (y : ℕ → ℕ → ℚ) (x₀ : ℚ),
+      (∀ i ≤ D, 0 ≤ c i ∧ c i ≤ 1) →
+        c 0 = 1 →
+          (∀ i ≤ D, ∀ j ≤ D, i ≠ j → y i j = y j i) →
+            (∀ i ≤ D, ∀ j ≤ D, i ≠ j → 0 ≤ y i j ∧ y i j ≤ c i ∧ y i j ≤ c j ∧ c i + c j - 1 ≤ y i j) →
+              x₀ = ∑ i ∈ Finset.range (D + 1), c i * 2 ^ i →
+                (∀ i ≤ D, (x₀ - 2 ^ i) * c i = ∑ j ∈ (Finset.range (D + 1)).erase i, 2 ^ j * y i j) →
+                  (∀ i ≤ D, c i = 0 ∨ c i = 1) ∧
+                    (∃ n < 2 ^ (D + 1), n % 2 = 1 ∧ x₀ = ↑n) ∧
+                      ∀ (S m C : ℕ), 3 ^ m < 2 ^ S → ¬2 ^ S - 3 ^ m ∣ C → x₀ ≠ ↑C / ↑(2 ^ S - 3 ^ m)
+'InvariantFilterSoundness.z6_noninteger_phantom_lacks_finite_biradix_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.multi_root_characteristic_pinning_vs_low_degree_carry : (∀ (m D : ℕ),
+    1 ≤ m →
+      ∀ (x : ℕ → ℕ),
+        (∀ (t : ℕ), 1 ≤ x t ∧ x t % 2 = 1) →
+          (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.syracuseOdd (x t)) →
+            x m = x 0 →
+              (∀ (t : ℕ), x t < 2 ^ (D + 1)) →
+                have P := fun t => ∑ j ∈ Finset.range t, padicValNat 2 (3 * x j + 1);
+                have S := P m;
+                have B2 := ∑ t ∈ Finset.range m, (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ P t;
+                have Q2 :=
+                  ∑ t ∈ Finset.range m,
+                    (Polynomial.X + 1) ^ (m - 1 - t) * Polynomial.X ^ P t *
+                      InvariantFilterSoundness.syracuseCarryPoly (x t);
+                have Pchar := Polynomial.X ^ S - (Polynomial.X + 1) ^ m;
+                (∀ (t : ℕ),
+                    InvariantFilterSoundness.isNewmanPoly (InvariantFilterSoundness.syracuseCarryPoly (x t)) ∧
+                      (InvariantFilterSoundness.syracuseCarryPoly (x t)).natDegree ≤ D + padicValNat 2 (3 * x t + 1)) ∧
+                  (∀ (ζ : ℂ),
+                      ζ ^ S = (ζ + 1) ^ m →
+                        2 - ζ ≠ 0 ∧
+                          (2 - ζ) *
+                              ∑ t ∈ Finset.range m,
+                                (ζ + 1) ^ (m - 1 - t) * ζ ^ P t *
+                                  (Polynomial.aeval ζ) (InvariantFilterSoundness.syracuseCarryPoly (x t)) =
+                            (Polynomial.aeval ζ) B2) ∧
+                    Pchar.Monic ∧
+                      Pchar.natDegree = S ∧
+                        B2.degree < Pchar.degree ∧
+                          (2 - Polynomial.X) * Q2 /ₘ Pchar = -InvariantFilterSoundness.binPoly (x 0) ∧
+                            (2 - Polynomial.X) * Q2 %ₘ Pchar = B2 ∧
+                              ∀ (F R : Polynomial ℤ),
+                                (2 - Polynomial.X) * Q2 = Pchar * F + R →
+                                  R.degree < Pchar.degree → F = -InvariantFilterSoundness.binPoly (x 0) ∧ R = B2) ∧
+  ∀ (S m : ℕ),
+    1 ≤ m →
+      m < S → ∀ (P : Polynomial ℂ), P.natDegree < S → (∀ (ζ : ℂ), ζ ^ S = (ζ + 1) ^ m → Polynomial.eval ζ P = 0) → P = 0
+'InvariantFilterSoundness.multi_root_characteristic_pinning_vs_low_degree_carry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.biradix_nonneg_carry_defect_positivity_pinch : (∀ (n : ℕ),
+    n % 2 = 1 →
+      have k := padicValNat 2 (3 * n + 1);
+      have q := fun j => (InvariantFilterSoundness.syracuseCarryPoly n).coeff j;
+      (∀ (j : ℕ), q j = 0 ∨ q j = 1) ∧
+        (Polynomial.X + 1) * InvariantFilterSoundness.binPoly n + 1 -
+              Polynomial.X ^ k * InvariantFilterSoundness.binPoly (InvariantFilterSoundness.syracuseOdd n) =
+            (2 - Polynomial.X) * InvariantFilterSoundness.syracuseCarryPoly n ∧
+          ∀ (j : ℕ),
+            (((InvariantFilterSoundness.binPoly n).coeff j +
+                  if j = 0 then 1 else (InvariantFilterSoundness.binPoly n).coeff (j - 1)) -
+                if j < k then 0
+                else (InvariantFilterSoundness.binPoly (InvariantFilterSoundness.syracuseOdd n)).coeff (j - k)) =
+              2 * q j - if j = 0 then 0 else q (j - 1)) ∧
+  (∀ (w : List Bool) (x₀ : ℕ),
+      1 ≤ w.length →
+        1 ≤ x₀ →
+          3 ^ List.count true w < 2 ^ w.length →
+            x₀ * (2 ^ w.length - 3 ^ List.count true w) = InvariantFilterSoundness.C_short w →
+              InvariantFilterSoundness.IsShortCollatzCycle w x₀ ∧
+                (∀ (t : ℕ) (ht : t < w.length),
+                    decide (InvariantFilterSoundness.collatzShortStep^[t] x₀ % 2 = 1) = w[t]) ∧
+                  InvariantFilterSoundness.collatzShortStep^[w.length] x₀ = x₀) ∧
+    (∀ (P : Polynomial ℤ),
+        0 ≤ InvariantFilterSoundness.polyEnergy2 P - Polynomial.eval 1 P ∧
+          (InvariantFilterSoundness.polyEnergy2 P - Polynomial.eval 1 P = 0 ↔
+            InvariantFilterSoundness.isNewmanPoly P)) ∧
+      (∀ (b₀ b₁ : ℚ),
+          0 ≤ b₁ →
+            b₁ ≤ b₀ →
+              b₀ ≤ 1 →
+                0 ≤ b₀ - b₀ ^ 2 + (b₁ - b₁ ^ 2) ∧
+                  (b₀ - b₀ ^ 2 + (b₁ - b₁ ^ 2) = 0 ↔ (b₀ = 0 ∨ b₀ = 1) ∧ (b₁ = 0 ∨ b₁ = 1))) ∧
+        (∀ (n : ℕ),
+            n % 2 = 1 →
+              (∀ (i : ℕ), 0 ≤ (InvariantFilterSoundness.ternSyracuseCarryPoly n).coeff i) ∧
+                1 ≤ Polynomial.eval 0 (InvariantFilterSoundness.ternSyracuseCarryPoly n)) ∧
+          ∀ (w : List Bool),
+            3 ^ List.count true w < 2 ^ w.length →
+              ¬2 ^ w.length - 3 ^ List.count true w ∣ InvariantFilterSoundness.C_short w →
+                ∀ (x₀ : ℕ), x₀ * (2 ^ w.length - 3 ^ List.count true w) ≠ InvariantFilterSoundness.C_short w
+'InvariantFilterSoundness.biradix_nonneg_carry_defect_positivity_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.polynomial_height_cycle_three_adic_box_embedding : (∀ (S A : ℕ),
+    2 ≤ S →
+      have N := ⌈(↑A + 1) * Real.logb 3 ↑S⌉₊;
+      1 ≤ N ∧ S ^ A < 3 ^ N) ∧
+  (∀ (S A N x_max : ℕ) (x : ℕ → ℕ),
+      S ^ A < 3 ^ N →
+        (∀ (t : ℕ), 1 ≤ x t ∧ x t ≤ x_max) →
+          x_max ≤ S ^ A →
+            (∀ (t : ℕ), 1 ≤ x t ∧ x t < 3 ^ N) ∧
+              (∀ (t : ℕ), (↑(x t)).val = x t) ∧ ∀ (t₁ t₂ : ℕ), ↑(x t₁) = ↑(x t₂) ↔ x t₁ = x t₂) ∧
+    ∀ (N_star x_min x_max : ℕ),
+      1 ≤ N_star →
+        have y := fun r => InvariantFilterSoundness.syracuseOdd^[r] x_min;
+        x_min % 2 = 1 →
+          1 ≤ x_min →
+            y N_star = x_max →
+              x_min * ∏ r ∈ Finset.range N_star, (3 * y r + 1) < 3 ^ N_star * x_max * ∏ r ∈ Finset.range N_star, y r →
+                have ks := InvariantFilterSoundness.syrHalvingSeq N_star x_min;
+                2 ^ ks.sum < 3 ^ N_star ∧
+                  ks.sum ≤ InvariantFilterSoundness.strictCantorMaxHalving N_star ∧
+                    InvariantFilterSoundness.inStrictThreeAdicCantorBox N_star ↑x_max ∧ IsUnit ↑x_max
+'InvariantFilterSoundness.polynomial_height_cycle_three_adic_box_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+InvariantFilterSoundness.track5a_closed_loop_mahler_gate_synthesis : (∃ G,
+    G.S₀ = 1 ∧
+      (G.branchCap = fun x => 2 ^ 71) ∧
+        G.Inv = InvariantFilterSoundness.ClosedLoopMahlerCarryInv ∧
+          ∀ (S : ℕ),
+            G.S₀ ≤ S →
+              ∀ (x₀ : ℕ),
+                2 ^ 71 + 1 ≤ x₀ →
+                  x₀ ≤ G.branchCap S →
+                    ¬∃ x,
+                        x 0 = x₀ ∧
+                          (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.collatzShortStep (x t)) ∧ x S = x₀) ∧
+  (∀ (branchCap : ℕ → ℕ),
+      (∀ (w : List Bool),
+          1 ≤ w.length →
+            3 ^ List.count true w < 2 ^ w.length →
+              2 ^ w.length - 3 ^ List.count true w ∣ InvariantFilterSoundness.C_short w →
+                ∀ (x₀ : ℕ),
+                  2 ^ 71 + 1 ≤ x₀ →
+                    x₀ ≤ branchCap w.length →
+                      x₀ * (2 ^ w.length - 3 ^ List.count true w) = InvariantFilterSoundness.C_short w →
+                        ¬InvariantFilterSoundness.ClosedLoopMahlerCarryInv w x₀) →
+        ∃ G,
+          G.S₀ = 1 ∧
+            G.branchCap = branchCap ∧
+              G.Inv = InvariantFilterSoundness.ClosedLoopMahlerCarryInv ∧
+                ∀ (S : ℕ),
+                  1 ≤ S →
+                    ∀ (x₀ : ℕ),
+                      2 ^ 71 + 1 ≤ x₀ →
+                        x₀ ≤ branchCap S →
+                          ¬∃ x,
+                              x 0 = x₀ ∧
+                                (∀ (t : ℕ), x (t + 1) = InvariantFilterSoundness.collatzShortStep (x t)) ∧ x S = x₀) ∧
+    ∀ (w : List Bool) (x₀ : ℕ),
+      2 ^ 71 + 1 ≤ x₀ →
+        InvariantFilterSoundness.IsShortCollatzCycle w x₀ →
+          InvariantFilterSoundness.ClosedLoopMahlerCarryInv w x₀ ∧
+            ∃ m A x_max N y,
+              1 ≤ m ∧
+                m = List.count true w ∧
+                  (∀ (t : ℕ), 1 ≤ y t ∧ y t % 2 = 1) ∧
+                    (∀ (t : ℕ), y (t + 1) = InvariantFilterSoundness.syracuseOdd (y t)) ∧
+                      y m = y 0 ∧
+                        ∑ j ∈ Finset.range m, padicValNat 2 (3 * y j + 1) = w.length ∧
+                          (∀ (t : ℕ), y t ≤ x_max) ∧
+                            x_max ≤ w.length ^ A ∧
+                              w.length ^ A < 3 ^ N ∧
+                                (∀ (t : ℕ), 1 ≤ y t ∧ y t < 3 ^ N) ∧
+                                  (∀ (t : ℕ), (↑(y t)).val = y t) ∧
+                                    ∀ (t : ℕ),
+                                      (InvariantFilterSoundness.binPoly (y t)).natDegree ≤
+                                          ⌊↑A * Real.logb 2 ↑w.length⌋₊ ∧
+                                        (InvariantFilterSoundness.ternPoly (y t)).natDegree ≤
+                                            ⌊↑A * Real.logb 3 ↑w.length⌋₊ ∧
+                                          Polynomial.eval 2 (InvariantFilterSoundness.binPoly (y t)) =
+                                              Polynomial.eval 3 (InvariantFilterSoundness.ternPoly (y t)) ∧
+                                            Polynomial.eval 3 (InvariantFilterSoundness.ternPoly (y t)) = ↑(y t)
+'InvariantFilterSoundness.track5a_closed_loop_mahler_gate_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

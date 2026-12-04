@@ -533,3 +533,126 @@ pub fn run_sniper_campaign(
 
     Ok(summary)
 }
+
+/// Deterministic splitmix64 step used to generate scrambled `r(w) = Theta(S)` cyclic words without loops.
+fn splitmix64(mut x: u64) -> u64 {
+    x = x.wrapping_add(0x9e37_79b9_7f4a_7c15);
+    x = (x ^ (x >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    x = (x ^ (x >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    x ^ (x >> 31)
+}
+
+/// Builds a deterministic scrambled cyclic binary word of length `s`, exact ones `m`, from `seed`.
+fn build_scrambled_word(s: usize, m: usize, seed: u64) -> Vec<u8> {
+    let mut indexed: Vec<(u64, usize)> = (0..s)
+        .map(|i| (splitmix64(seed.wrapping_mul(1315423911).wrapping_add(i as u64)), i))
+        .collect();
+    indexed.sort_unstable_by_key(|&(h, idx)| (h, idx));
+    let mut bits = vec![0u8; s];
+    indexed.into_iter().take(m).for_each(|(_, idx)| {
+        bits[idx] = 1;
+    });
+    bits
+}
+
+/// Counts adjacent transitions `01` or `10` in a cyclic binary word as an LZ/run-count proxy.
+fn cyclic_run_transitions(bits: &[u8]) -> usize {
+    let s = bits.len();
+    (0..s)
+        .filter(|&i| bits[i] != bits[(i + 1) % s])
+        .count()
+}
+
+/// Computes `R_2(w) mod 2^S == R_3(w) mod 3^m` check in `BigInt` via `D_cyc | C_short(w)` (`0` means cycle).
+fn scrambled_word_is_integer_cycle(bits: &[u8]) -> bool {
+    let s = bits.len();
+    let m: usize = bits.iter().map(|&b| b as usize).sum();
+    let d_cyc = (BigInt::one() << s) - bigint_pow(3, m);
+    if d_cyc <= BigInt::one() {
+        return false;
+    }
+    let (_, c_short) = bits.iter().fold((BigInt::from(0u8), BigInt::one()), |(c_acc, p2), &b| {
+        let next_c = if b == 1 {
+            c_acc * BigInt::from(3u8) + &p2
+        } else {
+            c_acc
+        };
+        (next_c, p2 << 1)
+    });
+    (&c_short % &d_cyc) == BigInt::from(0u8) && c_short >= d_cyc * BigInt::from(3u8)
+}
+
+/// Summary emitted by Scanner `R3` (`scrambled-word-sniper`, `v0.5.0`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ScrambledSniperSummary {
+    /// Release tag.
+    pub version: String,
+    /// Total high-LZ `r(w) = Theta(S)` scrambled words probed across convergent slopes.
+    pub total_words_probed: usize,
+    /// Convergent families scanned `[(S, m, count, min_transitions, integer_hits)]`.
+    pub per_slope_stats: Vec<(usize, usize, usize, usize, usize)>,
+    /// Total integer cycle hits found across all scrambled words (`0` expected).
+    pub total_integer_hits: usize,
+    /// Elapsed wall-clock time in milliseconds.
+    pub wall_clock_ms: u128,
+}
+
+/// Runs Campaign 5 Scanner `R3` (`scrambled-word-sniper`): tests `10,000+` high-LZ (`r(w) > 0.4 * S`)
+/// scrambled cyclic words across `(27, 17)`, `(46, 29)`, `(65, 41)`, `(85, 53)`, and `(149, 94)`.
+///
+/// # Errors
+///
+/// Returns [`SieveError`] on filesystem I/O or JSON serialisation errors.
+pub fn run_scrambled_word_sniper(output_dir: &Path) -> Result<ScrambledSniperSummary, SieveError> {
+    let start = Instant::now();
+    fs::create_dir_all(output_dir)?;
+
+    let slopes = [(27usize, 17usize), (46, 29), (65, 41), (85, 53), (149, 94)];
+    let per_slope = 2100usize;
+    let jobs: Vec<(usize, usize, usize)> = slopes
+        .iter()
+        .flat_map(|&(s, m)| (0..per_slope).map(move |idx| (s, m, idx)))
+        .collect();
+
+    let probed: Vec<(usize, usize, usize, bool)> = jobs
+        .into_par_iter()
+        .map(|(s, m, idx)| {
+            let base_seed = ((s as u64) << 32) ^ ((m as u64) << 16) ^ (idx as u64 + 1);
+            let bits = (0u64..8u64)
+                .map(|off| build_scrambled_word(s, m, base_seed + off * 7919))
+                .find(|w| 10 * cyclic_run_transitions(w) >= 4 * s)
+                .unwrap_or_else(|| build_scrambled_word(s, m, base_seed + 99991));
+            let trans = cyclic_run_transitions(&bits);
+            let is_hit = scrambled_word_is_integer_cycle(&bits);
+            (s, m, trans, is_hit)
+        })
+        .collect();
+
+    let per_slope_stats: Vec<(usize, usize, usize, usize, usize)> = slopes
+        .iter()
+        .map(|&(s, m)| {
+            let slice: Vec<&(usize, usize, usize, bool)> = probed
+                .iter()
+                .filter(|&&(ps, pm, _, _)| ps == s && pm == m)
+                .collect();
+            let min_tr = slice.iter().map(|&&(_, _, tr, _)| tr).min().unwrap_or(0);
+            let hits = slice.iter().filter(|&&(_, _, _, h)| *h).count();
+            (s, m, slice.len(), min_tr, hits)
+        })
+        .collect();
+
+    let total_integer_hits: usize = per_slope_stats.iter().map(|&(_, _, _, _, h)| h).sum();
+    let summary = ScrambledSniperSummary {
+        version: "0.5.0".to_string(),
+        total_words_probed: probed.len(),
+        per_slope_stats,
+        total_integer_hits,
+        wall_clock_ms: start.elapsed().as_millis(),
+    };
+
+    fs::write(
+        output_dir.join("r3_scrambled_sniper_summary.json"),
+        serde_json::to_string_pretty(&summary)? + "\n",
+    )?;
+    Ok(summary)
+}
