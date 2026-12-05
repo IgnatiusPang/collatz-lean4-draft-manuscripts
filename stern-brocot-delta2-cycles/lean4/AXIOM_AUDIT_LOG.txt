@@ -3819,3 +3819,127 @@ CollatzAnalytic.ExcursionSpreadReturnPinch.track5c_excursion_return_pinch_synthe
 'CollatzAnalytic.ExcursionSpreadReturnPinch.track5c_excursion_return_pinch_synthesis' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.one_sided_quadratic_slope_lacunary_repulsion : (∀ (S₁ m₁ S₂ m₂ : ℕ),
+    S₁.Coprime m₁ →
+      S₂.Coprime m₂ →
+        (S₁, m₁) ≠ (S₂, m₂) →
+          1 ≤ S₁ →
+            S₁ ≤ S₂ →
+              0 < Real.log 2 / Real.log 3 - ↑m₁ / ↑S₁ →
+                Real.log 2 / Real.log 3 - ↑m₁ / ↑S₁ < 1 / (2 * ↑S₁ ^ 2) →
+                  0 < Real.log 2 / Real.log 3 - ↑m₂ / ↑S₂ →
+                    Real.log 2 / Real.log 3 - ↑m₂ / ↑S₂ < 1 / (2 * ↑S₂ ^ 2) → 2 * S₁ < S₂) ∧
+  ∀ (X : ℕ) (F : Finset (ℕ × ℕ)),
+    1 ≤ X →
+      (∀ p ∈ F,
+          p.1.Coprime p.2 ∧
+            1 ≤ p.1 ∧
+              p.1 ≤ X ∧
+                0 < Real.log 2 / Real.log 3 - ↑p.2 / ↑p.1 ∧
+                  Real.log 2 / Real.log 3 - ↑p.2 / ↑p.1 < 1 / (2 * ↑p.1 ^ 2)) →
+        F.card ≤ Nat.log 2 X + 1
+'CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.one_sided_quadratic_slope_lacunary_repulsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.nonconvergent_slice_subquadratic_min_and_barina_cutoff : ∀
+  (S x₀ v₀ : ℕ),
+  1 ≤ S →
+    1 ≤ x₀ →
+      CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+        (∀ (k : ℕ),
+            CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut v₀ x₀ ≤
+              CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀) →
+          have m := CollatzLean.shortcutOnes (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀);
+          have x_min := CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut v₀ x₀;
+          (↑S * Real.log 2 - ↑m * Real.log 3 ≤ ↑m / (3 * ↑x_min) ∧
+              0 < Real.log 2 / Real.log 3 - ↑m / ↑S ∧ Real.log 2 / Real.log 3 - ↑m / ↑S < 1 / (5 * ↑x_min)) ∧
+            (1 / (2 * ↑S ^ 2) ≤ Real.log 2 / Real.log 3 - ↑m / ↑S → 5 * x_min < 2 * S ^ 2 ∧ ↑x_min < 2 / 5 * ↑S ^ 2) ∧
+              (1 / (2 * ↑S ^ 2) ≤ Real.log 2 / Real.log 3 - ↑m / ↑S → 2 ^ 71 < x_min → 76830710680 ≤ S)
+'CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.nonconvergent_slice_subquadratic_min_and_barina_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.gcd_composite_slice_diophantine_and_cofactor_compression : ∀
+  (g s₀ m₀ : ℕ),
+  2 ≤ g →
+    1 ≤ s₀ →
+      1 ≤ m₀ →
+        3 ^ m₀ < 2 ^ s₀ →
+          have S := g * s₀;
+          have m := g * m₀;
+          |↑S * Real.log 2 - ↑m * Real.log 3| = ↑g * |↑s₀ * Real.log 2 - ↑m₀ * Real.log 3| ∧
+            (∀ (C : ℝ) (κ : ℕ),
+                0 < C →
+                  CollatzAnalytic.ParameterizedDiophantineTower.HasLogMeasure 2 3 C κ →
+                    ∀ (x₀ v₀ : ℕ),
+                      1 ≤ x₀ →
+                        CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+                          (∀ (k : ℕ),
+                              CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut v₀ x₀ ≤
+                                CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀) →
+                            CollatzLean.shortcutOnes (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) = m →
+                              ↑(CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut v₀ x₀) ≤
+                                C / (3 * ↑g ^ (κ + 1)) * ↑S ^ (κ + 1)) ∧
+              ∃ Φ, 2 ^ S - 3 ^ m = (2 ^ s₀ - 3 ^ m₀) * Φ ∧ 2 ^ (S - s₀) < Φ ∧ 2 ^ s₀ - 3 ^ m₀ ∣ 2 ^ S - 3 ^ m
+'CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.gcd_composite_slice_diophantine_and_cofactor_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.quadratic_kl_divergence_lower_bound_on_skewed_segments : ∀
+  (p₀ p : ℝ),
+  p₀ ∈ Set.Ioo 0 1 →
+    p ∈ Set.Icc 0 1 →
+      2 / Real.log 2 * (p - p₀) ^ 2 ≤
+        CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy p₀ -
+            CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy p +
+          (p - p₀) * CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.binEntropyDeriv p₀
+'CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.quadratic_kl_divergence_lower_bound_on_skewed_segments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.cycle_climb_descent_skew_and_both_sided_pinsker_deficit : ∀
+  (S x₀ u₀ v₀ : ℕ),
+  1 ≤ S →
+    1 ≤ x₀ →
+      ¬(x₀ = 1 ∨ x₀ = 2) →
+        CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S x₀ = x₀ →
+          u₀ < S →
+            v₀ < S →
+              (∀ (k : ℕ),
+                  CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀ ≤
+                    CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut u₀ x₀) →
+                (∀ (k : ℕ),
+                    CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut v₀ x₀ ≤
+                      CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut k x₀) →
+                  have x_max := CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut u₀ x₀;
+                  have x_min := CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut v₀ x₀;
+                  have S_down := if u₀ < v₀ then v₀ - u₀ else S + v₀ - u₀;
+                  have S_up := S - S_down;
+                  have m_down :=
+                    CollatzLean.shortcutOnes (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S_down x_max);
+                  have m_up :=
+                    CollatzLean.shortcutOnes (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S_up x_min);
+                  have p₀ := Real.log 2 / Real.log 3;
+                  have p_up := ↑m_up / ↑S_up;
+                  have p_down := ↑m_down / ↑S_down;
+                  (S_up + S_down = S ∧
+                      m_up + m_down =
+                          CollatzLean.shortcutOnes (CollatzAnalytic.UniformSpreadCycleExclusion.parityVec S x₀) ∧
+                        1 ≤ S_up ∧
+                          1 ≤ S_down ∧
+                            CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S_up x_min = x_max ∧
+                              CollatzAnalytic.UniformSpreadCycleExclusion.iterShortcut S_down x_max = x_min) ∧
+                    (3 ^ m_down * x_max ≤ 2 ^ S_down * x_min ∧
+                        2 ^ S_up * x_min ^ m_up * x_max ≤ (3 * x_min + 1) ^ m_up * x_min) ∧
+                      (0 < Real.log (↑x_max / ↑x_min) / (↑S_down * Real.log 3) ∧
+                          Real.log (↑x_max / ↑x_min) / (↑S_down * Real.log 3) ≤ p₀ - p_down ∧
+                            (Real.log (↑x_max / ↑x_min) - ↑m_up / (3 * ↑x_min)) / (↑S_up * Real.log 3) ≤ p_up - p₀) ∧
+                        2 / Real.log 2 * Real.log (↑x_max / ↑x_min) ^ 2 / (↑S * Real.log 3 ^ 2) ≤
+                          ↑S_up *
+                              (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy p₀ -
+                                  CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy p_up +
+                                (p_up - p₀) * CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.binEntropyDeriv p₀) +
+                            ↑S_down *
+                              (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy p₀ -
+                                  CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy p_down +
+                                (p_down - p₀) * CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.binEntropyDeriv p₀)
+'CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.cycle_climb_descent_skew_and_both_sided_pinsker_deficit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

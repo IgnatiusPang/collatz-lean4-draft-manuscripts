@@ -1692,3 +1692,61 @@ PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_b
 'PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.PeriodFreeValleySparsity.forward_dyadic_valley_cone_exponential_measure_decay : ∀ (M : ℕ),
+  1 ≤ M →
+    (PostTaoBridge.PeriodFreeValleySparsity.valleyWords M).card =
+        ∑ A ∈ Finset.range (M + 1) with 2 ^ M < 3 ^ A, M.choose A ∧
+      ↑(PostTaoBridge.PeriodFreeValleySparsity.valleyWords M).card ≤ 2 ^ (19 / 20 * ↑M) ∧
+        ∀ (x : ℕ),
+          PostTaoBridge.PeriodFreeValleySparsity.IsNonDroppingFor M x →
+            M * 2 ^ M ≤ x →
+              PostTaoBridge.SubQuinticNecklaceCollapse.terrasVec M x ∈
+                PostTaoBridge.PeriodFreeValleySparsity.valleyWords M
+'PostTaoBridge.PeriodFreeValleySparsity.forward_dyadic_valley_cone_exponential_measure_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PeriodFreeValleySparsity.unconditional_period_free_cycle_minimum_sublinear_sparsity : (∀ (k : ℕ),
+    3 ≤ k →
+      have M := k - (Nat.log 2 k + 1);
+      {x ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+              ∀ (t : ℕ), x ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x}.card ≤
+          2 ^ (k - M) * (PostTaoBridge.PeriodFreeValleySparsity.valleyWords M).card ∧
+        ↑{x ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                ∀ (t : ℕ), x ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x}.card ≤
+          (2 * ↑k) ^ (1 / 20) * 2 ^ (19 / 20 * ↑k)) ∧
+  (∀ (X : ℕ),
+      2 ≤ X →
+        ↑(PostTaoBridge.PeriodFreeValleySparsity.nonDroppingSeedsIn X).card ≤
+          15 * (Real.log ↑X / Real.log 2 + 2) ^ (1 / 20) * ↑X ^ (19 / 20)) ∧
+    ∀ (S x₀ X : ℕ),
+      1 ≤ S →
+        1 ≤ x₀ →
+          x₀ ≤ X →
+            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+              (∀ t < S, x₀ ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x₀) →
+                x₀ ∈ PostTaoBridge.PeriodFreeValleySparsity.nonDroppingSeedsIn X
+'PostTaoBridge.PeriodFreeValleySparsity.unconditional_period_free_cycle_minimum_sublinear_sparsity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.PeriodFreeValleySparsity.unconditional_valley_seed_compression_on_subquadratic_and_beukers_windows : (∃
+    C₁₃,
+    0 < C₁₃ ∧
+      (∀ (S x₀ : ℕ),
+          1 ≤ S →
+            1 ≤ x₀ →
+              PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x₀ = x₀ →
+                (∀ t < S, x₀ ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x₀) →
+                  ↑x₀ ≤ C₁₃ / 3 * ↑S ^ 14 ∧
+                    x₀ ∈ PostTaoBridge.PeriodFreeValleySparsity.nonDroppingSeedsIn ⌊C₁₃ / 3 * ↑S ^ 14⌋₊) ∧
+        ∀ (S : ℕ),
+          2 ≤ S →
+            2 ≤ ⌊C₁₃ / 3 * ↑S ^ 14⌋₊ →
+              ↑(PostTaoBridge.PeriodFreeValleySparsity.nonDroppingSeedsIn ⌊C₁₃ / 3 * ↑S ^ 14⌋₊).card ≤
+                15 * (Real.log (C₁₃ / 3 * ↑S ^ 14) / Real.log 2 + 2) ^ (1 / 20) * (C₁₃ / 3 * ↑S ^ 14) ^ (19 / 20)) ∧
+  ∀ (S : ℕ),
+    3 ≤ S →
+      ↑(PostTaoBridge.PeriodFreeValleySparsity.nonDroppingSeedsIn ⌊2 / 5 * ↑S ^ 2⌋₊).card ≤
+        15 * (Real.log (2 / 5 * ↑S ^ 2) / Real.log 2 + 2) ^ (1 / 20) * (2 / 5 * ↑S ^ 2) ^ (19 / 20)
+'PostTaoBridge.PeriodFreeValleySparsity.unconditional_valley_seed_compression_on_subquadratic_and_beukers_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

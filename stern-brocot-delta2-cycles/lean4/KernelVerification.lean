@@ -11,6 +11,7 @@ import CollatzAnalytic.CircularTwoBalancedStructure
 import CollatzAnalytic.DeltaTwoPhaseTransition
 import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.ExcursionSpreadReturnPinch
+import CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit
 import CollatzAnalytic.LowSelfShiftSwapExclusion
 import CollatzAnalytic.LorenzBraidKnotRigidity
 import CollatzAnalytic.MultiBlockSynchronousClosure
@@ -37,7 +38,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 207
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 212
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -731,3 +732,19 @@ principal Lean 4 declarations across this formalisation workspace.
 
 #check @CollatzAnalytic.ExcursionSpreadReturnPinch.track5c_excursion_return_pinch_synthesis
 #print axioms CollatzAnalytic.ExcursionSpreadReturnPinch.track5c_excursion_return_pinch_synthesis
+
+-- CollatzAnalytic/LacunaryDichotomyAndPinskerDeficit.lean (Pruned Campaign 6 Track 6B Decls 1-5)
+#check @CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.one_sided_quadratic_slope_lacunary_repulsion
+#print axioms CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.one_sided_quadratic_slope_lacunary_repulsion
+
+#check @CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.nonconvergent_slice_subquadratic_min_and_barina_cutoff
+#print axioms CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.nonconvergent_slice_subquadratic_min_and_barina_cutoff
+
+#check @CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.gcd_composite_slice_diophantine_and_cofactor_compression
+#print axioms CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.gcd_composite_slice_diophantine_and_cofactor_compression
+
+#check @CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.quadratic_kl_divergence_lower_bound_on_skewed_segments
+#print axioms CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.quadratic_kl_divergence_lower_bound_on_skewed_segments
+
+#check @CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.cycle_climb_descent_skew_and_both_sided_pinsker_deficit
+#print axioms CollatzAnalytic.LacunaryDichotomyAndPinskerDeficit.cycle_climb_descent_skew_and_both_sided_pinsker_deficit

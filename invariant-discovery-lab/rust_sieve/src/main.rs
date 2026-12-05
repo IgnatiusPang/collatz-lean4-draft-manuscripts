@@ -12,6 +12,8 @@
 //! - `frey-biradix-cg [<spec.json> | --battery] [--record]`: Campaign 5 Scanner `R1` RLT + Stokes engine.
 //! - `cantor-intersection-sieve [--max-n <N>]`: Campaign 5 Scanner `R2` `3`-adic Cantor pinch.
 //! - `scrambled-word-sniper [<batch.json>] [--record]`: Campaign 5 Scanner `R3` `r(w) = Theta(S)` sniper.
+//! - `open-mixture-moment-gate [--record]`: Campaign 6 `Trap #14` open-orbit moment barrier (`AF-0006`).
+//! - `treadmill-audit [<spec.json> | --self-check]`: Pre-Lean anti-treadmill & tautology gate (`v0.6.0`).
 
 use collatz_invariant_sieve::SieveError;
 use collatz_invariant_sieve::cantor_sieve::run_cantor_intersection_sieve;
@@ -21,6 +23,12 @@ use collatz_invariant_sieve::ledger::{
 use collatz_invariant_sieve::phantom_gate::{
     PhantomGateSpec, evaluate_phantom_gate, record_phantom_refutation_to_ledger,
     run_frey_biradix_cg_battery, run_scaling_audit,
+};
+use collatz_invariant_sieve::poincare_moment_gate::{
+    record_open_mixture_refutation_to_ledger, run_open_mixture_moment_gate,
+};
+use collatz_invariant_sieve::treadmill_audit::{
+    LeanProposalSpec, audit_lean_proposal, run_treadmill_audit_self_check,
 };
 use collatz_invariant_sieve::registry::run_mass_sieve;
 use collatz_invariant_sieve::sniper::{run_scrambled_word_sniper, run_sniper_campaign};
@@ -212,9 +220,38 @@ fn main() -> Result<(), SieveError> {
             }
             Ok(())
         }
+        "open-mixture-moment-gate" => {
+            let record_failures = args.iter().any(|a| a == "--record");
+            let rec_id = if record_failures {
+                Some(record_open_mixture_refutation_to_ledger(
+                    &output_dir,
+                    &agent_md_path,
+                )?)
+            } else {
+                None
+            };
+            let summary = run_open_mixture_moment_gate(Some(&output_dir), rec_id)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+            Ok(())
+        }
+        "treadmill-audit" => {
+            let use_self_check = args.iter().any(|a| a == "--self-check")
+                || args.get(1).is_none_or(|a| a.starts_with("--"));
+            if use_self_check {
+                let summary = run_treadmill_audit_self_check();
+                println!("{}", serde_json::to_string_pretty(&summary)?);
+            } else {
+                let spec_path = &args[1];
+                let raw = fs::read_to_string(spec_path)?;
+                let spec: LeanProposalSpec = serde_json::from_str(&raw)?;
+                let verdict = audit_lean_proposal(&spec);
+                println!("{}", serde_json::to_string_pretty(&verdict)?);
+            }
+            Ok(())
+        }
         "-h" | "--help" | "help" => {
             println!(
-                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json> | frey-biradix-cg [<spec.json> | --battery] | cantor-intersection-sieve [--max-n <N>] | scrambled-word-sniper [<spec.json>] [--record]]"
+                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json> | frey-biradix-cg [<spec.json> | --battery] | cantor-intersection-sieve [--max-n <N>] | scrambled-word-sniper [<spec.json>] [--record] | open-mixture-moment-gate [--record] | treadmill-audit [<spec.json> | --self-check]]"
             );
             Ok(())
         }

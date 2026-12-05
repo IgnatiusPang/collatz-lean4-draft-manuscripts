@@ -3,7 +3,7 @@
 - **Toolchain:** `leanprover/lean4:v4.36.0` ([`lean-toolchain`](lean-toolchain))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends strictly on `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (13 Files)
+## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (14 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -20,12 +20,13 @@
 | [`PostTaoBridge/SmoothBiRadixCrtTailPinch.lean`](PostTaoBridge/SmoothBiRadixCrtTailPinch.lean) | Campaign 4 Phase 2: unit-slope translation barrier mod `q ∣ (2^S - 3^m)`, smooth bi-radix CRT equivalence (`remTwoBohm = remThreeBohm`) + `(65, 41)` Sturmian/`wEvader65` refutation & `F2` acceptance, `3`-adic tail-pinch seed recovery, single-atom grain floor `1 / 2^(B₀ - 2)` vs `m`-shift amplification, Side B (`64/64` at `(10, 4)` + Parseval identity) & Side A (twisted Horner + signed dual majorant `< 1`), and Phase-2 synthesis | `prime_divisor_fixed_word_slope_one_translation_barrier`, `smooth_biradix_crt_cycle_iff_equal_remainders`, `logarithmic_three_adic_tail_pinch_necessary_condition`, `single_atom_dyadic_shell_grain_floor_and_cycle_shift_amplification`, `parseval_singleton_splitting_barrier_and_signed_convolution_bridge`, `phase2_smooth_biradix_open_gap_tier3a_synthesis` |
 | [`PostTaoBridge/ThreeAdicClimbingCantorPinch.lean`](PostTaoBridge/ThreeAdicClimbingCantorPinch.lean) | Campaign 4 Phase 5 & Master Synthesis: `strictClimbingCantorSet N` units, binomial ceiling & universal `(3/2) * 3^(-0.05 N)` exponential sparsity (`N ≥ 1`), strictly climbing & spread-product cycle membership, memo-free `backwardCantorReachable` equivalence + kernel `decide` certs (`0` odd hits `N=6..14`, `6` exact `N=10` hits/starters, `min_odd` milestones `13..167`), slow-climb exclusion under exponential lower floor, and 5-phase / 3-gate master synthesis | `strictClimbingCantorSet_mem_units`, `strict_climbing_cantor_binomial_exponential_sparsity`, `cycle_min_to_max_segment_strict_cantor_membership`, `strict_cantor_small_box_zero_hits_and_glide_bijection_cert`, `cantor_exponential_min_floor_excludes_slow_climbing_cycles`, `campaign4_five_phase_tier3_master_synthesis` |
 | [`PostTaoBridge/PostExhaustionCarryTransferMixing.lean`](PostTaoBridge/PostExhaustionCarryTransferMixing.lean) | Campaign 5 Track 5B: joint bi-radix `(ZMod (2^B) × ZMod (3^N))` carry-regeneration transition (`1 < x`), Plancherel `L²` discrepancy decomposition & active-orbit variance splitting past `t > k/2`, non-monotone distinct-state zig-zag upgrade of `Campaign4ThreeGateSoundnessHyp`, bilinear Fourier contractivity (`ρ_N^r` decay on `0^⊥`), Rung 5B-1 (`ρ_N < 1` -> `HasNatDensityOne`), Rung 5B-2 (Cramér glides `x₀ = 31, 35655` vs `< 2^(-k)` / `δ > 1` shell exclusion), and Track 5B synthesis | `joint_biradix_carry_state_transition_identity`, `post_exhaustion_active_l2_variance_decomposition`, `carry_regeneration_bilinear_fourier_contractivity_step`, `rungs_5b1_spectral_gap_implies_unconditional_nat_density_one`, `cramer_carry_large_deviation_shell_exclusion_floor`, `track5b_post_exhaustion_mixing_bridge_synthesis` |
+| [`PostTaoBridge/PeriodFreeValleySparsity.lean`](PostTaoBridge/PeriodFreeValleySparsity.lean) | Pruned Campaign 6 Track 6A: unconditional forward `2`-adic valley cone `valleyWords M` (`2^M < 3^A`) with `(12, 7, 19)` Chernoff bound `2^{0.95 M}`, period-free sublinear sparsity `O((log₂ X + 2)^{1/20} X^{19/20})` across all periods `S ≥ 1`, and compression to `S^{13.30}` (Beukers `κ = 13`) and `S^{1.90} = o(S^2)` (subquadratic `[1, (2/5) S^2]`) | `forward_dyadic_valley_cone_exponential_measure_decay`, `unconditional_period_free_cycle_minimum_sublinear_sparsity`, `unconditional_valley_seed_compression_on_subquadratic_and_beukers_windows` |
 
 ## 2. Effective Two-Logarithm Padé & Beukers–Rhin Supporting Stack (`CollatzAnalytic/`, 11 Files)
 
 - [`CollatzAnalytic/TwoLogPadeBeukersSharp.lean`](CollatzAnalytic/TwoLogPadeBeukersSharp.lean) (Beukers–Rhin 2D rational kernel identity & saddle bound, Gear-3 `L = 27720` sharpening `κ = 14 → 13`, and parametric cycle minimum cap: `beukers_rhin_2d_rational_kernel_identity`, `beukers_rhin_2d_kernel_saddle_upper_bound`, `linear_form_two_log_kappa13_unconditional`, `collatz_cycle_kappa13_and_parametric_min_cap`), [`CollatzAnalytic/TwoLogMeasureSharp.lean`](CollatzAnalytic/TwoLogMeasureSharp.lean) (`linear_form_kappa14_tight_small`), [`CollatzAnalytic/LinearFormBridge.lean`](CollatzAnalytic/LinearFormBridge.lean) (`pow_sub_ge_linear_form`), [`CollatzAnalytic/TwoLogMeasure.lean`](CollatzAnalytic/TwoLogMeasure.lean), [`CollatzAnalytic/TwoLogIntegral.lean`](CollatzAnalytic/TwoLogIntegral.lean), [`CollatzAnalytic/TwoLogBounds.lean`](CollatzAnalytic/TwoLogBounds.lean), [`CollatzAnalytic/PadeCriterion.lean`](CollatzAnalytic/PadeCriterion.lean), [`CollatzAnalytic/RhinBridge.lean`](CollatzAnalytic/RhinBridge.lean), [`CollatzAnalytic/LcmBoundChebyshev.lean`](CollatzAnalytic/LcmBoundChebyshev.lean), [`CollatzAnalytic/LcmBound.lean`](CollatzAnalytic/LcmBound.lean), [`CollatzAnalytic/LcmBase291Cert.lean`](CollatzAnalytic/LcmBase291Cert.lean).
 
-## 3. Verification (`109/109` Audited Declarations across `25` Files)
+## 3. Verification (`112/112` Audited Declarations across `26` Files)
 
 ```bash
 python3 ../simulations/verify_lean4_kernel.py --rebuild
@@ -33,6 +34,7 @@ python3 ../simulations/verify_post_tao_bridge.py
 python3 ../simulations/verify_cond_entropy_carry.py
 python3 ../simulations/verify_conditional_tier3_and_necklaces.py
 python3 ../simulations/verify_campaign3_padic_tao_mahler.py
+python3 ../simulations/verify_campaign6_unconditional_sieve.py
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-04 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-05 -->

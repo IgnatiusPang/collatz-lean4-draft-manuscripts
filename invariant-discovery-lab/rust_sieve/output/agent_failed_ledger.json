@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "total_entries": 5,
+  "total_entries": 6,
   "entries": [
     {
       "id": "AF-0001",
@@ -153,6 +153,33 @@
       "claim_equiv_hash": "a0fb6b82dfc13991",
       "observable_affine_hash": "a0fb6b82dfc13991",
       "ordinal_rank_hash": "a0fb6b82dfc13991"
+    },
+    {
+      "id": "AF-0006",
+      "family": "POINCARE_MOMENT_GATE",
+      "ansatz_class": "open_orbit_convex_mixture_moment_stationarity",
+      "canonical_signature": "a1d9201e69b78cd40c42e0a71d770acb858ad8d89b9cbccf0748f0d51e18a353",
+      "gate": "OpenMixtureMomentGate",
+      "refutation_certificate": {
+        "cert_type": "ConcreteFoilCounterexample",
+        "foil_tag": "F8|OpenMix",
+        "witness": "D=5 r=1 (4 steps w=1/4) & D=6 r=2 (22 steps denom=271 on circuit-free [5,63])",
+        "metric": "moments_matched=21/21"
+      },
+      "autopsy": "Open interior collatzShortStep transitions on circuit-free [5, 2^D - 1] admit exact stationary convex mixtures matching all degree<=1 (D=5, 4 steps) and degree<=2 (D=6, 22 steps, denom 271) binary moments.",
+      "ansatz_claim": "Low-degree open-orbit bit moments (r <= 2) refute cycles via linear Poincaré potentials on [5, 2^D - 1].",
+      "foil_fail_mask": 128,
+      "foil_fail_signature": "F8|OpenMix",
+      "minimal_counterexample": {
+        "foil_id": "F8|OpenMix",
+        "witness": "D=5 r=1 (4 steps w=1/4) & D=6 r=2 (22 steps denom=271 on circuit-free [5,63])",
+        "complexity_key": 6,
+        "metric": "moments_matched=21/21"
+      },
+      "diagnostic_root_cause": "Rank-underdetermined interior transitions (2^{D-2} > moment capacity) allow exact convex stationarity without closed circuits (Trap #14).",
+      "claim_equiv_hash": "64b990e5b4d26b54",
+      "observable_affine_hash": "64b990e5b4d26b54",
+      "ordinal_rank_hash": "64b990e5b4d26b54"
     }
   ]
 }

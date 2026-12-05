@@ -4,7 +4,7 @@
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid & Barrier Modules (24 Files)
+## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid & Barrier Modules (25 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -27,6 +27,7 @@
 | [`CollatzAnalytic/MultiBlockTandemRunFiniteness.lean`](CollatzAnalytic/MultiBlockTandemRunFiniteness.lean) | **Campaign 4 Phase 3 (Multi-Block Tandem-Run Finiteness & Weak-$*$ Solenoid Barrier):** Proper sub-block non-vanishing offset along primitive cycles, general `r`-block tandem-run divisibility and logarithmic height step, universal `r ≤ 1.046 log_2(S / L)` asymptotic exclusion bound, 3-block non-Stern–Brocot certificate (`S = 5300`), `{2, 3}`-solenoidal `ZMod (2^K) × ZMod (3^K)` horseshoe embedding vs occupation-density decay, and 4-term `{2, 3}`-unit sub-sum / super-logarithmic LZ frontier | `primitive_cycle_proper_block_offset_ne_zero`, `arbitrary_block_tandem_run_divisibility_and_height_step`, `universal_multiblock_tandem_run_cycle_bound`, `three_block_non_stern_brocot_tandem_exclusion_witness`, `solenoidal_z2_z3_weak_star_horseshoe_barrier`, `four_term_two_three_unit_subsum_and_lz_frontier_synthesis` |
 | [`CollatzAnalytic/BidirectionalSubwordCollisionVise.lean`](CollatzAnalytic/BidirectionalSubwordCollisionVise.lean) | **Campaign 4 Phase 4 (Bidirectional Subword Collision Vise & Superlinear Height Bound):** Bidirectional `(w_past, w_fut)` `{2, 3}`-smooth CRT state lock (`2^W 3^M ∣ x_mid - y_mid`), distinct cyclic collision floor, `wEvader65Short` length-`(29, 10)` bidirectional certificate (`2^10 * 3^19 = 1190155742208`), shell-weighted Hamming entropy pigeonhole, unconditional superlinear height lower bound `S^{1 / h(log 2 / log 3) - ε} ≤ c⁻¹ x_max` (`1 / h > 1.0526`), and Witt-Frobenius `(2 - X) ∣ P` vs Terras mod-`2^k` equivalence barrier | `bidirectional_local_subword_crt_state_lock`, `distinct_cycle_states_bidirectional_collision_floor`, `evader65_bidirectional_subword_433m_exclusion`, `adversarial_weight_shell_entropy_pigeonhole`, `unconditional_superlinear_cycle_max_height_bound`, `witt_frobenius_mod_two_pow_terras_equivalence_barrier` |
 | [`CollatzAnalytic/ExcursionSpreadReturnPinch.lean`](CollatzAnalytic/ExcursionSpreadReturnPinch.lean) | **Campaign 5 Track 5C (Large-Excursion Return-Glide Pinch & Lorenz-Overshoot Coupling):** Exhaustive Track 5A vs Track 5C regime dichotomy, scale-inverted exponential return-glide duration floor `2^{⌊log_2 x_min⌋ / 15} ≤ 5300 * S` and closed length-`S` return itinerary, large-excursion logarithmic `lorenzOverDefect` floor, peak-descent forced excess halving ratio `3^{m_down} * x_max < 2^{S_down} * (2 * x_min)` with non-monotone zig-zag product-spread dominance, excursion-driven `P^+(2^S - 3^m) → ∞` cutoff, and unified `3A-0` Problem I synthesis | `cycle_two_regime_poly_vs_large_excursion_dichotomy`, `scale_inverted_exponential_return_glide_duration`, `large_excursion_lorenz_overdefect_logarithmic_floor`, `peak_descent_forced_excess_halving_ratio`, `p_adic_prime_divisibility_vs_excursion_peak_floor`, `track5c_excursion_return_pinch_synthesis` |
+| [`CollatzAnalytic/LacunaryDichotomyAndPinskerDeficit.lean`](CollatzAnalytic/LacunaryDichotomyAndPinskerDeficit.lean) | **Pruned Campaign 6 Track 6B (Lacunary Repulsion, Subquadratic Compression, & Both-Sided Pinsker Deficit):** Purely algebraic `2 * S₁ < S₂` one-sided quadratic repulsion (`≤ Nat.log 2 X + 1` per `[1, X]`), sharp cycle gap forcing `5 * x_min < 2 * S^2` (`76830710680 ≤ S` under `2^71 < x_min`) on non-convergent slices, composite-GCD `g^{-(κ+1)}` compression + `2^{S - s₀} < Φ` cofactor split, universal quadratic Pinsker inequality on `[0, 1]`, and simultaneous `(climb, descent)` slope skew + total KL deficit | `one_sided_quadratic_slope_lacunary_repulsion`, `nonconvergent_slice_subquadratic_min_and_barina_cutoff`, `gcd_composite_slice_diophantine_and_cofactor_compression`, `quadratic_kl_divergence_lower_bound_on_skewed_segments`, `cycle_climb_descent_skew_and_both_sided_pinsker_deficit` |
 | [`CollatzSynthesis/AdjacentShiftEvaderBarrier.lean`](CollatzSynthesis/AdjacentShiftEvaderBarrier.lean) | Side B `FI-005` adjacent 1-shift lower bound (`> 10.82 * D`) and Side A `I1-b` ternary short lattice witness (`< D / 360000`) on `wEvader65` | `blkSelQ`, `adjShiftDiffU`, `evader65TernaryCoeffs`, `ternaryLatticeSum`, `adjacent_shift_diff_evader65_barrier`, `ternary_lattice_short_vector_evader65_witness` |
 | [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65` | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
 | [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149` | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
@@ -53,15 +54,15 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 45-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 46-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 44 library modules + KernelVerification.lean fresh from .lean source
-# and assert all 207 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 45 library modules + KernelVerification.lean fresh from .lean source
+# and assert all 212 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 
 # Or full standalone Lake build from a clean clone:
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-04 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-05 -->

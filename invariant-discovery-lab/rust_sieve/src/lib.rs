@@ -12,10 +12,12 @@ pub mod gates;
 pub mod generator;
 pub mod ledger;
 pub mod phantom_gate;
+pub mod poincare_moment_gate;
 pub mod profile;
 pub mod registry;
 pub mod sniper;
 pub mod sos_dual;
+pub mod treadmill_audit;
 
 use thiserror::Error;
 

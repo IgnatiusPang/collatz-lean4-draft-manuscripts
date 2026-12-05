@@ -17,11 +17,12 @@ import PostTaoBridge.TwoThreeAdicResonanceDecoupling
 import PostTaoBridge.SmoothBiRadixCrtTailPinch
 import PostTaoBridge.ThreeAdicClimbingCantorPinch
 import PostTaoBridge.PostExhaustionCarryTransferMixing
+import PostTaoBridge.PeriodFreeValleySparsity
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 109
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 112
 principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
 linear-form interfaces.
 -/
@@ -367,3 +368,13 @@ linear-form interfaces.
 
 #check @PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis
 #print axioms PostTaoBridge.PostExhaustionCarryTransferMixing.track5b_post_exhaustion_mixing_bridge_synthesis
+
+-- PostTaoBridge.PeriodFreeValleySparsity (Pruned Campaign 6 Track 6A Decls 1-3)
+#check @PostTaoBridge.PeriodFreeValleySparsity.forward_dyadic_valley_cone_exponential_measure_decay
+#print axioms PostTaoBridge.PeriodFreeValleySparsity.forward_dyadic_valley_cone_exponential_measure_decay
+
+#check @PostTaoBridge.PeriodFreeValleySparsity.unconditional_period_free_cycle_minimum_sublinear_sparsity
+#print axioms PostTaoBridge.PeriodFreeValleySparsity.unconditional_period_free_cycle_minimum_sublinear_sparsity
+
+#check @PostTaoBridge.PeriodFreeValleySparsity.unconditional_valley_seed_compression_on_subquadratic_and_beukers_windows
+#print axioms PostTaoBridge.PeriodFreeValleySparsity.unconditional_valley_seed_compression_on_subquadratic_and_beukers_windows
