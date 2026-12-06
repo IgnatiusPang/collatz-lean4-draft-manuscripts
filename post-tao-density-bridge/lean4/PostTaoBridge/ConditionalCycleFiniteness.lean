@@ -222,16 +222,16 @@ theorem f1_minus_foil_violates_stopping_tail_hypothesis :
 noncomputable def primeRadical (n : ℕ) : ℕ :=
   ∏ p ∈ n.primeFactors, p
 
-private lemma primeRadical_pos {n : ℕ} (_hn : 1 ≤ n) : 1 ≤ primeRadical n := by
+lemma primeRadical_pos {n : ℕ} (_hn : 1 ≤ n) : 1 ≤ primeRadical n := by
   unfold primeRadical
   exact Finset.prod_pos fun p hp => (Nat.prime_of_mem_primeFactors hp).pos
 
-private lemma primeRadical_le {n : ℕ} (hn : 1 ≤ n) : primeRadical n ≤ n := by
+lemma primeRadical_le {n : ℕ} (hn : 1 ≤ n) : primeRadical n ≤ n := by
   unfold primeRadical
   have hdvd : (∏ p ∈ n.primeFactors, p) ∣ n := Nat.prod_primeFactors_dvd n
   exact Nat.le_of_dvd hn hdvd
 
-private lemma primeRadical_mul_le (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
+lemma primeRadical_mul_le (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
     primeRadical (a * b) ≤ primeRadical a * primeRadical b := by
   unfold primeRadical
   have hsub : (a * b).primeFactors ⊆ a.primeFactors ∪ b.primeFactors := by
@@ -255,7 +255,7 @@ private lemma primeRadical_mul_le (a b : ℕ) (ha : 1 ≤ a) (hb : 1 ≤ b) :
               (Nat.prime_of_mem_primeFactors hp).pos
   exact h1.trans h2
 
-private lemma primeRadical_prime_pow (p k : ℕ) (hp : p.Prime) :
+lemma primeRadical_prime_pow (p k : ℕ) (hp : p.Prime) :
     primeRadical (p ^ k) ≤ p := by
   rcases eq_or_ne k 0 with rfl | hk
   · simp [primeRadical]; exact hp.pos

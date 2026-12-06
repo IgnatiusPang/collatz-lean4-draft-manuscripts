@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import Mathlib.Data.Nat.PadicValNat
+import InvariantFilterSoundness.CarryPolyFoundations
 
 /-!
 # Wave-2 Winner `W2-B`: Exact Syracuse Hamming-Carry Conservation & Halving Budget
@@ -55,30 +56,6 @@ lemma popcount2_two_mul_add_one (k : ℕ) : popcount2 (2 * k + 1) = popcount2 k 
   rw [popcount2]
   simp only [show 2 * k + 1 ≠ 0 by omega, ↓reduceDIte, hmod, hdiv]
   ring
-
-private lemma padicValNat_two_odd (k : ℕ) : padicValNat 2 (2 * k + 1) = 0 := by
-  rw [Nat.padicValNat_def]
-  exact multiplicity_eq_zero_of_not_dvd (by omega)
-
-private lemma padicValNat_two_mul {k : ℕ} (hk : k ≠ 0) :
-    padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-  rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  have h2ne0 : (2 : ℕ) ≠ 0 := by decide
-  have h2ne1 : (2 : ℕ) ≠ 1 := by decide
-  have hmul_ne : 2 * k ≠ 0 := Nat.mul_ne_zero h2ne0 hk
-  refine le_antisymm ?_ ?_
-  · by_contra hgt
-    have hge : multiplicity 2 k + 2 ≤ multiplicity 2 (2 * k) := by omega
-    have hd : 2 ^ (multiplicity 2 k + 2) ∣ 2 * k :=
-      (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mpr hge
-    rw [show multiplicity 2 k + 2 = 1 + (multiplicity 2 k + 1) by ring, pow_add, pow_one] at hd
-    have hd' : 2 ^ (multiplicity 2 k + 1) ∣ k := (Nat.mul_dvd_mul_iff_left (by decide)).mp hd
-    have hm := (Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mp hd'
-    omega
-  · have hd : 2 ^ (multiplicity 2 k + 1) ∣ 2 * k := by
-      rw [add_comm, pow_add, pow_one]
-      exact Nat.mul_dvd_mul_left 2 ((Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mpr le_rfl)
-    exact (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mp hd
 
 /-- **Universal Trailing-Run Identity:**
 `popcount2 (n + 1) + padicValNat 2 (n + 1) = popcount2 n + 1` for every `n : ℕ`. -/

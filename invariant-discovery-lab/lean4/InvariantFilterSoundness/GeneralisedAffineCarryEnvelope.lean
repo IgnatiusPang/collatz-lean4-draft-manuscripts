@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import InvariantFilterSoundness.CarryPolyFoundations
 import InvariantFilterSoundness.InjectiveHammingCarryPinch
 
 /-!
@@ -30,30 +31,6 @@ open scoped BigOperators
 def syracuseGenOdd (d n : ℕ) : ℕ :=
   (3 * n + d) / 2 ^ padicValNat 2 (3 * n + d)
 
-private lemma padicValNat_two_odd_g3 (k : ℕ) : padicValNat 2 (2 * k + 1) = 0 := by
-  rw [Nat.padicValNat_def]
-  exact multiplicity_eq_zero_of_not_dvd (by omega)
-
-private lemma padicValNat_two_mul_g3 {k : ℕ} (hk : k ≠ 0) :
-    padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-  rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  have h2ne0 : (2 : ℕ) ≠ 0 := by decide
-  have h2ne1 : (2 : ℕ) ≠ 1 := by decide
-  have hmul_ne : 2 * k ≠ 0 := Nat.mul_ne_zero h2ne0 hk
-  refine le_antisymm ?_ ?_
-  · by_contra hgt
-    have hge : multiplicity 2 k + 2 ≤ multiplicity 2 (2 * k) := by omega
-    have hd : 2 ^ (multiplicity 2 k + 2) ∣ 2 * k :=
-      (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mpr hge
-    rw [show multiplicity 2 k + 2 = 1 + (multiplicity 2 k + 1) by ring, pow_add, pow_one] at hd
-    have hd' : 2 ^ (multiplicity 2 k + 1) ∣ k := (Nat.mul_dvd_mul_iff_left (by decide)).mp hd
-    have hm := (Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mp hd'
-    omega
-  · have hd : 2 ^ (multiplicity 2 k + 1) ∣ 2 * k := by
-      rw [add_comm, pow_add, pow_one]
-      exact Nat.mul_dvd_mul_left 2 ((Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mpr le_rfl)
-    exact (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mp hd
-
 private lemma carries2_two_mul (a b : ℕ) : carries2 (2 * a) (2 * b) = carries2 a b := by
   unfold carries2
   rw [show 2 * a + 2 * b = 2 * (a + b) by ring,
@@ -67,7 +44,7 @@ theorem odd_add_carries2_decomp (i j : ℕ) :
       carries2 i j + padicValNat 2 ((2 * i + 1) + (2 * j + 1)) := by
   have hsum : (2 * i + 1) + (2 * j + 1) = 2 * (i + j + 1) := by ring
   have hv : padicValNat 2 (2 * (i + j + 1)) = padicValNat 2 (i + j + 1) + 1 :=
-    padicValNat_two_mul_g3 (by omega)
+    padicValNat_two_mul (by omega)
   have hp_succ := popcount2_succ_add_padicValNat (i + j)
   have hle : popcount2 (i + j) ≤ popcount2 i + popcount2 j := popcount2_add_le i j
   unfold carries2
@@ -105,15 +82,15 @@ theorem gen_syracuse_valuation_le_two_stage_carries (j k : ℕ) :
   · have hu1 : 1 ≤ u := by omega
     have hv_ge2 : 2 ≤ padicValNat 2 ((2 * k + 1) + (2 * j + 1)) := by
       rw [hsum1, hu, show 2 * (2 * u) = 2 * (2 * u) by ring,
-        padicValNat_two_mul_g3 (by omega), padicValNat_two_mul_g3 (by omega)]
+        padicValNat_two_mul (by omega), padicValNat_two_mul (by omega)]
       omega
     have h3_odd : 3 * (2 * k + 1) + (2 * j + 1) = 2 * (2 * (k + u) + 1) := by omega
     have hv3_1 : padicValNat 2 (3 * (2 * k + 1) + (2 * j + 1)) = 1 := by
-      rw [h3_odd, padicValNat_two_mul_g3 (by omega), padicValNat_two_odd_g3]
+      rw [h3_odd, padicValNat_two_mul (by omega), padicValNat_two_odd]
     omega
   · have hsum_u : (2 * k + 1) + (2 * j + 1) = 2 * (2 * u + 1) := by omega
     have hv1 : padicValNat 2 ((2 * k + 1) + (2 * j + 1)) = 1 := by
-      rw [hsum_u, padicValNat_two_mul_g3 (by omega), padicValNat_two_odd_g3]
+      rw [hsum_u, padicValNat_two_mul (by omega), padicValNat_two_odd]
     have hcar2 : carries2 (2 * (2 * k + 1)) ((2 * k + 1) + (2 * j + 1)) =
         carries2 (2 * k + 1) (2 * u + 1) := by
       rw [hsum_u, carries2_two_mul]
@@ -121,7 +98,7 @@ theorem gen_syracuse_valuation_le_two_stage_carries (j k : ℕ) :
     have h3_eq : 3 * (2 * k + 1) + (2 * j + 1) = 2 * ((2 * k + 1) + (2 * u + 1)) := by omega
     have hv3_eq : padicValNat 2 (3 * (2 * k + 1) + (2 * j + 1)) =
         padicValNat 2 ((2 * k + 1) + (2 * u + 1)) + 1 := by
-      rw [h3_eq, padicValNat_two_mul_g3 (by omega)]
+      rw [h3_eq, padicValNat_two_mul (by omega)]
     omega
 
 /-- **Generalised Archimedean Carry Ceiling (`∀ d, n ≥ 1`):**
@@ -331,8 +308,8 @@ private lemma syracuseGenOdd_mul_pow2 {n k u : ℕ} (hk : 3 * n + k = 2 * u) (hu
     syracuseGenOdd k n = u := by
   unfold syracuseGenOdd
   have hv : padicValNat 2 (3 * n + k) = 1 := by
-    rw [hk, padicValNat_two_mul_g3 (by omega), show u = 2 * (u / 2) + 1 by omega,
-      padicValNat_two_odd_g3]
+    rw [hk, padicValNat_two_mul (by omega), show u = 2 * (u / 2) + 1 by omega,
+      padicValNat_two_odd]
   rw [hv, hk]; simp
 
 private lemma syracuseGenOdd_mul_pow8 {n k u : ℕ} (hk : 3 * n + k = 8 * u) (hu : u % 2 = 1) :
@@ -340,9 +317,9 @@ private lemma syracuseGenOdd_mul_pow8 {n k u : ℕ} (hk : 3 * n + k = 8 * u) (hu
   unfold syracuseGenOdd
   have hv : padicValNat 2 (3 * n + k) = 3 := by
     rw [hk, show 8 * u = 2 * (2 * (2 * u)) by ring,
-      padicValNat_two_mul_g3 (by omega), padicValNat_two_mul_g3 (by omega),
-      padicValNat_two_mul_g3 (by omega), show u = 2 * (u / 2) + 1 by omega,
-      padicValNat_two_odd_g3]
+      padicValNat_two_mul (by omega), padicValNat_two_mul (by omega),
+      padicValNat_two_mul (by omega), show u = 2 * (u / 2) + 1 by omega,
+      padicValNat_two_odd]
   rw [hv, hk]; simp
 
 /-- **Real Non-Trivial Cycles on `3n + 5` & `3n + 7` Realising Exact Carry Conservation:**

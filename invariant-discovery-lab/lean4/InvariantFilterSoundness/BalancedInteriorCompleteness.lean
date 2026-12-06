@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import InvariantFilterSoundness.CarryPolyFoundations
 import InvariantFilterSoundness.InjectiveHammingCarryPinch
 
 /-!
@@ -22,30 +23,6 @@ Constructs three explicit infinite odd families `(w_r, u_r, q_r)` (`w_0 = 41`, `
 -/
 
 namespace InvariantFilterSoundness
-
-private lemma padicValNat_two_odd_b1 (k : ℕ) : padicValNat 2 (2 * k + 1) = 0 := by
-  rw [Nat.padicValNat_def]
-  exact multiplicity_eq_zero_of_not_dvd (by omega)
-
-private lemma padicValNat_two_mul_b1 {k : ℕ} (hk : k ≠ 0) :
-    padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-  rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  have h2ne0 : (2 : ℕ) ≠ 0 := by decide
-  have h2ne1 : (2 : ℕ) ≠ 1 := by decide
-  have hmul_ne : 2 * k ≠ 0 := Nat.mul_ne_zero h2ne0 hk
-  refine le_antisymm ?_ ?_
-  · by_contra hgt
-    have hge : multiplicity 2 k + 2 ≤ multiplicity 2 (2 * k) := by omega
-    have hd : 2 ^ (multiplicity 2 k + 2) ∣ 2 * k :=
-      (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mpr hge
-    rw [show multiplicity 2 k + 2 = 1 + (multiplicity 2 k + 1) by ring, pow_add, pow_one] at hd
-    have hd' : 2 ^ (multiplicity 2 k + 1) ∣ k := (Nat.mul_dvd_mul_iff_left (by decide)).mp hd
-    have hm := (Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mp hd'
-    omega
-  · have hd : 2 ^ (multiplicity 2 k + 1) ∣ 2 * k := by
-      rw [add_comm, pow_add, pow_one]
-      exact Nat.mul_dvd_mul_left 2 ((Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mpr le_rfl)
-    exact (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mp hd
 
 private lemma popcount2_18_loc : popcount2 18 = 2 := by
   rw [show (18 : ℕ) = 2 * 9 by decide, popcount2_two_mul]
@@ -242,11 +219,11 @@ theorem balancedWitnessW_exact_profile (r : ℕ) :
     bitLength2_eq_of_bounds (by omega) hb3 (by omega) (by omega)
   obtain ⟨⟨k, hk⟩, ⟨m, hm⟩⟩ := balancedWitnessW_vals r
   have hv1 : padicValNat 2 (balancedWitnessW r + 1) = 1 := by
-    rw [hk, padicValNat_two_mul_b1 (by omega), padicValNat_two_odd_b1]
+    rw [hk, padicValNat_two_mul (by omega), padicValNat_two_odd]
   have hv3 : padicValNat 2 (3 * balancedWitnessW r + 1) = 2 := by
     rw [hm, show 4 * (2 * m + 1) = 2 * (2 * (2 * m + 1)) by ring,
-      padicValNat_two_mul_b1 (by omega), padicValNat_two_mul_b1 (by omega),
-      padicValNat_two_odd_b1]
+      padicValNat_two_mul (by omega), padicValNat_two_mul (by omega),
+      padicValNat_two_odd]
   have hcar : carries2 (2 * balancedWitnessW r) (balancedWitnessW r + 1) = 2 * r + 1 := by
     unfold carries2
     rw [show 2 * balancedWitnessW r + (balancedWitnessW r + 1) = 3 * balancedWitnessW r + 1 by ring,
@@ -346,10 +323,10 @@ theorem balancedWitnessU_exact_profile (r : ℕ) :
   obtain ⟨⟨k, hk⟩, ⟨m, hm⟩⟩ := balancedWitnessU_vals r
   have hv1 : padicValNat 2 (balancedWitnessU r + 1) = 2 := by
     rw [hk, show 4 * (2 * k + 1) = 2 * (2 * (2 * k + 1)) by ring,
-      padicValNat_two_mul_b1 (by omega), padicValNat_two_mul_b1 (by omega),
-      padicValNat_two_odd_b1]
+      padicValNat_two_mul (by omega), padicValNat_two_mul (by omega),
+      padicValNat_two_odd]
   have hv3 : padicValNat 2 (3 * balancedWitnessU r + 1) = 1 := by
-    rw [hm, padicValNat_two_mul_b1 (by omega), padicValNat_two_odd_b1]
+    rw [hm, padicValNat_two_mul (by omega), padicValNat_two_odd]
   have hcar : carries2 (2 * balancedWitnessU r) (balancedWitnessU r + 1) = 6 * r + 4 := by
     unfold carries2
     rw [show 2 * balancedWitnessU r + (balancedWitnessU r + 1) = 3 * balancedWitnessU r + 1 by ring,
@@ -422,13 +399,13 @@ theorem balancedWitnessQ_exact_profile (r : ℕ) :
   have hv1Q : padicValNat 2 (balancedWitnessQ r + 1) = 3 := by
     unfold balancedWitnessQ
     rw [show 4 * balancedWitnessW r + 3 + 1 = 2 * (2 * (balancedWitnessW r + 1)) by ring,
-      padicValNat_two_mul_b1 (by omega), padicValNat_two_mul_b1 (by omega), hv1W]
+      padicValNat_two_mul (by omega), padicValNat_two_mul (by omega), hv1W]
   have hv3Q : padicValNat 2 (3 * balancedWitnessQ r + 1) = 1 := by
     unfold balancedWitnessQ
     rw [show 3 * (4 * balancedWitnessW r + 3) + 1 = 4 * (3 * balancedWitnessW r + 1) + 6 by ring,
       hm, show 4 * (4 * (2 * m + 1)) + 6 = 2 * (8 * (2 * m + 1) + 3) by ring,
-      padicValNat_two_mul_b1 (by omega),
-      show 8 * (2 * m + 1) + 3 = 2 * (8 * m + 5) + 1 by ring, padicValNat_two_odd_b1]
+      padicValNat_two_mul (by omega),
+      show 8 * (2 * m + 1) + 3 = 2 * (8 * m + 5) + 1 by ring, padicValNat_two_odd]
   have hp7_eq : 2 ^ (6 * r + 7) = 4 * 2 ^ (6 * r + 5) := by
     rw [show 6 * r + 7 = (6 * r + 5) + 2 by ring, pow_add]; ring
   have hp8_eq : 2 ^ (6 * r + 8) = 4 * 2 ^ (6 * r + 6) := by

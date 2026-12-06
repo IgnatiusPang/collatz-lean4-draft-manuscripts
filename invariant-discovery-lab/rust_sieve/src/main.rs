@@ -13,7 +13,8 @@
 //! - `cantor-intersection-sieve [--max-n <N>]`: Campaign 5 Scanner `R2` `3`-adic Cantor pinch.
 //! - `scrambled-word-sniper [<batch.json>] [--record]`: Campaign 5 Scanner `R3` `r(w) = Theta(S)` sniper.
 //! - `open-mixture-moment-gate [--record]`: Campaign 6 `Trap #14` open-orbit moment barrier (`AF-0006`).
-//! - `treadmill-audit [<spec.json> | --self-check]`: Pre-Lean anti-treadmill & tautology gate (`v0.6.0`).
+//! - `three-adic-fourier-gate [--record]`: `DE-0024` 3-adic low-frequency Fourier & renewal barrier (`AF-0007`).
+//! - `treadmill-audit [<spec.json> | --self-check]`: Pre-Lean anti-treadmill & tautology gate (`v0.8.0`).
 
 use collatz_invariant_sieve::SieveError;
 use collatz_invariant_sieve::cantor_sieve::run_cantor_intersection_sieve;
@@ -23,6 +24,9 @@ use collatz_invariant_sieve::ledger::{
 use collatz_invariant_sieve::phantom_gate::{
     PhantomGateSpec, evaluate_phantom_gate, record_phantom_refutation_to_ledger,
     run_frey_biradix_cg_battery, run_scaling_audit,
+};
+use collatz_invariant_sieve::fourier_3adic_gate::{
+    record_three_adic_fourier_refutation_to_ledger, run_three_adic_fourier_barrier_gate,
 };
 use collatz_invariant_sieve::poincare_moment_gate::{
     record_open_mixture_refutation_to_ledger, run_open_mixture_moment_gate,
@@ -234,6 +238,20 @@ fn main() -> Result<(), SieveError> {
             println!("{}", serde_json::to_string_pretty(&summary)?);
             Ok(())
         }
+        "three-adic-fourier-gate" => {
+            let record_failures = args.iter().any(|a| a == "--record");
+            let rec_id = if record_failures {
+                Some(record_three_adic_fourier_refutation_to_ledger(
+                    &output_dir,
+                    &agent_md_path,
+                )?)
+            } else {
+                None
+            };
+            let summary = run_three_adic_fourier_barrier_gate(Some(&output_dir), rec_id)?;
+            println!("{}", serde_json::to_string_pretty(&summary)?);
+            Ok(())
+        }
         "treadmill-audit" => {
             let use_self_check = args.iter().any(|a| a == "--self-check")
                 || args.get(1).is_none_or(|a| a.starts_with("--"));
@@ -251,7 +269,7 @@ fn main() -> Result<(), SieveError> {
         }
         "-h" | "--help" | "help" => {
             println!(
-                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json> | frey-biradix-cg [<spec.json> | --battery] | cantor-intersection-sieve [--max-n <N>] | scrambled-word-sniper [<spec.json>] [--record] | open-mixture-moment-gate [--record] | treadmill-audit [<spec.json> | --self-check]]"
+                "Usage: collatz_invariant_sieve [mass-sieve | sniper | check <spec.json> [--record] | query-profile [--foil <tag>] | phantom-gate <spec.json> [--record] | verify-sos-dual <cert.json> | scaling-audit <spec.json> | export-lean-cert <cert.json> | frey-biradix-cg [<spec.json> | --battery] | cantor-intersection-sieve [--max-n <N>] | scrambled-word-sniper [<spec.json>] [--record] | open-mixture-moment-gate [--record] | three-adic-fourier-gate [--record] | treadmill-audit [<spec.json> | --self-check]]"
             );
             Ok(())
         }

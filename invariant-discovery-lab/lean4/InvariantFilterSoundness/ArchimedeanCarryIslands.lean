@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import InvariantFilterSoundness.CarryPolyFoundations
 import InvariantFilterSoundness.SyracuseCarryConservation
 import InvariantFilterSoundness.MultistepCarryRigidity
 
@@ -105,41 +106,17 @@ lemma bitLength2_eq_of_bounds {n L : ℕ} (hn : 0 < n) (hlo : 2 ^ (L - 1) ≤ n)
     have hp : 2 ^ L ≤ 2 ^ (bitLength2 n - 1) := Nat.pow_le_pow_right (by decide) hle
     omega
 
-private lemma padicValNat_two_odd' (k : ℕ) : padicValNat 2 (2 * k + 1) = 0 := by
-  rw [Nat.padicValNat_def]
-  exact multiplicity_eq_zero_of_not_dvd (by omega)
-
-private lemma padicValNat_two_mul' {k : ℕ} (hk : k ≠ 0) :
-    padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-  rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  have h2ne0 : (2 : ℕ) ≠ 0 := by decide
-  have h2ne1 : (2 : ℕ) ≠ 1 := by decide
-  have hmul_ne : 2 * k ≠ 0 := Nat.mul_ne_zero h2ne0 hk
-  refine le_antisymm ?_ ?_
-  · by_contra hgt
-    have hge : multiplicity 2 k + 2 ≤ multiplicity 2 (2 * k) := by omega
-    have hd : 2 ^ (multiplicity 2 k + 2) ∣ 2 * k :=
-      (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mpr hge
-    rw [show multiplicity 2 k + 2 = 1 + (multiplicity 2 k + 1) by ring, pow_add, pow_one] at hd
-    have hd' : 2 ^ (multiplicity 2 k + 1) ∣ k := (Nat.mul_dvd_mul_iff_left (by decide)).mp hd
-    have hm := (Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mp hd'
-    omega
-  · have hd : 2 ^ (multiplicity 2 k + 1) ∣ 2 * k := by
-      rw [add_comm, pow_add, pow_one]
-      exact Nat.mul_dvd_mul_left 2 ((Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mpr le_rfl)
-    exact (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mp hd
-
 lemma bitLength2_div_two_pow_padicValNat {m : ℕ} (hm : m ≠ 0) :
     bitLength2 (m / 2 ^ padicValNat 2 m) + padicValNat 2 m = bitLength2 m := by
   induction m using Nat.strongRecOn with
   | ind m ih =>
     rcases Nat.even_or_odd' m with ⟨k, rfl | rfl⟩
     · have hk : k ≠ 0 := by omega
-      rw [padicValNat_two_mul' hk, pow_succ', ← Nat.div_div_eq_div_mul,
+      rw [padicValNat_two_mul hk, pow_succ', ← Nat.div_div_eq_div_mul,
         Nat.mul_div_right _ (by decide), bitLength2_two_mul hk]
       have ihm := ih k (by omega) hk
       omega
-    · rw [padicValNat_two_odd', pow_zero, Nat.div_one, add_zero]
+    · rw [padicValNat_two_odd, pow_zero, Nat.div_one, add_zero]
 
 /-- Binary Hamming weight never exceeds binary bit-length: `s₂(n) ≤ L₂(n)`. -/
 theorem popcount2_le_bitLength2 (n : ℕ) : popcount2 n ≤ bitLength2 n := by
@@ -332,7 +309,7 @@ theorem syracuse_halving_dual_pinch (k : ℕ) :
     rw [heq, popcount2_two_mul_add_one]
     omega
   have hv_np1 : 1 ≤ padicValNat 2 (2 * k + 2) := by
-    rw [show 2 * k + 2 = 2 * (k + 1) by ring, padicValNat_two_mul' (by omega)]
+    rw [show 2 * k + 2 = 2 * (k + 1) by ring, padicValNat_two_mul (by omega)]
     omega
   refine ⟨by omega, ?_⟩
   rcases htc_cases with h1 | h2 <;> omega
@@ -466,7 +443,7 @@ theorem two_step_zeroBits2_pos_of_ge_three (n : ℕ) (hn3 : 3 ≤ n) (hodd : n %
       omega
     have hv1 : padicValNat 2 (3 * n + 1) = 1 := by
       have hp1 : 1 ≤ 2 ^ j := Nat.one_le_pow _ _ (by decide)
-      rw [h3n1, padicValNat_two_mul' (by omega), Nat.padicValNat_def,
+      rw [h3n1, padicValNat_two_mul (by omega), Nat.padicValNat_def,
         multiplicity_eq_zero_of_not_dvd hodd_q, zero_add]
     have hsyr : syracuseOdd n = 3 * 2 ^ j - 1 := by
       unfold syracuseOdd

@@ -7,6 +7,7 @@ import CollatzAnalytic.MyhillPythagoreanSpread
 import CollatzAnalytic.MyhillDeltaTwoStructure
 import CollatzAnalytic.DiophantineCycleBounds
 import CollatzAnalytic.SturmianDiscrepancyCycles
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Circular `Δ(w) ≤ 2` Structure, Pure Pigeonhole Spread-4 Clamp & `{10, 110, 1110}^*` Parsing
@@ -41,29 +42,9 @@ open CollatzAnalytic.MyhillPythagoreanSpread
 open CollatzAnalytic.MyhillDeltaTwoStructure
 open CollatzAnalytic.AsyncSmoothDetFloor
 open CollatzAnalytic.DiophantineCycleBounds
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Pure Pigeonhole Primitive-Cycle Bound & Unconditional Spread-4 Clamp -/
-
-private theorem bitAt_eq_wordAt_mod {w : List Bool} (hw : 1 ≤ w.length) (r : ℕ) :
-    bitAt w r = wordAt w (r % w.length) := by
-  unfold bitAt
-  have hlen : 0 < (rotateWordLeft r w).length := by
-    rw [rotateWordLeft_length]; omega
-  cases hrot : rotateWordLeft r w with
-  | nil => rw [hrot] at hlen; simp at hlen
-  | cons b bs =>
-    have hw0 : wordAt (rotateWordLeft r w) 0 = b := by rw [hrot]; rfl
-    have hwa := wordAt_rotateWordLeft r (w := w) (i := 0) (by omega)
-    rw [Nat.zero_add] at hwa
-    simpa [List.headD, ← hwa] using hw0.symm
-
-private theorem bitAt_add_len (w : List Bool) (k : ℕ) :
-    bitAt w (k + w.length) = bitAt w k := by
-  by_cases hw : w.length = 0
-  · have hnil : w = [] := List.eq_nil_of_length_eq_zero hw
-    subst hnil
-    simp [bitAt]
-  · rw [bitAt_eq_wordAt_mod (by omega), bitAt_eq_wordAt_mod (by omega), Nat.add_mod_right]
 
 private theorem spanWeight_bitAt_le_shortcutOnes {w : List Bool} (hw : 1 ≤ w.length)
     {k : ℕ} (hk : k ≤ w.length) (r : ℕ) :
@@ -367,17 +348,6 @@ theorem no_cycle_in_110_1110_subshift (s : List Bool) (hs : s ≠ []) :
   have hle : 3 ^ shortcutOnes w * x 0 ≤ 2 ^ w.length * x 0 := by omega
   have hratio_le := Nat.le_of_mul_le_mul_right hle hx0
   omega
-
-private theorem list_getElem!_eq_wordAt {l : List Bool} {i : ℕ} (hi : i < l.length) :
-    l[i]! = wordAt l i := by
-  induction l generalizing i with
-  | nil => simp at hi
-  | cons b bs ih =>
-    cases i with
-    | zero => rfl
-    | succ i =>
-      have hi' : i < bs.length := by simp at hi; omega
-      simpa [wordAt] using ih hi'
 
 private theorem head_true_of_no00 {l : List Bool}
     (hno00 : ∀ i, i + 1 < l.length → ¬ (l[i]! = false ∧ l[i + 1]! = false))

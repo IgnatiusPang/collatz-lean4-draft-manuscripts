@@ -8,6 +8,7 @@
 pub mod cantor_sieve;
 pub mod exact_rat;
 pub mod foils;
+pub mod fourier_3adic_gate;
 pub mod gates;
 pub mod generator;
 pub mod ledger;

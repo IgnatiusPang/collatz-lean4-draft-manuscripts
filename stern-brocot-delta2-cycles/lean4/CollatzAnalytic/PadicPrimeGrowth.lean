@@ -6,6 +6,7 @@ import Mathlib.Tactic
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import CollatzAnalytic.TwoLogMeasureSharp
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Track `R2.1`: `p`-Adic Prime Growth of `2^S - 3^A` via Dyadic Towers & Effective Padé `κ = 14`
@@ -36,21 +37,9 @@ namespace CollatzAnalytic.PadicPrimeGrowth
 open scoped BigOperators Classical
 open Real
 open CollatzAnalytic
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Unconditional `{2, 3}`-Coprimality & Modular Order Lattice -/
-
-private lemma three_pow_mod_two (a : ℕ) : 3 ^ a % 2 = 1 := by
-  induction a with
-  | zero => decide
-  | succ a ih => rw [pow_succ, Nat.mul_mod, ih]
-
-private lemma two_pow_sub_three_pow_odd {S A : ℕ} (hS : 1 ≤ S) (hlt : 3 ^ A < 2 ^ S) :
-    (2 ^ S - 3 ^ A) % 2 = 1 := by
-  have h2even : 2 ^ S % 2 = 0 := by
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le' hS
-    simp [pow_succ]
-  have h3odd := three_pow_mod_two A
-  omega
 
 private lemma two_pow_sub_three_pow_mod3_ne {S A : ℕ} (hA : 1 ≤ A) (hlt : 3 ^ A < 2 ^ S) :
     (2 ^ S - 3 ^ A) % 3 ≠ 0 := by

@@ -7,6 +7,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import CollatzAnalytic.TwoLogPadeBeukersSharp
 import PostTaoBridge.SubQuinticNecklaceCollapse
+import PostTaoBridge.SyracuseShellFoundations
 import PostTaoBridge.ThreeAdicClimbingCantorPinch
 
 /-!
@@ -36,6 +37,7 @@ open PostTaoBridge.DyadicShellNaturalDensity
 open PostTaoBridge.GeomCycleParameterExplosion
 open PostTaoBridge.CycleWordEntropyAnnihilation
 open PostTaoBridge.SubQuinticNecklaceCollapse
+open PostTaoBridge.SyracuseShellFoundations
 
 /-! ## 1. Valley Word Cone & Exact `(12, 7, 19)` Chernoff Exponential Bound -/
 
@@ -387,42 +389,6 @@ theorem forward_dyadic_valley_cone_exponential_measure_decay (M : ℕ) (hM : 1 �
   exact nonDroppingFor_mem_valleyWords M x hM hnd hx
 
 /-! ## 3. Period-Free Dyadic-Shell Tiling & Global `O(X^{0.95})` Sparsity -/
-
-private lemma collatzShortcut_add_two_pow :
-    ∀ (M x q : ℕ), shortcutItinerary M (x + 2 ^ M * q) = shortcutItinerary M x
-  | 0, _, _ => rfl
-  | M + 1, x, q => by
-    rw [shortcutItinerary, shortcutItinerary]
-    have hpow : 2 ^ (M + 1) * q = 2 * (2 ^ M * q) := by rw [pow_succ', mul_assoc]
-    have hmod : (x + 2 ^ (M + 1) * q) % 2 = x % 2 := by
-      rw [hpow, Nat.add_mul_mod_self_left]
-    have hdec : decide ((x + 2 ^ (M + 1) * q) % 2 = 1) = decide (x % 2 = 1) := by rw [hmod]
-    rw [hdec]
-    congr 1
-    by_cases hev : x % 2 = 0
-    · have hev' : (x + 2 ^ (M + 1) * q) % 2 = 0 := by omega
-      have hdiv2 : (x + 2 ^ (M + 1) * q) / 2 = x / 2 + 2 ^ M * q := by
-        rw [hpow, Nat.add_mul_div_left _ _ (by decide : 0 < 2)]
-      have hnext : collatzShortcut (x + 2 ^ (M + 1) * q) = collatzShortcut x + 2 ^ M * q := by
-        unfold collatzShortcut
-        simp only [hev, hev', ↓reduceIte, hdiv2]
-      rw [hnext, collatzShortcut_add_two_pow M]
-    · have hev' : (x + 2 ^ (M + 1) * q) % 2 ≠ 0 := by omega
-      have h3rew : 3 * (x + 2 ^ (M + 1) * q) + 1 = (3 * x + 1) + 2 * (2 ^ M * (3 * q)) := by
-        rw [hpow]; ring
-      have hdiv2 : (3 * (x + 2 ^ (M + 1) * q) + 1) / 2 = (3 * x + 1) / 2 + 2 ^ M * (3 * q) := by
-        rw [h3rew, Nat.add_mul_div_left _ _ (by decide : 0 < 2)]
-      have hnext : collatzShortcut (x + 2 ^ (M + 1) * q) = collatzShortcut x + 2 ^ M * (3 * q) := by
-        unfold collatzShortcut
-        simp only [hev, hev', ↓reduceIte, hdiv2]
-      rw [hnext, collatzShortcut_add_two_pow M]
-
-private lemma terrasVec_mod_pow2 (M x : ℕ) :
-    terrasVec M x = terrasVec M (x % 2 ^ M) := by
-  have h : shortcutItinerary M x = shortcutItinerary M (x % 2 ^ M) := by
-    conv_lhs => rw [← Nat.mod_add_div x (2 ^ M), collatzShortcut_add_two_pow]
-  ext i
-  simp only [terrasVec, h]
 
 private lemma div_and_terrasVec_inj (M x y : ℕ)
     (hdiv : x / 2 ^ M = y / 2 ^ M) (hter : terrasVec M x = terrasVec M y) : x = y := by

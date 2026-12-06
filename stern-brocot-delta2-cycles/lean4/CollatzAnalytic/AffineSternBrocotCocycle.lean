@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 import Mathlib.Tactic
 import CollatzAnalytic.AsyncSmoothDetFloor
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Universal `ℤ[a, b]` Affine Cocycles and Stern–Brocot Determinant Theory Beyond `3x + 1`
@@ -40,6 +41,7 @@ open CollatzLean
 open CollatzAnalytic.NoChristoffelCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Universal `CommRing R` Cocycle, Determinant Identity & Commutator Law -/
 
@@ -507,20 +509,6 @@ theorem isGenAffineStep_block_eq {a b : ℕ} {c : ℤ} (w : List Bool) (x : ℕ 
             c * ((b : ℤ) ^ shortcutOnes tl + (a : ℤ) * genHornerDrift (a : ℤ) (b : ℤ) tl) := by
             ring
 
-private theorem rotateWordLeft_length_eq (r : ℕ) (w : List Bool) :
-    (rotateWordLeft r w).length = w.length := by
-  induction r generalizing w with
-  | zero => rfl
-  | succ r ih => cases w <;> simp [rotateWordLeft, rotateWordLeft1, ih]
-
-private theorem rotateWordLeft_shortcutOnes_eq (r : ℕ) (w : List Bool) :
-    shortcutOnes (rotateWordLeft r w) = shortcutOnes w := by
-  induction r generalizing w with
-  | zero => rfl
-  | succ r ih =>
-    simp only [rotateWordLeft]
-    rw [ih, shortcutOnes_rotateWordLeft1]
-
 /-- Every `w.length`-periodic `IsGenAffineStep a b c` trajectory `x : ℕ → ℤ` satisfies
 the exact cyclotomic cycle equation `((a : ℤ)^|w| - (b : ℤ)^|w|₁) * x r = c * C_{a,b}(R_r w)`
 at every offset `r`. -/
@@ -530,9 +518,9 @@ theorem periodic_genAffineStep_cycle_eq {a b : ℕ} {c : ℤ} (w : List Bool)
     (r : ℕ) :
     ((a : ℤ) ^ w.length - (b : ℤ) ^ shortcutOnes w) * x r =
       c * genHornerDrift (a : ℤ) (b : ℤ) (rotateWordLeft r w) := by
-  have hrot_len : (rotateWordLeft r w).length = w.length := rotateWordLeft_length_eq r w
+  have hrot_len : (rotateWordLeft r w).length = w.length := rotateWordLeft_length r w
   have hrot_ones : shortcutOnes (rotateWordLeft r w) = shortcutOnes w :=
-    rotateWordLeft_shortcutOnes_eq r w
+    rotateWordLeft_shortcutOnes r w
   have hstep_rot : ∀ k < (rotateWordLeft r w).length,
       IsGenAffineStep a b c (wordAt (rotateWordLeft r w) k) (x (k + r)) (x (k + 1 + r)) := by
     intro k hk

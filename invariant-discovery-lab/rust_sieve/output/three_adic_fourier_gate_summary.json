@@ -1,0 +1,18 @@
+{
+  "gate": "3ADIC_FOURIER_BARRIER_GATE",
+  "dead_end_id": "DE-0024",
+  "m_scale": 4,
+  "modulus_q": 243,
+  "unit_order_p": 162,
+  "cubic_annihilation_max_err": 1.1322097734007351e-15,
+  "dft_mod3_zero_max_err": 6.223192285180675e-15,
+  "single_wave_low_band_norm": 0.9935974665342525,
+  "renewal_op_norm_sq_m4": 1.661264751481185,
+  "renewal_asymptotic_limit": "5/3",
+  "b7_tail_weight_exact": "1/128",
+  "b7_threshold": 7,
+  "cramer_rho": 0.9465045768325842,
+  "cramer_neg_log3": 0.050044472811669405,
+  "verified": true,
+  "recorded_id": null
+}

@@ -3,6 +3,7 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzAnalytic.TwoSwapCutRotation
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Phase 79 Track 2: Adamczewski–Bugeaud Subword Stammering Cycle Determinant & Exclusion
@@ -31,6 +32,7 @@ namespace CollatzAnalytic.StammeringSubwordCycles
 
 open CollatzAnalytic.TwoSwapCutRotation
 open CollatzAnalytic.NoChristoffelCycles
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Stammering Words & Universal Determinant Identity -/
 
@@ -159,20 +161,6 @@ theorem stammerWord_det_identity (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → B
 
 /-! ## 2. Denominator Divisibility, Sub-Cycle Collapse & Cutoff Exclusion -/
 
-private theorem two_pow_sub_three_pow_odd {S A : ℕ} (hS : 1 ≤ S) :
-    ((2 : ℤ) ^ S - (3 : ℤ) ^ A) % 2 ≠ 0 := by
-  obtain ⟨S', rfl⟩ : ∃ S', S = S' + 1 := ⟨S - 1, by omega⟩
-  have h2even : ((2 : ℤ) ^ (S' + 1)) % 2 = 0 := by
-    rw [pow_succ']
-    omega
-  have h3odd : ((3 : ℤ) ^ A) % 2 = 1 := by
-    induction A with
-    | zero => norm_num
-    | succ a ih =>
-      rw [pow_succ']
-      omega
-  omega
-
 /-- **Divisibility cancellation:** whenever `1 ≤ r * p + m` and `D ∣ wordC S (stammerWord V p r Rem)`,
 `D ∣ stammerDet V p Rem m` independently of `r`. -/
 theorem stammer_cycle_den_dvd_det (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → Bool) (m : ℕ)
@@ -182,7 +170,7 @@ theorem stammer_cycle_den_dvd_det (V : ℕ → Bool) (p r : ℕ) (Rem : ℕ → 
     ((2 : ℤ) ^ (r * p + m) - (3 : ℤ) ^ onesTotal (r * p + m) (stammerWord V p r Rem)) ∣
       stammerDet V p Rem m := by
   set D : ℤ := (2 : ℤ) ^ (r * p + m) - (3 : ℤ) ^ onesTotal (r * p + m) (stammerWord V p r Rem)
-  have hD_odd := two_pow_sub_three_pow_odd
+  have hD_odd := two_pow_sub_three_pow_int_odd
     (S := r * p + m) (A := onesTotal (r * p + m) (stammerWord V p r Rem)) hS
   have hdvd_lhs : D ∣ ((2 : ℤ) ^ p - (3 : ℤ) ^ onesTotal p V) *
       (wordC (r * p + m) (stammerWord V p r Rem) : ℤ) - D * (wordC p V : ℤ) :=

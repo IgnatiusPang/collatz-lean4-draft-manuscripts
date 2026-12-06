@@ -1,10 +1,10 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 26 `.lean` targets (25 library modules +
+1. Checks exact disk parity across all 52 `.lean` targets (51 library modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
-2. Asserts that all 112 principal declarations are kernel-verified and depend strictly on
+2. Asserts that all 148 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`; zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -35,14 +35,40 @@ PAPER_TARGETS = (
     "PostTaoBridge/CycleWordEntropyAnnihilation.lean",
     "PostTaoBridge/ConditionalCycleFiniteness.lean",
     "PostTaoBridge/SubQuinticNecklaceCollapse.lean",
+    "PostTaoBridge/SyracuseShellFoundations.lean",
     "PostTaoBridge/DirichletOrbitMultiPrimeProbe.lean",
+    "PostTaoBridge/TaoSyracuseMemoryErasure.lean",
     "PostTaoBridge/TaoSyracuseRenewalCore.lean",
     "PostTaoBridge/ShortIntervalBranchReturnSieve.lean",
+    "PostTaoBridge/TwoThreeAdicCosetCore.lean",
+    "PostTaoBridge/TwoThreeAdicRenewalL1.lean",
     "PostTaoBridge/TwoThreeAdicResonanceDecoupling.lean",
+    "PostTaoBridge/SmoothBiRadixCrtCore.lean",
     "PostTaoBridge/SmoothBiRadixCrtTailPinch.lean",
+    "PostTaoBridge/ThreeAdicClimbingCore.lean",
     "PostTaoBridge/ThreeAdicClimbingCantorPinch.lean",
+    "PostTaoBridge/PostExhaustionPlancherelCore.lean",
     "PostTaoBridge/PostExhaustionCarryTransferMixing.lean",
     "PostTaoBridge/PeriodFreeValleySparsity.lean",
+    "PostTaoBridge/SyracuseSameKCollisionCore.lean",
+    "PostTaoBridge/SyracusePreExhaustionCoalescence.lean",
+    "PostTaoBridge/MultiLegKorecPreExhaustionRelay.lean",
+    "PostTaoBridge/SyrOrbitChernoffConcentration.lean",
+    "PostTaoBridge/EvenToOddShellAndBaseRelay.lean",
+    "PostTaoBridge/MultiLegRelayExponentialHierarchy.lean",
+    "PostTaoBridge/SubpolynomialNaturalDensityRelay.lean",
+    "PostTaoBridge/SuffixMomentAndPointwiseFiber.lean",
+    "PostTaoBridge/SingleExpRelayHierarchy.lean",
+    "PostTaoBridge/LogPowerSubexpNaturalDensityRelay.lean",
+    "PostTaoBridge/WindowedSuffixCheckpoint.lean",
+    "PostTaoBridge/FixedFloorCheckpointHierarchy.lean",
+    "PostTaoBridge/QuasiPolylogCheckpointRelay.lean",
+    "PostTaoBridge/DynamicalTauberianWindowCore.lean",
+    "PostTaoBridge/DynamicalTauberianWeightAbsorption.lean",
+    "PostTaoBridge/LinearStoppingTimeQuasiPolylog.lean",
+    "PostTaoBridge/ErgodicStoppingWindowCore.lean",
+    "PostTaoBridge/ExactErgodicStoppingTimeLaw.lean",
+    "PostTaoBridge/TimeBoundedTauberianAndLogWeight.lean",
     "KernelVerification.lean",
 )
 
@@ -101,7 +127,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 112) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 138) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -132,7 +158,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 25 Lean library targets and KernelVerification.lean from source",
+        help="Recompile all 51 Lean library targets and KernelVerification.lean from source",
     )
     args = parser.parse_args()
 
@@ -144,7 +170,7 @@ def main() -> None:
         log_path.write_text(log_txt, encoding="utf-8")
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=112)
+    audit_axiom_log(log_txt, expected_count=148)
 
 
 if __name__ == "__main__":

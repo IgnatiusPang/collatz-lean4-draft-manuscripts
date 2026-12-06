@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.UniformSpreadCycleExclusion
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Pillar 2: Birman–Williams Lorenz Braid & Torus-Knot Rigidity (`LorenzBraidKnotRigidity`)
@@ -34,6 +35,7 @@ Formalises `8` universal (`∀`) principal theorems with zero `sorryAx` and zero
 namespace CollatzAnalytic.LorenzBraidKnotRigidity
 
 open CollatzAnalytic.UniformSpreadCycleExclusion
+open CollatzAnalytic.CycleWordFoundations
 
 /-- Number of even (`0`-branch) steps in `Finset.range S`. -/
 def lorenzZeroCount (S : ℕ) (x : ℕ → ℕ) : ℕ :=
@@ -157,30 +159,6 @@ theorem lorenz_writhe_plus_defects_partition (S : ℕ) (x : ℕ → ℕ) :
   rw [← hP_card]
   omega
 
-private lemma iterShortcut_periodic_add {S x₀ : ℕ} (hcyc : iterShortcut S x₀ = x₀) :
-    ∀ k : ℕ, iterShortcut (k + S) x₀ = iterShortcut k x₀ := by
-  intro k
-  induction k with
-  | zero => simpa [iterShortcut] using hcyc
-  | succ k ih =>
-    rw [show k + 1 + S = k + S + 1 by omega, iterShortcut_succ_right, ih, ← iterShortcut_succ_right]
-
-private lemma iterShortcut_periodic_mod {S x₀ : ℕ} (hcyc : iterShortcut S x₀ = x₀) :
-    ∀ k : ℕ, iterShortcut k x₀ = iterShortcut (k % S) x₀ := by
-  intro k
-  have hper := iterShortcut_periodic_add hcyc
-  have hmul : ∀ q r : ℕ, iterShortcut (r + q * S) x₀ = iterShortcut r x₀ := by
-    intro q r
-    induction q with
-    | zero => simp
-    | succ q ih =>
-      rw [Nat.succ_mul, ← Nat.add_assoc, hper, ih]
-  have hdm : k % S + k / S * S = k := by
-    rw [mul_comm]; exact Nat.mod_add_div k S
-  calc
-    iterShortcut k x₀ = iterShortcut (k % S + k / S * S) x₀ := by rw [hdm]
-    _ = iterShortcut (k % S) x₀ := hmul (k / S) (k % S)
-
 /-- **Theorem 3 (Cyclic Determinism / Shortcut Injectivity on Periodic Orbits):**
 On any positive periodic orbit of length `S ≥ 1`, `shortcutStep` is injective across orbit states. -/
 theorem periodic_shortcutStep_injective_on_orbit {S x₀ : ℕ} (hS : 1 ≤ S)
@@ -206,15 +184,6 @@ theorem periodic_shortcutStep_injective_on_orbit {S x₀ : ℕ} (hS : 1 ≤ S)
     _ = iterShortcut (S - 1) (shortcutStep (iterShortcut v x₀)) := by rw [heq]
     _ = iterShortcut S (iterShortcut v x₀) := hv.symm
     _ = iterShortcut v x₀ := hper_self v
-
-private lemma iterShortcut_pos {x₀ : ℕ} (hx : 1 ≤ x₀) : ∀ t, 1 ≤ iterShortcut t x₀ := by
-  intro t
-  induction t generalizing x₀ with
-  | zero => exact hx
-  | succ t ih =>
-    apply ih
-    unfold shortcutStep
-    split <;> omega
 
 /-- **Theorem 4 (Global Cycle Extremum Gap `x_u ≥ 3 x_v + 3`):**
 Every non-trivial Collatz cycle (`x₀ ∉ {1, 2}`) admits an even orbit element `x_u` and an odd

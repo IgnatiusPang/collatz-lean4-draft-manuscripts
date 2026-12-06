@@ -6,6 +6,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Order
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Tactic
+import InvariantFilterSoundness.CarryPolyFoundations
 
 /-!
 # Pillar 3: Metabelian Affine Group & `(2, 3)`-Mahler Worldsheet Rigidity (`MahlerMetabelianPartitionRigidity`)
@@ -405,43 +406,11 @@ theorem metabelian_affine_commutator_shift_invariance {α : Type*} (f : ℤ → 
     rw [show (-(i : ℤ) - 1) + 1 = -(i : ℤ) by ring] at hs
     exact hs.symm.trans ih
 
-private lemma exists_two_three_coprime_decomp :
-    ∀ M : ℕ, 1 ≤ M → ∃ e c M' : ℕ,
-      M = 2 ^ e * (3 ^ c * M') ∧ 1 ≤ M' ∧ M' % 2 ≠ 0 ∧ M' % 3 ≠ 0 := by
-  intro M hM
-  induction M using Nat.strongRecOn with
-  | ind M ih =>
-    by_cases h2 : M % 2 = 0
-    · obtain ⟨e, c, M', hEq, hM1, h2ne, h3ne⟩ := ih (M / 2) (by omega) (by omega)
-      refine ⟨e + 1, c, M', ?_, hM1, h2ne, h3ne⟩
-      calc M = 2 * (M / 2) := by omega
-        _ = 2 * (2 ^ e * (3 ^ c * M')) := by rw [hEq]
-        _ = 2 ^ (e + 1) * (3 ^ c * M') := by rw [pow_succ', mul_assoc]
-    · by_cases h3 : M % 3 = 0
-      · obtain ⟨e, c, M', hEq, hM1, h2ne, h3ne⟩ := ih (M / 3) (by omega) (by omega)
-        rcases eq_or_ne e 0 with rfl | he0
-        · refine ⟨0, c + 1, M', ?_, hM1, h2ne, h3ne⟩
-          simp only [pow_zero, one_mul] at hEq ⊢
-          calc M = 3 * (M / 3) := by omega
-            _ = 3 * (3 ^ c * M') := by rw [hEq]
-            _ = 3 ^ (c + 1) * M' := by rw [pow_succ', mul_assoc]
-        · exfalso
-          have h2div : 2 ∣ 2 ^ e * (3 ^ c * M') :=
-            dvd_mul_of_dvd_left (dvd_pow_self 2 he0) _
-          rw [← hEq] at h2div
-          omega
-      · exact ⟨0, 0, M, by simp, hM, h2, h3⟩
-
 private lemma coprime_six_of_not_mod {M' : ℕ} (h2 : M' % 2 ≠ 0) (h3 : M' % 3 ≠ 0) :
     Nat.Coprime 6 M' := by
   have hc2 : Nat.Coprime 2 M' := Nat.prime_two.coprime_iff_not_dvd.mpr (by omega)
   have hc3 : Nat.Coprime 3 M' := Nat.prime_three.coprime_iff_not_dvd.mpr (by omega)
   simpa using hc2.mul_left hc3
-
-private lemma three_pow_mod_two (c : ℕ) : 3 ^ c % 2 = 1 := by
-  induction c with
-  | zero => simp
-  | succ c ih => rw [pow_succ', Nat.mul_mod, ih]
 
 /-- **Theorem 7 (Zero-Exit Ultimately Periodic Rigidity for `3n + 3^a` Systems):**
 Any ultimately periodic `3n + 3^a`-invariant (`a = 0` is the standard `3n + 1` Collatz system)

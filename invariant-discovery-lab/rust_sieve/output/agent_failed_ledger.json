@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "total_entries": 6,
+  "total_entries": 7,
   "entries": [
     {
       "id": "AF-0001",
@@ -180,6 +180,33 @@
       "claim_equiv_hash": "64b990e5b4d26b54",
       "observable_affine_hash": "64b990e5b4d26b54",
       "ordinal_rank_hash": "64b990e5b4d26b54"
+    },
+    {
+      "id": "AF-0007",
+      "family": "THREE_ADIC_FOURIER_GATE",
+      "ansatz_class": "single_wave_lowfreq_pi_over_3_unweighted_l2_renewal",
+      "canonical_signature": "77540cf525a19bc011722fcc97b9c4b9f9744a6d534c7fe74019079b054ef433",
+      "gate": "ThreeAdicFourierBarrierGate",
+      "refutation_certificate": {
+        "cert_type": "ConcreteFoilCounterexample",
+        "foil_tag": "F9|3AdicFourier",
+        "witness": "m=4 (Q=243, P=162): ||P_low M_w P_low||=0.9936, ||M_4|_{1^perp}||^2=1.6613->5/3, B_7 tail=1/128, cramer_rho=0.946505",
+        "metric": "low_band_norm=0.9936; renewal_norm_sq=1.6613; cramer_rho=0.94650458"
+      },
+      "autopsy": "Unweighted multiplication by e(2^x/3^{m+1}) annihilates k=0 mod 3 via exact 3-cubic Ramanujan sums but retains ||P_low M_{w_m} P_low|| > 0.99 on |theta| < pi/3, while unweighted l^2 Syracuse renewal satisfies ||M_{m+1}|_{1^perp}||^2 -> 5/3 and Cramér tails limit convergence to rho^m (rho ~ 0.9465).",
+      "ansatz_claim": "Single-wave phase e(2^x/3^{m+1}) prevents 3-adic frequency concentration inside |theta| < pi/3 via unweighted l^2 renewal contraction.",
+      "foil_fail_mask": 255,
+      "foil_fail_signature": "F9|3AdicFourier",
+      "minimal_counterexample": {
+        "foil_id": "F9|3AdicFourier",
+        "witness": "m=4 (Q=243, P=162): ||P_low M_w P_low||=0.9936, ||M_4|_{1^perp}||^2=1.6613->5/3, B_7 tail=1/128, cramer_rho=0.946505",
+        "complexity_key": 4,
+        "metric": "low_band_norm=0.9936; renewal_norm_sq=1.6613; cramer_rho=0.94650458"
+      },
+      "diagnostic_root_cause": "Local spectral leakage (||P_low M_w P_low|| -> 1), unweighted l^2 non-contraction (||T||^2 -> 5/3), and slow Cramér tail decay rho ~ 0.9465 block naive low-band concentration barriers (DE-0024).",
+      "claim_equiv_hash": "76395c22d9b3d42d",
+      "observable_affine_hash": "76395c22d9b3d42d",
+      "ordinal_rank_hash": "76395c22d9b3d42d"
     }
   ]
 }

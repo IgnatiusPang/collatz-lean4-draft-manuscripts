@@ -2,7 +2,7 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`invariant-discovery-lab`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (strictly loop-free AST):
-1. Checks exact disk parity across all 22 `.lean` targets (21 library modules +
+1. Checks exact disk parity across all 34 `.lean` targets (33 library modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Asserts that all 159 principal declarations are kernel-verified and depend strictly on
@@ -20,6 +20,7 @@ from functools import reduce
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 PAPER_TARGETS = (
+    "InvariantFilterSoundness/CarryPolyFoundations.lean",
     "InvariantFilterSoundness/Soundness.lean",
     "InvariantFilterSoundness/SyracuseCarryConservation.lean",
     "InvariantFilterSoundness/RenormQuotientBoundaryFloor.lean",
@@ -33,13 +34,24 @@ PAPER_TARGETS = (
     "InvariantFilterSoundness/GeneralisedAffineCarryEnvelope.lean",
     "InvariantFilterSoundness/FreyCarryPolynomialCurve.lean",
     "InvariantFilterSoundness/MahlerMetabelianPartitionRigidity.lean",
+    "InvariantFilterSoundness/MultiRootSpectrumCore.lean",
     "InvariantFilterSoundness/MultiRootSpectralRigidity.lean",
+    "InvariantFilterSoundness/NewmanQuotientPolyCore.lean",
+    "InvariantFilterSoundness/NewmanUnitCircleElimination.lean",
     "InvariantFilterSoundness/NewmanQuotientCycleRigidity.lean",
+    "InvariantFilterSoundness/SzegoMahlerPolyCore.lean",
+    "InvariantFilterSoundness/SzegoMahlerParsevalBounds.lean",
     "InvariantFilterSoundness/SzegoMahlerSparsity.lean",
+    "InvariantFilterSoundness/BiRadixFrobeniusCore.lean",
     "InvariantFilterSoundness/BiRadixFrobeniusHankel.lean",
+    "InvariantFilterSoundness/PhantomGateFarkasCore.lean",
     "InvariantFilterSoundness/PhantomGateSoundness.lean",
+    "InvariantFilterSoundness/HankelKroneckerRankCore.lean",
     "InvariantFilterSoundness/SchafkeSingerDifferenceGalois.lean",
     "InvariantFilterSoundness/CuttingPlaneMahlerIntegralityGate.lean",
+    "InvariantFilterSoundness/ClosedLoopBiRadixCore.lean",
+    "InvariantFilterSoundness/ClosedLoopParityCarry.lean",
+    "InvariantFilterSoundness/ClosedLoopBoxSpread.lean",
     "InvariantFilterSoundness/ClosedLoopMahlerCarryRigidity.lean",
     "KernelVerification.lean",
 )
@@ -142,7 +154,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 22 Lean targets from source",
+        help="Recompile all 34 Lean targets from source",
     )
     args = parser.parse_args()
 

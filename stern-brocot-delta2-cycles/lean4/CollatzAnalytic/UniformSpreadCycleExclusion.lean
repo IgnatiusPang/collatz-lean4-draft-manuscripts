@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.TwoSwapCutRotation
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Uniform Spread Cycle Exclusion (`x_max > 3 * x_min`)
@@ -22,112 +23,12 @@ namespace CollatzAnalytic.UniformSpreadCycleExclusion
 open CollatzLean
 open CollatzAnalytic.NoChristoffelCycles
 open CollatzAnalytic.TwoSwapCutRotation
+open CollatzAnalytic.CycleWordFoundations
 
-/-! ## 0. Self-Contained Shortcut Orbit Algebra -/
-
-/-- Compressed shortcut Collatz map `T(n)`. -/
-def shortcutStep (n : ℕ) : ℕ :=
-  if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
-
-/-- Iterated shortcut map `T^[t](x)`. -/
-def iterShortcut : ℕ → ℕ → ℕ
-  | 0, x => x
-  | t + 1, x => iterShortcut t (shortcutStep x)
-
-/-- Parity word read along `t` shortcut steps starting from `x`. -/
-def parityVec : ℕ → ℕ → List Bool
-  | 0, _ => []
-  | t + 1, x => (x % 2 == 1) :: parityVec t (shortcutStep x)
-
-theorem iterShortcut_add (a b x : ℕ) :
-    iterShortcut (a + b) x = iterShortcut b (iterShortcut a x) := by
-  induction a generalizing x with
-  | zero => simp [iterShortcut]
-  | succ a ih =>
-    rw [Nat.succ_add]
-    exact ih (shortcutStep x)
-
-theorem iterShortcut_succ_right (t y : ℕ) :
-    iterShortcut (t + 1) y = shortcutStep (iterShortcut t y) := by
-  rw [iterShortcut_add]; rfl
-
-theorem parityVec_add (a b x : ℕ) :
-    parityVec (a + b) x = parityVec a x ++ parityVec b (iterShortcut a x) := by
-  induction a generalizing x with
-  | zero => simp [parityVec, iterShortcut]
-  | succ a ih =>
-    rw [Nat.succ_add]
-    simp only [parityVec, iterShortcut, List.cons_append]
-    rw [ih (shortcutStep x)]
-
-theorem parityVec_length (t x : ℕ) : (parityVec t x).length = t := by
-  induction t generalizing x with
-  | zero => rfl
-  | succ t ih => simp [parityVec, ih]
-
-theorem parityVec_add_one (t y : ℕ) :
-    parityVec (t + 1) y = parityVec t y ++ [iterShortcut t y % 2 == 1] := by
-  rw [parityVec_add]; rfl
-
-theorem parityVec_add_two (t y : ℕ) :
-    parityVec (t + 2) y =
-      parityVec t y ++ [iterShortcut t y % 2 == 1, iterShortcut (t + 1) y % 2 == 1] := by
-  rw [parityVec_add, iterShortcut_succ_right]; rfl
-
-/-- Two starting points whose orbits have the same parities for `t` steps read the same word. -/
-theorem parityVec_congr {a b : ℕ} :
-    ∀ t : ℕ, (∀ s < t, iterShortcut s a % 2 = iterShortcut s b % 2) →
-      parityVec t a = parityVec t b
-  | 0, _ => rfl
-  | t + 1, h => by
-    rw [parityVec_add_one, parityVec_add_one, parityVec_congr t (fun s hs => h s (by omega)),
-      h t (by omega)]
-
-private theorem iterShortcut_pos_local : ∀ (k x : ℕ), 1 ≤ x → 1 ≤ iterShortcut k x
-  | 0, _, hx => hx
-  | k + 1, x, hx =>
-    iterShortcut_pos_local k (shortcutStep x) (by unfold shortcutStep; split <;> omega)
-
-private theorem isCollatzStep_shortcutStep (n : ℕ) :
-    IsCollatzStep (n % 2 == 1) n (shortcutStep n) := by
-  unfold IsCollatzStep shortcutStep
-  by_cases he : n % 2 = 0
-  · have hfalse : (n % 2 == 1) = false := by simp [he]
-    rw [hfalse]
-    simp only [Bool.false_eq_true, ↓reduceIte, he]
-    exact ⟨⟨n / 2, by omega⟩, by omega⟩
-  · have htrue : (n % 2 == 1) = true := by simp; omega
-    rw [htrue]
-    simp only [↓reduceIte, he]
-    exact ⟨⟨n / 2, by omega⟩, by omega⟩
-
-private theorem wordAt_parityVec_eq (t x : ℕ) :
-    ∀ k < t, wordAt (parityVec t x) k = (iterShortcut k x % 2 == 1) := by
-  induction t generalizing x with
-  | zero => intro k hk; omega
-  | succ t ih =>
-    intro k hk
-    cases k with
-    | zero => rfl
-    | succ k =>
-      have hk' : k < t := by omega
-      simpa [parityVec, wordAt, iterShortcut] using ih (shortcutStep x) k hk'
-
-theorem parityVec_shortcut_diophantine (t x : ℕ) :
-    2 ^ t * iterShortcut t x =
-      3 ^ shortcutOnes (parityVec t x) * x + shortcutWordDrift (parityVec t x) := by
-  have hstep : ∀ k < t,
-      IsCollatzStep (wordAt (parityVec t x) k) (iterShortcut k x) (iterShortcut (k + 1) x) := by
-    intro k hk
-    rw [wordAt_parityVec_eq t x k hk, iterShortcut_succ_right]
-    exact isCollatzStep_shortcutStep (iterShortcut k x)
-  have hblk := collatz_block_eq_wordC t (wordAt (parityVec t x)) (fun k => iterShortcut k x) hstep
-  have hlen : (parityVec t x).length = t := parityVec_length t x
-  have h1 := onesTotal_eq_shortcutOnes (parityVec t x)
-  have h2 := wordC_eq_shortcutWordDrift (parityVec t x)
-  rw [hlen] at h1 h2
-  rw [h1, h2] at hblk
-  exact hblk
+export CollatzAnalytic.CycleWordFoundations
+  (shortcutStep iterShortcut parityVec iterShortcut_add iterShortcut_succ_right
+   parityVec_add parityVec_length parityVec_add_one parityVec_add_two
+   parityVec_congr parityVec_shortcut_diophantine)
 
 /-! ## 1. The Single Final Swap Forces Period Two -/
 
@@ -348,7 +249,7 @@ theorem no_nontrivial_cycle_of_spread_le_three (S x m M : ℕ)
     (hspread : M ≤ 3 * m) : x = 1 ∨ x = 2 := by
   obtain ⟨i, hi⟩ := hm
   obtain ⟨j, hj⟩ := hM
-  have hm1 : 1 ≤ m := hi ▸ iterShortcut_pos_local i x hx
+  have hm1 : 1 ≤ m := hi ▸ iterShortcut_pos hx i
   have h := spreadOrbit_of_cycle hS hcyc hm1 hlo hhi hspread
   have hM2 : M = 2 := h.max_eq_two (i := i) (j := j) hi hj
   have h0 : x ≤ M := hhi 0

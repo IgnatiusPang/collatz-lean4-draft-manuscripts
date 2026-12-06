@@ -1,0 +1,130 @@
+{
+  "status": "CAMPAIGN9_TIER3A_NEW_MATH_DISCOVERY_VERIFIED",
+  "probe_9a": {
+    "status": "PASS",
+    "mersenne_odds_verified": 127,
+    "total_non_collatz_cycles": 302,
+    "non_collatz_ge3": 286,
+    "killed_ge3": 286,
+    "killed_total": 300,
+    "remaining_xmin_lt_3_survivors": [
+      {
+        "c": 91,
+        "x_min": 1,
+        "S": 48
+      },
+      {
+        "c": 95,
+        "x_min": 1,
+        "S": 72
+      }
+    ],
+    "convergent_13S_lt_18xmin_bound_verified": true
+  },
+  "probe_9b": {
+    "status": "PASS",
+    "recurrence_words_checked_S_1_to_7": 254,
+    "single_div_tables": [
+      {
+        "S": 2,
+        "m": 1,
+        "D": 1,
+        "divisible_words": 2
+      },
+      {
+        "S": 4,
+        "m": 2,
+        "D": 7,
+        "divisible_words": 2
+      },
+      {
+        "S": 6,
+        "m": 3,
+        "D": 37,
+        "divisible_words": 2
+      },
+      {
+        "S": 8,
+        "m": 5,
+        "D": 13,
+        "divisible_words": 0
+      },
+      {
+        "S": 11,
+        "m": 7,
+        "D": -139,
+        "divisible_words": 11
+      },
+      {
+        "S": 16,
+        "m": 10,
+        "D": 6487,
+        "divisible_words": 0
+      }
+    ],
+    "wEvader65_rejected": true
+  },
+  "probe_9c": {
+    "DE_0029": {
+      "status": "REFUTED",
+      "max_identity_err": 0,
+      "cycle_deltas": [
+        [
+          "3x+1_triv",
+          0
+        ],
+        [
+          "F1_5",
+          0
+        ],
+        [
+          "F1_17",
+          0
+        ],
+        [
+          "F2b_131",
+          0
+        ]
+      ],
+      "step_residual_min": -28,
+      "step_residual_max": 24
+    },
+    "DE_0030": {
+      "status": "REFUTED",
+      "H_cal_1": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "H_cal_5": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "f1_collision": true
+    }
+  },
+  "probe_9d": {
+    "DE_0031": {
+      "status": "REFUTED",
+      "cases": [
+        {
+          "S": 16,
+          "m": 10,
+          "p": 499,
+          "valley_words": 3111,
+          "zero_mod_p_hits": 31
+        },
+        {
+          "S": 19,
+          "m": 12,
+          "p": 311,
+          "valley_words": 18308,
+          "zero_mod_p_hits": 55
+        }
+      ]
+    }
+  }
+}

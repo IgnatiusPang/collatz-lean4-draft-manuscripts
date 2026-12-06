@@ -1750,3 +1750,586 @@ PostTaoBridge.PeriodFreeValleySparsity.unconditional_valley_seed_compression_on_
 'PostTaoBridge.PeriodFreeValleySparsity.unconditional_valley_seed_compression_on_subquadratic_and_beukers_windows' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.SyracusePreExhaustionCoalescence.syracuse_high_altitude_euler_bound_and_same_k_lock : ∀
+  (t x x' x_min : ℕ),
+  1 ≤ x →
+    1 ≤ x' →
+      1 ≤ x_min →
+        (2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum *
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x =
+              3 ^ t * x +
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x) ∧
+            3 ^ t * x ≤
+                2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum *
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x ∧
+              ↑(2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum *
+                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x) =
+                3 ^ t * ↑x *
+                  ∏ j ∈ Finset.range t,
+                    (1 + 1 / (3 * ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[j] x)))) ∧
+          (∀ (θ : ℝ),
+              ∏ j ∈ Finset.range t, (1 + 1 / (3 * ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[j] x))) <
+                  θ →
+                ↑(2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum *
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x) <
+                  θ * 3 ^ t * ↑x) ∧
+            (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x =
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x' →
+              x_min ≤ x →
+                x_min ≤ x' →
+                  ↑(2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum *
+                          PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x) <
+                      2 * 3 ^ t * ↑x_min →
+                    ↑(2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x').sum *
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x') <
+                        2 * 3 ^ t * ↑x_min →
+                      (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum =
+                        (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x').sum)
+'PostTaoBridge.SyracusePreExhaustionCoalescence.syracuse_high_altitude_euler_bound_and_same_k_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SyracusePreExhaustionCoalescence.same_k_collision_implies_three_pow_div_and_unique_partner : ∀
+  (t x x' : ℕ),
+  1 ≤ x →
+    1 ≤ x' →
+      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x =
+          PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x' →
+        (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum =
+            (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x').sum →
+          3 ^ t ∣
+              ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                    (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x')) -
+                ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                    (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x)) ∧
+            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x) ≡
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x') [MOD
+                3 ^ t] ∧
+              ∀ (x'' : ℕ),
+                1 ≤ x'' →
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x'' =
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x →
+                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x'' =
+                        PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x' →
+                      x'' = x'
+'PostTaoBridge.SyracusePreExhaustionCoalescence.same_k_collision_implies_three_pow_div_and_unique_partner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SyracusePreExhaustionCoalescence.syracuseTupleC_append_mod_three_pow_and_cubic_annihilation : ∀
+  (u v : List ℕ) (m u₀ : ℕ),
+  1 ≤ m →
+    u₀ % 3 ≠ 0 →
+      (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC (u ++ v) =
+            3 ^ v.length * PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC u +
+              2 ^ u.sum * PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC v ∧
+          PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC (u ++ v) ≡
+            2 ^ u.sum * PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC v [MOD 3 ^ v.length]) ∧
+        2 ^ (2 * 3 ^ (m - 1)) ≡ 1 [MOD 3 ^ m] ∧
+          ∑ s ∈ Finset.range 3,
+              Complex.exp (2 * ↑Real.pi * Complex.I * (↑(u₀ * 2 ^ (s * (2 * 3 ^ (m - 1)))) / 3 ^ (m + 1))) =
+            0
+'PostTaoBridge.SyracusePreExhaustionCoalescence.syracuseTupleC_append_mod_three_pow_and_cubic_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.SyracusePreExhaustionCoalescence.combinatorial_cauchy_schwarz_collision_exceptional_bound : ∀
+  {α : Type u_1} {β : Type u_2} [DecidableEq α] [inst : DecidableEq β] (S E : Finset α) (Y : Finset β) (f : α → β),
+  E ⊆ S →
+    (∀ x ∈ E, f x ∈ Y) →
+      ↑E.card ^ 2 ≤ ↑Y.card * ↑{p ∈ S ×ˢ S | f p.1 = f p.2}.card ∧
+        (0 < S.card → (↑E.card / ↑S.card) ^ 2 ≤ ↑Y.card * (↑{p ∈ S ×ˢ S | f p.1 = f p.2}.card / ↑S.card ^ 2))
+'PostTaoBridge.SyracusePreExhaustionCoalescence.combinatorial_cauchy_schwarz_collision_exceptional_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SyracusePreExhaustionCoalescence.tier3b1_multiscale_coalescence_implies_collatz_nat_density_one : PostTaoBridge.SyracusePreExhaustionCoalescence.OpenFrontier_Tier3B1_ShellCollisionDecay →
+  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+      {n | 1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} ∧
+    PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+      ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)
+'PostTaoBridge.SyracusePreExhaustionCoalescence.tier3b1_multiscale_coalescence_implies_collatz_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SyracusePreExhaustionCoalescence.unconditional_open_frontier_tier3b1_shell_collision_decay : PostTaoBridge.SyracusePreExhaustionCoalescence.OpenFrontier_Tier3B1_ShellCollisionDecay
+'PostTaoBridge.SyracusePreExhaustionCoalescence.unconditional_open_frontier_tier3b1_shell_collision_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SyracusePreExhaustionCoalescence.unconditional_terras_stopping_time_nat_density_one : PostTaoBridge.SyracusePreExhaustionCoalescence.OpenFrontier_Tier3B1_ShellCollisionDecay ∧
+  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+      {n | 1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} ∧
+    (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+        ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)) ∧
+      (∀ (k : ℕ),
+          8 ≤ k →
+            PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                {n | 1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} k ≤
+              2 ^ (-(1 / 80) * ↑k)) ∧
+        ∀ (N : ℕ),
+          2 ≤ N →
+            PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                {n | 1 ≤ n ∧ ∀ (t : ℕ), n ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n} N ≤
+              15 * (Real.log ↑N / Real.log 2 + 2) ^ (1 / 20) / ↑N ^ (1 / 20)
+'PostTaoBridge.SyracusePreExhaustionCoalescence.unconditional_terras_stopping_time_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.MultiLegKorecPreExhaustionRelay.syracuseTupleC_injective_of_length_and_sum_eq : ∀ (u v : List ℕ),
+  (∀ c ∈ u, 1 ≤ c) →
+    (∀ c ∈ v, 1 ≤ c) →
+      u.length = v.length →
+        u.sum = v.sum →
+          PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC u =
+              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC v →
+            u = v
+'PostTaoBridge.MultiLegKorecPreExhaustionRelay.syracuseTupleC_injective_of_length_and_sum_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.MultiLegKorecPreExhaustionRelay.syracuseTupleC_prefix_drift_archimedean_bound : ∀ (ks : List ℕ) (B : ℕ),
+  (∀ j < ks.length, (List.take j ks).sum ≤ 2 * j + B) →
+    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks + 3 ^ ks.length * 2 ^ B ≤ 4 ^ ks.length * 2 ^ B ∧
+      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks < 4 ^ ks.length * 2 ^ B
+'PostTaoBridge.MultiLegKorecPreExhaustionRelay.syracuseTupleC_prefix_drift_archimedean_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.MultiLegKorecPreExhaustionRelay.mod_three_pow_collision_pairs_pigeonhole_bound : ∀ (G : Finset (List ℕ))
+  (t S M : ℕ),
+  1 ≤ M →
+    (∀ ks ∈ G, ∀ c ∈ ks, 1 ≤ c) →
+      (∀ ks ∈ G, ks.length = t) →
+        (∀ ks ∈ G, ks.sum = S) →
+          (∀ ks ∈ G, PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks < M * 3 ^ t) →
+            {p ∈ G ×ˢ G |
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC p.1 ≡
+                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC p.2 [MOD 3 ^ t]}.card ≤
+              G.card * (2 * M - 1)
+'PostTaoBridge.MultiLegKorecPreExhaustionRelay.mod_three_pow_collision_pairs_pigeonhole_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.MultiLegKorecPreExhaustionRelay.pre_exhaustion_slice_coalescence_contraction_bridge : ∀
+  (S_slice Y_bad : Finset ℕ) (G : Finset (List ℕ)) (t S M W : ℕ),
+  1 ≤ M →
+    (∀ x ∈ S_slice, 1 ≤ x) →
+      (∀ x ∈ S_slice, PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x ∈ G) →
+        (∀ ks ∈ G, ∀ c ∈ ks, 1 ≤ c) →
+          (∀ ks ∈ G, ks.length = t) →
+            (∀ ks ∈ G, ks.sum = S) →
+              (∀ ks ∈ G, PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks < M * 3 ^ t) →
+                (∀ ks ∈ G,
+                    {x ∈ S_slice | PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x = ks}.card ≤ W) →
+                  {p ∈ S_slice ×ˢ S_slice |
+                          PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] p.1 =
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] p.2}.card ≤
+                      W * (G.card * (2 * M - 1)) ∧
+                    ↑{x ∈ S_slice | PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x ∈ Y_bad}.card ^ 2 ≤
+                      ↑Y_bad.card * ↑(W * (G.card * (2 * M - 1)))
+'PostTaoBridge.MultiLegKorecPreExhaustionRelay.pre_exhaustion_slice_coalescence_contraction_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubpolynomialNaturalDensityRelay.collatzOrbitMin_syrOddStep_and_pow2_dominance : ∀ (n t a : ℕ),
+  PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n ≤
+      PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n ∧
+    PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n ≤
+        PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin
+          (PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n) ∧
+      PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin (2 ^ a * n) ≤
+          PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n ∧
+        (1 ≤ n →
+          n % 2 = 1 →
+            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[(PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple
+                        t n).sum]
+                  n =
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] n ∧
+              PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n ≤
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] n ∧
+                PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n ≤
+                  PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin
+                    (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] n))
+'PostTaoBridge.SubpolynomialNaturalDensityRelay.collatzOrbitMin_syrOddStep_and_pow2_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubpolynomialNaturalDensityRelay.oddDyadicShell_syrHalvingTuple_symmetric_chernoff_tail : ∀ (K t m : ℕ),
+  1 ≤ K →
+    2 ≤ m →
+      2 * t + (t / m + 1) ≤ K - 1 →
+        have B := t / m + 1;
+        ↑{x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) |
+                ¬∃ S ∈ Finset.Icc (2 * t - B) (2 * t + B),
+                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x ∈
+                      PostTaoBridge.SubpolynomialNaturalDensityRelay.goodDriftSlice t S B}.card ≤
+          ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1)).card * (↑(t + 2) / 2 ^ (B / (8 * m)))
+'PostTaoBridge.SubpolynomialNaturalDensityRelay.oddDyadicShell_syrHalvingTuple_symmetric_chernoff_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubpolynomialNaturalDensityRelay.multileg_relay_dyadic_shell_exponential_hierarchy : ∀ (r K : ℕ),
+  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+      (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet fun n => ↑n ^ (9 / 10) ^ (r + 1)) K ≤
+    2 ^ 18 * 2 ^ (-↑K / 2 ^ 4 ^ (r + 2))
+'PostTaoBridge.SubpolynomialNaturalDensityRelay.multileg_relay_dyadic_shell_exponential_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubpolynomialNaturalDensityRelay.unconditional_collatz_power_eps_nat_density_one : ∀ (ε : ℝ),
+  0 < ε →
+    (∃ δ,
+        0 < δ ∧
+          ∀ (K : ℕ),
+            PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet fun n => ↑n ^ ε) K ≤
+              2 ^ 18 * 2 ^ (-δ * ↑K)) ∧
+      PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+          (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet fun n => ↑n ^ ε) ∧
+        PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet fun n => ↑n ^ ε) ∧
+          PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+            ¬(1 ≤ n ∧ ↑n ^ ε < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n))
+'PostTaoBridge.SubpolynomialNaturalDensityRelay.unconditional_collatz_power_eps_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SubpolynomialNaturalDensityRelay.unconditional_collatz_subpolynomial_loglog_nat_density_one : have f :=
+  fun n => ↑n ^ Real.log (Real.log ↑n) ^ (-(1 / 32));
+PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+    (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+  PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+      (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+    PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+      ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n))
+'PostTaoBridge.SubpolynomialNaturalDensityRelay.unconditional_collatz_subpolynomial_loglog_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SuffixMomentAndPointwiseFiber.syracuse_pointwise_fiber_bound : ∀ (S_slice Y_bad : Finset ℕ) (t S M : ℕ),
+  1 ≤ M →
+    (∀ x ∈ S_slice, 1 ≤ x) →
+      (∀ x ∈ S_slice, (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum = S) →
+        (∀ x ∈ S_slice,
+            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x) <
+              M * 3 ^ t) →
+          (∀ (y : ℕ), {x ∈ S_slice | PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x = y}.card ≤ M) ∧
+            {x ∈ S_slice | PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[t] x ∈ Y_bad}.card ≤ M * Y_bad.card
+'PostTaoBridge.SuffixMomentAndPointwiseFiber.syracuse_pointwise_fiber_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.SuffixMomentAndPointwiseFiber.oddDyadicShell_suffix_height_sqrt_moment_tail : ∀ (K t M H : ℕ),
+  1 ≤ K →
+    M ≤ K - 1 →
+      ↑{x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) |
+              (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum ≤ M ∧
+                2 ^ ((PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x).sum + 2 * H) ≤
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                    (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple t x)}.card ≤
+        ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1)).card * (14 / 2 ^ H)
+'PostTaoBridge.SuffixMomentAndPointwiseFiber.oddDyadicShell_suffix_height_sqrt_moment_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.LogPowerSubexpNaturalDensityRelay.odd_single_exponential_relay_hierarchy : ∀ (r m : ℕ),
+  ↑{u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+          ↑u ^ (9 / 10) ^ (r + 1) < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin u)}.card ≤
+    2 ^ (16 + 10 * r) * 2 ^ m * 2 ^ (-↑m / ↑(2 ^ (4 * r + 14)))
+'PostTaoBridge.LogPowerSubexpNaturalDensityRelay.odd_single_exponential_relay_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.LogPowerSubexpNaturalDensityRelay.multileg_single_exponential_dyadic_shell_hierarchy : ∀ (r K : ℕ),
+  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+      (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet fun n => ↑n ^ (9 / 10) ^ (r + 1)) K ≤
+    2 ^ (18 + 10 * r) * 2 ^ (-↑K / ↑(2 ^ (5 * r + 15)))
+'PostTaoBridge.LogPowerSubexpNaturalDensityRelay.multileg_single_exponential_dyadic_shell_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.LogPowerSubexpNaturalDensityRelay.unconditional_collatz_log_power_subexp_nat_density_one : have f :=
+  fun n => ↑n ^ Real.log ↑n ^ (-(1 / 64));
+(∀ (n : ℕ), 2 ≤ n → f n = Real.exp (Real.log ↑n ^ (63 / 64))) ∧
+  (∀ (K : ℕ),
+      2 ^ 128 ≤ K →
+        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) K ≤
+          2 ^ (-↑(2 ^ (Nat.log 2 K / 6 + 4)))) ∧
+    PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+        (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+      PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+          (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+        PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+          ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n))
+'PostTaoBridge.LogPowerSubexpNaturalDensityRelay.unconditional_collatz_log_power_subexp_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.WindowedSuffixCheckpoint.checkpoint_window_telescoping_and_tail_bound : ∀ (m : ℕ),
+  4096 ≤ m →
+    have q := m / 22;
+    have t := 10 * q;
+    have w := m / 512;
+    have W := 8 * w;
+    have S := PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1);
+    ↑{u ∈ S |
+            ¬((∀ s ∈ Finset.Icc (t - W) t,
+                  2 * s - (s / 16 + 1) ≤ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum ∧
+                    (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum ≤ 2 * s + (s / 16 + 1)) ∧
+                ∃ s ∈ Finset.Icc (t - W) t,
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                      (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u) <
+                    16 * 2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum)}.card ≤
+      ↑(2 * m + 40) * 2 ^ m * 2 ^ (-↑m / ↑(2 ^ 15))
+'PostTaoBridge.WindowedSuffixCheckpoint.checkpoint_window_telescoping_and_tail_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.WindowedSuffixCheckpoint.syracuse_joint_across_sum_pointwise_fiber_bound : ∀ (m s k y : ℕ),
+  5 ≤ k →
+    k < m →
+      1 ≤ s →
+        y ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k + 1) →
+          have S₀ := Nat.log 2 (3 ^ s * 2 ^ m / 2 ^ (k + 1));
+          (∀ u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1),
+              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] u = y →
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                      (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u) <
+                    16 * 2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum →
+                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum ∈
+                    Finset.Icc (S₀ + 1) (S₀ + 3)) ∧
+            {u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] u = y ∧
+                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                        (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u) <
+                      16 * 2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum}.card ≤
+              115 * 2 ^ (m - k)
+'PostTaoBridge.WindowedSuffixCheckpoint.syracuse_joint_across_sum_pointwise_fiber_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.FixedFloorCheckpointHierarchy.odd_fixed_floor_checkpoint_hierarchy : ∀ (r K m₀ m : ℕ),
+  4096 ≤ m₀ →
+    m ≤ K →
+      9 ^ (r + 1) * m ≤ 10 ^ (r + 1) * m₀ →
+        ↑{u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                2 ^ m₀ < PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin u}.card ≤
+          (2 ^ 15 * ↑(K + 1) ^ 2) ^ (r + 1) * 2 ^ m * 2 ^ (-↑m₀ / ↑(2 ^ 16))
+'PostTaoBridge.FixedFloorCheckpointHierarchy.odd_fixed_floor_checkpoint_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.FixedFloorCheckpointHierarchy.even_to_odd_fixed_floor_dyadic_lift : ∀ (m₀ K : ℕ) (C ρ : ℝ),
+  0 ≤ C →
+    0 ≤ ρ →
+      (∀ m ≤ K,
+          ↑{u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                  2 ^ m₀ < PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin u}.card ≤
+            C * 2 ^ m * ρ) →
+        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet fun x => ↑(2 ^ m₀)) K ≤
+          4 * C * ρ
+'PostTaoBridge.FixedFloorCheckpointHierarchy.even_to_odd_fixed_floor_dyadic_lift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.QuasiPolylogCheckpointRelay.unconditional_collatz_quasi_polylog_nat_density_one : have f := fun n =>
+  Real.exp (2 ^ 30 * Real.log (Real.log ↑n) ^ 2);
+(∃ N₀, 2 ^ 27 < N₀ ∧ ∀ n ≥ N₀, f n < Real.exp (Real.log ↑n ^ (63 / 64))) ∧
+  (∀ (K : ℕ),
+      4 ≤ K →
+        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) K ≤
+          2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+    PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+        (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+      PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+          (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+        PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+          ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n))
+'PostTaoBridge.QuasiPolylogCheckpointRelay.unconditional_collatz_quasi_polylog_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DynamicalTauberianWeightAbsorption.collatz_orbit_multiwindow_cesaro_tauberian_bound : ∀ (f : ℕ → ℝ),
+  Monotone f →
+    (∀ (K : ℕ),
+        1 ≤ K →
+          PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+              (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) K ≤
+            2 ^ 38 * √↑K * ↑(Nat.log 2 K + 1) ^ 2 *
+                PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                  (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) (2 ^ (K + 1) - 1) +
+              2 ^ 26 / ↑(K + 1)) ∧
+      (∀ (j : ℕ),
+          PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+              PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion (2 ^ j) =
+            1) ∧
+        ¬PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+              PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion ∧
+          ∀ (j : ℕ),
+            1 ≤ j →
+              PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                  PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion (2 ^ (2 ^ j + 1) - 1) ≤
+                4 * ↑(j + 1) / 2 ^ j
+'PostTaoBridge.DynamicalTauberianWeightAbsorption.collatz_orbit_multiwindow_cesaro_tauberian_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DynamicalTauberianWeightAbsorption.quant_log_density_sqrt_log_upgrades_to_nat_density_one : ∀ (f : ℕ → ℝ),
+  Monotone f →
+    Filter.Tendsto
+        (fun K =>
+          √↑K * ↑(Nat.log 2 K + 1) ^ 2 *
+            PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+              (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) (2 ^ (K + 1) - 1))
+        Filter.atTop (nhds 0) →
+      PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+          (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+        PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) ∧
+          PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+            ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzOrbitMin n))
+'PostTaoBridge.DynamicalTauberianWeightAbsorption.quant_log_density_sqrt_log_upgrades_to_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DynamicalTauberianWeightAbsorption.markov_probability_weight_absorption_hierarchy : (∀
+    (support : ℕ → Finset ℕ) (p δ : ℕ → ℕ → ℝ) (C₀ B δ_top : ℝ),
+    1 ≤ C₀ →
+      0 < B →
+        0 ≤ δ_top →
+          (∀ (m : ℕ), δ m 0 ≤ δ_top) →
+            (∀ (m k : ℕ), k ∈ support m → 9 / 20 * ↑m ≤ ↑k) →
+              (∀ (m : ℕ), (∀ k ∈ support m, 0 ≤ p m k) ∧ ∑ k ∈ support m, p m k = 1) →
+                (∀ (m r : ℕ), δ m (r + 1) ≤ C₀ * ∑ k ∈ support m, p m k * δ k r + 2 ^ (-↑m / B)) →
+                  ∀ (r m : ℕ),
+                    δ m r ≤ C₀ ^ r * δ_top + (∑ j ∈ Finset.range r, C₀ ^ j) * 2 ^ (-((9 / 20) ^ r * ↑m / B))) ∧
+  ∀ (ε η δ_seq : ℕ → ℝ) (M_prod δ₀ : ℝ),
+    (∀ (r : ℕ), 0 ≤ ε r) →
+      (∀ (r : ℕ), 0 ≤ η r) →
+        (∀ (R : ℕ), ∏ r ∈ Finset.range R, (1 + ε r) ≤ M_prod) →
+          1 ≤ M_prod →
+            δ_seq 0 ≤ δ₀ →
+              0 ≤ δ₀ →
+                (∀ (r : ℕ), δ_seq (r + 1) ≤ (1 + ε r) * δ_seq r + η r) →
+                  ∀ (R : ℕ), δ_seq R ≤ M_prod * δ₀ + M_prod * ∑ r ∈ Finset.range R, η r
+'PostTaoBridge.DynamicalTauberianWeightAbsorption.markov_probability_weight_absorption_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.LinearStoppingTimeQuasiPolylog.odd_fixed_floor_linear_stopping_time_hierarchy : ∀ (r K m₀ m : ℕ),
+  4096 ≤ m₀ →
+    m ≤ K →
+      9 ^ (r + 1) * m ≤ 10 ^ (r + 1) * m₀ →
+        ↑{u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                ∀ t ≤ 10 * m, 2 ^ m₀ < PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] u}.card ≤
+          (2 ^ 15 * ↑(K + 1) ^ 2) ^ (r + 1) * 2 ^ m * 2 ^ (-↑m₀ / ↑(2 ^ 16))
+'PostTaoBridge.LinearStoppingTimeQuasiPolylog.odd_fixed_floor_linear_stopping_time_hierarchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.LinearStoppingTimeQuasiPolylog.unconditional_collatz_linear_stopping_time_quasi_polylog_density_one : have
+  f := fun n => Real.exp (2 ^ 30 * Real.log (Real.log ↑n) ^ 2);
+have E_stop :=
+  {n | 1 ≤ n ∧ ∀ t ≤ 10 * Nat.log 2 n + 10, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)};
+(∀ (K : ℕ),
+    4 ≤ K → PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_stop K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_stop ∧
+    PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_stop ∧
+      PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+        ¬(1 ≤ n ∧ ∀ t ≤ 10 * Nat.log 2 n + 10, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n))
+'PostTaoBridge.LinearStoppingTimeQuasiPolylog.unconditional_collatz_linear_stopping_time_quasi_polylog_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ErgodicStoppingWindowCore.parameterised_checkpoint_window_and_ergodic_step_budget : ∀ (ε : ℝ),
+  0 < ε →
+    ∃ M m_min,
+      16 ≤ M ∧
+        4096 * M ^ 2 ≤ m_min ∧
+          ∀ (m : ℕ),
+            m_min ≤ m →
+              have t₀ := 10 * (m / 22) - 8 * (m / 512);
+              have t := 10 * (m / 22);
+              ↑(PostTaoBridge.ErgodicStoppingWindowCore.ergodicWinBad M m).card ≤
+                  ↑(2 * m ^ 2 + 40) * 2 ^ m * 2 ^ (-↑m / ↑(128 * M ^ 2)) ∧
+                ∀ s ∈ Finset.Icc t₀ t,
+                  ∀ S_val ∈ Finset.Icc (2 * s - (s / M + 1)) (2 * s + (s / M + 1)),
+                    have k_tgt := Nat.log 2 (3 ^ s * 2 ^ m / 2 ^ S_val);
+                    (∀ d ≤ 2,
+                        10 * (k_tgt + 3) ≤ 9 * m ∧
+                          ↑S_val + (PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma + ε) * ↑(k_tgt + d) ≤
+                              (PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma + ε) * ↑m ∧
+                            S_val + ⌊(PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma + ε) * ↑(k_tgt + d)⌋₊ ≤
+                              ⌊(PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma + ε) * ↑m⌋₊) ∧
+                      2 ^ k_tgt * 2 ^ S_val ≤ 3 ^ s * 2 ^ m ∧
+                        ∀ u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1),
+                          (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum = S_val →
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                                  (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u) <
+                                16 * 2 ^ S_val →
+                              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] u ∈
+                                PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 1) ∪
+                                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 2) ∪
+                                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 3)
+'PostTaoBridge.ErgodicStoppingWindowCore.parameterised_checkpoint_window_and_ergodic_step_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ExactErgodicStoppingTimeLaw.unconditional_collatz_exact_ergodic_stopping_upper_bound : ∀ (ε : ℝ),
+  0 < ε →
+    ∃ C_ε,
+      0 < C_ε ∧
+        have α := PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma + ε;
+        have f := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+        have E_stop :=
+          {n |
+            1 ≤ n ∧
+              ∀ t ≤ ⌊α * ↑(Nat.log 2 n)⌋₊, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)};
+        (∀ (K : ℕ),
+            4 ≤ K →
+              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_stop K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_stop ∧
+            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_stop ∧
+              PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                ¬(1 ≤ n ∧
+                    ∀ t ≤ ⌊α * ↑(Nat.log 2 n)⌋₊, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n))
+'PostTaoBridge.ExactErgodicStoppingTimeLaw.unconditional_collatz_exact_ergodic_stopping_upper_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ExactErgodicStoppingTimeLaw.pre_exhaustion_ergodic_drift_lower_concentration : ∀ (β η : ℝ),
+  0 < β →
+    β < 1 →
+      0 < η →
+        have E_lo :=
+          {n |
+            1 ≤ n ∧
+              ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[⌊β * ↑(Nat.log 2 n)⌋₊] n) <
+                ↑n ^ (1 - β / PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma - η)};
+        1 / PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma = 1 - 1 / 2 * (Real.log 3 / Real.log 2) ∧
+          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_lo ∧
+            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_lo ∧
+              PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                ¬(1 ≤ n ∧
+                    ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[⌊β * ↑(Nat.log 2 n)⌋₊] n) <
+                      ↑n ^ (1 - β / PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma - η))
+'PostTaoBridge.ExactErgodicStoppingTimeLaw.pre_exhaustion_ergodic_drift_lower_concentration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TimeBoundedTauberianAndLogWeight.odd_shell_direct_harmonic_logWeight_bound : ∀ (E : Set ℕ) (m s : ℕ),
+  6 ≤ m →
+    1 ≤ s →
+      ∀ F ⊆ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1),
+        (∀ u ∈ F,
+            5 ≤ Nat.log 2 (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] u) ∧
+              Nat.log 2 (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] u) < m ∧
+                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] u ∈ E ∧
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                      (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u) <
+                    16 * 2 ^ (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple s u).sum) →
+          have Y := Finset.image PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrOddStep^[s] F;
+          ↑F.card ≤ 230 * 2 ^ m * ∑ y ∈ Y, 1 / ↑y ∧
+            ↑F.card ≤ 230 * 2 ^ m * PostTaoBridge.DyadicShellNaturalDensity.logWeight E (2 ^ m - 1)
+'PostTaoBridge.TimeBoundedTauberianAndLogWeight.odd_shell_direct_harmonic_logWeight_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.TimeBoundedTauberianAndLogWeight.quant_time_bounded_log_density_upgrades_to_nat_density_one : ∀
+  (f : ℕ → ℝ),
+  Monotone f →
+    ∀ (α : ℝ),
+      PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma < α →
+        have τ := fun n => ⌊α * ↑(Nat.log 2 n)⌋₊;
+        have E := PostTaoBridge.TimeBoundedTauberianAndLogWeight.collatzTimeBoundedExceptionalSet f τ;
+        (∃ K₀,
+            2 ^ 25 ≤ K₀ ∧
+              ∀ K ≥ K₀,
+                PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E K ≤
+                  2 ^ 38 * √↑K * ↑(Nat.log 2 K + 1) ^ 2 *
+                      PostTaoBridge.DyadicShellNaturalDensity.logDensityAt E (2 ^ (K + 1) - 1) +
+                    2 ^ 26 / ↑(K + 1)) ∧
+          (Filter.Tendsto
+              (fun K =>
+                √↑K * ↑(Nat.log 2 K + 1) ^ 2 * PostTaoBridge.DyadicShellNaturalDensity.logDensityAt E (2 ^ (K + 1) - 1))
+              Filter.atTop (nhds 0) →
+            PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+              PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+                PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                  ¬(1 ≤ n ∧ ∀ t ≤ τ n, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)))
+'PostTaoBridge.TimeBoundedTauberianAndLogWeight.quant_time_bounded_log_density_upgrades_to_nat_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

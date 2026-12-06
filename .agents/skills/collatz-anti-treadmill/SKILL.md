@@ -1,21 +1,22 @@
 ---
 name: collatz-anti-treadmill
 description: >-
-  Mandatory structural quality gate and 5-Foil pre-flight sieve workflow for any Collatz,
-  Syracuse, or (bx + c)/a cycle-exclusion, stopping-time, Lyapunov, or Diophantine formalisation
-  or research plan. Rejects finite-m bumps, +k-bit sieve extensions, and bounded decide tables;
-  enforces screening candidates via collatz_invariant_sieve and recording failed results.
+  Mandatory structural quality gate, dead-end catalogue consult-and-append loop (DE-XXXX),
+  and 5-Foil pre-flight sieve workflow for any Collatz, Syracuse, or (bx + c)/a cycle-exclusion,
+  stopping-time, Lyapunov, or Diophantine formalisation or research plan. Rejects finite-m bumps,
+  +k-bit sieve extensions, tautological bridges, and bounded decide tables; enforces reading
+  DEAD_ENDS_AND_TREADMILL_CATALOGUE.md first and logging failed Rust/Python/math probes.
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-05 -->
+<!-- last_verified_date: 2026-12-06 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: "1.3.0" -->
+<!-- apaf_version: "1.5.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Collatz Anti-Treadmill Structural Gate & 5-Foil Sieve (`collatz-anti-treadmill`)
 
-Before proposing, planning, or formalising any theorem, script, or Lean 4 module in any Collatz-related repository, enforce **both** a strict **universal ($m \to \infty$, $\forall n$, $\forall S$, $\forall p$) structural-only** standard and automated **5-Foil pre-flight screening + persistent failure logging** via `invariant-discovery-lab/rust_sieve`. Do **not** spend compute or proof lines turning a finite crank one notch further or rediscovering a disguised failed ansatz.
+Before proposing, planning, or formalising any theorem, script, or Lean 4 module in any Collatz-related repository, consult [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) and [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md) first, then enforce **both** a strict **universal ($m \to \infty$, $\forall n$, $\forall S$, $\forall p$) structural-only** standard and automated **5-Foil pre-flight screening + persistent failure logging** (`AF-XXXX` and `DE-XXXX`) via `invariant-discovery-lab/rust_sieve`. Do **not** spend compute or proof lines turning a finite crank one notch further or rediscovering a disguised failed ansatz.
 
 > [!CAUTION]
 > If a proposed track only increments a finite horizon (`m <= 34 -> 37`, `+1`-bit `SieveFloor`, `S <= N` lookup table), matches an already-refuted signature (`FI-*`, `MR-*`, `AF-*`) in `collatz_invariant_sieve`, **or** fails `treadmill-audit` (tautological conditional bridge or diminishing-returns barrier cataloguing), **drop the track immediately**.
@@ -41,7 +42,9 @@ Before proposing, planning, or formalising any theorem, script, or Lean 4 module
 8. **Tautological Conditional-Bridge / Equivalent-Reformulation Treadmill:**
    - Reject any proposed `Hyp -> Tier3A` Lean theorem where `Hyp` is algebraically, combinatorial-graph, or Plancherel-equivalent to "no active seed closes a cycle" (e.g., bounding signed Fejér/Fourier sums over active seeds without an independent cancellation method, finite-box DAG-iff-coboundary equivalence when low-rank moments are blocked, or assuming an unproven deterministic post-$B_0 / 2$ drop hazard).
 9. **Diminishing-Returns Barrier-Cataloguing Treadmill:**
-   - Do not author new Lean 4 barrier modules for repeated manifestations of the same convex, local-congruence, or spectral-norm wall (`Trap #12`, `#13`, `#14`, `#15`, ...). Verify the counterexample in Python/Rust first (`open-mixture-moment-gate --record`, `cantor-intersection-sieve`) and log certified refutations concisely in `AF-*` and `AGENT_FAILED_INVARIANT_LEDGER.md` instead.
+   - Do not author new Lean 4 barrier modules for repeated manifestations of the same convex, local-congruence, or spectral-norm wall (`Trap #12`, `#13`, `#14`, `#15`, ...). Verify the counterexample in Python/Rust first (`open-mixture-moment-gate --record`, `cantor-intersection-sieve`, `three-adic-fourier-gate --record`) and log certified refutations concisely in `AF-*` and `AGENT_FAILED_INVARIANT_LEDGER.md` instead.
+10. **3-Adic Low-Frequency Fourier Non-Concentration & Unweighted $\ell^2$ Renewal Treadmill (`DE-0024`):**
+   - Reject unconditional or conditional "One-Sentence Translation" proposals claiming that a single phase wave $e(2^x / 3^{m+1})$ (or binomial shift $2^{A_t}-1$) prevents $3$-adic Fourier mass from concentrating in $|\theta| < \pi/3$, or seeking unweighted $\ell^2$ renewal contraction. Exact $3$-cubic Ramanujan annihilation zeros $k \equiv 0 \pmod 3$, yet multiplication preserves low-band mass ($\|P_{\text{low}} M_{w_m} P_{\text{low}}\|_{2\to 2} > 0.99$ at $m=4$), unweighted $\ell^2$ renewal expands ($\|T_{m+1}\|_{2\to 2}^2 \to 5/3$), and Cramér tails limit decay to $\rho^m$ ($\rho \approx 0.9465$). Screen via `three-adic-fourier-gate --record` (`AF-0007`) and `treadmill-audit`.
 
 ---
 
@@ -59,7 +62,7 @@ Finite kernel computation (`rfl`, `decide`, zero `Lean.ofReduceBool` / `native_d
 
 ## 3. Mandatory Pre-Plan & Pre-Implementation Check
 
-Before creating a branch, discovery scan, or Lean 4 file for any Collatz invariant or bound, verify all three gates pass:
+Before creating a branch, discovery scan, Python/Rust probe, or Lean 4 file for any Collatz invariant or bound, verify all five gates pass:
 
 | Gate Question | Pass Requirement | Action on Failure |
 | :--- | :--- | :--- |
@@ -67,6 +70,7 @@ Before creating a branch, discovery scan, or Lean 4 file for any Collatz invaria
 | **2. Genuine Structural Mechanism?** | Does it introduce a new algebraic, Diophantine, dynamical, or formal-barrier mechanism beyond extending an existing finite computation? | **Redesign or reject:** target genuine unconditional closures (`Side A`) |
 | **3. 5-Foil Sniper & Failure-Ledger Clearance?** | Does `collatz_invariant_sieve` (`sniper` / `check --record` / `open-mixture-moment-gate`) clear the single $\forall$ conjecture as an independent structural law (`INDEPENDENT_BASIS_CANDIDATE`) without hitting `FI-*` / `MR-*` / `AF-*` or sparse/ghost counterexamples? | **Do not formalise:** record the failure via `--record` |
 | **4. Rust/Python Pre-Filter First & Non-Tautology Audit?** | Was the claim numerically tested in Rust/Python first, and does `collatz_invariant_sieve treadmill-audit <spec.json>` return `ApprovedForLean` (no tautological conditional bridge or redundant barrier cataloguing)? | **Block Lean formalisation:** fix or abandon in Rust/Python before editing `.lean` files |
+| **5. Dead-End Catalogue Consulted & Failures Logged (`DE-XXXX`)?** | Did you read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) before proposing, verify which `Wall 1–3` / `Trap #1–#15` / `DE-XXXX` barrier the idea breaks, and append any failed Rust, Python, or mathematical probe as `DE-XXXX`? | **Halt:** consult the red-list or log the failure before moving on |
 
 ---
 
@@ -85,7 +89,8 @@ Use `collatz_invariant_sieve` as a **sniper rifle, never a trawler** whenever fo
      ```bash
      cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- sniper
      cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- check <batch.json> --record
-     cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- open-mixture-moment-gate --record
+     cargo run --release --offline --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- open-mixture-moment-gate --record
+    cargo run --release --offline --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- three-adic-fourier-gate --record
      cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- treadmill-audit <lean_proposal.json>
      ```
    - Serialise ad-hoc candidate(s) as `CandidateSpec` JSON using [candidate_spec_schema.md](./references/candidate_spec_schema.md) and [sample_batch.json](./examples/sample_batch.json) (store transient scratch JSON inside the conversation scratch directory or `invariant-discovery-lab/rust_sieve/output/scratch_batch.json`).
@@ -96,4 +101,19 @@ Use `collatz_invariant_sieve` as a **sniper rifle, never a trawler** whenever fo
    - **`QuarantinedLeaky`:** Recorded strictly in `output/agent_quarantine_ledger.json`: **never** permanently blacklist (non-linear or asymptotic fixes remain valid per `InvariantFilterSoundness.finite_horizon_slope_not_sound_barrier`).
    - **`Survived` / `ApprovedForLean`:** Only promote universal $\forall$ statements (`Side A`) that survive both Rust/Python sniper falsification and `treadmill-audit` non-tautology checks; reject finite-horizon coverage extensions, tautological conditional wrappers, and redundant barrier-only files.
 
-<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-05 -->
+---
+
+## 5. Mandatory "Consult & Append Dead-End Catalogue (`DE-XXXX`)" Protocol
+
+To accumulate institutional memory across sessions and prevent retrying disguised forms of settled barriers during the active post-`v1.6.0` Lean freeze:
+
+1. **Before Every Proposal or Probe (Mandatory Consult):**
+   - Read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) (and its synchronised mirror in `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`, when working in `collatz_lean`) together with [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
+   - Check the proposed idea explicitly against **Walls `1–3`**, **Foils `F1–F9`**, **Patterns `#1–#9`**, **`Traps #1–#15`**, **`AF-0001+`**, and **`DE-0016+`**, and state in one sentence which previously fatal barrier the proposal actually circumvents.
+2. **After Every Failed Rust, Python, or Mathematical Probe (Mandatory Append):**
+   - **Rust-sieve refutations:** Always run with `--record` (`check <batch.json> --record`, `phantom-gate <spec.json> --record`, `open-mixture-moment-gate --record`, or `three-adic-fourier-gate --record`) so `AF-XXXX` is persisted idempotently.
+   - **Python, analytical, conceptual, or meta-treadmill refutations:** Whenever a probe fails against a foil, reveals an exponential/treadmill scaling curve, or exposes a new wall or tautological equivalence outside an already-logged `AF-*` entry, append a sequential **`DE-XXXX`** entry (`DE-0016` onwards) to Section 5 of `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` (recording `Date & Probe`, `Tempting Idea`, `Exact Counterexample / Kill Mechanism`, and `Hard Rule`). Keep both workspace copies (`invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` and `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`) synchronised whenever both repositories are present.
+3. **Active Lean-Freeze Enforcement:**
+   - Do **not** translate newly discovered dead ends into redundant Lean 4 barrier modules (`Pattern #9`). Record certified refutations in `AF-XXXX` and `DE-XXXX`, and spend proof effort in Lean 4 only if a mechanism survives Rust + Python stress tests without hitting any known wall.
+
+<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-06 -->

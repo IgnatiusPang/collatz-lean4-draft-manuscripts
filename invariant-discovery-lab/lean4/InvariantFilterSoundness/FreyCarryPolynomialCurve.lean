@@ -6,6 +6,7 @@ import Mathlib.Algebra.Polynomial.Basic
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Topology.Order.IntermediateValue
+import InvariantFilterSoundness.CarryPolyFoundations
 import InvariantFilterSoundness.SyracuseCarryConservation
 import InvariantFilterSoundness.ArchimedeanCarryIslands
 
@@ -52,25 +53,6 @@ noncomputable def binPoly (n : ℕ) : Polynomial ℤ :=
   else Polynomial.C ((n % 2 : ℕ) : ℤ) + Polynomial.X * binPoly (n / 2)
 termination_by n
 decreasing_by exact Nat.div_lt_self (Nat.pos_of_ne_zero h) (by decide)
-
-/-- Integer encoding the bit-by-bit ripple carries out of bit positions `0, 1, ...`
-when adding `a + b + (if c then 1 else 0)`. -/
-def rippleCarryBits (a b : ℕ) (c : Bool) : ℕ :=
-  if h : a = 0 ∧ b = 0 then 0
-  else
-    let sum := a % 2 + b % 2 + (if c then 1 else 0)
-    let c' := decide (2 ≤ sum)
-    (if c' then 1 else 0) + 2 * rippleCarryBits (a / 2) (b / 2) c'
-termination_by a + b
-decreasing_by
-  have ha_or_hb : 0 < a ∨ 0 < b := by omega
-  rcases ha_or_hb with ha | hb
-  · have hda : a / 2 < a := Nat.div_lt_self ha (by decide)
-    have hdb : b / 2 ≤ b := Nat.div_le_self b 2
-    omega
-  · have _hda : a / 2 ≤ a := Nat.div_le_self a 2
-    have hdb : b / 2 < b := Nat.div_lt_self hb (by decide)
-    omega
 
 /-- Ripple-carry integer for `2n + n + 1 = 3n + 1`. -/
 def syracuseCarryInt (n : ℕ) : ℕ := rippleCarryBits (2 * n) n true
@@ -123,17 +105,6 @@ lemma binPoly_step_decomp (n : ℕ) :
   rcases eq_or_ne n 0 with rfl | hn
   · simp
   · exact binPoly_ne_zero_eq hn
-
-@[simp] lemma rippleCarryBits_zero_zero (c : Bool) : rippleCarryBits 0 0 c = 0 := by
-  rw [rippleCarryBits]; simp
-
-lemma rippleCarryBits_step {a b : ℕ} (h : ¬(a = 0 ∧ b = 0)) (c : Bool) :
-    rippleCarryBits a b c =
-      (if decide (2 ≤ a % 2 + b % 2 + if c then 1 else 0) then 1 else 0) +
-        2 * rippleCarryBits (a / 2) (b / 2)
-          (decide (2 ≤ a % 2 + b % 2 + if c then 1 else 0)) := by
-  conv_lhs => rw [rippleCarryBits]
-  simp [h]
 
 /-- **Theorem 1 (Coefficient `{0, 1}` Stiffness & Multi-Fibre Evaluation):**
 Every `binPoly n` has coefficients in `{0, 1}` and simultaneously evaluates to `n` at `X = 2`,
@@ -458,12 +429,6 @@ theorem syracuse_carry_cyclotomic_prefix_decomp {n : ℕ} (hodd : n % 2 = 1) :
   have hdvd_c : 2 ^ k ∣ syracuseCarryInt n + 1 := ⟨syracuseCarryInt n / 2 ^ k + 1, hsuc_eq⟩
   have hle_c : 2 ^ k - 1 ≤ syracuseCarryInt n := by omega
   exact ⟨hpoly, hdvd_c, hle_c⟩
-
-private lemma padicValNat_three_mul_add_one_pos {n : ℕ} (hodd : n % 2 = 1) :
-    1 ≤ padicValNat 2 (3 * n + 1) := by
-  have hdvd : 2 ^ 1 ∣ 3 * n + 1 := by omega
-  rw [Nat.padicValNat_def]
-  exact (Nat.pow_dvd_iff_le_multiplicity (by decide) (by omega)).mp hdvd
 
 /-- **Theorem 6 (Zariski Tangent Jet Conservation at `X = 2`):**
 Differentiating the Frey–carry curve at `X = 2` yields the exact differential–arithmetic law:

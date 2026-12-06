@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import InvariantFilterSoundness.CarryPolyFoundations
 import InvariantFilterSoundness.SyracuseCarryConservation
 
 /-!
@@ -25,37 +26,6 @@ Formalises the exact binary carry obstruction explaining the Wave-3 super-linear
 -/
 
 namespace InvariantFilterSoundness
-
-private lemma padicValNat_two_of_odd {x : ℕ} (hx : x % 2 = 1) : padicValNat 2 x = 0 := by
-  rw [Nat.padicValNat_def]
-  exact multiplicity_eq_zero_of_not_dvd (by omega)
-
-private lemma padicValNat_two_mul_local {k : ℕ} (hk : k ≠ 0) :
-    padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-  rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  have h2ne1 : (2 : ℕ) ≠ 1 := by decide
-  have hmul_ne : 2 * k ≠ 0 := by omega
-  refine le_antisymm ?_ ?_
-  · by_contra hgt
-    have hge : multiplicity 2 k + 2 ≤ multiplicity 2 (2 * k) := by omega
-    have hd : 2 ^ (multiplicity 2 k + 2) ∣ 2 * k :=
-      (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mpr hge
-    rw [show multiplicity 2 k + 2 = 1 + (multiplicity 2 k + 1) by ring, pow_add, pow_one] at hd
-    have hd' : 2 ^ (multiplicity 2 k + 1) ∣ k := (Nat.mul_dvd_mul_iff_left (by decide)).mp hd
-    have hm := (Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mp hd'
-    omega
-  · have hd : 2 ^ (multiplicity 2 k + 1) ∣ 2 * k := by
-      rw [add_comm, pow_add, pow_one]
-      exact Nat.mul_dvd_mul_left 2 ((Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mpr le_rfl)
-    exact (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mp hd
-
-private lemma padicValNat_two_pow_mul_odd {a m : ℕ} (hm : m % 2 = 1) :
-    padicValNat 2 (2 ^ a * m) = a := by
-  induction a with
-  | zero => simp [padicValNat_two_of_odd hm]
-  | succ a ih =>
-    have hne : 2 ^ a * m ≠ 0 := Nat.mul_ne_zero (by positivity) (by omega)
-    rw [pow_succ', mul_assoc, padicValNat_two_mul_local hne, ih]
 
 /-- For every `n : ℕ`, `syracuseOdd n` is strictly positive and odd. -/
 theorem syracuseOdd_pos_and_odd (n : ℕ) : 1 ≤ syracuseOdd n ∧ syracuseOdd n % 2 = 1 := by
@@ -85,7 +55,7 @@ theorem syracuseOdd_pos_and_odd (n : ℕ) : 1 ≤ syracuseOdd n ∧ syracuseOdd 
 private lemma syracuseOdd_eq_of_eq {n a m : ℕ} (hm : m % 2 = 1) (heq : 3 * n + 1 = 2 ^ a * m) :
     syracuseOdd n = m := by
   unfold syracuseOdd
-  rw [heq, padicValNat_two_pow_mul_odd hm]
+  rw [heq, padicValNat_two_pow_mul_odd a m hm]
   exact Nat.mul_div_right m (by positivity)
 
 /-- Exact binary carry decomposition on `n = 8 * y + 3`:

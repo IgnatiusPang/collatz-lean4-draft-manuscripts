@@ -1,0 +1,14 @@
+{
+  "name": "Campaign12_Tauberian_StoppingTime_And_Sturmian_Swap",
+  "is_unconditional": true,
+  "quantifies_infinitely": true,
+  "uses_bounded_decide_table": false,
+  "is_barrier_only": false,
+  "hypothesis_summary": "Unconditional Campaign 12 formalisation spanning (1) Track 12B simultaneous O(log n) stopping time with exp(2^30 (log log n)^2) natural density 1 plus unconditional multi-window dynamical Tauberian sqrt(log N) Cesaro upgrade, and (2) Track 12A universal closed-form Stern-Brocot Christoffel congruence mod (2^S - 3^A) and 3-term {2,3}-unit adjacent-swap cycle reduction with Pade kappa=14 quotient bounds.",
+  "mechanism_tags": [
+    "linear_stopping_time_quasi_polylog",
+    "dynamical_tauberian_sqrt_log_bridge",
+    "christoffel_unimodular_monomial_congruence",
+    "adjacent_swap_three_term_s_unit_reduction"
+  ]
+}

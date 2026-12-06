@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 import Mathlib.Tactic
 import CollatzAnalytic.SturmianDiscrepancyCycles
 import CollatzAnalytic.LowSelfShiftSwapExclusion
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Stage 1 Side A: All-Selector Positive-Entropy Synchronous `{B₀, B₁}^N` Subshift Closure
@@ -30,6 +31,7 @@ namespace CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzLean
 open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.LowSelfShiftSwapExclusion
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Block Words and the Selector Polynomial `selPoly` -/
 
@@ -66,15 +68,6 @@ theorem genBlocksWord_append (B₀ B₁ u v : List Bool) :
   induction u with
   | nil => rfl
   | cons b bs ih => simp only [List.cons_append, genBlocksWord, ih, List.append_assoc]
-
-private theorem rotateWordLeft_length_append (u v : List Bool) :
-    rotateWordLeft u.length (u ++ v) = v ++ u := by
-  induction u generalizing v with
-  | nil => simp [rotateWordLeft]
-  | cons x xs ih =>
-    simp only [List.length_cons, rotateWordLeft, rotateWordLeft1, List.cons_append,
-      List.append_assoc]
-    simpa [List.append_assoc] using ih (v ++ [x])
 
 theorem rotateWordLeft_P_genBlocksWord (P : ℕ) (B₀ B₁ : List Bool)
     (h₀ : B₀.length = P) (h₁ : B₁.length = P) (s : List Bool) :

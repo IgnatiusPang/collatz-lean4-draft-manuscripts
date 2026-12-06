@@ -1,0 +1,15 @@
+{
+  "name": "Campaign13_Ergodic_Stopping_Tauberian_And_Valuation_Sieve",
+  "is_unconditional": true,
+  "quantifies_infinitely": true,
+  "uses_bounded_decide_table": false,
+  "is_barrier_only": false,
+  "hypothesis_summary": "Unconditional Campaign 13 formalisation spanning (1) Track 13B exact ergodic stopping-time upper constant 2 / (2 - log_2 3) + epsilon with exp(C_eps (log log n)^2) natural density 1 plus matching pre-exhaustion lower drift slope 1 - (log_2 3)/2, direct 1/y harmonic logWeight preimage bound, and time-bounded multi-window dynamical Tauberian upgrade, and (2) Track 13A Sturmian swap {2, 3}-valuation sieve (|Y| < 3*2^S, 3^min(A-j*, A_r) | Y, q = 1 or q >= 5 quotient gap, 2*3^A <= 2^S sub-convergent exclusion, mechPos = 0 even-branch elimination, O(log S) shift compression) plus arbitrary-run 0 1^b <-> 1^b 0 and 0^a 1 <-> 1 0^a Christoffel reductions.",
+  "mechanism_tags": [
+    "exact_ergodic_stopping_time_constant",
+    "pre_exhaustion_ergodic_drift_concentration",
+    "time_bounded_dynamical_tauberian_upgrade",
+    "sturmian_swap_two_three_valuation_sieve",
+    "run_transposition_christoffel_reduction"
+  ]
+}

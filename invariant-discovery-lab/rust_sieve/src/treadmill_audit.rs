@@ -81,6 +81,38 @@ const KNOWN_BARRIER_FAMILIES: &[&str] = &[
     "undilated_fejer",
     "beurling_selberg_norm",
     "low_rank_poincare",
+    "three_adic_fourier_low_band",
+    "unweighted_l2_renewal_norm",
+    "cramer_fast_linf_3adic",
+    "positional_kummer_moment_coboundary",
+    "nonabelian_carry_transducer_holonomy",
+    "zsigmondy_single_prime_valley_zero",
+];
+
+const REFUTED_DEAD_END_TAGS: &[&str] = &[
+    "k_path_binary_moments",
+    "korobov_fejer_phase_cancel",
+    "hankel_mahler_newton_flat",
+    "bilinear_word_split_bbmst",
+    "high_bit_zero_truncation",
+    "inverse_circuit_complexity_growth",
+    "lll_knapsack_2s_sub_3m",
+    "single_wave_lowfreq_pi_over_3",
+    "unweighted_l2_renewal_norm",
+    "cramer_fast_linf_3adic",
+    "positional_kummer_moment_coboundary",
+    "nonabelian_carry_transducer_holonomy",
+    "zsigmondy_single_prime_valley_zero",
+];
+
+const REFUTED_SUMMARY_SUBSTRINGS: &[&str] = &[
+    "|theta| < pi/3",
+    "unweighted l2 renewal",
+    "korobov-fejer",
+    "knapsack lll",
+    "positional kummer",
+    "carry transducer holonomy",
+    "zsigmondy valley",
 ];
 
 /// Evaluates whether a proposed Lean 4 theorem should be formalised or blocked pre-flight.
@@ -108,6 +140,27 @@ pub fn audit_lean_proposal(spec: &LeanProposalSpec) -> TreadmillAuditVerdict {
                     .to_string(),
             };
         }
+    }
+
+    let matched_dead_end_tag = spec
+        .mechanism_tags
+        .iter()
+        .find(|tag| REFUTED_DEAD_END_TAGS.contains(&tag.as_str()))
+        .cloned();
+
+    let summary_lower = spec.hypothesis_summary.to_ascii_lowercase();
+    let matched_dead_end_summary = REFUTED_SUMMARY_SUBSTRINGS
+        .iter()
+        .find(|needle| summary_lower.contains(**needle))
+        .map(|needle| (*needle).to_string());
+
+    if let Some(tag) = matched_dead_end_tag.or(matched_dead_end_summary) {
+        return TreadmillAuditVerdict::BlockedBarrierCataloguing {
+            name: spec.name.clone(),
+            matched_tag: tag,
+            reason: "Matches refuted dead-end family (DE-0016..DE-0031); see DEAD_ENDS_AND_TREADMILL_CATALOGUE.md and record counterexamples via rust_sieve AF-* instead."
+                .to_string(),
+        };
     }
 
     if spec.is_barrier_only {
@@ -192,6 +245,39 @@ pub fn run_treadmill_audit_self_check() -> TreadmillSelfCheckSummary {
             hypothesis_summary: "Formalise D=5, D=6 open-orbit stationary mixture counterexamples in Lean.".to_string(),
             mechanism_tags: vec!["open_mixture_moments".to_string()],
         },
+        LeanProposalSpec {
+            name: "DE0024SingleWaveLowFreqContraction".to_string(),
+            is_unconditional: true,
+            quantifies_infinitely: true,
+            uses_bounded_decide_table: false,
+            is_barrier_only: false,
+            hypothesis_summary: "Unconditional proof that e(2^x/3^{m+1}) prevents 3-adic Fourier mass in |theta| < pi/3 via unweighted L2 renewal.".to_string(),
+            mechanism_tags: vec![
+                "single_wave_lowfreq_pi_over_3".to_string(),
+                "unweighted_l2_renewal_norm".to_string(),
+            ],
+        },
+        LeanProposalSpec {
+            name: "CoupledUnitPinchAndShiftIntegrality".to_string(),
+            is_unconditional: true,
+            quantifies_infinitely: true,
+            uses_bounded_decide_table: false,
+            is_barrier_only: false,
+            hypothesis_summary: "Unconditional coupled {2, 3}-unit pinch 5*3^m < 9*x_min*(2^S - 3^m), 13*S < 18*x_min on convergents, and Bohm-Sontacchi single-divisibility equivalence.".to_string(),
+            mechanism_tags: vec![
+                "coupled_two_three_unit_pinch".to_string(),
+                "bohm_sontacchi_shift_integrality".to_string(),
+            ],
+        },
+        LeanProposalSpec {
+            name: "DE0030NonAbelianCarryHolonomy".to_string(),
+            is_unconditional: true,
+            quantifies_infinitely: true,
+            uses_bounded_decide_table: false,
+            is_barrier_only: false,
+            hypothesis_summary: "Exclude 3x+1 cycles via calibrated SL_2(Z) carry transducer holonomy.".to_string(),
+            mechanism_tags: vec!["nonabelian_carry_transducer_holonomy".to_string()],
+        },
     ];
 
     let results: Vec<TreadmillAuditVerdict> = candidates.iter().map(audit_lean_proposal).collect();
@@ -199,10 +285,13 @@ pub fn run_treadmill_audit_self_check() -> TreadmillSelfCheckSummary {
         && matches!(results.get(1), Some(TreadmillAuditVerdict::ApprovedForLean { .. }))
         && matches!(results.get(2), Some(TreadmillAuditVerdict::BlockedTautologicalBridge { .. }))
         && matches!(results.get(3), Some(TreadmillAuditVerdict::BlockedFiniteHorizonTreadmill { .. }))
-        && matches!(results.get(4), Some(TreadmillAuditVerdict::BlockedBarrierCataloguing { .. }));
+        && matches!(results.get(4), Some(TreadmillAuditVerdict::BlockedBarrierCataloguing { .. }))
+        && matches!(results.get(5), Some(TreadmillAuditVerdict::BlockedBarrierCataloguing { .. }))
+        && matches!(results.get(6), Some(TreadmillAuditVerdict::ApprovedForLean { .. }))
+        && matches!(results.get(7), Some(TreadmillAuditVerdict::BlockedBarrierCataloguing { .. }));
 
     TreadmillSelfCheckSummary {
-        version: "0.6.0".to_string(),
+        version: "0.8.0".to_string(),
         results,
         self_check_passed,
     }
@@ -216,5 +305,37 @@ mod tests {
     fn test_treadmill_audit_separates_unconditional_from_fluff() {
         let summary = run_treadmill_audit_self_check();
         assert!(summary.self_check_passed);
+    }
+
+    #[test]
+    fn test_treadmill_audit_blocks_de0024_unconditional_proposal() {
+        let tag_blocked = audit_lean_proposal(&LeanProposalSpec {
+            name: "UnconditionalLowFreqBridge".to_string(),
+            is_unconditional: true,
+            quantifies_infinitely: true,
+            uses_bounded_decide_table: false,
+            is_barrier_only: false,
+            hypothesis_summary: "Unconditional 3-adic phase exclusion.".to_string(),
+            mechanism_tags: vec!["single_wave_lowfreq_pi_over_3".to_string()],
+        });
+        assert!(matches!(
+            tag_blocked,
+            TreadmillAuditVerdict::BlockedBarrierCataloguing { ref matched_tag, .. }
+                if matched_tag == "single_wave_lowfreq_pi_over_3"
+        ));
+
+        let summary_blocked = audit_lean_proposal(&LeanProposalSpec {
+            name: "UnconditionalSummaryHit".to_string(),
+            is_unconditional: true,
+            quantifies_infinitely: true,
+            uses_bounded_decide_table: false,
+            is_barrier_only: false,
+            hypothesis_summary: "Prove unweighted L2 renewal excludes |theta| < pi/3.".to_string(),
+            mechanism_tags: vec!["generic_untagged_method".to_string()],
+        });
+        assert!(matches!(
+            summary_blocked,
+            TreadmillAuditVerdict::BlockedBarrierCataloguing { .. }
+        ));
     }
 }

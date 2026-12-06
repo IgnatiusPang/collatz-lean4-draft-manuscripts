@@ -4,9 +4,9 @@ description: Mandatory git-push to Zenodo automatic version-bump, committed-tree
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-04 -->
+<!-- last_verified_date: 2026-12-07 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: 1.0.0 -->
+<!-- apaf_version: 1.1.0 -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Mandatory Git-Push to Zenodo Sync (`collatz-lean4-draft-manuscripts`)
@@ -22,7 +22,14 @@ Whenever changes are pushed to GitHub (`git push`) in `collatz-lean4-draft-manus
 - **Authentication:** Requires `ZENODO_TOKEN` in the shell environment (with `deposit:write` and `deposit:actions` scopes). Never print or commit tokens.
 - **Uncommitted Worktree Guard:** Never use `git add .`, `git add -A`, or `git commit -a` if unrelated uncommitted edits exist. Never call `POST /api/deposit/depositions` with `{}` (which would mint a stray Concept DOI).
 
-## 2. Standard Git-Push + Zenodo Sync Protocol
+## 2. Release Cadence & Scientific Title Standards
+
+1. **Cut Zenodo versions at meaningful campaign milestones rather than tiny tweaks:**
+   - Every Zenodo Version DOI is permanent. Do not run `git push` + `--sync-push` for minor formatting tweaks, typo fixes, or intermediate work-in-progress steps; batch small edits locally and release only at completed, fully kernel-audited campaign milestones so the permanent DOI version history stays clean and easy to follow.
+2. **Lead with exact, sober theorem titles:**
+   - Frame `.zenodo.json` titles/descriptions, `CITATION.cff` summaries, and GitHub/Zenodo release notes around the concrete unconditional results proved (for example, *closed-form Christoffel congruences and perturbed Sturmian `{2, 3}`-unit reductions*, `$p$-adic` two-logarithm prime growth, or *linear-stopping-time quasi-polylogarithmic natural density `1`*), never overclaiming toward unproved global conjectures. Leading with exact, sober theorem titles signals rigour immediately to both number theorists and the Lean Zulip community.
+
+## 3. Standard Git-Push + Zenodo Sync Protocol
 
 Execute these steps whenever pushing new repository commits:
 
@@ -46,7 +53,7 @@ Execute these steps whenever pushing new repository commits:
    - Checks Zenodo `GET /api/deposit/depositions?size=100` for Concept RecID `24750297`. If `vX.Y.Z` is already published, exits cleanly (`ZENODO_ALREADY_AT_VERSION`).
    - Calls `POST /api/deposit/depositions/<latest_id>/actions/newversion`, deletes inherited draft files, packages `git archive` cleanly from tag `vX.Y.Z`, uploads `dist/collatz-lean4-draft-manuscripts-vX.Y.Z.zip`, updates metadata (`publication_date` + `.zenodo.json`), and calls `actions/publish`.
 
-## 3. Manual / Idempotent Recovery
+## 4. Manual / Idempotent Recovery
 
 If a commit and tag were already pushed without running `--sync-push`:
 
@@ -56,4 +63,4 @@ python3 scripts/zenodo_deposit.py --version vX.Y.Z --git-ref vX.Y.Z --new-versio
 
 If Zenodo rejects REST `actions/newversion` because a specific version is GitHub-release managed, create a GitHub Release on the already-pushed tag (`gh release create vX.Y.Z --generate-notes`) without creating a separate Concept DOI.
 
-<!-- APAF Bioinformatics | .agents/skills/zenodo-git-push-sync/SKILL.md | Approved | 2026-12-04 -->
+<!-- APAF Bioinformatics | .agents/skills/zenodo-git-push-sync/SKILL.md | Approved | 2026-12-07 -->

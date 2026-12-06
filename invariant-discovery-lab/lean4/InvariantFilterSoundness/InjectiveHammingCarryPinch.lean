@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import InvariantFilterSoundness.CarryPolyFoundations
 import InvariantFilterSoundness.ArchimedeanCarryIslands
 
 /-!
@@ -35,30 +36,6 @@ Syracuse cycle:
 namespace InvariantFilterSoundness
 
 open scoped BigOperators
-
-private lemma padicValNat_two_odd_loc (k : ℕ) : padicValNat 2 (2 * k + 1) = 0 := by
-  rw [Nat.padicValNat_def]
-  exact multiplicity_eq_zero_of_not_dvd (by omega)
-
-private lemma padicValNat_two_mul_loc {k : ℕ} (hk : k ≠ 0) :
-    padicValNat 2 (2 * k) = padicValNat 2 k + 1 := by
-  rw [Nat.padicValNat_def, Nat.padicValNat_def]
-  have h2ne0 : (2 : ℕ) ≠ 0 := by decide
-  have h2ne1 : (2 : ℕ) ≠ 1 := by decide
-  have hmul_ne : 2 * k ≠ 0 := Nat.mul_ne_zero h2ne0 hk
-  refine le_antisymm ?_ ?_
-  · by_contra hgt
-    have hge : multiplicity 2 k + 2 ≤ multiplicity 2 (2 * k) := by omega
-    have hd : 2 ^ (multiplicity 2 k + 2) ∣ 2 * k :=
-      (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mpr hge
-    rw [show multiplicity 2 k + 2 = 1 + (multiplicity 2 k + 1) by ring, pow_add, pow_one] at hd
-    have hd' : 2 ^ (multiplicity 2 k + 1) ∣ k := (Nat.mul_dvd_mul_iff_left (by decide)).mp hd
-    have hm := (Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mp hd'
-    omega
-  · have hd : 2 ^ (multiplicity 2 k + 1) ∣ 2 * k := by
-      rw [add_comm, pow_add, pow_one]
-      exact Nat.mul_dvd_mul_left 2 ((Nat.pow_dvd_iff_le_multiplicity h2ne1 hk).mpr le_rfl)
-    exact (Nat.pow_dvd_iff_le_multiplicity h2ne1 hmul_ne).mp hd
 
 private lemma two_mul_popcount2_add_two_le_three_mul {q : ℕ} (hq : 1 ≤ q) :
     2 * popcount2 q + 2 ≤ bitLength2 (3 * q) + popcount2 (3 * q) := by
@@ -146,7 +123,7 @@ private lemma padicValNat_two_shift_add {m q s : ℕ} (hs0 : 0 < s) (hs_lt : s <
         _ = 2 * 2 ^ (m - 1) := by rw [pow_succ']
       have hu_lt : u < 2 ^ (m - 1) := by omega
       rw [show 2 ^ m * q + 2 * u = 2 * (2 ^ (m - 1) * q + u) by rw [hp_eq]; ring]
-      rw [padicValNat_two_mul_loc (by omega), padicValNat_two_mul_loc (by omega)]
+      rw [padicValNat_two_mul (by omega), padicValNat_two_mul (by omega)]
       rw [ih (m - 1) (by omega) hu0 hu_lt]
     · have hm1 : 1 ≤ m := by
         by_contra hlt
@@ -159,7 +136,7 @@ private lemma padicValNat_two_shift_add {m q s : ℕ} (hs0 : 0 < s) (hs_lt : s <
         _ = 2 * 2 ^ (m - 1) := by rw [pow_succ']
       obtain ⟨p, hp⟩ := hp_even
       rw [show 2 ^ m * q + (2 * u + 1) = 2 * (p * q + u) + 1 by rw [hp]; ring]
-      rw [padicValNat_two_odd_loc, padicValNat_two_odd_loc]
+      rw [padicValNat_two_odd, padicValNat_two_odd]
 
 /-- **Universal Sharp `(2k - 1)` Carry-Island Ceiling (`Side A`):**
 Every odd integer `n` partitioned by `k - 1` binary `00`-gaps into `k` carry islands satisfies
@@ -253,8 +230,8 @@ theorem k_island_carry_ceiling_is_sharp (k : ℕ) :
   induction k with
   | zero =>
     have hv2 : padicValNat 2 2 = 1 := by
-      rw [show (2 : ℕ) = 2 * 1 by decide, padicValNat_two_mul_loc (by decide),
-        show (1 : ℕ) = 2 * 0 + 1 by decide, padicValNat_two_odd_loc]
+      rw [show (2 : ℕ) = 2 * 1 by decide, padicValNat_two_mul (by decide),
+        show (1 : ℕ) = 2 * 0 + 1 by decide, padicValNat_two_odd]
     refine ⟨HasKCarryIslands.single 0, by simp [islandSharpWitness], ?_, ?_⟩
     · simp [islandSharpWitness, bitLength2_four]
     · simp only [islandSharpWitness, Nat.zero_add]

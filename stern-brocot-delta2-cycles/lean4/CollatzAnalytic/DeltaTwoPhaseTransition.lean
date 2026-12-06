@@ -6,6 +6,7 @@ import Mathlib.Tactic
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
 import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 import CollatzAnalytic.AsyncSmoothDetFloor
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # $\Delta(w) = 2$ Collatz Cycle Phase-Transition Dichotomy (`DeltaTwoPhaseTransition`)
@@ -44,6 +45,7 @@ open CollatzAnalytic.StammeringSubwordCycles
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 open CollatzAnalytic.AsyncSmoothDetFloor
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. General Asynchronous Sorted Sub-Floor Closure -/
 
@@ -483,34 +485,6 @@ theorem cf_tower_infinite_rays_no_integer_cycle :
 
 /-! ## 3. Universal Slope-Cone Obstruction to CF-Tower Parsing -/
 
-private theorem rotateWordLeft_nil' : ∀ r : ℕ, rotateWordLeft r [] = []
-  | 0 => rfl
-  | r + 1 => by simp [rotateWordLeft, rotateWordLeft1, rotateWordLeft_nil' r]
-
-private theorem rotateWordLeft_len (r : ℕ) (w : List Bool) :
-    (rotateWordLeft r w).length = w.length := by
-  induction r generalizing w with
-  | zero => rfl
-  | succ r ih =>
-    cases w with
-    | nil => simp [rotateWordLeft_nil']
-    | cons b bs =>
-      simp only [rotateWordLeft]
-      rw [ih]
-      simp [rotateWordLeft1]
-
-private theorem rotateWordLeft_ones (r : ℕ) (w : List Bool) :
-    shortcutOnes (rotateWordLeft r w) = shortcutOnes w := by
-  induction r generalizing w with
-  | zero => rfl
-  | succ r ih =>
-    cases w with
-    | nil => simp [rotateWordLeft_nil']
-    | cons b bs =>
-      simp only [rotateWordLeft]
-      rw [ih]
-      simp [rotateWordLeft1, shortcutOnes_append, shortcutOnes, add_comm]
-
 /-- Any asynchronous word built from blocks `(U', V')` both having density `≥ q_min / p_min`
 inherits density `≥ q_min / p_min`. -/
 theorem asyncBlocksWord_slope_lower_bound (U' V' : List Bool) (q_min p_min : ℕ)
@@ -531,11 +505,8 @@ theorem no_cf_parsing_of_subcritical_slope (U' V' : List Bool) (q_min p_min : �
     ∀ r : ℕ, ∀ s' : List Bool, rotateWordLeft r w ≠ asyncBlocksWord U' V' s' := by
   intro r s' heq
   have hlb := asyncBlocksWord_slope_lower_bound U' V' q_min p_min hU hV s'
-  rw [← heq, rotateWordLeft_len, rotateWordLeft_ones] at hlb
+  rw [← heq, rotateWordLeft_length, rotateWordLeft_shortcutOnes] at hlb
   omega
-
-private theorem fastOnesDrift_fst' (w : List Bool) : (fastOnesDrift w).1 = shortcutOnes w :=
-  congrArg Prod.fst (fastOnesDrift_eq w)
 
 private theorem c485_c84_slope_specs :
     c485List.length = 485 ∧ (fastOnesDrift c485List).1 = 306 ∧
@@ -556,10 +527,10 @@ theorem no_c27_c19_or_c485_c84_rotation_of_slope_lt_17_27 (w : List Bool)
     rw [hs27.2.2.1, hs27.2.2.2.1]; decide
   have hs485 := c485_c84_slope_specs
   have hU485 : 17 * c485List.length ≤ 27 * shortcutOnes c485List := by
-    have h485o : shortcutOnes c485List = 306 := (fastOnesDrift_fst' c485List).symm.trans hs485.2.1
+    have h485o : shortcutOnes c485List = 306 := (fastOnesDrift_fst c485List).symm.trans hs485.2.1
     rw [hs485.1, h485o]; decide
   have hV485 : 17 * c84List.length ≤ 27 * shortcutOnes c84List := by
-    have h84o : shortcutOnes c84List = 53 := (fastOnesDrift_fst' c84List).symm.trans hs485.2.2.2
+    have h84o : shortcutOnes c84List = 53 := (fastOnesDrift_fst c84List).symm.trans hs485.2.2.2
     rw [hs485.2.2.1, h84o]; decide
   exact ⟨no_cf_parsing_of_subcritical_slope c27List c19List 17 27 hU27 hV27 w hsub,
     no_cf_parsing_of_subcritical_slope c485List c84List 17 27 hU485 hV485 w hsub⟩

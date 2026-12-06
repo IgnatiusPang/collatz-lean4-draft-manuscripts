@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 import Mathlib.Tactic
 import CollatzAnalytic.DeltaTwoPhaseTransition
 import CollatzSynthesis.AsyncSmoothDetEvaderBarrier
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Barrier `B-68`: CF-Tower Renormalization Slope-Cone & Same-`(S, A)` High-Multiplier Evaders
@@ -37,55 +38,9 @@ open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
 open CollatzAnalytic.DeltaTwoPhaseTransition
 open CollatzSynthesis.AsyncSmoothDetEvaderBarrier
-
-private theorem fastOnesDrift_fst'' (w : List Bool) : (fastOnesDrift w).1 = shortcutOnes w :=
-  congrArg Prod.fst (fastOnesDrift_eq w)
-
-private theorem fastOnesDrift_snd'' (w : List Bool) : (fastOnesDrift w).2 = shortcutWordDrift w :=
-  congrArg Prod.snd (fastOnesDrift_eq w)
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Fast Pure-Kernel Checkers & Soundness -/
-
-private theorem foldl_max_ge_init' (ls : List ℕ) (acc : ℕ) : acc ≤ ls.foldl max acc := by
-  induction ls generalizing acc with
-  | nil => exact le_refl acc
-  | cons y ys ih =>
-    rw [List.foldl_cons]
-    exact le_trans (le_max_left acc y) (ih (max acc y))
-
-private theorem foldl_min_le_init' (ls : List ℕ) (acc : ℕ) : ls.foldl min acc ≤ acc := by
-  induction ls generalizing acc with
-  | nil => exact le_refl acc
-  | cons y ys ih =>
-    rw [List.foldl_cons]
-    exact le_trans (ih (min acc y)) (min_le_left acc y)
-
-private theorem foldl_max_ge_of_mem' {l : List ℕ} {init x : ℕ} (hx : x ∈ l) :
-    x ≤ l.foldl max init := by
-  induction l generalizing init with
-  | nil => simp at hx
-  | cons a as ih =>
-    rw [List.foldl_cons]
-    rcases List.mem_cons.mp hx with rfl | htail
-    · exact le_trans (le_max_right init x) (foldl_max_ge_init' as (max init x))
-    · exact ih htail
-
-private theorem foldl_min_le_of_mem' {l : List ℕ} {init x : ℕ} (hx : x ∈ l) :
-    l.foldl min init ≤ x := by
-  induction l generalizing init with
-  | nil => simp at hx
-  | cons a as ih =>
-    rw [List.foldl_cons]
-    rcases List.mem_cons.mp hx with rfl | htail
-    · exact le_trans (foldl_min_le_init' as (min init x)) (min_le_right init x)
-    · exact ih htail
-
-private def fastRotC' (w : List Bool) (r : ℕ) : ℕ :=
-  (fastOnesDrift (rotateWordLeft r w)).2
-
-private theorem fastRotC'_eq (w : List Bool) (r : ℕ) : fastRotC' w r = rotC w r := by
-  unfold fastRotC' rotC
-  exact congrArg Prod.snd (fastOnesDrift_eq (rotateWordLeft r w))
 
 private def stepSpansRot (acc : List ℕ) (cur : List Bool) : List ℕ :=
   List.zipWith (fun a b => a + if b then 1 else 0) acc cur
@@ -97,36 +52,6 @@ private def checkDeltaRot (n d : ℕ) : ℕ → List ℕ → List Bool → Bool
     let wMin := acc.foldl min n
     decide (wMax ≤ wMin + d) &&
       checkDeltaRot n d rem (stepSpansRot acc cur) (rotateWordLeft1 cur)
-
-private theorem rotateWordLeft_self_len (w : List Bool) :
-    rotateWordLeft w.length w = w := by
-  have h : ∀ u v : List Bool, rotateWordLeft u.length (u ++ v) = v ++ u := by
-    intro u
-    induction u with
-    | nil => intro v; simp [rotateWordLeft]
-    | cons a as ih =>
-      intro v
-      simp only [List.length_cons, rotateWordLeft]
-      have h1 : rotateWordLeft1 ((a :: as) ++ v) = (as ++ v) ++ [a] := rfl
-      rw [h1, List.append_assoc as v [a], ih (v ++ [a])]
-      simp
-  simpa using h w []
-
-private theorem bitAt_add_len (w : List Bool) (k : ℕ) :
-    bitAt w (w.length + k) = bitAt w k := by
-  unfold bitAt
-  rw [add_comm, rotateWordLeft_add, rotateWordLeft_self_len]
-
-private theorem list_getElem?_eq_bitAt :
-    ∀ (r : ℕ) (u : List Bool), r < u.length → u[r]? = some (bitAt u r)
-  | 0, [], hr => by simp at hr
-  | 0, b :: bs, _ => rfl
-  | r + 1, [], hr => by simp at hr
-  | r + 1, b :: bs, hr => by
-    have hlt : r < bs.length := by simp at hr; omega
-    have ih := list_getElem?_eq_bitAt r (bs ++ [b]) (by simp; omega)
-    rw [List.getElem?_cons_succ, ← List.getElem?_append_left hlt, ih]
-    rfl
 
 private theorem rotateWordLeft1_getElem? (w cur : List Bool) (k r : ℕ)
     (hlen : cur.length = w.length) (hr : r < w.length)
@@ -149,7 +74,7 @@ private theorem rotateWordLeft1_getElem? (w cur : List Bool) (k r : ℕ)
       subst hr_eq
       simp only [rotateWordLeft1, List.getElem?_append_right (le_refl _), Nat.sub_self, List.getElem?_cons_zero]
       rw [hb_eq]
-      have harg : bs.length + (k + 1) = w.length + k := by omega
+      have harg : bs.length + (k + 1) = k + w.length := by omega
       rw [harg, bitAt_add_len]
 
 private theorem stepSpansRot_len (acc : List ℕ) (cur : List Bool) (h : acc.length = cur.length) :
@@ -173,7 +98,7 @@ private theorem foldl_max_ge_of_getElem? {l : List ℕ} {init r x : ℕ} (hx : l
     cases r with
     | zero =>
       simp at hx; subst hx
-      exact le_trans (le_max_right init _) (foldl_max_ge_init' as _)
+      exact le_trans (le_max_right init _) (foldl_max_ge_init as _)
     | succ r => exact ih (by simpa using hx)
 
 private theorem foldl_min_le_of_getElem? {l : List ℕ} {init r x : ℕ} (hx : l[r]? = some x) :
@@ -185,7 +110,7 @@ private theorem foldl_min_le_of_getElem? {l : List ℕ} {init r x : ℕ} (hx : l
     cases r with
     | zero =>
       simp at hx; subst hx
-      exact le_trans (foldl_min_le_init' as _) (min_le_right init _)
+      exact le_trans (foldl_min_le_init as _) (min_le_right init _)
     | succ r => exact ih (by simpa using hx)
 
 private theorem checkDeltaRot_aux (w : List Bool) (d : ℕ) :
@@ -224,27 +149,6 @@ private theorem checkDeltaRot_sound {w : List Bool} {d : ℕ}
     intro r hr; simpa using list_getElem?_eq_bitAt r w hr
   intro k r₁ r₂ hk hr₁ hr₂
   simpa using checkDeltaRot_aux w d w.length 0 (List.replicate w.length 0) w (by simp) rfl hacc0 hcur0 hc k hk r₁ r₂ hr₁ hr₂
-
-private def checkStrictSpreadLtFourFast' (w : List Bool) : Bool :=
-  let cs := (List.range w.length).map (fastRotC' w)
-  let cMax := cs.foldl max 0
-  let cMin := cs.foldl min (fastRotC' w 0)
-  decide (0 < cMin ∧ cMax < 4 * cMin)
-
-private theorem checkStrictSpreadLtFourFast'_sound {w : List Bool}
-    (hc : checkStrictSpreadLtFourFast' w = true) :
-    ∀ r₁ r₂, r₁ < w.length → r₂ < w.length → rotC w r₁ < 4 * rotC w r₂ := by
-  intro r₁ r₂ hr₁ hr₂
-  unfold checkStrictSpreadLtFourFast' at hc
-  simp only [decide_eq_true_eq] at hc
-  let cs := (List.range w.length).map (fastRotC' w)
-  change 0 < cs.foldl min (fastRotC' w 0) ∧ cs.foldl max 0 < 4 * cs.foldl min (fastRotC' w 0) at hc
-  have hmem1 : fastRotC' w r₁ ∈ cs := List.mem_map.mpr ⟨r₁, List.mem_range.mpr hr₁, rfl⟩
-  have hmem2 : fastRotC' w r₂ ∈ cs := List.mem_map.mpr ⟨r₂, List.mem_range.mpr hr₂, rfl⟩
-  have hmax := foldl_max_ge_of_mem' (l := cs) (init := 0) hmem1
-  have hmin := foldl_min_le_of_mem' (l := cs) (init := fastRotC' w 0) hmem2
-  rw [← fastRotC'_eq w r₁, ← fastRotC'_eq w r₂]
-  omega
 
 private def checkAllBlockRotsUMulGtDen (s : List Bool) (M : ℕ) : Bool :=
   let w := asyncBlocksWord block5Base tail3 s
@@ -467,7 +371,7 @@ private theorem wSlope78_delta_eq :
     spanWeight (bitAt wSlope78) 8 37 = spanWeight (bitAt wSlope78) 8 5 + 2 := by
   decide
 
-private theorem wSlope78_spread : checkStrictSpreadLtFourFast' wSlope78 = true := by
+private theorem wSlope78_spread : checkStrictSpreadLtFourFast wSlope78 = true := by
   set_option maxRecDepth 32768 in set_option exponentiation.threshold 512 in decide
 
 private theorem wSlope78_min_ham : checkMinRotHammingGe wSlope78 6 = true := by
@@ -493,7 +397,7 @@ private theorem wHighQ65_delta_eq :
     spanWeight (bitAt wHighQ65) 8 21 = spanWeight (bitAt wHighQ65) 8 5 + 2 := by
   decide
 
-private theorem wHighQ65_spread : checkStrictSpreadLtFourFast' wHighQ65 = true := by
+private theorem wHighQ65_spread : checkStrictSpreadLtFourFast wHighQ65 = true := by
   set_option maxRecDepth 16384 in set_option exponentiation.threshold 512 in decide
 
 private theorem wHighQ65_min_ham : checkMinRotHammingGe wHighQ65 6 = true := by
@@ -585,12 +489,12 @@ theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
   have h78_nd : ¬ (cycleDen wSlope78 ∣ shortcutWordDrift wSlope78) := by
     unfold cycleDen; rw [h78_len, h78_ones]
     intro hd; apply wSlope78_basic
-    rwa [fastOnesDrift_snd'' wSlope78]
+    rwa [fastOnesDrift_snd wSlope78]
   have hb65 := wHighQ65_basic
   have hf65_1 : shortcutOnes wHighQ65 = 41 :=
-    (fastOnesDrift_fst'' wHighQ65).symm.trans hb65.2.1
+    (fastOnesDrift_fst wHighQ65).symm.trans hb65.2.1
   have hf65_2 : (fastOnesDrift wHighQ65).2 = shortcutWordDrift wHighQ65 :=
-    fastOnesDrift_snd'' wHighQ65
+    fastOnesDrift_snd wHighQ65
   have hD65 : 2 ^ 27 < cycleDen wHighQ65 := by
     unfold cycleDen; rw [hb65.1, hf65_1]; exact hb65.2.2.2.1
   have hnd65 : ¬ (cycleDen wHighQ65 ∣ shortcutWordDrift wHighQ65) := by
@@ -600,9 +504,9 @@ theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
     rw [hb65.1, hf65_1]; set_option exponentiation.threshold 256 in decide
   have hb149 := wHighQ149_basic
   have hf149_1 : shortcutOnes wHighQ149 = 94 :=
-    (fastOnesDrift_fst'' wHighQ149).symm.trans hb149.2.1
+    (fastOnesDrift_fst wHighQ149).symm.trans hb149.2.1
   have hf149_2 : (fastOnesDrift wHighQ149).2 = shortcutWordDrift wHighQ149 :=
-    fastOnesDrift_snd'' wHighQ149
+    fastOnesDrift_snd wHighQ149
   have hD149 : 2 ^ 27 < cycleDen wHighQ149 := by
     unfold cycleDen; rw [hb149.1, hf149_1]; exact hb149.2.2.2.1
   have hnd149 : ¬ (cycleDen wHighQ149 ∣ shortcutWordDrift wHighQ149) := by
@@ -617,7 +521,7 @@ theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
   · refine ⟨h78_len, h78_ones, by decide, ?_, ⟨8, 37, 5, by decide, by decide, by decide, wSlope78_delta_eq⟩,
       ?_, ?_, ?_, h78_nd⟩
     · rw [← h78_len]; exact checkDeltaRot_sound wSlope78_delta_le
-    · rw [← h78_len]; exact checkStrictSpreadLtFourFast'_sound wSlope78_spread
+    · rw [← h78_len]; exact checkStrictSpreadLtFourFast_sound wSlope78_spread
     · intro r hr1 hr; exact checkMinRotHammingGe_sound wSlope78_min_ham r hr1 (by rw [h78_len]; exact hr)
     · intro j hj
       have hu := checkAllBlockRotsUMulGtDen_sound h78_ratio wSlope78_blk_qu_gt j hj
@@ -630,7 +534,7 @@ theorem cf_tower_renorm_and_high_multiplier_evader_barrier :
   · refine ⟨hb65.1, hf65_1, hb65.2.2.1, hD65, ?_, ⟨8, 21, 5, by decide, by decide, by decide, wHighQ65_delta_eq⟩,
       ?_, ?_, ?_, hnd65⟩
     · rw [← hb65.1]; exact checkDeltaRot_sound wHighQ65_delta_le
-    · rw [← hb65.1]; exact checkStrictSpreadLtFourFast'_sound wHighQ65_spread
+    · rw [← hb65.1]; exact checkStrictSpreadLtFourFast_sound wHighQ65_spread
     · intro r hr1 hr; exact checkMinRotHammingGe_sound wHighQ65_min_ham r hr1 (by rw [hb65.1]; exact hr)
     · intro j hj
       exact ⟨checkAllBlockRotsUMulGtDen_sound hratio65 wHighQ65_blk_qu_gt j hj,

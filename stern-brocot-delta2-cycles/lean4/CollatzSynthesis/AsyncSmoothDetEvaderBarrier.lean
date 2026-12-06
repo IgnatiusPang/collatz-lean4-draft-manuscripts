@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 import Mathlib.Tactic
 import CollatzAnalytic.AsyncSmoothDetFloor
 import CollatzAnalytic.MyhillPythagoreanSpread
+import CollatzAnalytic.CycleWordFoundations
 
 /-!
 # Barrier `B-67`: Sharp Asynchronous Smooth-`det` Sub-Modulus Evader (`s = (0,0,1,0,0,1,0,1,1)`)
@@ -32,6 +33,7 @@ open CollatzAnalytic.SturmianDiscrepancyCycles
 open CollatzAnalytic.MyhillPythagoreanSpread
 open CollatzAnalytic.SynchronousBlockSubshiftClosure
 open CollatzAnalytic.AsyncSmoothDetFloor
+open CollatzAnalytic.CycleWordFoundations
 
 /-! ## 1. Fast Reflected Pure-Kernel Checkers & Soundness -/
 
@@ -73,44 +75,10 @@ theorem checkMinRotHammingGe_sound {w : List Bool} {lb : ℕ}
   simp only [hne, ↓reduceIte, decide_eq_true_eq] at hspec
   exact hspec
 
-private theorem foldl_max_ge_init (ls : List ℕ) (acc : ℕ) : acc ≤ ls.foldl max acc := by
-  induction ls generalizing acc with
-  | nil => exact le_refl acc
-  | cons y ys ih =>
-    rw [List.foldl_cons]
-    exact le_trans (le_max_left acc y) (ih (max acc y))
-
-private theorem foldl_min_le_init (ls : List ℕ) (acc : ℕ) : ls.foldl min acc ≤ acc := by
-  induction ls generalizing acc with
-  | nil => exact le_refl acc
-  | cons y ys ih =>
-    rw [List.foldl_cons]
-    exact le_trans (ih (min acc y)) (min_le_left acc y)
-
-private theorem foldl_max_ge_of_mem {l : List ℕ} {init x : ℕ} (hx : x ∈ l) :
-    x ≤ l.foldl max init := by
-  induction l generalizing init with
-  | nil => simp at hx
-  | cons a as ih =>
-    rw [List.foldl_cons]
-    rcases List.mem_cons.mp hx with rfl | htail
-    · exact le_trans (le_max_right init x) (foldl_max_ge_init as (max init x))
-    · exact ih htail
-
-private theorem foldl_min_le_of_mem {l : List ℕ} {init x : ℕ} (hx : x ∈ l) :
-    l.foldl min init ≤ x := by
-  induction l generalizing init with
-  | nil => simp at hx
-  | cons a as ih =>
-    rw [List.foldl_cons]
-    rcases List.mem_cons.mp hx with rfl | htail
-    · exact le_trans (foldl_min_le_init as (min init x)) (min_le_right init x)
-    · exact ih htail
-
-private def fastRotC (w : List Bool) (r : ℕ) : ℕ :=
+def fastRotC (w : List Bool) (r : ℕ) : ℕ :=
   (fastOnesDrift (rotateWordLeft r w)).2
 
-private theorem fastRotC_eq (w : List Bool) (r : ℕ) : fastRotC w r = rotC w r := by
+theorem fastRotC_eq (w : List Bool) (r : ℕ) : fastRotC w r = rotC w r := by
   unfold fastRotC rotC
   exact congrArg Prod.snd (fastOnesDrift_eq (rotateWordLeft r w))
 
@@ -139,13 +107,13 @@ private theorem checkMyhillDeltaLeFast_sound {w : List Bool} {d : ℕ}
   change wts.foldl max 0 ≤ wts.foldl min w.length + d at hchk
   omega
 
-private def checkStrictSpreadLtFourFast (w : List Bool) : Bool :=
+def checkStrictSpreadLtFourFast (w : List Bool) : Bool :=
   let cs := (List.range w.length).map (fastRotC w)
   let cMax := cs.foldl max 0
   let cMin := cs.foldl min (fastRotC w 0)
   decide (0 < cMin ∧ cMax < 4 * cMin)
 
-private theorem checkStrictSpreadLtFourFast_sound {w : List Bool}
+theorem checkStrictSpreadLtFourFast_sound {w : List Bool}
     (hc : checkStrictSpreadLtFourFast w = true) :
     ∀ r₁ r₂, r₁ < w.length → r₂ < w.length → rotC w r₁ < 4 * rotC w r₂ := by
   intro r₁ r₂ hr₁ hr₂

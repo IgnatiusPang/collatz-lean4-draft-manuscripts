@@ -1,12 +1,12 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 46 `.lean` targets (45 formalisation modules +
+1. Checks exact disk parity across all 74 `.lean` targets (73 formalisation modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification.lean`.
-3. Asserts that ALL 212 principal declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 230 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -35,6 +35,7 @@ PAPER_TARGETS = (
     "CollatzAnalytic/NoChristoffelCycles.lean",
     "CollatzAnalytic/SturmianDiscrepancyCycles.lean",
     "CollatzAnalytic/TwoSwapCutRotation.lean",
+    "CollatzAnalytic/CycleWordFoundations.lean",
     "CollatzAnalytic/MyhillPythagoreanSpread.lean",
     "CollatzAnalytic/PolynomialSpreadBroxMyhill.lean",
     "CollatzAnalytic/MyhillDeltaTwoStructure.lean",
@@ -42,29 +43,56 @@ PAPER_TARGETS = (
     "CollatzAnalytic/LowSelfShiftSwapExclusion.lean",
     "CollatzAnalytic/StammeringSubwordCycles.lean",
     "CollatzAnalytic/SynchronousBlockSubshiftClosure.lean",
+    "CollatzAnalytic/MultiBlockWeightedPoly.lean",
     "CollatzAnalytic/MultiBlockSynchronousClosure.lean",
     "CollatzAnalytic/QuasiSturmianDeltaTwoStammer.lean",
+    "CollatzAnalytic/AsyncSmoothDetCore.lean",
     "CollatzAnalytic/AsyncSmoothDetFloor.lean",
     "CollatzAnalytic/DeltaTwoPhaseTransition.lean",
     "CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean",
     "CollatzSynthesis/AdjacentShiftEvaderBarrier.lean",
     "CollatzSynthesis/CFTowerRenormBarrier.lean",
+    "CollatzAnalytic/DiophantineCycleCore.lean",
     "CollatzAnalytic/DiophantineCycleBounds.lean",
     "CollatzAnalytic/CircularTwoBalancedStructure.lean",
     "CollatzAnalytic/AffineSternBrocotCocycle.lean",
+    "CollatzAnalytic/ParameterizedDiophantineCore.lean",
     "CollatzAnalytic/ParameterizedDiophantineTower.lean",
+    "CollatzAnalytic/AffineCycleSharpnessCert.lean",
     "CollatzAnalytic/AffineCycleSharpness.lean",
+    "CollatzAnalytic/SubshiftFreeSubwordCore.lean",
     "CollatzAnalytic/SubshiftFreeSubwordVise.lean",
+    "CollatzAnalytic/BroxMultiRunBlockAlgebra.lean",
+    "CollatzAnalytic/BroxCircuitLogCascade.lean",
+    "CollatzAnalytic/BroxEffectiveStepBounds.lean",
     "CollatzAnalytic/RenormalizedBroxCascade.lean",
+    "CollatzAnalytic/AsyncSelPolyCore.lean",
     "CollatzAnalytic/AsyncPositiveEntropyDensity.lean",
     "CollatzAnalytic/PadicPrimeGrowth.lean",
-    "CollatzAnalytic/PadicTwoLogUnconditional.lean",
     "CollatzAnalytic/MultiPrimeTransferExclusion.lean",
+    "CollatzAnalytic/PadicLaurentMatrixArchimedean.lean",
+    "CollatzAnalytic/PadicMultilinearValLower.lean",
+    "CollatzAnalytic/PadicBivariateZeroGrid.lean",
+    "CollatzAnalytic/PadicTwoLogParamBound.lean",
+    "CollatzAnalytic/PadicTwoLogUnconditional.lean",
     "CollatzAnalytic/LorenzBraidKnotRigidity.lean",
+    "CollatzAnalytic/TandemRunHeightStep.lean",
+    "CollatzAnalytic/TandemRunAsymptoticBound.lean",
+    "CollatzAnalytic/TandemRunWitnessCert.lean",
     "CollatzAnalytic/MultiBlockTandemRunFiniteness.lean",
+    "CollatzAnalytic/BidirectionalCrtViseCore.lean",
+    "CollatzAnalytic/BidirectionalEntropyHeight.lean",
     "CollatzAnalytic/BidirectionalSubwordCollisionVise.lean",
+    "CollatzAnalytic/ExcursionSpreadCore.lean",
     "CollatzAnalytic/ExcursionSpreadReturnPinch.lean",
+    "CollatzAnalytic/LacunaryRepulsionCore.lean",
     "CollatzAnalytic/LacunaryDichotomyAndPinskerDeficit.lean",
+    "CollatzAnalytic/Tier3AFrontierProblem.lean",
+    "CollatzAnalytic/CoupledUnitPinchAndShiftIntegrality.lean",
+    "CollatzAnalytic/ChristoffelClosedFormModD.lean",
+    "CollatzAnalytic/AdjacentSwapChristoffelReduction.lean",
+    "CollatzAnalytic/SturmianSwapTwoThreeValuationSieve.lean",
+    "CollatzAnalytic/RunTranspositionChristoffelReduction.lean",
     "KernelVerification.lean",
 )
 
@@ -151,7 +179,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 212) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 220) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -182,7 +210,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 46 Lean targets (45 formalisation modules + KernelVerification.lean) from source",
+        help="Recompile all 74 Lean targets (73 formalisation modules + KernelVerification.lean) from source",
     )
     args = parser.parse_args()
 
@@ -190,7 +218,7 @@ def main() -> None:
     assert_disk_parity(lean4_dir)
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=212)
+    audit_axiom_log(log_txt, expected_count=230)
 
 
 if __name__ == "__main__":

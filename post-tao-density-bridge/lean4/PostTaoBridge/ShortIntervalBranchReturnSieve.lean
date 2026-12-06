@@ -66,38 +66,6 @@ private lemma coprime_three_pow_sub (S m : ℕ) (hlt : 3 ^ m < 2 ^ S) :
   rw [hc32.gcd_eq_one] at hg
   exact Nat.eq_one_of_dvd_one hg
 
-private lemma primeRadical_mul_le' {a b : ℕ} (ha : 1 ≤ a) (hb : 1 ≤ b) :
-    primeRadical (a * b) ≤ primeRadical a * primeRadical b := by
-  unfold primeRadical
-  have hsub : (a * b).primeFactors ⊆ a.primeFactors ∪ b.primeFactors := by
-    intro p hp
-    rw [Nat.mem_primeFactors] at hp
-    rcases hp.1.dvd_mul.mp hp.2.1 with hpa | hpb
-    · exact Finset.mem_union_left _ (Nat.mem_primeFactors.mpr ⟨hp.1, hpa, by omega⟩)
-    · exact Finset.mem_union_right _ (Nat.mem_primeFactors.mpr ⟨hp.1, hpb, by omega⟩)
-  have h1 : (∏ p ∈ (a * b).primeFactors, p) ≤ ∏ p ∈ (a.primeFactors ∪ b.primeFactors), p :=
-    Finset.prod_le_prod_of_subset_of_one_le hsub fun p hp _ => by
-      rw [Finset.mem_union, Nat.mem_primeFactors, Nat.mem_primeFactors] at hp
-      rcases hp with ⟨hp', _, _⟩ | ⟨hp', _, _⟩ <;> exact hp'.pos
-  have h2 : (∏ p ∈ (a.primeFactors ∪ b.primeFactors), p) ≤
-      (∏ p ∈ a.primeFactors, p) * ∏ p ∈ b.primeFactors, p := by
-    calc (∏ p ∈ (a.primeFactors ∪ b.primeFactors), p)
-        = (∏ p ∈ a.primeFactors, p) * ∏ p ∈ (b.primeFactors \ a.primeFactors), p := by
-            rw [← Finset.prod_union disjoint_sdiff_self_right, Finset.union_sdiff_self_eq_union]
-      _ ≤ (∏ p ∈ a.primeFactors, p) * ∏ p ∈ b.primeFactors, p := by
-            refine Nat.mul_le_mul_left _ ?_
-            exact Finset.prod_le_prod_of_subset_of_one_le Finset.sdiff_subset fun p hp _ =>
-              (Nat.prime_of_mem_primeFactors hp).pos
-  exact h1.trans h2
-
-private lemma primeRadical_prime_pow_le (p k : ℕ) (hp : p.Prime) :
-    primeRadical (p ^ k) ≤ p := by
-  rcases eq_or_ne k 0 with rfl | hk
-  · simp [primeRadical]; exact hp.pos
-  · unfold primeRadical
-    rw [Nat.primeFactors_prime_pow hk hp]
-    simp
-
 /-- **Declaration 1 (`global_cycle_abc_collapses_to_denom_radical`):**
 Along any cycle equation `3^m * x₀ + C_short = 2^S * x₀` with `3^m < 2^S` and `1 ≤ x₀`, the
 common factor `x₀` cancels identically (`gcd(3^m * x₀, (2^S - 3^m) * x₀) = x₀`), collapsing
@@ -120,10 +88,10 @@ theorem global_cycle_abc_collapses_to_denom_radical (S m x₀ C_short : ℕ)
   have h3_pos : 1 ≤ 3 ^ m := Nat.one_le_pow _ _ (by decide)
   have h2_pos : 1 ≤ 2 ^ S := Nat.one_le_pow _ _ (by decide)
   have hrad : primeRadical ((2 ^ S - 3 ^ m) * 3 ^ m * 2 ^ S) ≤ 6 * primeRadical (2 ^ S - 3 ^ m) := by
-    have h1 := primeRadical_mul_le' (Nat.mul_pos hD_pos h3_pos) h2_pos
-    have h2 := primeRadical_mul_le' hD_pos h3_pos
-    have h3 := primeRadical_prime_pow_le 3 m Nat.prime_three
-    have h4 := primeRadical_prime_pow_le 2 S Nat.prime_two
+    have h1 := primeRadical_mul_le ((2 ^ S - 3 ^ m) * 3 ^ m) (2 ^ S) (Nat.mul_pos hD_pos h3_pos) h2_pos
+    have h2 := primeRadical_mul_le (2 ^ S - 3 ^ m) (3 ^ m) hD_pos h3_pos
+    have h3 := primeRadical_prime_pow 3 m Nat.prime_three
+    have h4 := primeRadical_prime_pow 2 S Nat.prime_two
     nlinarith
   exact ⟨hgcd, hC, hsum, hcop, hrad⟩
 
