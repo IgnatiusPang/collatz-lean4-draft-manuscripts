@@ -2255,39 +2255,36 @@ PostTaoBridge.ExactErgodicStoppingTimeLaw.unconditional_collatz_exact_ergodic_st
   0 < ε →
     ∃ C_ε,
       0 < C_ε ∧
-        have α := PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma + ε;
-        have f := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
-        have E_stop :=
-          {n |
-            1 ≤ n ∧
-              ∀ t ≤ ⌊α * ↑(Nat.log 2 n)⌋₊, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)};
+        have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+        have τ_ε := fun n => ⌊(2 / (2 - Real.log 3 / Real.log 2) + ε) * ↑(Nat.log 2 n)⌋₊;
+        have E_ε := {n | 1 ≤ n ∧ ∀ t ≤ τ_ε n, f_ε n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)};
         (∀ (K : ℕ),
             4 ≤ K →
-              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_stop K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
-          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_stop ∧
-            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_stop ∧
+              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_ε K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_ε ∧
+            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_ε ∧
               PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
-                ¬(1 ≤ n ∧
-                    ∀ t ≤ ⌊α * ↑(Nat.log 2 n)⌋₊, f n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n))
+                ¬(1 ≤ n ∧ ∀ t ≤ τ_ε n, f_ε n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n))
 'PostTaoBridge.ExactErgodicStoppingTimeLaw.unconditional_collatz_exact_ergodic_stopping_upper_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-PostTaoBridge.ExactErgodicStoppingTimeLaw.pre_exhaustion_ergodic_drift_lower_concentration : ∀ (β η : ℝ),
+PostTaoBridge.ExactErgodicStoppingTimeLaw.pre_exhaustion_ergodic_drift_lower_concentration : ∀ (β ε : ℝ),
   0 < β →
     β < 1 →
-      0 < η →
-        have E_lo :=
+      0 < ε →
+        have slope := 1 - β * (1 - Real.log 3 / (2 * Real.log 2));
+        have t_step := fun n => ⌊β * ↑(Nat.log 2 n)⌋₊;
+        have E_low :=
           {n |
             1 ≤ n ∧
-              ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[⌊β * ↑(Nat.log 2 n)⌋₊] n) <
-                ↑n ^ (1 - β / PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma - η)};
-        1 / PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma = 1 - 1 / 2 * (Real.log 3 / Real.log 2) ∧
-          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_lo ∧
-            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_lo ∧
-              PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
-                ¬(1 ≤ n ∧
-                    ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[⌊β * ↑(Nat.log 2 n)⌋₊] n) <
-                      ↑n ^ (1 - β / PostTaoBridge.ErgodicStoppingWindowCore.ergodicGamma - η))
+              Real.log ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t_step n] n) / Real.log 2 <
+                (slope - ε) * ↑(Nat.log 2 n)};
+        PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_low ∧
+          PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_low ∧
+            PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+              ¬(1 ≤ n ∧
+                  Real.log ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t_step n] n) / Real.log 2 <
+                    (slope - ε) * ↑(Nat.log 2 n))
 'PostTaoBridge.ExactErgodicStoppingTimeLaw.pre_exhaustion_ergodic_drift_lower_concentration' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
