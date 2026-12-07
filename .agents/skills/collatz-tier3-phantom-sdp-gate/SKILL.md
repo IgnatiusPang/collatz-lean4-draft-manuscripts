@@ -18,7 +18,7 @@ This skill enforces the **4-Gate Adversarial LP/SDP Protocol** alongside [`colla
 
 ## 1. Input Specification Schema (`PhantomGateSpec` JSON)
 
-Prepare a candidate specification JSON matching `invariant-discovery-lab/rust_sieve/src/phantom_gate.rs`:
+Prepare a candidate specification JSON matching `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/src/phantom_gate.rs`:
 
 - `name` (`string`): Short identifier for the candidate word or axiom test.
 - `word` (`[usize]`): Odd-step halving exponents $[k_0, \dots, k_{m-1}]$ with $k_t \ge 1$.
@@ -36,22 +36,22 @@ Prepare a candidate specification JSON matching `invariant-discovery-lab/rust_si
 
 1. **Gate 1 - Phantom-Model Adversary (`phantom-gate --record`):**
    ```bash
-   cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- \
+   cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- \
      phantom-gate <spec.json> --record
    ```
    - Solves exact `ExactRat` RREF + Bland Phase-I Simplex over `[0, 1]`.
-   - **`PhantomFeasible`:** Halt immediately! The candidate axiom set admits a fractional `[0, 1]` phantom (`F8` or `F9`) with negative Boolean defect. Passing `--record` logs `AF-*` idempotently into `invariant-discovery-lab/rust_sieve/output/agent_failed_ledger.json` and regenerates [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md). Do NOT attempt a Side A Lean 4 closure; lift the witness into a Side B barrier instead.
+   - **`PhantomFeasible`:** Halt immediately! The candidate axiom set admits a fractional `[0, 1]` phantom (`F8` or `F9`) with negative Boolean defect. Passing `--record` logs `AF-*` idempotently into `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/output/agent_failed_ledger.json` and regenerates [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md). Do NOT attempt a Side A Lean 4 closure; lift the witness into a Side B barrier instead.
 
 2. **Gate 2 - Dual Positivstellensatz / SOS Proposer-Verifier (`verify-sos-dual`):**
    ```bash
-   cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- \
+   cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- \
      verify-sos-dual <cert.json>
    ```
    - Never trust floating-point `UNSAT`. Any Clarabel/interior-point dual or SOS Gram matrix must pass exact `ExactRat` Farkas verification (`u_upper >= 0`, `u_lower >= 0`, `A_eq^T y + u_upper - u_lower = 0`, `b_eq^T y + sum(u_upper) < 0`) and exact symmetric `LDL^T` PSD verification (`D_ii >= 0`, zero-pivot residual elimination). Perturbations (even $10^{-12}$) are rejected with `SieveError::InvalidParameter`.
 
 3. **Gate 3 - Asymptotic Evader Scaling Audit (`scaling-audit`):**
    ```bash
-   cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- \
+   cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- \
      scaling-audit <spec.json>
    ```
    - Sweeps every degree in `degree_schedule` (`D in {6, 15, 30}` or convergent evaders).
@@ -59,7 +59,7 @@ Prepare a candidate specification JSON matching `invariant-discovery-lab/rust_si
 
 4. **Gate 4 - Lean 4 Certificate Export & Graduated Boss Ladder (`export-lean-cert`):**
    ```bash
-   cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- \
+   cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- \
      export-lean-cert <cert.json>
    ```
    - Only on `DualUnsatCertified` cleanly across `scaling-audit`: emit exact `\mathbb{Q}` Lean 4 dual bindings compatible with `InvariantFilterSoundness.farkas_positivstellensatz_dual_exclusion_soundness`.
@@ -67,7 +67,7 @@ Prepare a candidate specification JSON matching `invariant-discovery-lab/rust_si
 
 ## 3. Hard Coding & Hygiene Rules
 
-- Rust sources in `invariant-discovery-lab/rust_sieve/src/` must remain strictly loop-free (zero `for`, `while`, `loop`, `unsafe`).
+- Rust sources in `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/src/` must remain strictly loop-free (zero `for`, `while`, `loop`, `unsafe`).
 - Never emit em dashes (`U+2014`) in documentation or generated markdown ledgers; use British spelling.
 
 <!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-04 -->

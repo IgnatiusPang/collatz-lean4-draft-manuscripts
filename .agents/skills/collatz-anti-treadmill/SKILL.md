@@ -16,7 +16,7 @@ description: >-
 
 # Collatz Anti-Treadmill Structural Gate & 5-Foil Sieve (`collatz-anti-treadmill`)
 
-Before proposing, planning, or formalising any theorem, script, or Lean 4 module in any Collatz-related repository, consult [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) and [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md) first, then enforce **both** a strict **universal ($m \to \infty$, $\forall n$, $\forall S$, $\forall p$) structural-only** standard and automated **5-Foil pre-flight screening + persistent failure logging** (`AF-XXXX` and `DE-XXXX`) via `invariant-discovery-lab/rust_sieve`. Do **not** spend compute or proof lines turning a finite crank one notch further or rediscovering a disguised failed ansatz.
+Before proposing, planning, or formalising any theorem, script, or Lean 4 module in any Collatz-related repository, consult [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) and [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md) first, then enforce **both** a strict **universal ($m \to \infty$, $\forall n$, $\forall S$, $\forall p$) structural-only** standard and automated **5-Foil pre-flight screening + persistent failure logging** (`AF-XXXX` and `DE-XXXX`) via `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve`. Do **not** spend compute or proof lines turning a finite crank one notch further or rediscovering a disguised failed ansatz.
 
 > [!CAUTION]
 > If a proposed track only increments a finite horizon (`m <= 34 -> 37`, `+1`-bit `SieveFloor`, `S <= N` lookup table), matches an already-refuted signature (`FI-*`, `MR-*`, `AF-*`) in `collatz_invariant_sieve`, **or** fails `treadmill-audit` (tautological conditional bridge or diminishing-returns barrier cataloguing), **drop the track immediately**.
@@ -70,7 +70,7 @@ Before creating a branch, discovery scan, Python/Rust probe, or Lean 4 file for 
 | **2. Genuine Structural Mechanism?** | Does it introduce a new algebraic, Diophantine, dynamical, or formal-barrier mechanism beyond extending an existing finite computation? | **Redesign or reject:** target genuine unconditional closures (`Side A`) |
 | **3. 5-Foil Sniper & Failure-Ledger Clearance?** | Does `collatz_invariant_sieve` (`sniper` / `check --record` / `open-mixture-moment-gate`) clear the single $\forall$ conjecture as an independent structural law (`INDEPENDENT_BASIS_CANDIDATE`) without hitting `FI-*` / `MR-*` / `AF-*` or sparse/ghost counterexamples? | **Do not formalise:** record the failure via `--record` |
 | **4. Rust/Python Pre-Filter First & Non-Tautology Audit?** | Was the claim numerically tested in Rust/Python first, and does `collatz_invariant_sieve treadmill-audit <spec.json>` return `ApprovedForLean` (no tautological conditional bridge or redundant barrier cataloguing)? | **Block Lean formalisation:** fix or abandon in Rust/Python before editing `.lean` files |
-| **5. Dead-End Catalogue Consulted & Failures Logged (`DE-XXXX`)?** | Did you read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) before proposing, verify which `Wall 1–3` / `Trap #1–#15` / `DE-XXXX` barrier the idea breaks, and append any failed Rust, Python, or mathematical probe as `DE-XXXX`? | **Halt:** consult the red-list or log the failure before moving on |
+| **5. Dead-End Catalogue Consulted & Failures Logged (`DE-XXXX`)?** | Did you read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) before proposing, verify which `Wall 1–3` / `Trap #1–#15` / `DE-XXXX` barrier the idea breaks, and append any failed Rust, Python, or mathematical probe as `DE-XXXX`? | **Halt:** consult the red-list or log the failure before moving on |
 
 ---
 
@@ -81,20 +81,20 @@ Use `collatz_invariant_sieve` as a **sniper rifle, never a trawler** whenever fo
 1. **Formulate a Universal $\forall$ Claim & Orient (`query-profile`):**
    - State a single universally quantified law (`Side A`) or $\forall$-depth / $\forall$-modulus barrier (`Side B`), then query the compact failure taxonomy (`FI-*`, `MR-*`, and `AF-*`); **never** trawl large candidate grids or read the `18 MB` `output/mass_failed_invariants_registry.json` into context:
      ```bash
-     cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- query-profile
-     cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- query-profile --foil F3
+     cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- query-profile
+     cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- query-profile --foil F3
      ```
 2. **Adversarial Sniper Falsification & Failure Recording (`sniper` / `check <batch.json> --record`):**
    - Run targeted sniper falsification to try to break the $\forall$ claim on extremal sparse binary constructions (`2^k ± 1`, fibbinary words), non-trivial cycles, and rational ghost convergents, and persist any certified refutations via `--record`:
      ```bash
-     cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- sniper
-     cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- check <batch.json> --record
-     cargo run --release --offline --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- open-mixture-moment-gate --record
-    cargo run --release --offline --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- three-adic-fourier-gate --record
-     cargo run --release --manifest-path invariant-discovery-lab/rust_sieve/Cargo.toml -- treadmill-audit <lean_proposal.json>
+     cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- sniper
+     cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- check <batch.json> --record
+     cargo run --release --offline --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- open-mixture-moment-gate --record
+    cargo run --release --offline --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- three-adic-fourier-gate --record
+     cargo run --release --manifest-path ../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/Cargo.toml -- treadmill-audit <lean_proposal.json>
      ```
-   - Serialise ad-hoc candidate(s) as `CandidateSpec` JSON using [candidate_spec_schema.md](./references/candidate_spec_schema.md) and [sample_batch.json](./examples/sample_batch.json) (store transient scratch JSON inside the conversation scratch directory or `invariant-discovery-lab/rust_sieve/output/scratch_batch.json`).
-   - Certified refutations append idempotently to `invariant-discovery-lab/rust_sieve/output/agent_failed_ledger.json` (`AF-0001`, ...) and regenerate [AGENT_FAILED_INVARIANT_LEDGER.md](../../../invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md), preserving failed trajectories across `/compact` and future sessions.
+   - Serialise ad-hoc candidate(s) as `CandidateSpec` JSON using [candidate_spec_schema.md](./references/candidate_spec_schema.md) and [sample_batch.json](./examples/sample_batch.json) (store transient scratch JSON inside the conversation scratch directory or `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/output/scratch_batch.json`).
+   - Certified refutations append idempotently to `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve/output/agent_failed_ledger.json` (`AF-0001`, ...) and regenerate [AGENT_FAILED_INVARIANT_LEDGER.md](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md), preserving failed trajectories across `/compact` and future sessions.
 3. **Strict Verdict & Promotion Triage Rules:**
    - **`SyntacticPreflightBlocked` / `SemanticPreflightBlocked`:** Stop immediately. Do not tune constants or rewrite algebraically disguised equivalents (`claim_equiv_hash` already catches `W2-B1` conservation shifts, cyclic rotations, and positive rational scalings).
    - **`CertifiedRefuted`:** Confirm an `AF-*` ID was logged. Review `foil_fail_signature` (`F1`–`F5`), `minimal_counterexample`, and `diagnostic_root_cause`; only formalise if the minimal witness lifts to a universally quantified ($\forall d$, $\forall M$, $\forall S$) Lean 4 **Side B Barrier Theorem**.
@@ -108,11 +108,11 @@ Use `collatz_invariant_sieve` as a **sniper rifle, never a trawler** whenever fo
 To accumulate institutional memory across sessions and prevent retrying disguised forms of settled barriers during the active post-`v1.6.0` Lean freeze:
 
 1. **Before Every Proposal or Probe (Mandatory Consult):**
-   - Read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) (and its synchronised mirror in `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`, when working in `collatz_lean`) together with [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
+   - Read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) (and its synchronised mirror in `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`, when working in `collatz_lean`) together with [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
    - Check the proposed idea explicitly against **Walls `1–3`**, **Foils `F1–F9`**, **Patterns `#1–#9`**, **`Traps #1–#15`**, **`AF-0001+`**, and **`DE-0016+`**, and state in one sentence which previously fatal barrier the proposal actually circumvents.
 2. **After Every Failed Rust, Python, or Mathematical Probe (Mandatory Append):**
    - **Rust-sieve refutations:** Always run with `--record` (`check <batch.json> --record`, `phantom-gate <spec.json> --record`, `open-mixture-moment-gate --record`, or `three-adic-fourier-gate --record`) so `AF-XXXX` is persisted idempotently.
-   - **Python, analytical, conceptual, or meta-treadmill refutations:** Whenever a probe fails against a foil, reveals an exponential/treadmill scaling curve, or exposes a new wall or tautological equivalence outside an already-logged `AF-*` entry, append a sequential **`DE-XXXX`** entry (`DE-0016` onwards) to Section 5 of `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` (recording `Date & Probe`, `Tempting Idea`, `Exact Counterexample / Kill Mechanism`, and `Hard Rule`). Keep both workspace copies (`invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` and `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`) synchronised whenever both repositories are present.
+   - **Python, analytical, conceptual, or meta-treadmill refutations:** Whenever a probe fails against a foil, reveals an exponential/treadmill scaling curve, or exposes a new wall or tautological equivalence outside an already-logged `AF-*` entry, append a sequential **`DE-XXXX`** entry (`DE-0016` onwards) to Section 5 of `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` (recording `Date & Probe`, `Tempting Idea`, `Exact Counterexample / Kill Mechanism`, and `Hard Rule`). Keep both workspace copies (`../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` and `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`) synchronised whenever both repositories are present.
 3. **Active Lean-Freeze Enforcement:**
    - Do **not** translate newly discovered dead ends into redundant Lean 4 barrier modules (`Pattern #9`). Record certified refutations in `AF-XXXX` and `DE-XXXX`, and spend proof effort in Lean 4 only if a mechanism survives Rust + Python stress tests without hitting any known wall.
 

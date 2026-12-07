@@ -13,7 +13,7 @@
 
 ## 3. Anti-Treadmill Structural Gate (`collatz-anti-treadmill`)
 - Before proposing, planning, or formalising any new Collatz theorem or discovery track, read and enforce [`.agents/skills/collatz-anti-treadmill/SKILL.md`](.agents/skills/collatz-anti-treadmill/SKILL.md): reject incremental finite-`m` Hercher bumps, `+k`-bit sieve extensions, and bounded-`S` `decide` tables in favour of universal (`m \to \infty`, `\forall S`, `\forall n`, `\forall p`) structural theorems and sharp barriers.
-- Screen candidate invariants through `invariant-discovery-lab/rust_sieve` (`query-profile` and `check <batch.json> --record`) per `collatz-anti-treadmill` Section 4 so certified failures persist in [`invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md`](invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
+- Screen candidate invariants through `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve` (`query-profile` and `check <batch.json> --record`) per `collatz-anti-treadmill` Section 4 so certified failures persist in [`AGENT_FAILED_INVARIANT_LEDGER.md`](../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
 
 ## 4. Mandatory Git Push & Zenodo Sync Gate (`zenodo-git-push-sync`)
 - Every `git push` to `origin` MUST synchronise Zenodo under permanent Concept DOI `10.5281/zenodo.24750297` (Concept RecID `24750297`) by following [`.agents/skills/zenodo-git-push-sync/SKILL.md`](.agents/skills/zenodo-git-push-sync/SKILL.md):
