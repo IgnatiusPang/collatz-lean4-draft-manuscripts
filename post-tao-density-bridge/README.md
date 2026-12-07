@@ -8,6 +8,18 @@ It complements the minimal, standalone `Mathlib`-only proof repository [`tao2022
 
 ---
 
+## How We Arrived at the Proof (Bypassing Full 2D Fine-Scale $\ell^1$ Mixing)
+
+Rather than proving a sum-conditioned 2D analogue of Proposition 1.14 where joint $(A_n, R_n)$ fine-scale $\ell^1$ oscillation tends to `0` (as suggested in Remark 1.16 of `tao2019` and explored in Jaan Allikvere's July 2026 preprint), we tested and falsified seven plausible analytic dead ends numerically (`simulations/*.py` and `rust_syr_mi/` up to $s = 14$, recorded in [`DEAD_ENDS_TIER3B.md`](DEAD_ENDS_TIER3B.md)): unweighted $L^2$ renewal norms hitting `5/3` (`DE-0024`), blind-spot masking reaching `2.9989` (`DE-0025`), mod-`3` bias floors (`DE-0026`), post-exhaustion active dispersion circularity (`DE-0032`), worst-case $L^\infty$ clumping (`DE-0036`, `DE-0037`), and unweighted fixed-slice $L^2$ linear drift (`DE-0038`).
+
+Those falsifications led to upgrading `TaoTheorem13Harmonic` directly to natural density `1` via:
+
+1. **Uniform-in-$\theta$ Complex Step Decay & KL Regularity:** Under uniform twisted Proposition 1.17 (`AllLevelTwistedFourierDecay` in [`TwistedComplexZModFourier.lean`](lean4/PostTaoBridge/TwistedComplexZModFourier.lean)), proving $O((j + 1)^{-2})$ complex step decay in [`TwistedSection6StepDecay.lean`](lean4/PostTaoBridge/TwistedSection6StepDecay.lean) and uniform $3$-adic KL regularity in [`SyracuseKLRegularity.lean`](lean4/PostTaoBridge/SyracuseKLRegularity.lean).
+2. **Pointwise $\ell^2 / \pi_F(w) \le \ell^1$ Cancellation & Slice $L \log L$ Orlicz Bound:** Cancelling $\pi_F(w)^{-1}$ pointwise before summing over $\mathbb{Z}/3^s\mathbb{Z}$ on the canonical drift slice in [`Track31WeightedDFTCore.lean`](lean4/PostTaoBridge/Track31WeightedDFTCore.lean) (paired with [`TwistedMultiscaleL1Decay.lean`](lean4/PostTaoBridge/TwistedMultiscaleL1Decay.lean)), yielding $O(1/\sqrt{s})$ weighted DFT collision decay and a uniform $O(1)$ slice $L \log L$ Orlicz bound.
+3. **Pre-Exhaustion Drift-Weight Ceiling & Orlicz Shell Uniform Integrability:** Proving the joint `(s, a)` drift-weight ceiling (`≤ 30000`) in [`PreExhaustionCosetDriftWeight.lean`](lean4/PostTaoBridge/PreExhaustionCosetDriftWeight.lean) and sub-convex $L \log L$ Orlicz scaling in [`PreExhaustionOrliczShellBridge.lean`](lean4/PostTaoBridge/PreExhaustionOrliczShellBridge.lean) to establish Green uniform integrability in [`Tier3BTwistedTaoClosure.lean`](lean4/PostTaoBridge/Tier3BTwistedTaoClosure.lean).
+
+---
+
 ## Derivation Ladder Towards Tao (2022) Remark 1.16 (`Korec -> Arbitrary Diverging Thresholds`)
 
 Every step along the derivation path was tested numerically (or falsified first) before being machine-checked in Lean 4:
