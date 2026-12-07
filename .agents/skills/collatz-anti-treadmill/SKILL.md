@@ -9,9 +9,9 @@ description: >-
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-06 -->
+<!-- last_verified_date: 2026-12-08 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: "1.5.0" -->
+<!-- apaf_version: "1.6.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Collatz Anti-Treadmill Structural Gate & 5-Foil Sieve (`collatz-anti-treadmill`)
@@ -45,6 +45,12 @@ Before proposing, planning, or formalising any theorem, script, or Lean 4 module
    - Do not author new Lean 4 barrier modules for repeated manifestations of the same convex, local-congruence, or spectral-norm wall (`Trap #12`, `#13`, `#14`, `#15`, ...). Verify the counterexample in Python/Rust first (`open-mixture-moment-gate --record`, `cantor-intersection-sieve`, `three-adic-fourier-gate --record`) and log certified refutations concisely in `AF-*` and `AGENT_FAILED_INVARIANT_LEDGER.md` instead.
 10. **3-Adic Low-Frequency Fourier Non-Concentration & Unweighted $\ell^2$ Renewal Treadmill (`DE-0024`):**
    - Reject unconditional or conditional "One-Sentence Translation" proposals claiming that a single phase wave $e(2^x / 3^{m+1})$ (or binomial shift $2^{A_t}-1$) prevents $3$-adic Fourier mass from concentrating in $|\theta| < \pi/3$, or seeking unweighted $\ell^2$ renewal contraction. Exact $3$-cubic Ramanujan annihilation zeros $k \equiv 0 \pmod 3$, yet multiplication preserves low-band mass ($\|P_{\text{low}} M_{w_m} P_{\text{low}}\|_{2\to 2} > 0.99$ at $m=4$), unweighted $\ell^2$ renewal expands ($\|T_{m+1}\|_{2\to 2}^2 \to 5/3$), and Cramér tails limit decay to $\rho^m$ ($\rho \approx 0.9465$). Screen via `three-adic-fourier-gate --record` (`AF-0007`) and `treadmill-audit`.
+11. **Sub-Entropy Subclass-Carving Treadmill (`Pattern #11`, `DE-0043`):**
+   - Reject any Tier-3A cycle exclusion restricted to parity-word subclasses of local/topological entropy $< H_2(\log_3 2) = 0.94996$ or constant-shaving $\eta$ (`1/240 -> 1/115`) inside $d \cdot H_2(2\eta) < 1$, because box subword-distinctness pigeonhole (`cyclicFactorComplexity w n_0 = S`) caps strictly at $1/d \le 1/2 < 0.94996$ while Raney valley words (`DE-0027`, entropy $0.94996$) and $\Delta \le 2$ 6-block words (`DE-0040`, entropy $0.5170$) saturate complexity cleanly.
+12. **Regime-I Polynomial-Box-Conditional Treadmill (`Pattern #12`, `DE-0042`):**
+   - Reject any Tier-3A exclusion or formalisation assuming $\forall t,\; R_t \le C_0 S^d$ ($x_{\max} \le \mathrm{poly}(S)$) unless accompanied by an unconditional theorem closing Regime-II super-polynomial excursions ($x_{\max} \gg S^{14}$).
+13. **Equivalent-Frontier Witness Re-Packaging Treadmill (`Pattern #13`):**
+   - Reject authoring new `Witness` wrapper structures (`SharpenedFrontierCycleWitness -> ...`) whose non-emptiness is merely `↔ Tier3A_NoNontrivialPositiveCycles`.
 
 ---
 
@@ -109,11 +115,11 @@ To accumulate institutional memory across sessions and prevent retrying disguise
 
 1. **Before Every Proposal or Probe (Mandatory Consult):**
    - Read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) (and its synchronised mirror in `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`, when working in `collatz_lean`) together with [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
-   - Check the proposed idea explicitly against **Walls `1–3`**, **Foils `F1–F9`**, **Patterns `#1–#9`**, **`Traps #1–#15`**, **`AF-0001+`**, and **`DE-0016+`**, and state in one sentence which previously fatal barrier the proposal actually circumvents.
+   - Check the proposed idea explicitly against **Walls `1–3`**, **Foils `F1–F9`**, **Patterns `#1–#13`**, **`Traps #1–#15`**, **`AF-0001+`**, and **`DE-0016..DE-0043`**, and state in one sentence which previously fatal barrier and `[1/d, 0.94996]` entropy obstruction (`DE-0043`) the proposal actually circumvents.
 2. **After Every Failed Rust, Python, or Mathematical Probe (Mandatory Append):**
    - **Rust-sieve refutations:** Always run with `--record` (`check <batch.json> --record`, `phantom-gate <spec.json> --record`, `open-mixture-moment-gate --record`, or `three-adic-fourier-gate --record`) so `AF-XXXX` is persisted idempotently.
    - **Python, analytical, conceptual, or meta-treadmill refutations:** Whenever a probe fails against a foil, reveals an exponential/treadmill scaling curve, or exposes a new wall or tautological equivalence outside an already-logged `AF-*` entry, append a sequential **`DE-XXXX`** entry (`DE-0016` onwards) to Section 5 of `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` (recording `Date & Probe`, `Tempting Idea`, `Exact Counterexample / Kill Mechanism`, and `Hard Rule`). Keep both workspace copies (`../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` and `collatz_lean/notes/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`) synchronised whenever both repositories are present.
-3. **Active Lean-Freeze Enforcement:**
-   - Do **not** translate newly discovered dead ends into redundant Lean 4 barrier modules (`Pattern #9`). Record certified refutations in `AF-XXXX` and `DE-XXXX`, and spend proof effort in Lean 4 only if a mechanism survives Rust + Python stress tests without hitting any known wall.
+3. **Active & Hard Tier-3A Lean-Freeze Enforcement (`v1.9.0` Terminal Boundary):**
+   - **Hard Tier-3A Lean Freeze (`stern-brocot-delta2-cycles/lean4/` past `v1.9.0`, `259/259` declarations across `86` files):** Do **not** translate newly discovered dead ends into redundant Lean 4 barrier modules (`Pattern #9`) and do **not** launch further Tier-3A Lean campaigns caught by `Patterns #11–#13` or `DE-0043`. Record certified refutations in `AF-XXXX` and `DE-XXXX`, and spend proof effort in Lean 4 only if a genuinely post-Subspace-Theorem mechanism first separates `F1`, all `250` `F2` (`3x + c`) cycles, `F3` (`wEvader65`), and full-entropy `0.94996` Raney valley words in Rust + Python.
 
-<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-06 -->
+<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-08 -->

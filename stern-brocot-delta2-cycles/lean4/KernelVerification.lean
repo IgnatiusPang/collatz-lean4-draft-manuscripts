@@ -42,6 +42,8 @@ import CollatzAnalytic.TwoLogPadeBeukersSharp
 import CollatzAnalytic.LocalizedChristoffelDefectFiniteness
 import CollatzAnalytic.DiscrepancyRepetitionPinchAndMultiDefectCycles
 import CollatzAnalytic.StripEntropySpreadThreshold
+import CollatzAnalytic.SyracusePolyBoxDiscrepancyLock
+import CollatzAnalytic.LinearDefectPolyBoxExclusion
 import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzLean.ChristoffelCycles
 import CollatzSynthesis.AdjacentShiftEvaderBarrier
@@ -51,7 +53,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 252
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 259
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -870,3 +872,19 @@ principal Lean 4 declarations across this formalisation workspace.
 #print axioms CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.nontrivial_cycle_reduces_to_sharpened_frontier_witness
 #check @CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.sharpened_syracuse_small_residue_exclusion_iff_tier3a
 #print axioms CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.sharpened_syracuse_small_residue_exclusion_iff_tier3a
+
+-- Campaign 17 Stage 1 (SyracusePolyBoxDiscrepancyLock & LinearDefectPolyBoxExclusion: 7 Decls)
+#check @CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.forwardSyrZMod_rotate_step_congr
+#print axioms CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.forwardSyrZMod_rotate_step_congr
+#check @CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_divisibility_forces_integer_cycle
+#print axioms CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_divisibility_forces_integer_cycle
+#check @CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_two_sided_log_discrepancy_and_no_repeat
+#print axioms CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_two_sided_log_discrepancy_and_no_repeat
+#check @CollatzAnalytic.LinearDefectPolyBoxExclusion.hamming_ball_card_le_exp_binEntropy
+#print axioms CollatzAnalytic.LinearDefectPolyBoxExclusion.hamming_ball_card_le_exp_binEntropy
+#check @CollatzAnalytic.LinearDefectPolyBoxExclusion.sturmian_cyclic_factor_card_le
+#print axioms CollatzAnalytic.LinearDefectPolyBoxExclusion.sturmian_cyclic_factor_card_le
+#check @CollatzAnalytic.LinearDefectPolyBoxExclusion.parametric_linear_sturmian_defect_poly_box_finiteness
+#print axioms CollatzAnalytic.LinearDefectPolyBoxExclusion.parametric_linear_sturmian_defect_poly_box_finiteness
+#check @CollatzAnalytic.LinearDefectPolyBoxExclusion.kappa13_and_subquadratic_linear_defect_corollaries
+#print axioms CollatzAnalytic.LinearDefectPolyBoxExclusion.kappa13_and_subquadratic_linear_defect_corollaries

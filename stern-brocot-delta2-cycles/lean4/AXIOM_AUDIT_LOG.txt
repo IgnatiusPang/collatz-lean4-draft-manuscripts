@@ -4840,3 +4840,131 @@ CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.sharpened_syracuse_small_
 'CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.sharpened_syracuse_small_residue_exclusion_iff_tier3a' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.forwardSyrZMod_rotate_step_congr : ∀ (ks : List ℕ),
+  1 ≤ ks.length →
+    ∀ (t : ℕ),
+      have m := ks.length;
+      have k_t := ks.getD (t % m) 0;
+      2 ^ k_t * CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod m (ks.rotate (t + 1)) 0 =
+        3 * CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod m (ks.rotate t) 0 + 1
+'CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.forwardSyrZMod_rotate_step_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_divisibility_forces_integer_cycle : ∀ (ks : List ℕ) (B : ℕ),
+  1 ≤ ks.length →
+    (∀ k ∈ ks, 1 ≤ k) →
+      (∀ t < ks.length,
+          have R :=
+            (CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod ks.length (ks.rotate t) 0).val;
+          3 ≤ R ∧ R ≤ B ∧ 2 ^ ks.getD t 0 ∣ 3 * R + 1) →
+        B * (3 * B + 1) < 3 ^ ks.length →
+          have m := ks.length;
+          have R := fun t =>
+            (CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod m (ks.rotate t) 0).val;
+          (∀ t < m, 2 ^ ks.getD t 0 * R ((t + 1) % m) = 3 * R t + 1) ∧
+            CollatzAnalytic.CycleWordFoundations.iterShortcut ks.sum (R 0) = R 0 ∧
+              (∀ s < ks.sum, CollatzAnalytic.CycleWordFoundations.iterShortcut s (R 0) < 2 * B) ∧
+                (∀ t < m, ks.getD t 0 ≤ Nat.log 2 (3 * B + 1)) ∧
+                  ((∀ (r : ℕ), 1 ≤ r → r < m → ks.rotate r ≠ ks) →
+                    ∀ (p : ℕ), 1 ≤ p → p < ks.sum → CollatzAnalytic.CycleWordFoundations.iterShortcut p (R 0) ≠ R 0)
+'CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_divisibility_forces_integer_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_two_sided_log_discrepancy_and_no_repeat : ∀ (S x₀ B : ℕ),
+  1 ≤ S →
+    3 ≤ x₀ →
+      CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+        (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x₀ ≠ x₀) →
+          (∀ s < S, CollatzAnalytic.CycleWordFoundations.iterShortcut s x₀ < 2 * B) →
+            CollatzAnalytic.DiscrepancyRepetitionPinch.prefixWordDiscrepancy
+                (CollatzAnalytic.CycleWordFoundations.parityVec S x₀) (2 * (Nat.log 3 (2 * B + 2) + 1)) ∧
+              CollatzAnalytic.DiscrepancyRepetitionPinch.cyclicFactorComplexity
+                  (CollatzAnalytic.CycleWordFoundations.parityVec S x₀) (Nat.log 2 (2 * B) + 1) =
+                S
+'CollatzAnalytic.SyracusePolyBoxDiscrepancyLock.poly_box_two_sided_log_discrepancy_and_no_repeat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LinearDefectPolyBoxExclusion.hamming_ball_card_le_exp_binEntropy : ∀ (n r : ℕ),
+  0 < r →
+    2 * r ≤ n →
+      ∑ j ∈ Finset.range (r + 1), ↑(n.choose j) ≤
+        2 ^ (↑n * CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (↑r / ↑n))
+'CollatzAnalytic.LinearDefectPolyBoxExclusion.hamming_ball_card_le_exp_binEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LinearDefectPolyBoxExclusion.sturmian_cyclic_factor_card_le : ∀ (A S b n : ℕ),
+  1 ≤ S →
+    A ≤ S →
+      (Finset.image
+            (fun t =>
+              List.map (fun j => CollatzAnalytic.DiscrepancyRepetitionPinch.mechModBit A S b ((t + j) % S))
+                (List.range n))
+            (Finset.range S)).card ≤
+        n + 1
+'CollatzAnalytic.LinearDefectPolyBoxExclusion.sturmian_cyclic_factor_card_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LinearDefectPolyBoxExclusion.parametric_linear_sturmian_defect_poly_box_finiteness : ∀ (d C₀ : ℕ),
+  1 ≤ d →
+    1 ≤ C₀ →
+      ∀ (η : ℝ),
+        0 < η →
+          η ≤ 1 / 4 →
+            ↑d * CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (2 * η) < 1 →
+              ∃ S₀,
+                ∀ (S x₀ b : ℕ),
+                  S₀ ≤ S →
+                    3 ≤ x₀ →
+                      b < S →
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+                          (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x₀ ≠ x₀) →
+                            (∀ s < S, CollatzAnalytic.CycleWordFoundations.iterShortcut s x₀ < 2 * (C₀ * S ^ d)) →
+                              ⌊η * ↑S⌋₊ <
+                                {i ∈ Finset.range S |
+                                    CollatzLean.wordAt (CollatzAnalytic.CycleWordFoundations.parityVec S x₀) i ≠
+                                      CollatzAnalytic.DiscrepancyRepetitionPinch.mechModBit
+                                        (CollatzLean.shortcutOnes (CollatzAnalytic.CycleWordFoundations.parityVec S x₀))
+                                        S b i}.card
+'CollatzAnalytic.LinearDefectPolyBoxExclusion.parametric_linear_sturmian_defect_poly_box_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LinearDefectPolyBoxExclusion.kappa13_and_subquadratic_linear_defect_corollaries : (14 *
+        CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (1 / 120) <
+      1 ∧
+    ∀ (C₀ : ℕ),
+      1 ≤ C₀ →
+        ∃ S₀,
+          ∀ (S x₀ b : ℕ),
+            S₀ ≤ S →
+              3 ≤ x₀ →
+                b < S →
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+                    (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x₀ ≠ x₀) →
+                      (∀ s < S, CollatzAnalytic.CycleWordFoundations.iterShortcut s x₀ < 2 * (C₀ * S ^ 14)) →
+                        ⌊1 / 240 * ↑S⌋₊ <
+                          {i ∈ Finset.range S |
+                              CollatzLean.wordAt (CollatzAnalytic.CycleWordFoundations.parityVec S x₀) i ≠
+                                CollatzAnalytic.DiscrepancyRepetitionPinch.mechModBit
+                                  (CollatzLean.shortcutOnes (CollatzAnalytic.CycleWordFoundations.parityVec S x₀)) S b
+                                  i}.card) ∧
+  (2 * CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (2 / 19) < 1 ∧
+      ∀ (C₀ : ℕ),
+        1 ≤ C₀ →
+          ∃ S₀,
+            ∀ (S x₀ b : ℕ),
+              S₀ ≤ S →
+                3 ≤ x₀ →
+                  b < S →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x₀ ≠ x₀) →
+                        (∀ s < S, CollatzAnalytic.CycleWordFoundations.iterShortcut s x₀ < 2 * (C₀ * S ^ 2)) →
+                          ⌊1 / 19 * ↑S⌋₊ <
+                            {i ∈ Finset.range S |
+                                CollatzLean.wordAt (CollatzAnalytic.CycleWordFoundations.parityVec S x₀) i ≠
+                                  CollatzAnalytic.DiscrepancyRepetitionPinch.mechModBit
+                                    (CollatzLean.shortcutOnes (CollatzAnalytic.CycleWordFoundations.parityVec S x₀)) S b
+                                    i}.card) ∧
+    2 ^ 27 < 2 ^ 28 ∧ 10 ^ 6 < ⌊1 / 240 * ↑(2 ^ 28)⌋₊ ∧ 10 ^ 7 < ⌊1 / 19 * ↑(2 ^ 28)⌋₊
+'CollatzAnalytic.LinearDefectPolyBoxExclusion.kappa13_and_subquadratic_linear_defect_corollaries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

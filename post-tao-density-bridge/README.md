@@ -39,6 +39,7 @@ Every step along the derivation path was tested numerically (or falsified first)
 ## Directory Layout
 
 - [`lean4/`](lean4/): Lean 4 (`v4.36.0`) Lake workspace (`CollatzAnalytic/`, `PostTaoBridge/`, [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt)).
+- [`PROOF_BLUEPRINT_TAO_REMARK_1_16.md`](PROOF_BLUEPRINT_TAO_REMARK_1_16.md): Human-readable mathematical paper blueprint, top-level specification audit, and 30-minute reviewer path covering both `post-tao-density-bridge` (`70` files, `192` declarations) and standalone `tao2022-remark116-natural-density` (`66` files, `19` milestone declarations).
 - [`DEAD_ENDS_TIER3B.md`](DEAD_ENDS_TIER3B.md): Self-contained catalogue of the seven falsified Remark 1.16 / Tier 3B hypotheses (`DE-0024`, `DE-0025`, `DE-0026`, `DE-0032`, `DE-0036`, `DE-0037`, `DE-0038`) and the resulting proof pivots.
 - [`rust_syr_mi/`](rust_syr_mi/): Exact $s = 1 \dots 14$ Rust dynamic-programming solver ([`rust_syr_mi/src/main.rs`](rust_syr_mi/src/main.rs)) computing slice mutual information $I(R_s; A_s)$ and central-slice metrics ([`rust_syr_mi/output/syr_mi_dp_s14_metrics.json`](rust_syr_mi/output/syr_mi_dp_s14_metrics.json)).
 - [`simulations/`](simulations/): Strictly AST loop-free Python verification suites and falsification probes, including [`verify_campaign16_twisted_tao_closure.py`](simulations/verify_campaign16_twisted_tao_closure.py), [`verify_campaign15_unified_orlicz_bridge.py`](simulations/verify_campaign15_unified_orlicz_bridge.py), [`verify_tier3b_orlicz_identities.py`](simulations/verify_tier3b_orlicz_identities.py), [`verify_campaign14_lp_green_tauberian.py`](simulations/verify_campaign14_lp_green_tauberian.py), [`verify_de0024_fourier_barriers.py`](simulations/verify_de0024_fourier_barriers.py), [`verify_four_pairs_discovery_audit.py`](simulations/verify_four_pairs_discovery_audit.py), and kernel axiom auditor [`verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py).
@@ -55,4 +56,4 @@ python3 simulations/verify_de0024_fourier_barriers.py
 python3 simulations/verify_four_pairs_discovery_audit.py
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-07 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-08 -->

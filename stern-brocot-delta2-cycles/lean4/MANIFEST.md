@@ -4,7 +4,7 @@
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid & Barrier Modules (37 Files)
+## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid & Barrier Modules (39 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -40,6 +40,8 @@
 | [`CollatzAnalytic/DiscrepancyRepetitionPinchAndMultiDefectCycles.lean`](CollatzAnalytic/DiscrepancyRepetitionPinchAndMultiDefectCycles.lean) | **Campaign 15 (`Tier 3A` Track 15A-2: Discrepancy-Repetition Pinch & `k = o(√S)` Multi-Defect Cycles):** Unconditional `x_max ≤ 3^{2 Δ} * (x_min + S)` suffix-discrepancy bound, repeated subword pinch `n ≤ 7 Δ + 16 log₂ S + 201`, Sturmian clean-arc complexity `≤ n + 1`, `S < 14 k^2 + 32 k log₂ S + 420 k` `k`-defect finiteness, and maximal cyclic factor complexity `= S` | `cycle_discrepancy_exponential_spread_bound`, `universal_discrepancy_repeated_subword_pinch`, `multi_defect_christoffel_sturmian_repeat_finiteness`, `sublinear_complexity_bounded_discrepancy_cycle_exclusion` |
 | [`CollatzAnalytic/StripEntropySpreadThreshold.lean`](CollatzAnalytic/StripEntropySpreadThreshold.lean) | **Campaign 15 (`Tier 3A` Track 15A-3: 1D Beatty Strip-Entropy Spread Thresholds):** Superlinear `S / x_min = O(S^{-0.0526})` gap bootstrap, 1D Beatty coprime residue strip counting + `B`-bin shift quantisation, global subshift-free spread floor `> 3^{15/14}`, and non-convergent spread floor `> 3√3` (`5 x_min < 2 S^2`) | `dirichlet_coprime_approx_log2_div_log3`, `beatty_strip_word_finset_card_bound`, `beatty_strip_branching_and_superlinear_gap_bootstrap`, `global_spread_beyond_three_effective_threshold` |
 | [`CollatzAnalytic/Tier3ASharpenedFrontierAndSyracuseLock.lean`](CollatzAnalytic/Tier3ASharpenedFrontierAndSyracuseLock.lean) | **Campaign 15 (`Pillar AB` Part 1: `SharpenedFrontierCycleWitness` & Forward Syracuse `(R_m, A_m)` Small-Residue Lock):** Computable `forwardSyrZMod`, `m`-step memory erasure, `F1` (`2170 = 3^7 - 17`) & `F2` (`≥ 3^m / 5`) foil separation, `S ≥ 350` (`x_min < 3^m`) & `S ≥ 520` (`x_max < 3^m`, all odd shifts) residue locks, and `Tier3A_NoNontrivialPositiveCycles` equivalence | `forward_syracuse_foil_separation_f1_f2`, `nontrivial_cycle_reduces_to_sharpened_frontier_witness`, `sharpened_syracuse_small_residue_exclusion_iff_tier3a` |
+| [`CollatzAnalytic/SyracusePolyBoxDiscrepancyLock.lean`](CollatzAnalytic/SyracusePolyBoxDiscrepancyLock.lean) | **Campaign 17 (`Stage 1` Module 1: Polynomial-Box Forward-Syracuse Discrepancy Lock):** Exact modular rotation congruence `2^{k_t} z_{t+1} = 3 z_t + 1` in `ZMod (3^m)`, polynomial-box divisibility collapse to exact integer Syracuse cycles with primitivity transfer, two-sided logarithmic prefix discrepancy `2 * (Nat.log 3 (2 * B + 2) + 1)`, and tight `7 * Δ`-free distinctness ceiling `cyclicFactorComplexity w (Nat.log 2 (2 * B) + 1) = S` | `forwardSyrZMod_rotate_step_congr`, `poly_box_divisibility_forces_integer_cycle`, `poly_box_two_sided_log_discrepancy_and_no_repeat` |
+| [`CollatzAnalytic/LinearDefectPolyBoxExclusion.lean`](CollatzAnalytic/LinearDefectPolyBoxExclusion.lean) | **Campaign 17 (`Stage 1` Module 2: Linear Sturmian Defect Polynomial-Box Exclusion):** Exact binary-entropy Hamming-ball upper bound, global Sturmian cyclic factor complexity `≤ n + 1`, parametric linear Sturmian defect exclusion `k > ⌊η * S⌋` whenever `d * H_2(2 * η) < 1`, and explicit `κ = 13` (`d = 14`, `η = 1/240`) and subquadratic (`d = 2`, `η = 1/19`) corollaries with `> 2^27` non-vacuity witnesses | `hamming_ball_card_le_exp_binEntropy`, `sturmian_cyclic_factor_card_le`, `parametric_linear_sturmian_defect_poly_box_finiteness`, `kappa13_and_subquadratic_linear_defect_corollaries` |
 | [`CollatzSynthesis/AdjacentShiftEvaderBarrier.lean`](CollatzSynthesis/AdjacentShiftEvaderBarrier.lean) | Side B `FI-005` adjacent 1-shift lower bound (`> 10.82 * D`) and Side A `I1-b` ternary short lattice witness (`< D / 360000`) on `wEvader65` | `blkSelQ`, `adjShiftDiffU`, `evader65TernaryCoeffs`, `ternaryLatticeSum`, `adjacent_shift_diff_evader65_barrier`, `ternary_lattice_short_vector_evader65_witness` |
 | [`CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean`](CollatzSynthesis/AsyncSmoothDetEvaderBarrier.lean) | Sub-modulus `{11010, 110}^*` evaders `wEvader37`, `wEvader65` | `wEvader37`, `wEvader65`, `async_smooth_det_submodulus_evader_barrier` |
 | [`CollatzSynthesis/CFTowerRenormBarrier.lean`](CollatzSynthesis/CFTowerRenormBarrier.lean) | Infinite `< 17/27` family `wSlopeFamily k` & same-`(S, A)` phase-split evaders `wHighQ65`, `wHighQ149` | `wSlopeFamily_symbolic`, `wSlope78`, `wHighQ65`, `wHighQ149`, `cf_tower_renorm_and_high_multiplier_evader_barrier` |
@@ -75,12 +77,13 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 84-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 86-file `.lean` closure (`CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 83 library modules + KernelVerification.lean fresh from .lean source
-# and assert all 252 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 85 library modules + KernelVerification.lean fresh from .lean source
+# and assert all 259 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
+python3 ../simulations/verify_poly_box_linear_defect_pinch.py
 python3 ../simulations/verify_campaign15_tier3a_frontier_upgrade.py
 python3 ../simulations/verify_campaign14_effective_finiteness.py
 python3 ../simulations/verify_campaign13_valuation_sieve_and_run_swaps.py
@@ -90,4 +93,4 @@ python3 ../simulations/verify_campaign12_sturmian_swap_reduction.py
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-07 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-08 -->

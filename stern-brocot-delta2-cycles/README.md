@@ -23,11 +23,13 @@ This formalisation establishes a collection of partial cycle-exclusion and renor
 - **Multi-Block Tandem-Run Finiteness & Weak-$*$ Solenoid Barrier (`MultiBlockTandemRunFiniteness`):** Proper sub-block non-vanishing offset along primitive cycles (`primitive_cycle_proper_block_offset_ne_zero`), arbitrary block tandem-run divisibility and height step (`arbitrary_block_tandem_run_divisibility_and_height_step`), universal $r$-block cycle bound and asymptotic exclusion for $r \le 1.046 \log_2(S / L)$ (`universal_multiblock_tandem_run_cycle_bound`), 3-block non-Stern–Brocot $S = 5300$ certificate (`three_block_non_stern_brocot_tandem_exclusion_witness`), $\{2, 3\}$-solenoidal horseshoe embedding vs occupation-density decay (`solenoidal_z2_z3_weak_star_horseshoe_barrier`), and 4-term $\{2, 3\}$-unit sub-sum / LZ frontier synthesis (`four_term_two_three_unit_subsum_and_lz_frontier_synthesis`).
 - **Bidirectional Subword Collision Vise & Superlinear Height Bound (`BidirectionalSubwordCollisionVise`):** Bidirectional $(w_{\mathrm{past}}, w_{\mathrm{fut}})$ CRT state lock (`bidirectional_local_subword_crt_state_lock`), distinct cyclic collision floor (`distinct_cycle_states_bidirectional_collision_floor`), `wEvader65Short` length-$(29, 10)$ certificate with $2^{10} \cdot 3^{19} = 1190155742208$ (`evader65_bidirectional_subword_433m_exclusion`), shell-weighted Hamming entropy pigeonhole (`adversarial_weight_shell_entropy_pigeonhole`), unconditional superlinear cycle maximum height lower bound $x_{\max} \ge c_\varepsilon S^{1 / h(\log 2 / \log 3) - \varepsilon}$ with $1 / h(\log 2 / \log 3) > 1.0526$ (`unconditional_superlinear_cycle_max_height_bound`), and Witt-Frobenius mod-$2^k$ Terras equivalence barrier (`witt_frobenius_mod_two_pow_terras_equivalence_barrier`).
 - **Large-Excursion Return-Glide Pinch & Lorenz-Overshoot Coupling (`ExcursionSpreadReturnPinch`):** Exhaustive Track 5A ($x_{\max} \le S^A$) vs Track 5C ($x_{\max} > S^A$) dichotomy (`cycle_two_regime_poly_vs_large_excursion_dichotomy`), scale-inverted exponential return-glide duration floor $2^{\lfloor \log_2 x_{\min} \rfloor / 15} \le 5300 S$ and closed length-$S$ return itinerary (`scale_inverted_exponential_return_glide_duration`), large-excursion logarithmic `lorenzOverDefect` floor (`large_excursion_lorenz_overdefect_logarithmic_floor`), peak-descent forced excess halving ratio $3^{m_{\mathrm{down}}} x_{\max} < 2^{S_{\mathrm{down}}} (2 x_{\min})$ with non-monotone zig-zag product-spread dominance (`peak_descent_forced_excess_halving_ratio`), excursion-driven $P^+(2^S - 3^m) \to \infty$ cutoff (`p_adic_prime_divisibility_vs_excursion_peak_floor`), and unified `3A-0` Problem I synthesis (`track5c_excursion_return_pinch_synthesis`).
+- **Linear Sturmian Defect Exclusion & Hard Tier-3A Entropy Freeze (`SyracusePolyBoxDiscrepancyLock`, `LinearDefectPolyBoxExclusion`, [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md)):** Tight `7 * Δ`-free polynomial-box complexity `cyclicFactorComplexity w (Nat.log 2 (2 * B) + 1) = S` (`poly_box_two_sided_log_discrepancy_and_no_repeat`), exact binary-entropy Hamming-ball bound, parametric linear Sturmian defect exclusion `k <= floor(eta * S)` whenever `d * H_2(2 * eta) < 1` (`k <= floor(S / 240)` for `O(S^14)`, `k <= floor(S / 19)` for `O(S^2)`), and formal proof of the terminal `[1/d, 0.94996]` Raney valley entropy boundary freezing Tier-3A Lean development at `v1.9.0`.
 
 ## Directory Layout
 
-- [`lean4/`](lean4/): Lean 4 (`v4.36.0`) modules extracted from `collatz-lean4-verified` (`CollatzAnalytic` positive theorems + `TwoLogMeasureSharp` Padé stack + `CollatzSynthesis` formal barrier witnesses), accompanied by [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), and [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt).
-- [`simulations/`](simulations/): Exact Python & SymPy symbolic verification (`delta2_sympy_verification.py`), loop-free phase-transition laboratory (`delta_two_phase_transition_lab.py`), renormalised Brox cascade verifier (`verify_renormalized_brox_cascade.py`), positive-entropy asynchronous decay verifier (`verify_async_positive_entropy.py`), `p`-adic prime growth verifier (`verify_padic_prime_growth.py`), multi-prime transfer matrix verifier (`verify_multiprime_transfer.py`), Lorenz braid & torus-knot rigidity verifier (`verify_lorenz_braid_rigidity.py`), 300 DPI diagnostic figure generator (`generate_delta2_figures.py`), and Lean 4 kernel axiom auditor (`verify_lean4_kernel.py`).
+- [`lean4/`](lean4/): Lean 4 (`v4.36.0`) modules extracted from `collatz-lean4-verified` (`CollatzAnalytic` positive theorems + `TwoLogMeasureSharp` Padé stack + `CollatzSynthesis` formal barrier witnesses), accompanied by [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), and [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt) (`86` `.lean` files, `259/259` audited declarations).
+- [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md): Terminal Tier-3A status note documenting the positive formalisation stack, the `1/d <= 1/2 < 0.94996` Shannon-entropy ceiling (`DE-0043`), and the Hard Tier-3A Freeze.
+- [`simulations/`](simulations/): Exact Python & SymPy symbolic verification (`delta2_sympy_verification.py`), loop-free phase-transition laboratory (`delta_two_phase_transition_lab.py`), renormalised Brox cascade verifier (`verify_renormalized_brox_cascade.py`), positive-entropy asynchronous decay verifier (`verify_async_positive_entropy.py`), `p`-adic prime growth verifier (`verify_padic_prime_growth.py`), multi-prime transfer matrix verifier (`verify_multiprime_transfer.py`), Lorenz braid & torus-knot rigidity verifier (`verify_lorenz_braid_rigidity.py`), polynomial-box linear-defect verifier (`verify_poly_box_linear_defect_pinch.py`), 300 DPI diagnostic figure generator (`generate_delta2_figures.py`), and Lean 4 kernel axiom auditor (`verify_lean4_kernel.py`).
 
 ## Quick Reproduction
 
@@ -40,16 +42,17 @@ python3 simulations/verify_async_positive_entropy.py
 python3 simulations/verify_padic_prime_growth.py
 python3 simulations/verify_multiprime_transfer.py
 python3 simulations/verify_lorenz_braid_rigidity.py
+python3 simulations/verify_poly_box_linear_defect_pinch.py
 
 # 2. Regenerate 300 DPI diagnostic figures into simulations/figures/
 python3 simulations/generate_delta2_figures.py
 
-# 3. Verify Lean 4 kernel compilation & #print axioms footprint across all 207 declarations
+# 3. Verify Lean 4 kernel compilation & #print axioms footprint across all 259 declarations
 python3 simulations/verify_lean4_kernel.py           # fast audit of lean4/AXIOM_AUDIT_LOG.txt
-python3 simulations/verify_lean4_kernel.py --rebuild # recompiles all 44 library modules + KernelVerification.lean (45 .lean files)
+python3 simulations/verify_lean4_kernel.py --rebuild # recompiles all 85 library modules + KernelVerification.lean (86 .lean files)
 
 # Clean build from scratch (builds defaultTargets = ["KernelVerification"]):
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-04 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-08 -->
