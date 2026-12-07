@@ -1,0 +1,17 @@
+{
+  "name": "Campaign15_Unified_Tier3A_Frontier_And_Tier3B_Orlicz_MutualInfo",
+  "is_unconditional": true,
+  "quantifies_infinitely": true,
+  "uses_bounded_decide_table": false,
+  "is_barrier_only": false,
+  "hypothesis_summary": "Unified Campaign 15 formalisation merging Tier 3B L log L Orlicz regularity and Syracuse (R_s, A_s) mutual-information reduction with Tier 3A localized/multi-defect Christoffel finiteness, 1D Beatty strip-entropy thresholds, and sharpened FrontierCycleWitness canonical small-residue locks across infinite parameter families (forall s >= 1, forall m >= 100, forall S, W, k, rho).",
+  "mechanism_tags": [
+    "syracuse_kl_divergence_uniform_regularity",
+    "de_la_vallee_poussin_orlicz_green_tauberian_bridge",
+    "weighted_renyi_h2_mutual_information_reduction",
+    "localized_christoffel_defect_bezout_pade_finiteness",
+    "discrepancy_repetition_pinch_multi_defect_finiteness",
+    "beatty_strip_entropy_spread_threshold",
+    "forward_syracuse_canonical_small_residue_lock"
+  ]
+}

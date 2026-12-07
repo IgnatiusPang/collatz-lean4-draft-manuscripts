@@ -1,0 +1,17 @@
+[package]
+name = "rust_syr_mi"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Rayon-parallelised exact forward Syracuse (R_s, A_s) mod 3^s mutual-information, weighted Renyi-H2, and pre-exhaustion Orlicz Green engine."
+
+[dependencies]
+rayon = "1.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

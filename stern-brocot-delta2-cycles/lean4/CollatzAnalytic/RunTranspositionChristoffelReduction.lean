@@ -437,7 +437,7 @@ private lemma sturmianZeroRunY_valid_ne_zero (A S c r A_r jStar a : ℕ) (hA : 2
     have hne := run_parity_odd_ne_zero _ _ ε h1m hxy hε
     intro hz; apply hne; dsimp only [sturmianZeroRunY] at hz; rwa [← mul_assoc]
 
-private lemma run_mechTerm_lt_four_pow2 (A S c jStar : ℕ) (hA : 2 ≤ A) (hAS : A < S)
+lemma run_mechTerm_lt_four_pow2 (A S c jStar : ℕ) (hA : 2 ≤ A) (hAS : A < S)
     (hc : c ≤ S - 2) (hlt : 3 ^ A < 2 ^ S) (hjStar : jStar < A) :
     (3 : ℤ) ^ (A - jStar) * (2 : ℤ) ^ mechPos A S c jStar < 4 * (2 : ℤ) ^ S := by
   have hS_step1 : A * mechPos A S c jStar ≤ jStar * S + c := Nat.mul_div_le _ _

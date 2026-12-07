@@ -1,0 +1,15 @@
+{
+  "name": "Campaign14_AdjacentSwapEffectiveFiniteness_And_LpGreenTauberian",
+  "is_unconditional": true,
+  "quantifies_infinitely": true,
+  "uses_bounded_decide_table": false,
+  "is_barrier_only": false,
+  "hypothesis_summary": "Unconditional Campaign 14 formalisation spanning (1) Track 14A dual (2^{m2}, 3^{m3}) valuation pinch and Bezout-Pade effective finiteness (exists S_0, forall S >= S_0) for all Delta = 3 adjacent-swap Christoffel cycles and for every fixed single-run transposition (1^b 0 <-> 0 1^b and 1 0^a <-> 0^a 1, forall a, b >= 1) under non-subconvergent 2^S < 2 * 3^A, and (2) Track 14B exact subcritical L^p phase transition Phi(p) = 3^{p-1}/(2^p - 1) < 1 on p in (1, 2) vs Phi(2) = 1, L^p -> uniform integrability implication, and unconditional zero-loss pre-exhaustion Green's-function uniform-integrability Tauberian upgrade from logarithmic density zero to natural density one for every diverging threshold f(n) -> infty.",
+  "mechanism_tags": [
+    "dual_2_3_valuation_pinch",
+    "bezout_pade_effective_finiteness",
+    "single_run_transposition_finiteness",
+    "subcritical_lp_syracuse_ifs_phase_transition",
+    "pre_exhaustion_green_uniform_integrability_tauberian_bridge"
+  ]
+}

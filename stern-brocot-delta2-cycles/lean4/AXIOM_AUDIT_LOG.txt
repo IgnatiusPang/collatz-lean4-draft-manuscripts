@@ -4345,3 +4345,498 @@ CollatzAnalytic.RunTranspositionChristoffelReduction.run_transposition_christoff
 'CollatzAnalytic.RunTranspositionChristoffelReduction.run_transposition_christoffel_three_term_reduction_and_pade_cap' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.AdjacentSwapEffectiveFiniteness.sturmianSwap_dual_two_adic_strip_and_log_compression : ∀
+  (A S c r jStar : ℕ),
+  2 ≤ A →
+    A < S →
+      c ≤ S - 2 →
+        A.Coprime S →
+          3 ^ A < 2 ^ S →
+            r < S →
+              r * A % S = S - 1 →
+                jStar < A →
+                  (jStar * S + c) % A = A - 1 →
+                    have A_r := (r * A + 1) / S;
+                    have m2 := min (CollatzAnalytic.NoChristoffelCycles.mechPos A S c jStar) (S - r);
+                    have wc := fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S));
+                    (∀ (ε : ℤ),
+                        ε = 1 ∨ ε = -1 →
+                          CollatzAnalytic.AdjacentSwapChristoffelReduction.sturmianSwapY A S c r A_r jStar ε -
+                                ε * (2 ^ S - 3 ^ A) =
+                              2 ^ m2 *
+                                CollatzAnalytic.AdjacentSwapEffectiveFiniteness.sturmianSwapYTilde2 A S c r A_r jStar
+                                  ε ∧
+                            CollatzAnalytic.AdjacentSwapEffectiveFiniteness.sturmianSwapYTilde2 A S c r A_r jStar ε ≠
+                                0 ∧
+                              (2 ^ S - 3 ^ A ∣
+                                    CollatzAnalytic.AdjacentSwapChristoffelReduction.sturmianSwapY A S c r A_r jStar ε ↔
+                                  2 ^ S - 3 ^ A ∣
+                                    CollatzAnalytic.AdjacentSwapEffectiveFiniteness.sturmianSwapYTilde2 A S c r A_r
+                                      jStar ε) ∧
+                                |CollatzAnalytic.AdjacentSwapEffectiveFiniteness.sturmianSwapYTilde2 A S c r A_r jStar
+                                      ε| <
+                                  4 * 2 ^ (S - m2)) ∧
+                      (wc 0 ≠ wc 1 →
+                        2 ^ S - 3 ^ A ∣
+                            CollatzAnalytic.TwoSwapCutRotation.wordC S
+                              (CollatzAnalytic.AdjacentSwapChristoffelReduction.swapFront01 S wc) →
+                          m2 ≤ 14 * Nat.log 2 S + 210)
+'CollatzAnalytic.AdjacentSwapEffectiveFiniteness.sturmianSwap_dual_two_adic_strip_and_log_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AdjacentSwapEffectiveFiniteness.adjacent_swap_christoffel_effective_finiteness : ∃ S₀,
+  ∀ (A S c : ℕ),
+    S₀ ≤ S →
+      2 ≤ A →
+        A < S →
+          c ≤ S - 2 →
+            A.Coprime S →
+              3 ^ A < 2 ^ S →
+                have wc := fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S));
+                wc 0 ≠ wc 1 →
+                  ¬2 ^ S - 3 ^ A ∣
+                      CollatzAnalytic.TwoSwapCutRotation.wordC S
+                        (CollatzAnalytic.AdjacentSwapChristoffelReduction.swapFront01 S wc)
+'CollatzAnalytic.AdjacentSwapEffectiveFiniteness.adjacent_swap_christoffel_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.RunTranspositionEffectiveFiniteness.one_run_transposition_dual_pinch_and_effective_finiteness : (∀
+    (A S c r jStar b : ℕ) (ε : ℤ),
+    2 ≤ A →
+      A < S →
+        c ≤ S - 2 →
+          A.Coprime S →
+            3 ^ A < 2 ^ S →
+              r < S →
+                r * A % S = S - 1 →
+                  jStar < A →
+                    (jStar * S + c) % A = A - 1 →
+                      1 ≤ b →
+                        b ≤ A →
+                          b + 1 ≤ S →
+                            ε = 1 ∨ ε = -1 →
+                              have A_r := (r * A + 1) / S;
+                              have m2 := min (CollatzAnalytic.NoChristoffelCycles.mechPos A S c jStar) (S - r);
+                              CollatzAnalytic.RunTranspositionChristoffelReduction.sturmianOneRunY A S c r A_r jStar b
+                                      ε -
+                                    ε * (3 ^ b - 2 ^ b) * (2 ^ S - 3 ^ A) =
+                                  2 ^ m2 *
+                                    CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianOneRunYTilde2 A S c r
+                                      A_r jStar b ε ∧
+                                CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianOneRunYTilde2 A S c r A_r
+                                      jStar b ε ≠
+                                    0 ∧
+                                  (2 ^ S - 3 ^ A ∣
+                                        CollatzAnalytic.RunTranspositionChristoffelReduction.sturmianOneRunY A S c r A_r
+                                          jStar b ε ↔
+                                      2 ^ S - 3 ^ A ∣
+                                        CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianOneRunYTilde2 A S c
+                                          r A_r jStar b ε) ∧
+                                    |CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianOneRunYTilde2 A S c r
+                                          A_r jStar b ε| <
+                                      8 * 3 ^ b * 2 ^ (S - m2)) ∧
+  ∀ (b : ℕ),
+    1 ≤ b →
+      ∃ S₀,
+        ∀ (A S c : ℕ),
+          S₀ ≤ S →
+            2 ≤ A →
+              A < S →
+                c ≤ S - 2 →
+                  A.Coprime S →
+                    3 ^ A < 2 ^ S →
+                      2 ^ S < 2 * 3 ^ A →
+                        have wc := fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S));
+                        ((∀ i < b, wc i = true) ∧ wc b = false →
+                            ¬2 ^ S - 3 ^ A ∣
+                                CollatzAnalytic.TwoSwapCutRotation.wordC S
+                                  (CollatzAnalytic.RunTranspositionChristoffelReduction.rotPrefixRight S b wc)) ∧
+                          ((wc 0 = false ∧ ∀ (i : ℕ), 1 ≤ i → i ≤ b → wc i = true) →
+                            ¬2 ^ S - 3 ^ A ∣
+                                CollatzAnalytic.TwoSwapCutRotation.wordC S
+                                  (CollatzAnalytic.RunTranspositionChristoffelReduction.rotPrefixLeft S b wc))
+'CollatzAnalytic.RunTranspositionEffectiveFiniteness.one_run_transposition_dual_pinch_and_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.RunTranspositionEffectiveFiniteness.zero_run_transposition_dual_pinch_and_effective_finiteness : (∀
+    (A S c r jStar a : ℕ) (ε : ℤ),
+    2 ≤ A →
+      A < S →
+        c ≤ S - 2 →
+          A.Coprime S →
+            3 ^ A < 2 ^ S →
+              r < S →
+                4 ≤ r →
+                  r * A % S = S - 1 →
+                    jStar < A →
+                      (jStar * S + c) % A = A - 1 →
+                        1 ≤ a →
+                          a + 1 ≤ S →
+                            ε = 1 ∨ ε = -1 →
+                              have A_r := (r * A + 1) / S;
+                              have m2 := min (CollatzAnalytic.NoChristoffelCycles.mechPos A S c jStar) (S - r);
+                              CollatzAnalytic.RunTranspositionChristoffelReduction.sturmianZeroRunY A S c r A_r jStar a
+                                      ε -
+                                    ε * (2 ^ a - 1) * (2 ^ S - 3 ^ A) =
+                                  2 ^ m2 *
+                                    CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianZeroRunYTilde2 A S c r
+                                      A_r jStar a ε ∧
+                                CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianZeroRunYTilde2 A S c r A_r
+                                      jStar a ε ≠
+                                    0 ∧
+                                  (2 ^ S - 3 ^ A ∣
+                                        CollatzAnalytic.RunTranspositionChristoffelReduction.sturmianZeroRunY A S c r
+                                          A_r jStar a ε ↔
+                                      2 ^ S - 3 ^ A ∣
+                                        CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianZeroRunYTilde2 A S c
+                                          r A_r jStar a ε) ∧
+                                    |CollatzAnalytic.RunTranspositionEffectiveFiniteness.sturmianZeroRunYTilde2 A S c r
+                                          A_r jStar a ε| <
+                                      8 * 2 ^ a * 2 ^ (S - m2)) ∧
+  ∀ (a : ℕ),
+    1 ≤ a →
+      ∃ S₀,
+        ∀ (A S c : ℕ),
+          S₀ ≤ S →
+            2 ≤ A →
+              A < S →
+                c ≤ S - 2 →
+                  A.Coprime S →
+                    3 ^ A < 2 ^ S →
+                      2 ^ S < 2 * 3 ^ A →
+                        have wc := fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S));
+                        ((wc 0 = true ∧ ∀ (i : ℕ), 1 ≤ i → i ≤ a → wc i = false) →
+                            ¬2 ^ S - 3 ^ A ∣
+                                CollatzAnalytic.TwoSwapCutRotation.wordC S
+                                  (CollatzAnalytic.RunTranspositionChristoffelReduction.rotPrefixLeft S a wc)) ∧
+                          ((∀ i < a, wc i = false) ∧ wc a = true →
+                            ¬2 ^ S - 3 ^ A ∣
+                                CollatzAnalytic.TwoSwapCutRotation.wordC S
+                                  (CollatzAnalytic.RunTranspositionChristoffelReduction.rotPrefixRight S a wc))
+'CollatzAnalytic.RunTranspositionEffectiveFiniteness.zero_run_transposition_dual_pinch_and_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.beukers_rhin_2d_rational_kernel_identity : ∫ (x : ℝ) (y : ℝ) in 0..1, 1 / (2 + x + y) ^ 2 =
+    2 * Real.log 3 - 3 * Real.log 2 ∧
+  ∀ (n : ℕ) (u : ℝ), ((u - 2) * (3 - u)) ^ n = (u - 2) ^ n * (3 - u) ^ n
+'CollatzAnalytic.beukers_rhin_2d_rational_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.beukers_rhin_2d_kernel_saddle_upper_bound : (∀ (x y : ℝ),
+    0 ≤ x → x ≤ 1 → 0 ≤ y → y ≤ 1 → 135 * x * (1 - x) * y * (1 - y) ≤ (2 + x + y) ^ 2) ∧
+  ∀ (u : ℝ), 2 ≤ u → u ≤ 3 → 989 * (u - 2) * (3 - u) ≤ 100 * u
+'CollatzAnalytic.beukers_rhin_2d_kernel_saddle_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.linear_form_two_log_kappa13_unconditional : ∃ C₁₃, CollatzAnalytic.HasTwoLogMeasure 13 C₁₃
+'CollatzAnalytic.linear_form_two_log_kappa13_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.shortcut_cycle_kappa13_and_parametric_min_cap : (∀ (κ C_κ : ℝ),
+    CollatzAnalytic.HasTwoLogMeasure κ C_κ →
+      ∀ (S x_min : ℕ),
+        1 ≤ S →
+          1 ≤ x_min →
+            CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+              (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                ↑x_min ≤ C_κ / 3 * ↑S ^ (κ + 1)) ∧
+  ∃ C₁₃,
+    0 < C₁₃ ∧
+      ∀ (S x_min : ℕ),
+        1 ≤ S →
+          1 ≤ x_min →
+            CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+              (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                ↑x_min ≤ C₁₃ / 3 * ↑S ^ 14
+'CollatzAnalytic.shortcut_cycle_kappa13_and_parametric_min_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LocalizedChristoffelDefectFiniteness.fixed_weight_wordC_injective_and_window_bound : (∀ (W : ℕ)
+    (u v : ℕ → Bool),
+    CollatzAnalytic.TwoSwapCutRotation.onesTotal W u = CollatzAnalytic.TwoSwapCutRotation.onesTotal W v →
+      CollatzAnalytic.TwoSwapCutRotation.wordC W u = CollatzAnalytic.TwoSwapCutRotation.wordC W v →
+        ∀ k < W, u k = v k) ∧
+  ∀ (W : ℕ) (u v : ℕ → Bool),
+    CollatzAnalytic.TwoSwapCutRotation.onesTotal W u = CollatzAnalytic.TwoSwapCutRotation.onesTotal W v →
+      (∃ k < W, u k ≠ v k) →
+        ↑(CollatzAnalytic.TwoSwapCutRotation.wordC W u) - ↑(CollatzAnalytic.TwoSwapCutRotation.wordC W v) ≠ 0 ∧
+          |↑(CollatzAnalytic.TwoSwapCutRotation.wordC W u) - ↑(CollatzAnalytic.TwoSwapCutRotation.wordC W v)| < 3 ^ W
+'CollatzAnalytic.LocalizedChristoffelDefectFiniteness.fixed_weight_wordC_injective_and_window_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LocalizedChristoffelDefectFiniteness.noncoprime_localized_christoffel_defect_exclusion : ∀ (A S W : ℕ),
+  1 ≤ A →
+    A < S →
+      2 ≤ A.gcd S →
+        3 ^ A < 2 ^ S →
+          4 * W ≤ S →
+            ∀ (w wc : ℕ → Bool),
+              (∀ (k : ℕ), wc (k + S / A.gcd S) = wc k) →
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal (S / A.gcd S) wc = A / A.gcd S →
+                  (∀ k < S - W, w (k + W) = wc (k + W)) →
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal W w =
+                        CollatzAnalytic.TwoSwapCutRotation.onesTotal W wc →
+                      (∃ k < W, w k ≠ wc k) → ¬2 ^ S - 3 ^ A ∣ CollatzAnalytic.TwoSwapCutRotation.wordC S w
+'CollatzAnalytic.LocalizedChristoffelDefectFiniteness.noncoprime_localized_christoffel_defect_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LocalizedChristoffelDefectFiniteness.localized_christoffel_defect_effective_finiteness : (∀
+    (A S c r A_r jStar b : ℕ) (Δ : ℤ),
+    2 ≤ A →
+      S ≤ 2 * A →
+        S * A_r = r * A + 1 →
+          4 ≤ r →
+            4 ≤ S - r →
+              CollatzAnalytic.LocalizedChristoffelDefectFiniteness.localizedDefectY A S c r A_r jStar b Δ ≠ 0 ∧
+                CollatzAnalytic.LocalizedChristoffelDefectFiniteness.localizedDefectYTilde2 A S c r A_r jStar b Δ ≠ 0) ∧
+  (∃ c₁₃ S₁₃,
+      0 < c₁₃ ∧
+        ∀ (A S c W : ℕ) (w : ℕ → Bool),
+          S₁₃ ≤ S →
+            2 ≤ A →
+              A < S →
+                c ≤ S - 2 →
+                  A.Coprime S →
+                    3 ^ A < 2 ^ S →
+                      2 ^ S < 2 * 3 ^ A →
+                        ↑W ≤ c₁₃ * ↑S ^ (1 / 14) →
+                          (∀ k < S - W,
+                              w (k + W) = decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c ((k + W) % S))) →
+                            (CollatzAnalytic.TwoSwapCutRotation.onesTotal W w =
+                                CollatzAnalytic.TwoSwapCutRotation.onesTotal W fun k =>
+                                  decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) →
+                              (∃ k < W, w k ≠ decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) →
+                                ¬2 ^ S - 3 ^ A ∣ CollatzAnalytic.TwoSwapCutRotation.wordC S w) ∧
+    ∀ (W : ℕ),
+      1 ≤ W →
+        ∃ S₀,
+          ∀ (A S c : ℕ) (w : ℕ → Bool),
+            S₀ ≤ S →
+              2 ≤ A →
+                A < S →
+                  c ≤ S - 2 →
+                    A.Coprime S →
+                      3 ^ A < 2 ^ S →
+                        2 ^ S < 2 * 3 ^ A →
+                          (∀ k < S - W,
+                              w (k + W) = decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c ((k + W) % S))) →
+                            (CollatzAnalytic.TwoSwapCutRotation.onesTotal W w =
+                                CollatzAnalytic.TwoSwapCutRotation.onesTotal W fun k =>
+                                  decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) →
+                              (∃ k < W, w k ≠ decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) →
+                                ¬2 ^ S - 3 ^ A ∣ CollatzAnalytic.TwoSwapCutRotation.wordC S w
+'CollatzAnalytic.LocalizedChristoffelDefectFiniteness.localized_christoffel_defect_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiscrepancyRepetitionPinch.cycle_discrepancy_exponential_spread_bound : ∀ (S x_min Δ : ℕ),
+  1 ≤ S →
+    3 ^ CollatzLean.shortcutOnes (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) ≤ 2 ^ S →
+      CollatzAnalytic.DiscrepancyRepetitionPinch.prefixWordDiscrepancy
+          (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) Δ →
+        (∀ r ≤ S, CollatzAnalytic.CycleWordFoundations.iterShortcut r x_min ≤ 3 ^ (2 * Δ) * (x_min + S)) ∧
+          (CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+            ∀ (t : ℕ), CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min ≤ 3 ^ (2 * Δ) * (x_min + S))
+'CollatzAnalytic.DiscrepancyRepetitionPinch.cycle_discrepancy_exponential_spread_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiscrepancyRepetitionPinch.universal_discrepancy_repeated_subword_pinch : ∀ (S x_min Δ s₁ s₂ n : ℕ),
+  1 ≤ S →
+    3 ≤ x_min →
+      CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+        (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+          (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+            CollatzAnalytic.DiscrepancyRepetitionPinch.prefixWordDiscrepancy
+                (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) Δ →
+              s₁ < S →
+                s₂ < S →
+                  s₁ ≠ s₂ →
+                    CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+                          (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) s₁ n =
+                        CollatzAnalytic.BidirectionalSubwordCollisionVise.cyclicSubword
+                          (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) s₂ n →
+                      n ≤ 7 * Δ + 16 * Nat.log 2 S + 201
+'CollatzAnalytic.DiscrepancyRepetitionPinch.universal_discrepancy_repeated_subword_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiscrepancyRepetitionPinch.multi_defect_christoffel_sturmian_repeat_finiteness : (∀ (A S b n t₀ : ℕ),
+    1 ≤ S →
+      A ≤ S →
+        (Finset.image
+              (fun r =>
+                List.map (fun j => CollatzAnalytic.DiscrepancyRepetitionPinch.mechModBit A S b (t₀ + r + j))
+                  (List.range n))
+              (Finset.range (n + 2))).card ≤
+          n + 1) ∧
+  ∀ (S x_min b k : ℕ),
+    1 ≤ S →
+      3 ≤ x_min →
+        1 ≤ k →
+          b < S →
+            CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+              (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                  {i ∈ Finset.range S |
+                          CollatzLean.wordAt (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) i ≠
+                            CollatzAnalytic.DiscrepancyRepetitionPinch.mechModBit
+                              (CollatzLean.shortcutOnes (CollatzAnalytic.CycleWordFoundations.parityVec S x_min)) S b
+                              i}.card ≤
+                      k →
+                    S < 14 * k ^ 2 + 32 * k * Nat.log 2 S + 420 * k
+'CollatzAnalytic.DiscrepancyRepetitionPinch.multi_defect_christoffel_sturmian_repeat_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiscrepancyRepetitionPinch.sublinear_complexity_bounded_discrepancy_cycle_exclusion : ∀ (S x_min Δ : ℕ),
+  1 ≤ S →
+    3 ≤ x_min →
+      CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+        (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+          (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+            CollatzAnalytic.DiscrepancyRepetitionPinch.prefixWordDiscrepancy
+                (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) Δ →
+              (∀ (n : ℕ),
+                  7 * Δ + 16 * Nat.log 2 S + 201 < n →
+                    CollatzAnalytic.DiscrepancyRepetitionPinch.cyclicFactorComplexity
+                        (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) n =
+                      S) ∧
+                (CollatzAnalytic.DiscrepancyRepetitionPinch.cyclicFactorComplexity
+                      (CollatzAnalytic.CycleWordFoundations.parityVec S x_min) (7 * Δ + 16 * Nat.log 2 S + 202) <
+                    S →
+                  False)
+'CollatzAnalytic.DiscrepancyRepetitionPinch.sublinear_complexity_bounded_discrepancy_cycle_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.StripEntropySpreadThreshold.dirichlet_coprime_approx_log2_div_log3 : ∀ (Q_min : ℕ),
+  ∃ p q, Q_min < q ∧ p.Coprime q ∧ |↑q * (Real.log 2 / Real.log 3) - ↑p| ≤ 1 / ↑q
+'CollatzAnalytic.StripEntropySpreadThreshold.dirichlet_coprime_approx_log2_div_log3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.StripEntropySpreadThreshold.beatty_strip_word_finset_card_bound : ∀ (a δ' : ℝ) (p q n : ℕ),
+  0 ≤ δ' →
+    δ' < 1 →
+      1 ≤ q →
+        p.Coprime q →
+          |↑q * (Real.log 2 / Real.log 3) - ↑p| ≤ 1 / ↑q →
+            ∃ F_strip,
+              (∀ (u : List Bool),
+                  u.length = n →
+                    CollatzAnalytic.StripEntropySpreadThreshold.inBeattyStrip (Real.log 2 / Real.log 3) a δ' u →
+                      u ∈ F_strip) ∧
+                F_strip.card ≤ 2 ^ ((n / q + 1) * (⌊↑q * δ'⌋₊ + 3))
+'CollatzAnalytic.StripEntropySpreadThreshold.beatty_strip_word_finset_card_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.StripEntropySpreadThreshold.beatty_strip_branching_and_superlinear_gap_bootstrap : (∀ (Q_min : ℕ),
+    ∃ p q, Q_min < q ∧ p.Coprime q ∧ |↑q * (Real.log 2 / Real.log 3) - ↑p| ≤ 1 / ↑q) ∧
+  (∀ (a δ' : ℝ) (p q n : ℕ),
+      0 ≤ δ' →
+        δ' < 1 →
+          1 ≤ q →
+            p.Coprime q →
+              |↑q * (Real.log 2 / Real.log 3) - ↑p| ≤ 1 / ↑q →
+                ∃ F_strip,
+                  (∀ (u : List Bool),
+                      u.length = n →
+                        CollatzAnalytic.StripEntropySpreadThreshold.inBeattyStrip (Real.log 2 / Real.log 3) a δ' u →
+                          u ∈ F_strip) ∧
+                    F_strip.card ≤ 2 ^ ((n / q + 1) * (⌊↑q * δ'⌋₊ + 3))) ∧
+    ∀ (ρ η : ℝ),
+      1 ≤ ρ →
+        0 < η →
+          ∃ S_gap,
+            ∀ (S x_min x_max : ℕ),
+              S_gap ≤ S →
+                1 ≤ S →
+                  3 ≤ x_min →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                        (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                          (∀ t < S, CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min ≤ x_max) →
+                            ↑x_max ≤ ρ * ↑x_min →
+                              2 * ↑S / (3 * ↑x_min) < η ∧
+                                0 <
+                                    ↑S * (Real.log 2 / Real.log 3) -
+                                      ↑(CollatzLean.shortcutOnes
+                                          (CollatzAnalytic.CycleWordFoundations.parityVec S x_min)) ∧
+                                  ↑S * (Real.log 2 / Real.log 3) -
+                                      ↑(CollatzLean.shortcutOnes
+                                          (CollatzAnalytic.CycleWordFoundations.parityVec S x_min)) <
+                                    η
+'CollatzAnalytic.StripEntropySpreadThreshold.beatty_strip_branching_and_superlinear_gap_bootstrap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.StripEntropySpreadThreshold.global_spread_beyond_three_effective_threshold : (∀ (K C_poly ρ : ℝ),
+    2 ≤ K →
+      0 < C_poly →
+        ρ ≤ 3 ∨ 3 ≤ ρ ∧ Real.log ρ / Real.log 3 < 1 + 1 / K →
+          ∃ S₀,
+            ∀ (S x_min x_max : ℕ),
+              S₀ ≤ S →
+                1 ≤ S →
+                  3 ≤ x_min →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                        (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                          (∀ t < S, CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min ≤ x_max) →
+                            ↑x_min ≤ C_poly * ↑S ^ K → ↑x_max ≤ ρ * ↑x_min → False) ∧
+  (∀ ρ < 3 ^ (15 / 14),
+      ∃ S₀,
+        ∀ (S x_min x_max : ℕ),
+          S₀ ≤ S →
+            1 ≤ S →
+              3 ≤ x_min →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                  (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                    (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                      (∀ t < S, CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min ≤ x_max) →
+                        ↑x_max ≤ ρ * ↑x_min → False) ∧
+    ∀ ρ < 3 * √3,
+      ∃ S₀,
+        ∀ (S x_min x_max : ℕ),
+          S₀ ≤ S →
+            1 ≤ S →
+              3 ≤ x_min →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                  (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                    (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                      (∀ t < S, CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min ≤ x_max) →
+                        5 * x_min < 2 * S ^ 2 → ↑x_max ≤ ρ * ↑x_min → False
+'CollatzAnalytic.StripEntropySpreadThreshold.global_spread_beyond_three_effective_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forward_syracuse_foil_separation_f1_f2 : (∀ (N : ℕ)
+    (ks : List ℕ),
+    N ≤ ks.length →
+      ∀ (u : ZMod (3 ^ N)),
+        CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod N ks u =
+          CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod N ks 0) ∧
+  ((CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod 7 [1, 1, 1, 2, 1, 1, 4] 0).val = 2170 ∧
+      2170 = 3 ^ 7 - 17) ∧
+    ∀ (m x₀ : ℕ) (ks : List ℕ),
+      1 ≤ m →
+        5 * CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod m ks 0 = ↑x₀ →
+          ¬5 ∣ x₀ →
+            5 * x₀ < 3 ^ m →
+              3 ^ m ≤ 5 * (CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod m ks 0).val
+'CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forward_syracuse_foil_separation_f1_f2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.nontrivial_cycle_reduces_to_sharpened_frontier_witness : (∀
+    (S x₀ : ℕ),
+    1 ≤ S →
+      1 ≤ x₀ →
+        CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+          ¬(x₀ = 1 ∨ x₀ = 2) →
+            ∃ W, W.S ≤ S ∧ ∃ t < W.S, CollatzAnalytic.CycleWordFoundations.iterShortcut t W.x_min = x₀) ∧
+  (∀ ρ < 3 ^ (15 / 14),
+      ∃ S₀,
+        ∀ (W : CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.SharpenedFrontierCycleWitness),
+          S₀ ≤ W.S → ρ * ↑W.x_min < ↑W.x_max) ∧
+    ∀ ρ < 3 * √3,
+      ∃ S₀,
+        ∀ (W : CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.SharpenedFrontierCycleWitness),
+          S₀ ≤ W.S → 5 * W.x_min < 2 * W.S ^ 2 → ρ * ↑W.x_min < ↑W.x_max
+'CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.nontrivial_cycle_reduces_to_sharpened_frontier_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.sharpened_syracuse_small_residue_exclusion_iff_tier3a : (¬Nonempty
+        CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.SharpenedFrontierCycleWitness ↔
+    CollatzAnalytic.Tier3AFrontierProblem.Tier3A_NoNontrivialPositiveCycles) ∧
+  (CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.OpenFrontier_EffectiveSyracuseSmallResidueThreshold →
+    ∃ X_max, ∀ (S x₀ : ℕ), 1 ≤ S → 1 ≤ x₀ → CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ → x₀ ≤ X_max)
+'CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.sharpened_syracuse_small_residue_exclusion_iff_tier3a' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
