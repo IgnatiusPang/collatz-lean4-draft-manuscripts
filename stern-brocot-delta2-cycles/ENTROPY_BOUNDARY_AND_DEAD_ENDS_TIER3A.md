@@ -7,7 +7,24 @@
 
 ---
 
-## 1. Unconditional Positive Cycle-Exclusion Stack (`86` Files, `259` Declarations)
+## 1. Exact `2 x 3` Boundary Map (`Height Spread` vs `Word Entropy`)
+
+Grouping all `86` modules into a single coordinate plane shows precisely which classes of non-trivial positive cycles (`Tier3A_NoNontrivialPositiveCycles`) are unconditionally closed versus where the open boundary begins (`h(w)` denotes word Shannon entropy in bits per step):
+
+| Word Entropy $h(w)$ | **Regime I:** Polynomial Box ($x_{\max} \le C_0 S^d$; $d = 14$ generic, $d = 2$ off-convergent) | **Regime II:** Super-Polynomial Excursion ($x_{\min} \le C_{13} S^{14}$, $x_{\max} \gg S^{14}$) |
+| :--- | :--- | :--- |
+| **$h = 0$** (Christoffel, single swaps, run transpositions, $W = o(S^{1/14})$ windows, $k = o(\sqrt{S})$ defects, $r \le 1.046 \log_2(S / L)$ tandem runs, Level-$n$ `brox2000`, sub-`17/27` slopes, Lorenz unknots) | **`100%` CLOSED** (`NoChristoffelCycles`, `AdjacentSwapEffectiveFiniteness`, `RunTranspositionEffectiveFiniteness`, `LocalizedChristoffelDefectFiniteness`, `MultiBlockTandemRunFiniteness`, `RenormalizedBroxCascade`, `DeltaTwoPhaseTransition`, `LorenzBraidKnotRigidity`) | **`100%` CLOSED** (proofs do not assume $x_{\max} \le \mathrm{poly}(S)$) |
+| **$0 < h < 1/d \le 1/2$** (Linear Sturmian defect cone $k \le \lfloor \eta S \rfloor$ with $d \cdot H_2(2\eta) < 1$: $\eta = 1/240$ at $d = 14$, $\eta = 1/19$ at $d = 2$) | **`100%` CLOSED** up to the exact subword-pigeonhole capacity $1/d$ (`SyracusePolyBoxDiscrepancyLock`, `LinearDefectPolyBoxExclusion`) | **OPEN** (only return-glide duration and forced halving excess proved in `ExcursionSpreadReturnPinch`; `DE-0042`) |
+| **$1/d \le h \le 0.94996$** ($\Delta \le 2$ scrambled 6-block words at $h = 0.5170$ and $2^{0.94996 S}$ Raney valley words satisfying $\mathcal{C}(w') < S \cdot 2^S$) | **OPEN CHASM (`DE-0040`, `DE-0043`):** Beyond all six classical toolkits | **OPEN CHASM (`DE-0041`–`DE-0043`):** Reduced cleanly to the two `↔` equivalences below |
+
+### Two Exact `↔` Frontier Equivalence Reductions
+
+1. **Single-Divisibility Equivalence (`tier3a_iff_single_wordC_divisibility_trivial`):** `Tier3A_NoNontrivialPositiveCycles ↔` for every $(S, m, w)$ with $3^m < 2^S$, $(2^S - 3^m) \mid \mathcal{C}(w) \implies \mathcal{C}(w) \in \{2^S - 3^m, 2(2^S - 3^m)\}$ ([`CoupledUnitPinchAndShiftIntegrality.lean`](lean4/CollatzAnalytic/CoupledUnitPinchAndShiftIntegrality.lean)).
+2. **Forward-Syracuse Small-Residue Lock (`sharpened_syracuse_small_residue_exclusion_iff_tier3a`):** `Tier3A_NoNontrivialPositiveCycles ↔ ¬ Nonempty SharpenedFrontierCycleWitness`, where every witness obeys $x_{\min} \le (C_{13}/3) S^{14}$, $17 S < 27 m$, spread $> 3^{15/14}$, and `(forwardSyrZMod m (syrLockHalvingTuple m x_t) 0).val = x_t < 3^m` for all odd cycle states $x_t$ at $S \ge 520$ ([`Tier3ASharpenedFrontierAndSyracuseLock.lean`](lean4/CollatzAnalytic/Tier3ASharpenedFrontierAndSyracuseLock.lean)).
+
+---
+
+## 2. Unconditional Positive Cycle-Exclusion Stack (`86` Files, `259` Declarations)
 
 All modules below compile cleanly from source in `lean4/` (`leanprover/lean4:v4.36.0`) using exclusively `[propext, Classical.choice, Quot.sound]`:
 
@@ -24,7 +41,7 @@ All modules below compile cleanly from source in `lean4/` (`leanprover/lean4:v4.
 
 ---
 
-## 2. Why Campaign 17 Reaches the Exact Entropy Boundary (`DE-0043`)
+## 3. Why Campaign 17 Reaches the Exact Entropy Boundary (`DE-0043`)
 
 Every box-distinctness exclusion theorem across Campaigns `15`–`17` operates by bounding the minimum word length $n_0$ needed to distinguish all $S$ cyclic shifts of the cycle parity word $w \in \{0, 1\}^S$ inside a height box `[3, C_0 S^d]`. In [`SyracusePolyBoxDiscrepancyLock.lean`](lean4/CollatzAnalytic/SyracusePolyBoxDiscrepancyLock.lean), `poly_box_two_sided_log_discrepancy_and_no_repeat` sharpens $n_0$ all the way down to the `7 * Δ`-free integer distinctness limit:
 
@@ -49,7 +66,7 @@ That mechanism hits an **exact Shannon-entropy ceiling**:
 
 ---
 
-## 3. Six-Toolkit Obstruction Matrix Across `[1/d, 0.94996]` (`0 / 18` Probes Survived)
+## 4. Six-Toolkit Obstruction Matrix Across `[1/d, 0.94996]` (`0 / 18` Probes Survived)
 
 Every positive-entropy Tier-3A probe tested (`DE-0016` through `DE-0042` in `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`) failed foil falsification against `F1` ($3x - 1$), `250` primitive `F2` ($3x + c$) cycles, and `F3` ($\mathbb{Z}_{(6)}$ ghost `wEvader65`):
 
@@ -64,7 +81,19 @@ Every positive-entropy Tier-3A probe tested (`DE-0016` through `DE-0042` in `DEA
 
 ---
 
-## 4. Terminal Hard Tier-3A Lean Freeze (`v1.9.0`)
+## 5. Collatz-Independent Reusable Number-Theory & Combinatorics Modules
+
+Five components in `lean4/CollatzAnalytic/` are self-contained mathematical theorems independent of any Collatz hypothesis:
+
+- [`LcmBoundChebyshev.lean`](lean4/CollatzAnalytic/LcmBoundChebyshev.lean): `lcmUpTo_le_291_div_100_pow_tight` ($\operatorname{lcm}(1, \dots, n) \le (291/100)^n$ for all $n \in \mathbb{N}$ without `native_decide`).
+- [`TwoLogPadeBeukersSharp.lean`](lean4/CollatzAnalytic/TwoLogPadeBeukersSharp.lean): `beukers_rhin_2d_rational_kernel_identity` and `linear_form_two_log_kappa13_unconditional` (effective two-logarithm linear-form measure with $\kappa = 13$).
+- [`PadicTwoLogUnconditional.lean`](lean4/CollatzAnalytic/PadicTwoLogUnconditional.lean): `lte_two_pow_sub_three_pow_gcd_strip`, `unconditional_hasPadicTwoLogBound`, and `unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop` ($P^+(2^S - 3^A) \to \infty$).
+- [`LinearDefectPolyBoxExclusion.lean`](lean4/CollatzAnalytic/LinearDefectPolyBoxExclusion.lean): `hamming_ball_card_le_exp_binEntropy` ($\sum_{j=0}^r \binom{n}{j} \le 2^{n H_2(r/n)}$) and `sturmian_cyclic_factor_card_le` (cyclic Sturmian complexity $\le n + 1$).
+- [`AffineSternBrocotCocycle.lean`](lean4/CollatzAnalytic/AffineSternBrocotCocycle.lean) & [`AffineCycleSharpness.lean`](lean4/CollatzAnalytic/AffineCycleSharpness.lean): `gen_async_sternBrocot_divisibility_floor`, `sternBrocot_halbeisen_hungerbuhler_envelope`, and `balanced_two_b_cycle_classification` over $\mathbb{Z}[a, b]$.
+
+---
+
+## 6. Terminal Hard Tier-3A Lean Freeze (`v1.9.0`)
 
 Because pushing `d * H_2(2 * eta) < 1` (`eta = 1/240 -> 1/115`), carving sub-entropy subclasses below `0.94996` (`Pattern #11`), extending Regime-I box-conditional exclusions (`Pattern #12`), or repackaging `SharpenedFrontierCycleWitness` (`Pattern #13`) cannot narrow the `[1/d, 0.94996]` Raney valley chasm, **`stern-brocot-delta2-cycles/lean4/` is frozen at `v1.9.0` (`259/259` declarations across `86` files)**.
 
