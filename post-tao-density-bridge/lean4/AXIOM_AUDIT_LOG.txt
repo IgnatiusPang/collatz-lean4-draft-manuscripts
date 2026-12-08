@@ -3072,3 +3072,65 @@ PostTaoBridge.Tier3BTwistedTaoClosure.tao_remark_1_16_natural_density_upgrade : 
 'PostTaoBridge.Tier3BTwistedTaoClosure.tao_remark_1_16_natural_density_upgrade' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.QuantitativeOrliczNaturalDensity.preExhaustion_shell_remainder_exp_bound : ∀ (K : ℕ),
+  2000 ≤ K →
+    ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) \
+              PostTaoBridge.PreExhaustionOrliczShellBridge.preExhaustionGoodSeeds K).card /
+        2 ^ K ≤
+      ↑K ^ 2 / 2 ^ (K / 2000)
+'PostTaoBridge.QuantitativeOrliczNaturalDensity.preExhaustion_shell_remainder_exp_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_odd_shell_transfer_bound : PostTaoBridge.TwistedPrefixGoodInjectivity.AllLevelTwistedFourierDecay →
+  ∃ C_Green,
+    0 ≤ C_Green ∧
+      ∀ (g : ℕ → ℝ),
+        Monotone g →
+          ∀ (K : ℕ),
+            2000 ≤ K →
+              ∀ (δ : ℝ),
+                0 < δ →
+                  PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                        (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet g) (2 ^ (K + 1) - 1) ≤
+                      δ →
+                    ↑{x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) |
+                              x ∈ PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet g}.card /
+                        2 ^ K ≤
+                      ↑K ^ 2 / 2 ^ (K / 2000) + C_Green / Real.log (1 + (√δ)⁻¹) + √δ
+'PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_odd_shell_transfer_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_full_dyadic_shell_transfer_bound : PostTaoBridge.TwistedPrefixGoodInjectivity.AllLevelTwistedFourierDecay →
+  ∃ C_Green,
+    0 ≤ C_Green ∧
+      (∀ (g : ℕ → ℝ),
+          Monotone g →
+            ∀ (K v : ℕ),
+              1 ≤ v →
+                2000 + v ≤ K →
+                  ∀ (δ : ℝ),
+                    0 < δ →
+                      (∀ a < v,
+                          PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                              (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet g) (2 ^ (K - a + 1) - 1) ≤
+                            δ) →
+                        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet g) K ≤
+                          2 * (↑K ^ 2 / 2 ^ ((K - v) / 2000) + C_Green / Real.log (1 + (√δ)⁻¹) + √δ) + 2 / 2 ^ v) ∧
+        ∀ (f : ℕ → ℝ) (K v : ℕ),
+          1 ≤ v →
+            2000 + v ≤ K →
+              ∀ (δ : ℝ),
+                0 < δ →
+                  (∀ a < v,
+                      PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                          (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet
+                            (PostTaoBridge.OrliczGreenTauberianBridge.monoNatEnvelope f))
+                          (2 ^ (K - a + 1) - 1) ≤
+                        δ) →
+                    PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                        (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) K ≤
+                      2 * (↑K ^ 2 / 2 ^ ((K - v) / 2000) + C_Green / Real.log (1 + (√δ)⁻¹) + √δ) + 2 / 2 ^ v
+'PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_full_dyadic_shell_transfer_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

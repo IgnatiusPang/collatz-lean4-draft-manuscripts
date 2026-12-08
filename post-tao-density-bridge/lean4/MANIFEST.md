@@ -3,7 +3,7 @@
 - **Toolchain:** `leanprover/lean4:v4.36.0` ([`lean-toolchain`](lean-toolchain))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends strictly on `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (58 Files)
+## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (59 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -65,15 +65,17 @@
 | [`PostTaoBridge/PreExhaustionCosetDriftWeight.lean`](PostTaoBridge/PreExhaustionCosetDriftWeight.lean) | Campaign 16 Phase 3.1B (Uniform Joint `(s, a)` Drift-Weight Ceiling): `(K, y)`-independent drift-weight sum `Ω_K(y) = ∑_{s ∈ W_K} ∑_{a ∈ F_s} ω_{K,s,a}(y) ≤ 30000` via linear drift speed `(2 - log₂ 3) > 2/5` and `|s - s_*| ≤ √K` vs `> √K` splitting | `drift_weight_sum_uniform_bound` |
 | [`PostTaoBridge/PreExhaustionOrliczShellBridge.lean`](PostTaoBridge/PreExhaustionOrliczShellBridge.lean) | Campaign 16 Phase 3.2 (Integer-to-Modular `L log L` Orlicz Shell Bridge): `K₀ = 2000` `goodDriftSlice` filter `A_K` (`m = 5`, zero-new-Chernoff shell remainder `→ 0`), sub-convexity of `Ψ(u) = u log(1 + u)` (`Ω_max = 30000`), mod-`3^s` harmonic progression bound `≤ 2 / 3^s`, and `uniform_slice_orlicz_implies_green_orlicz_bounded` | `preExhaustion_goodSeeds_invariants`, `preExhaustion_shell_remainder_tendsto_zero`, `orliczPsi_subconvex_weighted_sum_le`, `uniform_slice_orlicz_implies_green_orlicz_bounded` |
 | [`PostTaoBridge/Tier3BTwistedTaoClosure.lean`](PostTaoBridge/Tier3BTwistedTaoClosure.lean) | Campaign 16 Phase 3.3 (Arbitrary-Threshold Tier 3B Synthesis & Tao Remark 1.16 Upgrade): chains `TaoTheorem13Harmonic` (`tao_theorem_1_3_harmonic`), `AllLevelTwistedFourierDecay` (`tao_twisted_proposition_1_17`), `modular_slice_orlicz_uniform_bound`, `uniform_slice_orlicz_implies_green_orlicz_bounded`, and `orlicz_ulogu_tail_and_arbitrary_threshold_tauberian_bridge` to prove `HasNatDensityOne` for every diverging `f : ℕ → ℝ`, plus `syrOrbitMin_eq_collatzOrbitMin` and odd-`ℕ` relative natural density `1` (`tao_remark_1_16_natural_density_upgrade`) | `TaoTheorem13Harmonic`, `tier3b_twisted_tao_arbitrary_threshold_closure`, `syrOrbitMin_eq_collatzOrbitMin`, `tao_remark_1_16_natural_density_upgrade` |
+| [`PostTaoBridge/QuantitativeOrliczNaturalDensity.lean`](PostTaoBridge/QuantitativeOrliczNaturalDensity.lean) | Track A Phase A1 (Quantitative Orlicz-Tauberian Natural-Density Transfer): explicit Chernoff shell remainder `K² / 2^(K/2000)` (`2000 ≤ K`), optimised `O(1 / log(1 + δ^(-1/2)))` odd-shell transfer bound, and `2^a`-fibre full dyadic-shell bound (`2000 + v ≤ K`) | `preExhaustion_shell_remainder_exp_bound`, `quantitative_orlicz_odd_shell_transfer_bound`, `quantitative_orlicz_full_dyadic_shell_transfer_bound` |
 
 ## 2. Effective Two-Logarithm Padé & Beukers–Rhin Supporting Stack (`CollatzAnalytic/`, 11 Files)
 
 - [`CollatzAnalytic/TwoLogPadeBeukersSharp.lean`](CollatzAnalytic/TwoLogPadeBeukersSharp.lean) (Beukers–Rhin 2D rational kernel identity & saddle bound, Gear-3 `L = 27720` sharpening `κ = 14 → 13`, and parametric cycle minimum cap: `beukers_rhin_2d_rational_kernel_identity`, `beukers_rhin_2d_kernel_saddle_upper_bound`, `linear_form_two_log_kappa13_unconditional`, `collatz_cycle_kappa13_and_parametric_min_cap`), [`CollatzAnalytic/TwoLogMeasureSharp.lean`](CollatzAnalytic/TwoLogMeasureSharp.lean) (`linear_form_kappa14_tight_small`), [`CollatzAnalytic/LinearFormBridge.lean`](CollatzAnalytic/LinearFormBridge.lean) (`pow_sub_ge_linear_form`), [`CollatzAnalytic/TwoLogMeasure.lean`](CollatzAnalytic/TwoLogMeasure.lean), [`CollatzAnalytic/TwoLogIntegral.lean`](CollatzAnalytic/TwoLogIntegral.lean), [`CollatzAnalytic/TwoLogBounds.lean`](CollatzAnalytic/TwoLogBounds.lean), [`CollatzAnalytic/PadeCriterion.lean`](CollatzAnalytic/PadeCriterion.lean), [`CollatzAnalytic/RhinBridge.lean`](CollatzAnalytic/RhinBridge.lean), [`CollatzAnalytic/LcmBoundChebyshev.lean`](CollatzAnalytic/LcmBoundChebyshev.lean), [`CollatzAnalytic/LcmBound.lean`](CollatzAnalytic/LcmBound.lean), [`CollatzAnalytic/LcmBase291Cert.lean`](CollatzAnalytic/LcmBase291Cert.lean).
 
-## 3. Verification (`192/192` Audited Declarations across `70` Files)
+## 3. Verification (`195/195` Audited Declarations across `71` Files)
 
 ```bash
 python3 ../simulations/verify_lean4_kernel.py --rebuild
+python3 ../simulations/verify_quantitative_orlicz_rate.py
 python3 ../simulations/verify_campaign16_twisted_tao_closure.py
 python3 ../simulations/verify_campaign15_unified_orlicz_bridge.py
 python3 ../simulations/verify_tier3b_orlicz_identities.py
@@ -90,4 +92,4 @@ python3 ../simulations/verify_campaign3_padic_tao_mahler.py
 python3 ../simulations/verify_campaign6_unconditional_sieve.py
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-07 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-08 -->

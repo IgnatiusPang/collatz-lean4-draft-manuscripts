@@ -51,6 +51,7 @@ import PostTaoBridge.PreExhaustionNegBinCore
 import PostTaoBridge.PreExhaustionCosetDriftWeight
 import PostTaoBridge.PreExhaustionOrliczShellBridge
 import PostTaoBridge.Tier3BTwistedTaoClosure
+import PostTaoBridge.QuantitativeOrliczNaturalDensity
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
@@ -622,3 +623,11 @@ linear-form interfaces.
 #print axioms PostTaoBridge.Tier3BTwistedTaoClosure.syrOrbitMin_eq_collatzOrbitMin
 #check @PostTaoBridge.Tier3BTwistedTaoClosure.tao_remark_1_16_natural_density_upgrade
 #print axioms PostTaoBridge.Tier3BTwistedTaoClosure.tao_remark_1_16_natural_density_upgrade
+
+-- Track A Phase A1: Quantitative Orlicz-Tauberian Natural-Density Transfer (3 Decls)
+#check @PostTaoBridge.QuantitativeOrliczNaturalDensity.preExhaustion_shell_remainder_exp_bound
+#print axioms PostTaoBridge.QuantitativeOrliczNaturalDensity.preExhaustion_shell_remainder_exp_bound
+#check @PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_odd_shell_transfer_bound
+#print axioms PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_odd_shell_transfer_bound
+#check @PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_full_dyadic_shell_transfer_bound
+#print axioms PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_full_dyadic_shell_transfer_bound
