@@ -48,7 +48,7 @@ open CollatzAnalytic.TwoBucketPairCarryForcing
 
 /-! ## 1. All-Prefix & Multi-Leg Ballot Lock (`1 ≤ t ≤ K^2`) -/
 
-private lemma valley_growth_floor_bound (B t y₀ : ℕ) (hB : 1 ≤ B)
+lemma valley_growth_floor_bound (B t y₀ : ℕ) (hB : 1 ≤ B)
     (hdrop : ∀ s ≤ t, B ≤ iterShortcut s y₀) :
     let w : ℕ → Bool := fun k => iterShortcut k y₀ % 2 == 1
     (2 : ℝ) ^ t * (iterShortcut t y₀ : ℝ) ≤
@@ -238,7 +238,7 @@ theorem full_prefix_and_multileg_strict_valley_ballot_lock :
 
 /-! ## 2. Elementary Zero-Stirling `24 / sqrt(K)` Mode-Plateau Bound -/
 
-private lemma sum_choose_le_three_mul_last (K r : ℕ) (hK : r ≤ K) (hr : 5 * r ≤ 2 * K) :
+lemma sum_choose_le_three_mul_last (K r : ℕ) (hK : r ≤ K) (hr : 5 * r ≤ 2 * K) :
     ∑ j ∈ Finset.range (r + 1), Nat.choose K j ≤ 3 * Nat.choose K r := by
   induction r with
   | zero => simp
@@ -293,7 +293,7 @@ private lemma plateau_num_step_ineq (K r d m : ℕ) (hK : 16 ≤ K)
         8 * (m : ℝ) * (((r : ℝ) + (d : ℝ) + 1) * ((K : ℝ) - (r : ℝ))) := by ring
   linarith
 
-private lemma tilted_binomial_plateau_bound (K r : ℕ) (hK : 16 ≤ K)
+lemma tilted_binomial_plateau_bound (K r : ℕ) (hK : 16 ≤ K)
     (hr_lo : K ≤ 4 * r) (hr_hi : 5 * r ≤ 2 * K) :
     (Nat.choose K r : ℝ) ≤
       (8 / Real.sqrt (K : ℝ)) * (2 : ℝ) ^ ((K : ℝ) * binEntropy ((r : ℝ) / (K : ℝ))) := by

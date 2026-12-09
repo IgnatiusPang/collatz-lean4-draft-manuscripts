@@ -32,6 +32,7 @@ import CollatzAnalytic.QuasiSturmianDeltaTwoStammer
 import CollatzAnalytic.RenormalizedBroxCascade
 import CollatzAnalytic.RunTranspositionChristoffelReduction
 import CollatzAnalytic.RunTranspositionEffectiveFiniteness
+import CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound
 import CollatzAnalytic.SturmianSwapTwoThreeValuationSieve
 import CollatzAnalytic.SubshiftFreeSubwordVise
 import CollatzAnalytic.SynchronousBlockSubshiftClosure
@@ -49,6 +50,7 @@ import CollatzAnalytic.DiscrepancyRepetitionPinchAndMultiDefectCycles
 import CollatzAnalytic.StripEntropySpreadThreshold
 import CollatzAnalytic.SyracusePolyBoxDiscrepancyLock
 import CollatzAnalytic.LinearDefectPolyBoxExclusion
+import CollatzAnalytic.UnboundedValleySurplusAndExpLock
 import CollatzAnalytic.UniformSpreadCycleExclusion
 import CollatzLean.ChristoffelCycles
 import CollatzSynthesis.AdjacentShiftEvaderBarrier
@@ -58,7 +60,7 @@ import CollatzSynthesis.CFTowerRenormBarrier
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 274
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 280
 principal Lean 4 declarations across this formalisation workspace.
 -/
 
@@ -771,3 +773,17 @@ principal Lean 4 declarations across this formalisation workspace.
 #print axioms CollatzAnalytic.SubExponentialSqrtValleySparsity.dyadic_shell_strict_valley_subexp_sqrt_bound
 #check @CollatzAnalytic.SubExponentialSqrtValleySparsity.global_strict_valley_sqrt_log_power_saving
 #print axioms CollatzAnalytic.SubExponentialSqrtValleySparsity.global_strict_valley_sqrt_log_power_saving
+
+-- Campaign 19 Spitzer Ballot Renewal, O(K^(-3/2)) Meander Bound, & Unbounded Surplus (6 Decls)
+#check @CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.spitzer_irrational_ballot_integer_convolution
+#print axioms CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.spitzer_irrational_ballot_integer_convolution
+#check @CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.ballot_normalised_series_summable_and_k_inv_three_halves
+#print axioms CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.ballot_normalised_series_summable_and_k_inv_three_halves
+#check @CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.global_strict_valley_log_three_halves_power_saving
+#print axioms CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.global_strict_valley_log_three_halves_power_saving
+#check @CollatzAnalytic.UnboundedValleySurplusAndExpLock.exponential_horizon_strict_valley_ballot_lock
+#print axioms CollatzAnalytic.UnboundedValleySurplusAndExpLock.exponential_horizon_strict_valley_ballot_lock
+#check @CollatzAnalytic.UnboundedValleySurplusAndExpLock.unbounded_valley_cycle_free_shell_carry_and_surplus_divergence
+#print axioms CollatzAnalytic.UnboundedValleySurplusAndExpLock.unbounded_valley_cycle_free_shell_carry_and_surplus_divergence
+#check @CollatzAnalytic.UnboundedValleySurplusAndExpLock.foil_f2_three_x_plus_five_bounded_strict_valley_surplus_cap
+#print axioms CollatzAnalytic.UnboundedValleySurplusAndExpLock.foil_f2_three_x_plus_five_bounded_strict_valley_surplus_cap

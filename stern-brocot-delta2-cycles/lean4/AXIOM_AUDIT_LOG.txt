@@ -5215,3 +5215,115 @@ CollatzAnalytic.SubExponentialSqrtValleySparsity.global_strict_valley_sqrt_log_p
 'CollatzAnalytic.SubExponentialSqrtValleySparsity.global_strict_valley_sqrt_log_power_saving' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.spitzer_irrational_ballot_integer_convolution : (∀ (K a : ℕ),
+    ∑ m ∈ Finset.range (K + 1),
+        ∑ a₁ ∈ Finset.range (a + 1),
+          CollatzAnalytic.SpitzerBallotCore.ballotNegWeight m a₁ *
+            CollatzAnalytic.SpitzerBallotCore.ballotPosWeight (K - m) (a - a₁) =
+      K.choose a) ∧
+  ∀ (K : ℕ),
+    1 ≤ K →
+      K * CollatzAnalytic.SpitzerBallotCore.ballotWordCount K =
+        ∑ n ∈ Finset.Icc 1 K,
+          CollatzAnalytic.SpitzerBallotCore.tailWordCount n * CollatzAnalytic.SpitzerBallotCore.ballotWordCount (K - n)
+'CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.spitzer_irrational_ballot_integer_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.ballot_normalised_series_summable_and_k_inv_three_halves : (∀
+    (N : ℕ),
+    ∑ K ∈ Finset.range (N + 1), CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.normBallot K ≤ Real.exp 72) ∧
+  (∃ C₃₂,
+      0 < C₃₂ ∧
+        ∀ (K : ℕ),
+          1 ≤ K →
+            ↑(CollatzAnalytic.SpitzerBallotCore.ballotWordCount K) ≤
+              C₃₂ / (↑K * √↑K) *
+                2 ^ (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) * ↑K)) ∧
+    ∃ K₀,
+      16 ≤ K₀ ∧
+        ∃ C_sh,
+          0 < C_sh ∧
+            ∀ (K : ℕ),
+              K₀ ≤ K →
+                ↑{y ∈ Finset.Ico (2 ^ K) (2 ^ (K + 1)) |
+                        CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y}.card ≤
+                  C_sh / (↑K * √↑K) *
+                    2 ^ (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) * ↑K)
+'CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.ballot_normalised_series_summable_and_k_inv_three_halves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.global_strict_valley_log_three_halves_power_saving : (∃ C₂,
+    0 < C₂ ∧
+      ∀ (X : ℕ),
+        2 ≤ X →
+          ↑{y ∈ Finset.Icc 1 X | CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y}.card ≤
+            C₂ * ↑X ^ CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) /
+              (↑(Nat.log 2 X) * √↑(Nat.log 2 X))) ∧
+  ∃ C_sh, 0 < C_sh ∧ ∃ K_wit, 2 ^ 27 < 2 ^ K_wit ∧ C_sh / (↑K_wit * √↑K_wit) < 1
+'CollatzAnalytic.SpitzerBallotRenewalAndMeanderBound.global_strict_valley_log_three_halves_power_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnboundedValleySurplusAndExpLock.exponential_horizon_strict_valley_ballot_lock : ∃ K₀,
+  15 ≤ K₀ ∧
+    ∀ (K : ℕ),
+      K₀ ≤ K →
+        ∀ (y₀ : ℕ),
+          2 ^ K ≤ y₀ →
+            y₀ < 2 ^ (K + 1) →
+              CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y₀ →
+                ∀ (t : ℕ),
+                  1 ≤ t →
+                    t ≤ 2 ^ (K / 15) →
+                      2 ^ t <
+                        3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal t fun k =>
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut k y₀ % 2 == 1
+'CollatzAnalytic.UnboundedValleySurplusAndExpLock.exponential_horizon_strict_valley_ballot_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnboundedValleySurplusAndExpLock.unbounded_valley_cycle_free_shell_carry_and_surplus_divergence : (∀
+    (y₀ : ℕ),
+    1 ≤ y₀ →
+      CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsUnboundedStrictValley y₀ →
+        ∀ (K ΔJ : ℕ),
+          1 ≤ K →
+            1 ≤ ΔJ →
+              2 ^ K ≤ y₀ →
+                y₀ < 2 ^ (K + 1) →
+                  ∃ t_star,
+                    1 ≤ t_star ∧
+                      2 ^ (K + ΔJ) ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t_star y₀ ∧
+                        2 ^ (2 * ΔJ) * 2 ^ (3 * t_star) ≤
+                          8 *
+                            3 ^
+                              (3 *
+                                CollatzAnalytic.TwoSwapCutRotation.onesTotal t_star fun k =>
+                                  CollatzAnalytic.CycleWordFoundations.iterShortcut k y₀ % 2 == 1)) ∧
+  ∀ (y₀ : ℕ),
+    1 ≤ y₀ →
+      CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsUnboundedStrictValley y₀ →
+        ∀ (M : ℕ),
+          ∃ t,
+            1 ≤ t ∧
+              M * 2 ^ t <
+                3 ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal t fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k y₀ % 2 == 1
+'CollatzAnalytic.UnboundedValleySurplusAndExpLock.unbounded_valley_cycle_free_shell_carry_and_surplus_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnboundedValleySurplusAndExpLock.foil_f2_three_x_plus_five_bounded_strict_valley_surplus_cap : 2 ^ 8 ≤
+    259 ∧
+  259 < 2 ^ 9 ∧
+    CollatzAnalytic.UnboundedValleySurplusAndExpLock.IsStrictForeverValley5 259 ∧
+      (∀ (t : ℕ),
+          1 ≤ t →
+            347 ≤ CollatzAnalytic.UnboundedValleySurplusAndExpLock.iterShortcut5 t 259 ∧
+              CollatzAnalytic.UnboundedValleySurplusAndExpLock.iterShortcut5 t 259 ≤ 5098) ∧
+        CollatzAnalytic.UnboundedValleySurplusAndExpLock.iterShortcut5 5 259 = 667 ∧
+          CollatzAnalytic.UnboundedValleySurplusAndExpLock.iterShortcut5 27 667 = 667 ∧
+            CollatzAnalytic.UnboundedValleySurplusAndExpLock.onesTotal5 27 667 = 17 ∧
+              ∀ (t : ℕ), 3 ^ CollatzAnalytic.UnboundedValleySurplusAndExpLock.onesTotal5 t 259 ≤ 3 ^ 32 * 2 ^ t
+'CollatzAnalytic.UnboundedValleySurplusAndExpLock.foil_f2_three_x_plus_five_bounded_strict_valley_surplus_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
