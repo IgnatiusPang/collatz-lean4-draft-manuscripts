@@ -99,6 +99,9 @@ PAPER_TARGETS = (
     "PostTaoBridge/TwistedDifferenceLpEnvelope.lean",
     "PostTaoBridge/NegBinGaussianWindow.lean",
     "PostTaoBridge/SharpCriticalLpTransfer.lean",
+    "PostTaoBridge/StationaryL2PolyBound.lean",
+    "PostTaoBridge/DoubleExpStationaryLp.lean",
+    "PostTaoBridge/CriticalL2SubpolyEndpoint.lean",
     "KernelVerification.lean",
 )
 
@@ -188,7 +191,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 81 Lean library targets and KernelVerification.lean from source",
+        help="Recompile all 84 Lean library targets and KernelVerification.lean from source",
     )
     args = parser.parse_args()
 
@@ -200,7 +203,7 @@ def main() -> None:
         log_path.write_text(log_txt, encoding="utf-8")
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=210)
+    audit_axiom_log(log_txt, expected_count=213)
 
 
 if __name__ == "__main__":

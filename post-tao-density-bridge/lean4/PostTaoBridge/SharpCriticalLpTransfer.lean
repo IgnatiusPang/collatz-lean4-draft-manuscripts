@@ -59,33 +59,35 @@ noncomputable section
 
 /-! ## 1. Uniform Narrow-Window Slice `L^p` Bound & Complement Tail -/
 
-theorem narrow_slice_uniform_lp_and_tail_bounds
-    (hdec_all : AllLevelTwistedFourierDecay)
-    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+theorem narrow_slice_uniform_lp_and_tail_of_bounds
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2)
+    (C_stat : ℝ) (hCs_pos : 0 < C_stat)
+    (h_stat : ∀ s : ℕ, 1 ≤ s →
+      (1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s), ((3 : ℝ) ^ s * stationarySyracuseMeasure s w) ^ p ≤ C_stat)
+    (C_env : ℝ) (hCe_pos : 0 < C_env)
+    (h_env : let η : ℝ := (2 - p) / (4 * p ^ 2); ∀ s : ℕ, 16 ≤ s →
+      ((1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s), ((3 : ℝ) ^ s * syrSliceDiffEnvelope s w) ^ p) ^ (1 / p) ≤
+        C_env * (s : ℝ) ^ (-(1 / 2 : ℝ) - η)) :
     let η : ℝ := (2 - p) / (4 * p ^ 2)
-    ∃ s₀ : ℕ, 256 ≤ s₀ ∧ ∃ C_narrow : ℝ, 0 < C_narrow ∧ ∃ C_nb : ℝ, 0 < C_nb ∧
+    let C_narrow : ℝ := (C_stat ^ (1 / p) + 30 * C_env) ^ p
+    ∃ s₀ : ℕ, 256 ≤ s₀ ∧ ∃ C_nb : ℝ, 0 < C_nb ∧
       ∀ s : ℕ, s₀ ≤ s →
         (∀ a ∈ narrowDriftSlice η s,
           (1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s), (modularSliceDensity s a w) ^ p ≤ C_narrow) ∧
         (∑ a ∈ canonicalDriftSlice s \ narrowDriftSlice η s,
           syrSliceQ s (canonicalDriftSlice s) (syrTupleJointLaw s (3 * s + 1)) a ≤
             C_nb * (s : ℝ) ^ (-(η / 32))) := by
-  intro η
+  intro η C_narrow
   have hη0 : 0 < η := div_pos (by linarith) (by positivity)
   have hη14 : η < 1 / 4 := by
     dsimp [η]; rw [div_lt_iff₀ (by positivity)]
     have hp2_gt1 : 1 < p ^ 2 := by nlinarith
     nlinarith
-  obtain ⟨C_stat, hCs_pos, h_stat⟩ :=
-    stationary_lp_uniform_bound_of_twisted_fourier hdec_all p hp1 hp2
-  obtain ⟨C_env, hCe_pos, h_env⟩ :=
-    twisted_slice_diff_lp_envelope_decay hdec_all p hp1 hp2
   obtain ⟨s₀, hs0_256, C_nb, hCnb_pos, h_nb⟩ :=
     negBin_narrow_window_lower_and_tail_bounds η hη0 hη14
   let C_norm : ℝ := C_stat ^ (1 / p) + 30 * C_env
   have hCnorm_pos : 0 < C_norm := by positivity
-  let C_narrow : ℝ := C_norm ^ p
-  refine ⟨s₀, hs0_256, C_narrow, by positivity, C_nb, hCnb_pos, fun s hs => ?_⟩
+  refine ⟨s₀, hs0_256, C_nb, hCnb_pos, fun s hs => ?_⟩
   obtain ⟨hq_lo, htail⟩ := h_nb s hs
   refine ⟨fun a ha => ?_, htail⟩
   have := neZero_three_pow s
@@ -197,6 +199,26 @@ theorem narrow_slice_uniform_lp_and_tail_bounds
   have hfin := Real.rpow_le_rpow (Real.rpow_nonneg havg_nn _) hnorm_tot hp_pos.le
   rwa [← Real.rpow_mul havg_nn, one_div_mul_cancel hp_pos.ne', Real.rpow_one] at hfin
 
+theorem narrow_slice_uniform_lp_and_tail_bounds
+    (hdec_all : AllLevelTwistedFourierDecay)
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+    let η : ℝ := (2 - p) / (4 * p ^ 2)
+    ∃ s₀ : ℕ, 256 ≤ s₀ ∧ ∃ C_narrow : ℝ, 0 < C_narrow ∧ ∃ C_nb : ℝ, 0 < C_nb ∧
+      ∀ s : ℕ, s₀ ≤ s →
+        (∀ a ∈ narrowDriftSlice η s,
+          (1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s), (modularSliceDensity s a w) ^ p ≤ C_narrow) ∧
+        (∑ a ∈ canonicalDriftSlice s \ narrowDriftSlice η s,
+          syrSliceQ s (canonicalDriftSlice s) (syrTupleJointLaw s (3 * s + 1)) a ≤
+            C_nb * (s : ℝ) ^ (-(η / 32))) := by
+  intro η
+  obtain ⟨C_stat, hCs_pos, h_stat⟩ :=
+    stationary_lp_uniform_bound_of_twisted_fourier hdec_all p hp1 hp2
+  obtain ⟨C_env, hCe_pos, h_env⟩ :=
+    twisted_slice_diff_lp_envelope_decay hdec_all p hp1 hp2
+  obtain ⟨s₀, hs0_256, C_nb, hCnb_pos, h_res⟩ :=
+    narrow_slice_uniform_lp_and_tail_of_bounds p hp1 hp2 C_stat hCs_pos h_stat C_env hCe_pos h_env
+  exact ⟨s₀, hs0_256, (C_stat ^ (1 / p) + 30 * C_env) ^ p, by positivity, C_nb, hCnb_pos, h_res⟩
+
 /-! ## 2. Split-Green UI Tail Bound (`G_core` in `L^p`, `G_tail` in `L^1`) -/
 
 private lemma syrGreenUITail_split_pt {g a b M p : ℝ} (_hg : 0 ≤ g) (ha : 0 ≤ a) (hb : 0 ≤ b)
@@ -259,7 +281,7 @@ private lemma syrSliceQ_canonical_sum_le_one (s : ℕ) :
   rw [trk31_slice_mass_eq_geomReal s M F hFM]
   exact geomRealTupleExpect_le_const s 1 (by norm_num) _ fun _ _ _ => by split_ifs <;> norm_num
 
-private lemma preOrlicz_syrGreenRN_split_tail_bound
+lemma preOrlicz_syrGreenRN_split_tail_bound
     (p η C_narrow C_nb : ℝ) (s₀ K : ℕ) (hp1 : 1 < p) (hη0 : 0 < η)
     (hCn : 0 < C_narrow) (hCnb : 0 < C_nb) (hK : 2000 ≤ K) (hKs0 : 10 * s₀ ≤ K)
     (hcore_lp : ∀ s : ℕ, s₀ ≤ s → ∀ a ∈ narrowDriftSlice η s,
@@ -521,39 +543,36 @@ private lemma preOrlicz_syrGreenRN_split_tail_bound
 
 /-! ## 3. Principal Declarations: Sharp Critical `L^p` (`p ∈ (1, 2)`) Transfer -/
 
-/-- **Principal Declaration 3 (`unconditional_critical_lp_full_dyadic_shell_transfer_bound`):**
-    Under `AllLevelTwistedFourierDecay` alone (zero new hypotheses), for every `p ∈ (1, 2)`
-    there exist `K₀ ≥ 2000`, `C_p > 0`, `C_tail > 0`, and `γ = (2 - p) / (128 * p^2) > 0`
-    delivering unconditional polynomial transfer `O(δ^(1 - 1/p))` on full dyadic shells
-    `[2^K, 2^(K+1))` for every monotone `g : ℕ → ℝ` and every arbitrary diverging threshold
-    `f : ℕ → ℝ` via `monoNatEnvelope f`. -/
-theorem unconditional_critical_lp_full_dyadic_shell_transfer_bound
-    (hdec_all : AllLevelTwistedFourierDecay)
-    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+theorem critical_lp_full_dyadic_shell_of_narrow
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2)
+    (s₀ : ℕ) (C_narrow C_nb : ℝ) (hCn_pos : 0 < C_narrow) (hCnb_pos : 0 < C_nb)
+    (h_narrow : let η : ℝ := (2 - p) / (4 * p ^ 2); ∀ s : ℕ, s₀ ≤ s →
+      (∀ a ∈ narrowDriftSlice η s,
+        (1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s), (modularSliceDensity s a w) ^ p ≤ C_narrow) ∧
+      (∑ a ∈ canonicalDriftSlice s \ narrowDriftSlice η s,
+        syrSliceQ s (canonicalDriftSlice s) (syrTupleJointLaw s (3 * s + 1)) a ≤
+          C_nb * (s : ℝ) ^ (-(η / 32)))) :
+    let η : ℝ := (2 - p) / (4 * p ^ 2)
     let γ : ℝ := (2 - p) / (128 * p ^ 2)
-    ∃ K₀ : ℕ, 2000 ≤ K₀ ∧ ∃ C_p : ℝ, 0 < C_p ∧ ∃ C_tail : ℝ, 0 < C_tail ∧
-      (∀ (g : ℕ → ℝ), Monotone g → ∀ (K v : ℕ), 1 ≤ v → K₀ + v ≤ K →
-        ∀ (δ : ℝ), 0 < δ →
-          (∀ a < v, logDensityAt (collatzExceptionalSet g) (2 ^ (K - a + 1) - 1) ≤ δ) →
-          dyadicShellDensity (collatzExceptionalSet g) K ≤
-            2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
-              C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) ∧
-      (∀ (f : ℕ → ℝ) (K v : ℕ), 1 ≤ v → K₀ + v ≤ K →
-        ∀ (δ : ℝ), 0 < δ →
-          (∀ a < v,
-            logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) (2 ^ (K - a + 1) - 1) ≤ δ) →
-          dyadicShellDensity (collatzExceptionalSet f) K ≤
-            2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
-              C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) := by
-  intro γ
-  let η : ℝ := (2 - p) / (4 * p ^ 2)
+    let K₀ : ℕ := max 2000 (10 * s₀)
+    let C_p : ℝ := 1 + (2 : ℝ) ^ p * (12 * (30000 : ℝ) ^ (p - 1) * C_narrow)
+    let C_tail : ℝ := 24 * C_nb * (20 : ℝ) ^ (η / 32)
+    (∀ (g : ℕ → ℝ), Monotone g → ∀ (K v : ℕ), 1 ≤ v → K₀ + v ≤ K →
+      ∀ (δ : ℝ), 0 < δ →
+        (∀ a < v, logDensityAt (collatzExceptionalSet g) (2 ^ (K - a + 1) - 1) ≤ δ) →
+        dyadicShellDensity (collatzExceptionalSet g) K ≤
+          2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
+            C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) ∧
+    (∀ (f : ℕ → ℝ) (K v : ℕ), 1 ≤ v → K₀ + v ≤ K →
+      ∀ (δ : ℝ), 0 < δ →
+        (∀ a < v,
+          logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) (2 ^ (K - a + 1) - 1) ≤ δ) →
+        dyadicShellDensity (collatzExceptionalSet f) K ≤
+          2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
+            C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) := by
+  intro η γ K₀ C_p C_tail
   have hη0 : 0 < η := div_pos (by linarith) (by positivity)
   have hγ_eq : γ = η / 32 := by dsimp [γ, η]; ring
-  obtain ⟨s₀, hs0_256, C_narrow, hCn_pos, C_nb, hCnb_pos, h_narrow⟩ :=
-    narrow_slice_uniform_lp_and_tail_bounds hdec_all p hp1 hp2
-  let K₀ : ℕ := max 2000 (10 * s₀)
-  let C_p : ℝ := 1 + (2 : ℝ) ^ p * (12 * (30000 : ℝ) ^ (p - 1) * C_narrow)
-  let C_tail : ℝ := 24 * C_nb * (20 : ℝ) ^ (η / 32)
   have hCp_pos : 0 < C_p := by positivity
   have hCtail_pos : 0 < C_tail := by positivity
   have hodd_step : ∀ (g : ℕ → ℝ), Monotone g → ∀ (m : ℕ), K₀ ≤ m → ∀ (δ : ℝ), 0 < δ →
@@ -605,7 +624,7 @@ theorem unconditional_critical_lp_full_dyadic_shell_transfer_bound
     have hmul : C_tail * ((K - a : ℕ) : ℝ) ^ (-γ) ≤ C_tail * ((K - v : ℕ) : ℝ) ^ (-γ) :=
       mul_le_mul_of_nonneg_left hrpow_le hCtail_pos.le
     linarith
-  refine ⟨K₀, le_max_left _ _, C_p, hCp_pos, C_tail, hCtail_pos, hmono_bd, fun f K v hv1 hKv δ hδ hlog_all => ?_⟩
+  refine ⟨hmono_bd, fun f K v hv1 hKv δ hδ hlog_all => ?_⟩
   obtain ⟨hmono_env, hsub_env, _⟩ := monoNatEnvelope_monotone_and_exceptional_subset f
   have hsub_shell : dyadicShellDensity (collatzExceptionalSet f) K ≤
       dyadicShellDensity (collatzExceptionalSet (monoNatEnvelope f)) K := by
@@ -614,6 +633,37 @@ theorem unconditional_critical_lp_full_dyadic_shell_transfer_bound
     exact_mod_cast Finset.card_le_card fun x hx => by
       rw [Finset.mem_filter] at hx ⊢; exact ⟨hx.1, hsub_env hx.2⟩
   exact hsub_shell.trans (hmono_bd (monoNatEnvelope f) hmono_env K v hv1 hKv δ hδ hlog_all)
+
+/-- **Principal Declaration 3 (`unconditional_critical_lp_full_dyadic_shell_transfer_bound`):**
+    Under `AllLevelTwistedFourierDecay` alone (zero new hypotheses), for every `p ∈ (1, 2)`
+    there exist `K₀ ≥ 2000`, `C_p > 0`, `C_tail > 0`, and `γ = (2 - p) / (128 * p^2) > 0`
+    delivering unconditional polynomial transfer `O(δ^(1 - 1/p))` on full dyadic shells
+    `[2^K, 2^(K+1))` for every monotone `g : ℕ → ℝ` and every arbitrary diverging threshold
+    `f : ℕ → ℝ` via `monoNatEnvelope f`. -/
+theorem unconditional_critical_lp_full_dyadic_shell_transfer_bound
+    (hdec_all : AllLevelTwistedFourierDecay)
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+    let γ : ℝ := (2 - p) / (128 * p ^ 2)
+    ∃ K₀ : ℕ, 2000 ≤ K₀ ∧ ∃ C_p : ℝ, 0 < C_p ∧ ∃ C_tail : ℝ, 0 < C_tail ∧
+      (∀ (g : ℕ → ℝ), Monotone g → ∀ (K v : ℕ), 1 ≤ v → K₀ + v ≤ K →
+        ∀ (δ : ℝ), 0 < δ →
+          (∀ a < v, logDensityAt (collatzExceptionalSet g) (2 ^ (K - a + 1) - 1) ≤ δ) →
+          dyadicShellDensity (collatzExceptionalSet g) K ≤
+            2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
+              C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) ∧
+      (∀ (f : ℕ → ℝ) (K v : ℕ), 1 ≤ v → K₀ + v ≤ K →
+        ∀ (δ : ℝ), 0 < δ →
+          (∀ a < v,
+            logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) (2 ^ (K - a + 1) - 1) ≤ δ) →
+          dyadicShellDensity (collatzExceptionalSet f) K ≤
+            2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
+              C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) := by
+  intro γ
+  obtain ⟨s₀, _, C_narrow, hCn_pos, C_nb, hCnb_pos, h_narrow⟩ :=
+    narrow_slice_uniform_lp_and_tail_bounds hdec_all p hp1 hp2
+  obtain ⟨hmono_bd, hfull_bd⟩ :=
+    critical_lp_full_dyadic_shell_of_narrow p hp1 hp2 s₀ C_narrow C_nb hCn_pos hCnb_pos h_narrow
+  exact ⟨_, le_max_left _ _, _, by positivity, _, by positivity, hmono_bd, hfull_bd⟩
 
 private lemma nat_cube_le_two_pow_add_ten (m : ℕ) : m ^ 3 ≤ 2 ^ (m + 10) := by
   induction m with
@@ -635,29 +685,30 @@ private lemma nat_cube_le_two_pow_add_ten (m : ℕ) : m ^ 3 ≤ 2 ^ (m + 10) := 
         _ ≤ 2 * 2 ^ (m + 10) := Nat.mul_le_mul_left 2 ih
         _ = 2 ^ (m + 1 + 10) := by rw [← pow_succ', show m + 10 + 1 = m + 1 + 10 by omega]
 
-/-- **Principal Declaration 4 (`unconditional_critical_lp_asymptotic_shell_density_bound`):**
-    For every `p ∈ (1, 2)` there exists `C_p > 0` such that for any arbitrary threshold `f : ℕ → ℝ`
-    with `∀ᶠ N, logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) N ≤ δ`,
-    `∀ᶠ K, dyadicShellDensity (collatzExceptionalSet f) K ≤ 2 * C_p * δ^(1 - 1/p) + ε`. -/
-theorem unconditional_critical_lp_asymptotic_shell_density_bound
-    (hdec_all : AllLevelTwistedFourierDecay)
-    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
-    ∃ C_p : ℝ, 0 < C_p ∧ ∀ (f : ℕ → ℝ) (δ ε : ℝ), 0 < δ → 0 < ε →
+theorem critical_lp_asymptotic_of_full_dyadic_shell
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2)
+    (K₀ : ℕ) (C_p C_tail : ℝ) (hCp_pos : 0 < C_p) (hCtail_pos : 0 < C_tail)
+    (hfull : let γ : ℝ := (2 - p) / (128 * p ^ 2);
+      ∀ (f : ℕ → ℝ) (K v : ℕ), 1 ≤ v → K₀ + v ≤ K → ∀ (δ : ℝ), 0 < δ →
+        (∀ a < v,
+          logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) (2 ^ (K - a + 1) - 1) ≤ δ) →
+        dyadicShellDensity (collatzExceptionalSet f) K ≤
+          2 * ((K : ℝ) ^ 2 / (2 : ℝ) ^ ((K - v) / 2000) +
+            C_p * δ ^ (1 - 1 / p) + C_tail * ((K - v : ℕ) : ℝ) ^ (-γ)) + 2 / (2 : ℝ) ^ v) :
+    ∀ (f : ℕ → ℝ) (δ ε : ℝ), 0 < δ → 0 < ε →
       (∀ᶠ N in Filter.atTop, logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) N ≤ δ) →
       ∀ᶠ K in Filter.atTop, dyadicShellDensity (collatzExceptionalSet f) K ≤
         2 * C_p * δ ^ (1 - 1 / p) + ε := by
   let γ : ℝ := (2 - p) / (128 * p ^ 2)
   have hγ_pos : 0 < γ := div_pos (by linarith) (by positivity)
-  obtain ⟨K₀, _, C_p, hCp_pos, C_tail, hCtail_pos, _, hfull⟩ :=
-    unconditional_critical_lp_full_dyadic_shell_transfer_bound hdec_all p hp1 hp2
-  refine ⟨C_p, hCp_pos, fun f δ ε hδ hε hlog => ?_⟩
+  intro f δ ε hδ hε hlog
   rw [Filter.eventually_atTop] at hlog ⊢
   obtain ⟨N₀, hN0⟩ := hlog
   have hpow2 : Filter.Tendsto (fun v : ℕ => (2 : ℝ) / (2 : ℝ) ^ v) Filter.atTop (nhds 0) := by
     have h1 := (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2)
       (by norm_num : (1 / 2 : ℝ) < 1)).const_mul 2
     rw [mul_zero] at h1
-    refine h1.congr fun v => by rw [one_div, inv_pow, div_eq_mul_inv]
+    exact h1.congr fun v => by rw [one_div, inv_pow, div_eq_mul_inv]
   rw [Metric.tendsto_atTop] at hpow2
   obtain ⟨v₀, hv0⟩ := hpow2 (ε / 3) (by linarith)
   let v : ℕ := max 1 v₀
@@ -674,15 +725,14 @@ theorem unconditional_critical_lp_asymptotic_shell_density_bound
   refine ⟨K₁, fun K hK => ?_⟩
   have hK0v : K₀ + v ≤ K := le_trans (le_max_left _ _) hK
   have hKN0 : N₀ + v ≤ K := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hK
-  have hKt0 : 2000 * t₀ + v ≤ K := le_trans (le_trans (le_max_left _ _)
-    (le_trans (le_max_right _ _) (le_max_right _ _))) hK
-  have hKX0 : Nat.ceil X₀ + v ≤ K := le_trans (le_trans (le_max_right _ _)
-    (le_trans (le_max_right _ _) (le_max_right _ _))) hK
+  have hKt0 : 2000 * t₀ + v ≤ K :=
+    le_trans (le_trans (le_max_left _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hK
+  have hKX0 : Nat.ceil X₀ + v ≤ K :=
+    le_trans (le_trans (le_max_right _ _) (le_trans (le_max_right _ _) (le_max_right _ _))) hK
   have hlog_all : ∀ a < v,
       logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) (2 ^ (K - a + 1) - 1) ≤ δ := fun a ha => by
     have hpow_gt : K - a < 2 ^ (K - a + 1) :=
-      (Nat.lt_pow_self (by decide : 1 < 2)).trans_le
-        (Nat.pow_le_pow_right (by decide) (by omega : K - a ≤ K - a + 1))
+      (Nat.lt_pow_self (by decide : 1 < 2)).trans_le (Nat.pow_le_pow_right (by decide) (by omega))
     exact hN0 _ (by omega)
   have hshell := hfull f K v hv1 hK0v δ hδ hlog_all
   let t : ℕ := (K - v) / 2000
@@ -690,14 +740,10 @@ theorem unconditional_critical_lp_asymptotic_shell_density_bound
   have ht_pos : (0 : ℝ) < (t : ℝ) := by exact_mod_cast (by omega : 0 < t)
   have hK_le_4000t : (K : ℝ) ≤ 4000 * (t : ℝ) := by
     have hv_le_t : v ≤ t := le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) ht_ge_t0
-    have hK_nat : K ≤ 2000 * (t + 1) + v := by dsimp [t]; omega
-    have hK_nat2 : K ≤ 4000 * t := by omega
-    exact_mod_cast hK_nat2
+    exact_mod_cast (by omega : K ≤ 4000 * t)
   have h2t_ge : ((t : ℝ) ^ 3 / 1024) ≤ (2 : ℝ) ^ t := by
-    have hcube := nat_cube_le_two_pow_add_ten t
-    have hcubeR : (t : ℝ) ^ 3 ≤ (2 : ℝ) ^ (t + 10) := by exact_mod_cast hcube
-    rw [pow_add, show (2 : ℝ) ^ 10 = 1024 by norm_num] at hcubeR
-    linarith
+    have hcubeR : (t : ℝ) ^ 3 ≤ (2 : ℝ) ^ (t + 10) := by exact_mod_cast nat_cube_le_two_pow_add_ten t
+    rw [pow_add, show (2 : ℝ) ^ 10 = 1024 by norm_num] at hcubeR; linarith
   have hrem_lt : (K : ℝ) ^ 2 / (2 : ℝ) ^ t ≤ ε / 6 := by
     have ht_ge_eps : (6 * (4000 : ℝ) ^ 2 * 1024) / ε ≤ (t : ℝ) := by
       have hc : (6 * (4000 : ℝ) ^ 2 * 1024) / ε ≤ (Nat.ceil ((6 * (4000 : ℝ) ^ 2 * 1024) / ε) : ℝ) :=
@@ -708,13 +754,10 @@ theorem unconditional_critical_lp_asymptotic_shell_density_bound
     have hdiv_t : (6 * (4000 : ℝ) ^ 2 * 1024) / (t : ℝ) ≤ ε :=
       (div_le_iff₀ ht_pos).mpr ((div_le_iff₀ hε).mp ht_ge_eps |>.trans_eq (mul_comm _ _))
     have hdiv_t6 : ((4000 : ℝ) ^ 2 * 1024) / (t : ℝ) ≤ ε / 6 := by
-      have : 6 * (((4000 : ℝ) ^ 2 * 1024) / (t : ℝ)) ≤ ε := by
-        rw [← mul_div_assoc, ← mul_assoc]; exact hdiv_t
+      have : 6 * (((4000 : ℝ) ^ 2 * 1024) / (t : ℝ)) ≤ ε := by rw [← mul_div_assoc, ← mul_assoc]; exact hdiv_t
       linarith
-    calc (K : ℝ) ^ 2 / (2 : ℝ) ^ t
-        ≤ (4000 * (t : ℝ)) ^ 2 / ((t : ℝ) ^ 3 / 1024) :=
-          div_le_div₀ (by positivity) (pow_le_pow_left₀ (by positivity) hK_le_4000t 2)
-            (by positivity) h2t_ge
+    calc (K : ℝ) ^ 2 / (2 : ℝ) ^ t ≤ (4000 * (t : ℝ)) ^ 2 / ((t : ℝ) ^ 3 / 1024) :=
+          div_le_div₀ (by positivity) (pow_le_pow_left₀ (by positivity) hK_le_4000t 2) (by positivity) h2t_ge
       _ = ((4000 : ℝ) ^ 2 * 1024) / (t : ℝ) := by field_simp [ht_pos.ne']
       _ ≤ ε / 6 := hdiv_t6
   have htail_lt : C_tail * ((K - v : ℕ) : ℝ) ^ (-γ) < ε / 6 := by
@@ -729,6 +772,22 @@ theorem unconditional_critical_lp_asymptotic_shell_density_bound
         dsimp only [t, γ] at hrem_lt htail_lt
         linarith
     _ = 2 * C_p * δ ^ (1 - 1 / p) + ε := by ring
+
+/-- **Principal Declaration 4 (`unconditional_critical_lp_asymptotic_shell_density_bound`):**
+    For every `p ∈ (1, 2)` there exists `C_p > 0` such that for any arbitrary threshold `f : ℕ → ℝ`
+    with `∀ᶠ N, logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) N ≤ δ`,
+    `∀ᶠ K, dyadicShellDensity (collatzExceptionalSet f) K ≤ 2 * C_p * δ^(1 - 1/p) + ε`. -/
+theorem unconditional_critical_lp_asymptotic_shell_density_bound
+    (hdec_all : AllLevelTwistedFourierDecay)
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+    ∃ C_p : ℝ, 0 < C_p ∧ ∀ (f : ℕ → ℝ) (δ ε : ℝ), 0 < δ → 0 < ε →
+      (∀ᶠ N in Filter.atTop, logDensityAt (collatzExceptionalSet (monoNatEnvelope f)) N ≤ δ) →
+      ∀ᶠ K in Filter.atTop, dyadicShellDensity (collatzExceptionalSet f) K ≤
+        2 * C_p * δ ^ (1 - 1 / p) + ε := by
+  obtain ⟨K₀, _, C_p, hCp_pos, C_tail, hCtail_pos, _, hfull⟩ :=
+    unconditional_critical_lp_full_dyadic_shell_transfer_bound hdec_all p hp1 hp2
+  exact ⟨C_p, hCp_pos,
+    critical_lp_asymptotic_of_full_dyadic_shell p hp1 hp2 K₀ C_p C_tail hCp_pos hCtail_pos hfull⟩
 
 end
 end PostTaoBridge.SharpCriticalLpTransfer

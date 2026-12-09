@@ -200,24 +200,24 @@ private lemma stepPow_decomp_triangle (j₀ j₁ D₀ : ℕ) (θ : ℝ) (j : ℕ
     Assuming `AllLevelTwistedFourierDecay`, for every polynomial degree `p_deg : ℕ`
     there exists `C_step > 0` independent of `θ` and `j` such that
     `∑ w : ZMod (3^(j+1)), ‖syrTwistedDist (j+1) θ w - (1/3) τ(θ) syrTwistedDist j θ (proj w)‖ ≤ C_step / (j + 1)^p_deg`. -/
-theorem twisted_liftDiffC_l1_inv_pow_decay (hdec_all : AllLevelTwistedFourierDecay) (p_deg : ℕ) :
-    ∃ C_step : ℝ, 0 < C_step ∧ ∀ (θ : ℝ) (j : ℕ),
+theorem twisted_liftDiffC_l1_inv_pow_decay_of_explicit (p_deg : ℕ) (C_dec : ℝ) (hC_pos : 0 < C_dec)
+    (hdec : ∀ N m : ℕ, 1 ≤ N → N ≤ m → ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val → ∀ θ : ℝ,
+      ‖syracTwistedCharAt θ N m ξ‖ ≤ C_dec * (N : ℝ) ^ (-((4 * p_deg + 5 : ℕ) : ℝ)))
+    (C_exp1 C_exp2 : ℝ) (_hCe1_pos : 0 < C_exp1) (_hCe2_pos : 0 < C_exp2)
+    (hC1 : ∀ n : ℕ, ((n + 1 : ℕ) : ℝ) ^ p_deg * (78125 / 82944 : ℝ) ^ n ≤ C_exp1)
+    (hC2 : ∀ n : ℕ, ((n + 1 : ℕ) : ℝ) ^ p_deg * ((9 / 10 : ℝ) ^ 11 * (5 / 4 : ℝ) ^ 5) ^ n ≤ C_exp2) :
+    let A : ℕ := 4 * p_deg + 5
+    let C_hi : ℝ :=
+      (40 : ℝ) ^ A * (4 : ℝ) ^ (3 * (p_deg + 1)) * 16 * C_dec +
+        (2 + 2 * (8 : ℝ) ^ p_deg * C_exp1 + 2 * (5 / 4 : ℝ) ^ 4 * (10 : ℝ) ^ p_deg * C_exp2)
+    let C_step : ℝ := max (2 * (60 : ℝ) ^ p_deg) C_hi
+    ∀ (θ : ℝ) (j : ℕ),
       ∑ w : ZMod (3 ^ (j + 1)),
         ‖syrTwistedDist (j + 1) θ w -
           (1 / 3 : ℂ) * twistedStepChar θ *
             syrTwistedDist j θ (projMod3Pow (j + 1) j (Nat.le_succ j) w)‖ ≤
         C_step / (((j + 1 : ℕ) : ℝ) ^ p_deg) := by
-  let A : ℕ := 4 * p_deg + 5
-  obtain ⟨C_dec, hC_pos, hdec⟩ := hdec_all A
-  obtain ⟨C_exp1, hCe1_pos, hC1⟩ := exp_mul_poly_le_const (r := (78125 / 82944 : ℝ))
-    (by norm_num) (by norm_num) p_deg
-  obtain ⟨C_exp2, hCe2_pos, hC2⟩ := exp_mul_poly_le_const
-    (r := ((9 / 10 : ℝ) ^ 11 * (5 / 4 : ℝ) ^ 5)) (by norm_num) (by norm_num) p_deg
-  let C_hi : ℝ :=
-    (40 : ℝ) ^ A * (4 : ℝ) ^ (3 * (p_deg + 1)) * 16 * C_dec +
-      (2 + 2 * (8 : ℝ) ^ p_deg * C_exp1 + 2 * (5 / 4 : ℝ) ^ 4 * (10 : ℝ) ^ p_deg * C_exp2)
-  let C_step : ℝ := max (2 * (60 : ℝ) ^ p_deg) C_hi
-  refine ⟨C_step, by positivity, fun θ j => ?_⟩
+  intro A C_hi C_step θ j
   have := neZero_three_pow (j + 1)
   have := neZero_three_pow j
   simp_rw [← stepPow_liftDiffC_eq]
@@ -547,6 +547,26 @@ theorem twisted_liftDiffC_l1_inv_pow_decay (hdec_all : AllLevelTwistedFourierDec
       _ = C_hi / (((j + 1 : ℕ) : ℝ) ^ p_deg) := by dsimp [C_hi]; ring
       _ ≤ C_step / (((j + 1 : ℕ) : ℝ) ^ p_deg) :=
           div_le_div_of_nonneg_right (le_max_right _ _) (by positivity)
+
+/-- **Principal Declaration 5 (`twisted_liftDiffC_l1_inv_pow_decay`):**
+    Assuming `AllLevelTwistedFourierDecay`, for every polynomial degree `p_deg : ℕ`
+    there exists `C_step > 0` independent of `θ` and `j` such that
+    `∑ w : ZMod (3^(j+1)), ‖syrTwistedDist (j+1) θ w - (1/3) τ(θ) syrTwistedDist j θ (proj w)‖ ≤ C_step / (j + 1)^p_deg`. -/
+theorem twisted_liftDiffC_l1_inv_pow_decay (hdec_all : AllLevelTwistedFourierDecay) (p_deg : ℕ) :
+    ∃ C_step : ℝ, 0 < C_step ∧ ∀ (θ : ℝ) (j : ℕ),
+      ∑ w : ZMod (3 ^ (j + 1)),
+        ‖syrTwistedDist (j + 1) θ w -
+          (1 / 3 : ℂ) * twistedStepChar θ *
+            syrTwistedDist j θ (projMod3Pow (j + 1) j (Nat.le_succ j) w)‖ ≤
+        C_step / (((j + 1 : ℕ) : ℝ) ^ p_deg) := by
+  let A : ℕ := 4 * p_deg + 5
+  obtain ⟨C_dec, hC_pos, hdec⟩ := hdec_all A
+  obtain ⟨C_exp1, hCe1_pos, hC1⟩ := exp_mul_poly_le_const (r := (78125 / 82944 : ℝ))
+    (by norm_num) (by norm_num) p_deg
+  obtain ⟨C_exp2, hCe2_pos, hC2⟩ := exp_mul_poly_le_const
+    (r := ((9 / 10 : ℝ) ^ 11 * (5 / 4 : ℝ) ^ 5)) (by norm_num) (by norm_num) p_deg
+  exact ⟨_, by positivity, twisted_liftDiffC_l1_inv_pow_decay_of_explicit p_deg C_dec hC_pos hdec
+    C_exp1 C_exp2 hCe1_pos hCe2_pos hC1 hC2⟩
 
 end
 end PostTaoBridge.SuperOrliczStepDecay

@@ -430,17 +430,21 @@ private lemma twisted_base_l1_bound (j₀ : ℕ) (hj0 : 1 ≤ j₀) (θ : ℝ) :
     _ ≤ 4 * (j₀ : ℝ) * |θ| := by
         rw [(stationarySyracuseMeasure_prob j₀).2, mul_one]; linarith
 
-theorem twisted_diff_multiscale_l1_bound
-    (hdec_all : AllLevelTwistedFourierDecay) (A : ℕ) (hA2 : 2 ≤ A) :
-    ∃ C_A : ℝ, 0 < C_A ∧ ∀ (s : ℕ), 16 ≤ s → ∀ (θ : ℝ), |θ| ≤ Real.pi →
+theorem twisted_diff_multiscale_l1_of_step_bound
+    (A : ℕ) (hA2 : 2 ≤ A) (C_A : ℝ) (hCA_pos : 0 < C_A)
+    (hstep : ∀ (θ : ℝ) (j : ℕ),
+      ∑ w : ZMod (3 ^ (j + 1)),
+        ‖syrTwistedDist (j + 1) θ w -
+          (1 / 3 : ℂ) * twistedStepChar θ *
+            syrTwistedDist j θ (projMod3Pow (j + 1) j (Nat.le_succ j) w)‖ ≤
+        C_A / (((j + 1 : ℕ) : ℝ) ^ A)) :
+    ∀ (s : ℕ), 16 ≤ s → ∀ (θ : ℝ), |θ| ≤ Real.pi →
       let j₀ : ℕ := max 1 (Nat.sqrt (Nat.sqrt s))
       ∑ w : ZMod (3 ^ s),
         ‖syrTwistedDist s θ w - (twistedStepChar θ) ^ s * (stationarySyracuseMeasure s w : ℂ)‖ ≤
         4 * (j₀ : ℝ) * |θ| * Real.exp (-((2 * (s : ℝ) / (9 * Real.pi ^ 2)) * θ ^ 2)) +
           4 * C_A / ((j₀ : ℝ) ^ (A - 2)) := by
-  obtain ⟨C_A, hCA_pos, hstep⟩ := twisted_liftDiffC_l1_inv_pow_decay hdec_all A
-  refine ⟨C_A, hCA_pos, fun s hs θ hθ => ?_⟩
-  intro j₀
+  intro s hs θ hθ j₀
   have hj0_ge1 : 1 ≤ j₀ := le_max_left 1 _
   let L : ℕ → ℝ := fun k =>
     letI := neZero_three_pow k
@@ -622,6 +626,17 @@ theorem twisted_diff_multiscale_l1_bound
           mul_le_mul_of_nonneg_left hsum_ico (by positivity)
       _ = 4 * C_A / ((j₀ : ℝ) ^ (A - 2)) := by ring
   exact hmain.trans (add_le_add hterm1 hterm2)
+
+theorem twisted_diff_multiscale_l1_bound
+    (hdec_all : AllLevelTwistedFourierDecay) (A : ℕ) (hA2 : 2 ≤ A) :
+    ∃ C_A : ℝ, 0 < C_A ∧ ∀ (s : ℕ), 16 ≤ s → ∀ (θ : ℝ), |θ| ≤ Real.pi →
+      let j₀ : ℕ := max 1 (Nat.sqrt (Nat.sqrt s))
+      ∑ w : ZMod (3 ^ s),
+        ‖syrTwistedDist s θ w - (twistedStepChar θ) ^ s * (stationarySyracuseMeasure s w : ℂ)‖ ≤
+        4 * (j₀ : ℝ) * |θ| * Real.exp (-((2 * (s : ℝ) / (9 * Real.pi ^ 2)) * θ ^ 2)) +
+          4 * C_A / ((j₀ : ℝ) ^ (A - 2)) := by
+  obtain ⟨C_A, hCA_pos, hstep⟩ := twisted_liftDiffC_l1_inv_pow_decay hdec_all A
+  exact ⟨C_A, hCA_pos, twisted_diff_multiscale_l1_of_step_bound A hA2 C_A hCA_pos hstep⟩
 
 /-! ## 3. Slice Mean DFT Error & General Gaussian Frequency Sum -/
 

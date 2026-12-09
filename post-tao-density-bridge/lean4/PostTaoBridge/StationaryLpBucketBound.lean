@@ -205,15 +205,10 @@ private lemma stLp_geom_ico_le {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u < 1) (s : ℕ)
   rw [hind s]
   exact div_le_div_of_nonneg_right (mul_le_of_le_one_right hu0 (sub_le_self 1 (pow_nonneg hu0 s))) h1mu.le
 
-theorem exactPrefixGood_tail_le_phi_geom {q : ℝ} (hq1 : 1 < q) (hq2 : q < 2)
+lemma exactPrefixGood_tail_le_phi_sum {q : ℝ} (hq1 : 1 < q)
     (s d : ℕ) (hs : 1 ≤ s) (_hd : 1 ≤ d) :
     geomRealTupleExpect s (fun l => if ¬ ExactPrefixGood (d - 1) l then (1 : ℝ) else 0) ≤
-      (syracuseLpPhi q / (1 - syracuseLpPhi q)) * (2 : ℝ) ^ (-(q - 1) * ((d - 1 : ℕ) : ℝ)) := by
-  have hphi_lt1 : syracuseLpPhi q < 1 := (syracuse_ifs_lp_subcritical_phase_transition.2.2.1 q hq1 hq2).1
-  have hphi_pos : 0 < syracuseLpPhi q := by
-    unfold syracuseLpPhi
-    have h2q : (1 : ℝ) < (2 : ℝ) ^ q := Real.one_lt_rpow (by norm_num) (by linarith)
-    positivity
+      (∑ r ∈ Finset.Icc 1 s, (syracuseLpPhi q) ^ r) * (2 : ℝ) ^ (-(q - 1) * ((d - 1 : ℕ) : ℝ)) := by
   let t : ℝ := (2 : ℝ) ^ (-(q - 1))
   have ht_pos : 0 < t := Real.rpow_pos_of_pos (by norm_num) _
   obtain ⟨hsumm_t, hval_t⟩ := stLp_geomRealExpect_two_neg_rpow hq1
@@ -327,8 +322,18 @@ theorem exactPrefixGood_tail_le_phi_geom {q : ℝ} (hq1 : 1 < q) (hq2 : q < 2)
         hmono.trans (Finset.sum_le_sum hterm)
     _ = (∑ r ∈ Finset.Icc 1 s, (syracuseLpPhi q) ^ r) * (2 : ℝ) ^ (-(q - 1) * ((d - 1 : ℕ) : ℝ)) :=
         (Finset.sum_mul _ _ _).symm
-    _ ≤ (syracuseLpPhi q / (1 - syracuseLpPhi q)) * (2 : ℝ) ^ (-(q - 1) * ((d - 1 : ℕ) : ℝ)) :=
-        mul_le_mul_of_nonneg_right (stLp_geom_ico_le hphi_pos.le hphi_lt1 s) (Real.rpow_nonneg (by norm_num) _)
+
+theorem exactPrefixGood_tail_le_phi_geom {q : ℝ} (hq1 : 1 < q) (hq2 : q < 2)
+    (s d : ℕ) (hs : 1 ≤ s) (hd : 1 ≤ d) :
+    geomRealTupleExpect s (fun l => if ¬ ExactPrefixGood (d - 1) l then (1 : ℝ) else 0) ≤
+      (syracuseLpPhi q / (1 - syracuseLpPhi q)) * (2 : ℝ) ^ (-(q - 1) * ((d - 1 : ℕ) : ℝ)) := by
+  have hphi_lt1 : syracuseLpPhi q < 1 := (syracuse_ifs_lp_subcritical_phase_transition.2.2.1 q hq1 hq2).1
+  have hphi_pos : 0 < syracuseLpPhi q := by
+    unfold syracuseLpPhi
+    have h2q : (1 : ℝ) < (2 : ℝ) ^ q := Real.one_lt_rpow (by norm_num) (by linarith)
+    positivity
+  exact (exactPrefixGood_tail_le_phi_sum hq1 s d hs hd).trans (mul_le_mul_of_nonneg_right
+    (stLp_geom_ico_le hphi_pos.le hphi_lt1 s) (Real.rpow_nonneg (by norm_num) _))
 
 theorem geomRealTupleExpect_sum_gt_five_s_le (s : ℕ) :
     geomRealTupleExpect s (fun l => if 5 * s < l.sum then (1 : ℝ) else 0) ≤ (32 / 81 : ℝ) ^ s := by
@@ -364,7 +369,7 @@ theorem geomRealTupleExpect_sum_gt_five_s_le (s : ℕ) :
 
 /-! ## 3. Principal Declaration: Polynomial-in-`s` Stationary `L^{p₁}` Bound (`p₁ ∈ (1, 2)`) -/
 
-private lemma stLp_stationary_eq_geomReal (s : ℕ) (hs : 1 ≤ s) (w : ZMod (3 ^ s)) :
+lemma stLp_stationary_eq_geomReal (s : ℕ) (hs : 1 ≤ s) (w : ZMod (3 ^ s)) :
     stationarySyracuseMeasure s w =
       geomRealTupleExpect s (fun l => if syracIterOffset (halfMod3Pow s) l = w then (1 : ℝ) else 0) := by
   have htw := syrTwistedDist_zero_eq_stationarySyracuseMeasure s hs w
@@ -377,7 +382,7 @@ private lemma stLp_stationary_eq_geomReal (s : ℕ) (hs : 1 ≤ s) (w : ZMod (3 
     exact geomTupleExpect_ofReal s 1 (by norm_num) _ fun _ _ _ => by split_ifs <;> norm_num
   exact_mod_cast htw.symm.trans hrew
 
-private lemma stLp_bucket_density_le (s d S : ℕ) (w : ZMod (3 ^ s)) :
+lemma stLp_bucket_density_le (s d S : ℕ) (w : ZMod (3 ^ s)) :
     (3 : ℝ) ^ s * geomRealTupleExpect s (fun l =>
       if IsExactBucket d l ∧ l.sum = S ∧ syracIterOffset (halfMod3Pow s) l = w then (1 : ℝ) else 0) ≤
       ((s + 1 : ℕ) : ℝ) * (2 : ℝ) ^ d := by

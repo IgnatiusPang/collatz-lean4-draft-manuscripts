@@ -49,16 +49,15 @@ private lemma telescope_inv_sub_le (a d : ℕ) (ha : 2 ≤ a) :
       ring
   rw [hid d]; linarith [show 0 ≤ 1 / ((a + d - 1 : ℕ) : ℝ) by positivity]
 
-theorem dft_gaussian_rate_sum_le (μ : ℝ) (hμ : 0 < μ) :
-    ∃ C_g : ℝ, 0 < C_g ∧ ∀ s : ℕ, 1 ≤ s →
-      (1 / ((3 * s + 1 : ℕ) : ℝ)) *
-        ∑ r ∈ Finset.range (3 * s + 1),
-          Real.exp (-(μ * (s : ℝ) * (centeredDFTAngle (3 * s + 1) r) ^ 2)) ≤
-        C_g / Real.sqrt (s : ℝ) := by
+theorem dft_gaussian_rate_sum_explicit (μ : ℝ) (hμ : 0 < μ) (s : ℕ) (hs : 1 ≤ s) :
+    (1 / ((3 * s + 1 : ℕ) : ℝ)) *
+      ∑ r ∈ Finset.range (3 * s + 1),
+        Real.exp (-(μ * (s : ℝ) * (centeredDFTAngle (3 * s + 1) r) ^ 2)) ≤
+      ((4 / Real.sqrt (μ * Real.pi ^ 2 / 4) + 4) / 3) / Real.sqrt (s : ℝ) := by
   let α : ℝ := μ * Real.pi ^ 2 / 4
   have hα : 0 < α := by positivity
   let C_g : ℝ := (4 / Real.sqrt α + 4) / 3
-  refine ⟨C_g, by positivity, fun s hs => ?_⟩
+  change _ ≤ C_g / Real.sqrt (s : ℝ)
   let M : ℕ := 3 * s + 1
   have hs_pos : (0 : ℝ) < (s : ℝ) := Nat.cast_pos.mpr hs
   have hM_pos : (0 : ℝ) < (M : ℝ) := by dsimp [M]; positivity
@@ -220,6 +219,15 @@ theorem dft_gaussian_rate_sum_le (μ : ℝ) (hμ : 0 < μ) :
           rw [hsq]; ring]
         field_simp [hsq_pos.ne', (Real.sqrt_pos.mpr hα).ne']; ring
 
+theorem dft_gaussian_rate_sum_le (μ : ℝ) (hμ : 0 < μ) :
+    ∃ C_g : ℝ, 0 < C_g ∧ ∀ s : ℕ, 1 ≤ s →
+      (1 / ((3 * s + 1 : ℕ) : ℝ)) *
+        ∑ r ∈ Finset.range (3 * s + 1),
+          Real.exp (-(μ * (s : ℝ) * (centeredDFTAngle (3 * s + 1) r) ^ 2)) ≤
+        C_g / Real.sqrt (s : ℝ) :=
+  ⟨(4 / Real.sqrt (μ * Real.pi ^ 2 / 4) + 4) / 3, by positivity,
+    fun s hs => dft_gaussian_rate_sum_explicit μ hμ s hs⟩
+
 private lemma rpow_add_le_of_le_one {a b γ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hγ0 : 0 < γ) (hγ1 : γ ≤ 1) : (a + b) ^ γ ≤ a ^ γ + b ^ γ := by
   by_cases ha0 : a = 0
@@ -243,9 +251,10 @@ private lemma rpow_add_le_of_le_one {a b γ : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
         rw [add_div]; exact hsum
       exact ((le_div_iff₀ (Real.rpow_pos_of_pos hab_pos γ)).mp hsub).trans_eq' (one_mul _)
 
-private lemma exp_neg_decay_rpow_le (η : ℝ) (hη0 : 0 < η) (hη14 : η < 1 / 4) :
-    ∃ C_exp : ℝ, 0 < C_exp ∧ ∀ s : ℕ, 16 ≤ s →
-      (6 * (18 / 19 : ℝ) ^ (s / 4)) ^ (4 * η) ≤ C_exp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
+lemma exp_neg_decay_rpow_explicit (η : ℝ) (hη0 : 0 < η) (hη14 : η < 1 / 4) (s : ℕ) (hs : 16 ≤ s) :
+    (6 * (18 / 19 : ℝ) ^ (s / 4)) ^ (4 * η) ≤
+      (6 ^ (4 * η) * (5 * ((Nat.ceil (1 / (4 * η)) + 1 : ℕ) : ℝ) / Real.log (19 / 18))) *
+        (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
   let α : ℝ := Real.log (19 / 18)
   have hα : 0 < α := Real.log_pos (by norm_num)
   let n : ℕ := Nat.ceil (1 / (4 * η)) + 1
@@ -254,7 +263,7 @@ private lemma exp_neg_decay_rpow_le (η : ℝ) (hη0 : 0 < η) (hη14 : η < 1 /
     have hce : 1 / (4 * η) ≤ (n : ℝ) := (Nat.le_ceil _).trans (by exact_mod_cast Nat.le_succ _)
     exact (div_le_iff₀ (by positivity)).mp hce
   let C_exp : ℝ := 6 ^ (4 * η) * (5 * (n : ℝ) / α)
-  refine ⟨C_exp, by positivity, fun s hs => ?_⟩
+  change _ ≤ C_exp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η)
   have hs_pos : (0 : ℝ) < (s : ℝ) := by exact_mod_cast (by omega : 0 < s)
   have hs_ge1 : (1 : ℝ) ≤ (s : ℝ) := by exact_mod_cast (by omega : 1 ≤ s)
   let u : ℝ := (s : ℝ) * (α / 5)
@@ -304,6 +313,13 @@ private lemma exp_neg_decay_rpow_le (η : ℝ) (hη0 : 0 < η) (hη14 : η < 1 /
         rw [← hu_eq]; exact mul_le_mul_of_nonneg_left hpow_le (by positivity)
     _ = C_exp * (s : ℝ) ^ (-1 : ℝ) := by dsimp [C_exp]; ring
     _ ≤ C_exp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := mul_le_mul_of_nonneg_left hs_mono (by positivity)
+
+lemma exp_neg_decay_rpow_le (η : ℝ) (hη0 : 0 < η) (hη14 : η < 1 / 4) :
+    ∃ C_exp : ℝ, 0 < C_exp ∧ ∀ s : ℕ, 16 ≤ s →
+      (6 * (18 / 19 : ℝ) ^ (s / 4)) ^ (4 * η) ≤ C_exp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) :=
+  ⟨6 ^ (4 * η) * (5 * ((Nat.ceil (1 / (4 * η)) + 1 : ℕ) : ℝ) / Real.log (19 / 18)),
+    mul_pos (by positivity) (div_pos (by positivity) (Real.log_pos (by norm_num))),
+    fun s hs => exp_neg_decay_rpow_explicit η hη0 hη14 s hs⟩
 
 private lemma gauss_factor_rpow_le (c₀ γ : ℝ) (hc0 : 0 < c₀) (hγ0 : 0 < γ)
     (s : ℕ) (hs : 16 ≤ s) (θ : ℝ) :
@@ -394,14 +410,14 @@ private lemma gauss_factor_rpow_le (c₀ γ : ℝ) (hc0 : 0 < c₀) (hγ0 : 0 < 
           Real.exp (-(γ * c₀ / 2 * (s : ℝ) * θ ^ 2)) := by
         rw [← Real.rpow_mul hs_pos.le, show -(1 / 4 : ℝ) * γ = -(γ / 4) by ring]
 
-private lemma step_factor_rpow_le (C_A η : ℝ) (hCA : 0 < C_A) (hη0 : 0 < η) (hη14 : η < 1 / 4) :
+lemma step_factor_rpow_explicit (C_A η : ℝ) (hCA : 0 < C_A) (hη0 : 0 < η) (hη14 : η < 1 / 4)
+    (s : ℕ) (hs : 16 ≤ s) :
     let A : ℕ := Nat.ceil (1 / η) + 2
-    ∃ C_stp : ℝ, 0 < C_stp ∧ ∀ s : ℕ, 16 ≤ s →
-      (4 * C_A / ((max 1 (Nat.sqrt (Nat.sqrt s)) : ℕ) : ℝ) ^ (A - 2)) ^ (4 * η) ≤
-        C_stp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
+    (4 * C_A / ((max 1 (Nat.sqrt (Nat.sqrt s)) : ℕ) : ℝ) ^ (A - 2)) ^ (4 * η) ≤
+      ((4 * C_A * (2 : ℝ) ^ (A - 2)) ^ (4 * η)) * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
   intro A
   let C_stp : ℝ := (4 * C_A * (2 : ℝ) ^ (A - 2)) ^ (4 * η)
-  refine ⟨C_stp, by positivity, fun s hs => ?_⟩
+  change _ ≤ C_stp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η)
   let j₀ : ℕ := max 1 (Nat.sqrt (Nat.sqrt s))
   have hs_pos : (0 : ℝ) < (s : ℝ) := by exact_mod_cast (by omega : 0 < s)
   have hs_ge1 : (1 : ℝ) ≤ (s : ℝ) := by exact_mod_cast (by omega : 1 ≤ s)
@@ -461,6 +477,14 @@ private lemma step_factor_rpow_le (C_A η : ℝ) (hCA : 0 < C_A) (hη0 : 0 < η)
           show -(((A - 2 : ℕ) : ℝ) / 4) * (4 * η) = -(((A - 2 : ℕ) : ℝ) * η) by ring]
     _ ≤ C_stp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := mul_le_mul_of_nonneg_left hs_mono (by positivity)
 
+lemma step_factor_rpow_le (C_A η : ℝ) (hCA : 0 < C_A) (hη0 : 0 < η) (hη14 : η < 1 / 4) :
+    let A : ℕ := Nat.ceil (1 / η) + 2
+    ∃ C_stp : ℝ, 0 < C_stp ∧ ∀ s : ℕ, 16 ≤ s →
+      (4 * C_A / ((max 1 (Nat.sqrt (Nat.sqrt s)) : ℕ) : ℝ) ^ (A - 2)) ^ (4 * η) ≤
+        C_stp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) :=
+  ⟨(4 * C_A * (2 : ℝ) ^ ((Nat.ceil (1 / η) + 2) - 2)) ^ (4 * η), by positivity,
+    fun s hs => step_factor_rpow_explicit C_A η hCA hη0 hη14 s hs⟩
+
 /-! ## 2. Principal Declaration: `O(s^(-1/2 - η))` Envelope Decay on `p ∈ (1, 2)` -/
 
 /-- **Principal Declaration 1 (`twisted_slice_diff_lp_envelope_decay`):**
@@ -469,39 +493,57 @@ private lemma step_factor_rpow_le (C_A η : ℝ) (hCA : 0 < C_A) (hη0 : 0 < η)
     `3^s * syrSliceDiffEnvelope s w` satisfies
     `((1 / 3^s) ∑_{w : ZMod (3^s)} (3^s * syrSliceDiffEnvelope s w)^p)^(1/p) ≤ C_env * s^(-1/2 - η)`
     uniformly across all levels `s ≥ 16`. -/
-theorem twisted_slice_diff_lp_envelope_decay
-    (hdec_all : AllLevelTwistedFourierDecay)
-    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+theorem twisted_slice_diff_lp_envelope_of_bounds
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2)
+    (C_stat : ℝ) (hCs_pos : 0 < C_stat)
+    (h_stat : ∀ s : ℕ, 1 ≤ s →
+      (1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s),
+        ((3 : ℝ) ^ s * stationarySyracuseMeasure s w) ^ ((p + 2) / 2) ≤ C_stat)
+    (C_A : ℝ) (hCA_pos : 0 < C_A)
+    (h_l1_diff : let η : ℝ := (2 - p) / (4 * p ^ 2); let A : ℕ := Nat.ceil (1 / η) + 2;
+      ∀ s : ℕ, 16 ≤ s → ∀ θ : ℝ, |θ| ≤ Real.pi →
+        let j₀ : ℕ := max 1 (Nat.sqrt (Nat.sqrt s))
+        ∑ w : ZMod (3 ^ s),
+          ‖syrTwistedDist s θ w - (twistedStepChar θ) ^ s * (stationarySyracuseMeasure s w : ℂ)‖ ≤
+          4 * (j₀ : ℝ) * |θ| * Real.exp (-(2 * (s : ℝ) / (9 * Real.pi ^ 2) * θ ^ 2)) +
+            4 * C_A / ((j₀ : ℝ) ^ (A - 2)))
+    (C_g : ℝ) (hCg_pos : 0 < C_g)
+    (h_gauss_sum : let η : ℝ := (2 - p) / (4 * p ^ 2); let c₀ : ℝ := 2 / (9 * Real.pi ^ 2);
+      ∀ s : ℕ, 1 ≤ s →
+        (1 / ((3 * s + 1 : ℕ) : ℝ)) * ∑ r ∈ Finset.range (3 * s + 1),
+          Real.exp (-(2 * η * c₀ * (s : ℝ) * (centeredDFTAngle (3 * s + 1) r) ^ 2)) ≤
+            C_g / Real.sqrt (s : ℝ))
+    (C_exp : ℝ) (hCe_pos : 0 < C_exp)
+    (h_exp : let η : ℝ := (2 - p) / (4 * p ^ 2); ∀ s : ℕ, 16 ≤ s →
+      (6 * (18 / 19 : ℝ) ^ (s / 4)) ^ (4 * η) ≤ C_exp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η))
+    (C_stp : ℝ) (hCstp_pos : 0 < C_stp)
+    (h_stp : let η : ℝ := (2 - p) / (4 * p ^ 2); let A : ℕ := Nat.ceil (1 / η) + 2;
+      ∀ s : ℕ, 16 ≤ s →
+        (4 * C_A / ((max 1 (Nat.sqrt (Nat.sqrt s)) : ℕ) : ℝ) ^ (A - 2)) ^ (4 * η) ≤
+          C_stp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η)) :
     let η : ℝ := (2 - p) / (4 * p ^ 2)
-    ∃ C_env : ℝ, 0 < C_env ∧ ∀ s : ℕ, 16 ≤ s →
+    let q₂ : ℝ := (p + 2) / 2
+    let M_p : ℝ := 2 * C_stat ^ (1 / q₂)
+    let β : ℝ := q₂ * (p - 1) / (p * (q₂ - 1))
+    let c₀ : ℝ := 2 / (9 * Real.pi ^ 2)
+    let C_env : ℝ := M_p ^ β * (C_exp + (2 / Real.sqrt (c₀ / 2)) ^ (4 * η) * C_g + C_stp)
+    ∀ s : ℕ, 16 ≤ s →
       ((1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s),
         ((3 : ℝ) ^ s * syrSliceDiffEnvelope s w) ^ p) ^ (1 / p) ≤
         C_env * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
-  intro η
+  intro η q₂ M_p β c₀ C_env s hs
   have hη0 : 0 < η := div_pos (by linarith) (by positivity)
   have hη14 : η < 1 / 4 := by
     dsimp [η]; rw [div_lt_iff₀ (by positivity)]
     have hp2_gt1 : 1 < p ^ 2 := by nlinarith
     nlinarith
   have h4η1 : 4 * η < 1 := by linarith
-  let q₂ : ℝ := (p + 2) / 2
   have hq2_gt_p : p < q₂ := by dsimp [q₂]; linarith
   have hq2_gt1 : 1 < q₂ := lt_trans hp1 hq2_gt_p
   have hq2_lt2 : q₂ < 2 := by dsimp [q₂]; linarith
-  obtain ⟨C_stat, hCs_pos, h_stat⟩ :=
-    stationary_lp_uniform_bound_of_twisted_fourier hdec_all q₂ hq2_gt1 hq2_lt2
-  let M_p : ℝ := 2 * C_stat ^ (1 / q₂)
   have hMp_pos : 0 < M_p := by positivity
   let A : ℕ := Nat.ceil (1 / η) + 2
-  obtain ⟨C_A, hCA_pos, h_l1_diff⟩ := twisted_diff_multiscale_l1_bound hdec_all A (by omega)
-  let c₀ : ℝ := 2 / (9 * Real.pi ^ 2)
   have hc0_pos : 0 < c₀ := by positivity
-  obtain ⟨C_g, hCg_pos, h_gauss_sum⟩ := dft_gaussian_rate_sum_le (2 * η * c₀) (by positivity)
-  obtain ⟨C_exp, hCe_pos, h_exp⟩ := exp_neg_decay_rpow_le η hη0 hη14
-  obtain ⟨C_stp, hCstp_pos, h_stp⟩ := step_factor_rpow_le C_A η hCA_pos hη0 hη14
-  let β : ℝ := q₂ * (p - 1) / (p * (q₂ - 1))
-  let C_env : ℝ := M_p ^ β * (C_exp + (2 / Real.sqrt (c₀ / 2)) ^ (4 * η) * C_g + C_stp)
-  refine ⟨C_env, by positivity, fun s hs => ?_⟩
   have := neZero_three_pow s
   have hs1 : 1 ≤ s := by omega
   have hs_pos : (0 : ℝ) < (s : ℝ) := Nat.cast_pos.mpr hs1
@@ -595,8 +637,7 @@ theorem twisted_slice_diff_lp_envelope_decay
                   stationarySyracuseMeasure s w) := by
             simp_rw [Finset.sum_add_distrib]
         _ ≤ T_tail + T_gauss + T_step := by
-            dsimp only [T_tail, T_gauss, T_step, c₀, M, F, law, θ] at *
-            dsimp only [j₀] at h1 h2 h3_sum ⊢
+            dsimp only [T_tail, T_gauss, T_step, c₀, M, F, law, θ, A, η, j₀] at *
             have h2_eq : 2 * (s : ℝ) / (9 * Real.pi ^ 2) * (centeredDFTAngle (3 * s + 1) r) ^ 2 =
                 2 / (9 * Real.pi ^ 2) * (s : ℝ) * (centeredDFTAngle (3 * s + 1) r) ^ 2 := by ring
             rw [h2_eq] at h2
@@ -715,6 +756,40 @@ theorem twisted_slice_diff_lp_envelope_decay
           C_stp * (s : ℝ) ^ (-(1 / 2 : ℝ) - η)) := by gcongr
     _ = C_env * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
         rw [hs_half_eq]; dsimp [C_env]; ring
+
+/-- **Principal Declaration 1 (`twisted_slice_diff_lp_envelope_decay`):**
+    Under `AllLevelTwistedFourierDecay` alone (zero new hypotheses), for every `p ∈ (1, 2)`,
+    writing `η = (2 - p) / (4 * p^2) > 0`, the rescaled DFT difference envelope
+    `3^s * syrSliceDiffEnvelope s w` satisfies
+    `((1 / 3^s) ∑_{w : ZMod (3^s)} (3^s * syrSliceDiffEnvelope s w)^p)^(1/p) ≤ C_env * s^(-1/2 - η)`
+    uniformly across all levels `s ≥ 16`. -/
+theorem twisted_slice_diff_lp_envelope_decay
+    (hdec_all : AllLevelTwistedFourierDecay)
+    (p : ℝ) (hp1 : 1 < p) (hp2 : p < 2) :
+    let η : ℝ := (2 - p) / (4 * p ^ 2)
+    ∃ C_env : ℝ, 0 < C_env ∧ ∀ s : ℕ, 16 ≤ s →
+      ((1 / (3 : ℝ) ^ s) * ∑ w : ZMod (3 ^ s),
+        ((3 : ℝ) ^ s * syrSliceDiffEnvelope s w) ^ p) ^ (1 / p) ≤
+        C_env * (s : ℝ) ^ (-(1 / 2 : ℝ) - η) := by
+  intro η
+  have hη0 : 0 < η := div_pos (by linarith) (by positivity)
+  have hη14 : η < 1 / 4 := by
+    dsimp [η]; rw [div_lt_iff₀ (by positivity)]
+    have hp2_gt1 : 1 < p ^ 2 := by nlinarith
+    nlinarith
+  let q₂ : ℝ := (p + 2) / 2
+  have hq2_gt1 : 1 < q₂ := by dsimp [q₂]; linarith
+  have hq2_lt2 : q₂ < 2 := by dsimp [q₂]; linarith
+  obtain ⟨C_stat, hCs_pos, h_stat⟩ :=
+    stationary_lp_uniform_bound_of_twisted_fourier hdec_all q₂ hq2_gt1 hq2_lt2
+  let A : ℕ := Nat.ceil (1 / η) + 2
+  obtain ⟨C_A, hCA_pos, h_l1_diff⟩ := twisted_diff_multiscale_l1_bound hdec_all A (by omega)
+  let c₀ : ℝ := 2 / (9 * Real.pi ^ 2)
+  obtain ⟨C_g, hCg_pos, h_gauss_sum⟩ := dft_gaussian_rate_sum_le (2 * η * c₀) (by positivity)
+  obtain ⟨C_exp, hCe_pos, h_exp⟩ := exp_neg_decay_rpow_le η hη0 hη14
+  obtain ⟨C_stp, hCstp_pos, h_stp⟩ := step_factor_rpow_le C_A η hCA_pos hη0 hη14
+  exact ⟨_, by positivity, twisted_slice_diff_lp_envelope_of_bounds p hp1 hp2 C_stat hCs_pos h_stat
+    C_A hCA_pos h_l1_diff C_g hCg_pos h_gauss_sum C_exp hCe_pos h_exp C_stp hCstp_pos h_stp⟩
 
 end
 end PostTaoBridge.TwistedDifferenceLpEnvelope

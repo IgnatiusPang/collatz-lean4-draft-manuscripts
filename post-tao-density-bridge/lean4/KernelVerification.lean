@@ -63,11 +63,14 @@ import PostTaoBridge.TwistedMultiscaleDiffL1
 import PostTaoBridge.TwistedDifferenceLpEnvelope
 import PostTaoBridge.NegBinGaussianWindow
 import PostTaoBridge.SharpCriticalLpTransfer
+import PostTaoBridge.StationaryL2PolyBound
+import PostTaoBridge.DoubleExpStationaryLp
+import PostTaoBridge.CriticalL2SubpolyEndpoint
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 210
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 213
 principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
 linear-form interfaces.
 -/
@@ -676,3 +679,11 @@ linear-form interfaces.
 #print axioms PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_full_dyadic_shell_transfer_bound
 #check @PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_asymptotic_shell_density_bound
 #print axioms PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_asymptotic_shell_density_bound
+
+-- Track A Phase A5: Critical p = 2 Polynomial Stationary L² & Sub-Polynomial Endpoint (3 Decls)
+#check @PostTaoBridge.StationaryL2PolyBound.stationary_l2_poly_bound
+#print axioms PostTaoBridge.StationaryL2PolyBound.stationary_l2_poly_bound
+#check @PostTaoBridge.DoubleExpStationaryLp.stationary_lp_uniform_double_exp
+#print axioms PostTaoBridge.DoubleExpStationaryLp.stationary_lp_uniform_double_exp
+#check @PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound
+#print axioms PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound

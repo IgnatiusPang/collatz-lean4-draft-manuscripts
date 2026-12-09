@@ -3485,3 +3485,46 @@ PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_asymptotic_shell
 'PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_asymptotic_shell_density_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.StationaryL2PolyBound.stationary_l2_poly_bound : ∃ C_2,
+  0 < C_2 ∧
+    ∀ (s : ℕ),
+      1 ≤ s →
+        1 / 3 ^ s * ∑ w, (3 ^ s * PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure s w) ^ 2 ≤
+          C_2 * ↑(s + 1) ^ 5
+'PostTaoBridge.StationaryL2PolyBound.stationary_l2_poly_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.DoubleExpStationaryLp.stationary_lp_uniform_double_exp : PostTaoBridge.DoubleExpStationaryLp.DoubleExpTwistedFourierDecay →
+  ∃ c₂,
+    0 < c₂ ∧
+      ∀ (q₁ : ℝ),
+        3 / 2 ≤ q₁ →
+          q₁ < 2 →
+            ∀ (s : ℕ),
+              1 ≤ s →
+                1 / 3 ^ s * ∑ w, (3 ^ s * PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure s w) ^ q₁ ≤
+                  Real.exp (Real.exp (c₂ / (2 - q₁)))
+'PostTaoBridge.DoubleExpStationaryLp.stationary_lp_uniform_double_exp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound : PostTaoBridge.DoubleExpStationaryLp.DoubleExpTwistedFourierDecay →
+  ∃ C_0 C_1,
+    0 < C_0 ∧
+      0 < C_1 ∧
+        ∀ (f : ℕ → ℝ) (δ ε : ℝ),
+          0 < δ →
+            δ ≤ 1 →
+              0 < ε →
+                (∀ᶠ (N : ℕ) in Filter.atTop,
+                    PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                        (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet
+                          (PostTaoBridge.OrliczGreenTauberianBridge.monoNatEnvelope f))
+                        N ≤
+                      δ) →
+                  ∀ᶠ (K : ℕ) in Filter.atTop,
+                    PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                        (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) K ≤
+                      C_0 * δ ^ (1 / 2) * Real.exp (C_1 * Real.log (2 + δ⁻¹) / Real.log (2 + Real.log (2 + δ⁻¹))) + ε
+'PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

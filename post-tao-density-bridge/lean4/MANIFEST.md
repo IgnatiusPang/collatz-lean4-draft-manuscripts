@@ -3,7 +3,7 @@
 - **Toolchain:** `leanprover/lean4:v4.36.0` ([`lean-toolchain`](lean-toolchain))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends strictly on `[propext, Classical.choice, Quot.sound]`.
 
-## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (70 Files)
+## 1. Primary Post-Tao Natural-Density, Carry-Asymmetry & Conditional Tier-3 Modules (73 Files)
 
 | Module Path | Mathematical Scope | Principal Machine-Checked Declarations |
 | :--- | :--- | :--- |
@@ -77,15 +77,19 @@
 | [`PostTaoBridge/TwistedDifferenceLpEnvelope.lean`](PostTaoBridge/TwistedDifferenceLpEnvelope.lean) | Track A Phase A4 (Part 1B, Sharp Critical `L^p` Envelope Decay `p ∈ (1, 2)`): combines multiscale `ℓ¹` difference decay with Gaussian DFT summation `dft_gaussian_rate_sum_le` to prove `((1/3^s) ∑ (3^s syrSliceDiffEnvelope s w)^p)^(1/p) ≤ C * s^(-1/2 - η)` for `η = (2 - p)/(4 p²)` across the full subcritical range `p ∈ (1, 2)` | `dft_gaussian_rate_sum_le`, `twisted_slice_diff_lp_envelope_decay` |
 | [`PostTaoBridge/NegBinGaussianWindow.lean`](PostTaoBridge/NegBinGaussianWindow.lean) | Track A Phase A4 (Part 2, Narrow Gaussian Negative-Binomial Window): defines `narrowDriftRadius` and `narrowDriftSlice` (`|a - 2s| ≤ √(η s log s)`) and proves uniform NegBin lower bound `(1/30) s^(-1/2 - (3/4) η) ≤ Q_s(a)` inside the window plus polynomial tail decay `O(s^(-η/32))` outside | `narrowDriftRadius`, `narrowDriftSlice`, `negBin_narrow_window_lower_and_tail_bounds` |
 | [`PostTaoBridge/SharpCriticalLpTransfer.lean`](PostTaoBridge/SharpCriticalLpTransfer.lean) | Track A Phase A4 (Part 3, Sharp Critical `O(δ^(1 - 1/p))` Natural-Density Transfer, `p ∈ (1, 2)`): splits `syrGreenRN` into `G_core` (`L^p` uniformly bounded on `narrowDriftSlice`) and `G_tail` (`L^1` `O(K^(-η/32))`) to deduce unconditional finite-shell and asymptotic `∀ᶠ K` transfer `2 C_p δ^(1 - 1/p) + ε` for every `p ∈ (1, 2)` from `AllLevelTwistedFourierDecay` alone | `unconditional_critical_lp_full_dyadic_shell_transfer_bound`, `unconditional_critical_lp_asymptotic_shell_density_bound` |
+| [`PostTaoBridge/StationaryL2PolyBound.lean`](PostTaoBridge/StationaryL2PolyBound.lean) | Track A Phase A5 (Part 1, Critical `p = 2` Polynomial Stationary `L²` Bound): establishes the critical `p = 2` endpoint `22 (s + 1)^5` uniform in `s` via `ExactPrefixGood` fibre caps (`S ≤ 5s`) and geometric MGF tail control (`S > 5s`) | `stationary_l2_poly_bound` |
+| [`PostTaoBridge/DoubleExpStationaryLp.lean`](PostTaoBridge/DoubleExpStationaryLp.lean) | Track A Phase A5 (Part 2, Double-Exponential `L^{q₁}` Tracking): introduces `DoubleExpTwistedFourierDecay`, upgrades `O(j^(-p_deg))` step-difference decay to `exp(exp(c₁ p_deg))` explicit tracking, and yields uniform `L^{q₁}` stationary bounds `≤ exp(exp(c₂ / (2 - q₁)))` as `q₁ ↑ 2` | `DoubleExpTwistedFourierDecay`, `doubleExpTwistedFourierDecay_implies_allLevel`, `twisted_liftDiffC_l1_double_exp_decay`, `stationary_lp_uniform_double_exp` |
+| [`PostTaoBridge/CriticalL2SubpolyEndpoint.lean`](PostTaoBridge/CriticalL2SubpolyEndpoint.lean) | Track A Phase A5 (Part 3, Critical `p = 2` Sub-Polynomial Endpoint): carries `DoubleExpTwistedFourierDecay` constants through the narrow Gaussian NegBin window and optimises `p = 2 - ε_p` with `ε_p ∼ (log log(δ⁻¹))⁻¹` to deduce unconditional sub-polynomial `δ^(1/2) exp(C₁ log(δ⁻¹) / log log(δ⁻¹))` dyadic-shell decay | `twisted_slice_diff_lp_envelope_double_exp`, `double_exp_critical_lp_asymptotic_explicit`, `critical_l2_subpoly_asymptotic_shell_density_bound` |
 
 ## 2. Effective Two-Logarithm Padé & Beukers–Rhin Supporting Stack (`CollatzAnalytic/`, 11 Files)
 
 - [`CollatzAnalytic/TwoLogPadeBeukersSharp.lean`](CollatzAnalytic/TwoLogPadeBeukersSharp.lean) (Beukers–Rhin 2D rational kernel identity & saddle bound, Gear-3 `L = 27720` sharpening `κ = 14 → 13`, and parametric cycle minimum cap: `beukers_rhin_2d_rational_kernel_identity`, `beukers_rhin_2d_kernel_saddle_upper_bound`, `linear_form_two_log_kappa13_unconditional`, `collatz_cycle_kappa13_and_parametric_min_cap`), [`CollatzAnalytic/TwoLogMeasureSharp.lean`](CollatzAnalytic/TwoLogMeasureSharp.lean) (`linear_form_kappa14_tight_small`), [`CollatzAnalytic/LinearFormBridge.lean`](CollatzAnalytic/LinearFormBridge.lean) (`pow_sub_ge_linear_form`), [`CollatzAnalytic/TwoLogMeasure.lean`](CollatzAnalytic/TwoLogMeasure.lean), [`CollatzAnalytic/TwoLogIntegral.lean`](CollatzAnalytic/TwoLogIntegral.lean), [`CollatzAnalytic/TwoLogBounds.lean`](CollatzAnalytic/TwoLogBounds.lean), [`CollatzAnalytic/PadeCriterion.lean`](CollatzAnalytic/PadeCriterion.lean), [`CollatzAnalytic/RhinBridge.lean`](CollatzAnalytic/RhinBridge.lean), [`CollatzAnalytic/LcmBoundChebyshev.lean`](CollatzAnalytic/LcmBoundChebyshev.lean), [`CollatzAnalytic/LcmBound.lean`](CollatzAnalytic/LcmBound.lean), [`CollatzAnalytic/LcmBase291Cert.lean`](CollatzAnalytic/LcmBase291Cert.lean).
 
-## 3. Verification (`210/210` Audited Declarations across `82` Files)
+## 3. Verification (`213/213` Audited Declarations across `85` Files)
 
 ```bash
 python3 ../simulations/verify_lean4_kernel.py --rebuild
+python3 ../simulations/verify_track_a5_critical_l2_endpoint.py
 python3 ../simulations/verify_track_a4_sharp_critical_lp.py
 python3 ../simulations/verify_quantitative_orlicz_rate.py
 python3 ../simulations/verify_campaign16_twisted_tao_closure.py

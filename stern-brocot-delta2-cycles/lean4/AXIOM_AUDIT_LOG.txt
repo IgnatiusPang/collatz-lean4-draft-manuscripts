@@ -5031,3 +5031,187 @@ CollatzAnalytic.Tier3CNoSkippingValleyLadder.bit_exhaustion_carry_quotient_two_a
 'CollatzAnalytic.Tier3CNoSkippingValleyLadder.bit_exhaustion_carry_quotient_two_adic_identity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.SharpEntropyCarryAndTilt.adjacent_pair_flip_wordC_and_two_adic_lift_step : ∀ (K M p : ℕ) (w : ℕ → Bool),
+  p + 1 < K →
+    w p = true →
+      w (p + 1) = false →
+        ∀ (u₁ u₂ : ℕ),
+          2 ^ (K + M) ∣
+              3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal K w * u₁ + CollatzAnalytic.TwoSwapCutRotation.wordC K w →
+            2 ^ (K + M) ∣
+                3 ^
+                      CollatzAnalytic.TwoSwapCutRotation.onesTotal K
+                        (CollatzAnalytic.SharpEntropyCarryAndTilt.flipAdjPair p w) *
+                    u₂ +
+                  CollatzAnalytic.TwoSwapCutRotation.wordC K
+                    (CollatzAnalytic.SharpEntropyCarryAndTilt.flipAdjPair p w) →
+              CollatzAnalytic.TwoSwapCutRotation.onesTotal K
+                    (CollatzAnalytic.SharpEntropyCarryAndTilt.flipAdjPair p w) =
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal K w ∧
+                CollatzAnalytic.TwoSwapCutRotation.onesAfter K
+                      (CollatzAnalytic.SharpEntropyCarryAndTilt.flipAdjPair p w) (p + 1) =
+                    CollatzAnalytic.TwoSwapCutRotation.onesAfter K w (p + 1) ∧
+                  CollatzAnalytic.TwoSwapCutRotation.wordC K
+                        (CollatzAnalytic.SharpEntropyCarryAndTilt.flipAdjPair p w) =
+                      CollatzAnalytic.TwoSwapCutRotation.wordC K w +
+                        3 ^ CollatzAnalytic.TwoSwapCutRotation.onesAfter K w (p + 1) * 2 ^ p ∧
+                    3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal K w * (↑u₂ - ↑u₁) =
+                      -↑(3 ^ CollatzAnalytic.TwoSwapCutRotation.onesAfter K w (p + 1) * 2 ^ p)
+'CollatzAnalytic.SharpEntropyCarryAndTilt.adjacent_pair_flip_wordC_and_two_adic_lift_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SharpEntropyCarryAndTilt.tilted_geom_zero_drift_and_pair_sum_uniformity : (0 <
+      CollatzAnalytic.SharpEntropyCarryAndTilt.cramerZeroDriftTilt ∧
+    CollatzAnalytic.SharpEntropyCarryAndTilt.cramerZeroDriftTilt < 1) ∧
+  ∑' (k : ℕ),
+        (↑k + 1) *
+          ((1 - CollatzAnalytic.SharpEntropyCarryAndTilt.cramerZeroDriftTilt) *
+            CollatzAnalytic.SharpEntropyCarryAndTilt.cramerZeroDriftTilt ^ k) =
+      Real.log 3 / Real.log 2 ∧
+    ∀ (q : ℝ) (c k₁ : ℕ),
+      0 < q →
+        q < 1 →
+          2 ≤ c →
+            1 ≤ k₁ →
+              k₁ < c →
+                (1 - q) * q ^ (k₁ - 1) * ((1 - q) * q ^ (c - k₁ - 1)) /
+                    ∑ j ∈ Finset.Ico 1 c, (1 - q) * q ^ (j - 1) * ((1 - q) * q ^ (c - j - 1)) =
+                  1 / ↑(c - 1)
+'CollatzAnalytic.SharpEntropyCarryAndTilt.tilted_geom_zero_drift_and_pair_sum_uniformity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SharpEntropyValleyAndCarryModes.full_shell_strict_valley_forces_two_pow_lt_three_pow : ∃ K₀,
+  3 ≤ K₀ ∧
+    ∀ (K : ℕ),
+      K₀ ≤ K →
+        ∀ (y₀ : ℕ),
+          2 ^ K ≤ y₀ →
+            y₀ < 2 ^ (K + 1) →
+              CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y₀ →
+                2 ^ K <
+                  3 ^
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal K fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k y₀ % 2 == 1
+'CollatzAnalytic.SharpEntropyValleyAndCarryModes.full_shell_strict_valley_forces_two_pow_lt_three_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SharpEntropyValleyAndCarryModes.dyadic_shell_strict_valley_exact_binEntropy_bound : CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy
+      (Real.log 2 / Real.log 3) <
+    19 / 20 ∧
+  ∃ K₀,
+    3 ≤ K₀ ∧
+      ∀ (K : ℕ),
+        K₀ ≤ K →
+          ↑{y ∈ Finset.Ico (2 ^ K) (2 ^ (K + 1)) |
+                  CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y}.card ≤
+            2 ^ (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) * ↑K)
+'CollatzAnalytic.SharpEntropyValleyAndCarryModes.dyadic_shell_strict_valley_exact_binEntropy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SharpEntropyValleyAndCarryModes.global_strict_valley_exact_binEntropy_power_saving : (∃ C₀,
+    0 < C₀ ∧
+      ∀ (X : ℕ),
+        1 ≤ X →
+          ↑{y ∈ Finset.Icc 1 X | CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y}.card ≤
+            C₀ * ↑X ^ CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3)) ∧
+  ∃ X₀,
+    2 ^ 27 < X₀ ∧
+      2 ^ (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) * 28) <
+        2 ^ (19 / 20 * 28)
+'CollatzAnalytic.SharpEntropyValleyAndCarryModes.global_strict_valley_exact_binEntropy_power_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoBucketPairCarryForcing.disjoint_pair_hypercube_wordC_and_post_exhaustion_uniqueness : ∀ (K M : ℕ)
+  (w : ℕ → Bool) (ps : List ℕ),
+  List.Pairwise (fun a b => a + 2 ≤ b) ps →
+    (∀ p ∈ ps, p + 1 < K + M) →
+      (∀ p ∈ ps, w p = true ∧ w (p + 1) = false) →
+        (∀ (σ : ℕ → Bool),
+            CollatzAnalytic.TwoSwapCutRotation.onesTotal (K + M)
+                  (CollatzAnalytic.TwoBucketPairCarryForcing.applyPairFlips ps σ w) =
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal (K + M) w ∧
+              (∀ p ∈ ps,
+                  CollatzAnalytic.TwoSwapCutRotation.onesAfter (K + M)
+                      (CollatzAnalytic.TwoBucketPairCarryForcing.applyPairFlips ps σ w) (p + 1) =
+                    CollatzAnalytic.TwoSwapCutRotation.onesAfter (K + M) w (p + 1)) ∧
+                CollatzAnalytic.TwoSwapCutRotation.wordC (K + M)
+                    (CollatzAnalytic.TwoBucketPairCarryForcing.applyPairFlips ps σ w) =
+                  CollatzAnalytic.TwoSwapCutRotation.wordC (K + M) w +
+                    (List.map
+                        (fun p =>
+                          if σ p = true then 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesAfter (K + M) w (p + 1) * 2 ^ p
+                          else 0)
+                        ps).sum) ∧
+          ((∀ p ∈ ps, K ≤ p) →
+            ∀ (σ₁ σ₂ : ℕ → Bool) (y₁ y₂ : ℕ),
+              2 ^ K ≤ y₁ →
+                y₁ < 2 ^ (K + 1) →
+                  2 ^ K ≤ y₂ →
+                    y₂ < 2 ^ (K + 1) →
+                      2 ^ (K + M) ∣
+                          3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal (K + M) w * y₁ +
+                            CollatzAnalytic.TwoSwapCutRotation.wordC (K + M)
+                              (CollatzAnalytic.TwoBucketPairCarryForcing.applyPairFlips ps σ₁ w) →
+                        2 ^ (K + M) ∣
+                            3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal (K + M) w * y₂ +
+                              CollatzAnalytic.TwoSwapCutRotation.wordC (K + M)
+                                (CollatzAnalytic.TwoBucketPairCarryForcing.applyPairFlips ps σ₂ w) →
+                          y₁ = y₂ ∧ ∀ p ∈ ps, σ₁ p = σ₂ p)
+'CollatzAnalytic.TwoBucketPairCarryForcing.disjoint_pair_hypercube_wordC_and_post_exhaustion_uniqueness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoBucketPairCarryForcing.two_bucket_low_switch_strict_subentropy_bound : ((1 +
+          CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (3 / 10)) /
+        2 <
+      17 / 18 ∧
+    18 / 19 < CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3)) ∧
+  ∀ (K : ℕ),
+    20 ≤ K →
+      ↑{y ∈ Finset.Ico (2 ^ K) (2 ^ (K + 1)) |
+              CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y ∧
+                (CollatzAnalytic.TwoBucketPairCarryForcing.evenSwitchPairCount K fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k y % 2 == 1) ≤
+                  3 * (K / 2) / 10}.card ≤
+        2 ^ (17 / 18 * ↑K)
+'CollatzAnalytic.TwoBucketPairCarryForcing.two_bucket_low_switch_strict_subentropy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SubExponentialSqrtValleySparsity.full_prefix_and_multileg_strict_valley_ballot_lock : ∃ K₀,
+  3 ≤ K₀ ∧
+    ∀ (K : ℕ),
+      K₀ ≤ K →
+        ∀ (y₀ : ℕ),
+          2 ^ K ≤ y₀ →
+            y₀ < 2 ^ (K + 1) →
+              CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y₀ →
+                ∀ (t : ℕ),
+                  1 ≤ t →
+                    t ≤ K ^ 2 →
+                      2 ^ t <
+                        3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal t fun k =>
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut k y₀ % 2 == 1
+'CollatzAnalytic.SubExponentialSqrtValleySparsity.full_prefix_and_multileg_strict_valley_ballot_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SubExponentialSqrtValleySparsity.dyadic_shell_strict_valley_subexp_sqrt_bound : ∃ K₀,
+  16 ≤ K₀ ∧
+    ∀ (K : ℕ),
+      K₀ ≤ K →
+        ↑{y ∈ Finset.Ico (2 ^ K) (2 ^ (K + 1)) |
+                CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y}.card ≤
+          24 / √↑K * 2 ^ (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) * ↑K)
+'CollatzAnalytic.SubExponentialSqrtValleySparsity.dyadic_shell_strict_valley_subexp_sqrt_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SubExponentialSqrtValleySparsity.global_strict_valley_sqrt_log_power_saving : (∃ C₁,
+    0 < C₁ ∧
+      ∀ (X : ℕ),
+        2 ≤ X →
+          ↑{y ∈ Finset.Icc 1 X | CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y}.card ≤
+            C₁ * ↑X ^ CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) /
+              √↑(Nat.log 2 X)) ∧
+  ∃ K_wit, 2 ^ 27 < 2 ^ K_wit ∧ 24 / √↑K_wit < 1
+'CollatzAnalytic.SubExponentialSqrtValleySparsity.global_strict_valley_sqrt_log_power_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
