@@ -88,7 +88,7 @@ theorem syrSliceQ_eq_boundedTuples_and_geomReal (s M a : ℕ) (ha_le : a ≤ M) 
     rw [hcast, Complex.ofReal_re]
   linarith [hq_sum]
 
-private lemma trk31_slice_mass_eq_geomReal (s M : ℕ) (F : Finset ℕ) (hFM : F ⊆ Finset.range (M + 1)) :
+theorem trk31_slice_mass_eq_geomReal (s M : ℕ) (F : Finset ℕ) (hFM : F ⊆ Finset.range (M + 1)) :
     (∑ a ∈ F, syrSliceQ s F (syrTupleJointLaw s M) a) =
       geomRealTupleExpect s (fun l => if l.sum ∈ F then 1 else 0) := by
   have hqa : ∀ a ∈ F, syrSliceQ s F (syrTupleJointLaw s M) a =
@@ -105,14 +105,15 @@ private lemma trk31_slice_mass_eq_geomReal (s M : ℕ) (F : Finset ℕ) (hFM : F
   · simp only [hlF, ↓reduceIte]
     exact Finset.sum_eq_zero fun a ha => by simp [show l.sum ≠ a by rintro rfl; exact hlF ha]
 
-private lemma trk31_sliceDFT_sub_syrTwistedDist_l1_le (s r : ℕ) (_hs : 1 ≤ s)
+theorem trk31_sliceDFT_sub_syrTwistedDist_sum_norm_le (s r : ℕ) (_hs : 1 ≤ s)
     (hr : r < 3 * s + 1) :
     let M := 3 * s + 1
     let F := canonicalDriftSlice s
     let p := syrTupleJointLaw s M
     let M_F := ∑ a ∈ F, syrSliceQ s F p a
-    ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r‖ ≤
-      (∑ w : ZMod (3 ^ s), ‖syrTwistedDist s (centeredDFTAngle M r) w‖) + (1 - M_F) := by
+    ∑ w : ZMod (3 ^ s),
+      ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+        syrTwistedDist s (centeredDFTAngle M r) w‖ ≤ 1 - M_F := by
   have := neZero_three_pow s
   intro M F p M_F
   set θ := centeredDFTAngle M r
@@ -248,17 +249,49 @@ private lemma trk31_sliceDFT_sub_syrTwistedDist_l1_le (s r : ℕ) (_hs : 1 ≤ s
       (geomRealTupleExpect_congr_len s _ _ fun l _ _ => by by_cases h : l.sum ∈ F <;> simp [h]).trans
         (geomRealTupleExpect_const_one s)
     linarith
-  calc ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r‖
-      ≤ ∑ w : ZMod (3 ^ s), (‖syrTwistedDist s θ w‖ +
-          ‖geomTupleExpect s (fun l =>
+  have hsum_diff : ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+      syrTwistedDist s θ w‖ ≤ 1 - M_F := by
+    calc ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+          syrTwistedDist s θ w‖
+        = ∑ w : ZMod (3 ^ s), ‖-(geomTupleExpect s (fun l =>
             if l.sum ∉ F ∧ syracIterOffset (halfMod3Pow s) l = w then
-              Complex.exp (((θ * (l.sum : ℝ) : ℝ) : ℂ) * Complex.I) else 0)‖) := by
-        refine Finset.sum_le_sum fun w _ => ?_
-        rw [hdiff_eq w]; exact norm_sub_le _ _
-    _ ≤ (∑ w : ZMod (3 ^ s), ‖syrTwistedDist s θ w‖) + (1 - M_F) := by
-        rw [Finset.sum_add_distrib]; exact add_le_add le_rfl htail_sum
+              Complex.exp (((θ * (l.sum : ℝ) : ℝ) : ℂ) * Complex.I) else 0))‖ := by
+          refine Finset.sum_congr rfl fun w _ => ?_
+          rw [hdiff_eq w, sub_sub_cancel_left]
+      _ ≤ 1 - M_F := by
+          simp_rw [norm_neg]; exact htail_sum
+  exact hsum_diff
 
-private lemma trk31_slice_tail_decay (s : ℕ) :
+theorem trk31_sliceDFT_sub_syrTwistedDist_l1_le (s r : ℕ) (hs : 1 ≤ s)
+    (hr : r < 3 * s + 1) :
+    let M := 3 * s + 1
+    let F := canonicalDriftSlice s
+    let p := syrTupleJointLaw s M
+    let M_F := ∑ a ∈ F, syrSliceQ s F p a
+    ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r‖ ≤
+      (∑ w : ZMod (3 ^ s), ‖syrTwistedDist s (centeredDFTAngle M r) w‖) + (1 - M_F) := by
+  intro M F p M_F
+  have hd := trk31_sliceDFT_sub_syrTwistedDist_sum_norm_le s r hs hr
+  have hpt : ∀ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r‖ ≤
+      ‖syrTwistedDist s (centeredDFTAngle M r) w‖ +
+        ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+          syrTwistedDist s (centeredDFTAngle M r) w‖ := fun w => by
+    have h := norm_add_le (syrTwistedDist s (centeredDFTAngle M r) w)
+      (sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+        syrTwistedDist s (centeredDFTAngle M r) w)
+    rwa [add_sub_cancel] at h
+  have := neZero_three_pow s
+  calc ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r‖
+      ≤ ∑ w : ZMod (3 ^ s), (‖syrTwistedDist s (centeredDFTAngle M r) w‖ +
+          ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+            syrTwistedDist s (centeredDFTAngle M r) w‖) := Finset.sum_le_sum fun w _ => hpt w
+    _ = (∑ w : ZMod (3 ^ s), ‖syrTwistedDist s (centeredDFTAngle M r) w‖) +
+          ∑ w : ZMod (3 ^ s), ‖sliceDFT M (fun a => if a ∈ F then p a w else 0) r -
+            syrTwistedDist s (centeredDFTAngle M r) w‖ := Finset.sum_add_distrib
+    _ ≤ (∑ w : ZMod (3 ^ s), ‖syrTwistedDist s (centeredDFTAngle M r) w‖) + (1 - M_F) :=
+        add_le_add le_rfl hd
+
+theorem trk31_slice_tail_decay (s : ℕ) :
     let M := 3 * s + 1
     let F := canonicalDriftSlice s
     let M_F := ∑ a ∈ F, syrSliceQ s F (syrTupleJointLaw s M) a

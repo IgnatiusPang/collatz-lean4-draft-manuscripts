@@ -52,11 +52,22 @@ import PostTaoBridge.PreExhaustionCosetDriftWeight
 import PostTaoBridge.PreExhaustionOrliczShellBridge
 import PostTaoBridge.Tier3BTwistedTaoClosure
 import PostTaoBridge.QuantitativeOrliczNaturalDensity
+import PostTaoBridge.SliceLpRatioCancellation
+import PostTaoBridge.GreenLpPolynomialBridge
+import PostTaoBridge.SuperOrliczStepDecay
+import PostTaoBridge.SuperOrliczStationaryBound
+import PostTaoBridge.SuperOrliczNaturalDensity
+import PostTaoBridge.StationaryLpBucketBound
+import PostTaoBridge.UnconditionalPolynomialNaturalDensity
+import PostTaoBridge.TwistedMultiscaleDiffL1
+import PostTaoBridge.TwistedDifferenceLpEnvelope
+import PostTaoBridge.NegBinGaussianWindow
+import PostTaoBridge.SharpCriticalLpTransfer
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 192
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 210
 principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
 linear-form interfaces.
 -/
@@ -631,3 +642,37 @@ linear-form interfaces.
 #print axioms PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_odd_shell_transfer_bound
 #check @PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_full_dyadic_shell_transfer_bound
 #print axioms PostTaoBridge.QuantitativeOrliczNaturalDensity.quantitative_orlicz_full_dyadic_shell_transfer_bound
+
+-- Track A Phase A2: Factor-2 L^{4/3} Cancellation, L^p Green Bridge, & Super-Orlicz Arbitrary-Power Upgrade (8 Decls)
+#check @PostTaoBridge.SliceLpRatioCancellation.negBin_sqrt_sum_le_quartic
+#print axioms PostTaoBridge.SliceLpRatioCancellation.negBin_sqrt_sum_le_quartic
+#check @PostTaoBridge.SliceLpRatioCancellation.modular_slice_ratio_l43_uniform_bound
+#print axioms PostTaoBridge.SliceLpRatioCancellation.modular_slice_ratio_l43_uniform_bound
+#check @PostTaoBridge.GreenLpPolynomialBridge.odd_shell_transfer_to_full_dyadic_shell
+#print axioms PostTaoBridge.GreenLpPolynomialBridge.odd_shell_transfer_to_full_dyadic_shell
+#check @PostTaoBridge.GreenLpPolynomialBridge.stationary_lp_implies_green_lp_and_polynomial_transfer
+#print axioms PostTaoBridge.GreenLpPolynomialBridge.stationary_lp_implies_green_lp_and_polynomial_transfer
+#check @PostTaoBridge.SuperOrliczStepDecay.twisted_liftDiffC_l1_inv_pow_decay
+#print axioms PostTaoBridge.SuperOrliczStepDecay.twisted_liftDiffC_l1_inv_pow_decay
+#check @PostTaoBridge.SuperOrliczStationaryBound.stationary_super_orlicz_uniform_bound
+#print axioms PostTaoBridge.SuperOrliczStationaryBound.stationary_super_orlicz_uniform_bound
+#check @PostTaoBridge.SuperOrliczNaturalDensity.modular_slice_super_orlicz_uniform_bound
+#print axioms PostTaoBridge.SuperOrliczNaturalDensity.modular_slice_super_orlicz_uniform_bound
+#check @PostTaoBridge.SuperOrliczNaturalDensity.quantitative_super_orlicz_full_dyadic_shell_transfer_bound
+#print axioms PostTaoBridge.SuperOrliczNaturalDensity.quantitative_super_orlicz_full_dyadic_shell_transfer_bound
+#check @PostTaoBridge.StationaryLpBucketBound.stationary_lp_poly_bound
+#print axioms PostTaoBridge.StationaryLpBucketBound.stationary_lp_poly_bound
+#check @PostTaoBridge.UnconditionalPolynomialNaturalDensity.stationary_lp_uniform_bound_of_twisted_fourier
+#print axioms PostTaoBridge.UnconditionalPolynomialNaturalDensity.stationary_lp_uniform_bound_of_twisted_fourier
+#check @PostTaoBridge.UnconditionalPolynomialNaturalDensity.unconditional_polynomial_full_dyadic_shell_transfer_bound
+#print axioms PostTaoBridge.UnconditionalPolynomialNaturalDensity.unconditional_polynomial_full_dyadic_shell_transfer_bound
+
+-- Track A Phase A4: Sharp Critical L^p (p ∈ (1, 2)) Natural-Density Transfer (4 Decls)
+#check @PostTaoBridge.TwistedDifferenceLpEnvelope.twisted_slice_diff_lp_envelope_decay
+#print axioms PostTaoBridge.TwistedDifferenceLpEnvelope.twisted_slice_diff_lp_envelope_decay
+#check @PostTaoBridge.NegBinGaussianWindow.negBin_narrow_window_lower_and_tail_bounds
+#print axioms PostTaoBridge.NegBinGaussianWindow.negBin_narrow_window_lower_and_tail_bounds
+#check @PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_full_dyadic_shell_transfer_bound
+#print axioms PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_full_dyadic_shell_transfer_bound
+#check @PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_asymptotic_shell_density_bound
+#print axioms PostTaoBridge.SharpCriticalLpTransfer.unconditional_critical_lp_asymptotic_shell_density_bound

@@ -312,7 +312,7 @@ theorem orliczPsi_subconvex_weighted_sum_le {ι : Type*} (I : Finset ι)
 
 /-! ## 3. Mod-`3^s` Dyadic Harmonic Bound & Uniform Green Orlicz Closure -/
 
-private lemma preOrlicz_mod_three_pow_harmonic_le (K s a N : ℕ) (w : ZMod (3 ^ s)) :
+theorem preOrlicz_mod_three_pow_harmonic_le (K s a N : ℕ) (w : ZMod (3 ^ s)) :
     (∑ y ∈ (Finset.Icc 1 N).filter (fun y => inHarmonicBin K s a y ∧ (y : ZMod (3 ^ s)) = w),
       (1 / (y : ℝ))) ≤ 3 / (3 : ℝ) ^ s := by
   let Y_set := (Finset.Icc 1 N).filter (fun y => inHarmonicBin K s a y ∧ (y : ZMod (3 ^ s)) = w)
@@ -355,7 +355,7 @@ private lemma preOrlicz_mod_three_pow_harmonic_le (K s a N : ℕ) (w : ZMod (3 ^
         field_simp [show (3 : ℝ) ^ s ≠ 0 by positivity,
           show (2 : ℝ) ^ (K - a) ≠ 0 by positivity]
 
-private lemma preOrlicz_syrGreenRN_le_drift_sum {K y : ℕ} (hK : 2000 ≤ K) (hy1 : 1 ≤ y) :
+theorem preOrlicz_syrGreenRN_le_drift_sum {K y : ℕ} (hK : 2000 ≤ K) (hy1 : 1 ≤ y) :
     let N := 2 ^ (K + 1) - 1
     let A := preExhaustionGoodSeeds K
     let W := preExhaustionWindow K

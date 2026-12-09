@@ -8,8 +8,8 @@ authors:
     affiliation: "Australian Proteome Analysis Facility (APAF), Macquarie University"
     orcid: "https://orcid.org/0000-0001-9703-5741"
 license: Apache-2.0
-version: "1.10.0"
-date-released: "2026-12-08"
+version: "1.11.0"
+date-released: "2026-12-10"
 repository-code: "https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts"
 doi: "10.5281/zenodo.24750297"
 keywords:

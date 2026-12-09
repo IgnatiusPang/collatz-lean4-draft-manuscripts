@@ -271,14 +271,16 @@ theorem sum_liftDiffC_norm_le_two (j : ℕ) (f : ZMod (3 ^ (j + 1)) → ℂ) :
     rw [hrw, h1]; ring
   simp_rw [hfib3, ← Finset.mul_sum]; ring
 
-/-- Single prefix-sum slice `S_B` Parseval + Cauchy-Schwarz `ℓ¹` bound for `60 ≤ j`. -/
-theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
+/-- Parameterised single prefix-sum slice `S_B` Parseval + Cauchy-Schwarz `ℓ¹` bound
+for any decay exponent `A : ℕ` and half-window `D_half : ℕ` (`D₀ = 2 * D_half`). -/
+theorem goodS_liftDiffC_l1_bound_param {C_dec : ℝ} (_hC_pos : 0 < C_dec)
+    (A D_half : ℕ)
     (hdec : ∀ N m : ℕ, 1 ≤ N → N ≤ m → ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val →
-      ∀ θ : ℝ, ‖syracTwistedCharAt θ N m ξ‖ ≤ C_dec * (N : ℝ) ^ (-((200 : ℕ) : ℝ)))
+      ∀ θ : ℝ, ‖syracTwistedCharAt θ N m ξ‖ ≤ C_dec * (N : ℝ) ^ (-((A : ℕ) : ℝ)))
     (θ : ℝ) (j : ℕ) (hj : 60 ≤ j) (S_B : ℕ) :
     let j₀ : ℕ := (19 * j) / 20
     let j₁ : ℕ := j + 1 - j₀
-    let D₀ : ℕ := 64 * (Nat.log 2 (j + 2) + 1)
+    let D₀ : ℕ := 2 * D_half
     let GoodB : List ℕ → Prop := fun l =>
       PrefixGood D₀ l ∧ 7 * j₀ < 4 * l.sum ∧ 5 * l.sum < 11 * j₀
     let D_goodS : ZMod (3 ^ (j + 1)) → ℂ := fun w =>
@@ -288,7 +290,7 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
             Complex.exp (((θ * (l.sum : ℝ) : ℝ) : ℂ) * Complex.I) else 0)
         else 0)
     ∑ w : ZMod (3 ^ (j + 1)), ‖liftDiffC j D_goodS w‖ ≤
-      (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2) := by
+      (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2) := by
   have := neZero_three_pow (j + 1)
   intro j₀ j₁ D₀ GoodB D_goodS
   have hj_add : j₀ + j₁ = j + 1 := by dsimp [j₀, j₁]; omega
@@ -385,7 +387,7 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
         _ = (j₀ : ℝ) * (2 : ℝ) ^ D₀ + 1 := mul_one _
     have hFT_fac : ∀ ξ : ZMod (3 ^ (j + 1)), ¬ 3 ∣ ξ.val →
         ‖zmodFTC (3 ^ (j + 1)) D_goodS ξ‖ ≤
-          ‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ * (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) := by
+          ‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ * (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) := by
       intro ξ hndvd
       set ξ₁ : ZMod (3 ^ j₁) := projMod3Pow (j + 1) j₁ (by omega)
         (ξ * (halfMod3Pow (j + 1)) ^ S_B) with hξ₁_def
@@ -409,7 +411,7 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
         (by simpa using hdec j₁ j₁ hj₁1 le_rfl ξ₁ hndvd1 θ) (norm_nonneg _)
     have hsq_all :
         (∑ w : ZMod (3 ^ (j + 1)), ‖liftDiffC j D_goodS w‖) ^ 2 ≤
-          ((C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 := by
+          ((C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 := by
       have hcs : (∑ w : ZMod (3 ^ (j + 1)), ‖liftDiffC j D_goodS w‖) ^ 2 ≤
           ((3 ^ (j + 1) : ℕ) : ℝ) * ∑ w : ZMod (3 ^ (j + 1)), ‖liftDiffC j D_goodS w‖ ^ 2 := by
         simpa [Finset.card_univ, ZMod.card] using Finset.sum_mul_sq_le_sq_mul_sq
@@ -418,7 +420,7 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
       rw [← parseval_zmodFTC (3 ^ (j + 1)) (Nat.one_le_pow _ _ (by decide))] at hcs
       have hFT_sq :
           ∑ ξ : ZMod (3 ^ (j + 1)), ‖zmodFTC (3 ^ (j + 1)) (liftDiffC j D_goodS) ξ‖ ^ 2 ≤
-            (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) ^ 2 *
+            (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) ^ 2 *
               ∑ ξ : ZMod (3 ^ (j + 1)), ‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ ^ 2 := by
         rw [Finset.mul_sum]
         refine Finset.sum_le_sum fun ξ _ => ?_
@@ -426,12 +428,11 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
         split_ifs with h3
         · simp; positivity
         · calc ‖zmodFTC (3 ^ (j + 1)) D_goodS ξ‖ ^ 2
-              ≤ (‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ * (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ)))) ^ 2 :=
+              ≤ (‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ * (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ)))) ^ 2 :=
                 pow_le_pow_left₀ (norm_nonneg _) (hFT_fac ξ h3) 2
-            _ = (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) ^ 2 * ‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ ^ 2 := by ring
+            _ = (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) ^ 2 * ‖zmodFTC (3 ^ (j + 1)) P_B ξ‖ ^ 2 := by ring
       have hD0_even : 2 * (D₀ / 2) = D₀ := by
-        rw [show D₀ = 2 * (32 * (Nat.log 2 (j + 2) + 1)) by dsimp [D₀]; ring,
-          Nat.mul_div_right _ (by decide)]
+        rw [show D₀ = 2 * D_half by rfl, Nat.mul_div_right _ (by decide)]
       have hPB_sq : (j₀ : ℝ) * (2 : ℝ) ^ D₀ + 1 ≤ (((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 := by
         have h2pow : ((2 : ℝ) ^ (D₀ / 2)) ^ 2 = (2 : ℝ) ^ D₀ := by
           rw [← pow_mul, mul_comm, hD0_even]
@@ -443,11 +444,11 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
         linarith [mul_le_mul_of_nonneg_right hsq1 (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) D₀)]
       calc (∑ w : ZMod (3 ^ (j + 1)), ‖liftDiffC j D_goodS w‖) ^ 2
           ≤ ∑ ξ : ZMod (3 ^ (j + 1)), ‖zmodFTC (3 ^ (j + 1)) (liftDiffC j D_goodS) ξ‖ ^ 2 := hcs
-        _ ≤ (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) ^ 2 * ((j₀ : ℝ) * (2 : ℝ) ^ D₀ + 1) :=
+        _ ≤ (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) ^ 2 * ((j₀ : ℝ) * (2 : ℝ) ^ D₀ + 1) :=
             hFT_sq.trans (mul_le_mul_of_nonneg_left hparseval_PB (by positivity))
-        _ ≤ (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) ^ 2 * (((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 :=
+        _ ≤ (C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) ^ 2 * (((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 :=
             mul_le_mul_of_nonneg_left hPB_sq (by positivity)
-        _ = ((C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 := by ring
+        _ = ((C_dec * (j₁ : ℝ) ^ (-((A : ℕ) : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2)) ^ 2 := by ring
     exact (pow_le_pow_iff_left₀
       (Finset.sum_nonneg fun _ _ => norm_nonneg _) (by positivity) (by decide : 2 ≠ 0)).mp hsq_all
   · have hzero_fn : D_goodS = 0 := funext fun w => by
@@ -461,6 +462,28 @@ theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
     have hzero_lift : liftDiffC j D_goodS = 0 := by
       funext w; unfold liftDiffC marginal3C; simp [hzero_fn]
     simp only [hzero_lift, Pi.zero_apply, norm_zero, Finset.sum_const_zero]; positivity
+
+/-- Single prefix-sum slice `S_B` Parseval + Cauchy-Schwarz `ℓ¹` bound for `60 ≤ j`. -/
+theorem goodS_liftDiffC_l1_bound {C_dec : ℝ} (_hC_pos : 0 < C_dec)
+    (hdec : ∀ N m : ℕ, 1 ≤ N → N ≤ m → ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val →
+      ∀ θ : ℝ, ‖syracTwistedCharAt θ N m ξ‖ ≤ C_dec * (N : ℝ) ^ (-((200 : ℕ) : ℝ)))
+    (θ : ℝ) (j : ℕ) (hj : 60 ≤ j) (S_B : ℕ) :
+    let j₀ : ℕ := (19 * j) / 20
+    let j₁ : ℕ := j + 1 - j₀
+    let D₀ : ℕ := 64 * (Nat.log 2 (j + 2) + 1)
+    let GoodB : List ℕ → Prop := fun l =>
+      PrefixGood D₀ l ∧ 7 * j₀ < 4 * l.sum ∧ 5 * l.sum < 11 * j₀
+    let D_goodS : ZMod (3 ^ (j + 1)) → ℂ := fun w =>
+      geomTupleExpect (j₀ + j₁) (fun l =>
+        if syracIterOffset (halfMod3Pow (j + 1)) l = w then
+          (if GoodB (l.take j₀) ∧ (l.take j₀).sum = S_B then
+            Complex.exp (((θ * (l.sum : ℝ) : ℝ) : ℂ) * Complex.I) else 0)
+        else 0)
+    ∑ w : ZMod (3 ^ (j + 1)), ‖liftDiffC j D_goodS w‖ ≤
+      (C_dec * (j₁ : ℝ) ^ (-(200 : ℝ))) * ((j₀ : ℝ) + 1) * (2 : ℝ) ^ (D₀ / 2) := by
+  have hD_eq : 2 * (32 * (Nat.log 2 (j + 2) + 1)) = 64 * (Nat.log 2 (j + 2) + 1) := by ring
+  have hp := goodS_liftDiffC_l1_bound_param _hC_pos 200 (32 * (Nat.log 2 (j + 2) + 1)) hdec θ j hj S_B
+  simpa [hD_eq, show -(200 : ℝ) = -((200 : ℕ) : ℝ) by norm_num] using hp
 
 end
 end PostTaoBridge.TwistedSection6StepDecay

@@ -339,7 +339,7 @@ theorem syrSliceQ_eq_negBinProb {s M a : ℕ} (hs : 1 ≤ s) (hsa : s ≤ a) (ha
   rw [(syrSliceQ_eq_boundedTuples_and_geomReal s M a haM F).1,
     preNB_boundedTuples_card_sum_eq hs hsa haM]; rfl
 
-private lemma preNB_negBinProb_step_ratio {s a : ℕ} (hs : 1 ≤ s) (hsa : s ≤ a) :
+theorem preNB_negBinProb_step_ratio {s a : ℕ} (hs : 1 ≤ s) (hsa : s ≤ a) :
     2 * ((a + 1 - s : ℕ) : ℝ) * negBinProb s (a + 1) = (a : ℝ) * negBinProb s a := by
   unfold negBinProb
   have habs := preNB_sub_mul_choose (n := a - 1) (k := s - 1) (by omega)
@@ -352,7 +352,7 @@ private lemma preNB_negBinProb_step_ratio {s a : ℕ} (hs : 1 ≤ s) (hsa : s �
         rw [habs_r, pow_succ']; ring
     _ = (a : ℝ) * ((Nat.choose (a - 1) (s - 1) : ℝ) * (1 / 2 : ℝ) ^ a) := by ring
 
-private lemma preNB_negBinProb_mono_up {s a b : ℕ} (hs : 1 ≤ s) (hsa : s ≤ a)
+theorem preNB_negBinProb_mono_up {s a b : ℕ} (hs : 1 ≤ s) (hsa : s ≤ a)
     (hab : a ≤ b) (hb : b ≤ 2 * s - 1) :
     negBinProb s a ≤ negBinProb s b := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hab
@@ -373,7 +373,7 @@ private lemma preNB_negBinProb_mono_up {s a b : ℕ} (hs : 1 ≤ s) (hsa : s ≤
         _ = 2 * ((a + k + 1 - s : ℕ) : ℝ) * negBinProb s (a + k + 1) := hrat.symm
     exact le_of_mul_le_mul_left hmul hpos
 
-private lemma preNB_negBinProb_mono_down {s a b : ℕ} (hs : 1 ≤ s) (h2s : 2 * s - 1 ≤ a)
+theorem preNB_negBinProb_mono_down {s a b : ℕ} (hs : 1 ≤ s) (h2s : 2 * s - 1 ≤ a)
     (hab : a ≤ b) :
     negBinProb s b ≤ negBinProb s a := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hab
