@@ -30,57 +30,325 @@ def neg27720 : List ℕ :=
    1386, 1386, 1540, 2310, 2310, 2310, 2520, 5544, 5544, 5544, 9240, 13860, 13860,
    13860, 27720, 27720, 27720]
 
-def cheb1386Ok (k : ℕ) : Bool :=
-  checkChebRange 220 pos27720 neg27720 12 (1386 * k) 1386
+private def f30 (u : ℕ) : ℕ :=
+  u + u / 6 + u / 10 + u / 15 - (u / 2 + u / 3 + u / 5 + u / 30)
 
-private theorem cheb_c0 : cheb1386Ok 0 = true := by decide
-private theorem cheb_c1 : cheb1386Ok 1 = true := by decide
-private theorem cheb_c2 : cheb1386Ok 2 = true := by decide
-private theorem cheb_c3 : cheb1386Ok 3 = true := by decide
-private theorem cheb_c4 : cheb1386Ok 4 = true := by decide
-private theorem cheb_c5 : cheb1386Ok 5 = true := by decide
-private theorem cheb_c6 : cheb1386Ok 6 = true := by decide
-private theorem cheb_c7 : cheb1386Ok 7 = true := by decide
-private theorem cheb_c8 : cheb1386Ok 8 = true := by decide
-private theorem cheb_c9 : cheb1386Ok 9 = true := by decide
-private theorem cheb_c10 : cheb1386Ok 10 = true := by decide
-private theorem cheb_c11 : cheb1386Ok 11 = true := by decide
-private theorem cheb_c12 : cheb1386Ok 12 = true := by decide
-private theorem cheb_c13 : cheb1386Ok 13 = true := by decide
-private theorem cheb_c14 : cheb1386Ok 14 = true := by decide
-private theorem cheb_c15 : cheb1386Ok 15 = true := by decide
-private theorem cheb_c16 : cheb1386Ok 16 = true := by decide
-private theorem cheb_c17 : cheb1386Ok 17 = true := by decide
-private theorem cheb_c18 : cheb1386Ok 18 = true := by decide
-private theorem cheb_c19 : cheb1386Ok 19 = true := by decide
+private def f30Fast (u : ℕ) : ℕ :=
+  8 * (u / 30) + f30 (u % 30)
 
-theorem cheb27720_all_chunks : (List.range 20).all cheb1386Ok = true := by
-  rw [List.all_eq_true]
-  intro k hk
-  rw [List.mem_range] at hk
-  rcases Nat.lt_or_ge k 10 with hk1 | hk1
-  · interval_cases k
-    · exact cheb_c0
-    · exact cheb_c1
-    · exact cheb_c2
-    · exact cheb_c3
-    · exact cheb_c4
-    · exact cheb_c5
-    · exact cheb_c6
-    · exact cheb_c7
-    · exact cheb_c8
-    · exact cheb_c9
-  · interval_cases k
-    · exact cheb_c10
-    · exact cheb_c11
-    · exact cheb_c12
-    · exact cheb_c13
-    · exact cheb_c14
-    · exact cheb_c15
-    · exact cheb_c16
-    · exact cheb_c17
-    · exact cheb_c18
-    · exact cheb_c19
+private lemma div_30_mul_add {u d k : ℕ} (hd : 0 < d) (h30 : d * k = 30) :
+    u / d = k * (u / 30) + (u % 30) / d := by
+  have hu : u = d * (k * (u / 30)) + u % 30 := by
+    calc u = 30 * (u / 30) + u % 30 := (Nat.div_add_mod u 30).symm
+      _ = (d * k) * (u / 30) + u % 30 := by rw [h30]
+      _ = d * (k * (u / 30)) + u % 30 := by ring
+  conv_lhs => rw [hu]
+  rw [Nat.mul_add_div hd]
+
+private lemma f30_linear_helper (q r r2 r3 r5 r6 r10 r15 : ℕ)
+    (hsub : r2 + r3 + r5 + 0 ≤ r + r6 + r10 + r15) :
+    (15 * q + r2) + (10 * q + r3) + (6 * q + r5) + q ≤
+      (30 * q + r) + (5 * q + r6) + (3 * q + r10) + (2 * q + r15) ∧
+    (30 * q + r) + (5 * q + r6) + (3 * q + r10) + (2 * q + r15) -
+      ((15 * q + r2) + (10 * q + r3) + (6 * q + r5) + q) =
+      8 * q + (r + r6 + r10 + r15 - (r2 + r3 + r5 + 0)) := by
+  omega
+
+private lemma f30_decomp (u : ℕ) :
+    u / 2 + u / 3 + u / 5 + u / 30 ≤ u + u / 6 + u / 10 + u / 15 ∧
+    f30 u = 8 * (u / 30) + f30 (u % 30) := by
+  have h2 := div_30_mul_add (u := u) (d := 2) (k := 15) (by omega) (by omega)
+  have h3 := div_30_mul_add (u := u) (d := 3) (k := 10) (by omega) (by omega)
+  have h5 := div_30_mul_add (u := u) (d := 5) (k := 6) (by omega) (by omega)
+  have h6 := div_30_mul_add (u := u) (d := 6) (k := 5) (by omega) (by omega)
+  have h10 := div_30_mul_add (u := u) (d := 10) (k := 3) (by omega) (by omega)
+  have h15 := div_30_mul_add (u := u) (d := 15) (k := 2) (by omega) (by omega)
+  have h1 : u = 30 * (u / 30) + u % 30 := (Nat.div_add_mod u 30).symm
+  have hr30 : (u % 30) / 30 = 0 := Nat.div_eq_of_lt (Nat.mod_lt u (by omega))
+  have hr_ok : ∀ r ∈ List.range 30,
+      r / 2 + r / 3 + r / 5 + r / 30 ≤ r + r / 6 + r / 10 + r / 15 := by decide
+  have hsub := hr_ok (u % 30) (List.mem_range.mpr (Nat.mod_lt u (by omega)))
+  rw [hr30] at hsub
+  have ⟨hA, hB⟩ := f30_linear_helper (u / 30) (u % 30) ((u % 30) / 2) ((u % 30) / 3)
+    ((u % 30) / 5) ((u % 30) / 6) ((u % 30) / 10) ((u % 30) / 15) hsub
+  refine ⟨?_, ?_⟩
+  · rw [h2, h3, h5, h6, h10, h15]
+    conv_rhs => lhs; lhs; lhs; rw [h1]
+    exact hA
+  · unfold f30
+    rw [hr30, h2, h3, h5, h6, h10, h15]
+    conv_lhs => lhs; lhs; lhs; lhs; rw [h1]
+    exact hB
+
+private lemma f30Fast_eq (u : ℕ) : f30Fast u = f30 u :=
+  (f30_decomp u).2.symm
+
+private lemma f30_mono {u₁ u₂ : ℕ} (h : u₁ ≤ u₂) : f30 u₁ ≤ f30 u₂ := by
+  have ⟨_, d1⟩ := f30_decomp u₁
+  have ⟨_, d2⟩ := f30_decomp u₂
+  have hq : u₁ / 30 ≤ u₂ / 30 := Nat.div_le_div_right h
+  rw [d1, d2]
+  rcases eq_or_lt_of_le hq with hq_eq | hq_lt
+  · have hrm : u₁ % 30 ≤ u₂ % 30 := by
+      have e1 := Nat.div_add_mod u₁ 30
+      have e2 := Nat.div_add_mod u₂ 30
+      rw [hq_eq] at e1
+      omega
+    have hm30 : ∀ a ∈ List.range 30, ∀ b ∈ List.range 30, a ≤ b → f30 a ≤ f30 b := by decide
+    have hfm := hm30 (u₁ % 30) (List.mem_range.mpr (Nat.mod_lt u₁ (by omega)))
+      (u₂ % 30) (List.mem_range.mpr (Nat.mod_lt u₂ (by omega))) hrm
+    exact Nat.add_le_add (by rw [hq_eq]) hfm
+  · have hmax : ∀ a ∈ List.range 30, f30 a ≤ 8 := by decide
+    have hfm := hmax (u₁ % 30) (List.mem_range.mpr (Nat.mod_lt u₁ (by omega)))
+    have hq1 : 8 * (u₁ / 30) + 8 ≤ 8 * (u₂ / 30) := by
+      have : u₁ / 30 + 1 ≤ u₂ / 30 := hq_lt
+      nlinarith
+    exact le_trans (Nat.add_le_add_left hfm _) (le_trans hq1 (Nat.le_add_right _ _))
+
+private def wSum : List (ℕ × ℕ) → ℕ → ℕ
+  | [], _ => 0
+  | (d, w) :: rest, u => w * (u / d) + wSum rest u
+
+private def expandW : List (ℕ × ℕ) → List ℕ
+  | [] => []
+  | (d, w) :: rest => List.replicate w d ++ expandW rest
+
+private lemma wSum_mono (ws : List (ℕ × ℕ)) {u₁ u₂ : ℕ} (h : u₁ ≤ u₂) :
+    wSum ws u₁ ≤ wSum ws u₂ := by
+  induction ws with
+  | nil => simp [wSum]
+  | cons p rest ih =>
+    rcases p with ⟨d, w⟩
+    exact Nat.add_le_add (Nat.mul_le_mul_left w (Nat.div_le_div_right h)) ih
+
+private lemma wSum_append (ws₁ ws₂ : List (ℕ × ℕ)) (u : ℕ) :
+    wSum (ws₁ ++ ws₂) u = wSum ws₁ u + wSum ws₂ u := by
+  induction ws₁ with
+  | nil => simp [wSum]
+  | cons p rest ih =>
+    rcases p with ⟨d, w⟩
+    simp only [List.cons_append, wSum, ih, Nat.add_assoc]
+
+private lemma divFloorSum_append (ds₁ ds₂ : List ℕ) (u : ℕ) :
+    divFloorSum (ds₁ ++ ds₂) u = divFloorSum ds₁ u + divFloorSum ds₂ u := by
+  simp [divFloorSum, List.map_append, List.sum_append]
+
+private lemma divFloorSum_replicate (w d u : ℕ) :
+    divFloorSum (List.replicate w d) u = w * (u / d) := by
+  induction w with
+  | zero => simp [divFloorSum]
+  | succ w ih =>
+    simp only [List.replicate_succ, divFloorSum, List.map_cons, List.sum_cons] at ih ⊢
+    rw [ih, Nat.succ_mul, Nat.add_comm]
+
+private lemma divFloorSum_expandW (ws : List (ℕ × ℕ)) (u : ℕ) :
+    divFloorSum (expandW ws) u = wSum ws u := by
+  induction ws with
+  | nil => simp [expandW, divFloorSum, wSum]
+  | cons p rest ih =>
+    rcases p with ⟨d, w⟩
+    simp only [expandW, wSum, divFloorSum_append, divFloorSum_replicate, ih]
+
+private def splitConst (lo hi : ℕ) : List (ℕ × ℕ) → ℕ → List (ℕ × ℕ) × ℕ
+  | [], acc => ([], acc)
+  | (d, w) :: rest, acc =>
+    let r := splitConst lo hi rest acc
+    let qLo := lo / d
+    if qLo == hi / d then (r.1, r.2 + w * qLo)
+    else ((d, w) :: r.1, r.2)
+
+private lemma splitConst_inv (lo hi u : ℕ) (hlo : lo ≤ u) (hhi : u ≤ hi) :
+    ∀ act acc,
+      (splitConst lo hi act acc).2 + wSum (splitConst lo hi act acc).1 u = acc + wSum act u
+  | [], acc => by simp [splitConst, wSum]
+  | (d, w) :: rest, acc => by
+    have ih := splitConst_inv lo hi u hlo hhi rest acc
+    dsimp only [splitConst]
+    by_cases hq : (lo / d == hi / d) = true
+    · simp only [hq, ↓reduceIte, wSum]
+      have hqd : lo / d = hi / d := beq_iff_eq.mp hq
+      have hq1 : lo / d ≤ u / d := Nat.div_le_div_right hlo
+      have hq2 : u / d ≤ hi / d := Nat.div_le_div_right hhi
+      have hqu : u / d = lo / d := by omega
+      rw [hqu]
+      omega
+    · have hqf : (lo / d == hi / d) = false := Bool.eq_false_iff.mpr hq
+      simp only [hqf, ↓reduceIte, Bool.false_eq_true, wSum]
+      omega
+
+private def checkTree30 : ℕ → List (ℕ × ℕ) → List (ℕ × ℕ) → ℕ → ℕ → ℕ → ℕ → Bool
+  | 0, _, _, _, _, _, 0 => true
+  | 0, _, _, _, _, _, _ + 1 => false
+  | _ + 1, _, _, _, _, _, 0 => true
+  | _ + 1, pAct, nAct, cPos, cNeg, lo, 1 =>
+    let m := if Nat.ble 1 lo && Nat.ble (lo + 1) 220 then 1 else 0
+    Nat.ble (cNeg + wSum nAct lo + m) (f30Fast lo + cPos + wSum pAct lo)
+  | fuel + 1, pAct, nAct, cPos, cNeg, lo, n + 2 =>
+    let hi := lo + n + 1
+    let m := if Nat.ble lo 219 && Nat.ble 1 hi then 1 else 0
+    let pS := splitConst lo hi pAct cPos
+    let nS := splitConst lo hi nAct cNeg
+    let half := (n + 2) / 2
+    Nat.ble (nS.2 + wSum nS.1 hi + m) (f30Fast lo + pS.2 + wSum pS.1 lo) ||
+      (checkTree30 fuel pS.1 nS.1 pS.2 nS.2 lo half &&
+        checkTree30 fuel pS.1 nS.1 pS.2 nS.2 (lo + half) (n + 2 - half))
+
+private lemma margin_pt_eq (u : ℕ) :
+    (if Nat.ble 1 u && Nat.ble (u + 1) 220 then 1 else 0) =
+      (if 1 ≤ u ∧ u < 220 then 1 else 0) := by
+  by_cases h1 : 1 ≤ u <;> by_cases h2 : u < 220
+  · simp [h1, h2, Nat.ble_eq, show u + 1 ≤ 220 by omega]
+  · have hb : (Nat.ble 1 u && Nat.ble (u + 1) 220) = false :=
+      Bool.eq_false_iff.mpr fun hc => by
+        simp only [Bool.and_eq_true, Nat.ble_eq] at hc
+        omega
+    simp [h1, h2, hb]
+  · have hb : (Nat.ble 1 u && Nat.ble (u + 1) 220) = false :=
+      Bool.eq_false_iff.mpr fun hc => by
+        simp only [Bool.and_eq_true, Nat.ble_eq] at hc
+        omega
+    simp [h1, h2, hb]
+  · have hb : (Nat.ble 1 u && Nat.ble (u + 1) 220) = false :=
+      Bool.eq_false_iff.mpr fun hc => by
+        simp only [Bool.and_eq_true, Nat.ble_eq] at hc
+        omega
+    simp [h1, h2, hb]
+
+private lemma margin_interval_le (lo hi u : ℕ) (hlo : lo ≤ u) (hhi : u ≤ hi) :
+    (if 1 ≤ u ∧ u < 220 then 1 else 0) ≤
+      (if Nat.ble lo 219 && Nat.ble 1 hi then 1 else 0) := by
+  by_cases hu : 1 ≤ u ∧ u < 220
+  · have h1 : Nat.ble lo 219 = true := Nat.ble_eq.mpr (by omega)
+    have h2 : Nat.ble 1 hi = true := Nat.ble_eq.mpr (by omega)
+    simp [hu, h1, h2]
+  · simp [hu]
+
+private theorem checkTree30_sound :
+    ∀ fuel pAct nAct cPos cNeg lo len,
+      checkTree30 fuel pAct nAct cPos cNeg lo len = true →
+      ∀ u, lo ≤ u → u < lo + len →
+        cNeg + wSum nAct u + (if 1 ≤ u ∧ u < 220 then 1 else 0) ≤
+          f30 u + cPos + wSum pAct u
+  | 0, _, _, _, _, _, 0, _, u, hlo, hu => by omega
+  | 0, _, _, _, _, _, _ + 1, hck, _, _, _ => by simp [checkTree30] at hck
+  | _ + 1, _, _, _, _, _, 0, _, u, hlo, hu => by omega
+  | _ + 1, pAct, nAct, cPos, cNeg, lo, 1, hck, u, hlo, hu => by
+    have hu_eq : u = lo := by omega
+    subst hu_eq
+    dsimp only [checkTree30] at hck
+    rw [Nat.ble_eq, f30Fast_eq, margin_pt_eq] at hck
+    exact hck
+  | fuel + 1, pAct, nAct, cPos, cNeg, lo, n + 2, hck, u, hlo, hu => by
+    dsimp only [checkTree30] at hck
+    have h_u_hi : u ≤ lo + n + 1 := by omega
+    have h_inv_p :
+        (splitConst lo (lo + n + 1) pAct cPos).2 +
+          wSum (splitConst lo (lo + n + 1) pAct cPos).1 u = cPos + wSum pAct u :=
+      splitConst_inv lo (lo + n + 1) u hlo h_u_hi pAct cPos
+    have h_inv_n :
+        (splitConst lo (lo + n + 1) nAct cNeg).2 +
+          wSum (splitConst lo (lo + n + 1) nAct cNeg).1 u = cNeg + wSum nAct u :=
+      splitConst_inv lo (lo + n + 1) u hlo h_u_hi nAct cNeg
+    rcases (Bool.or_eq_true _ _).mp hck with hfast | hrec
+    · rw [Nat.ble_eq, f30Fast_eq] at hfast
+      have hf30 := f30_mono hlo
+      have hwn := wSum_mono (splitConst lo (lo + n + 1) nAct cNeg).1 h_u_hi
+      have hwp := wSum_mono (splitConst lo (lo + n + 1) pAct cPos).1 hlo
+      have hm := margin_interval_le lo (lo + n + 1) u hlo h_u_hi
+      omega
+    · rcases (Bool.and_eq_true _ _).mp hrec with ⟨hL, hR⟩
+      have hsub :
+          (splitConst lo (lo + n + 1) nAct cNeg).2 +
+            wSum (splitConst lo (lo + n + 1) nAct cNeg).1 u +
+            (if 1 ≤ u ∧ u < 220 then 1 else 0) ≤
+            f30 u + (splitConst lo (lo + n + 1) pAct cPos).2 +
+              wSum (splitConst lo (lo + n + 1) pAct cPos).1 u := by
+        rcases lt_or_ge u (lo + (n + 2) / 2) with hleft | hright
+        · exact checkTree30_sound fuel _ _ _ _ lo ((n + 2) / 2) hL u hlo hleft
+        · exact checkTree30_sound fuel _ _ _ _ (lo + (n + 2) / 2)
+            (n + 2 - (n + 2) / 2) hR u hright (by omega)
+      omega
+
+private def posRemW : List (ℕ × ℕ) :=
+  [(21, 1), (22, 1), (28, 1), (35, 1), (36, 1), (55, 1), (60, 1), (88, 1),
+   (90, 2), (99, 2), (120, 1), (126, 3), (154, 1), (168, 1), (210, 3), (220, 3),
+   (264, 1), (280, 1), (315, 1), (330, 3), (420, 1), (462, 2), (504, 2), (693, 1),
+   (770, 3), (924, 1), (1155, 3), (1260, 2), (1848, 1), (1980, 1), (2772, 3), (6930, 1)]
+
+private def negRemPreW : List (ℕ × ℕ) :=
+  [(7, 1), (11, 1), (18, 1), (20, 1), (24, 1)]
+
+private def negRemPostW : List (ℕ × ℕ) :=
+  [(30, 1), (42, 1), (44, 1), (63, 1), (70, 1), (84, 1), (105, 3), (110, 3), (132, 1),
+   (165, 1), (180, 3), (198, 1), (231, 2), (252, 3), (308, 3), (360, 1), (385, 3), (440, 1),
+   (630, 3), (792, 1), (840, 3), (990, 3), (1320, 1), (1386, 3), (1540, 1), (2310, 3),
+   (2520, 1), (5544, 3), (9240, 1), (13860, 3), (27720, 3)]
+
+private def negRemW : List (ℕ × ℕ) := negRemPreW ++ negRemPostW
+
+private theorem pos27720_decomp :
+    pos27720 = [1, 6, 10, 15] ++ expandW posRemW := by decide
+
+private theorem neg27720_decomp :
+    neg27720 = [2, 3, 5] ++ expandW negRemPreW ++ [30] ++ expandW negRemPostW := by decide
+
+private lemma divFloorSum_pos27720_eq (u : ℕ) :
+    divFloorSum pos27720 u = (u + u / 6 + u / 10 + u / 15) + wSum posRemW u := by
+  rw [pos27720_decomp, divFloorSum_append, divFloorSum_expandW]
+  simp [divFloorSum, Nat.add_assoc]
+
+private lemma divFloorSum_neg27720_eq (u : ℕ) :
+    divFloorSum neg27720 u = (u / 2 + u / 3 + u / 5 + u / 30) + wSum negRemW u := by
+  rw [neg27720_decomp, divFloorSum_append, divFloorSum_append, divFloorSum_append,
+    divFloorSum_expandW, divFloorSum_expandW, negRemW, wSum_append]
+  simp only [divFloorSum, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  ring
+
+private theorem cheb_t0 : checkTree30 14 posRemW negRemW 0 0 0 4620 = true := by decide
+private theorem cheb_t1 : checkTree30 14 posRemW negRemW 0 0 4620 4620 = true := by decide
+private theorem cheb_t2 : checkTree30 14 posRemW negRemW 0 0 9240 4620 = true := by decide
+private theorem cheb_t3 : checkTree30 14 posRemW negRemW 0 0 13860 4620 = true := by decide
+private theorem cheb_t4 : checkTree30 14 posRemW negRemW 0 0 18480 4620 = true := by decide
+private theorem cheb_t5 : checkTree30 14 posRemW negRemW 0 0 23100 4620 = true := by decide
+
+private lemma range_ok_arith_helper (pCore nCore pRem nRem m : ℕ)
+    (hsub : nCore ≤ pCore) (htree : nRem + m ≤ (pCore - nCore) + pRem) :
+    nCore + nRem + m ≤ pCore + pRem := by
+  omega
+
+private theorem cheb27720_range_ok (u : ℕ) (hu : u < 27720) :
+    chebyshevRangeOk 220 pos27720 neg27720 u = true := by
+  have htree : wSum negRemW u + (if 1 ≤ u ∧ u < 220 then 1 else 0) ≤ f30 u + wSum posRemW u := by
+    have h0 :
+        0 + wSum negRemW u + (if 1 ≤ u ∧ u < 220 then 1 else 0) ≤
+          f30 u + 0 + wSum posRemW u := by
+      rcases lt_or_ge u 9240 with h9 | h9
+      · rcases lt_or_ge u 4620 with h4 | h4
+        · exact checkTree30_sound 14 posRemW negRemW 0 0 0 4620 cheb_t0 u (by omega) h4
+        · exact checkTree30_sound 14 posRemW negRemW 0 0 4620 4620 cheb_t1 u h4 (by omega)
+      · rcases lt_or_ge u 18480 with h18 | h18
+        · rcases lt_or_ge u 13860 with h13 | h13
+          · exact checkTree30_sound 14 posRemW negRemW 0 0 9240 4620 cheb_t2 u h9 h13
+          · exact checkTree30_sound 14 posRemW negRemW 0 0 13860 4620 cheb_t3 u h13 (by omega)
+        · rcases lt_or_ge u 23100 with h23 | h23
+          · exact checkTree30_sound 14 posRemW negRemW 0 0 18480 4620 cheb_t4 u h18 h23
+          · exact checkTree30_sound 14 posRemW negRemW 0 0 23100 4620 cheb_t5 u h23 (by omega)
+    simpa only [zero_add, add_zero] using h0
+  have hcomb :
+      divFloorSum neg27720 u + (if 1 ≤ u ∧ u < 220 then 1 else 0) ≤ divFloorSum pos27720 u := by
+    rw [divFloorSum_neg27720_eq, divFloorSum_pos27720_eq]
+    exact range_ok_arith_helper
+      (u + u / 6 + u / 10 + u / 15) (u / 2 + u / 3 + u / 5 + u / 30)
+      (wSum posRemW u) (wSum negRemW u) (if 1 ≤ u ∧ u < 220 then 1 else 0)
+      (f30_decomp u).1 htree
+  unfold chebyshevRangeOk
+  rw [Bool.and_eq_true, decide_eq_true_eq]
+  refine ⟨le_trans (Nat.le_add_right _ _) hcomb, ?_⟩
+  by_cases hm : 1 ≤ u ∧ u < 220
+  · simp only [if_pos hm] at hcomb
+    simp only [if_pos hm, decide_eq_true_eq]
+    exact hcomb
+  · simp [hm]
 
 private theorem cheb27720_header :
     (decide (0 < 27720) && decide (0 < 220) && decide (220 ≤ 27720) &&
@@ -94,10 +362,7 @@ theorem cheb27720_valid : chebyshevValidB 27720 220 pos27720 neg27720 = true := 
   rw [cheb27720_header, Bool.true_and, List.all_eq_true]
   intro u hu
   rw [List.mem_range] at hu
-  have hk : u / 1386 < 20 := by omega
-  have hck := (List.all_eq_true.mp cheb27720_all_chunks) (u / 1386) (List.mem_range.mpr hk)
-  exact checkChebRange_sound 220 pos27720 neg27720 12 (1386 * (u / 1386)) 1386 hck u
-    (by omega) (by omega)
+  exact cheb27720_range_ok u hu
 
 def evalFivePrime (e : ℕ × ℕ × ℕ × ℕ × ℕ) : ℕ :=
   2 ^ e.1 * 3 ^ e.2.1 * 5 ^ e.2.2.1 * 7 ^ e.2.2.2.1 * 11 ^ e.2.2.2.2

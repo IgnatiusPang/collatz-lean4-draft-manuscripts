@@ -21,3 +21,4 @@ globs = ["CollatzSynthesis.*"]
 
 [[lean_lib]]
 name = "KernelVerification"
+globs = ["KernelVerification", "KernelVerification.*"]

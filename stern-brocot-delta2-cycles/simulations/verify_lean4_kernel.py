@@ -1,16 +1,19 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 94 `.lean` targets (93 formalisation modules +
-   `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
+1. Checks exact disk parity across all 134 `.lean` targets (131 formalisation modules +
+   3 `KernelVerification` modules) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
-   entry emitted by `#print axioms` in `KernelVerification.lean`.
-3. Asserts that ALL 280 principal declarations are kernel-verified and depend strictly on
+   entry emitted by `#print axioms` in `KernelVerification/Part1.lean` and
+   `KernelVerification/Part2.lean`.
+3. Asserts that ALL 308 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
 import argparse
+import concurrent.futures
+import os
 import pathlib
 import re
 import subprocess
@@ -113,6 +116,46 @@ PAPER_TARGETS = (
     "CollatzAnalytic/SpitzerBallotCore.lean",
     "CollatzAnalytic/SpitzerBallotRenewalAndMeanderBound.lean",
     "CollatzAnalytic/UnboundedValleySurplusAndExpLock.lean",
+    "CollatzAnalytic/TwoLogWuKernelCert.lean",
+    "CollatzAnalytic/TwoLogWuKernelCore.lean",
+    "CollatzAnalytic/TwoLogWuPadeKappa9.lean",
+    "CollatzAnalytic/Kappa9CycleAndValleyUpgrades.lean",
+    "CollatzAnalytic/BilinearCarryConvolutionEnergy.lean",
+    "CollatzAnalytic/ValuationShellCore.lean",
+    "CollatzAnalytic/ValuationShellMultiplicativeConvolution.lean",
+    "CollatzAnalytic/LowPassFourierCore.lean",
+    "CollatzAnalytic/LowPassBallotTeleportationAndMartingale.lean",
+    "CollatzAnalytic/WassersteinIntervalCore.lean",
+    "CollatzAnalytic/WassersteinAntipodalCore.lean",
+    "CollatzAnalytic/WassersteinPrependingContraction.lean",
+    "CollatzAnalytic/PrependingCellTransportCore.lean",
+    "CollatzAnalytic/PrependingPrefixMixtureCore.lean",
+    "CollatzAnalytic/FejerShortIntervalCore.lean",
+    "CollatzAnalytic/SwapHypercubeCore.lean",
+    "CollatzAnalytic/SwapHypercubeFourierCore.lean",
+    "CollatzAnalytic/SwapGridConstantZCore.lean",
+    "CollatzAnalytic/SwapHypercubeCellTransportContraction.lean",
+    "CollatzAnalytic/SwapGridExitJumpAndBulkLTECore.lean",
+    "CollatzAnalytic/FejerCellLowPassCore.lean",
+    "CollatzAnalytic/ThreeBlockSwapHypercubeCore.lean",
+    "CollatzAnalytic/SeedInvariantTreeCore.lean",
+    "CollatzAnalytic/SeedInvariantBackwardTreeCore.lean",
+    "CollatzAnalytic/SeedInvariantKrasikovCert.lean",
+    "CollatzAnalytic/CycleDistinctnessPackingCore.lean",
+    "CollatzAnalytic/Campaign28StructuralBridges.lean",
+    "CollatzAnalytic/ThreeBlockSwapFourierCore.lean",
+    "CollatzAnalytic/ThreeBlockZeroSwapSparsityCore.lean",
+    "CollatzAnalytic/GeneralKConstantZBulkUniquenessCore.lean",
+    "CollatzAnalytic/AboveValleyFiberAmplificationCore.lean",
+    "CollatzAnalytic/AutonomousShortcutCycleSyracuseCore.lean",
+    "CollatzAnalytic/Campaign29StructuralBridges.lean",
+    "CollatzAnalytic/Swap3DualValuationTrigBound.lean",
+    "CollatzAnalytic/Swap3MeanderTransferOperatorCore.lean",
+    "CollatzAnalytic/DualSyracuseMultiScaleFlatteningCore.lean",
+    "CollatzAnalytic/CycleIntegralPlusOneHeightCore.lean",
+    "CollatzAnalytic/Campaign30ChainedBiRadixTransport.lean",
+    "KernelVerification/Part1.lean",
+    "KernelVerification/Part2.lean",
     "KernelVerification.lean",
 )
 
@@ -161,7 +204,22 @@ def _resolve_lean_env(lean4_dir: pathlib.Path) -> tuple[str, str]:
     return lean_path, lean_bin
 
 
-def compile_fresh(lean4_dir: pathlib.Path) -> str:
+def _compile_target(lean4_dir: pathlib.Path, lib_dir: pathlib.Path, lean_path: str, lean_bin: str, rel: str) -> tuple[str, str, float]:
+    olean = lib_dir / (rel[:-5] + ".olean")
+    olean.parent.mkdir(parents=True, exist_ok=True)
+    ts = time.time()
+    proc = subprocess.run(
+        [lean_bin, str(lean4_dir / rel), "-o", str(olean)],
+        cwd=str(lean4_dir),
+        env={"PATH": "/usr/bin:/bin", "LEAN_PATH": lean_path},
+        text=True,
+        capture_output=True,
+    )
+    assert proc.returncode == 0, f"Lean kernel error on {rel}:\n{proc.stdout}\n{proc.stderr}"
+    return (rel, proc.stdout, time.time() - ts)
+
+
+def compile_fresh(lean4_dir: pathlib.Path, jobs: int) -> str:
     assert_disk_parity(lean4_dir)
     lib_dir = lean4_dir / ".lake" / "build" / "lib" / "lean"
     tset = set(PAPER_TARGETS)
@@ -174,28 +232,91 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     deps = dict(map(read_deps, PAPER_TARGETS))
     ordered = _topo_sort(PAPER_TARGETS, deps)
     lean_path, lean_bin = _resolve_lean_env(lean4_dir)
-
+    total = len(ordered)
+    workers = max(1, jobs)
     t0 = time.time()
 
-    def compile_one(acc_stdout: str, item: tuple[int, str]) -> str:
-        idx, rel = item
-        olean = lib_dir / (rel[:-5] + ".olean")
-        olean.parent.mkdir(parents=True, exist_ok=True)
-        ts = time.time()
-        proc = subprocess.run(
-            [lean_bin, str(lean4_dir / rel), "-o", str(olean)],
-            cwd=str(lean4_dir),
-            env={"PATH": "/usr/bin:/bin", "LEAN_PATH": lean_path},
-            text=True,
-            capture_output=True,
-        )
-        assert proc.returncode == 0, f"Lean kernel error on {rel}:\n{proc.stdout}\n{proc.stderr}"
-        print(f"[{idx:2d}/{len(ordered)}] KERNEL_OK {rel} ({time.time() - ts:.2f}s)")
-        return proc.stdout if rel == "KernelVerification.lean" else acc_stdout
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        def drive(
+            completed: frozenset[str],
+            inflight: dict[concurrent.futures.Future, str],
+            verifs: dict[str, str],
+            done_count: int,
+        ) -> dict[str, str]:
+            if len(completed) == total:
+                return verifs
+            in_flight_set = set(inflight.values())
+            ready = tuple(
+                filter(
+                    lambda rel: (
+                        rel not in completed
+                        and rel not in in_flight_set
+                        and all(map(lambda d: d in completed, deps[rel]))
+                    ),
+                    ordered,
+                )
+            )
+            submitted = dict(
+                map(
+                    lambda rel: (
+                        pool.submit(_compile_target, lean4_dir, lib_dir, lean_path, lean_bin, rel),
+                        rel,
+                    ),
+                    ready,
+                )
+            )
+            merged_inflight = {**inflight, **submitted}
+            assert merged_inflight, f"Deadlocked dependency graph at {len(completed)}/{total}"
+            done_futs, pending_futs = concurrent.futures.wait(
+                tuple(merged_inflight.keys()),
+                return_when=concurrent.futures.FIRST_COMPLETED,
+            )
 
-    verif_stdout = reduce(compile_one, enumerate(ordered, 1), "")
+            def collect(item: tuple[int, concurrent.futures.Future]) -> tuple[str, str]:
+                idx, fut = item
+                rel, stdout, elapsed = fut.result()
+                print(f"[{idx:3d}/{total}] KERNEL_OK {rel} ({elapsed:.2f}s)")
+                return (rel, stdout)
+
+            collected = tuple(map(collect, enumerate(done_futs, done_count + 1)))
+            done_rels = frozenset(map(lambda x: x[0], collected))
+            new_verifs = dict(filter(lambda x: x[0].startswith("KernelVerification"), collected))
+            next_inflight = dict(map(lambda f: (f, merged_inflight[f]), pending_futs))
+            return drive(completed | done_rels, next_inflight, {**verifs, **new_verifs}, done_count + len(collected))
+
+        verif_map = drive(frozenset(), {}, {}, 0)
+
+    verif_stdout = "".join(map(lambda rel: verif_map.get(rel, ""), ordered))
     (lean4_dir / "AXIOM_AUDIT_LOG.txt").write_text(verif_stdout)
-    print(f"Compiled all {len(ordered)} modules fresh in {time.time() - t0:.2f}s.")
+    print(f"Compiled all {total} modules fresh in {time.time() - t0:.2f}s ({workers} workers).")
+    return verif_stdout
+
+
+def compile_incremental(lean4_dir: pathlib.Path) -> str:
+    assert_disk_parity(lean4_dir)
+    lib_dir = lean4_dir / ".lake" / "build" / "lib" / "lean"
+    t0 = time.time()
+    build_proc = subprocess.run(
+        ["bash", "-lc", f'export PATH="$HOME/.elan/bin:$PATH"; cd "{lean4_dir}" && lake build'],
+        text=True,
+        capture_output=True,
+    )
+    assert build_proc.returncode == 0, f"lake build failed:\n{build_proc.stdout}\n{build_proc.stderr}"
+    lean_path, lean_bin = _resolve_lean_env(lean4_dir)
+    verif_targets = (
+        "KernelVerification/Part1.lean",
+        "KernelVerification/Part2.lean",
+        "KernelVerification.lean",
+    )
+
+    def run_verif(acc: str, rel: str) -> str:
+        _, out, dt = _compile_target(lean4_dir, lib_dir, lean_path, lean_bin, rel)
+        print(f"KERNEL_AUDIT_OK {rel} ({dt:.2f}s)")
+        return acc + out
+
+    verif_stdout = reduce(run_verif, verif_targets, "")
+    (lean4_dir / "AXIOM_AUDIT_LOG.txt").write_text(verif_stdout)
+    print(f"Incremental build + kernel axiom audit completed in {time.time() - t0:.2f}s.")
     return verif_stdout
 
 
@@ -227,18 +348,35 @@ def audit_axiom_log(log_txt: str, expected_count: int = 220) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 91 Lean targets (90 formalisation modules + KernelVerification.lean) from source",
+        help="Recompile all 134 Lean targets in topological parallel DAG order from source",
+    )
+    mode.add_argument(
+        "--incremental",
+        action="store_true",
+        help="Run cached parallel lake build and kernel-audit KernelVerification modules",
+    )
+    parser.add_argument(
+        "--jobs",
+        type=int,
+        default=os.cpu_count() or 4,
+        help="Worker threads for --rebuild (defaults to os.cpu_count())",
     )
     args = parser.parse_args()
 
     lean4_dir = pathlib.Path(__file__).resolve().parent.parent / "lean4"
     assert_disk_parity(lean4_dir)
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
-    log_txt = compile_fresh(lean4_dir) if args.rebuild else log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=280)
+    if args.rebuild:
+        log_txt = compile_fresh(lean4_dir, args.jobs)
+    elif args.incremental:
+        log_txt = compile_incremental(lean4_dir)
+    else:
+        log_txt = log_path.read_text()
+    audit_axiom_log(log_txt, expected_count=308)
 
 
 if __name__ == "__main__":

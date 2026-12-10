@@ -5327,3 +5327,994 @@ CollatzAnalytic.UnboundedValleySurplusAndExpLock.foil_f2_three_x_plus_five_bound
 'CollatzAnalytic.UnboundedValleySurplusAndExpLock.foil_f2_three_x_plus_five_bounded_strict_valley_surplus_cap' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.TwoLogWuPadeKappa9.wu_transfinite_kernel_bound_and_arithmetic : (∀ (t : ℝ),
+    -12 ≤ t → t ≤ -8 → |CollatzAnalytic.TwoLogWuKernelCore.wuK t| ≤ 1 / CollatzAnalytic.TwoLogWuKernelCore.wuMK) ∧
+  (∀ (ν αa αb : ℕ),
+      αa = 8 ∨ αa = 9 ∨ αa = 12 →
+        αb = 8 ∨ αb = 9 ∨ αb = 12 →
+          ∃ z,
+            ↑(CollatzAnalytic.lcmUpTo (62 * ν + 1)) *
+                ∫ (t : ℝ) in -↑αa..-↑αb, CollatzAnalytic.TwoLogWuKernelCore.wuG ν t =
+              ↑(CollatzAnalytic.lcmUpTo (62 * ν + 1) * CollatzAnalytic.TwoLogWuKernelCore.wuQ ν) *
+                  Real.log (↑αb / ↑αa) +
+                ↑z) ∧
+    ∀ (ν : ℕ), CollatzAnalytic.TwoLogWuKernelCore.wuJ1 ν < 0 ∧ 0 < CollatzAnalytic.TwoLogWuKernelCore.wuJ2 ν
+'CollatzAnalytic.TwoLogWuPadeKappa9.wu_transfinite_kernel_bound_and_arithmetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional : ∃ C₉,
+  CollatzAnalytic.HasTwoLogMeasure 9 C₉
+'CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Kappa9CycleAndValleyUpgrades.shortcut_cycle_kappa9_unconditional_min_cap : (∃ C₉,
+    0 < C₉ ∧
+      ∀ (S x_min : ℕ),
+        1 ≤ S →
+          1 ≤ x_min →
+            CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+              (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                ↑x_min ≤ C₉ / 3 * ↑S ^ 10) ∧
+  ∃ S, 2 ^ 27 < S ∧ ↑S ^ 10 < ↑S ^ 14
+'CollatzAnalytic.Kappa9CycleAndValleyUpgrades.shortcut_cycle_kappa9_unconditional_min_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Kappa9CycleAndValleyUpgrades.exponential_horizon_strict_valley_ballot_lock_kappa9 : ∃ K₀,
+  11 ≤ K₀ ∧
+    ∀ (K : ℕ),
+      K₀ ≤ K →
+        ∀ (y₀ : ℕ),
+          2 ^ K ≤ y₀ →
+            y₀ < 2 ^ (K + 1) →
+              CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y₀ →
+                ∀ (t : ℕ),
+                  1 ≤ t →
+                    t ≤ 2 ^ (K / 11) →
+                      2 ^ t <
+                        3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal t fun k =>
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut k y₀ % 2 == 1
+'CollatzAnalytic.Kappa9CycleAndValleyUpgrades.exponential_horizon_strict_valley_ballot_lock_kappa9' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BilinearCarryConvolutionEnergy.bilinear_prefix_suffix_wordC_and_carry_convolution : ∀ (K₁ L : ℕ)
+  (w : ℕ → Bool),
+  have A₁ := CollatzAnalytic.TwoSwapCutRotation.onesTotal K₁ w;
+  have A₂ :=
+    CollatzAnalytic.TwoSwapCutRotation.onesTotal L (CollatzAnalytic.BilinearCarryConvolutionEnergy.shiftWord K₁ w);
+  have C₁ := CollatzAnalytic.TwoSwapCutRotation.wordC K₁ w;
+  have C₂ := CollatzAnalytic.TwoSwapCutRotation.wordC L (CollatzAnalytic.BilinearCarryConvolutionEnergy.shiftWord K₁ w);
+  have α₁ := (-(CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod (K₁ + L) ^ A₁ * ↑C₁)).val;
+  have β₂ := (-(CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod L ^ A₂ * ↑C₂)).val;
+  CollatzAnalytic.TwoSwapCutRotation.onesTotal (K₁ + L) w = A₁ + A₂ ∧
+    CollatzAnalytic.TwoSwapCutRotation.wordC (K₁ + L) w = 3 ^ A₂ * C₁ + 2 ^ K₁ * C₂ ∧
+      ∀ (y₀ : ℕ),
+        ↑(3 ^ (A₁ + A₂) * y₀ + CollatzAnalytic.TwoSwapCutRotation.wordC (K₁ + L) w) = 0 →
+          y₀ % 2 ^ K₁ = α₁ % 2 ^ K₁ ∧
+            ↑(y₀ / 2 ^ K₁) = ↑(α₁ / 2 ^ K₁) + CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod L ^ A₁ * ↑β₂ ∧
+              ∀ (K₂ M : ℕ),
+                L = K₂ + M →
+                  (2 ^ (K₁ + K₂) ≤ y₀ % 2 ^ (K₁ + L) ∧ y₀ % 2 ^ (K₁ + L) < 2 ^ (K₁ + K₂ + 1) ↔
+                    2 ^ K₂ ≤
+                        (↑(α₁ / 2 ^ K₁) + CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod L ^ A₁ * ↑β₂).val ∧
+                      (↑(α₁ / 2 ^ K₁) + CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod L ^ A₁ * ↑β₂).val <
+                        2 ^ (K₂ + 1))
+'CollatzAnalytic.BilinearCarryConvolutionEnergy.bilinear_prefix_suffix_wordC_and_carry_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BilinearCarryConvolutionEnergy.two_pow_filtered_additive_energy_variance_identity : ∀ (L M : ℕ),
+  M ≤ L →
+    ∀ (f : ZMod (2 ^ L) → ℝ),
+      ∑ s,
+            (CollatzAnalytic.BilinearCarryConvolutionEnergy.sumRep L f s -
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.projSumRep L M f ↑(s.val % 2 ^ (L - M)) / 2 ^ M) ^
+              2 =
+          CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L f -
+            CollatzAnalytic.BilinearCarryConvolutionEnergy.projAddEnergy L M f / 2 ^ M ∧
+        0 ≤
+            CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L f -
+              CollatzAnalytic.BilinearCarryConvolutionEnergy.projAddEnergy L M f / 2 ^ M ∧
+          ∀ (u : (ZMod (2 ^ L))ˣ),
+            (CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L fun x => f (↑u * x)) =
+              CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L f
+'CollatzAnalytic.BilinearCarryConvolutionEnergy.two_pow_filtered_additive_energy_variance_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BilinearCarryConvolutionEnergy.bilinear_convolution_centred_energy_bound : ∀ (K₂ M : ℕ),
+  1 ≤ M →
+    ∀ (μA μB : ZMod (2 ^ (K₂ + M)) → ℝ),
+      ∑ s,
+            (CollatzAnalytic.BilinearCarryConvolutionEnergy.zmodConv (K₂ + M) μA μB s -
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μA *
+                    CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μB /
+                  2 ^ (K₂ + M)) ^
+              2 =
+          ∑ d,
+            (∑ a, μA a * μA (a + d) -
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μA ^ 2 / 2 ^ (K₂ + M)) *
+              (∑ b, μB b * μB (b - d) -
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μB ^ 2 / 2 ^ (K₂ + M)) ∧
+        (∑ d,
+                (∑ a, μA a * μA (a + d) -
+                    CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μA ^ 2 / 2 ^ (K₂ + M)) ^
+                  2 =
+              CollatzAnalytic.BilinearCarryConvolutionEnergy.excAddEnergy (K₂ + M) μA ∧
+            0 ≤ CollatzAnalytic.BilinearCarryConvolutionEnergy.excAddEnergy (K₂ + M) μA) ∧
+          |∑ s ∈ CollatzAnalytic.BilinearCarryConvolutionEnergy.dyadicWindow K₂ M,
+                    CollatzAnalytic.BilinearCarryConvolutionEnergy.zmodConv (K₂ + M) μA μB s -
+                  CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μA *
+                      CollatzAnalytic.BilinearCarryConvolutionEnergy.mass (K₂ + M) μB /
+                    2 ^ M| ≤
+              √(2 ^ K₂) * √√(CollatzAnalytic.BilinearCarryConvolutionEnergy.excAddEnergy (K₂ + M) μA) *
+                √√(CollatzAnalytic.BilinearCarryConvolutionEnergy.excAddEnergy (K₂ + M) μB) ∧
+            ∃ K₁ K₂' M',
+              1 ≤ M' ∧
+                2 ^ 27 < 2 ^ (K₁ + K₂') ∧
+                  (CollatzAnalytic.BilinearCarryConvolutionEnergy.dyadicWindow K₂' M').card = 2 ^ K₂'
+'CollatzAnalytic.BilinearCarryConvolutionEnergy.bilinear_convolution_centred_energy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ValuationShellMultiplicativeConvolution.valuation_shell_multiplicative_convolution_and_odd_parity_zero : ∀
+  (L r s₀ : ℕ) (hr : r < L),
+  (Function.Injective fun w =>
+      CollatzAnalytic.ValuationShellCore.wordLift L (CollatzAnalytic.ValuationShellCore.extendWord L w)) ∧
+    (∀ (w₁ w₂ : Fin L → Bool),
+        CollatzAnalytic.ValuationShellCore.wordLift L (CollatzAnalytic.ValuationShellCore.extendWord L w₂) -
+              CollatzAnalytic.ValuationShellCore.wordLift L (CollatzAnalytic.ValuationShellCore.extendWord L w₁) ∈
+            CollatzAnalytic.ValuationShellCore.valShell L r ↔
+          (∀ (i : Fin r), w₁ ⟨↑i, ⋯⟩ = w₂ ⟨↑i, ⋯⟩) ∧ w₁ ⟨r, hr⟩ ≠ w₂ ⟨r, hr⟩) ∧
+      (∀ (u : ZMod (2 ^ (L - r))),
+          u.val % 2 = 1 →
+            CollatzAnalytic.ValuationShellCore.autoZMod L (CollatzAnalytic.ValuationShellCore.ballotLiftInd s₀ L)
+                ↑(2 ^ r * u.val) =
+              ∑ a ∈ Finset.range (r + 1),
+                ↑(CollatzAnalytic.ValuationShellCore.ballotPrefixCount s₀ r a) *
+                  CollatzAnalytic.ValuationShellCore.crossZMod (L - r)
+                    (CollatzAnalytic.ValuationShellCore.branchSuffixInd s₀ r a (L - r) false)
+                    (CollatzAnalytic.ValuationShellCore.branchSuffixInd s₀ r a (L - r) true) (3 ^ a * u)) ∧
+        ∀ (f₀ f₁ χ : ZMod (2 ^ (L - r)) → ℝ),
+          (∀ (v : ZMod (2 ^ (L - r))), χ (-v) = -χ v) →
+            ∑ v, CollatzAnalytic.ValuationShellCore.crossZMod (L - r) f₀ f₁ v * χ v = 0
+'CollatzAnalytic.ValuationShellMultiplicativeConvolution.valuation_shell_multiplicative_convolution_and_odd_parity_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ValuationShellMultiplicativeConvolution.coarse_filtered_radial_coset_annihilation_and_shell_pythagoras : ∀
+  (L M : ℕ),
+  M ≤ L →
+    ∀ (K A : ZMod (2 ^ L) → ℝ),
+      CollatzAnalytic.ValuationShellCore.IsCoarseFiltered L M K →
+        (∀ r < L - M, ∑ d ∈ CollatzAnalytic.ValuationShellCore.valShell L r, K d = 0) ∧
+          ∑ d, K d * A d =
+              K 0 * A 0 +
+                  ∑ r ∈ Finset.Ico (L - M) L,
+                    CollatzAnalytic.ValuationShellCore.shellMean L A r *
+                      ∑ d ∈ CollatzAnalytic.ValuationShellCore.valShell L r, K d +
+                ∑ r ∈ Finset.range L,
+                  ∑ d ∈ CollatzAnalytic.ValuationShellCore.valShell L r,
+                    K d * (A d - CollatzAnalytic.ValuationShellCore.shellMean L A r) ∧
+            ∀ r < L,
+              ∑ d ∈ CollatzAnalytic.ValuationShellCore.valShell L r, A d ^ 2 =
+                ↑(CollatzAnalytic.ValuationShellCore.valShell L r).card *
+                    CollatzAnalytic.ValuationShellCore.shellMean L A r ^ 2 +
+                  ∑ d ∈ CollatzAnalytic.ValuationShellCore.valShell L r,
+                    (A d - CollatzAnalytic.ValuationShellCore.shellMean L A r) ^ 2
+'CollatzAnalytic.ValuationShellMultiplicativeConvolution.coarse_filtered_radial_coset_annihilation_and_shell_pythagoras' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ValuationShellMultiplicativeConvolution.filtered_additive_energy_threshold_a_reduction : ∀ (L M : ℕ),
+  M ≤ L →
+    ∀ (K f : ZMod (2 ^ L) → ℝ),
+      CollatzAnalytic.ValuationShellCore.IsCoarseFiltered L M K →
+        ∑ d, K d * CollatzAnalytic.ValuationShellCore.autoZMod L f d =
+            ∑ d, K d * CollatzAnalytic.ValuationShellCore.autoFilt L M f d ∧
+          (∑ d, K d * CollatzAnalytic.ValuationShellCore.autoZMod L f d) ^ 2 ≤
+              (∑ d, K d ^ 2) * ∑ d, CollatzAnalytic.ValuationShellCore.autoFilt L M f d ^ 2 ∧
+            ∑ d, CollatzAnalytic.ValuationShellCore.autoFilt L M f d ^ 2 =
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L f -
+                  CollatzAnalytic.BilinearCarryConvolutionEnergy.projAddEnergy L M f / 2 ^ M ∧
+              (0 < CollatzAnalytic.BilinearCarryConvolutionEnergy.mass L f ∧
+                    ∑ d, K d ^ 2 ≤ 8 * 2 ^ M / 2 ^ L ∧
+                      CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L f -
+                          CollatzAnalytic.BilinearCarryConvolutionEnergy.projAddEnergy L M f / 2 ^ M <
+                        CollatzAnalytic.BilinearCarryConvolutionEnergy.mass L f ^ 4 / (8 * 2 ^ (L + M)) →
+                  |∑ d, K d * CollatzAnalytic.ValuationShellCore.autoZMod L f d| <
+                    CollatzAnalytic.BilinearCarryConvolutionEnergy.mass L f ^ 2 / 2 ^ L) ∧
+                ∃ L₀,
+                  ∃ M₀ ≤ L₀, 2 ^ 27 < 2 ^ L₀ ∧ (CollatzAnalytic.ValuationShellCore.valShell L₀ 0).card = 2 ^ (L₀ - 1)
+'CollatzAnalytic.ValuationShellMultiplicativeConvolution.filtered_additive_energy_threshold_a_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LowPassBallotTeleportationAndMartingale.prepending_disjoint_lift_and_fourier_teleportation : ∀
+  (L numH denH : ℕ),
+  2 * denH < numH →
+    (∀ (x : ZMod (2 ^ L)),
+        CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH denH (L + 1)
+            (CollatzAnalytic.LowPassFourierCore.mulTwoLift L x) =
+          CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH (2 * denH) L x) ∧
+      (∀ (x : ZMod (2 ^ L)),
+          CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH denH (L + 1)
+              (CollatzAnalytic.LowPassFourierCore.oddPrependLift L x) =
+            CollatzAnalytic.LowPassFourierCore.ballotLiftIndH (3 * numH) (2 * denH) L x) ∧
+        ∀ (ξ : ZMod (2 ^ (L + 1))),
+          have proj := ZMod.castHom ⋯ (ZMod (2 ^ L));
+          CollatzAnalytic.LowPassFourierCore.dftZMod (L + 1)
+              (CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH denH (L + 1)) ξ =
+            CollatzAnalytic.LowPassFourierCore.dftZMod L
+                (CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH (2 * denH) L) (proj ξ) +
+              CollatzAnalytic.LowPassFourierCore.eZMod (L + 1)
+                  (-(ξ * CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod (L + 1))) *
+                CollatzAnalytic.LowPassFourierCore.dftZMod L
+                  (CollatzAnalytic.LowPassFourierCore.ballotLiftIndH (3 * numH) (2 * denH) L)
+                  (proj (ξ * CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod (L + 1)))
+'CollatzAnalytic.LowPassBallotTeleportationAndMartingale.prepending_disjoint_lift_and_fourier_teleportation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LowPassBallotTeleportationAndMartingale.dyadic_martingale_energy_and_even_step_antipodal_annihilation : (∀
+    (j : ℕ) (g : ZMod (2 ^ (j + 1)) → ℝ),
+    CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy (j + 1) g -
+          CollatzAnalytic.BilinearCarryConvolutionEnergy.projAddEnergy (j + 1) 1 g / 2 =
+        CollatzAnalytic.LowPassFourierCore.oddFreqEnergy j g ∧
+      0 ≤ CollatzAnalytic.LowPassFourierCore.oddFreqEnergy j g) ∧
+  (∀ (L M : ℕ),
+      M ≤ L →
+        ∀ (f : ZMod (2 ^ L) → ℝ),
+          have E_tower := fun k =>
+            CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy (L - k)
+                (CollatzAnalytic.LowPassFourierCore.projTower L k f) /
+              2 ^ k;
+          CollatzAnalytic.BilinearCarryConvolutionEnergy.addEnergy L f -
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.projAddEnergy L M f / 2 ^ M =
+              ∑ k ∈ Finset.range M, (E_tower k - E_tower (k + 1)) ∧
+            ∀ k ∈ Finset.range M, 0 ≤ E_tower k - E_tower (k + 1)) ∧
+    (∀ (s₀ L : ℕ),
+        1 ≤ s₀ →
+          1 ≤ L →
+            (∀ (a : ℕ), 2 ^ (L - 1) < 3 ^ (a + s₀) → 2 ^ L < 3 ^ (a + s₀)) →
+              (∀ (x : ZMod (2 ^ L)),
+                  CollatzAnalytic.ValuationShellCore.ballotLiftInd s₀ L (x + ↑(2 ^ (L - 1))) =
+                    CollatzAnalytic.ValuationShellCore.ballotLiftInd s₀ L x) ∧
+                ∀ (ξ : ZMod (2 ^ L)),
+                  ξ.val % 2 = 1 →
+                    CollatzAnalytic.LowPassFourierCore.dftZMod L (CollatzAnalytic.ValuationShellCore.ballotLiftInd s₀ L)
+                        ξ =
+                      0) ∧
+      ∀ (s₀ N : ℕ), 1 ≤ s₀ → ∃ L, N ≤ L ∧ 1 ≤ L ∧ ∀ (a : ℕ), 2 ^ (L - 1) < 3 ^ (a + s₀) → 2 ^ L < 3 ^ (a + s₀)
+'CollatzAnalytic.LowPassBallotTeleportationAndMartingale.dyadic_martingale_energy_and_even_step_antipodal_annihilation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LowPassBallotTeleportationAndMartingale.low_pass_filtered_l4_energy_threshold_a_reduction : (∀
+    (L M R : ℕ) (K f : ZMod (2 ^ L) → ℝ),
+    CollatzAnalytic.LowPassFourierCore.IsLowPassFiltered L M R K →
+      |∑ d, K d * CollatzAnalytic.ValuationShellCore.autoZMod L f d| ≤
+        √(∑ d, K d ^ 2) * √(CollatzAnalytic.LowPassFourierCore.lowPassL4Energy L M R f)) ∧
+  (∀ (L M R : ℕ) (K f : ZMod (2 ^ L) → ℝ) (mass : ℝ),
+      0 < mass →
+        CollatzAnalytic.LowPassFourierCore.IsLowPassFiltered L M R K →
+          ∑ d, K d ^ 2 ≤ 8 * 2 ^ M / 2 ^ L →
+            CollatzAnalytic.LowPassFourierCore.lowPassL4Energy L M R f < mass ^ 4 / (8 * 2 ^ (L + M)) →
+              |∑ d, K d * CollatzAnalytic.ValuationShellCore.autoZMod L f d| < mass ^ 2 / 2 ^ L) ∧
+    (∀ (L M R : ℕ) (ξ : ZMod (2 ^ L)),
+        R < CollatzAnalytic.LowPassFourierCore.circDist L ξ →
+          ξ ∉ CollatzAnalytic.LowPassFourierCore.lowPassFreqs L M R) ∧
+      ∃ L₀ M₀ R₀ a₀,
+        2 ^ 27 < 2 ^ L₀ ∧
+          have ξ₀ := ↑(2 ^ (M₀ - 1) * 3 ^ a₀);
+          ξ₀.val % 2 ^ M₀ ≠ 0 ∧ ξ₀ ∉ CollatzAnalytic.LowPassFourierCore.lowPassFreqs L₀ M₀ R₀
+'CollatzAnalytic.LowPassBallotTeleportationAndMartingale.low_pass_filtered_l4_energy_threshold_a_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.WassersteinPrependingContraction.real_line_prepending_lift_and_wasserstein_contraction : (∀ (L : ℕ)
+    (x : ZMod (2 ^ L)),
+    CollatzAnalytic.WassersteinIntervalCore.gridPt (L + 1) (CollatzAnalytic.LowPassFourierCore.mulTwoLift L x) =
+        CollatzAnalytic.WassersteinIntervalCore.gridPt L x ∧
+      CollatzAnalytic.WassersteinIntervalCore.gridPt (L + 1) (CollatzAnalytic.LowPassFourierCore.oddPrependLift L x) =
+          (CollatzAnalytic.WassersteinIntervalCore.gridPt L x +
+                ↑(CollatzAnalytic.WassersteinIntervalCore.oddBranchR L x)) /
+              3 -
+            1 / (3 * 2 ^ (L + 1)) ∧
+        CollatzAnalytic.WassersteinIntervalCore.oddBranchR L x < 3) ∧
+  (∀ (L numH denH : ℕ),
+      2 * denH < numH →
+        0 < ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH denH (L + 1) y →
+          have M₀ := ∑ x, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH numH (2 * denH) L x;
+          have M₁ := ∑ x, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH (3 * numH) (2 * denH) L x;
+          have p₀ := M₀ / (M₀ + M₁);
+          have p₁ := M₁ / (M₀ + M₁);
+          have μ₀ :=
+            if M₀ = 0 then fun x => 1 / 2 ^ L
+            else CollatzAnalytic.WassersteinIntervalCore.ballotProbH numH (2 * denH) L;
+          have μ₁ :=
+            if M₁ = 0 then fun x => 1 / 2 ^ L
+            else CollatzAnalytic.WassersteinIntervalCore.ballotProbH (3 * numH) (2 * denH) L;
+          have w_r := fun r => CollatzAnalytic.WassersteinIntervalCore.mod3BranchMass L μ₁ r;
+          have ν_r := fun r x =>
+            if w_r r = 0 then 1 / 2 ^ L
+            else if CollatzAnalytic.WassersteinIntervalCore.oddBranchR L x = r then μ₁ x / w_r r else 0;
+          CollatzAnalytic.WassersteinIntervalCore.w1Dist (L + 1)
+              (CollatzAnalytic.WassersteinIntervalCore.ballotProbH numH denH (L + 1)) ≤
+            p₀ * (CollatzAnalytic.WassersteinIntervalCore.w1Dist L μ₀ + 1 / 2 ^ (L + 1)) +
+              p₁ *
+                (1 / 3 * ∑ r ∈ Finset.range 3, w_r r * CollatzAnalytic.WassersteinIntervalCore.w1Dist L (ν_r r) +
+                    ∑ r ∈ Finset.range 3, |w_r r - 1 / 3| +
+                  2 / 2 ^ L)) ∧
+    ∀ (L : ℕ) (x : ZMod (2 ^ L)),
+      CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (L + 1)
+          (CollatzAnalytic.LowPassFourierCore.mulTwoLift L x) =
+        0
+'CollatzAnalytic.WassersteinPrependingContraction.real_line_prepending_lift_and_wasserstein_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.WassersteinPrependingContraction.antipodal_appending_exact_half_wasserstein_and_mod3_contraction : (∀
+    (s₀ L : ℕ),
+    1 ≤ s₀ →
+      1 ≤ L →
+        0 < ∑ y, CollatzAnalytic.ValuationShellCore.ballotLiftInd s₀ (L - 1) y →
+          ⌊↑L * (Real.log 2 / Real.log 3)⌋₊ = ⌊↑(L - 1) * (Real.log 2 / Real.log 3)⌋₊ →
+            CollatzAnalytic.WassersteinIntervalCore.w1Dist L
+                  (CollatzAnalytic.WassersteinAntipodalCore.ballotProb s₀ L) =
+                1 / 2 *
+                  CollatzAnalytic.WassersteinIntervalCore.w1Dist (L - 1)
+                    (CollatzAnalytic.WassersteinAntipodalCore.ballotProb s₀ (L - 1)) ∧
+              CollatzAnalytic.WassersteinIntervalCore.mod3TV L
+                    (CollatzAnalytic.WassersteinAntipodalCore.ballotProb s₀ L) =
+                  1 / 2 *
+                    CollatzAnalytic.WassersteinIntervalCore.mod3TV (L - 1)
+                      (CollatzAnalytic.WassersteinAntipodalCore.ballotProb s₀ (L - 1)) ∧
+                CollatzAnalytic.WassersteinIntervalCore.mod3L2Sq L
+                    (CollatzAnalytic.WassersteinAntipodalCore.ballotProb s₀ L) =
+                  1 / 4 *
+                    CollatzAnalytic.WassersteinIntervalCore.mod3L2Sq (L - 1)
+                      (CollatzAnalytic.WassersteinAntipodalCore.ballotProb s₀ (L - 1))) ∧
+  ∀ (N : ℕ), ∃ L, N ≤ L ∧ 1 ≤ L ∧ ⌊↑L * (Real.log 2 / Real.log 3)⌋₊ = ⌊↑(L - 1) * (Real.log 2 / Real.log 3)⌋₊
+'CollatzAnalytic.WassersteinPrependingContraction.antipodal_appending_exact_half_wasserstein_and_mod3_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.WassersteinPrependingContraction.wasserstein_tent_threshold_a_and_three_adic_tv_reduction : (∀ (K M : ℕ)
+    (μ : ZMod (2 ^ (K + M)) → ℝ),
+    CollatzAnalytic.WassersteinIntervalCore.IsProbWeight (K + M) μ →
+      (∀ (δ : ℝ),
+          0 < δ →
+            ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1), μ x ≤
+              1 / 2 ^ M + 2 / 2 ^ (K + M) + 2 * δ + CollatzAnalytic.WassersteinIntervalCore.w1Dist (K + M) μ / δ) ∧
+        ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1), μ x ≤
+          1 / 2 ^ M + 2 / 2 ^ (K + M) + 3 * √(CollatzAnalytic.WassersteinIntervalCore.w1Dist (K + M) μ)) ∧
+  (∀ (C γ : ℝ),
+      0 < C →
+        0 < γ →
+          (∀ (L : ℕ),
+              1 ≤ L →
+                CollatzAnalytic.WassersteinIntervalCore.w1Dist L
+                    (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ≤
+                  C * 2 ^ (-γ * ↑L)) →
+            ∃ δ₀ C',
+              0 < δ₀ ∧
+                0 < C' ∧
+                  ∃ K₀,
+                    ∀ (K : ℕ),
+                      K₀ ≤ K →
+                        have M := ⌊min (1 / 2) (γ / 4) * ↑K⌋₊;
+                        ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1),
+                            CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (K + M) x ≤
+                          C' *
+                            2 ^
+                              ((CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy (Real.log 2 / Real.log 3) -
+                                  δ₀) *
+                                ↑K)) ∧
+    (∀ (C β : ℝ),
+        0 < C →
+          0 < β →
+            (∀ (L : ℕ),
+                2 ≤ L →
+                  CollatzAnalytic.WassersteinIntervalCore.w1Dist L
+                      (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ≤
+                    C * ↑L ^ (-β)) →
+              ∃ η C'',
+                0 < η ∧
+                  0 < C'' ∧
+                    ∃ K₀,
+                      2 ≤ K₀ ∧
+                        ∀ (K : ℕ),
+                          K₀ ≤ K →
+                            have M := ⌊β / 4 * Real.logb 2 ↑K⌋₊;
+                            ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1),
+                                CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (K + M) x ≤
+                              C'' / (↑K * √↑K * ↑K ^ η) *
+                                2 ^
+                                  (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy
+                                      (Real.log 2 / Real.log 3) *
+                                    ↑K)) ∧
+      (∀ (a ε : ℕ → ℝ) (n₀ m : ℕ),
+          (∀ (n : ℕ), 0 ≤ a n) →
+            (∀ (n : ℕ), a (n + 1) ≤ 1 / 3 * a n + ε n) →
+              a (n₀ + m) ≤ (1 / 3) ^ m * a n₀ + ∑ j ∈ Finset.range m, (1 / 3) ^ (m - 1 - j) * ε (n₀ + j)) ∧
+        ∃ K₀ M₀, 2 ^ 27 < 2 ^ (K₀ + M₀) ∧ 1 ≤ M₀ ∧ 1 / 2 ^ M₀ + 2 / 2 ^ (K₀ + M₀) < 1 / 500
+'CollatzAnalytic.WassersteinPrependingContraction.wasserstein_tent_threshold_a_and_three_adic_tv_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SwapHypercubeCellTransportContraction.m_step_prepending_cell_transport_and_log_depth_reduction : (∀
+    (m n : ℕ),
+    0 < ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (m + n) y →
+      have V := Finset.filter (CollatzAnalytic.LowPassFourierCore.ballotValidH 1 1 m) Finset.univ;
+      have M_tot := ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (m + n) y;
+      have M_v := fun v =>
+        ∑ x,
+          CollatzAnalytic.LowPassFourierCore.ballotLiftIndH
+            (3 ^ CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v) (2 ^ m) n x;
+      have p_v := fun v => M_v v / M_tot;
+      have μ_v := fun v y =>
+        if M_v v = 0 then 1 / 2 ^ (m + n)
+        else
+          ∑ x with CollatzAnalytic.PrependingPrefixMixtureCore.prefixLift m n v x = y,
+            CollatzAnalytic.WassersteinIntervalCore.ballotProbH
+              (3 ^ CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v) (2 ^ m) n x;
+      ∑ v ∈ V, p_v v = 1 ∧
+        (∀ v ∈ V, 0 ≤ p_v v) ∧
+          CollatzAnalytic.WassersteinIntervalCore.w1Dist (m + n)
+                (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 (m + n)) ≤
+              ∑ v ∈ V,
+                p_v v *
+                  (2 / 3 ^ CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v +
+                      CollatzAnalytic.PrependingCellTransportCore.w1CellDist
+                        (CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v) (m + n) (μ_v v) +
+                    3 ^ CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v / 2 ^ (m + n)) ∧
+            CollatzAnalytic.WassersteinIntervalCore.w1Dist (m + n)
+                (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 (m + n)) ≤
+              ∑ v ∈ V,
+                p_v v *
+                  (2 / 3 ^ CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v +
+                      CollatzAnalytic.PrependingCellTransportCore.cellTV
+                        (CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v) (m + n) (μ_v v) +
+                    3 ^ CollatzAnalytic.PrependingPrefixMixtureCore.onesFin m v / 2 ^ (m + n))) ∧
+  (∀ (K M R : ℕ),
+      1 ≤ K →
+        1 ≤ M →
+          2 ≤ R →
+            ∀ (w : ZMod (2 ^ (K + M)) → ℝ),
+              CollatzAnalytic.WassersteinIntervalCore.IsProbWeight (K + M) w →
+                ∀ (ε : ℝ),
+                  0 ≤ ε →
+                    (∀ (ξ : ZMod (2 ^ (K + M))),
+                        ξ ≠ 0 →
+                          CollatzAnalytic.LowPassFourierCore.circDist (K + M) ξ < R →
+                            ‖CollatzAnalytic.LowPassFourierCore.dftZMod (K + M) w ξ‖ ≤ ε) →
+                      ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1), w x ≤
+                        2 * (2 ^ K / 2 ^ (K + M) + ε + 2 ^ (K + M) / (2 ^ K * ↑R))) ∧
+    (∀ (C β : ℝ) (a : ℕ → ℕ),
+        0 < C →
+          0 < β →
+            (∀ (L : ℕ),
+                2 ≤ L →
+                  2 / 3 ^ a L +
+                        CollatzAnalytic.PrependingCellTransportCore.cellTV (a L) L
+                          (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) +
+                      3 ^ a L / 2 ^ L ≤
+                    C * ↑L ^ (-β)) →
+              ∃ η C'',
+                0 < η ∧
+                  0 < C'' ∧
+                    ∃ K₀,
+                      2 ≤ K₀ ∧
+                        ∀ (K : ℕ),
+                          K₀ ≤ K →
+                            have M := ⌊β / 4 * Real.logb 2 ↑K⌋₊;
+                            ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1),
+                                CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (K + M) x ≤
+                              C'' / (↑K * √↑K * ↑K ^ η) *
+                                2 ^
+                                  (CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy
+                                      (Real.log 2 / Real.log 3) *
+                                    ↑K)) ∧
+      ∀ (C γ : ℝ) (a : ℕ → ℕ),
+        0 < C →
+          0 < γ →
+            (∀ (L : ℕ),
+                1 ≤ L →
+                  2 / 3 ^ a L +
+                        CollatzAnalytic.PrependingCellTransportCore.cellTV (a L) L
+                          (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) +
+                      3 ^ a L / 2 ^ L ≤
+                    C * 2 ^ (-γ * ↑L)) →
+              ∃ δ₀ C',
+                0 < δ₀ ∧
+                  0 < C' ∧
+                    ∃ K₀,
+                      ∀ (K : ℕ),
+                        K₀ ≤ K →
+                          have M := ⌊min (1 / 2) (γ / 4) * ↑K⌋₊;
+                          ∑ x with 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1),
+                              CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 (K + M) x ≤
+                            C' *
+                              2 ^
+                                ((CollatzAnalytic.BidirectionalSubwordCollisionVise.binEntropy
+                                      (Real.log 2 / Real.log 3) -
+                                    δ₀) *
+                                  ↑K)
+'CollatzAnalytic.SwapHypercubeCellTransportContraction.m_step_prepending_cell_transport_and_log_depth_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SwapHypercubeCellTransportContraction.swap_hypercube_partition_nonfourier_convexity_and_cosine_product : (∀
+    (L : ℕ),
+    CollatzAnalytic.SwapHypercubeCore.ballotWords L =
+        (CollatzAnalytic.SwapHypercubeCore.canonBallotWords L).biUnion
+          (CollatzAnalytic.SwapHypercubeCore.fiberFinset L) ∧
+      (∀ w₀ ∈ CollatzAnalytic.SwapHypercubeCore.canonBallotWords L,
+          (CollatzAnalytic.SwapHypercubeCore.fiberFinset L w₀).card =
+            2 ^ (CollatzAnalytic.SwapHypercubeCore.activePairSet L w₀).card) ∧
+        ∀ w₁ ∈ CollatzAnalytic.SwapHypercubeCore.canonBallotWords L,
+          ∀ w₂ ∈ CollatzAnalytic.SwapHypercubeCore.canonBallotWords L,
+            w₁ ≠ w₂ →
+              Disjoint (CollatzAnalytic.SwapHypercubeCore.fiberFinset L w₁)
+                (CollatzAnalytic.SwapHypercubeCore.fiberFinset L w₂)) ∧
+  (∀ (L : ℕ),
+      0 < ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 L y →
+        CollatzAnalytic.WassersteinIntervalCore.w1Dist L (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ≤
+            ∑ w₀ ∈ CollatzAnalytic.SwapHypercubeCore.canonBallotWords L,
+              ↑(CollatzAnalytic.SwapHypercubeCore.fiberFinset L w₀).card /
+                  ↑(CollatzAnalytic.SwapHypercubeCore.ballotWords L).card *
+                CollatzAnalytic.WassersteinIntervalCore.w1Dist L
+                  (CollatzAnalytic.SwapHypercubeFourierCore.fiberProb L w₀) ∧
+          CollatzAnalytic.WassersteinIntervalCore.mod3TV L (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ≤
+            ∑ w₀ ∈ CollatzAnalytic.SwapHypercubeCore.canonBallotWords L,
+              ↑(CollatzAnalytic.SwapHypercubeCore.fiberFinset L w₀).card /
+                  ↑(CollatzAnalytic.SwapHypercubeCore.ballotWords L).card *
+                CollatzAnalytic.WassersteinIntervalCore.mod3TV L
+                  (CollatzAnalytic.SwapHypercubeFourierCore.fiberProb L w₀)) ∧
+    (∀ (L : ℕ) (w₀ : Fin L → Bool),
+        CollatzAnalytic.SwapHypercubeCore.canonWord L w₀ = w₀ →
+          ∀ (ξ : ZMod (2 ^ L)),
+            ‖CollatzAnalytic.LowPassFourierCore.dftZMod L (CollatzAnalytic.SwapHypercubeFourierCore.fiberProb L w₀) ξ‖ =
+              ∏ r ∈ CollatzAnalytic.SwapHypercubeCore.activePairSet L w₀,
+                |Real.cos (Real.pi * ↑(ξ * CollatzAnalytic.SwapHypercubeCore.swapDelta L w₀ r).val / 2 ^ L)|) ∧
+      (∀ (L : ℕ) (ξ : ZMod (2 ^ L)),
+          ‖CollatzAnalytic.LowPassFourierCore.dftZMod L (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ξ‖ ≤
+            CollatzAnalytic.SwapHypercubeFourierCore.swapCosineAvg L ξ) ∧
+        ∀ (R : ℕ),
+          {w |
+                CollatzAnalytic.LowPassFourierCore.ballotValidH 1 1 (2 * R) w ∧
+                  CollatzAnalytic.SwapHypercubeCore.activePairSet (2 * R) w = ∅}.card ≤
+            2 ^ R
+'CollatzAnalytic.SwapHypercubeCellTransportContraction.swap_hypercube_partition_nonfourier_convexity_and_cosine_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SwapHypercubeCellTransportContraction.swap_grid_connected_component_constant_z_rigidity : (∀
+    (L k r a : ℕ),
+    3 ^ a ∣ CollatzAnalytic.SwapGridConstantZCore.zGrid L k r a ∧
+      2 ^ (L - 2 * r) ∣ CollatzAnalytic.SwapGridConstantZCore.zGrid L k r a + ↑k ∧
+        (0 < k → k < 2 ^ (L - 2 * r) → CollatzAnalytic.SwapGridConstantZCore.zGrid L k r a ≠ 0)) ∧
+  (∀ (L k : ℕ) (p q : ℕ × ℕ),
+      CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L k p.1 p.2 →
+        CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L k q.1 q.2 →
+          CollatzAnalytic.SwapGridConstantZCore.IsBallotAdjStep p q →
+            CollatzAnalytic.SwapGridConstantZCore.zGrid L k q.1 q.2 =
+              CollatzAnalytic.SwapGridConstantZCore.zGrid L k p.1 p.2) ∧
+    ∀ (L k n : ℕ) (γ : Fin (n + 1) → ℕ × ℕ),
+      (∀ (i : Fin (n + 1)), CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L k (γ i).1 (γ i).2) →
+        (∀ (i : Fin n), CollatzAnalytic.SwapGridConstantZCore.IsBallotAdjStep (γ i.castSucc) (γ i.succ)) →
+          have Z_C := CollatzAnalytic.SwapGridConstantZCore.zGrid L k (γ 0).1 (γ 0).2;
+          (∀ (i : Fin (n + 1)), CollatzAnalytic.SwapGridConstantZCore.zGrid L k (γ i).1 (γ i).2 = Z_C) ∧
+            (∀ (i : Fin (n + 1)), 3 ^ (γ i).2 ∣ Z_C) ∧
+              (∀ (i : Fin (n + 1)), 2 ^ (L - 2 * (γ i).1) ∣ Z_C + ↑k) ∧
+                ∀ (i : Fin (n + 1)), 20 * |Z_C| ≤ 3 ^ (γ i).2 * 2 ^ (L - 2 * (γ i).1)
+'CollatzAnalytic.SwapHypercubeCellTransportContraction.swap_grid_connected_component_constant_z_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign28StructuralBridges.swap_grid_exit_jump_bulk_lte_and_low_pass_fejer_cell_tv : (∀ {L k r a : ℕ},
+    CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L k r a →
+      4 ≤ L - 2 * r →
+        ¬3 ∣
+              CollatzAnalytic.SwapGridConstantZCore.srem (L - 2 * r)
+                (CollatzAnalytic.SwapGridConstantZCore.gridResidue L k r a) →
+          let M' := L - 2 * (r + 1);
+          have u' :=
+            CollatzAnalytic.SwapGridConstantZCore.srem M'
+              (CollatzAnalytic.SwapGridConstantZCore.gridResidue L k (r + 1) (a + 1));
+          |Real.cos (Real.pi * ↑u' / 2 ^ M')| ≤ Real.cos (4 * Real.pi / 15) ∧
+            |Real.cos (Real.pi * ↑u' / 2 ^ M')| ≤ 68 / 100) ∧
+  (∀ {L r a : ℕ},
+      CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L 1 r a →
+        a ≤ 2 * r →
+          CollatzAnalytic.SwapGridConstantZCore.zGrid L 1 r a ≠ -1 →
+            4 * L < 2 ^ (L - 2 * r) → ∀ (v : ℕ), |CollatzAnalytic.SwapGridConstantZCore.zGrid L 1 r a| ≠ 3 ^ v) ∧
+    (∀ {a L H R : ℕ},
+        1 ≤ a →
+          1 ≤ H →
+            2 ≤ R →
+              R ≤ 2 ^ L →
+                H + (2 ^ L + 3 ^ a - 1) / 3 ^ a + 1 ≤ 2 ^ L →
+                  0 < ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 L y →
+                    ∀ (ε : ℝ),
+                      0 ≤ ε →
+                        (∀ (ξ : ZMod (2 ^ L)),
+                            ξ ≠ 0 →
+                              CollatzAnalytic.LowPassFourierCore.circDist L ξ < R →
+                                CollatzAnalytic.SwapHypercubeFourierCore.swapCosineAvg L ξ ≤ ε) →
+                          CollatzAnalytic.PrependingCellTransportCore.cellTV a L
+                              (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ≤
+                            3 ^ a / 2 * (2 * ↑H / 2 ^ L + 1 / 2 ^ L + 2 ^ L / (↑H * ↑R)) +
+                              (1 + 3 ^ a * (↑H + 1) / 2 ^ L) * ↑R * ε) ∧
+      (∀ (L : ℕ),
+          CollatzAnalytic.SwapHypercubeCore.ballotWords L =
+            (CollatzAnalytic.ThreeBlockSwapHypercubeCore.canonBallotWords3 L).biUnion
+              (CollatzAnalytic.ThreeBlockSwapHypercubeCore.fiberFinset3 L)) ∧
+        (∀ (L a r : ℕ),
+            have inv3 := CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod L;
+            have Δ₁ := 2 ^ (3 * r) * inv3 ^ (a + 1);
+            have Δ₂ := 2 ^ (3 * r) * inv3 ^ (a + 2);
+            (-(2 ^ (3 * r + 1) * inv3 ^ (a + 1)) - -(2 ^ (3 * r) * inv3 ^ (a + 1)) = -Δ₁ ∧
+                -(2 ^ (3 * r + 2) * inv3 ^ (a + 1)) - -(2 ^ (3 * r) * inv3 ^ (a + 1)) = -3 * Δ₁) ∧
+              -(2 ^ (3 * r) * inv3 ^ (a + 1) + 2 ^ (3 * r + 2) * inv3 ^ (a + 2)) -
+                    -(2 ^ (3 * r) * inv3 ^ (a + 1) + 2 ^ (3 * r + 1) * inv3 ^ (a + 2)) =
+                  -2 * Δ₂ ∧
+                -(2 ^ (3 * r + 1) * inv3 ^ (a + 1) + 2 ^ (3 * r + 2) * inv3 ^ (a + 2)) -
+                    -(2 ^ (3 * r) * inv3 ^ (a + 1) + 2 ^ (3 * r + 1) * inv3 ^ (a + 2)) =
+                  -5 * Δ₂) ∧
+          ∀ (ι : Type) (I : Finset ι) (a L : ℕ) (p : ι → ℝ) (μ : ι → ZMod (2 ^ L) → ℝ) (w : ZMod (2 ^ L) → ℝ),
+            (∀ i ∈ I, 0 ≤ p i) →
+              ∑ i ∈ I, p i = 1 →
+                (∀ (x : ZMod (2 ^ L)), w x = ∑ i ∈ I, p i * μ i x) →
+                  CollatzAnalytic.PrependingCellTransportCore.cellTV a L w ≤
+                    ∑ i ∈ I, p i * CollatzAnalytic.PrependingCellTransportCore.cellTV a L (μ i)
+'CollatzAnalytic.Campaign28StructuralBridges.swap_grid_exit_jump_bulk_lte_and_low_pass_fejer_cell_tv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign28StructuralBridges.seed_invariant_backward_amplification_and_zero_outlier_extinction : (∀
+    {S : ℕ → Prop},
+    CollatzAnalytic.SeedInvariantBackwardTree.IsBackwardCollatzClosed S →
+      ∀ {x₀ X : ℕ},
+        1 ≤ x₀ →
+          x₀ % 3 ≠ 0 →
+            S x₀ →
+              x₀ ≤ X →
+                1 / (1000000 * 30256 * ↑x₀ ^ (73 / 100)) * ↑X ^ (73 / 100) ≤
+                  ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount S X)) ∧
+  (∀ {S : ℕ → Prop},
+      CollatzAnalytic.SeedInvariantBackwardTree.IsBackwardCollatzClosed S →
+        ∀ {x₀ X : ℕ},
+          1 ≤ x₀ →
+            x₀ % 3 ≠ 0 →
+              S x₀ →
+                x₀ ≤ X →
+                  1 / (1000000 * 63673 * ↑x₀ ^ (81 / 100)) * ↑X ^ (81 / 100) ≤
+                    ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount S X)) ∧
+    ((∀ (c : ℝ),
+          0 < c →
+            ∃ X₀,
+              ∀ (X : ℕ),
+                X₀ ≤ X →
+                  ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount
+                        CollatzAnalytic.SeedInvariantBackwardTree.UnboundedOrbit X) <
+                    c * ↑X ^ (81 / 100)) →
+        ∀ (x : ℕ), 1 ≤ x → ¬CollatzAnalytic.SeedInvariantBackwardTree.UnboundedOrbit x) ∧
+      ((∀ (c : ℝ),
+            0 < c →
+              ∃ X₀,
+                ∀ (X : ℕ),
+                  X₀ ≤ X →
+                    ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount
+                          (fun n => ∀ (t : ℕ), CollatzAnalytic.CycleWordFoundations.iterShortcut t n ≠ 1) X) <
+                      c * ↑X ^ (81 / 100)) →
+          ∀ (x S : ℕ),
+            1 ≤ x →
+              1 ≤ S →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut S x = x →
+                  ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x = 1) ∧
+        2 ^ (-73 / 100) + 1 / 5 * (5 / 2) ^ (73 / 100) < 1
+'CollatzAnalytic.Campaign28StructuralBridges.seed_invariant_backward_amplification_and_zero_outlier_extinction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign28StructuralBridges.cycle_distinctness_packing_stratified_ceiling_and_kappa_lock : (∀
+    {m x_min : ℕ},
+    1 ≤ m →
+      5 ≤ x_min →
+        ∀ (x : Fin m → ℕ),
+          Function.Injective x →
+            (∀ (j : Fin m), x j % 2 = 1 ∧ x j % 3 ≠ 0) →
+              (∀ (j : Fin m), x_min ≤ x j) →
+                ∑ t, Real.log (1 + 1 / (3 * ↑(x t))) ≤ 1 / 9 * Real.log (1 + 3 * ↑m / (↑x_min - 3))) ∧
+  (∀ {k m_k x_min : ℕ},
+      1 ≤ k →
+        1 ≤ m_k →
+          1 ≤ x_min →
+            ∀ (y : Fin m_k → ℕ),
+              StrictMono y →
+                (∀ (j : Fin m_k), y j % 3 ≠ 0) →
+                  (∀ (j : Fin m_k), (3 * y j + 1) % 2 ^ (k + 1) = 2 ^ k) →
+                    (∀ (j : Fin m_k), x_min ≤ y j) →
+                      ∑ j, Real.log (1 + 1 / (3 * ↑(y j))) ≤
+                        Real.log (1 + 1 / (3 * ↑x_min)) +
+                          1 / (9 * 2 ^ k) * Real.log (1 + 3 * 2 ^ k * ↑(m_k - 1) / (↑x_min + 2 ^ (k - 1)))) ∧
+    (∀ {x₀ c C D : ℕ}, D * x₀ = c * C → c.Coprime x₀ → c ∣ D) ∧
+      (have x := ![5, 11];
+        have a := ![1, 3];
+        (∀ (t : Fin 2), 2 ^ a t * x ⟨(↑t + 1) % 2, ⋯⟩ = 3 * x t + 7) ∧
+          7 ∣ 2 ^ ∑ t, a t - 3 ^ 2 ∧ 3 ^ 2 * (1 + 3 * 2 / 2) ^ (1 / 9) < 2 ^ ∑ t, a t) ∧
+        (∃ C₉,
+            0 < C₉ ∧
+              ∀ (S x_min : ℕ),
+                1 ≤ S →
+                  1 ≤ x_min →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                      (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                        ↑x_min ≤ C₉ / 3 * ↑S ^ 10) ∧
+          ∀ {m x_min : ℕ} (hm : 1 ≤ m),
+            5 ≤ x_min →
+              ∀ (x a : Fin m → ℕ),
+                Function.Injective x →
+                  (∀ (t : Fin m), x t % 2 = 1 ∧ x t % 3 ≠ 0) →
+                    (∀ (t : Fin m), x_min ≤ x t) →
+                      (∀ (t : Fin m), 2 ^ a t * x ⟨(↑t + 1) % m, ⋯⟩ = 3 * x t + 1) →
+                        2 ^ ∑ t, a t ≤ 3 ^ m * (1 + 3 * ↑m / 2) ^ (1 / 9)
+'CollatzAnalytic.Campaign28StructuralBridges.cycle_distinctness_packing_stratified_ceiling_and_kappa_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign29StructuralBridges.campaign29_three_block_fourier_sparsity_and_general_k_constant_z : (∀
+    (L : ℕ) {w₀ : Fin L → Bool},
+    w₀ ∈ CollatzAnalytic.ThreeBlockSwapHypercubeCore.canonBallotWords3 L →
+      (CollatzAnalytic.ThreeBlockSwapHypercubeCore.fiberFinset3 L w₀).card =
+        3 ^ (CollatzAnalytic.ThreeBlockSwapHypercubeCore.activeTripleSet L w₀).card) ∧
+  (∀ (L : ℕ),
+      0 < ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 L y →
+        ∀ (ξ : ZMod (2 ^ L)),
+          ‖CollatzAnalytic.LowPassFourierCore.dftZMod L (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ξ‖ ≤
+            CollatzAnalytic.ThreeBlockSwapFourierCore.swap3Avg L ξ) ∧
+    (∀ {a L H R : ℕ},
+        1 ≤ a →
+          1 ≤ H →
+            2 ≤ R →
+              R ≤ 2 ^ L →
+                H + (2 ^ L + 3 ^ a - 1) / 3 ^ a + 1 ≤ 2 ^ L →
+                  0 < ∑ y, CollatzAnalytic.LowPassFourierCore.ballotLiftIndH 1 1 L y →
+                    ∀ (ε : ℝ),
+                      0 ≤ ε →
+                        (∀ (ξ : ZMod (2 ^ L)),
+                            ξ ≠ 0 →
+                              CollatzAnalytic.LowPassFourierCore.circDist L ξ < R →
+                                CollatzAnalytic.ThreeBlockSwapFourierCore.swap3Avg L ξ ≤ ε) →
+                          CollatzAnalytic.PrependingCellTransportCore.cellTV a L
+                              (CollatzAnalytic.WassersteinIntervalCore.ballotProbH 1 1 L) ≤
+                            3 ^ a / 2 * (2 * ↑H / 2 ^ L + 1 / 2 ^ L + 2 ^ L / (↑H * ↑R)) +
+                              (1 + 3 ^ a * (↑H + 1) / 2 ^ L) * ↑R * ε) ∧
+      ((∀ (R : ℕ),
+            2 * 2 ^ R * (CollatzAnalytic.ThreeBlockZeroSwapSparsityCore.zeroSwapBallotWords3 (3 * R)).card ≤
+              3 * 5 ^ R) ∧
+          5 ^ 2 < 2 ^ 5) ∧
+        (∀ {L k r a : ℕ}, ¬3 ^ a ∣ k → CollatzAnalytic.SwapGridConstantZCore.zGrid L k r a ≠ -↑k) ∧
+          (∀ {L w u r a : ℕ},
+              CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L (2 ^ w * 3 ^ u) r a →
+                u < a →
+                  a ≤ 2 * r →
+                    4 * L < 2 ^ (L - 2 * r) →
+                      ∀ (v : ℕ), |CollatzAnalytic.SwapGridConstantZCore.zGrid L (2 ^ w * 3 ^ u) r a| ≠ 3 ^ v) ∧
+            ∀ {L k r₁ a₁ r₂ a₂ v₁ v₂ : ℕ},
+              CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L k r₁ a₁ →
+                CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L k r₂ a₂ →
+                  a₁ ≤ 2 * r₁ →
+                    a₂ ≤ 2 * r₂ →
+                      4 * L < 2 ^ (L - 2 * r₁) →
+                        4 * L < 2 ^ (L - 2 * r₂) →
+                          |CollatzAnalytic.SwapGridConstantZCore.zGrid L k r₁ a₁| = 3 ^ v₁ →
+                            |CollatzAnalytic.SwapGridConstantZCore.zGrid L k r₂ a₂| = 3 ^ v₂ →
+                              v₁ = v₂ ∧
+                                CollatzAnalytic.SwapGridConstantZCore.zGrid L k r₁ a₁ =
+                                  CollatzAnalytic.SwapGridConstantZCore.zGrid L k r₂ a₂
+'CollatzAnalytic.Campaign29StructuralBridges.campaign29_three_block_fourier_sparsity_and_general_k_constant_z' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign29StructuralBridges.campaign29_above_valley_disjoint_fibers_and_coprime3_amplification : (∀
+    {y₁ y₂ : ℕ},
+    CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y₁ →
+      CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsStrictForeverValley y₂ →
+        y₁ ≠ y₂ →
+          ∀ (n : ℕ),
+            ¬(CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach y₁ n ∧
+                CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach y₂ n)) ∧
+  (∀ {n : ℕ},
+      1 ≤ n →
+        CollatzAnalytic.SeedInvariantBackwardTree.UnboundedOrbit n →
+          ∃! y,
+            CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsUnboundedStrictValley y ∧
+              CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach y n) ∧
+    (∀ {y X : ℕ},
+        1 ≤ y →
+          y % 3 = 0 →
+            (Finset.filter (CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach y)
+                  (Finset.Icc 1 X)).card ≤
+              Nat.log 2 X + 1) ∧
+      (∀ {x₀ : ℕ},
+          1 ≤ x₀ →
+            CollatzAnalytic.SeedInvariantBackwardTree.UnboundedOrbit x₀ →
+              ∃ ystar,
+                7 ≤ ystar ∧
+                  (ystar % 12 = 7 ∨ ystar % 12 = 11) ∧
+                    CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsUnboundedStrictValley ystar ∧
+                      ∃ cstar,
+                        0 < cstar ∧
+                          ∀ (X₀ : ℕ),
+                            ∃ X,
+                              X₀ ≤ X ∧
+                                cstar * ↑X ^ (81 / 100) ≤
+                                  ↑(Finset.filter
+                                        (CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach ystar)
+                                        (Finset.Icc 1 X)).card) ∧
+        ((∀ (y : ℕ),
+            7 ≤ y →
+              y % 3 ≠ 0 →
+                CollatzAnalytic.Tier3CNoSkippingValleyLadder.IsUnboundedStrictValley y →
+                  ∀ (c : ℝ),
+                    0 < c →
+                      ∃ X₀,
+                        ∀ (X : ℕ),
+                          X₀ ≤ X →
+                            ↑(Finset.filter (CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach y)
+                                    (Finset.Icc 1 X)).card <
+                              c * ↑X ^ (81 / 100)) →
+          CollatzAnalytic.Tier3CNoSkippingValleyLadder.Tier3C_NoUnboundedOrbits)
+'CollatzAnalytic.Campaign29StructuralBridges.campaign29_above_valley_disjoint_fibers_and_coprime3_amplification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign29StructuralBridges.campaign29_autonomous_shortcut_cycle_packing_and_harmonic_vise : (∃ C₉,
+    0 < C₉ ∧
+      ∀ {x₀ S : ℕ},
+        1 ≤ x₀ →
+          1 ≤ S →
+            CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+              (∀ (t : ℕ), CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ ≠ 1) →
+                ∃ x_min P m,
+                  ∃ (_hm : 2 ≤ m),
+                    ∃ x a,
+                      7 ≤ x_min ∧
+                        m < P ∧
+                          P ≤ S ∧
+                            Function.Injective x ∧
+                              ∑ t, a t = P ∧
+                                (∀ (t : Fin m), x t % 2 = 1 ∧ x t % 3 ≠ 0 ∧ x_min ≤ x t) ∧
+                                  (∀ (t : Fin m), 2 ^ a t * x ⟨(↑t + 1) % m, ⋯⟩ = 3 * x t + 1) ∧
+                                    ↑P * Real.log 2 - ↑m * Real.log 3 ≤ 1 / 9 * Real.log (1 + 3 * ↑m / (↑x_min - 3)) ∧
+                                      2 ^ P ≤ 3 ^ m * (1 + 3 * ↑m / 4) ^ (1 / 9) ∧
+                                        3 / (C₉ * ↑P ^ 9) ≤ ∑ t, 1 / ↑(x t) ∧
+                                          ↑x_min - 3 ≤ C₉ / 3 * ↑m * ↑P ^ 9 ∧
+                                            3 / (2 * C₉ * ↑P ^ 9) ≤
+                                              ∑ t with ↑(x t) ≤ 2 * C₉ / 3 * ↑m * ↑P ^ 9, 1 / ↑(x t)) ∧
+  have x := ![5, 11];
+  have a := ![1, 3];
+  (∀ (t : Fin 2), 2 ^ a t * x ⟨(↑t + 1) % 2, ⋯⟩ = 3 * x t + 7) ∧
+    7 ∣ 2 ^ ∑ t, a t - 3 ^ 2 ∧ 3 ^ 2 * (1 + 3 * 2 / 2) ^ (1 / 9) < 2 ^ ∑ t, a t
+'CollatzAnalytic.Campaign29StructuralBridges.campaign29_autonomous_shortcut_cycle_packing_and_harmonic_vise' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_swap3_transfer_operator_and_dual_valuation_contraction : (∀
+    (L : ℕ) (ξ : ZMod (2 ^ L)),
+    CollatzAnalytic.ThreeBlockSwapFourierCore.swap3Avg L ξ =
+      CollatzAnalytic.Swap3MeanderTransferOperatorCore.swap3TransferDP L ξ /
+        ↑(CollatzAnalytic.SwapHypercubeCore.ballotWords L).card) ∧
+  (∀ (r : ℕ), {a ∈ Finset.range (3 * r + 3) | 2 ^ (3 * r) < 3 ^ a ∧ 3 ^ a ≤ 2 ^ (3 * r + 2)}.card ≤ 2) ∧
+    (∀ {L r a : ℕ},
+        3 * r < L →
+          CollatzAnalytic.Swap3MeanderTransferOperatorCore.IsMeanderCushionedInterior r a →
+            ∀ (ξ : ZMod (2 ^ L)),
+              ¬3 ∣
+                    CollatzAnalytic.SwapGridConstantZCore.srem (L - 3 * r)
+                      (CollatzAnalytic.Swap3DualValuationTrigBound.proj3Residue L ξ r a) →
+                (∑ a' ∈ Finset.range (L + 1),
+                      CollatzAnalytic.Swap3MeanderTransferOperatorCore.swap3StepMat L ξ r a a') /
+                    8 ≤
+                  43 / 50) ∧
+      ∀ {L k r a : ℕ},
+        3 * r < L →
+          a ≤ 3 * r →
+            4 * (L + r + 2) < 2 ^ (L - 3 * r) →
+              20 *
+                    |CollatzAnalytic.SwapGridConstantZCore.srem (L - 3 * r)
+                        (CollatzAnalytic.Swap3DualValuationTrigBound.proj3Residue L (-↑k) r a)| ≤
+                  2 ^ (L - 3 * r) →
+                have L' := L + r + 2;
+                have r' := 2 * r + 1;
+                have a' := a + 1;
+                (CollatzAnalytic.Swap3DualValuationTrigBound.proj3Residue L (-↑k) r a).val =
+                    (CollatzAnalytic.SwapGridConstantZCore.gridResidue L' k r' a').val ∧
+                  CollatzAnalytic.SwapGridConstantZCore.srem (L - 3 * r)
+                        (CollatzAnalytic.Swap3DualValuationTrigBound.proj3Residue L (-↑k) r a) =
+                      CollatzAnalytic.SwapGridConstantZCore.srem (L' - 2 * r')
+                        (CollatzAnalytic.SwapGridConstantZCore.gridResidue L' k r' a') ∧
+                    CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L' k r' a' ∧
+                      (¬3 ^ a' ∣ k → CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r' a' ≠ -↑k) ∧
+                        (k % 2 = 0 → ∀ (v : ℕ), |CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r' a'| ≠ 3 ^ v) ∧
+                          (∀ {w u : ℕ},
+                              k = 2 ^ w * 3 ^ u →
+                                u < a' → ∀ (v : ℕ), |CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r' a'| ≠ 3 ^ v) ∧
+                            ∀ {r₂ a₂ v₁ v₂ : ℕ},
+                              CollatzAnalytic.SwapGridConstantZCore.IsBadGridPoint L' k r₂ a₂ →
+                                a₂ ≤ 2 * r₂ →
+                                  4 * L' < 2 ^ (L' - 2 * r₂) →
+                                    |CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r' a'| = 3 ^ v₁ →
+                                      |CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r₂ a₂| = 3 ^ v₂ →
+                                        v₁ = v₂ ∧
+                                          CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r' a' =
+                                            CollatzAnalytic.SwapGridConstantZCore.zGrid L' k r₂ a₂
+'CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_swap3_transfer_operator_and_dual_valuation_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_dual_syracuse_swap_hypercube_and_above_valley_horizon_split : (∀
+    {s : ℕ} (r : ℕ) (hr : 2 * r + 1 < s) (ks : Fin s → ℕ),
+    have preS := (List.ofFn fun j => ks ⟨↑j, ⋯⟩).sum;
+    have sufS := (List.ofFn fun j => ks ⟨2 * r + 2 + ↑j, ⋯⟩).sum;
+    have S := (List.ofFn ks).sum;
+    ↑(CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrNumC
+              (List.ofFn (CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.swapHalvingPair r ks))) -
+          ↑(CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrNumC (List.ofFn ks)) =
+        3 ^ (s - 2 - 2 * r) * 2 ^ preS * (2 ^ ks ⟨2 * r + 1, hr⟩ - 2 ^ ks ⟨2 * r, ⋯⟩) ∧
+      CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod s
+              (List.ofFn (CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.swapHalvingPair r ks)) 0 -
+            CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod s (List.ofFn ks) 0 =
+          3 ^ (s - 2 - 2 * r) * (2 ^ sufS)⁻¹ * ((2 ^ ks ⟨2 * r, ⋯⟩)⁻¹ - (2 ^ ks ⟨2 * r + 1, hr⟩)⁻¹) ∧
+        -(CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod S ^ s *
+                ↑(CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrNumC
+                    (List.ofFn (CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.swapHalvingPair r ks)))) -
+            -(CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod S ^ s *
+                ↑(CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrNumC (List.ofFn ks))) =
+          -(CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod S ^ (2 + 2 * r) * 2 ^ preS *
+              (2 ^ ks ⟨2 * r + 1, hr⟩ - 2 ^ ks ⟨2 * r, ⋯⟩))) ∧
+  (∀ {s d : ℕ},
+      d ≤ s →
+        ∀ (η₀ : ℕ) (ks : List ℕ),
+          ks.length = s →
+            CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.eZMod3 s
+                (↑(3 ^ d * η₀) * CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod s ks 0) =
+              CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.eZMod3 (s - d)
+                (↑η₀ *
+                  CollatzAnalytic.Tier3ASharpenedFrontierAndSyracuseLock.forwardSyrZMod (s - d) (List.drop d ks) 0)) ∧
+    (∀ (s S B : ℕ),
+        0 < (CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrCompSlice s S B).card →
+          ∀ (η : ZMod (3 ^ s)),
+            ‖CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.dftZMod3 s
+                  (CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrSliceProb s S B) η‖ ≤
+              CollatzAnalytic.DualSyracuseMultiScaleFlatteningCore.syrSwapCosAvg s S B η) ∧
+      ∀ (L y X : ℕ),
+        (Finset.filter (CollatzAnalytic.Campaign30ChainedBiRadixTransport.AboveValleyReachWithin L y)
+                (Finset.Icc 1 X)).card ≤
+            2 ^ (L + 1) ∧
+          (Finset.filter (CollatzAnalytic.AboveValleyFiberAmplificationCore.AboveValleyReach y) (Finset.Icc 1 X)).card =
+            (Finset.filter (CollatzAnalytic.Campaign30ChainedBiRadixTransport.AboveValleyReachWithin L y)
+                  (Finset.Icc 1 X)).card +
+              (Finset.filter (CollatzAnalytic.Campaign30ChainedBiRadixTransport.AboveValleyReachBeyond L y)
+                  (Finset.Icc 1 X)).card
+'CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_dual_syracuse_swap_hypercube_and_above_valley_horizon_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_cycle_mod18_backward_transport_and_f1_refutation : (∀
+    {x₀ S : ℕ},
+    1 ≤ x₀ →
+      1 ≤ S →
+        CollatzAnalytic.CycleWordFoundations.iterShortcut S x₀ = x₀ →
+          (∀ (t : ℕ), CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ ≠ 1) →
+            ∃ x_min P m,
+              ∃ (_hm : 2 ≤ m),
+                ∃ x a,
+                  7 ≤ x_min ∧
+                    m < P ∧
+                      P ≤ S ∧
+                        ∑ t, a t = P ∧
+                          (∀ (t : Fin m), x_min ≤ x t ∧ 2 ^ a t * x ⟨(↑t + 1) % m, ⋯⟩ = 3 * x t + 1) ∧
+                            {t | x t % 6 = 1}.card = {t | a t % 2 = 0}.card ∧
+                              m + {t | x t % 18 = 1 ∨ x t % 18 = 13}.card + 2 * {t | x t % 18 = 5}.card +
+                                    3 * {t | x t % 18 = 7}.card ≤
+                                  P ∧
+                                (∀ (t : Fin m), x ⟨(↑t + 1) % m, ⋯⟩ % 54 = 25 → 7 ≤ a ⟨(↑t + m - 1) % m, ⋯⟩ + a t) ∧
+                                  (∀ (t : Fin m), 3 * x t + 1 < 4 * x_min → x t % 4 = 3) ∧
+                                    (x_min % 18 = 7 → ∃ t, 16 * x_min - 1 ≤ 3 * x t)) ∧
+  (have x₁ := ![1];
+    have a₁ := ![1];
+    (∀ (t : Fin 1), 2 ^ a₁ t * x₁ ⟨(↑t + 1) % 1, ⋯⟩ = 3 * x₁ t - 1) ∧
+      ∑ t, a₁ t < 1 + ∑ t, CollatzAnalytic.CycleIntegralPlusOneHeightCore.mod18ExcessFloor (x₁ t)) ∧
+    (have x₂ := ![5, 7];
+      have a₂ := ![1, 2];
+      (∀ (t : Fin 2), 2 ^ a₂ t * x₂ ⟨(↑t + 1) % 2, ⋯⟩ = 3 * x₂ t - 1) ∧
+        ∑ t, a₂ t < 2 + ∑ t, CollatzAnalytic.CycleIntegralPlusOneHeightCore.mod18ExcessFloor (x₂ t)) ∧
+      have x₃ := ![17, 25, 37, 55, 41, 61, 91];
+      have a₃ := ![1, 1, 1, 2, 1, 1, 4];
+      (∀ (t : Fin 7), 2 ^ a₃ t * x₃ ⟨(↑t + 1) % 7, ⋯⟩ = 3 * x₃ t - 1) ∧
+        ∑ t, a₃ t < 7 + ∑ t, CollatzAnalytic.CycleIntegralPlusOneHeightCore.mod18ExcessFloor (x₃ t) ∧
+          x₃ ⟨1, ⋯⟩ % 54 = 25 ∧ a₃ ⟨6, ⋯⟩ + a₃ ⟨0, ⋯⟩ < 7
+'CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_cycle_mod18_backward_transport_and_f1_refutation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
