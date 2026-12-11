@@ -156,7 +156,8 @@ private lemma even_prefix_pow_mul {n : ℕ} :
     rw [iterShortcut, pow_succ, mul_comm (2 ^ t) 2, mul_assoc, ← ih, hstep]
     omega
 
-private lemma iterShortcut_two_pow_mul {y : ℕ} :
+/-- Exact `iterShortcut` evaluation along powers of `2`. -/
+theorem iterShortcut_two_pow_mul {y : ℕ} :
     ∀ k s : ℕ, s ≤ k → iterShortcut s (2 ^ k * y) = 2 ^ (k - s) * y := by
   intro k s
   induction k generalizing s with

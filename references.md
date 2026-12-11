@@ -38,5 +38,6 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `ghys2006` | É. Ghys, "Knots and dynamics", *Proceedings of the International Congress of Mathematicians (Madrid 2006)*, Vol. I, EMS, 2007, 247–277 | https://doi.org/10.4171/022-1/11 |
 | `carlson1921` | F. Carlson, "Über Potenzreihen mit ganzzahligen Koeffizienten", *Mathematische Zeitschrift* **9** (1921), 1–13 | https://doi.org/10.1007/BF01378331 |
 | `schafke-singer2019` | R. Schäfke and M. F. Singer, "Consistent systems of linear differential and difference equations", *Inventiones Mathematicae* **217** (2019), 601–643 | https://doi.org/10.1007/s00222-019-00874-5 |
+| `ridout1957` | D. Ridout, "Rational approximations to algebraic numbers", *Mathematika* **4** (1957), 125–131 | https://doi.org/10.1112/S0025579300001182 |
 
-<!-- APAF Bioinformatics | references.md | Approved | 2026-12-04 -->
+<!-- APAF Bioinformatics | references.md | Approved | 2026-12-11 -->

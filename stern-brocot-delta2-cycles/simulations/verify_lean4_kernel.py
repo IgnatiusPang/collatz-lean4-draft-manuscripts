@@ -154,6 +154,26 @@ PAPER_TARGETS = (
     "CollatzAnalytic/DualSyracuseMultiScaleFlatteningCore.lean",
     "CollatzAnalytic/CycleIntegralPlusOneHeightCore.lean",
     "CollatzAnalytic/Campaign30ChainedBiRadixTransport.lean",
+    "CollatzAnalytic/ThreeStepBinomialCorridorCore.lean",
+    "CollatzAnalytic/MultiStepMeanderConeContractionCore.lean",
+    "CollatzAnalytic/PostExhaustionFibreQuotientInjectionCore.lean",
+    "CollatzAnalytic/Backward3AdicIntegralityTowerCore.lean",
+    "CollatzAnalytic/Campaign31StructuralBridges.lean",
+    "CollatzAnalytic/SpitzerBallotLowerBoundCore.lean",
+    "CollatzAnalytic/DoobSuffixAndMeanderLowerBoundCore.lean",
+    "CollatzAnalytic/DeterministicCrossingCore.lean",
+    "CollatzAnalytic/DeterministicCrossingAndCorridorPinchCore.lean",
+    "CollatzAnalytic/CramerSupermartingaleAndStripThinningCore.lean",
+    "CollatzAnalytic/RidoutBridge1ClosureAndPairedDensityCore.lean",
+    "CollatzAnalytic/Campaign32Bridge1Closure.lean",
+    "CollatzAnalytic/StubbornBlockGapAndShortBlockBinomCore.lean",
+    "CollatzAnalytic/FractionalCheckpointBridge1ClosureCore.lean",
+    "CollatzAnalytic/RidoutProjectiveTriadAndLTEExtinctionCore.lean",
+    "CollatzAnalytic/Campaign33Bridge1RepairAndRidoutTriad.lean",
+    "CollatzAnalytic/BackwardTreeKirchhoffAndOddCore.lean",
+    "CollatzAnalytic/CycleBlindNonRepetitionAndOddFreqCore.lean",
+    "CollatzAnalytic/AffineTrappingBasinAndScaleMatchedCyclesCore.lean",
+    "CollatzAnalytic/Campaign34BreakthroughReductions.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification.lean",
@@ -352,7 +372,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 134 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 154 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -376,7 +396,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=308)
+    audit_axiom_log(log_txt, expected_count=320)
 
 
 if __name__ == "__main__":

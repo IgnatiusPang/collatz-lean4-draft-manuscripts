@@ -9,8 +9,8 @@ import KernelVerification.Part2
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
 Root verification manifest importing `KernelVerification.Part1` (declarations `1-121`) and
-`KernelVerification.Part2` (declarations `122-308`), closing the `134`-file `.lean` tree
-(`131` formalisation modules + `3` `KernelVerification` modules) across all `308` principal
+`KernelVerification.Part2` (declarations `122-320`), closing the `154`-file `.lean` tree
+(`151` formalisation modules + `3` `KernelVerification` modules) across all `320` principal
 declarations with zero `sorryAx` and zero `Lean.ofReduceBool`.
 -/
 

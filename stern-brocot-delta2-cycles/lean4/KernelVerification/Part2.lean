@@ -45,12 +45,16 @@ import CollatzAnalytic.WassersteinPrependingContraction
 import CollatzAnalytic.Campaign28StructuralBridges
 import CollatzAnalytic.Campaign29StructuralBridges
 import CollatzAnalytic.Campaign30ChainedBiRadixTransport
+import CollatzAnalytic.Campaign31StructuralBridges
+import CollatzAnalytic.Campaign32Bridge1Closure
+import CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad
+import CollatzAnalytic.Campaign34BreakthroughReductions
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-305)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-320)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `184`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-29.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `199`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-34.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -488,5 +492,37 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #print axioms CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_dual_syracuse_swap_hypercube_and_above_valley_horizon_split
 #check @CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_cycle_mod18_backward_transport_and_f1_refutation
 #print axioms CollatzAnalytic.Campaign30ChainedBiRadixTransport.campaign30_cycle_mod18_backward_transport_and_f1_refutation
+
+-- Campaign 31 Multi-Step Meander Cone Contraction, Post-Exhaustion Quotient Injection, & k-Step Backward 3-Adic Pruning (3 Decls)
+#check @CollatzAnalytic.Campaign31StructuralBridges.campaign31_multistep_meander_cone_and_corridor_contraction
+#print axioms CollatzAnalytic.Campaign31StructuralBridges.campaign31_multistep_meander_cone_and_corridor_contraction
+#check @CollatzAnalytic.Campaign31StructuralBridges.campaign31_post_exhaustion_fibre_quotient_injection
+#print axioms CollatzAnalytic.Campaign31StructuralBridges.campaign31_post_exhaustion_fibre_quotient_injection
+#check @CollatzAnalytic.Campaign31StructuralBridges.campaign31_backward_3adic_tower_and_all_ones_cap
+#print axioms CollatzAnalytic.Campaign31StructuralBridges.campaign31_backward_3adic_tower_and_all_ones_cap
+
+-- Campaign 32 Complete Bridge 1 Closure via Doob-Cramer Strip-Thinning, Deterministic Crossing, Isolated Ridout 1957 Pinch, & Paired Tree-Density Reductions (3 Decls)
+#check @CollatzAnalytic.Campaign32Bridge1Closure.campaign32_doob_cramer_meander_contraction_and_ballot_lower_bound
+#print axioms CollatzAnalytic.Campaign32Bridge1Closure.campaign32_doob_cramer_meander_contraction_and_ballot_lower_bound
+#check @CollatzAnalytic.Campaign32Bridge1Closure.campaign32_deterministic_crossing_ridout_pinch_and_kappa9_corridor
+#print axioms CollatzAnalytic.Campaign32Bridge1Closure.campaign32_deterministic_crossing_ridout_pinch_and_kappa9_corridor
+#check @CollatzAnalytic.Campaign32Bridge1Closure.campaign32_ridout_conditional_bridge1_closure_and_paired_reductions
+#print axioms CollatzAnalytic.Campaign32Bridge1Closure.campaign32_ridout_conditional_bridge1_closure_and_paired_reductions
+
+-- Campaign 34 Backward-Tree Kirchhoff & Odd-Seed Equivalence, Cycle-Blind Rho-Orbit Non-Repetition / Odd-Frequency Exclusion, & Affine Trapping-Basin vs Scale-Matched Cycle Dichotomy (3 Decls)
+#check @CollatzAnalytic.Campaign34BreakthroughReductions.campaign34_backward_tree_kirchhoff_and_odd_seed_equivalence
+#print axioms CollatzAnalytic.Campaign34BreakthroughReductions.campaign34_backward_tree_kirchhoff_and_odd_seed_equivalence
+#check @CollatzAnalytic.Campaign34BreakthroughReductions.campaign34_cycle_blind_nonrepetition_rho_orbit_and_odd_freq_exclusion
+#print axioms CollatzAnalytic.Campaign34BreakthroughReductions.campaign34_cycle_blind_nonrepetition_rho_orbit_and_odd_freq_exclusion
+#check @CollatzAnalytic.Campaign34BreakthroughReductions.campaign34_affine_trapping_basin_dichotomy_and_scale_matched_cycle_reduction
+#print axioms CollatzAnalytic.Campaign34BreakthroughReductions.campaign34_affine_trapping_basin_dichotomy_and_scale_matched_cycle_reduction
+
+-- Campaign 33 DE-0102 Primitive-Root Repair, +9 Gap & 1/126 Short-Block Caps, Fractional Bridge 1 Closure, & Unrestricted-q LTE / Projective Roth-Ridout Triad Equivalence (3 Decls)
+#check @CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_de0102_resonance_and_unconditional_short_block_binom_cap
+#print axioms CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_de0102_resonance_and_unconditional_short_block_binom_cap
+#check @CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_fractional_deep_checkpoint_bridge1_and_threshold_a_closure
+#print axioms CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_fractional_deep_checkpoint_bridge1_and_threshold_a_closure
+#check @CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_lte_unrestricted_q_extinction_and_ridout_projective_triad_iff
+#print axioms CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_lte_unrestricted_q_extinction_and_ridout_projective_triad_iff
 
 /- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-11 -/
