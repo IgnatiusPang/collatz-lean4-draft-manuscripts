@@ -174,6 +174,11 @@ PAPER_TARGETS = (
     "CollatzAnalytic/CycleBlindNonRepetitionAndOddFreqCore.lean",
     "CollatzAnalytic/AffineTrappingBasinAndScaleMatchedCyclesCore.lean",
     "CollatzAnalytic/Campaign34BreakthroughReductions.lean",
+    "CollatzAnalytic/UniversalNonStubbornAndLyapunovBlockCore.lean",
+    "CollatzAnalytic/EffectiveCorridorBridge1ClosureCore.lean",
+    "CollatzAnalytic/ThreeAdicLTERepulsionAndDeepGapCore.lean",
+    "CollatzAnalytic/SyracuseSpineKirchhoffAndAffineSteinerCore.lean",
+    "CollatzAnalytic/Campaign35LyapunovRepulsionAndKirchhoffSpine.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification.lean",
@@ -372,7 +377,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 154 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 159 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -396,7 +401,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=320)
+    audit_axiom_log(log_txt, expected_count=323)
 
 
 if __name__ == "__main__":

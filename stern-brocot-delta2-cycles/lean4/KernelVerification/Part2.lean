@@ -49,12 +49,13 @@ import CollatzAnalytic.Campaign31StructuralBridges
 import CollatzAnalytic.Campaign32Bridge1Closure
 import CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad
 import CollatzAnalytic.Campaign34BreakthroughReductions
+import CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-320)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-323)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `199`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-34.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `202`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-35.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -524,5 +525,11 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #print axioms CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_fractional_deep_checkpoint_bridge1_and_threshold_a_closure
 #check @CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_lte_unrestricted_q_extinction_and_ridout_projective_triad_iff
 #print axioms CollatzAnalytic.Campaign33Bridge1RepairAndRidoutTriad.campaign33_lte_unrestricted_q_extinction_and_ridout_projective_triad_iff
+#check @CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine.campaign35_universal_nonstubborn_lyapunov_block_and_effective_bridge1_closure
+#print axioms CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine.campaign35_universal_nonstubborn_lyapunov_block_and_effective_bridge1_closure
+#check @CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine.campaign35_deep_interblock_gap_three_adic_lte_repulsion_and_equal_cofactor_cap
+#print axioms CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine.campaign35_deep_interblock_gap_three_adic_lte_repulsion_and_equal_cofactor_cap
+#check @CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine.campaign35_div3_dyadic_collapse_syracuse_spine_kirchhoff_and_affine_steiner_bracket
+#print axioms CollatzAnalytic.Campaign35LyapunovRepulsionAndKirchhoffSpine.campaign35_div3_dyadic_collapse_syracuse_spine_kirchhoff_and_affine_steiner_bracket
 
-/- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-11 -/
+/- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-12 -/
