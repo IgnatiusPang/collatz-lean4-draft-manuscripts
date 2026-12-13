@@ -68,12 +68,13 @@ import CollatzAnalytic.Campaign50UnconditionalQuasiPolyLogBridge1RecordHorizonAn
 import CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape
 import CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro
 import CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread
+import CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-378)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-382)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `257`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-53.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `261`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-54.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -695,5 +696,15 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #print axioms CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_transform_c1_column_stochastic_and_mod9_zero_drift_kirchhoff
 #check @CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_dyadic_kirchhoff_telescoping_and_top_trit_tao_cascade
 #print axioms CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_dyadic_kirchhoff_telescoping_and_top_trit_tao_cascade
+
+-- Campaign 54: Elevated-hover `65/41` exponent shaving & `53/10` forced oscillation, proper-arc `A <= P - 2` core pinch & plateau injectivity, sub-exponential cloud factor-of-P shaving & CS Pinsker, & mod-27 martingale sibling-ray renormalised Tao cascade (#379-#382)
+#check @CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_elevated_hover_band_exponent_shaving_and_forced_oscillation
+#print axioms CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_elevated_hover_band_exponent_shaving_and_forced_oscillation
+#check @CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_proper_arc_core_pinch_and_elevated_plateau_core_injectivity
+#print axioms CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_proper_arc_core_pinch_and_elevated_plateau_core_injectivity
+#check @CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_subexponential_cloud_factor_p_shaving_and_multi_excursion_pinsker
+#print axioms CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_subexponential_cloud_factor_p_shaving_and_multi_excursion_pinsker
+#check @CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_mod27_martingale_sibling_renormalisation_and_tao_cascade
+#print axioms CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_mod27_martingale_sibling_renormalisation_and_tao_cascade
 
 /- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-14 -/

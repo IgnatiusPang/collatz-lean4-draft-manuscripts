@@ -1,13 +1,13 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 253 `.lean` targets (250 formalisation modules +
+1. Checks exact disk parity across all 270 `.lean` targets (267 formalisation modules +
    3 `KernelVerification` modules) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification/Part1.lean` and
    `KernelVerification/Part2.lean`.
-3. Asserts that ALL 374 principal declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 382 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -281,6 +281,15 @@ PAPER_TARGETS = (
     "CollatzAnalytic/DyadicKirchhoffShellTelescopingAndAlphaOneBase.lean",
     "CollatzAnalytic/PostRecordTopTritEquidistributionTaoClosureCore.lean",
     "CollatzAnalytic/Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.lean",
+    "CollatzAnalytic/ElevatedHoverBandResidenceAndTubeExponentBase.lean",
+    "CollatzAnalytic/ElevatedSubcriticalBandSplitAndForcedOscillationCore.lean",
+    "CollatzAnalytic/ProperArcExponentBoundAndParametricCorePinchBase.lean",
+    "CollatzAnalytic/ElevatedPlateauCoreInjectivityAndSlidingWindowDiversityCore.lean",
+    "CollatzAnalytic/SubExponentialCloudSteinerFactorPShavingBase.lean",
+    "CollatzAnalytic/MultiExcursionCauchyPinskerAndMiddleCorridorSynthesisCore.lean",
+    "CollatzAnalytic/ModTwentySevenMartingaleEigenvectorAndSiblingZeroSumBase.lean",
+    "CollatzAnalytic/SyracuseSiblingRayRenormalisationAndMod27TaoClosureCore.lean",
+    "CollatzAnalytic/Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification.lean",
@@ -479,7 +488,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 261 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 270 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -503,7 +512,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=378)
+    audit_axiom_log(log_txt, expected_count=382)
 
 
 if __name__ == "__main__":
