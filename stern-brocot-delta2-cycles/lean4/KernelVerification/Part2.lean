@@ -67,12 +67,13 @@ import CollatzAnalytic.Campaign49UpwardV3HarmonicMoatExactSeriesAndF2Inversion
 import CollatzAnalytic.Campaign50UnconditionalQuasiPolyLogBridge1RecordHorizonAndCarryProduct
 import CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape
 import CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro
+import CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-374)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-378)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `253`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-52.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `257`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-53.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -684,5 +685,15 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #print axioms CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_arbitrary_spread_weight_lock_band_harmonic_and_dual_arc_pinsker
 #check @CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_unconditional_tail_record_abelian_sbp_and_trap_free_cesaro_cascade
 #print axioms CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_unconditional_tail_record_abelian_sbp_and_trap_free_cesaro_cascade
+
+-- Campaign 53: Rising-run peak & growing-spread weight lock, 2-adic `<3>` lock & shortcut `[1, 5.30]` expulsion, Transform C1 column-stochastic & mod-9 zero-drift Kirchhoff, & dyadic telescoping top-trit Tao cascade (#375-#378)
+#check @CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_rising_run_peak_unconditional_poly_valleys_and_growing_spread
+#print axioms CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_rising_run_peak_unconditional_poly_valleys_and_growing_spread
+#check @CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_valley_two_adic_subgroup_lock_homogeneous_diff_and_low_tube_excursion
+#print axioms CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_valley_two_adic_subgroup_lock_homogeneous_diff_and_low_tube_excursion
+#check @CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_transform_c1_column_stochastic_and_mod9_zero_drift_kirchhoff
+#print axioms CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_transform_c1_column_stochastic_and_mod9_zero_drift_kirchhoff
+#check @CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_dyadic_kirchhoff_telescoping_and_top_trit_tao_cascade
+#print axioms CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.campaign53_dyadic_kirchhoff_telescoping_and_top_trit_tao_cascade
 
 /- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-14 -/

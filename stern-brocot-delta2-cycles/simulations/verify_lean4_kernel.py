@@ -273,6 +273,14 @@ PAPER_TARGETS = (
     "CollatzAnalytic/AbelianSummationByPartsAndSubcriticalSaturationBase.lean",
     "CollatzAnalytic/UnconditionalTailRecordAndTrapFreeCesaroCascadeCore.lean",
     "CollatzAnalytic/Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.lean",
+    "CollatzAnalytic/RisingRunPeakAndUnconditionalPolyValleyMultiplicityBase.lean",
+    "CollatzAnalytic/GrowingPolySpreadWeightLockAndLowValleyCollapseCore.lean",
+    "CollatzAnalytic/ValleyTwoAdicSubgroupLockAndLowTubeExcursionCore.lean",
+    "CollatzAnalytic/CriticalOneColumnStochasticThreeAdicOperatorBase.lean",
+    "CollatzAnalytic/ModNineKirchhoffHarmonicFluxAndZeroDriftCore.lean",
+    "CollatzAnalytic/DyadicKirchhoffShellTelescopingAndAlphaOneBase.lean",
+    "CollatzAnalytic/PostRecordTopTritEquidistributionTaoClosureCore.lean",
+    "CollatzAnalytic/Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification.lean",
@@ -471,7 +479,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 253 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 261 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -495,7 +503,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=374)
+    audit_axiom_log(log_txt, expected_count=378)
 
 
 if __name__ == "__main__":
