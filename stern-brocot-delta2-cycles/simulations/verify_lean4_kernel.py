@@ -1,13 +1,13 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 134 `.lean` targets (131 formalisation modules +
+1. Checks exact disk parity across all 239 `.lean` targets (236 formalisation modules +
    3 `KernelVerification` modules) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification/Part1.lean` and
    `KernelVerification/Part2.lean`.
-3. Asserts that ALL 308 principal declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 368 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -179,6 +179,86 @@ PAPER_TARGETS = (
     "CollatzAnalytic/ThreeAdicLTERepulsionAndDeepGapCore.lean",
     "CollatzAnalytic/SyracuseSpineKirchhoffAndAffineSteinerCore.lean",
     "CollatzAnalytic/Campaign35LyapunovRepulsionAndKirchhoffSpine.lean",
+    "CollatzAnalytic/AsymmetricCorridorDisjointnessAndBurnInCore.lean",
+    "CollatzAnalytic/TriadicSyracuseSpineAndMultigenTreeCore.lean",
+    "CollatzAnalytic/ExcursionSplitAndQuadraticSteinerCore.lean",
+    "CollatzAnalytic/Campaign36CorridorExclusionTriadicSpineAndQuadraticSteiner.lean",
+    "CollatzAnalytic/CorridorEnvelopeDecayAndPureDiophantineCore.lean",
+    "CollatzAnalytic/OddSliceDyadicInversionAndMultigenKrasikovCore.lean",
+    "CollatzAnalytic/ModSixHarmonicLogSteinerAndRisingExcursionCore.lean",
+    "CollatzAnalytic/Campaign37PureDiophantineBridge1OddKrasikovAndLogSteiner.lean",
+    "CollatzAnalytic/TopologicalMoatAndThreeAdicEscapeCore.lean",
+    "CollatzAnalytic/OrbitSideBranchDisjointnessAndPackingCore.lean",
+    "CollatzAnalytic/ValleyGeometricSteinerAndTwoAdicDivCore.lean",
+    "CollatzAnalytic/Campaign38MoatBridge1SideBranchPackingAndValleySteiner.lean",
+    "CollatzAnalytic/LadderLockPathAndZ3DualityBase.lean",
+    "CollatzAnalytic/LadderLockSupermartingaleAndZ3DualityCore.lean",
+    "CollatzAnalytic/HighFloorUnboundedPigeonholePackingCore.lean",
+    "CollatzAnalytic/ExactRValleyProductIdentityAndOneCircuitFinitenessCore.lean",
+    "CollatzAnalytic/Campaign39LadderLockHighFloorAndRValley.lean",
+    "CollatzAnalytic/PathConstrainedNonZeroQBase.lean",
+    "CollatzAnalytic/PathConstrainedNonZeroQBridge1Core.lean",
+    "CollatzAnalytic/MultiTreeHighFloorSeriesAndHarmonicBarrierCore.lean",
+    "CollatzAnalytic/UniversalRCircuitCascadeAndLogValleyGrowthCore.lean",
+    "CollatzAnalytic/Campaign40PathBridge1MultiTreeSeriesAndAllRCircuits.lean",
+    "CollatzAnalytic/CramerBinomialFourthMomentEscapeBase.lean",
+    "CollatzAnalytic/DiffusiveGamblersRuinBridge1Core.lean",
+    "CollatzAnalytic/LogDensityTreePackingAndCarryLockCore.lean",
+    "CollatzAnalytic/ExactDualRValleyIdentityAndMersenneExtinctionCore.lean",
+    "CollatzAnalytic/Campaign41DiffusiveBridge1LogDensityCarryLockAndDualRValley.lean",
+    "CollatzAnalytic/OneSidedCramerEscapeAndDualClockBase.lean",
+    "CollatzAnalytic/DualClockAlmostLinearBridge1Core.lean",
+    "CollatzAnalytic/TaoFloorEquivalenceAndArchimedeanRemainderCore.lean",
+    "CollatzAnalytic/ValleyCoreCouplingAndAllRSixFreeFinitenessCore.lean",
+    "CollatzAnalytic/Campaign42DualClockBridge1TaoRemainderAndSixFreeFiniteness.lean",
+    "CollatzAnalytic/DeterministicThreeFreeExhaustionBase.lean",
+    "CollatzAnalytic/ABCBridge1ReductionCore.lean",
+    "CollatzAnalytic/LiveTreeUniformDensityRefutationAndRemainderBootstrapCore.lean",
+    "CollatzAnalytic/MultiValleyCoreDiversityFinitenessAndThreeAdicLTECore.lean",
+    "CollatzAnalytic/Campaign43DeterministicABCBridge1RemainderBootstrapAndCoreDiversity.lean",
+    "CollatzAnalytic/LadderRepulsionAntiReentryAndTinyGapABCCore.lean",
+    "CollatzAnalytic/SyracuseAntichainPowerDecayRefutationCore.lean",
+    "CollatzAnalytic/KirchhoffCriticalBetaOneAndValleyRemainderCore.lean",
+    "CollatzAnalytic/GlobalValleyTransitivityAndBudgetCore.lean",
+    "CollatzAnalytic/GlobalValleyBudgetCrashAndRegimeTwoCoreInjectivityCore.lean",
+    "CollatzAnalytic/Campaign44LadderRepulsionAntichainRefutationAndRegimeTwoInjectivity.lean",
+    "CollatzAnalytic/GeometricBlockUnconditionalBridge1Core.lean",
+    "CollatzAnalytic/ForwardInvariantBoundaryAntichainCore.lean",
+    "CollatzAnalytic/CriticalBetaOneSeriesAndPeakExcessCore.lean",
+    "CollatzAnalytic/ValleyLTEResonanceAndCompressedProductCore.lean",
+    "CollatzAnalytic/Campaign45GeometricBridge1BoundaryAntichainAndValleyLTE.lean",
+    "CollatzAnalytic/DampedBallotSuffixBridge1Base.lean",
+    "CollatzAnalytic/DampedBallotSuffixAndQRepulsionBridge1Core.lean",
+    "CollatzAnalytic/GlobalBoundedOrbitAntichainAndBetaOneCollapseCore.lean",
+    "CollatzAnalytic/ValleyHarmonicLowCoreAndThreeAdicResonanceCore.lean",
+    "CollatzAnalytic/Campaign46DampedBridge1BoundedOrbitAndValleyHarmonic.lean",
+    "CollatzAnalytic/IrrationalRaneyAndTimeReversedMeanderBase.lean",
+    "CollatzAnalytic/NegativeBallotWienerHopfBase.lean",
+    "CollatzAnalytic/QuarterSplitMeanderAndSublinearBridge1Core.lean",
+    "CollatzAnalytic/ValleyOnlyHarmonicEquivalenceAndInfiniteProductCore.lean",
+    "CollatzAnalytic/TwoSidedValleyHarmonicSandwichAndSuperCeilingExtinctionCore.lean",
+    "CollatzAnalytic/Campaign47SublinearBridge1ValleyDichotomyAndTwoSidedHarmonic.lean",
+    "CollatzAnalytic/NegativeRaneyAndPosBallotUpperBase.lean",
+    "CollatzAnalytic/PositiveBallotUpperAndShiftedSurvivalBase.lean",
+    "CollatzAnalytic/HarmonicMeanderSupermartingaleBridge1Core.lean",
+    "CollatzAnalytic/DualRemainderInfiniteProductAndCesaroValleyCore.lean",
+    "CollatzAnalytic/AscendingValleyModFourAndCarryInversionExtinctionCore.lean",
+    "CollatzAnalytic/Campaign48HarmonicMeanderDualRemainderAndCarryExtinction.lean",
+    "CollatzAnalytic/BallotConeBoxLockAndDeterministicV3ExhaustionBase.lean",
+    "CollatzAnalytic/UpwardV3HarmonicMoatContractionCore.lean",
+    "CollatzAnalytic/UpwardV3HarmonicMoatAndEarlyWindowBridge1Core.lean",
+    "CollatzAnalytic/DualExcessTwoThreeSeriesAndValleyTailFloorCore.lean",
+    "CollatzAnalytic/ValleyMonotonicitySlopeEquivalenceAndF2InversionCore.lean",
+    "CollatzAnalytic/Campaign49UpwardV3HarmonicMoatExactSeriesAndF2Inversion.lean",
+    "CollatzAnalytic/ThreeAdicLTEAndAsymmetricZeroGridBase.lean",
+    "CollatzAnalytic/ThreeAdicLaurentMatrixCore.lean",
+    "CollatzAnalytic/UnconditionalThreeAdicTwoLogLinearHeightCore.lean",
+    "CollatzAnalytic/AdaptiveMoatScheduleAndQuasiPolyLogBase.lean",
+    "CollatzAnalytic/UnconditionalQuasiPolyLogBridge1ClosureCore.lean",
+    "CollatzAnalytic/TailRecordWuSupercriticalHorizonAndFirstPeakLockCore.lean",
+    "CollatzAnalytic/CyclicValleyTransitivityAndCarryProductBase.lean",
+    "CollatzAnalytic/ValleyCarryProductDualArcAndF2SteinerSeparationCore.lean",
+    "CollatzAnalytic/Campaign50UnconditionalQuasiPolyLogBridge1RecordHorizonAndCarryProduct.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification.lean",
@@ -377,7 +457,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 159 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 239 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -401,7 +481,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=323)
+    audit_axiom_log(log_txt, expected_count=368)
 
 
 if __name__ == "__main__":

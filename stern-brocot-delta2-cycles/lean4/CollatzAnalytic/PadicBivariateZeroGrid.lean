@@ -25,21 +25,21 @@ lemma poly_sum_coeff {R ι : Type*} [Semiring R] (s : Finset ι) (f : ι → R[X
 noncomputable def degX (P : BivPoly) : ℕ :=
   P.support.sup fun m => (P.coeff m).natDegree
 
-private lemma coeff_natDegree_le_degX (P : BivPoly) (m : ℕ) :
+lemma coeff_natDegree_le_degX (P : BivPoly) (m : ℕ) :
     (P.coeff m).natDegree ≤ degX P := by
   by_cases hm : m ∈ P.support
   · exact Finset.le_sup (f := fun k => (P.coeff k).natDegree) hm
   · rw [notMem_support_iff.mp hm, natDegree_zero]
     exact Nat.zero_le _
 
-private lemma degX_zero : degX 0 = 0 := by simp [degX]
+lemma degX_zero : degX 0 = 0 := by simp [degX]
 
-private lemma degX_C (g : ℚ[X]) : degX (C g) = g.natDegree := by
+lemma degX_C (g : ℚ[X]) : degX (C g) = g.natDegree := by
   by_cases hg : g = 0
   · simp [hg, degX]
   · simp [degX, Polynomial.support_C hg]
 
-private lemma degX_X : degX (X : BivPoly) = 0 := by
+lemma degX_X : degX (X : BivPoly) = 0 := by
   simp [degX, Polynomial.support_X]
 
 private lemma degX_add_le (A B : BivPoly) : degX (A + B) ≤ max (degX A) (degX B) := by
@@ -63,7 +63,7 @@ private lemma degX_mul_le (A B : BivPoly) : degX (A * B) ≤ degX A + degX B := 
   exact le_trans natDegree_mul_le (Nat.add_le_add (coeff_natDegree_le_degX A ij.1)
     (coeff_natDegree_le_degX B ij.2))
 
-private lemma degX_mul {A B : BivPoly} (hA : A ≠ 0) (hB : B ≠ 0) :
+lemma degX_mul {A B : BivPoly} (hA : A ≠ 0) (hB : B ≠ 0) :
     degX (A * B) = degX A + degX B := by
   refine le_antisymm (degX_mul_le A B) ?_
   by_cases hsum0 : degX A + degX B = 0
@@ -132,7 +132,7 @@ private lemma degX_mul {A B : BivPoly} (hA : A ≠ 0) (hB : B ≠ 0) :
     rw [hsplit, natDegree_add_eq_left_of_natDegree_lt (by rw [hmain_deg]; exact htail_lt), hmain_deg]
   exact hcoeff_deg ▸ coeff_natDegree_le_degX (A * B) (mA + mB)
 
-private lemma degX_X_mul (P : BivPoly) : degX (X * P) = degX P := by
+lemma degX_X_mul (P : BivPoly) : degX (X * P) = degX P := by
   by_cases hP : P = 0
   · simp [hP, degX_zero]
   · rw [degX_mul X_ne_zero hP, degX_X, zero_add]
@@ -143,10 +143,10 @@ noncomputable def evalXY (P : BivPoly) (x y : ℚ) : ℚ :=
 lemma evalXY_C (g : ℚ[X]) (x y : ℚ) : evalXY (C g) x y = g.eval x := by
   simp [evalXY]
 
-private lemma evalXY_X (x y : ℚ) : evalXY (X : BivPoly) x y = y := by
+lemma evalXY_X (x y : ℚ) : evalXY (X : BivPoly) x y = y := by
   simp [evalXY]
 
-private lemma evalXY_add (A B : BivPoly) (x y : ℚ) :
+lemma evalXY_add (A B : BivPoly) (x y : ℚ) :
     evalXY (A + B) x y = evalXY A x y + evalXY B x y := by
   simp [evalXY, Polynomial.map_add, eval_add]
 
@@ -154,7 +154,7 @@ lemma evalXY_mul (A B : BivPoly) (x y : ℚ) :
     evalXY (A * B) x y = evalXY A x y * evalXY B x y := by
   simp [evalXY, Polynomial.map_mul, eval_mul]
 
-private lemma evalXY_degX_zero {P : BivPoly} (h0 : degX P = 0) (x y : ℚ) :
+lemma evalXY_degX_zero {P : BivPoly} (h0 : degX P = 0) (x y : ℚ) :
     evalXY P x y = (P.map (evalRingHom 0)).eval y := by
   have hmap : P.map (evalRingHom x) = P.map (evalRingHom 0) := by
     ext m
@@ -164,7 +164,7 @@ private lemma evalXY_degX_zero {P : BivPoly} (h0 : degX P = 0) (x y : ℚ) :
     rw [← hq, eval_C, eval_C]
   rw [evalXY, hmap]
 
-private noncomputable def P_shift (P : BivPoly) (Δ lam : ℚ) : BivPoly :=
+noncomputable def P_shift (P : BivPoly) (Δ lam : ℚ) : BivPoly :=
   ∑ m ∈ P.support, C ((P.coeff m).comp (X + C Δ) * C (lam ^ m)) * X ^ m
 
 private lemma coeff_P_shift (P : BivPoly) (Δ lam : ℚ) (m : ℕ) :
@@ -193,12 +193,12 @@ private lemma coeff_P_shift (P : BivPoly) (Δ lam : ℚ) (m : ℕ) :
     · exact False.elim (hbm h.symm)
     · rfl
 
-private lemma P_shift_natDegree_le (P : BivPoly) (Δ lam : ℚ) :
+lemma P_shift_natDegree_le (P : BivPoly) (Δ lam : ℚ) :
     (P_shift P Δ lam).natDegree ≤ P.natDegree := by
   refine natDegree_le_iff_coeff_eq_zero.mpr fun m hm => ?_
   rw [coeff_P_shift, coeff_eq_zero_of_natDegree_lt hm, zero_comp, zero_mul]
 
-private lemma degX_P_shift_le (P : BivPoly) (Δ lam : ℚ) :
+lemma degX_P_shift_le (P : BivPoly) (Δ lam : ℚ) :
     degX (P_shift P Δ lam) ≤ degX P := by
   refine Finset.sup_le fun m _ => ?_
   rw [coeff_P_shift]
@@ -208,7 +208,7 @@ private lemma degX_P_shift_le (P : BivPoly) (Δ lam : ℚ) :
   rw [natDegree_X_add_C, mul_one]
   exact coeff_natDegree_le_degX P m
 
-private lemma evalXY_P_shift (P : BivPoly) (Δ lam x y : ℚ) :
+lemma evalXY_P_shift (P : BivPoly) (Δ lam x y : ℚ) :
     evalXY (P_shift P Δ lam) x y = evalXY P (x + Δ) (lam * y) := by
   have hev_sum : ∀ (s : Finset ℕ) (f : ℕ → BivPoly) (u v : ℚ),
       evalXY (∑ m ∈ s, f m) u v = ∑ m ∈ s, evalXY (f m) u v := by
@@ -228,7 +228,7 @@ private lemma evalXY_P_shift (P : BivPoly) (Δ lam x y : ℚ) :
   rw [hX1, hX2, eval_mul, eval_comp, eval_add, eval_X, eval_C, eval_C, mul_pow]
   ring
 
-private lemma not_dvd_P_shift (P : BivPoly) (hP_deg : 1 ≤ P.natDegree) (hP0 : P.coeff 0 ≠ 0)
+lemma not_dvd_P_shift (P : BivPoly) (hP_deg : 1 ≤ P.natDegree) (hP0 : P.coeff 0 ≠ 0)
     (Δ lam : ℚ) (hlam_pos : 0 < lam) (hlam_ne : lam ≠ 1) :
     ¬ (P ∣ P_shift P Δ lam) := by
   rintro ⟨c, hQ⟩
@@ -291,7 +291,7 @@ private lemma not_dvd_P_shift (P : BivPoly) (hP_deg : 1 ≤ P.natDegree) (hP0 : 
   · have hpow_gt : 1 < lam ^ P.natDegree := one_lt_pow₀ hgt1 (by omega)
     linarith
 
-private lemma resultant_natDegree_le (P Q : BivPoly) :
+lemma resultant_natDegree_le (P Q : BivPoly) :
     (Polynomial.resultant P Q).natDegree ≤ (P.natDegree + Q.natDegree) * max (degX P) (degX Q) := by
   dsimp only [Polynomial.resultant]
   rw [Matrix.det_apply']

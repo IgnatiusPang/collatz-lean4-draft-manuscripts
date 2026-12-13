@@ -326,7 +326,7 @@ private lemma swap3StepMat_eq_tiltedStepMat_mul (L : ℕ) (ξ : ZMod (2 ^ L)) (r
       simp [hc']
     rw [hL, hR]; ring
 
-private lemma dpBlock_mul_cramer_eq (L : ℕ) (ξ : ZMod (2 ^ L)) : ∀ k a : ℕ, a ≤ 3 * k →
+lemma dpBlock_mul_cramer_eq (L : ℕ) (ξ : ZMod (2 ^ L)) : ∀ k a : ℕ, a ≤ 3 * k →
     cramerP0 ^ a * cramerQ0 ^ (3 * k - a) * dpBlock L ξ k a = tiltedDPBlock L ξ k a
   | 0, a, ha => by
       have : a = 0 := by omega
@@ -344,7 +344,7 @@ private lemma dpBlock_mul_cramer_eq (L : ℕ) (ξ : ZMod (2 ^ L)) : ∀ k a : �
         _ = (cramerP0 ^ a * cramerQ0 ^ (3 * k - a) * dpBlock L ξ k a) * tiltedStepMat L ξ k a a' := by ring
         _ = tiltedDPBlock L ξ k a * tiltedStepMat L ξ k a a' := by rw [ih]
 
-private lemma dpTail_mul_cramer_eq (L : ℕ) (ξ : ZMod (2 ^ L)) : ∀ m a : ℕ, a ≤ 3 * (L / 3) + m →
+lemma dpTail_mul_cramer_eq (L : ℕ) (ξ : ZMod (2 ^ L)) : ∀ m a : ℕ, a ≤ 3 * (L / 3) + m →
     cramerP0 ^ a * cramerQ0 ^ (3 * (L / 3) + m - a) * dpTail L ξ m a = tiltedDPTail L ξ m a
   | 0, a, ha => by
       simpa [dpTail, tiltedDPTail, Nat.add_zero] using dpBlock_mul_cramer_eq L ξ (L / 3) a ha
@@ -385,7 +385,7 @@ private lemma dpTail_mul_cramer_eq (L : ℕ) (ξ : ZMod (2 ^ L)) : ∀ m a : ℕ
         · simp [hb]
       linear_combination h0 + h1
 
-private lemma dpBlock_support_valid {L : ℕ} (ξ : ZMod (2 ^ L)) :
+lemma dpBlock_support_valid {L : ℕ} (ξ : ZMod (2 ^ L)) :
     ∀ k a : ℕ, 1 ≤ k → 3 ^ a ≤ 2 ^ (3 * k) → dpBlock L ξ k a = 0
   | 0, _, hk, _ => by omega
   | k + 1, a', _, hle => by
@@ -403,7 +403,7 @@ private lemma dpBlock_support_valid {L : ℕ} (ξ : ZMod (2 ^ L)) :
         omega
       · simp only [hc, ↓reduceIte]
 
-private lemma dpTail_support_valid {L : ℕ} (ξ : ZMod (2 ^ L)) :
+lemma dpTail_support_valid {L : ℕ} (ξ : ZMod (2 ^ L)) :
     ∀ m a : ℕ, 1 ≤ 3 * (L / 3) + m → 3 ^ a ≤ 2 ^ (3 * (L / 3) + m) → dpTail L ξ m a = 0
   | 0, a, h1, hle => by
       have hk : 1 ≤ L / 3 := by omega

@@ -1,10 +1,10 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 82 `.lean` targets (81 library modules +
+1. Checks exact disk parity across all 100 `.lean` targets (99 library modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
-2. Asserts that all 210 principal declarations are kernel-verified and depend strictly on
+2. Asserts that all 219 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`; zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -102,6 +102,21 @@ PAPER_TARGETS = (
     "PostTaoBridge/StationaryL2PolyBound.lean",
     "PostTaoBridge/DoubleExpStationaryLp.lean",
     "PostTaoBridge/CriticalL2SubpolyEndpoint.lean",
+    "PostTaoBridge/ThreeAdicEntropyCalculusBase.lean",
+    "PostTaoBridge/ThreeAdicSimplexPinskerCore.lean",
+    "PostTaoBridge/FiniteCondEntropyCore.lean",
+    "PostTaoBridge/ThreeAdicIndepStepCore.lean",
+    "PostTaoBridge/ThreeAdicEntropyPairCalculus.lean",
+    "PostTaoBridge/SyracuseFixedSliceCombinatoricsBase.lean",
+    "PostTaoBridge/SyracuseFixedSliceAdditiveWindowCore.lean",
+    "PostTaoBridge/ProjectiveTopTritBase.lean",
+    "PostTaoBridge/ProjectiveTopTritPairGainBase.lean",
+    "PostTaoBridge/ProjectiveRenewalMixtureBase.lean",
+    "PostTaoBridge/ProjectiveLiftMultiScaleDecayBridge.lean",
+    "PostTaoBridge/WittSimplexDualWeightCore.lean",
+    "PostTaoBridge/StrictValleyDriftBase.lean",
+    "PostTaoBridge/StrictValleyPairwiseABCRepulsion.lean",
+    "PostTaoBridge/KappaOnePlusEpsCycleCompression.lean",
     "KernelVerification.lean",
 )
 
@@ -160,7 +175,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 210) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 219) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -191,7 +206,7 @@ def main() -> None:
     parser.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 84 Lean library targets and KernelVerification.lean from source",
+        help="Recompile all 99 Lean library targets and KernelVerification.lean from source",
     )
     args = parser.parse_args()
 
@@ -203,7 +218,7 @@ def main() -> None:
         log_path.write_text(log_txt, encoding="utf-8")
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=213)
+    audit_axiom_log(log_txt, expected_count=219)
 
 
 if __name__ == "__main__":

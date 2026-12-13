@@ -24,6 +24,15 @@ def IsBackwardCollatzClosed (S : ℕ → Prop) : Prop :=
   (∀ n : ℕ, 1 ≤ n → S n → S (2 * n)) ∧
   (∀ m : ℕ, 1 ≤ m → S m → m % 3 = 2 → S ((2 * m - 1) / 3))
 
+/-- Bounded-horizon version of backward Collatz closure inside `[1, X]`. -/
+def IsBoundedBackwardClosed (X : ℕ) (S : ℕ → Prop) : Prop :=
+  (∀ n : ℕ, 1 ≤ n → 2 * n ≤ X → S n → S (2 * n)) ∧
+  (∀ m : ℕ, 1 ≤ m → m ≤ X → S m → m % 3 = 2 → S ((2 * m - 1) / 3))
+
+lemma IsBackwardCollatzClosed.toBounded {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S) (X : ℕ) :
+    IsBoundedBackwardClosed X S :=
+  ⟨fun n hn _ hSn => hS.1 n hn hSn, fun m hm _ hSm hm3 => hS.2 m hm hSm hm3⟩
+
 /-- `n` reaches `x₀` in finitely many compressed shortcut Collatz steps `iterShortcut`. -/
 def ReachesSeed (x₀ n : ℕ) : Prop :=
   ∃ t : ℕ, iterShortcut t n = x₀
@@ -534,6 +543,16 @@ noncomputable def seedReachSetOddFiber (S : ℕ → Prop) (k r₀ X : ℕ) : Fin
 noncomputable def seedReachCount (S : ℕ → Prop) (X : ℕ) : ℕ :=
   ((Finset.Icc 1 X).filter S).card
 
+/-- Coprime-to-`3` cardinality `#{1 ≤ n ≤ X : n % 3 ≠ 0 ∧ S n}`. -/
+noncomputable def seedReachCountCoprime3 (S : ℕ → Prop) (X : ℕ) : ℕ :=
+  ((Finset.Icc 1 X).filter (fun n => n % 3 ≠ 0 ∧ S n)).card
+
+lemma seedReachCountCoprime3_le_seedReachCount (S : ℕ → Prop) (X : ℕ) :
+    seedReachCountCoprime3 S X ≤ seedReachCount S X := by
+  classical
+  unfold seedReachCountCoprime3 seedReachCount
+  exact Finset.card_le_card (fun n hn => by rw [Finset.mem_filter] at hn ⊢; exact ⟨hn.1, hn.2.2⟩)
+
 theorem seedReachSetOddFiber_eq_biUnion (S : ℕ → Prop) {k r₀ X : ℕ}
     (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1)) :
     seedReachSetOddFiber S k r₀ X =
@@ -563,8 +582,8 @@ theorem seedReachSetOddFiber_eq_biUnion (S : ℕ → Prop) {k r₀ X : ℕ}
     refine ⟨hn.1.1, ?_, hn.2, hn.1.2.2⟩
     rw [← mod_three_pow_pred_of_mod_three_pow n k (by omega), hn.1.2.1, hr.2]
 
-theorem even_doubling_subset_seedReachSet {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
-    (k r X : ℕ) :
+theorem even_doubling_subset_seedReachSet_bounded {S : ℕ → Prop} {X : ℕ}
+    (hS : IsBoundedBackwardClosed X S) (k r : ℕ) :
     (seedReachSet S k r (X / 2)).image (2 * ·) ⊆ (seedReachSet S k (mul2Mod k r) X).filter Even := by
   classical
   intro y hy
@@ -573,12 +592,17 @@ theorem even_doubling_subset_seedReachSet {S : ℕ → Prop} (hS : IsBackwardCol
   rw [seedReachSet, Finset.mem_filter, Finset.mem_Icc] at hn
   rcases hn with ⟨⟨hn1, hnX⟩, hmod, hSn⟩
   rw [Finset.mem_filter, seedReachSet, Finset.mem_filter, Finset.mem_Icc]
-  refine ⟨⟨⟨by omega, by omega⟩, ?_, hS.1 n hn1 hSn⟩, ⟨n, by omega⟩⟩
+  refine ⟨⟨⟨by omega, by omega⟩, ?_, hS.1 n hn1 (by omega) hSn⟩, ⟨n, by omega⟩⟩
   unfold mul2Mod
   rw [← Nat.mul_mod_mod 2 n (3 ^ k), hmod]
 
-theorem odd_preimage_subset_seedReachSetOddFiber {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
-    {k r₀ X : ℕ} (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1)) :
+theorem even_doubling_subset_seedReachSet {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
+    (k r X : ℕ) :
+    (seedReachSet S k r (X / 2)).image (2 * ·) ⊆ (seedReachSet S k (mul2Mod k r) X).filter Even :=
+  even_doubling_subset_seedReachSet_bounded (hS.toBounded X) k r
+
+theorem odd_preimage_subset_seedReachSetOddFiber_bounded {S : ℕ → Prop} {k r₀ X : ℕ}
+    (hS : IsBoundedBackwardClosed X S) (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1)) :
     (seedReachSet S k (oddChildMod k r₀) X).image (fun m => (2 * m - 1) / 3) ⊆
       seedReachSetOddFiber S k r₀ X := by
   classical
@@ -612,7 +636,13 @@ theorem odd_preimage_subset_seedReachSetOddFiber {S : ℕ → Prop} (hS : IsBack
     rw [hmod_lhs, hmod_rhs] at hmod_2m
     omega
   rw [seedReachSetOddFiber, Finset.mem_filter, Finset.mem_Icc]
-  refine ⟨⟨by omega, by omega⟩, hmod_pred, ⟨q, by omega⟩, hS.2 m hm1 hSm hm3⟩
+  refine ⟨⟨by omega, by omega⟩, hmod_pred, ⟨q, by omega⟩, hS.2 m hm1 hmX hSm hm3⟩
+
+theorem odd_preimage_subset_seedReachSetOddFiber {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
+    {k r₀ X : ℕ} (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1)) :
+    (seedReachSet S k (oddChildMod k r₀) X).image (fun m => (2 * m - 1) / 3) ⊆
+      seedReachSetOddFiber S k r₀ X :=
+  odd_preimage_subset_seedReachSetOddFiber_bounded (hS.toBounded X) hk hr₀
 
 theorem preimage_odd_injOn_seed (S : ℕ → Prop) (k r₀ X : ℕ) (hk : 2 ≤ k) :
     Set.InjOn (fun m => (2 * m - 1) / 3) (seedReachSet S k (oddChildMod k r₀) X) := by

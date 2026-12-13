@@ -169,7 +169,7 @@ def laurentInterpMatrix (S A d K R : ℕ) (rows : Fin (K * R) → ℕ × ℕ) :
     let r := col.val % R
     (Nat.choose (ij.1 * A + ij.2 * S) k : ℤ) * (((2 ^ (d * ij.1) * 3 ^ (d * ij.2)) ^ r : ℕ) : ℤ)
 
-private lemma nat_choose_le_pow (n k : ℕ) : n.choose k ≤ n ^ k := by
+lemma nat_choose_le_pow (n k : ℕ) : n.choose k ≤ n ^ k := by
   have hdesc : ∀ m : ℕ, Nat.descFactorial m k ≤ m ^ k := by
     clear n
     induction k with
@@ -184,7 +184,7 @@ private lemma nat_choose_le_pow (n k : ℕ) : n.choose k ≤ n ^ k := by
   have h1 : n.choose k ≤ n.choose k * k.factorial := Nat.le_mul_of_pos_right _ hfac
   exact le_trans h1 (hmul ▸ hdesc n)
 
-private lemma natAbs_sum_le {ι : Type*} (s : Finset ι) (f : ι → ℤ) :
+lemma natAbs_sum_le {ι : Type*} (s : Finset ι) (f : ι → ℤ) :
     (∑ x ∈ s, f x).natAbs ≤ ∑ x ∈ s, (f x).natAbs := by
   induction s using Finset.induction with
   | empty => simp
@@ -192,7 +192,7 @@ private lemma natAbs_sum_le {ι : Type*} (s : Finset ι) (f : ι → ℤ) :
     rw [Finset.sum_insert ha, Finset.sum_insert ha]
     exact le_trans (Int.natAbs_add_le _ _) (Nat.add_le_add_left ih _)
 
-private lemma natAbs_det_le_factorial_mul_pow {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (B : ℕ)
+lemma natAbs_det_le_factorial_mul_pow {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (B : ℕ)
     (hB : ∀ i j : Fin n, (M i j).natAbs ≤ B) :
     M.det.natAbs ≤ n.factorial * B ^ n := by
   rw [Matrix.det_apply']

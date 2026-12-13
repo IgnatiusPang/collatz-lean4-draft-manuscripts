@@ -191,7 +191,7 @@ private lemma syr_two_pow_mul_mod3 (u k : ℕ) :
   · rw [pow_succ', mul_assoc, Nat.mul_mod 2 _, Nat.mul_mod (2 ^ (2 * k)) u,
       hmod, Nat.one_mul, Nat.mod_mod, ← Nat.mul_mod]
 
-private lemma syr_nonperiodic_two_pow_mul {u : ℕ} (hu : 1 ≤ u)
+lemma syr_nonperiodic_two_pow_mul {u : ℕ} (hu : 1 ≤ u)
     (hnp : ∀ t : ℕ, 1 ≤ t → iterShortcut t u ≠ u) (k : ℕ) :
     ∀ t : ℕ, 1 ≤ t → iterShortcut t (2 ^ k * u) ≠ 2 ^ k * u := by
   intro t ht heq
@@ -459,7 +459,7 @@ private lemma steiner_log_one_add_le {u : ℝ} (hu : 0 < u) :
   have hexp : 1 + u ≤ Real.exp u := by linarith [Real.add_one_le_exp u]
   simpa [Real.log_exp] using Real.log_le_log h1u hexp
 
-private lemma steiner_log_sum_identity {c m : ℕ} (hm : 1 ≤ m) (x a : Fin m → ℕ)
+lemma steiner_log_sum_identity {c m : ℕ} (hm : 1 ≤ m) (x a : Fin m → ℕ)
     (hc : 1 ≤ c) (hx : ∀ t : Fin m, c < x t)
     (hstep : ∀ t : Fin m, 2 ^ (a t) * x ⟨(t.1 + 1) % m, Nat.mod_lt _ (by omega)⟩ = 3 * x t + c) :
     ((∑ t : Fin m, a t : ℕ) : ℝ) * Real.log 2 - (m : ℝ) * Real.log 3 =

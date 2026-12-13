@@ -245,6 +245,21 @@ theorem seed_invariant_count_k5_lower_bound
     (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
     (by norm_num) (by norm_num) cert_k5_ok hS hx0 hx03 hSx0 hX
 
+/-- **Bounded Seed-Invariant Krasikov-Lagarias `k = 9` Coprime-to-`3` Bound (`α = 81/100`):**
+reuses `cert_k9_shards` directly for any predicate `S` that is backward Collatz-closed inside `[1, X]`. -/
+theorem seed_invariant_count_k9_coprime3_lower_bound_bounded
+    {S : ℕ → Prop} {x₀ X : ℕ} (hS : IsBoundedBackwardClosed X S)
+    (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
+    ((1 : ℝ) / ((1000000 : ℝ) * (63673 : ℝ) * (x₀ : ℝ) ^ ((81 : ℝ) / (100 : ℝ)))) *
+        (X : ℝ) ^ ((81 : ℝ) / (100 : ℝ)) ≤
+      (seedReachCountCoprime3 S X : ℝ) :=
+  seed_dual_lp_lower_bound_sharded_bounded
+    9 19683 6561 10 20 1000000 570381 1388781 63673 81 100
+    lamTreeK9 muTreeK9
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide) (by decide)
+    (by norm_num) (by norm_num) cert_k9_shards hS hx0 hx03 hSx0 hX
+
 /-- **Seed-Invariant Krasikov-Lagarias `k = 9` Bound (`α = 81/100`):**
 holds unconditionally via `20` sharded pure-kernel `rfl` checks for every backward Collatz-closed
 predicate `S` and every seed `x₀ ≥ 1` with `3 ∤ x₀`. -/

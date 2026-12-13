@@ -66,11 +66,18 @@ import PostTaoBridge.SharpCriticalLpTransfer
 import PostTaoBridge.StationaryL2PolyBound
 import PostTaoBridge.DoubleExpStationaryLp
 import PostTaoBridge.CriticalL2SubpolyEndpoint
+import PostTaoBridge.ThreeAdicEntropyPairCalculus
+import PostTaoBridge.SyracuseFixedSliceAdditiveWindowCore
+import PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge
+import PostTaoBridge.WittSimplexDualWeightCore
+import PostTaoBridge.StrictValleyDriftBase
+import PostTaoBridge.StrictValleyPairwiseABCRepulsion
+import PostTaoBridge.KappaOnePlusEpsCycleCompression
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 213
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 219
 principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
 linear-form interfaces.
 -/
@@ -687,3 +694,20 @@ linear-form interfaces.
 #print axioms PostTaoBridge.DoubleExpStationaryLp.stationary_lp_uniform_double_exp
 #check @PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound
 #print axioms PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound
+
+-- Track A6: Entropy-Rate Dimension & Unconditional Projective Pair-Gain Contraction (3 Principal Decls #214-#216)
+#check @PostTaoBridge.ThreeAdicEntropyPairCalculus.three_adic_finite_law_pair_bound
+#print axioms PostTaoBridge.ThreeAdicEntropyPairCalculus.three_adic_finite_law_pair_bound
+#check @PostTaoBridge.SyracuseFixedSliceAdditiveWindowCore.syracuse_fixed_slice_additive_pair_depth
+#print axioms PostTaoBridge.SyracuseFixedSliceAdditiveWindowCore.syracuse_fixed_slice_additive_pair_depth
+#check @PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge.projective_liftDiff_multiscale_pair_gain
+#print axioms PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge.projective_liftDiff_multiscale_pair_gain
+#check @PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge.track_a6_twisted_projective_decay_upgrade
+
+-- Track A7: Witt Simplex Dual-Weight Jets, Pairwise Valley ABC Repulsion, & kappa = 1 + eps Compression (3 Principal Decls #217-#219)
+#check @PostTaoBridge.WittSimplexDualWeightCore.witt_simplex_dual_weight_and_multiblock_barrier
+#print axioms PostTaoBridge.WittSimplexDualWeightCore.witt_simplex_dual_weight_and_multiblock_barrier
+#check @PostTaoBridge.StrictValleyPairwiseABCRepulsion.strict_valley_pairwise_abc_localised_exclusion
+#print axioms PostTaoBridge.StrictValleyPairwiseABCRepulsion.strict_valley_pairwise_abc_localised_exclusion
+#check @PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa_one_plus_eps_cycle_compression_and_zigzag_barrier
+#print axioms PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa_one_plus_eps_cycle_compression_and_zigzag_barrier

@@ -16,7 +16,7 @@ open CollatzAnalytic.SturmianDiscrepancyCycles
 
 /-! ### 4(a) Linear Dependence from Vanishing Minors -/
 
-private lemma linearIndependent_exists_nonvanishing_minor {α : Type*} :
+lemma linearIndependent_exists_nonvanishing_minor {α : Type*} :
     ∀ (m : ℕ) (f : Fin m → α → ℚ), LinearIndependent ℚ f →
       ∃ rows : Fin m → α, (Matrix.of fun i j => f j (rows i)).det ≠ 0
   | 0, _, _ => ⟨fun i => Fin.elim0 i, by simp⟩
@@ -275,7 +275,7 @@ lemma exists_nonvanishing_minor_of_params
       omega
     omega
 
-private lemma fact_le_pow_self (n : ℕ) : n.factorial ≤ n ^ n := by
+lemma fact_le_pow_self (n : ℕ) : n.factorial ≤ n ^ n := by
   induction n with
   | zero => simp
   | succ n ih =>

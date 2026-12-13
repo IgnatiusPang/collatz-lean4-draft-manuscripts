@@ -14,7 +14,7 @@ open CollatzAnalytic.PadicPrimeGrowth
 open CollatzAnalytic.MultiPrimeTransferExclusion
 open CollatzAnalytic.SturmianDiscrepancyCycles
 
-private lemma det_expand_over_finset {N : ℕ} (T : Finset (Fin N))
+lemma det_expand_over_finset {N : ℕ} (T : Finset (Fin N))
     (opt : Fin N → Finset (Option (ℕ × ℕ)))
     (c : Fin N → Option (ℕ × ℕ) → ℚ) (v : Fin N → Option (ℕ × ℕ) → Fin N → ℚ)
     (A : Matrix (Fin N) (Fin N) ℚ)

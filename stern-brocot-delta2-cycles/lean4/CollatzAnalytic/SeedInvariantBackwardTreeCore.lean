@@ -46,8 +46,8 @@ lemma seedDirichletSum_seed_ge {S : ℕ → Prop} {k x₀ X : ℕ}
     (fun n _ => Real.rpow_nonneg (Nat.cast_nonneg n) _)
     (seed_mem_seedReachSet hx0 hX hSx0)
 
-lemma seedDirichletSum_even_tail_bound {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
-    (k r X : ℕ) (hX : 1 ≤ X) {α : ℝ} (hα : 0 ≤ α) :
+lemma seedDirichletSum_even_tail_bound_bounded {S : ℕ → Prop} {X : ℕ}
+    (hS : IsBoundedBackwardClosed X S) (k r : ℕ) (hX : 1 ≤ X) {α : ℝ} (hα : 0 ≤ α) :
     (2 : ℝ) ^ (-α) * seedDirichletSum S k r X α ≤
       (∑ n ∈ (seedReachSet S k (mul2Mod k r) X).filter Even, (n : ℝ) ^ (-α)) +
         ((seedReachSet S k r X).card : ℝ) * (X : ℝ) ^ (-α) := by
@@ -63,7 +63,7 @@ lemma seedDirichletSum_even_tail_bound {S : ℕ → Prop} (hS : IsBackwardCollat
       refine Finset.sum_congr rfl fun n _ => ?_
       rw [Nat.cast_mul, Nat.cast_ofNat, Real.mul_rpow (by norm_num) (Nat.cast_nonneg n)]
     rw [← himg_eq]
-    exact Finset.sum_le_sum_of_subset_of_nonneg (even_doubling_subset_seedReachSet hS k r X)
+    exact Finset.sum_le_sum_of_subset_of_nonneg (even_doubling_subset_seedReachSet_bounded hS k r)
       fun n _ _ => Real.rpow_nonneg (Nat.cast_nonneg n) _
   have hsub_half : seedReachSet S k r (X / 2) ⊆ seedReachSet S k r X := by
     intro n hn
@@ -104,8 +104,16 @@ lemma seedDirichletSum_even_tail_bound {S : ℕ → Prop} (hS : IsBackwardCollat
     exact hs1.trans (mul_le_mul_of_nonneg_right hcard (Real.rpow_nonneg (Nat.cast_nonneg X) _))
   linarith
 
-lemma seedDirichletSum_odd_bound {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
-    {k r₀ X : ℕ} (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1)) {α : ℝ} (hα : 0 ≤ α) :
+lemma seedDirichletSum_even_tail_bound {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
+    (k r X : ℕ) (hX : 1 ≤ X) {α : ℝ} (hα : 0 ≤ α) :
+    (2 : ℝ) ^ (-α) * seedDirichletSum S k r X α ≤
+      (∑ n ∈ (seedReachSet S k (mul2Mod k r) X).filter Even, (n : ℝ) ^ (-α)) +
+        ((seedReachSet S k r X).card : ℝ) * (X : ℝ) ^ (-α) :=
+  seedDirichletSum_even_tail_bound_bounded (hS.toBounded X) k r hX hα
+
+lemma seedDirichletSum_odd_bound_bounded {S : ℕ → Prop} {k r₀ X : ℕ}
+    (hS : IsBoundedBackwardClosed X S) (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1))
+    {α : ℝ} (hα : 0 ≤ α) :
     ((3 : ℝ) / 2) ^ α * seedDirichletSum S k (oddChildMod k r₀) X α ≤
       ∑ r ∈ coprimeLifts k r₀, ∑ n ∈ (seedReachSet S k r X).filter Odd, (n : ℝ) ^ (-α) := by
   have himg_eq : ∑ m ∈ seedReachSet S k (oddChildMod k r₀) X, (((2 * m - 1) / 3 : ℕ) : ℝ) ^ (-α) =
@@ -145,7 +153,7 @@ lemma seedDirichletSum_odd_bound {S : ℕ → Prop} (hS : IsBackwardCollatzClose
       exact Finset.sum_le_sum hterm
     have hs2 : (∑ n ∈ (seedReachSet S k (oddChildMod k r₀) X).image (fun m : ℕ => (2 * m - 1) / 3),
         (n : ℝ) ^ (-α)) ≤ ∑ n ∈ seedReachSetOddFiber S k r₀ X, (n : ℝ) ^ (-α) :=
-      Finset.sum_le_sum_of_subset_of_nonneg (odd_preimage_subset_seedReachSetOddFiber hS hk hr₀)
+      Finset.sum_le_sum_of_subset_of_nonneg (odd_preimage_subset_seedReachSetOddFiber_bounded hS hk hr₀)
         fun n _ _ => Real.rpow_nonneg (Nat.cast_nonneg n) _
     exact hs1.trans (himg_eq ▸ hs2)
   have hdisj : (coprimeLifts k r₀ : Set ℕ).PairwiseDisjoint
@@ -160,8 +168,14 @@ lemma seedDirichletSum_odd_bound {S : ℕ → Prop} (hS : IsBackwardCollatzClose
     rw [seedReachSetOddFiber_eq_biUnion S hk hr₀, Finset.sum_biUnion hdisj]
   exact hsum_img.trans_eq hbi
 
-private lemma sum_seedReachSet_card_le (S : ℕ → Prop) (k X : ℕ) :
-    (∑ r ∈ coprimeClasses k, (seedReachSet S k r X).card) ≤ seedReachCount S X := by
+lemma seedDirichletSum_odd_bound {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
+    {k r₀ X : ℕ} (hk : 2 ≤ k) (hr₀ : r₀ ∈ coprimeClasses (k - 1)) {α : ℝ} (hα : 0 ≤ α) :
+    ((3 : ℝ) / 2) ^ α * seedDirichletSum S k (oddChildMod k r₀) X α ≤
+      ∑ r ∈ coprimeLifts k r₀, ∑ n ∈ (seedReachSet S k r X).filter Odd, (n : ℝ) ^ (-α) :=
+  seedDirichletSum_odd_bound_bounded (hS.toBounded X) hk hr₀ hα
+
+private lemma sum_seedReachSet_card_le_coprime3 (S : ℕ → Prop) (k X : ℕ) (hk : 1 ≤ k) :
+    (∑ r ∈ coprimeClasses k, (seedReachSet S k r X).card) ≤ seedReachCountCoprime3 S X := by
   have hdisj : (coprimeClasses k : Set ℕ).PairwiseDisjoint (fun r => seedReachSet S k r X) := by
     intro r₁ _ r₂ _ hne
     refine Finset.disjoint_left.mpr ?_
@@ -170,15 +184,21 @@ private lemma sum_seedReachSet_card_le (S : ℕ → Prop) (k X : ℕ) :
     rw [seedReachSet, Finset.mem_filter] at hn₁ hn₂
     exact hne (hn₁.2.1.symm.trans hn₂.2.1)
   have hsub : (coprimeClasses k).biUnion (fun r => seedReachSet S k r X) ⊆
-      (Finset.Icc 1 X).filter S := by
+      (Finset.Icc 1 X).filter (fun n => n % 3 ≠ 0 ∧ S n) := by
     intro n hn
     rw [Finset.mem_biUnion] at hn
-    rcases hn with ⟨r, _, hnr⟩
+    rcases hn with ⟨r, hr, hnr⟩
     rw [seedReachSet, Finset.mem_filter] at hnr
-    exact Finset.mem_filter.mpr ⟨hnr.1, hnr.2.2⟩
-  unfold seedReachCount
+    rw [coprimeClasses, Finset.mem_filter] at hr
+    have hmod3 : n % 3 ≠ 0 := by rw [← mod_three_of_mod_three_pow n k hk, hnr.2.1]; exact hr.2
+    exact Finset.mem_filter.mpr ⟨hnr.1, hmod3, hnr.2.2⟩
+  unfold seedReachCountCoprime3
   rw [← Finset.card_biUnion hdisj]
   exact Finset.card_le_card hsub
+
+private lemma sum_seedReachSet_card_le (S : ℕ → Prop) (k X : ℕ) (hk : 1 ≤ k) :
+    (∑ r ∈ coprimeClasses k, (seedReachSet S k r X).card) ≤ seedReachCount S X :=
+  (sum_seedReachSet_card_le_coprime3 S k X hk).trans (seedReachCountCoprime3_le_seedReachCount S X)
 
 private lemma ratio_le_two_neg_rpow {D N₂ p q : ℕ} (hD : 0 < D) (hq : 0 < q)
     (hpow : N₂ ^ q * 2 ^ p ≤ D ^ q) :
@@ -212,7 +232,7 @@ private lemma ratio_le_three_halves_rpow {D N₃₂ p q : ℕ} (hD : 0 < D) (hq 
 
 /-! ## 2. Seed-Invariant Dual LP Lower Bound & Soundness -/
 
-theorem seed_dual_lp_lower_bound_of_all
+theorem seed_dual_lp_lower_bound_of_all_bounded
     (k D N₂ N₃₂ maxA p q : ℕ) (lamTree muTree : BitTrie ℕ)
     (hk : 2 ≤ k) (hD : 1 ≤ D) (hmaxA : 1 ≤ maxA) (_hp : 0 < p) (hq : 0 < q)
     (hN2 : N₂ ^ q * 2 ^ p ≤ D ^ q)
@@ -221,11 +241,11 @@ theorem seed_dual_lp_lower_bound_of_all
       dualA k lamTree muTree r ≤ maxA ∧
       D * dualA k lamTree muTree r + 1 ≤
         N₂ * dualA k lamTree muTree (mul2Mod k r) + N₃₂ * dualC k lamTree r)
-    {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
-    {x₀ X : ℕ} (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
+    {S : ℕ → Prop} {x₀ X : ℕ} (hS : IsBoundedBackwardClosed X S)
+    (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
     ((1 : ℝ) / ((D : ℝ) * (maxA : ℝ) * (x₀ : ℝ) ^ ((p : ℝ) / (q : ℝ)))) *
         (X : ℝ) ^ ((p : ℝ) / (q : ℝ)) ≤
-      (seedReachCount S X : ℝ) := by
+      (seedReachCountCoprime3 S X : ℝ) := by
   let α : ℝ := (p : ℝ) / (q : ℝ)
   have hX1 : 1 ≤ X := hx0.trans hX
   have hα_pos : 0 ≤ α := by dsimp [α]; positivity
@@ -284,7 +304,7 @@ theorem seed_dual_lp_lower_bound_of_all
         (dualA k lamTree muTree (mul2Mod k r) : ℝ) * ((2 : ℝ) ^ (-α) * seedDirichletSum S k r X α)) ≤
       (∑ r ∈ coprimeClasses k,
         (dualA k lamTree muTree r : ℝ) * (∑ n ∈ (seedReachSet S k r X).filter Even, (n : ℝ) ^ (-α))) +
-      (maxA : ℝ) * (seedReachCount S X : ℝ) * (X : ℝ) ^ (-α) := by
+      (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α) := by
     have hterm : ∀ r ∈ coprimeClasses k,
         (dualA k lamTree muTree (mul2Mod k r) : ℝ) * ((2 : ℝ) ^ (-α) * seedDirichletSum S k r X α) ≤
         (dualA k lamTree muTree (mul2Mod k r) : ℝ) *
@@ -293,7 +313,7 @@ theorem seed_dual_lp_lower_bound_of_all
       intro r hr
       have ha_le : (dualA k lamTree muTree (mul2Mod k r) : ℝ) ≤ (maxA : ℝ) := by
         exact_mod_cast (hrow_all (mul2Mod k r) (mul2Mod_mem_coprimeClasses (by omega) hr)).1
-      have hsub := mul_le_mul_of_nonneg_left (seedDirichletSum_even_tail_bound hS k r X hX1 hα_pos)
+      have hsub := mul_le_mul_of_nonneg_left (seedDirichletSum_even_tail_bound_bounded hS k r hX1 hα_pos)
         (Nat.cast_nonneg (dualA k lamTree muTree (mul2Mod k r)))
       have htail_le : (dualA k lamTree muTree (mul2Mod k r) : ℝ) *
           (((seedReachSet S k r X).card : ℝ) * (X : ℝ) ^ (-α)) ≤
@@ -314,12 +334,13 @@ theorem seed_dual_lp_lower_bound_of_all
         (fun a ha b hb hab => mul2Mod_injOn k ha hb hab)).symm
     have htail_sum : ∑ r ∈ coprimeClasses k,
           (maxA : ℝ) * (((seedReachSet S k r X).card : ℝ) * (X : ℝ) ^ (-α)) ≤
-        (maxA : ℝ) * (seedReachCount S X : ℝ) * (X : ℝ) ^ (-α) := by
+        (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α) := by
       rw [← Finset.mul_sum, ← Finset.sum_mul]
       have hcards : (∑ r ∈ coprimeClasses k, ((seedReachSet S k r X).card : ℝ)) ≤
-          (seedReachCount S X : ℝ) := by exact_mod_cast sum_seedReachSet_card_le S k X
+          (seedReachCountCoprime3 S X : ℝ) := by
+        exact_mod_cast sum_seedReachSet_card_le_coprime3 S k X (by omega)
       have hmul1 : (maxA : ℝ) * ((∑ r ∈ coprimeClasses k, ((seedReachSet S k r X).card : ℝ)) * (X : ℝ) ^ (-α)) ≤
-          (maxA : ℝ) * ((seedReachCount S X : ℝ) * (X : ℝ) ^ (-α)) :=
+          (maxA : ℝ) * ((seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α)) :=
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right hcards (Real.rpow_nonneg (Nat.cast_nonneg X) _))
           (Nat.cast_nonneg maxA)
@@ -358,7 +379,7 @@ theorem seed_dual_lp_lower_bound_of_all
         ∑ r ∈ coprimeLifts k r₀,
           (dualA k lamTree muTree r : ℝ) * (∑ n ∈ (seedReachSet S k r X).filter Odd, (n : ℝ) ^ (-α)) := by
       intro r₀ hr₀
-      have h1 := mul_le_mul_of_nonneg_left (seedDirichletSum_odd_bound hS (X := X) hk hr₀ hα_pos)
+      have h1 := mul_le_mul_of_nonneg_left (seedDirichletSum_odd_bound_bounded hS hk hr₀ hα_pos)
         (Nat.cast_nonneg (trieGet lamTree r₀))
       have h2 : (trieGet lamTree r₀ : ℝ) *
             (∑ r ∈ coprimeLifts k r₀, ∑ n ∈ (seedReachSet S k r X).filter Odd, (n : ℝ) ^ (-α)) ≤
@@ -406,7 +427,7 @@ theorem seed_dual_lp_lower_bound_of_all
     refine Finset.sum_congr rfl fun r _ => ?_
     rw [← mul_add, ← seedDirichletSum_split_even_odd]
   have hcomb : ((1 : ℝ) / (D : ℝ)) * (∑ r ∈ coprimeClasses k, seedDirichletSum S k r X α) ≤
-      (maxA : ℝ) * (seedReachCount S X : ℝ) * (X : ℝ) ^ (-α) := by
+      (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α) := by
     have htotal := hsum_rows.trans (add_le_add heven_total hodd_total)
     linarith [heven_odd_merge]
   have hx0_mem : x₀ % 3 ^ k ∈ coprimeClasses k := by
@@ -418,7 +439,7 @@ theorem seed_dual_lp_lower_bound_of_all
       (Finset.single_le_sum (f := fun r => seedDirichletSum S k r X α)
         (fun r _ => seedDirichletSum_nonneg S k r X α) hx0_mem)
   have hlower_D : ((1 : ℝ) / (D : ℝ)) * (x₀ : ℝ) ^ (-α) ≤
-      (maxA : ℝ) * (seedReachCount S X : ℝ) * (X : ℝ) ^ (-α) :=
+      (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α) :=
     (mul_le_mul_of_nonneg_left hsum_ge_seed (by positivity)).trans hcomb
   have hXpos : (0 : ℝ) < (X : ℝ) := by exact_mod_cast hX1
   have hx0pos : (0 : ℝ) < (x₀ : ℝ) := by exact_mod_cast hx0
@@ -428,11 +449,11 @@ theorem seed_dual_lp_lower_bound_of_all
   have hx0_inv : (x₀ : ℝ) ^ (-α) * (x₀ : ℝ) ^ α = 1 := by
     rw [← Real.rpow_add hx0pos, neg_add_cancel, Real.rpow_zero]
   have hmul_pos := mul_le_mul_of_nonneg_right hlower_D (Real.rpow_nonneg hXpos.le α)
-  have hrhs_eq : (maxA : ℝ) * (seedReachCount S X : ℝ) * (X : ℝ) ^ (-α) * (X : ℝ) ^ α =
-      (maxA : ℝ) * (seedReachCount S X : ℝ) := by
-    calc (maxA : ℝ) * (seedReachCount S X : ℝ) * (X : ℝ) ^ (-α) * (X : ℝ) ^ α
-        = (maxA : ℝ) * (seedReachCount S X : ℝ) * ((X : ℝ) ^ (-α) * (X : ℝ) ^ α) := by ring
-      _ = (maxA : ℝ) * (seedReachCount S X : ℝ) := by rw [hX_inv, mul_one]
+  have hrhs_eq : (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α) * (X : ℝ) ^ α =
+      (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) := by
+    calc (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * (X : ℝ) ^ (-α) * (X : ℝ) ^ α
+        = (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) * ((X : ℝ) ^ (-α) * (X : ℝ) ^ α) := by ring
+      _ = (maxA : ℝ) * (seedReachCountCoprime3 S X : ℝ) := by rw [hX_inv, mul_one]
   rw [hrhs_eq] at hmul_pos
   have hlhs_eq : ((1 : ℝ) / ((D : ℝ) * (maxA : ℝ) * (x₀ : ℝ) ^ α)) * (X : ℝ) ^ α =
       (((1 : ℝ) / (D : ℝ)) * (x₀ : ℝ) ^ (-α) * (X : ℝ) ^ α) / (maxA : ℝ) := by
@@ -440,6 +461,24 @@ theorem seed_dual_lp_lower_bound_of_all
     field_simp [hDR.ne', hmaxApos.ne', (Real.rpow_pos_of_pos hx0pos α).ne']
   rw [hlhs_eq]
   exact (div_le_iff₀ hmaxApos).mpr (by linarith)
+
+theorem seed_dual_lp_lower_bound_of_all
+    (k D N₂ N₃₂ maxA p q : ℕ) (lamTree muTree : BitTrie ℕ)
+    (hk : 2 ≤ k) (hD : 1 ≤ D) (hmaxA : 1 ≤ maxA) (hp : 0 < p) (hq : 0 < q)
+    (hN2 : N₂ ^ q * 2 ^ p ≤ D ^ q)
+    (hN32 : N₃₂ ^ q * 2 ^ p ≤ D ^ q * 3 ^ p)
+    (hrow_all : ∀ r ∈ coprimeClasses k,
+      dualA k lamTree muTree r ≤ maxA ∧
+      D * dualA k lamTree muTree r + 1 ≤
+        N₂ * dualA k lamTree muTree (mul2Mod k r) + N₃₂ * dualC k lamTree r)
+    {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
+    {x₀ X : ℕ} (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
+    ((1 : ℝ) / ((D : ℝ) * (maxA : ℝ) * (x₀ : ℝ) ^ ((p : ℝ) / (q : ℝ)))) *
+        (X : ℝ) ^ ((p : ℝ) / (q : ℝ)) ≤
+      (seedReachCount S X : ℝ) :=
+  (seed_dual_lp_lower_bound_of_all_bounded k D N₂ N₃₂ maxA p q lamTree muTree
+    hk hD hmaxA hp hq hN2 hN32 hrow_all (hS.toBounded X) hx0 hx03 hSx0 hX).trans
+      (by exact_mod_cast seedReachCountCoprime3_le_seedReachCount S X)
 
 theorem seed_dual_lp_lower_bound
     (k d D N₂ N₃₂ maxA p q : ℕ) (lamTree muTree : BitTrie ℕ)
@@ -468,7 +507,7 @@ theorem seed_dual_lp_lower_bound
   exact seed_dual_lp_lower_bound_of_all k D N₂ N₃₂ maxA p q lamTree muTree
     hk hD hmaxA hp hq hN2 hN32 hrow_all hS hx0 hx03 hSx0 hX
 
-theorem seed_dual_lp_lower_bound_sharded
+theorem seed_dual_lp_lower_bound_sharded_bounded
     (k powK powPred blockBits numShards D N₂ N₃₂ maxA p q : ℕ)
     (lamTree muTree : BitTrie ℕ)
     (hk : 2 ≤ k) (hD : 1 ≤ D) (hmaxA : 1 ≤ maxA) (hp : 0 < p) (hq : 0 < q)
@@ -479,11 +518,11 @@ theorem seed_dual_lp_lower_bound_sharded
     (hshards : ∀ i : Fin numShards,
       checkBinPowCap (lpRowCheckFast powK powPred D N₂ N₃₂ maxA lamTree muTree)
         powK blockBits (i.1 * 2 ^ blockBits) = true)
-    {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
-    {x₀ X : ℕ} (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
+    {S : ℕ → Prop} {x₀ X : ℕ} (hS : IsBoundedBackwardClosed X S)
+    (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
     ((1 : ℝ) / ((D : ℝ) * (maxA : ℝ) * (x₀ : ℝ) ^ ((p : ℝ) / (q : ℝ)))) *
         (X : ℝ) ^ ((p : ℝ) / (q : ℝ)) ≤
-      (seedReachCount S X : ℝ) := by
+      (seedReachCountCoprime3 S X : ℝ) := by
   have hrow_all : ∀ r ∈ coprimeClasses k,
       dualA k lamTree muTree r ≤ maxA ∧
       D * dualA k lamTree muTree r + 1 ≤
@@ -513,8 +552,29 @@ theorem seed_dual_lp_lower_bound_sharded
       rw [Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq]; exact hr
     simp only [hcond, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hfast
     exact hfast
-  exact seed_dual_lp_lower_bound_of_all k D N₂ N₃₂ maxA p q lamTree muTree
+  exact seed_dual_lp_lower_bound_of_all_bounded k D N₂ N₃₂ maxA p q lamTree muTree
     hk hD hmaxA hp hq hN2 hN32 hrow_all hS hx0 hx03 hSx0 hX
+
+theorem seed_dual_lp_lower_bound_sharded
+    (k powK powPred blockBits numShards D N₂ N₃₂ maxA p q : ℕ)
+    (lamTree muTree : BitTrie ℕ)
+    (hk : 2 ≤ k) (hD : 1 ≤ D) (hmaxA : 1 ≤ maxA) (hp : 0 < p) (hq : 0 < q)
+    (hpowK : powK = 3 ^ k) (hpowPred : powPred = 3 ^ (k - 1))
+    (hnum : 0 < numShards) (hcov : powK ≤ numShards * 2 ^ blockBits)
+    (hN2 : N₂ ^ q * 2 ^ p ≤ D ^ q)
+    (hN32 : N₃₂ ^ q * 2 ^ p ≤ D ^ q * 3 ^ p)
+    (hshards : ∀ i : Fin numShards,
+      checkBinPowCap (lpRowCheckFast powK powPred D N₂ N₃₂ maxA lamTree muTree)
+        powK blockBits (i.1 * 2 ^ blockBits) = true)
+    {S : ℕ → Prop} (hS : IsBackwardCollatzClosed S)
+    {x₀ X : ℕ} (hx0 : 1 ≤ x₀) (hx03 : x₀ % 3 ≠ 0) (hSx0 : S x₀) (hX : x₀ ≤ X) :
+    ((1 : ℝ) / ((D : ℝ) * (maxA : ℝ) * (x₀ : ℝ) ^ ((p : ℝ) / (q : ℝ)))) *
+        (X : ℝ) ^ ((p : ℝ) / (q : ℝ)) ≤
+      (seedReachCount S X : ℝ) :=
+  (seed_dual_lp_lower_bound_sharded_bounded k powK powPred blockBits numShards D N₂ N₃₂ maxA p q
+    lamTree muTree hk hD hmaxA hp hq hpowK hpowPred hnum hcov hN2 hN32 hshards
+    (hS.toBounded X) hx0 hx03 hSx0 hX).trans
+      (by exact_mod_cast seedReachCountCoprime3_le_seedReachCount S X)
 
 /-! ## 3. Conditional `o(X^α)` Extinction Corollaries & `5x + 1` Mellin-PF Contrast -/
 

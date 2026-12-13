@@ -3528,3 +3528,209 @@ PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_den
 'PostTaoBridge.CriticalL2SubpolyEndpoint.critical_l2_subpoly_asymptotic_shell_density_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.ThreeAdicEntropyPairCalculus.three_adic_finite_law_pair_bound : ∀ (s ℓ₀ k : ℕ) (hℓ₀ : ℓ₀ ≤ s),
+  1 ≤ k →
+    ∀ (ν : ZMod (3 ^ s) → ℝ),
+      (∀ (x : ZMod (3 ^ s)), 0 ≤ ν x) →
+        ∑ x, ν x = 1 →
+          ∀ (S : Finset (ZMod (3 ^ s))),
+            (∀ (x : ZMod (3 ^ s)), ν x ≠ 0 → x ∈ S) →
+              ↑k * PostTaoBridge.CondEntropyCarryFlattening.condEntropy3 s ℓ₀ hℓ₀ ν ≤
+                Real.log ↑(PostTaoBridge.ThreeAdicEntropyPairCalculus.kFoldSumset k S).card +
+                  4 / 3 * ↑k * (1 + ↑k * Real.log 3) *
+                    ∑ ℓ ∈ Finset.Ico ℓ₀ s,
+                      if h : ℓ + 1 ≤ s then PostTaoBridge.ThreeAdicEntropyCalculusBase.pairCap3 s ℓ h ν else 0
+'PostTaoBridge.ThreeAdicEntropyPairCalculus.three_adic_finite_law_pair_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.SyracuseFixedSliceAdditiveWindowCore.syracuse_fixed_slice_additive_pair_depth : ∀ {s n S : ℕ},
+  6600 ≤ n →
+    2 * n ≤ S →
+      S ≤ 2 * n + n / 20 →
+        2 * n ≤ s →
+          1 / 2500 * ↑n ≤
+            ∑ ℓ ∈ Finset.Ico (11 * n / 10) (2 * n),
+              if h : ℓ + 1 ≤ s then
+                PostTaoBridge.ThreeAdicEntropyCalculusBase.pairCap3 s ℓ h
+                  (PostTaoBridge.SyracuseFixedSliceCombinatoricsBase.syrFixedSliceLaw s n S)
+              else 0
+'PostTaoBridge.SyracuseFixedSliceAdditiveWindowCore.syracuse_fixed_slice_additive_pair_depth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge.projective_liftDiff_multiscale_pair_gain : ∃ C_D C_L1 C_KL,
+  0 < C_D ∧
+    0 < C_L1 ∧
+      0 < C_KL ∧
+        (∀ (s : ℕ),
+            PostTaoBridge.ProjectiveTopTritBase.topTritDeficit s
+                (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure (s + 1)) ≤
+              C_D * ↑(s + 1) ^ (-(1 / 250000))) ∧
+          (∀ (s : ℕ),
+              1 ≤ s →
+                ∑ w,
+                    ‖PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist (s + 1) 0 w -
+                        1 / 3 *
+                          PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist s 0
+                            ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow (s + 1) s ⋯) w)‖ ≤
+                  C_L1 * ↑(s + 1) ^ (-(1 / 500000))) ∧
+            ∀ (s : ℕ),
+              1 ≤ s →
+                PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                    (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure s) ≤
+                  C_KL * ↑s ^ (249999 / 250000)
+'PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge.projective_liftDiff_multiscale_pair_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.ProjectiveLiftMultiScaleDecayBridge.track_a6_twisted_projective_decay_upgrade : (∃ C_D C_L1 C_KL,
+    0 < C_D ∧
+      0 < C_L1 ∧
+        0 < C_KL ∧
+          (∀ (s : ℕ),
+              PostTaoBridge.ProjectiveTopTritBase.topTritDeficit s
+                  (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure (s + 1)) ≤
+                C_D * ↑(s + 1) ^ (-(1 / 250000))) ∧
+            (∀ (s : ℕ),
+                1 ≤ s →
+                  ∑ w,
+                      ‖PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist (s + 1) 0 w -
+                          1 / 3 *
+                            PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist s 0
+                              ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow (s + 1) s ⋯) w)‖ ≤
+                    C_L1 * ↑(s + 1) ^ (-(1 / 500000))) ∧
+              ∀ (s : ℕ),
+                1 ≤ s →
+                  PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                      (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure s) ≤
+                    C_KL * ↑s ^ (249999 / 250000)) ∧
+  (PostTaoBridge.TwistedPrefixGoodInjectivity.AllLevelTwistedFourierDecay →
+      (∃ C_step,
+          0 < C_step ∧
+            ∀ (θ : ℝ) (j : ℕ),
+              ∑ w,
+                  ‖PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist (j + 1) θ w -
+                      1 / 3 * PostTaoBridge.TwistedSyracuseCharacteristic.twistedStepChar θ *
+                        PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist j θ
+                          ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow (j + 1) j ⋯) w)‖ ≤
+                C_step / ↑(j + 1) ^ 2) ∧
+        ∃ C_reg,
+          0 < C_reg ∧
+            ∀ (s : ℕ),
+              1 ≤ s →
+                PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                    (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure s) ≤
+                  C_reg) ∧
+    (PostTaoBridge.DoubleExpStationaryLp.DoubleExpTwistedFourierDecay →
+      ∃ C_0 C_1,
+        0 < C_0 ∧
+          0 < C_1 ∧
+            ∀ (f : ℕ → ℝ) (δ ε : ℝ),
+              0 < δ →
+                δ ≤ 1 →
+                  0 < ε →
+                    (∀ᶠ (N : ℕ) in Filter.atTop,
+                        PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet
+                              (PostTaoBridge.OrliczGreenTauberianBridge.monoNatEnvelope f))
+                            N ≤
+                          δ) →
+                      ∀ᶠ (K : ℕ) in Filter.atTop,
+                        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                            (PostTaoBridge.DyadicShellNaturalDensity.collatzExceptionalSet f) K ≤
+                          C_0 * δ ^ (1 / 2) * Real.exp (C_1 * Real.log (2 + δ⁻¹) / Real.log (2 + Real.log (2 + δ⁻¹))) +
+                            ε)
+PostTaoBridge.WittSimplexDualWeightCore.witt_simplex_dual_weight_and_multiblock_barrier : (∀ (p i j : ℕ),
+    PostTaoBridge.WittSimplexDualWeightCore.wittDegWeight p j *
+          PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight p i +
+        PostTaoBridge.WittSimplexDualWeightCore.wittDegWeight p i *
+          PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight p j =
+      PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight p (i + j)) ∧
+  (∀ (m : ℕ), 1 ≤ m → PostTaoBridge.WittSimplexDualWeightCore.wittSimplexFourthMomentBound m ≤ 4 / Real.log ↑(m + 1)) ∧
+    (∀ (e : ℕ) (D₀ ε z_G i₀ : ℝ),
+        0 ≤ D₀ →
+          (1 / 2 - ε / 4) * ↑e * D₀ ≤ z_G * D₀ + i₀ →
+            z_G ≤ 1 / 2 + 3 * ε * ↑e / 4 → ((↑e - 1) / 2 - ε * ↑e) * D₀ ≤ i₀) ∧
+      (∀ (r : ℕ) (H R : ℝ) (bLog uLog : Fin r → ℝ),
+          1 ≤ r →
+            0 < H →
+              0 ≤ R →
+                ∑ m, (bLog m - uLog m) ≤ ↑(r - 1) * H →
+                  ∑ m, uLog m < R →
+                    PostTaoBridge.WittSimplexDualWeightCore.multiTermWittQuality r H R (H + ∑ m, bLog m) < 1) ∧
+        3 ^ 11 * 511 + 179707 = 2 ^ 16 * 1384 ∧
+          2 ^ 16 * 1384 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 511 * 179707 * 2 * 1384)
+'PostTaoBridge.WittSimplexDualWeightCore.witt_simplex_dual_weight_and_multiblock_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.StrictValleyPairwiseABCRepulsion.strict_valley_pairwise_abc_localised_exclusion : (∀ (w : List Bool),
+    PostTaoBridge.StrictValleyDriftBase.IsStrictValleyWord w →
+      2 * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w ≤
+        PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w *
+          3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w) ∧
+  (∀ (h c : ℝ), 949 / 1000 ≤ h → h ≤ 1 → 949 / 1051 ≤ max (1 - (1 - h) * c) (h * c / 2) ∧ 81 / 100 < 949 / 1051) ∧
+    (PostTaoBridge.StrictValleyPairwiseABCRepulsion.StandardABCConjecture →
+        ∀ (α η M_drift : ℝ),
+          3 < α →
+            0 < η →
+              η < α - 3 →
+                1 ≤ M_drift →
+                  ∃ K₀,
+                    ∀ (K S A : ℕ),
+                      K₀ ≤ K →
+                        1 ≤ S →
+                          A ≤ S →
+                            α * ↑K ≤ ↑S →
+                              3 ^ A ≤ M_drift * 2 ^ S →
+                                ∀ (pref mid mid' suff : List Bool) (p₁ W x₀ x'₀ x_S x'_S : ℕ),
+                                  pref.length = p₁ →
+                                    mid.length = W →
+                                      mid'.length = W →
+                                        (pref ++ mid ++ suff).length = S →
+                                          PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes (pref ++ mid ++ suff) =
+                                              A →
+                                            PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes (pref ++ mid' ++ suff) =
+                                                A →
+                                              PostTaoBridge.StrictValleyDriftBase.IsStrictValleyWord
+                                                  (pref ++ mid ++ suff) →
+                                                PostTaoBridge.StrictValleyDriftBase.IsStrictValleyWord
+                                                    (pref ++ mid' ++ suff) →
+                                                  pref ++ mid ++ suff ≠ pref ++ mid' ++ suff →
+                                                    2 ^ K ≤ x₀ →
+                                                      x₀ < 2 ^ (K + 1) →
+                                                        2 ^ K ≤ x'₀ →
+                                                          x'₀ < 2 ^ (K + 1) →
+                                                            x'_S ≠ x_S →
+                                                              2 ^ S * x_S =
+                                                                  3 ^ A * x₀ +
+                                                                    PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                                                                      (pref ++ mid ++ suff) →
+                                                                2 ^ S * x'_S =
+                                                                    3 ^ A * x'₀ +
+                                                                      PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                                                                        (pref ++ mid' ++ suff) →
+                                                                  ↑W ≤ (α - 3 - η) / (Real.log 6 / Real.log 2) * ↑K →
+                                                                    False) ∧
+      37 + 32768 = 32805 ∧
+        Nat.Coprime 37 32768 ∧
+          ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical (37 * 32768 * 32805)) ^ (7 / 5) < 32805
+'PostTaoBridge.StrictValleyPairwiseABCRepulsion.strict_valley_pairwise_abc_localised_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa_one_plus_eps_cycle_compression_and_zigzag_barrier : (∀ (ε C_ε : ℝ),
+    0 < ε →
+      CollatzAnalytic.HasTwoLogMeasure (1 + ε) C_ε →
+        ∀ (n m P : ℕ),
+          PostTaoBridge.GeomCycleParameterExplosion.HasCollatzCycleWith n m P →
+            3 ^ m < 2 ^ P ∧ ↑n ≤ C_ε / 3 * ↑P ^ (2 + ε)) ∧
+  ((∀ (P : ℕ), 1 ≤ P → 2 ^ 71 ≤ 369 / 1000 * ↑P ^ (41 / 20) → 433 * 10 ^ 8 < P) ∧ 2 ^ 71 < 369 / 1000 * 152 ^ 10) ∧
+    (∃ C₁₃,
+        0 < C₁₃ ∧
+          ∀ (P m V_cnt x_min : ℕ),
+            1 ≤ P →
+              1 ≤ x_min →
+                m ≤ P →
+                  3 ^ m < 2 ^ P →
+                    ↑P * Real.log 2 - ↑m * Real.log 3 ≤ 2 * ↑V_cnt / ↑x_min → ↑x_min ≤ 2 * C₁₃ * ↑V_cnt * ↑P ^ 13) ∧
+      3 ^ 306 < 2 ^ 485 ∧ 485 * Real.log 2 - 306 * Real.log 3 < ↑(306 / 2) * (1 / 2) / (1 / 20 * 485 ^ 2)
+'PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa_one_plus_eps_cycle_compression_and_zigzag_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

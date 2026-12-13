@@ -69,7 +69,7 @@ private lemma one_sub_inv_pow_le_half (n : ℕ) (hn : 1 ≤ n) :
     inv_anti₀ (by norm_num) (by linarith only [Real.exp_one_gt_d9])
   exact hpow.trans (hexp.trans (by norm_num : (2 : ℝ)⁻¹ ≤ 1 / 2))
 
-private lemma lyap_contraction_303753_le_half :
+lemma lyap_contraction_303753_le_half :
     ((1 - 1 / 303753 : ℝ) ^ 303753) ≤ 1 / 2 := by
   simpa using one_sub_inv_pow_le_half 303753 (by decide)
 
@@ -109,7 +109,7 @@ private lemma tiltedSliceMass_corridor_iter {L K₀ : ℕ} (ξ : ZMod (2 ^ L))
       rw [show B * (J + 1) = r₀ + 2 * K₀ + 5 by dsimp [r₀, B]; ring, pow_succ']
       exact hstep.trans (mul_le_mul_of_nonneg_left ih' (by norm_num))
 
-private lemma poly_band_closes_of_swap3Avg_inv_nine {C_avg : ℝ} (hCavg : 0 < C_avg) (L₁ : ℕ)
+lemma poly_band_closes_of_swap3Avg_inv_nine {C_avg : ℝ} (hCavg : 0 < C_avg) (L₁ : ℕ)
     (havg : ∀ L : ℕ, L₁ ≤ L → ∀ ξ : ZMod (2 ^ L), ξ ≠ 0 → circDist L ξ < L ^ 8 →
       swap3Avg L ξ ≤ C_avg / (L : ℝ) ^ 9) :
     ∃ C_poly : ℝ, 0 < C_poly ∧
@@ -271,7 +271,7 @@ private lemma poly_band_closes_of_swap3Avg_inv_nine {C_avg : ℝ} (hCavg : 0 < C
   refine ⟨C_poly, hCpoly_pos, hcell_all, hw1_all, ?_⟩
   simpa using (m_step_prepending_cell_transport_and_log_depth_reduction).2.2.1 C_poly 1 a_poly hCpoly_pos (by norm_num) hterm_all
 
-private lemma poly8_le_half_pow_lyap {L : ℕ} (hL : 160 ≤ L) : L ^ 8 ≤ 2 ^ (L / 2) := by
+lemma poly8_le_half_pow_lyap {L : ℕ} (hL : 160 ≤ L) : L ^ 8 ≤ 2 ^ (L / 2) := by
   let m := L / 2
   have hm : 80 ≤ m := (Nat.le_div_iff_mul_le (by decide : 0 < 2)).mpr (by omega)
   have hL_le : L ≤ 4 * (m - 16) := by dsimp [m]; omega
@@ -469,100 +469,38 @@ private lemma tiltedSliceMass_corridor_fractional_iter {L K₀ : ℕ} (ξ : ZMod
       · simp only [hgood, ↓reduceIte, Nat.add_zero]
         exact (tiltedSliceMass_mono ξ (by rw [hB_succ]; omega : B * J ≤ B * (J + 1))).trans ih'
 
-/-- **Fractional Bounded-Corridor Threshold A Closure:**
-`FractionalBoundedCorridorBudget ρ K₀ (R_corridor ρ K₀)` closes exponential `cellTV`, `w1Dist`,
-and **Sub-Main Threshold A** `O(2^((H₂(log₃ 2) - δ₀) K))` unconditionally in `ρ` and `K₀`. -/
-theorem fractional_bounded_corridor_closes_threshold_a {ρ : ℝ} {K₀ : ℕ}
-    (hbud : FractionalBoundedCorridorBudget ρ K₀ (R_corridor ρ K₀)) :
+/-- **Shared Exponential Bridge 1 Closure Helper:**
+Any `tiltedTransferDP L ξ ≤ 2^(-((1 / Kc) * L))` bound on `0 < circDist L ξ < 2^(L / (4 * Kc))`
+with depth schedule `a_fn L = L / (32 * Kc)` (`L ≥ 64 * Kc`) closes exponential `cellTV`,
+`w1Dist`, and **Sub-Main Threshold A** `O(2^((H₂(log₃ 2) - δ₀) * K))`. -/
+lemma exp_band_closes_of_tilted_dp_exp_decay {Kc : ℕ} (hKc_pos : 0 < Kc)
+    (a_fn : ℕ → ℕ) (ha_eq : ∀ L : ℕ, 64 * Kc ≤ L → a_fn L = L / (32 * Kc))
+    (L₁ : ℕ)
+    (hdp : ∀ L : ℕ, L₁ ≤ L → ∀ ξ : ZMod (2 ^ L), ξ ≠ 0 → circDist L ξ < 2 ^ (L / (4 * Kc)) →
+      tiltedTransferDP L ξ ≤ (2 : ℝ) ^ (-((1 / (Kc : ℝ)) * (L : ℝ)))) :
     ∃ γ_tv C_exp : ℝ, 0 < γ_tv ∧ 0 < C_exp ∧
-      (∀ L : ℕ, 1 ≤ L → cellTV (a_corridor ρ K₀ L) L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ))) ∧
+      (∀ L : ℕ, 1 ≤ L → cellTV (a_fn L) L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ))) ∧
       (∀ L : ℕ, 1 ≤ L → w1Dist L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ))) ∧
       (∃ δ₀ C' : ℝ, 0 < δ₀ ∧ 0 < C' ∧ ∃ K₁ : ℕ, ∀ K : ℕ, K₁ ≤ K →
         let M : ℕ := Nat.floor ((min (1 / 2 : ℝ) (γ_tv / 4)) * (K : ℝ))
         ∑ x ∈ Finset.univ.filter (fun x : ZMod (2 ^ (K + M)) => 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1)),
           ballotLiftIndH 1 1 (K + M) x ≤
           C' * (2 : ℝ) ^ ((binEntropy (Real.log 2 / Real.log 3) - δ₀) * (K : ℝ))) := by
-  rcases hbud with ⟨hρ_pos, _, L₀, hL₀⟩
   obtain ⟨c₀, hc₀_pos, hspitzer⟩ := spitzer_ballot_k_inv_three_halves_lower_bound
-  let Kc := K_corridor ρ K₀
-  have hKc_pos : 0 < Kc := by dsimp [Kc]; unfold K_corridor; omega
-  let B := 2 * K₀ + 5
-  have hB_pos : 0 < B := by dsimp [B]; omega
   let γ_tv : ℝ := 1 / (64 * (Kc : ℝ))
   let β_avg : ℝ := 1 / (2 * (Kc : ℝ))
   have hγ_pos : 0 < γ_tv := by dsimp [γ_tv]; positivity
   have hβ_pos : 0 < β_avg := by dsimp [β_avg]; positivity
   have hlog2_pos : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  have hlog2_le1 : Real.log 2 ≤ 1 := by
-    have := Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2); linarith
   let C_poly_avg : ℝ := 4 * (4 / (Real.log 2 * β_avg)) ^ 2 + 1
   let C_avg : ℝ := C_poly_avg / c₀ + 1
   have hCavg_pos : 0 < C_avg := by positivity
-  let L₁ := max L₀ (12 * B)
-  have havg : ∀ L : ℕ, L₁ ≤ L → ∀ ξ : ZMod (2 ^ L), ξ ≠ 0 → circDist L ξ < 2 ^ (L / (4 * Kc)) →
+  let L₁' := max L₁ 1
+  have havg : ∀ L : ℕ, L₁' ≤ L → ∀ ξ : ZMod (2 ^ L), ξ ≠ 0 → circDist L ξ < 2 ^ (L / (4 * Kc)) →
       swap3Avg L ξ ≤ C_avg * (2 : ℝ) ^ (-β_avg * (L : ℝ)) := by
     intro L hL ξ hξ hdist
-    have hL0' : L₀ ≤ L := le_trans (le_max_left _ _) hL
-    have hL12B : 12 * B ≤ L := le_trans (le_max_right _ _) hL
-    have hL_pos : 1 ≤ L := by have : 1 ≤ B := hB_pos; omega
-    have hdist_r : circDist L ξ < R_corridor ρ K₀ L := hdist
-    have hdist_half : circDist L ξ < 2 ^ (L / 2) := lt_of_lt_of_le hdist
-      (Nat.pow_le_pow_right (by decide) (Nat.div_le_div_left (by omega : 2 ≤ 4 * Kc) (by decide)))
-    let J := (L / 6) / B
-    have hJ_bound : B * J ≤ L / 6 := by rw [Nat.mul_comm B J]; exact Nat.div_mul_le_self _ _
-    have hmass := tiltedSliceMass_corridor_fractional_iter ξ hξ hdist_half J hJ_bound
-    have hgood_card := hL₀ L hL0' ξ hξ hdist_r
-    have h3J : 3 * ((2 * K₀ + 5) * J) ≤ L := by change 3 * (B * J) ≤ L; omega
-    have htilted_le : tiltedTransferDP L ξ ≤ (1 - 1 / 303753 : ℝ) ^ ((Finset.range J).filter (fun j =>
-        ∀ i ≤ 2 * K₀ + 3, IsCorridorBoundedSlice L ξ K₀ (B * j + i))).card :=
-      (tiltedTransferDP_le_sliceMass ξ h3J).trans hmass
-    have hJ_lb : L ≤ 12 * B * J := by
-      have hq2 : 2 ≤ J := by dsimp [J]; exact (Nat.le_div_iff_mul_le hB_pos).mpr (by omega)
-      have h1 : B * J + (L / 6) % B = L / 6 := Nat.div_add_mod (L / 6) B
-      have h2 : (L / 6) % B < B := Nat.mod_lt (L / 6) hB_pos
-      have h3 := Nat.div_add_mod L 6
-      have h4 : L % 6 < 6 := Nat.mod_lt L (by decide : 0 < 6)
-      have hBJ_le : B ≤ B * J := Nat.le_mul_of_pos_right B (by omega)
-      have hBJ : L / 6 ≤ 2 * (B * J) := by omega
-      rw [mul_assoc]
-      omega
-    have hpow_exp : (1 - 1 / 303753 : ℝ) ^ ((Finset.range J).filter (fun j =>
-        ∀ i ≤ 2 * K₀ + 3, IsCorridorBoundedSlice L ξ K₀ (B * j + i))).card ≤
-        Real.exp (-(ρ * (J : ℝ)) / 303753) := by
-      have h1 : (1 - 1 / 303753 : ℝ) ≤ Real.exp (-(1 / 303753 : ℝ)) := by
-        linarith [Real.add_one_le_exp (-(1 / 303753 : ℝ))]
-      have hpow := pow_le_pow_left₀ (by norm_num) h1
-        ((Finset.range J).filter (fun j =>
-          ∀ i ≤ 2 * K₀ + 3, IsCorridorBoundedSlice L ξ K₀ (B * j + i))).card
-      rw [← Real.exp_nat_mul] at hpow
-      refine hpow.trans (Real.exp_le_exp.mpr ?_)
-      have hcard_r : ρ * (J : ℝ) ≤ (((Finset.range J).filter (fun j =>
-          ∀ i ≤ 2 * K₀ + 3, IsCorridorBoundedSlice L ξ K₀ (B * j + i))).card : ℝ) := hgood_card
-      linarith only [hcard_r]
-    have hbase_two : Real.exp (-(ρ * (J : ℝ)) / 303753) ≤ (2 : ℝ) ^ (-((2 * β_avg) * (L : ℝ))) := by
-      have hceil : (36 * (B : ℝ) * 303753) / ρ ≤ (Kc : ℝ) := by
-        dsimp [Kc, B]; unfold K_corridor; exact le_trans (Nat.le_ceil _) (by exact_mod_cast Nat.le_succ _)
-      have hprod : 36 * (B : ℝ) * 303753 ≤ ρ * (Kc : ℝ) := by
-        have hp := (div_le_iff₀ hρ_pos).mp hceil
-        linarith only [hp]
-      have hJr : (L : ℝ) ≤ 12 * (B : ℝ) * (J : ℝ) := by exact_mod_cast hJ_lb
-      have hexp_le : -(ρ * (J : ℝ)) / 303753 ≤ Real.log 2 * (-((2 * β_avg) * (L : ℝ))) := by
-        have h1 : Real.log 2 * ((2 * β_avg) * (L : ℝ)) ≤ 1 * ((2 * β_avg) * (L : ℝ)) :=
-          mul_le_mul_of_nonneg_right hlog2_le1 (by positivity)
-        have h2 : (2 * β_avg) * (L : ℝ) ≤ ρ * (J : ℝ) / 303753 := by
-          have h2β : 2 * β_avg = 1 / (Kc : ℝ) := by dsimp [β_avg]; ring
-          rw [h2β, one_div_mul_eq_div, div_le_div_iff₀ (by positivity) (by positivity)]
-          calc (L : ℝ) * 303753 ≤ (12 * (B : ℝ) * (J : ℝ)) * 303753 := mul_le_mul_of_nonneg_right hJr (by norm_num)
-            _ ≤ (36 * (B : ℝ) * 303753) * (J : ℝ) := by
-                have h12_36 : (12 : ℝ) * (B : ℝ) * 303753 ≤ 36 * (B : ℝ) * 303753 := by
-                  linarith [Nat.cast_nonneg (α := ℝ) B]
-                have hm := mul_le_mul_of_nonneg_right h12_36 (Nat.cast_nonneg J)
-                linarith only [hm]
-            _ ≤ (ρ * (Kc : ℝ)) * (J : ℝ) := mul_le_mul_of_nonneg_right hprod (Nat.cast_nonneg J)
-            _ = ρ * (J : ℝ) * (Kc : ℝ) := by ring
-        linarith
-      calc _ ≤ Real.exp (Real.log 2 * (-((2 * β_avg) * (L : ℝ)))) := Real.exp_le_exp.mpr hexp_le
-        _ = (2 : ℝ) ^ (-((2 * β_avg) * (L : ℝ))) := by rw [Real.rpow_def_of_pos (by norm_num)]
+    have hL_pos : 1 ≤ L := le_trans (le_max_right _ _) hL
+    have hL1' : L₁ ≤ L := le_trans (le_max_left _ _) hL
     have hLsqrt : (L : ℝ) * Real.sqrt (L : ℝ) ≤ C_poly_avg * (2 : ℝ) ^ (β_avg * (L : ℝ)) := by
       let u : ℝ := (Real.log 2 * β_avg / 2) * (L : ℝ)
       have hu_exp : u ≤ Real.exp u := by linarith [Real.add_one_le_exp u]
@@ -572,10 +510,10 @@ theorem fractional_bounded_corridor_closes_threshold_a {ρ : ℝ} {K₀ : ℕ}
           _ = (2 : ℝ) ^ (β_avg * (L : ℝ)) := by rw [Real.rpow_def_of_pos (by norm_num)]; congr 1; dsimp [u]; ring
       have hL_le : (L : ℝ) = (2 / (Real.log 2 * β_avg)) * u := by
         dsimp [u]; field_simp [hlog2_pos.ne', hβ_pos.ne']
+      have hcoef : (2 / (Real.log 2 * β_avg)) ^ 2 ≤ C_poly_avg := by
+        have h4 : (4 / (Real.log 2 * β_avg)) ^ 2 = 4 * (2 / (Real.log 2 * β_avg)) ^ 2 := by ring
+        dsimp [C_poly_avg]; linarith [sq_nonneg (2 / (Real.log 2 * β_avg))]
       have hL_sq : (L : ℝ) ^ 2 ≤ C_poly_avg * (2 : ℝ) ^ (β_avg * (L : ℝ)) := by
-        have hcoef : (2 / (Real.log 2 * β_avg)) ^ 2 ≤ C_poly_avg := by
-          have h4 : (4 / (Real.log 2 * β_avg)) ^ 2 = 4 * (2 / (Real.log 2 * β_avg)) ^ 2 := by ring
-          dsimp [C_poly_avg]; linarith [sq_nonneg (2 / (Real.log 2 * β_avg))]
         calc (L : ℝ) ^ 2 = (2 / (Real.log 2 * β_avg)) ^ 2 * u ^ 2 := by rw [hL_le]; ring
           _ ≤ C_poly_avg * u ^ 2 := mul_le_mul_of_nonneg_right hcoef (sq_nonneg u)
           _ ≤ C_poly_avg * (2 : ℝ) ^ (β_avg * (L : ℝ)) := mul_le_mul_of_nonneg_left hu_sq (by positivity)
@@ -583,16 +521,17 @@ theorem fractional_bounded_corridor_closes_threshold_a {ρ : ℝ} {K₀ : ℕ}
       have hsq_r : Real.sqrt (L : ℝ) ≤ (L : ℝ) := by
         have h1L : (1 : ℝ) ≤ (L : ℝ) := by exact_mod_cast hL_pos
         nlinarith only [Real.sqrt_nonneg (L : ℝ), Real.mul_self_sqrt hLr_pos.le, h1L]
-      calc (L : ℝ) * Real.sqrt (L : ℝ) ≤ (L : ℝ) * (L : ℝ) :=
-            mul_le_mul_of_nonneg_left hsq_r hLr_pos.le
+      calc (L : ℝ) * Real.sqrt (L : ℝ) ≤ (L : ℝ) * (L : ℝ) := mul_le_mul_of_nonneg_left hsq_r hLr_pos.le
         _ = (L : ℝ) ^ 2 := (sq _).symm
         _ ≤ C_poly_avg * (2 : ℝ) ^ (β_avg * (L : ℝ)) := hL_sq
     have hsp := hspitzer L hL_pos
     have h2H_pos : 0 < (2 : ℝ) ^ (binEntropy cramerP0 * (L : ℝ)) := by positivity
     have hB_posR : 0 < ((SwapHypercubeCore.ballotWords L).card : ℝ) := lt_of_lt_of_le (by positivity) hsp
-    have hdp_le : swap3TransferDP L ξ ≤ (2 : ℝ) ^ (binEntropy cramerP0 * (L : ℝ)) * (2 : ℝ) ^ (-((2 * β_avg) * (L : ℝ))) :=
-      (swap3TransferDP_le_two_pow_binEntropy_mul_tilted hL_pos ξ).trans
-        (mul_le_mul_of_nonneg_left (htilted_le.trans (hpow_exp.trans hbase_two)) h2H_pos.le)
+    have h2β_eq : (2 * β_avg) * (L : ℝ) = (1 / (Kc : ℝ)) * (L : ℝ) := by dsimp [β_avg]; ring
+    have hdp_le : swap3TransferDP L ξ ≤ (2 : ℝ) ^ (binEntropy cramerP0 * (L : ℝ)) * (2 : ℝ) ^ (-((2 * β_avg) * (L : ℝ))) := by
+      rw [h2β_eq]
+      exact (swap3TransferDP_le_two_pow_binEntropy_mul_tilted hL_pos ξ).trans
+        (mul_le_mul_of_nonneg_left (hdp L hL1' ξ hξ hdist) h2H_pos.le)
     have hlow_inv : (((SwapHypercubeCore.ballotWords L).card : ℝ))⁻¹ ≤
         ((L : ℝ) * Real.sqrt (L : ℝ)) / (c₀ * (2 : ℝ) ^ (binEntropy cramerP0 * (L : ℝ))) := by
       rw [inv_eq_one_div, div_le_div_iff₀ hB_posR (by positivity)]
@@ -614,51 +553,127 @@ theorem fractional_bounded_corridor_closes_threshold_a {ρ : ℝ} {K₀ : ℕ}
             (C_poly_avg / c₀) * ((2 : ℝ) ^ (β_avg * (L : ℝ)) * (2 : ℝ) ^ (-((2 * β_avg) * (L : ℝ)))) by ring, hmul_pow]
       _ ≤ C_avg * (2 : ℝ) ^ (-β_avg * (L : ℝ)) :=
           mul_le_mul_of_nonneg_right (by dsimp [C_avg]; linarith) (by positivity)
-  let L_cut := max L₁ (64 * Kc)
+  let L_cut := max L₁' (64 * Kc)
   let term : ℕ → ℝ := fun L =>
-    2 / (3 ^ a_corridor ρ K₀ L : ℝ) + cellTV (a_corridor ρ K₀ L) L (ballotProbH 1 1 L) +
-      (3 ^ a_corridor ρ K₀ L : ℝ) / (2 ^ L : ℝ)
+    2 / (3 ^ a_fn L : ℝ) + cellTV (a_fn L) L (ballotProbH 1 1 L) + (3 ^ a_fn L : ℝ) / (2 ^ L : ℝ)
   let C_pref : ℝ := ∑ L ∈ Finset.Ico 1 L_cut, term L * (2 : ℝ) ^ (γ_tv * (L : ℝ))
-  have hCpref_nn : 0 ≤ C_pref := Finset.sum_nonneg fun L _ =>
-    mul_nonneg (add_nonneg (add_nonneg (by positivity) (cellTV_nonneg _ _ _)) (by positivity)) (by positivity)
   let C_tail : ℝ := 20 + 6 * C_avg
   let C_exp : ℝ := max C_tail C_pref + 1
   have hCexp_pos : 0 < C_exp := by positivity
-  have htail_bound : ∀ L : ℕ, L_cut ≤ L → term L ≤ C_tail * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := by
-    intro L hL
-    have hL64 : 64 * Kc ≤ L := le_trans (le_max_right _ _) hL
-    have ha_eq : a_corridor ρ K₀ L = L / (32 * Kc) := by
-      unfold a_corridor; split_ifs with hlt
-      · exact absurd hlt (not_lt.mpr hL64)
-      · rfl
-    have hhelper := exp_tail_bound_helper hCavg_pos hKc_pos hL64 (havg L (le_trans (le_max_left _ _) hL))
-    rw [← ha_eq] at hhelper
-    exact hhelper
-  have hterm_all : ∀ L : ℕ, 1 ≤ L → term L ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := by
-    intro L hL
-    have hcancel : (2 : ℝ) ^ (γ_tv * (L : ℝ)) * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) = 1 := by
-      rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]; simp
+  have hterm_all : ∀ L : ℕ, 1 ≤ L → term L ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := fun L hL => by
     by_cases hcut : L_cut ≤ L
-    · exact (htail_bound L hcut).trans (mul_le_mul_of_nonneg_right (by dsimp [C_exp]; linarith [le_max_left C_tail C_pref]) (by positivity))
-    · have hsingle : term L * (2 : ℝ) ^ (γ_tv * (L : ℝ)) ≤ C_pref :=
+    · have hL64 : 64 * Kc ≤ L := le_trans (le_max_right _ _) hcut
+      have hhelper := exp_tail_bound_helper hCavg_pos hKc_pos hL64 (havg L (le_trans (le_max_left _ _) hcut))
+      rw [← ha_eq L hL64] at hhelper
+      exact hhelper.trans (mul_le_mul_of_nonneg_right (by dsimp [C_exp]; linarith [le_max_left C_tail C_pref]) (by positivity))
+    · have hcancel : (2 : ℝ) ^ (γ_tv * (L : ℝ)) * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) = 1 := by
+        rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]; simp
+      have hsingle : term L * (2 : ℝ) ^ (γ_tv * (L : ℝ)) ≤ C_pref :=
         Finset.single_le_sum (f := fun j : ℕ => term j * (2 : ℝ) ^ (γ_tv * (j : ℝ)))
           (fun j _ => mul_nonneg (add_nonneg (add_nonneg (by positivity) (cellTV_nonneg _ _ _)) (by positivity)) (by positivity))
           (Finset.mem_Ico.mpr ⟨hL, Nat.lt_of_not_ge hcut⟩)
-      have ht : term L ≤ C_pref * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := by
-        calc term L = (term L * (2 : ℝ) ^ (γ_tv * (L : ℝ))) * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := by rw [mul_assoc, hcancel, mul_one]
-          _ ≤ C_pref * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := mul_le_mul_of_nonneg_right hsingle (by positivity)
-      exact ht.trans (mul_le_mul_of_nonneg_right (by dsimp [C_exp]; linarith [le_max_right C_tail C_pref]) (by positivity))
-  have hcell_all : ∀ L : ℕ, 1 ≤ L → cellTV (a_corridor ρ K₀ L) L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := fun L hL => by
-    have h1 := hterm_all L hL; have hnn1 : 0 ≤ 2 / (3 ^ a_corridor ρ K₀ L : ℝ) := by positivity
-    have hnn2 : 0 ≤ (3 ^ a_corridor ρ K₀ L : ℝ) / (2 ^ L : ℝ) := by positivity
-    dsimp [term] at h1; linarith
+      calc term L = (term L * (2 : ℝ) ^ (γ_tv * (L : ℝ))) * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := by rw [mul_assoc, hcancel, mul_one]
+        _ ≤ C_pref * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := mul_le_mul_of_nonneg_right hsingle (by positivity)
+        _ ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := mul_le_mul_of_nonneg_right (by dsimp [C_exp]; linarith [le_max_right C_tail C_pref]) (by positivity)
+  have hcell_all : ∀ L : ℕ, 1 ≤ L → cellTV (a_fn L) L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := fun L hL => by
+    have h1 := hterm_all L hL
+    have hnn1 : 0 ≤ 2 / (3 ^ a_fn L : ℝ) := by positivity
+    have hnn2 : 0 ≤ (3 ^ a_fn L : ℝ) / (2 ^ L : ℝ) := by positivity
+    dsimp only [term] at h1; linarith
   have hw1_all : ∀ L : ℕ, 1 ≤ L → w1Dist L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ)) := fun L hL => by
     have hwL := ballotProbH_isProbWeight (sum_ballotLiftIndH_one_pos L)
-    have h1 := w1Dist_le_cell_mesh_add_w1CellDist (a_corridor ρ K₀ L) L hwL
-    have h2 := w1CellDist_le_cellTV (a := a_corridor ρ K₀ L) hwL
-    have h3 := hterm_all L hL; dsimp [term] at h3; linarith
+    have h1 := w1Dist_le_cell_mesh_add_w1CellDist (a_fn L) L hwL
+    have h2 := w1CellDist_le_cellTV (a := a_fn L) hwL
+    have h3 := hterm_all L hL
+    dsimp only [term] at h3; linarith
   exact ⟨γ_tv, C_exp, hγ_pos, hCexp_pos, hcell_all, hw1_all,
-    (m_step_prepending_cell_transport_and_log_depth_reduction).2.2.2 C_exp γ_tv (a_corridor ρ K₀) hCexp_pos hγ_pos hterm_all⟩
+    (m_step_prepending_cell_transport_and_log_depth_reduction).2.2.2 C_exp γ_tv a_fn hCexp_pos hγ_pos hterm_all⟩
+
+/-- Shared block-counting exponential tail helper for fractional Cramér contraction proofs. -/
+lemma pow_one_sub_inv_le_two_pow_neg_div_Kc {ρ : ℝ} {B Kc D L cnt : ℕ}
+    (hρ_pos : 0 < ρ) (hB_pos : 0 < B) (hD_pos : 0 < D)
+    (hL12B : 12 * B ≤ L) (hceil : (36 * (B : ℝ) * (D : ℝ)) / ρ ≤ (Kc : ℝ))
+    (hcnt : ρ * (((L / 6) / B : ℕ) : ℝ) ≤ (cnt : ℝ)) :
+    (1 - 1 / (D : ℝ)) ^ cnt ≤ (2 : ℝ) ^ (-((1 / (Kc : ℝ)) * (L : ℝ))) := by
+  let J := (L / 6) / B
+  have hKc_pos : 0 < Kc := by exact_mod_cast (lt_of_lt_of_le (by positivity) hceil : (0 : ℝ) < (Kc : ℝ))
+  have hlog2_le1 : Real.log 2 ≤ 1 := by linarith [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
+  have hJ_lb : L ≤ 12 * B * J := by
+    have hq2 : 2 ≤ J := by dsimp [J]; exact (Nat.le_div_iff_mul_le hB_pos).mpr (by omega)
+    have h1 : B * J + (L / 6) % B = L / 6 := Nat.div_add_mod (L / 6) B
+    have h2 : (L / 6) % B < B := Nat.mod_lt (L / 6) hB_pos
+    have h3 := Nat.div_add_mod L 6
+    have h4 : L % 6 < 6 := Nat.mod_lt L (by decide : 0 < 6)
+    have hBJ_le : B ≤ B * J := Nat.le_mul_of_pos_right B (by omega)
+    rw [mul_assoc]; omega
+  have hDr : (0 : ℝ) < (D : ℝ) := by exact_mod_cast hD_pos
+  have hD1 : (1 : ℝ) ≤ (D : ℝ) := by exact_mod_cast hD_pos
+  have hpow_exp : (1 - 1 / (D : ℝ)) ^ cnt ≤ Real.exp (-(ρ * (J : ℝ)) / (D : ℝ)) := by
+    have hnn : 0 ≤ 1 - 1 / (D : ℝ) := by rw [sub_nonneg, div_le_one hDr]; exact hD1
+    have h1 : (1 - 1 / (D : ℝ)) ≤ Real.exp (-(1 / (D : ℝ))) := by linarith [Real.add_one_le_exp (-(1 / (D : ℝ)))]
+    have hpow := pow_le_pow_left₀ hnn h1 cnt
+    rw [← Real.exp_nat_mul] at hpow
+    refine hpow.trans (Real.exp_le_exp.mpr ?_)
+    have hmul : (cnt : ℝ) * -(1 / (D : ℝ)) = -((cnt : ℝ) / (D : ℝ)) := by ring
+    have hdiv := div_le_div_of_nonneg_right (hcnt : ρ * (J : ℝ) ≤ (cnt : ℝ)) hDr.le
+    rw [hmul, neg_div, neg_le_neg_iff]; exact hdiv
+  have hprod : 36 * (B : ℝ) * (D : ℝ) ≤ ρ * (Kc : ℝ) := by
+    have := (div_le_iff₀ hρ_pos).mp hceil; linarith only [this]
+  have hJr : (L : ℝ) ≤ 12 * (B : ℝ) * (J : ℝ) := by exact_mod_cast hJ_lb
+  have hexp_le : -(ρ * (J : ℝ)) / (D : ℝ) ≤ Real.log 2 * (-((1 / (Kc : ℝ)) * (L : ℝ))) := by
+    have h2 : (1 / (Kc : ℝ)) * (L : ℝ) ≤ ρ * (J : ℝ) / (D : ℝ) := by
+      rw [one_div_mul_eq_div, div_le_div_iff₀ (by positivity) hDr]
+      calc (L : ℝ) * (D : ℝ) ≤ (12 * (B : ℝ) * (J : ℝ)) * (D : ℝ) := mul_le_mul_of_nonneg_right hJr hDr.le
+        _ ≤ (36 * (B : ℝ) * (D : ℝ)) * (J : ℝ) := by
+            have h12_36 : (12 : ℝ) * (B : ℝ) * (D : ℝ) ≤ 36 * (B : ℝ) * (D : ℝ) := by
+              linarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) B) hDr.le]
+            linarith only [mul_le_mul_of_nonneg_right h12_36 (Nat.cast_nonneg J)]
+        _ ≤ (ρ * (Kc : ℝ)) * (J : ℝ) := mul_le_mul_of_nonneg_right hprod (Nat.cast_nonneg J)
+        _ = ρ * (J : ℝ) * (Kc : ℝ) := by ring
+    have hlog_neg : -(1 / (Kc : ℝ) * (L : ℝ)) ≤ Real.log 2 * -(1 / (Kc : ℝ) * (L : ℝ)) := by
+      nlinarith [hlog2_le1, show 0 ≤ (1 / (Kc : ℝ)) * (L : ℝ) by positivity]
+    rw [neg_div]; linarith
+  calc (1 - 1 / (D : ℝ)) ^ cnt ≤ Real.exp (-(ρ * (J : ℝ)) / (D : ℝ)) := hpow_exp
+    _ ≤ Real.exp (Real.log 2 * (-((1 / (Kc : ℝ)) * (L : ℝ)))) := Real.exp_le_exp.mpr hexp_le
+    _ = (2 : ℝ) ^ (-((1 / (Kc : ℝ)) * (L : ℝ))) := by rw [Real.rpow_def_of_pos (by norm_num)]
+
+/-- **Fractional Bounded-Corridor Threshold A Closure:**
+`FractionalBoundedCorridorBudget ρ K₀ (R_corridor ρ K₀)` closes exponential `cellTV`, `w1Dist`,
+and **Sub-Main Threshold A** `O(2^((H₂(log₃ 2) - δ₀) K))` unconditionally in `ρ` and `K₀`. -/
+theorem fractional_bounded_corridor_closes_threshold_a {ρ : ℝ} {K₀ : ℕ}
+    (hbud : FractionalBoundedCorridorBudget ρ K₀ (R_corridor ρ K₀)) :
+    ∃ γ_tv C_exp : ℝ, 0 < γ_tv ∧ 0 < C_exp ∧
+      (∀ L : ℕ, 1 ≤ L → cellTV (a_corridor ρ K₀ L) L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ))) ∧
+      (∀ L : ℕ, 1 ≤ L → w1Dist L (ballotProbH 1 1 L) ≤ C_exp * (2 : ℝ) ^ (-γ_tv * (L : ℝ))) ∧
+      (∃ δ₀ C' : ℝ, 0 < δ₀ ∧ 0 < C' ∧ ∃ K₁ : ℕ, ∀ K : ℕ, K₁ ≤ K →
+        let M : ℕ := Nat.floor ((min (1 / 2 : ℝ) (γ_tv / 4)) * (K : ℝ))
+        ∑ x ∈ Finset.univ.filter (fun x : ZMod (2 ^ (K + M)) => 2 ^ K ≤ x.val ∧ x.val < 2 ^ (K + 1)),
+          ballotLiftIndH 1 1 (K + M) x ≤
+          C' * (2 : ℝ) ^ ((binEntropy (Real.log 2 / Real.log 3) - δ₀) * (K : ℝ))) := by
+  rcases hbud with ⟨hρ_pos, _, L₀, hL₀⟩
+  let Kc := K_corridor ρ K₀
+  have hKc_pos : 0 < Kc := by dsimp [Kc]; unfold K_corridor; omega
+  let B := 2 * K₀ + 5
+  have hB_pos : 0 < B := by dsimp [B]; omega
+  refine exp_band_closes_of_tilted_dp_exp_decay hKc_pos (a_corridor ρ K₀)
+    (fun L hL => by unfold a_corridor; split_ifs with hlt <;> [exact absurd hlt (not_lt.mpr hL); rfl])
+    (max L₀ (12 * B)) fun L hL ξ hξ hdist => ?_
+  have hL0' : L₀ ≤ L := le_trans (le_max_left _ _) hL
+  have hL12B : 12 * B ≤ L := le_trans (le_max_right _ _) hL
+  have hdist_half : circDist L ξ < 2 ^ (L / 2) := lt_of_lt_of_le hdist
+    (Nat.pow_le_pow_right (by decide) (Nat.div_le_div_left (by omega : 2 ≤ 4 * Kc) (by decide)))
+  let J := (L / 6) / B
+  have hJ_bound : B * J ≤ L / 6 := by rw [Nat.mul_comm B J]; exact Nat.div_mul_le_self _ _
+  have htilted_le : tiltedTransferDP L ξ ≤ (1 - 1 / 303753 : ℝ) ^ ((Finset.range J).filter (fun j =>
+      ∀ i ≤ 2 * K₀ + 3, IsCorridorBoundedSlice L ξ K₀ (B * j + i))).card :=
+    (tiltedTransferDP_le_sliceMass ξ (by change 3 * (B * J) ≤ L; omega)).trans
+      (tiltedSliceMass_corridor_fractional_iter ξ hξ hdist_half J hJ_bound)
+  have hceil : (36 * (B : ℝ) * 303753) / ρ ≤ (Kc : ℝ) := by
+    dsimp [Kc, B]; unfold K_corridor; exact le_trans (Nat.le_ceil _) (by exact_mod_cast Nat.le_succ _)
+  exact htilted_le.trans (by
+    simpa [show ((303753 : ℕ) : ℝ) = 303753 by norm_num] using
+      pow_one_sub_inv_le_two_pow_neg_div_Kc (D := 303753) hρ_pos hB_pos (by decide) hL12B hceil
+        (hL₀ L hL0' ξ hξ hdist))
 
 end CollatzAnalytic.EffectiveCorridorBridge1ClosureCore
 

@@ -291,7 +291,7 @@ lemma tiltedNSliceMat_support_valid {L r₀ n a₀ a : ℕ} (ξ : ZMod (2 ^ L)) 
       rw [hexp] at hpow; omega
     · simp [hc]
 
-private lemma cramerBinomW_succ (m j : ℕ) :
+lemma cramerBinomW_succ (m j : ℕ) :
     cramerBinomW (m + 1) j =
       cramerQ0 * cramerBinomW m j + cramerP0 * (if j = 0 then 0 else cramerBinomW m (j - 1)) := by
   rcases j with _ | k
