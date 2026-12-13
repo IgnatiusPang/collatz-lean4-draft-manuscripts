@@ -65,12 +65,14 @@ import CollatzAnalytic.Campaign47SublinearBridge1ValleyDichotomyAndTwoSidedHarmo
 import CollatzAnalytic.Campaign48HarmonicMeanderDualRemainderAndCarryExtinction
 import CollatzAnalytic.Campaign49UpwardV3HarmonicMoatExactSeriesAndF2Inversion
 import CollatzAnalytic.Campaign50UnconditionalQuasiPolyLogBridge1RecordHorizonAndCarryProduct
+import CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape
+import CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-368)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-374)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `247`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-50.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `253`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-52.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -667,4 +669,20 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #check @CollatzAnalytic.Campaign50UnconditionalQuasiPolyLogBridge1RecordHorizonAndCarryProduct.campaign50_valley_carry_product_dual_arc_and_f2_steiner_separation
 #print axioms CollatzAnalytic.Campaign50UnconditionalQuasiPolyLogBridge1RecordHorizonAndCarryProduct.campaign50_valley_carry_product_dual_arc_and_f2_steiner_separation
 
-/- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-13 -/
+-- Campaign 51: Fejér spectral averaging & suffix 2-adic peeling Bridge 1, all-slice tube-matrix Wu 3^{11/10} upgrade & κ = 1 + ε 53/10 zig-zag collapse, & zero-carry point convolution + tail-record side-root anti-starvation (#369-#371)
+#check @CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape.campaign51_fejer_spectral_avg_suffix_peeling_and_sub_korec_bridge
+#print axioms CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape.campaign51_fejer_spectral_avg_suffix_peeling_and_sub_korec_bridge
+#check @CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape.campaign51_tube_transfer_wu_spread_and_kappa_one_zigzag_collapse
+#print axioms CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape.campaign51_tube_transfer_wu_spread_and_kappa_one_zigzag_collapse
+#check @CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape.campaign51_zero_carry_point_conv_korobov_and_tail_record_anti_starvation
+#print axioms CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape.campaign51_zero_carry_point_conv_korobov_and_tail_record_anti_starvation
+
+-- Campaign 52: Disjoint sub-fiber factorisation & pre-resonance sieve Bridge 1, arbitrary-spread weight lock & dual-arc Pinsker collapse, & Abelian SBP + unconditional tail-record trap-free Cesàro cascade (#372-#374)
+#check @CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_disjoint_fiber_factorisation_pre_resonance_sieve_and_moment_bridge
+#print axioms CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_disjoint_fiber_factorisation_pre_resonance_sieve_and_moment_bridge
+#check @CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_arbitrary_spread_weight_lock_band_harmonic_and_dual_arc_pinsker
+#print axioms CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_arbitrary_spread_weight_lock_band_harmonic_and_dual_arc_pinsker
+#check @CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_unconditional_tail_record_abelian_sbp_and_trap_free_cesaro_cascade
+#print axioms CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro.campaign52_unconditional_tail_record_abelian_sbp_and_trap_free_cesaro_cascade
+
+/- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-14 -/
