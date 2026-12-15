@@ -1,0 +1,52 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import Mathlib.Tactic
+import CollatzAnalytic.EffectiveABCCompositeRadicalAndTwoBlockCarryCore
+import CollatzAnalytic.TreeMartingaleExactDualityAndOptionalStoppingCore
+import CollatzAnalytic.CriticalAlphaOneTreeGrowthAndErdosReciprocalCore
+import CollatzAnalytic.DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore
+import CollatzAnalytic.UnconditionalTao2019DischargeAndTier3CCascadeCore
+
+/-!
+# Campaign 58 Synthesis Facade: Composite `abc` Carry, Tree-Martingale Doob Duality, & Unconditional Tao Discharge (`#416..#420`)
+
+Clean synthesis facade re-exporting all five principal declarations of Campaign 58:
+
+- `#416`: `openai_effective_abc_composite_radical_surplus_and_twoblock_carry_pinch`
+- `#417`: `syracuse_tree_generation_martingale_duality_and_optional_stopping`
+- `#418`: `tower_nonsummability_forces_alpha_one_tree_growth_and_openai_erdos_aps`
+- `#419`: `doob_maximal_top_shell_injectivity_annihilates_exp_depth_and_forces_liminf_alpha_one`
+- `#420`: `unconditional_tao_2019_and_remark116_discharge_closes_tier3c_bridges`
+-/
+
+namespace CollatzAnalytic.Campaign58OpenAICompositeABCCarryAndTreeMartingaleDuality
+
+export CollatzAnalytic.EffectiveABCCompositeRadicalAndTwoBlockCarryCore
+  (openai_effective_abc_composite_radical_surplus_and_twoblock_carry_pinch)
+
+export CollatzAnalytic.TreeMartingaleExactDualityAndOptionalStoppingCore
+  (syracuse_tree_generation_martingale_duality_and_optional_stopping)
+
+export CollatzAnalytic.CriticalAlphaOneTreeGrowthAndErdosReciprocalCore
+  (tower_nonsummability_forces_alpha_one_tree_growth_and_openai_erdos_aps)
+
+export CollatzAnalytic.DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore
+  (doob_maximal_top_shell_injectivity_annihilates_exp_depth_and_forces_liminf_alpha_one)
+
+export CollatzAnalytic.UnconditionalTao2019DischargeAndTier3CCascadeCore
+  (unconditional_tao_2019_and_remark116_discharge_closes_tier3c_bridges
+    unconditional_tao_2019_almost_all_arbitrarily_small
+    unconditional_tao_log_density_zero_above_floor
+    unconditional_tao_remark116_nat_density_zero_above_floor
+    unconditional_strict_valley_nat_and_log_density_zero
+    almostAllBoundedOrbits_iff_valley_trees_nat_density_zero
+    logDensityZeroUnbounded_iff_valley_trees_log_density_zero
+    PositiveUpperNatDensityCofiniteSideBranches
+    cofinite_upper_nat_density_excludes_unbounded_orbits
+    unconditional_mod3pow_adaptive_cascade_excludes_supercritical_divergence)
+
+end CollatzAnalytic.Campaign58OpenAICompositeABCCarryAndTreeMartingaleDuality
+
+-- APAF Bioinformatics | Campaign58OpenAICompositeABCCarryAndTreeMartingaleDuality.lean | Approved | 2026-12-15

@@ -304,8 +304,98 @@ PAPER_TARGETS = (
     "CollatzAnalytic/ConstantGapValleyABCRadicalAndF3SeparationCore.lean",
     "CollatzAnalytic/SkewProductModQTraceAndDiamondPhaseBase.lean",
     "CollatzAnalytic/MultiPrimeCyclicShiftDivisibilitySieveCore.lean",
+    "CollatzAnalytic/TwoPowOrderModThreePowLTEBase.lean",
+    "CollatzAnalytic/ModThreePowMartingaleTowerResolventBase.lean",
+    "CollatzAnalytic/ModThreePowMartingaleOrthogonalityAndSingularityCore.lean",
+    "CollatzAnalytic/AllLevelZeroDriftKirchhoffFluxBase.lean",
+    "CollatzAnalytic/UniversalSiblingTripleModThreePowZeroSumCore.lean",
+    "CollatzAnalytic/AdaptiveModThreePowKirchhoffTaoCascadeCore.lean",
+    "CollatzAnalytic/Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.lean",
+    "CollatzLean/SyracuseCore.lean",
+    "CollatzAnalytic/ChernoffBoxIntegral.lean",
+    "CollatzAnalytic/ChernoffDiscretePMF.lean",
+    "CollatzAnalytic/ChernoffExpTail.lean",
+    "CollatzAnalytic/ChernoffLocalLimit.lean",
+    "CollatzAnalytic/ChernoffLocalLimitMain.lean",
+    "CollatzAnalytic/ChernoffTiltedFourier.lean",
+    "CollatzAnalytic/Section6FineScaleDecay.lean",
+    "CollatzAnalytic/Section6ParsevalSplit.lean",
+    "CollatzAnalytic/Section6PrefixInjectivity.lean",
+    "CollatzAnalytic/Section6StepOscillation.lean",
+    "CollatzAnalytic/Section6ZModFourier.lean",
+    "CollatzAnalytic/Section7EpochPigeonhole.lean",
+    "CollatzAnalytic/Section7EpochSetup.lean",
+    "CollatzAnalytic/Section7EpochTracker.lean",
+    "CollatzAnalytic/Section7HoldPMF.lean",
+    "CollatzAnalytic/Section7Lemma710LargeTriangles.lean",
+    "CollatzAnalytic/Section7Lemma79Vertical.lean",
+    "CollatzAnalytic/Section7PairCombinators.lean",
+    "CollatzAnalytic/Section7PascalCore.lean",
+    "CollatzAnalytic/Section7Proposition117.lean",
+    "CollatzAnalytic/Section7Proposition117Main.lean",
+    "CollatzAnalytic/Section7Proposition73.lean",
+    "CollatzAnalytic/Section7RenewalStopEquivA.lean",
+    "CollatzAnalytic/Section7RenewalStopEquivB.lean",
+    "CollatzAnalytic/Section7StopLemma77.lean",
+    "CollatzAnalytic/Section7StopProcess.lean",
+    "CollatzAnalytic/Section7StopTailBounds.lean",
+    "CollatzAnalytic/Section7StripCovering.lean",
+    "CollatzAnalytic/Section7TriangleGeometry.lean",
+    "CollatzAnalytic/Section7WhiteContraction.lean",
+    "CollatzAnalytic/SyracuseCharCore.lean",
+    "CollatzAnalytic/SyracuseGeomExpectation.lean",
+    "CollatzAnalytic/SyracuseValuationCylinders.lean",
+    "CollatzAnalytic/TwistedProposition117.lean",
+    "CollatzAnalytic/TwistedProposition71.lean",
+    "CollatzSynthesis/CriticalL2SubpolyEndpoint.lean",
+    "CollatzSynthesis/CriticalLpHelpers.lean",
+    "CollatzSynthesis/DensityAndOrbitMin.lean",
+    "CollatzSynthesis/DoubleExpStationaryLp.lean",
+    "CollatzSynthesis/FirstPassageBadTrajBound.lean",
+    "CollatzSynthesis/FirstPassageBijection.lean",
+    "CollatzSynthesis/FirstPassageCoarseCoupling.lean",
+    "CollatzSynthesis/FirstPassageCylinderChernoff.lean",
+    "CollatzSynthesis/FirstPassageFineOscillation.lean",
+    "CollatzSynthesis/FirstPassageFineOscillationTail.lean",
+    "CollatzSynthesis/FirstPassageInteriorSteps.lean",
+    "CollatzSynthesis/FirstPassageNoneTail.lean",
+    "CollatzSynthesis/FirstPassageShellBadTail.lean",
+    "CollatzSynthesis/FirstPassageStabParams.lean",
+    "CollatzSynthesis/FirstPassageStabilizationMain.lean",
+    "CollatzSynthesis/FirstPassageTrajGoodBackward.lean",
+    "CollatzSynthesis/LogAveragingOddShells.lean",
+    "CollatzSynthesis/LogAveragingPassOpt.lean",
+    "CollatzSynthesis/ModularSliceEntropyCore.lean",
+    "CollatzSynthesis/ModularSliceOrliczBound.lean",
+    "CollatzSynthesis/NegBinGaussianWindow.lean",
+    "CollatzSynthesis/OrliczTauberianBridge.lean",
+    "CollatzSynthesis/PreExhaustionDriftWeight.lean",
+    "CollatzSynthesis/PreExhaustionNegBinCore.lean",
+    "CollatzSynthesis/PreExhaustionOrliczBridge.lean",
+    "CollatzSynthesis/SharpCriticalLpTransfer.lean",
+    "CollatzSynthesis/StationaryL2PolyBound.lean",
+    "CollatzSynthesis/SuperOrliczStepDecay.lean",
+    "CollatzSynthesis/TaoTheorem13Harmonic.lean",
+    "CollatzSynthesis/TwistedDifferenceLpEnvelope.lean",
+    "CollatzSynthesis/TwistedMultiscaleDFT.lean",
+    "CollatzSynthesis/TwistedMultiscaleDiffL1.lean",
+    "CollatzSynthesis/TwistedMultiscaleL1Core.lean",
+    "CollatzSynthesis/TwistedSection6ParsevalCore.lean",
+    "CollatzSynthesis/TwistedSection6StepDecay.lean",
+    "CollatzSynthesis/TwistedZModFourierCore.lean",
+    "CollatzSynthesis/TwistedZModKLCore.lean",
+    "CollatzSynthesis/UnconditionalNaturalDensityOne.lean",
+    "CollatzAnalytic/CompositeModulusSkewProductAndCRTBase.lean",
+    "CollatzAnalytic/EffectiveABCCompositeRadicalAndTwoBlockCarryCore.lean",
+    "CollatzAnalytic/BackwardTreeGenerationDisjointnessAndPathExcessBase.lean",
+    "CollatzAnalytic/TreeMartingaleExactDualityAndOptionalStoppingCore.lean",
+    "CollatzAnalytic/CriticalAlphaOneTreeGrowthAndErdosReciprocalCore.lean",
+    "CollatzAnalytic/DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore.lean",
+    "CollatzAnalytic/UnconditionalTao2019DischargeAndTier3CCascadeCore.lean",
+    "CollatzAnalytic/Campaign58OpenAICompositeABCCarryAndTreeMartingaleDuality.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
+    "KernelVerification/Part3.lean",
     "KernelVerification.lean",
 )
 
@@ -456,6 +546,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
     verif_targets = (
         "KernelVerification/Part1.lean",
         "KernelVerification/Part2.lean",
+        "KernelVerification/Part3.lean",
         "KernelVerification.lean",
     )
 
@@ -470,7 +561,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 220) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 420) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -502,7 +593,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 284 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 374 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -526,7 +617,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=388)
+    audit_axiom_log(log_txt, expected_count=420)
 
 
 if __name__ == "__main__":

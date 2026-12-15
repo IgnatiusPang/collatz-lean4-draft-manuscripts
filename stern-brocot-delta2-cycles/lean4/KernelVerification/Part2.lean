@@ -75,12 +75,13 @@ import CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore
 import CollatzAnalytic.OstrowskiSemiconvergentAndR567ClosureCore
 import CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore
 import CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore
+import CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-388)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-391)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `267`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-56.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `270`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-57.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -728,5 +729,13 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #print axioms CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.c1_constant_gap_abc_three_way_det_collapse_and_f3_separation
 #check @CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.c1_multi_prime_skew_diamond_sieve_and_higher_moment_flattening
 #print axioms CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.c1_multi_prime_skew_diamond_sieve_and_higher_moment_flattening
+
+-- Campaign 57: Universal mod 3^k martingale tower & L^2 Pythagoras orthogonality (DE-0136), all-level Syracuse sibling-triple zero-sum & infinite-ray renormalisation (DE-0137), & adaptive mod 3^k Kirchhoff Tao + Wu + Family-382 cascade (#389-#391)
+#check @CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.mod_three_pow_tower_martingale_resolvent_and_l2_orthogonality
+#print axioms CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.mod_three_pow_tower_martingale_resolvent_and_l2_orthogonality
+#check @CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.universal_syracuse_sibling_triple_mod3pow_zero_sum_and_ray_renormalisation
+#print axioms CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.universal_syracuse_sibling_triple_mod3pow_zero_sum_and_ray_renormalisation
+#check @CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.adaptive_mod3pow_tower_kirchhoff_budget_drives_tao_wu_baker_cascade
+#print axioms CollatzAnalytic.Campaign57Mod3PowMartingaleTowerAndSiblingRenormalisation.adaptive_mod3pow_tower_kirchhoff_budget_drives_tao_wu_baker_cascade
 
 /- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-15 -/

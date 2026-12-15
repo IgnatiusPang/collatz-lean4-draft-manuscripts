@@ -59,7 +59,7 @@ private lemma m9k_reach_step {x₀ k : ℕ} (hk : ReachesSeed x₀ k) (hne : k �
   | zero => exact False.elim (hne (by simpa [iterShortcut] using ht))
   | succ t => exact ⟨t, by rwa [iterShortcut] at ht⟩
 
-private lemma m9k_shell_split (x₀ X : ℕ) (f : ℕ → ℝ) :
+lemma m9k_shell_split (x₀ X : ℕ) (f : ℕ → ℝ) :
     ∑ m ∈ reachCop3Set x₀ X, f m =
       ∑ m ∈ reachCop3Set x₀ (X / 2), f m + ∑ m ∈ evenShellSet x₀ X, f m := by
   have hdisj : Disjoint (reachCop3Set x₀ (X / 2)) (evenShellSet x₀ X) := by
@@ -94,7 +94,7 @@ private lemma m9k_even_half_eq {x₀ X : ℕ} (hx0_odd : x₀ % 2 = 1) :
     refine ⟨⟨⟨by omega, by omega⟩, by omega, ?_⟩, by omega⟩
     exact (odd_target_reachesSeed_two_pow_iff.1 hx0_odd 1 m).mpr (by simpa using hmr)
 
-private lemma m9k_sum_partition {x₀ X : ℕ} (hx0_ge3 : 3 ≤ x₀) (hx0_odd : x₀ % 2 = 1)
+lemma m9k_sum_partition {x₀ X : ℕ} (hx0_ge3 : 3 ≤ x₀) (hx0_odd : x₀ % 2 = 1)
     (hx0_cop3 : x₀ % 3 ≠ 0) (hx0_X : x₀ ≤ X) (g : ℕ → ℝ) :
     ∑ k ∈ reachCop3Set x₀ X, g k =
       g x₀ + ∑ m ∈ reachCop3Set x₀ (X / 2), g (2 * m) +
@@ -141,7 +141,7 @@ private lemma m9k_sum_partition {x₀ X : ℕ} (hx0_ge3 : 3 ≤ x₀) (hx0_odd :
     _ = g x₀ + ∑ m ∈ reachCop3Set x₀ (X / 2), g (2 * m) +
           ∑ n ∈ oddExitSet x₀ X, g n + ∑ n ∈ oddInSet x₀ X, g n := by rw [hev_sum]; ring
 
-private lemma m9k_oddIn_sum_eq_modNineTwoEight {x₀ X : ℕ}
+lemma m9k_oddIn_sum_eq_modNineTwoEight {x₀ X : ℕ}
     (hnp : ∀ k : ℕ, 1 ≤ k → iterShortcut k x₀ ≠ x₀) (f : ℕ → ℝ) :
     ∑ n ∈ oddInSet x₀ X, f n = ∑ m ∈ modNineTwoEightSet x₀ X, f ((2 * m - 1) / 3) := by
   refine Finset.sum_nbij' (fun n => (3 * n + 1) / 2) (fun m => (2 * m - 1) / 3) ?_ ?_ ?_ ?_ ?_

@@ -44,7 +44,7 @@ open CollatzAnalytic.ModTwentySevenMartingaleEigenvectorAndSiblingZeroSumBase
 noncomputable def oddAllSet (w X : ℕ) : Finset ℕ :=
   (reachCop3Set w X).filter (fun p => p % 2 = 1)
 
-private lemma ssr_odd_reaches_step_iff {w m : ℕ} (hw_odd : w % 2 = 1) (hm1 : 1 ≤ m)
+lemma ssr_odd_reaches_step_iff {w m : ℕ} (hw_odd : w % 2 = 1) (hm1 : 1 ≤ m)
     (hm_odd : m % 2 = 1) (hne : m ≠ w) :
     ReachesSeed w m ↔ ReachesSeed w (syrStepNat m) := by
   obtain ⟨h2a, hp1, hp_odd⟩ := fiba_syrStepNat_spec hm1
@@ -75,7 +75,7 @@ private lemma ssr_odd_reaches_step_iff {w m : ℕ} (hw_odd : w % 2 = 1) (hm1 : 1
   · rintro ⟨t, ht⟩
     exact ⟨t + 1, by simpa [iterShortcut] using ht⟩
 
-private lemma ssr_preimage_eq {c w a : ℕ} (hc1 : 1 ≤ c) (_hw1 : 1 ≤ w) (hw_odd : w % 2 = 1)
+lemma ssr_preimage_eq {c w a : ℕ} (hc1 : 1 ≤ c) (_hw1 : 1 ≤ w) (hw_odd : w % 2 = 1)
     (heq : 3 * c + 1 = 2 ^ a * w) : syrStepNat c = w ∧ padicValNat 2 (3 * c + 1) = a := by
   obtain ⟨h2v, _hp1, hp_odd⟩ := fiba_syrStepNat_spec hc1
   set v := padicValNat 2 (3 * c + 1)
