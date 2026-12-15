@@ -240,7 +240,7 @@ lemma finOnesPrefix_succ_tail {k : ℕ} (u : Fin (k + 1) → Bool) (t : ℕ) :
         by simpa [Fin.val_succ] using hjt, hju⟩), by simp⟩
   rw [hhead, htail]
 
-private lemma validFrom_succ_iff {W up dn z₀ k : ℕ} (u : Fin (k + 1) → Bool) :
+lemma validFrom_succ_iff {W up dn z₀ k : ℕ} (u : Fin (k + 1) → Bool) :
     validFrom W up dn z₀ (k + 1) u ↔
       z₀ ≤ W ∧
       if u 0 then (z₀ + up ≤ W ∧ validFrom W up dn (z₀ + up) k (fun i => u i.succ))
@@ -397,7 +397,7 @@ lemma iterTubeTree_get_eq_card {W up dn : ℕ} (hW : W < 128)
 
 /-! ## 2. Concatenation Submultiplicativity & Kernel `decide` Certificates -/
 
-private lemma finOnesPrefix_prefix {r₁ r₂ t : ℕ} (u : Fin (r₁ + r₂) → Bool) (ht : t ≤ r₁) :
+lemma finOnesPrefix_prefix {r₁ r₂ t : ℕ} (u : Fin (r₁ + r₂) → Bool) (ht : t ≤ r₁) :
     finOnesPrefix t (fun i : Fin r₁ => u ⟨i.1, by omega⟩) = finOnesPrefix t u := by
   unfold finOnesPrefix
   refine Finset.card_bij (fun i _ => ⟨i.1, by omega⟩) ?_ ?_ ?_
@@ -406,7 +406,7 @@ private lemma finOnesPrefix_prefix {r₁ r₂ t : ℕ} (u : Fin (r₁ + r₂) �
   · intro j hj; have hjf := Finset.mem_filter.mp hj; have hjlt := j.2
     exact ⟨⟨j.1, by omega⟩, Finset.mem_coe.mpr (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hjf.2⟩), rfl⟩
 
-private lemma finOnesPrefix_split {r₁ r₂ t : ℕ} (u : Fin (r₁ + r₂) → Bool) (ht : t ≤ r₂) :
+lemma finOnesPrefix_split {r₁ r₂ t : ℕ} (u : Fin (r₁ + r₂) → Bool) (ht : t ≤ r₂) :
     finOnesPrefix (r₁ + t) u =
       finOnesPrefix r₁ (fun i : Fin r₁ => u ⟨i.1, by omega⟩) +
       finOnesPrefix t (fun i : Fin r₂ => u ⟨r₁ + i.1, by omega⟩) := by

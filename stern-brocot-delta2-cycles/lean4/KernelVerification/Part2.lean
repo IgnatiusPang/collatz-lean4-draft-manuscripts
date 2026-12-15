@@ -69,12 +69,18 @@ import CollatzAnalytic.Campaign51FejerAvgTubeSpreadCollapseAndTailRecordEscape
 import CollatzAnalytic.Campaign52PrefixSuffixSieveDualArcPinskerAndTrapFreeCesaro
 import CollatzAnalytic.Campaign53TransformC1ZeroDriftKirchhoffAndGrowingSpread
 import CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm
+import CollatzAnalytic.NonConvergentConstantSpreadClosureCore
+import CollatzAnalytic.ConstantBandSliceExtinctionCore
+import CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore
+import CollatzAnalytic.OstrowskiSemiconvergentAndR567ClosureCore
+import CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore
+import CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore
 
 /-!
-# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-382)
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part2`: Declarations 122-388)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `261`
-principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-54.
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of the remaining `267`
+principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, including Campaigns 23-56.
 -/
 
 -- §5 (`sec:renorm-brox`, Unconditional Effective Brox & Stern–Brocot Renormalised Cascade) -> CollatzAnalytic/RenormalizedBroxCascade.lean
@@ -707,4 +713,20 @@ principal declarations across `CollatzAnalytic/` and `CollatzSynthesis/`, includ
 #check @CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_mod27_martingale_sibling_renormalisation_and_tao_cascade
 #print axioms CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_mod27_martingale_sibling_renormalisation_and_tao_cascade
 
-/- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-14 -/
+-- Campaign 55: Non-convergent constant-spread R = 5.45 closure, [5.30, 35.0] constant-band slice extinction & Wu/Family-382 density bridge, & zero-crossing tilted occupancy + Kummer binary popcount closure (#383-#385)
+#check @CollatzAnalytic.NonConvergentConstantSpreadClosureCore.c1_nonconvergent_constant_spread_r545_exclusion
+#print axioms CollatzAnalytic.NonConvergentConstantSpreadClosureCore.c1_nonconvergent_constant_spread_r545_exclusion
+#check @CollatzAnalytic.ConstantBandSliceExtinctionCore.c1_constant_band_slice_extinction_and_family382_density_bridge
+#print axioms CollatzAnalytic.ConstantBandSliceExtinctionCore.c1_constant_band_slice_extinction_and_family382_density_bridge
+#check @CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.c1_zero_crossing_tilted_occupancy_and_kummer_popcount_closure
+#print axioms CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.c1_zero_crossing_tilted_occupancy_and_kummer_popcount_closure
+
+-- Campaign 56: Perron 485/306 Ostrowski R = 5.67 closure & density upgrade, constant-gap abc / 3-way determinant collapse & F3 (41, 65) separation, & skew-product mod-q diamond cyclic-rotation sieve (#386-#388)
+#check @CollatzAnalytic.OstrowskiSemiconvergentAndR567ClosureCore.c1_perron_485_ostrowski_r567_closure_and_slice_extinction
+#print axioms CollatzAnalytic.OstrowskiSemiconvergentAndR567ClosureCore.c1_perron_485_ostrowski_r567_closure_and_slice_extinction
+#check @CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.c1_constant_gap_abc_three_way_det_collapse_and_f3_separation
+#print axioms CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.c1_constant_gap_abc_three_way_det_collapse_and_f3_separation
+#check @CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.c1_multi_prime_skew_diamond_sieve_and_higher_moment_flattening
+#print axioms CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.c1_multi_prime_skew_diamond_sieve_and_higher_moment_flattening
+
+/- APAF Bioinformatics | KernelVerification/Part2.lean | Approved | 2026-12-15 -/

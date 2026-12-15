@@ -12432,3 +12432,194 @@ CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campa
 'CollatzAnalytic.Campaign54ElevatedHoverShavingProperArcPinchAndMod27Renorm.campaign54_mod27_martingale_sibling_renormalisation_and_tao_cascade' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.NonConvergentConstantSpreadClosureCore.c1_nonconvergent_constant_spread_r545_exclusion : ∃ P₀,
+  1 ≤ P₀ ∧
+    ∀ {m : ℕ} (x a : Fin m → ℕ)
+      (hp : CollatzAnalytic.AffineTrappingBasinAndScaleMatchedCyclesCore.IsPrimitiveAffineSyracuseCycle 1 m x a),
+      (∀ (t : Fin m), 1 < x t) →
+        ∀ (v_min : Fin m),
+          3 ≤ x v_min →
+            (∀ (t : Fin m), x v_min ≤ x t) →
+              (∀ (t : ℕ),
+                  ↑(x v_min) ≤ ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t (x ⟨0, ⋯⟩)) ∧
+                    ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t (x ⟨0, ⋯⟩)) ≤ 109 / 20 * ↑(x v_min)) →
+                1 / (2 * ↑(∑ t, a t) ^ 2) ≤ |Real.log 2 / Real.log 3 - ↑m / ↑(∑ t, a t)| → ∑ t, a t ≤ P₀
+'CollatzAnalytic.NonConvergentConstantSpreadClosureCore.c1_nonconvergent_constant_spread_r545_exclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ConstantBandSliceExtinctionCore.c1_constant_band_slice_extinction_and_family382_density_bridge : (∀
+    {m : ℕ} (x a : Fin m → ℕ),
+    CollatzAnalytic.AffineTrappingBasinAndScaleMatchedCyclesCore.IsPrimitiveAffineSyracuseCycle 1 m x a →
+      (∀ (t : Fin m), 1 < x t) →
+        ∀ (v_min : Fin m),
+          100 ≤ x v_min →
+            (∀ (t : Fin m), x v_min ≤ x t) →
+              (∀ (t : Fin m), ↑(x t) ≤ 350 / 53 * ↑(x v_min)) →
+                have P := ∑ t, a t;
+                ↑P / (112 * ↑(x v_min)) ≤ ↑P * Real.log 2 - ↑m * Real.log 3 ∧
+                  ↑P * Real.log 2 - ↑m * Real.log 3 ≤ ↑P / (3 * ↑(x v_min))) ∧
+  (∀ {c_hov : ℝ},
+      0 < c_hov →
+        ∃ C_gap,
+          0 < C_gap ∧
+            ∀ {m : ℕ} (x a : Fin m → ℕ),
+              CollatzAnalytic.AffineTrappingBasinAndScaleMatchedCyclesCore.IsPrimitiveAffineSyracuseCycle 1 m x a →
+                (∀ (t : Fin m), 1 < x t) →
+                  ∀ (v_min : Fin m),
+                    100 ≤ x v_min →
+                      (∀ (t : Fin m), x v_min ≤ x t) →
+                        (∀ (t : Fin m), ↑(x t) ≤ 350 / 53 * ↑(x v_min)) →
+                          have P := ∑ t, a t;
+                          c_hov * ↑P ^ (17217 / 10000) ≤ 350 / 53 * ↑(x v_min) →
+                            ↑P * Real.log 2 - ↑m * Real.log 3 ≤ C_gap * ↑P ^ (-(7217 / 10000))) ∧
+    (∃ C₉, 0 < C₉ ∧ CollatzAnalytic.HasTwoLogMeasure 9 C₉ ∧ 1 - (1 + 72175 / 100000) / (1 + 9) = 827825 / 1000000) ∧
+      (CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ C_ε,
+              0 < C_ε ∧
+                CollatzAnalytic.HasTwoLogMeasure (1 + ε) C_ε ∧ 1 - (1 + 72175 / 100000) / (1 + 1) = 139125 / 1000000)
+'CollatzAnalytic.ConstantBandSliceExtinctionCore.c1_constant_band_slice_extinction_and_family382_density_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.c1_zero_crossing_tilted_occupancy_and_kummer_popcount_closure : (∀
+    (z₀ L : ℕ),
+    z₀ ≤ 113 →
+      2 ^ L *
+          {u |
+              CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.validFrom 113 24 41 z₀ 64 u ∧
+                L ≤ CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.lowVisitsTarget 24 41 41 z₀ u}.card ≤
+        2591129315051569152) ∧
+  (∀ (z₀ L : ℕ),
+      z₀ ≤ 124 →
+        2 ^ L *
+            {u |
+                CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.validFrom 124 24 41 z₀ 64 u ∧
+                  L ≤ CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.lowVisitsTarget 24 41 41 z₀ u}.card ≤
+          5368889407124275200) ∧
+    (∀ (z₀ L : ℕ),
+        z₀ ≤ 63 →
+          4 ^ L *
+              {u |
+                  CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.validFrom 63 7 12 z₀ 64 u ∧
+                    L ≤ CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.lowVisitsTarget 7 12 12 z₀ u}.card ≤
+            983643163322028771255813937024) ∧
+      (have h₁ := Real.log 2591129315051569152 / (64 * Real.log 2);
+        have h₂ := Real.log 5368889407124275200 / (64 * Real.log 2);
+        have h₃ := Real.log 983643163322028771255813937024 / (64 * Real.log 2);
+        h₁ - 1 / 2 < 46 / 100 ∧ h₂ - 1 / 2 < 48 / 100 ∧ (h₃ - 1 / 2) / 2 < 53 / 100 ∧ 1 / 2 < h₁ - 3 / 10) ∧
+        1 / 32 / (Real.log (3 / 2) / Real.log 2) < 2 ∧
+          ∀ (m P x₀ S : ℕ),
+            1 ≤ x₀ →
+              3 ^ m * x₀ + S = 2 ^ P * x₀ →
+                (3 ^ m * x₀ + S) % 2 ^ P = 0 ∧
+                  CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.binPopcount (3 ^ m * x₀ + S) ≤ Nat.log 2 x₀ + 1
+'CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.c1_zero_crossing_tilted_occupancy_and_kummer_popcount_closure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OstrowskiSemiconvergentAndR567ClosureCore.c1_perron_485_ostrowski_r567_closure_and_slice_extinction : (∃
+    P₀,
+    1 ≤ P₀ ∧
+      ∀ {m : ℕ} (x a : Fin m → ℕ)
+        (hp : CollatzAnalytic.AffineTrappingBasinAndScaleMatchedCyclesCore.IsPrimitiveAffineSyracuseCycle 1 m x a),
+        (∀ (t : Fin m), 1 < x t) →
+          ∀ (v_min : Fin m),
+            3 ≤ x v_min →
+              (∀ (t : Fin m), x v_min ≤ x t) →
+                (∀ (t : ℕ),
+                    ↑(x v_min) ≤ ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t (x ⟨0, ⋯⟩)) ∧
+                      ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t (x ⟨0, ⋯⟩)) ≤ 567 / 100 * ↑(x v_min)) →
+                  1 / (2 * ↑(∑ t, a t) ^ 2) ≤ |Real.log 2 / Real.log 3 - ↑m / ↑(∑ t, a t)| → ∑ t, a t ≤ P₀) ∧
+  (∀ (a_base : ℝ) (n_blk : ℕ),
+      have W_band := (Real.log (350 / 53) + Real.log (1001 / 1000) + 1 / 10000) / Real.log 3;
+      have F_band := 1000000000 / 228199435 * (1476085 / 1000000) ^ 2048;
+      ↑(Finset.filter
+                (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3) a_base
+                  W_band (n_blk * 2048))
+                Finset.univ).card ≤
+          F_band ^ n_blk ∧
+        1 + 7735 / 10000 < 2048 * Real.log 2 / Real.log F_band) ∧
+    (∃ C₉, 0 < C₉ ∧ CollatzAnalytic.HasTwoLogMeasure 9 C₉ ∧ 1 - (1 + 7735 / 10000) / (1 + 9) = 822650 / 1000000) ∧
+      (CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ C_ε,
+              0 < C_ε ∧
+                CollatzAnalytic.HasTwoLogMeasure (1 + ε) C_ε ∧ 1 - (1 + 7735 / 10000) / (1 + 1) = 113250 / 1000000)
+'CollatzAnalytic.OstrowskiSemiconvergentAndR567ClosureCore.c1_perron_485_ostrowski_r567_closure_and_slice_extinction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.c1_constant_gap_abc_three_way_det_collapse_and_f3_separation : (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.wGhost65.length =
+      65 ∧
+    CollatzLean.shortcutOnes CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.wGhost65 = 41 ∧
+      CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+            CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.wGhost65 =
+          420491770248316829 ∧
+        (CollatzLean.shortcutWordDrift CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.wGhost65).gcd
+              (CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen
+                CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.wGhost65) =
+            1 ∧
+          CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.binPopcount 157 = 5 ∧
+            CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.binPopcount 397846433194669082 = 31 ∧
+              CollatzAnalytic.ZeroCrossingTiltedOccupancyClosureCore.binPopcount
+                    (3 ^ 41 * 157 +
+                      CollatzLean.shortcutWordDrift
+                        CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.wGhost65) =
+                  36 ∧
+                8 / 58 < 455754 / 1000000) ∧
+  (22265 / 10000 - 2265 / 10000 = 2 ∧ (1 + 7735 / 10000) * (99 / 100) > 175 / 100) ∧
+    (∀ (m₁ q₁ C₁ m₂ q₂ C₂ m₃ q₃ C₃ u v : ℤ),
+        m₁ * u - q₁ * v = C₁ →
+          m₂ * u - q₂ * v = C₂ →
+            m₃ * u - q₃ * v = C₃ →
+              C₁ * (m₂ * q₃ - m₃ * q₂) + C₂ * (m₃ * q₁ - m₁ * q₃) + C₃ * (m₁ * q₂ - m₂ * q₁) = 0 ∧
+                (m₁ * q₂ - m₂ * q₁) * u = C₁ * q₂ - C₂ * q₁ ∧ (m₁ * q₂ - m₂ * q₁ = 0 → C₁ * q₂ - C₂ * q₁ = 0)) ∧
+      (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ K_ε,
+              0 < K_ε ∧
+                ∀ (P a Δ : ℕ),
+                  1 ≤ Δ → Δ ≤ 2 ^ 8 - 1 → 2 ^ P + Δ = 3 ^ a → (2 ^ P).Coprime Δ → 3 ^ a ≤ K_ε * (6 * 255) ^ (1 + ε))
+'CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.c1_constant_gap_abc_three_way_det_collapse_and_f3_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.c1_multi_prime_skew_diamond_sieve_and_higher_moment_flattening : (∀
+    (W q up dn : ℕ) [inst : Fact (Nat.Prime q)],
+    5 ≤ q →
+      ∀ (f : Fin (W + 1) × ZMod q → ℂ),
+        CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.InZeroMeanSubspace W q f →
+          CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.InZeroMeanSubspace W q
+            (CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.skewProductStep W q up dn f)) ∧
+  (∀ q ∈ {5, 7, 11, 13, 23},
+      Nat.Prime q ∧
+        ∀ (u : ℕ),
+          1 ≤ u →
+            u ≤ q - 1 →
+              ‖Complex.exp (2 * ↑Real.pi * Complex.I * (↑u / ↑q)) +
+                      Complex.exp (4 * ↑Real.pi * Complex.I * (↑u / ↑q))‖ ≤
+                  2 * Real.cos (Real.pi / ↑q) ∧
+                2 * Real.cos (Real.pi / ↑q) < 2) ∧
+    (3 ^ 12 - 2 ^ 19 = 23 * 311 ∧ Nat.Prime 23 ∧ Nat.Prime 311 ∧ 2 ^ 19 = 3 ^ 12) ∧
+      (∀ (B : ℕ), ∃ S A, 1 ≤ S ∧ 1 ≤ A ∧ 3 ^ A < 2 ^ S ∧ ∃ q, Nat.Prime q ∧ B < q ∧ q ∣ 2 ^ S - 3 ^ A) ∧
+        (∀ (q : ℕ) [inst : Fact (Nat.Prime q)],
+            5 ≤ q →
+              ∀ (w : List Bool),
+                3 ^ CollatzLean.shortcutOnes w < 2 ^ w.length →
+                  q ∣ CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w →
+                    CollatzAnalytic.SturmianDiscrepancyCycles.cycleDen w ∣ CollatzLean.shortcutWordDrift w →
+                      ∀ (r : ℕ),
+                        CollatzAnalytic.MultiPrimeTransferExclusion.blockTransferMat q
+                            (CollatzLean.rotateWordLeft r w) =
+                          1) ∧
+          (∀ (q : ℕ) [inst : Fact (Nat.Prime q)],
+              5 ≤ q →
+                ∀ (w₁ w₂ : List Bool),
+                  CollatzLean.shortcutWordDrift (w₁ ++ [false, true] ++ w₂) =
+                      CollatzLean.shortcutWordDrift (w₁ ++ [true, false] ++ w₂) +
+                        3 ^ CollatzLean.shortcutOnes w₂ * 2 ^ w₁.length ∧
+                    3 ^ CollatzLean.shortcutOnes w₂ * 2 ^ w₁.length ≠ 0) ∧
+            ∀ (q : ℕ) (c : Fin q → ℝ), (∑ r, c r) ^ 2 ≤ ↑q * ∑ r, c r ^ 2
+'CollatzAnalytic.MultiPrimeCyclicShiftDivisibilitySieveCore.c1_multi_prime_skew_diamond_sieve_and_higher_moment_flattening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
