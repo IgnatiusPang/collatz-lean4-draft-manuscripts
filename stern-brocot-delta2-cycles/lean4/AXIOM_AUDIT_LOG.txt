@@ -13522,3 +13522,2152 @@ CollatzAnalytic.UnconditionalTao2019DischargeAndTier3CCascadeCore.unconditional_
 'CollatzAnalytic.UnconditionalTao2019DischargeAndTier3CCascadeCore.unconditional_tao_2019_and_remark116_discharge_closes_tier3c_bridges' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.TowerSyracIterDistEquivalenceAndLpMomentCore.tower_syracIterDist_exact_equivalence_and_unconditional_lp_orlicz_bounds : (∀
+    {k : ℕ},
+    1 ≤ k →
+      ∀ (r : ℕ),
+        CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k r =
+          7 * 3 ^ k * CollatzAnalytic.syracIterDist k k ↑r) ∧
+  (∃ C_L2,
+      0 < C_L2 ∧
+        ∀ {k : ℕ},
+          1 ≤ k →
+            (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean k fun r =>
+                CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k r ^ 2) ≤
+              C_L2 * ↑(k + 1) ^ 5) ∧
+    (∀ {p : ℝ},
+        1 < p →
+          p < 2 →
+            ∃ C_p,
+              0 < C_p ∧
+                ∀ (k : ℕ),
+                  1 ≤ k →
+                    (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean k fun r =>
+                        CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k r ^ p) ≤
+                      C_p) ∧
+      ∃ C_orl,
+        0 < C_orl ∧
+          ∀ (k : ℕ),
+            1 ≤ k →
+              (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean k fun r =>
+                  CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k r *
+                    Real.log (max (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k r) 1)) ≤
+                C_orl
+'CollatzAnalytic.TowerSyracIterDistEquivalenceAndLpMomentCore.tower_syracIterDist_exact_equivalence_and_unconditional_lp_orlicz_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.martingale_difference_homogeneous_resolvent_and_starvation_well_escape : (∀
+    {k : ℕ},
+    2 ≤ k →
+      ∀ (r : ℕ),
+        CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.towerMartDiff k r -
+            1 / 2 * CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.towerMartDiff k (2 * r) =
+          CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerRHS
+            (CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.towerMartDiff (k - 1)) k r) ∧
+  (9 ∣ 13 * 7 - 1 ∧
+      27 ∣ 13 * 25 - 1 ∧
+        CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 7 = 2 ∧
+          3 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 3 25 < 3457 / 1000 ∧
+            (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean 2 fun r =>
+                  CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.towerTopTritFluc 2 r ^ 2) =
+                35 ∧
+              (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean 3 fun r =>
+                  CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.towerTopTritFluc 3 r ^ 2) <
+                35) ∧
+    (∀ (t : ℕ) (x : ℕ → ℕ),
+        1 ≤ x 0 →
+          (∀ j < t,
+              x (j + 1) = CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild (x j) 4 ∧
+                x j % 9 = 7) →
+            1 ≤ t → t + 1 ≤ padicValNat 3 (13 * x 0 - 1) ∧ padicValNat 3 (13 * x 0 - 1) ≤ Nat.log 3 (13 * x 0 - 1)) ∧
+      (CollatzAnalytic.DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore.LinearMartingaleVarianceAndPointwiseFloor →
+        CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.PointwiseSeedCesaroTowerFloor)
+'CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.martingale_difference_homogeneous_resolvent_and_starvation_well_escape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DoobSubcriticalLpMaximalAndLogFreeTreeDensityCore.unconditional_doob_l32_maximal_eliminates_log_x_in_tree_win_win : (∀
+    {K : ℕ},
+    1 ≤ K →
+      (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean K fun r =>
+          CollatzAnalytic.DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore.towerMaxEnv K r ^ (3 / 2)) ≤
+        27 / 4 *
+          CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean K fun r =>
+            CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec K r ^ (3 / 2)) ∧
+  (∃ M₃₂,
+      0 < M₃₂ ∧
+        ∀ (K : ℕ),
+          1 ≤ K →
+            (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean K fun r =>
+                CollatzAnalytic.DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore.towerMaxEnv K r ^ (3 / 2)) ≤
+              M₃₂) ∧
+    (∃ C_top,
+        0 < C_top ∧
+          ∀ {w X d : ℕ},
+            5 ≤ w →
+              w % 2 = 1 →
+                w % 3 ≠ 0 →
+                  (∀ (j : ℕ), 1 ≤ j → CollatzAnalytic.CycleWordFoundations.iterShortcut j w ≠ w) →
+                    w ≤ X →
+                      1 ≤ d →
+                        d ≤ Nat.log 3 X →
+                          CollatzAnalytic.TreeMartingaleExactDualityAndOptionalStoppingCore.optStopTerm2 w X d ^ 3 ≤
+                            C_top * ↑w ^ 3 *
+                              (↑(CollatzAnalytic.SyracuseSiblingRayRenormalisationAndMod27TaoClosureCore.oddAllSet w
+                                      X).card /
+                                ↑X)) ∧
+      ∃ c₂,
+        0 < c₂ ∧
+          ∀ (w X : ℕ),
+            5 ≤ w →
+              w % 2 = 1 →
+                w % 3 ≠ 0 →
+                  (∀ (j : ℕ), 1 ≤ j → CollatzAnalytic.CycleWordFoundations.iterShortcut j w ≠ w) →
+                    max w 9 ≤ X →
+                      have D := Nat.log 3 X;
+                      have vBar :=
+                        (∑ d ∈ Finset.Icc 1 D,
+                            CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (d + 1) w) /
+                          ↑D;
+                      vBar / (56 * Real.log 3 * ↑w) * Real.log ↑X ≤
+                          CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.logHarmonicSum
+                            (CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed w) X ∨
+                        c₂ * (vBar / ↑w) ^ 3 * ↑X ≤
+                          ↑(CollatzAnalytic.SyracuseSiblingRayRenormalisationAndMod27TaoClosureCore.oddAllSet w X).card
+'CollatzAnalytic.DoobSubcriticalLpMaximalAndLogFreeTreeDensityCore.unconditional_doob_l32_maximal_eliminates_log_x_in_tree_win_win' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TauberianWinWinCollapseAndJointSideBranchCore.tauberian_win_win_collapse_and_joint_sidebranch_tao_obstruction : (CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.PointwiseSeedCesaroTowerFloor →
+    ∀ (w : ℕ),
+      5 ≤ w →
+        w % 2 = 1 →
+          w % 3 ≠ 0 →
+            (∀ (j : ℕ), 1 ≤ j → CollatzAnalytic.CycleWordFoundations.iterShortcut j w ≠ w) →
+              ∃ c_w,
+                0 < c_w ∧
+                  ∃ X₀,
+                    ∀ (X : ℕ),
+                      X₀ ≤ X →
+                        c_w * Real.log ↑X ≤
+                          CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.logHarmonicSum
+                            (CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed w) X) ∧
+  (∃ C_joint,
+      0 < C_joint ∧
+        ∀ (T : Finset ℕ) (X d : ℕ),
+          9 ≤ X →
+            1 ≤ d →
+              d ≤ Nat.log 3 X →
+                (∀ w ∈ T,
+                    5 ≤ w ∧
+                      w % 2 = 1 ∧
+                        w % 3 ≠ 0 ∧
+                          (∀ (j : ℕ), 1 ≤ j → CollatzAnalytic.CycleWordFoundations.iterShortcut j w ≠ w) ∧ w ≤ X) →
+                  (∀ w₁ ∈ T,
+                      ∀ w₂ ∈ T,
+                        w₁ ≠ w₂ →
+                          ∀ (m : ℕ),
+                            CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed w₁ m →
+                              ¬CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed w₂ m) →
+                    (∑ w ∈ T,
+                            1 / ↑w *
+                              CollatzAnalytic.TreeMartingaleExactDualityAndOptionalStoppingCore.optStopTerm2 w X d) ^
+                          3 ≤
+                        C_joint *
+                          ((∑ w ∈ T,
+                              ↑(CollatzAnalytic.SyracuseSiblingRayRenormalisationAndMod27TaoClosureCore.oddAllSet w
+                                    X).card) /
+                            ↑X) ∧
+                      ∑ w ∈ T,
+                          (CollatzAnalytic.SyracuseSiblingRayRenormalisationAndMod27TaoClosureCore.oddAllSet w X).card ≤
+                        X) ∧
+    (CollatzAnalytic.TauberianWinWinCollapseAndJointSideBranchCore.UniformPostRecordCesaroTowerFloor →
+      CollatzAnalytic.TauberianWinWinCollapseAndJointSideBranchCore.JointPostRecordVanishingNatDensity →
+        CollatzAnalytic.UnconditionalTailRecordAndTrapFreeCesaroCascadeCore.PostRecordTrapFreeCesaroValleyLogDensity)
+'CollatzAnalytic.TauberianWinWinCollapseAndJointSideBranchCore.tauberian_win_win_collapse_and_joint_sidebranch_tao_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.HighCarryPointConvolutionParsevalAndF3SeparationCore.high_carry_point_convolution_parseval_pinch_and_subhalf_minimax_flip : (∀
+    (K M B : ℕ),
+    1 ≤ K →
+      1 ≤ M →
+        B ≤ 2 ^ M →
+          ∀ (w : ℕ → Bool),
+            have y₀ := (CollatzAnalytic.ValuationShellCore.wordLift (K + M) w).val;
+            have A₁ := CollatzAnalytic.TwoSwapCutRotation.onesTotal K w;
+            have α₁ :=
+              (-(CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod (K + M) ^ A₁ *
+                    ↑(CollatzAnalytic.TwoSwapCutRotation.wordC K w))).val;
+            have lhs :=
+              ↑(α₁ / 2 ^ K) +
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod M ^ A₁ *
+                  CollatzAnalytic.ValuationShellCore.wordLift M
+                    (CollatzAnalytic.BilinearCarryConvolutionEnergy.shiftWord K w);
+            2 ^ K ≤ y₀ ∧ y₀ < B * 2 ^ K ↔ ∃ r₀ ∈ Finset.Ico 1 B, lhs = ↑r₀) ∧
+  (∀ (N : ℕ) [inst : NeZero N],
+      1 ≤ N →
+        ∀ (U W : Finset (ZMod N)) (r₀ q : ZMod N),
+          IsUnit q →
+            have count := ∑ x ∈ U, if r₀ - q * x ∈ W then 1 else 0;
+            have gW := fun y => if y ∈ W then 1 else 0;
+            (count - ↑U.card * ↑W.card / ↑N) ^ 2 ≤
+                ↑U.card * (1 / ↑N * ∑ ξ ∈ Finset.univ.erase 0, ‖CollatzAnalytic.zmodFT N gW ξ‖ ^ 2) ∧
+              (count - ↑U.card * ↑W.card / ↑N) ^ 2 ≤ ↑U.card * ↑W.card) ∧
+    ((∀ (h : ℝ),
+          0 < h →
+            h < 2 / 3 →
+              have δ := h / (2 - h);
+              0 < δ ∧ δ < 1 / 2 ∧ h + h * δ - δ = h / (2 - h) ∧ (h + h * δ) / 2 = h / (2 - h) ∧ h / (2 - h) < 1 / 2) ∧
+        580806 / 1000000 / (2 - 580806 / 1000000) < 41 / 100 ∧
+          41 / 100 < 1 / 2 ∧ 559050 / 1000000 / (2 - 559050 / 1000000) < 39 / 100 ∧ 39 / 100 < 1 / 2) ∧
+      (CollatzAnalytic.HighCarryPointConvolutionParsevalAndF3SeparationCore.HighCarryQuasiUniformL2Hypothesis →
+        CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis ∧
+            CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo →
+          CollatzAnalytic.EffectiveABCCompositeRadicalAndTwoBlockCarryCore.TwoBlockBandCarryPinchHypothesis)
+'CollatzAnalytic.HighCarryPointConvolutionParsevalAndF3SeparationCore.high_carry_point_convolution_parseval_pinch_and_subhalf_minimax_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.EffectiveABCCompositeParsevalAndTier3ASynthesisCore.effective_abc_and_high_carry_parseval_close_elevated_band_cycles : (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ c_ε,
+          0 < c_ε ∧
+            ∀ (P m : ℕ),
+              1 ≤ P →
+                1 ≤ m →
+                  c_ε * (2 ^ P) ^ (1 / (1 + ε)) ≤
+                    ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat
+                        (CollatzAnalytic.CompositeModulusSkewProductAndCRTBase.absTwoThreeDiff P m))) ∧
+  (559050 / 1000000 - 41 / 100 > 149 / 1000 ∧
+      559050 / 1000000 - 48 / 100 > 59050 / 1000000 ∧ 580806 / 1000000 - 48 / 100 > 80806 / 1000000) ∧
+    (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+      CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo →
+        CollatzAnalytic.HighCarryPointConvolutionParsevalAndF3SeparationCore.HighCarryQuasiUniformL2Hypothesis →
+          ∃ X_pinch,
+            ∀ (S x_min : ℕ),
+              2 ≤ S →
+                X_pinch ≤ x_min →
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                    (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                      ¬∀ (t : ℕ),
+                          ↑x_min ≤ ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) ∧
+                            ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) ≤ 35 * ↑x_min)
+'CollatzAnalytic.EffectiveABCCompositeParsevalAndTier3ASynthesisCore.effective_abc_and_high_carry_parseval_close_elevated_band_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.mod9_sibling_antistarvation_and_unconditional_lower_tail_nondegeneracy : (∀
+    {k : ℕ},
+    1 ≤ k →
+      ∀ {r : ℕ},
+        r % 9 = 7 →
+          CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (2 * r) =
+              2 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) r ∧
+            CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (4 * r) =
+                4 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) r ∧
+              CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (8 * r) =
+                  8 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) r ∧
+                CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (32 * r) =
+                    2 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (16 * r) ∧
+                  CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) r -
+                        1 / 64 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (64 * r) =
+                      3 / 16 *
+                          CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k ((16 * r - 1) / 3) +
+                        3 / 64 *
+                          CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k ((64 * r - 1) / 3) ∧
+                    (64 * r - 1) / 3 = 4 * ((16 * r - 1) / 3) + 1 ∧
+                      ((16 * r - 1) / 3 % 9 = 7 → (64 * r - 1) / 3 % 9 = 2)) ∧
+  (∀ {k : ℕ},
+      1 ≤ k →
+        CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean k
+            (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k) =
+          21 / 2) ∧
+    (∃ θ₀,
+        0 < θ₀ ∧
+          ∀ (k : ℕ),
+            1 ≤ k →
+              θ₀ * ↑(CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses k).card ≤
+                ↑{r ∈ CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses k |
+                      21 / 4 ≤ CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k r}.card) ∧
+      (CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.LogarithmicPointwiseSeedCesaroTowerFloor →
+          CollatzAnalytic.MartingaleDifferenceTraceAndStarvationEscapeCore.PointwiseSeedCesaroTowerFloor) ∧
+        (CollatzAnalytic.TauberianWinWinCollapseAndJointSideBranchCore.UniformPostRecordCesaroTowerFloor →
+          CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.LargeEnsemblePostRecordCesaroTowerFloor)
+'CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.mod9_sibling_antistarvation_and_unconditional_lower_tail_nondegeneracy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AdaptiveFloorDischargeOfDE0141AndHarmonicCascadeCore.unconditional_de0141_discharge_and_adaptive_harmonic_cascade : (∀
+    {u : ℕ → ℕ},
+    CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+      ∀ (M N_rec : ℕ),
+        2 * M + 2 < u N_rec →
+          (∀ (m : ℕ), N_rec < m → u N_rec + 2 ≤ u m) →
+            ∃ F_M,
+              F_M.card ≤ M ∧
+                ∀ (t : ℕ),
+                  N_rec + 1 ≤ t →
+                    t ∉ F_M →
+                      ∀ (n : ℕ),
+                        CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed
+                            (CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.orbitLiveSideRoot u t) n →
+                          CollatzAnalytic.TaoFloorEquivalenceAndArchimedeanRemainderCore.CollatzMinBound M n) ∧
+  (CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.LargeEnsemblePostRecordCesaroTowerFloor →
+      ∀ (u : ℕ → ℕ),
+        CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+          ∃ C, 0 < C ∧ ∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) ∧
+    (CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.LogarithmicPointwiseSeedCesaroTowerFloor →
+      ∀ (u : ℕ → ℕ) (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u),
+        ∃ C_log,
+          0 < C_log ∧
+            ∀ (N : ℕ),
+              ∑ t ∈ Finset.Icc 1 N with
+                  (CollatzAnalytic.ValleyOnlyHarmonicEquivalenceAndInfiniteProductCore.isSyrValleyEntry u hu) t,
+                  1 / (↑(u t) * (Real.log (22 * ↑(u t)) + 2)) ≤
+                C_log)
+'CollatzAnalytic.AdaptiveFloorDischargeOfDE0141AndHarmonicCascadeCore.unconditional_de0141_discharge_and_adaptive_harmonic_cascade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalBallotConeDichotomyAndEffectiveABCCore.supercritical_cone_linear_tail_dichotomy_and_effective_abc_radical : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+    0 < C →
+      (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+        (∀ (K : ℕ),
+            (2 ^ ∑ i ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu i) * ↑(u K) <
+              3 ^ K * CollatzAnalytic.TaoFloorEquivalenceAndArchimedeanRemainderCore.syrArchimedeanLimit u hu) ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ K₀,
+                ∀ (K : ℕ),
+                  K₀ ≤ K →
+                    ↑(∑ i ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu i) / ↑K <
+                      Real.log 3 / Real.log 2 + ε) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+      0 < C →
+        (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+          ∀ {N : ℕ},
+            5 ≤ u N →
+              (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                (∀ (K : ℕ),
+                    1 ≤ K →
+                      2 ^
+                          ∑ j ∈ Finset.range K,
+                            CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) <
+                        3 ^ K) ∨
+                  Real.log (1 + 2 / (↑(u N) + 1)) <
+                      CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu N ∧
+                    1 / ↑(u N) <
+                      CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu N) ∧
+    (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+      ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        {C : ℝ},
+        0 < C →
+          (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+            ∀ (N K : ℕ),
+              padicValNat 2 (u N + 1) ≤ K →
+                CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + (K - 1)) % 2 = 0 →
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ K_ε,
+                        0 < K_ε ∧
+                          have ΔS :=
+                            ∑ j ∈ Finset.range K,
+                              CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+                          have D := 2 ^ ΔS * (u (N + K) + 1) - 3 ^ K * (u N + 1);
+                          3 ^ K ≤
+                            K_ε * ↑(6 * (u N + 1)) ^ (1 + ε) *
+                              ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat
+                                    ((u (N + K) + 1) * D)) ^
+                                (1 + ε))
+'CollatzAnalytic.SupercriticalBallotConeDichotomyAndEffectiveABCCore.supercritical_cone_linear_tail_dichotomy_and_effective_abc_radical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.high_carry_shortcut_output_equivalence_and_polynomial_fibre_cap : (∀
+    (K y : ℕ),
+    have w := CollatzLean.wordAt (CollatzAnalytic.CycleWordFoundations.parityVec K y);
+    (CollatzAnalytic.ValuationShellCore.wordLift K w).val = y % 2 ^ K ∧
+      CollatzAnalytic.CycleWordFoundations.iterShortcut K y =
+        3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal K w * (y / 2 ^ K) +
+          CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K w) ∧
+  (∀ (K M B : ℕ),
+      1 ≤ K →
+        1 ≤ M →
+          B ≤ 2 ^ M →
+            ∀ (w : ℕ → Bool),
+              have y₀ := (CollatzAnalytic.ValuationShellCore.wordLift (K + M) w).val;
+              have A₁ := CollatzAnalytic.TwoSwapCutRotation.onesTotal K w;
+              2 ^ K ≤ y₀ ∧ y₀ < B * 2 ^ K ↔
+                ∃ r₀ ∈ Finset.Ico 1 B,
+                  CollatzAnalytic.ValuationShellCore.wordLift M
+                        (CollatzAnalytic.BilinearCarryConvolutionEnergy.shiftWord K w) -
+                      ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K w) =
+                    3 ^ A₁ * ↑r₀) ∧
+    (∀ {S x_min : ℕ},
+        1 ≤ S →
+          CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+            (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+              ∀ (K B A z : ℕ),
+                {t ∈ Finset.range S |
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min < B * 2 ^ K ∧
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal K
+                                (CollatzLean.wordAt
+                                  (CollatzAnalytic.CycleWordFoundations.parityVec K
+                                    (CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min))) =
+                              A ∧
+                            CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                                (CollatzLean.wordAt
+                                  (CollatzAnalytic.CycleWordFoundations.parityVec K
+                                    (CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min))) =
+                              z}.card ≤
+                    B ∧
+                  {t ∈ Finset.range S |
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min < B * 2 ^ K ∧
+                          CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                              (CollatzLean.wordAt
+                                (CollatzAnalytic.CycleWordFoundations.parityVec K
+                                  (CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min))) =
+                            z}.card ≤
+                    B * (K + 1)) ∧
+      10000 / 17217 * (1 + 10000 / 17217) / 2 < 46 / 100 ∧ 46 / 100 < 1 / 2
+'CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.high_carry_shortcut_output_equivalence_and_polynomial_fibre_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.one_block_dispersion_hover_expulsion_and_global_35_radical_surplus : (CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.TubeOutputModTwoPowL2Bound →
+    CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo →
+      ∃ C_exp,
+        0 < C_exp ∧
+          ∀ (S x_min : ℕ),
+            1 ≤ S →
+              3 ≤ x_min →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                  (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                    (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                      ↑(CollatzAnalytic.ElevatedHoverBandResidenceAndTubeExponentBase.hoverBandSet S x_min (53 / 10)
+                              35).card ≤
+                        2 *
+                              ↑(CollatzAnalytic.ElevatedHoverBandResidenceAndTubeExponentBase.hoverExitSet S x_min
+                                    (53 / 10) 35).card *
+                            ↑(CollatzAnalytic.ElevatedHoverBandResidenceAndTubeExponentBase.hoverBoxScale x_min 35 +
+                                128) +
+                          C_exp * ↑S ^ (95 / 100)) ∧
+  ((CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.iterTubeTree 64 7 12 32
+            (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.initTubeTree 64)).foldMax =
+        185738832 ∧
+      185738832 < 2 ^ 28) ∧
+    (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+      (∃ C_glob,
+          0 < C_glob ∧
+            ∀ (S x_min : ℕ),
+              1 ≤ S →
+                3 ≤ x_min →
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                    (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                      (∀ (t : ℕ),
+                          ↑x_min ≤ ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) ∧
+                            ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) ≤ 35 * ↑x_min) →
+                        ↑S ≤ C_glob * ↑x_min ^ (7 / 8)) ∧
+        ∃ c_ε,
+          0 < c_ε ∧
+            ∀ (P m : ℕ),
+              1 ≤ P →
+                1 ≤ m →
+                  c_ε * (2 ^ P) ^ (16 / 17) ≤
+                    ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat
+                        (CollatzAnalytic.CompositeModulusSkewProductAndCRTBase.absTwoThreeDiff P m)))
+'CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.one_block_dispersion_hover_expulsion_and_global_35_radical_surplus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.openai_comparator_adapters_and_campaign60_tier3a_tier3c_synthesis : (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAIClassicalABCVariantLt ↔
+    CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis) ∧
+  (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo ↔
+      CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo) ∧
+    (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo →
+        CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.TubeOutputModTwoPowL2Bound →
+          ∃ C_exp,
+            0 < C_exp ∧
+              ∀ (S x_min : ℕ),
+                1 ≤ S →
+                  3 ≤ x_min →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                      (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                        (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                          ↑(CollatzAnalytic.ElevatedHoverBandResidenceAndTubeExponentBase.hoverBandSet S x_min (53 / 10)
+                                  35).card ≤
+                            2 *
+                                  ↑(CollatzAnalytic.ElevatedHoverBandResidenceAndTubeExponentBase.hoverExitSet S x_min
+                                        (53 / 10) 35).card *
+                                ↑(CollatzAnalytic.ElevatedHoverBandResidenceAndTubeExponentBase.hoverBoxScale x_min 35 +
+                                    128) +
+                              C_exp * ↑S ^ (95 / 100)) ∧
+      (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAIClassicalABCVariantLt →
+          CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo →
+            CollatzAnalytic.HighCarryPointConvolutionParsevalAndF3SeparationCore.HighCarryQuasiUniformL2Hypothesis →
+              ∃ X_pinch,
+                ∀ (S x_min : ℕ),
+                  2 ≤ S →
+                    X_pinch ≤ x_min →
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                        (∀ (p : ℕ), 1 ≤ p → p < S → CollatzAnalytic.CycleWordFoundations.iterShortcut p x_min ≠ x_min) →
+                          ¬∀ (t : ℕ),
+                              ↑x_min ≤ ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) ∧
+                                ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) ≤ 35 * ↑x_min) ∧
+        (CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore.LargeEnsemblePostRecordCesaroTowerFloor →
+          ∀ (u : ℕ → ℕ),
+            CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+              ∃ C, 0 < C ∧ ∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C)
+'CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.openai_comparator_adapters_and_campaign60_tier3a_tier3c_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.spine_side_branch_ray_conservation_and_parallelogram_telescoping : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+    (t₁ a₁ t₂ a₂ : ℕ),
+    1 ≤ t₁ →
+      1 ≤ t₂ →
+        CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu t₁ a₁ →
+          CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu t₂ a₂ →
+            (t₁, a₁) ≠ (t₂, a₂) →
+              ∀ (n : ℕ),
+                CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed
+                    (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild (u t₁) a₁) n →
+                  ¬CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed
+                      (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild (u t₂) a₂)
+                      n) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+      (M N_rec : ℕ),
+      2 * M + 2 < u N_rec →
+        (∀ (m : ℕ), N_rec < m → u N_rec + 2 ≤ u m) →
+          ∃ N_star,
+            N_rec ≤ N_star ∧
+              ∀ (t a : ℕ),
+                N_star + 1 ≤ t →
+                  CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu t
+                      a →
+                    ∀ (n : ℕ),
+                      CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed
+                          (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild (u t) a)
+                          n →
+                        CollatzAnalytic.TaoFloorEquivalenceAndArchimedeanRemainderCore.CollatzMinBound M n) ∧
+    (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        {k t : ℕ},
+        1 ≤ k →
+          2 ≤ t →
+            Summable
+                (CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.sideRayFluxTerm u hu k
+                  t) ∧
+              ∑' (a : ℕ),
+                  CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.sideRayFluxTerm u hu k t
+                    a =
+                CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) (u t) / ↑(u t) -
+                    CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k (u (t - 1)) / ↑(u (t - 1)) +
+                  CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k (u (t - 1)) /
+                    (↑(u (t - 1)) * (3 * ↑(u (t - 1)) + 1))) ∧
+      ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        {N₁ N₂ D : ℕ},
+        1 ≤ N₁ →
+          N₁ < N₂ →
+            1 ≤ D →
+              ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                  ∑ k ∈ Finset.Icc 1 D,
+                    ∑' (a : ℕ),
+                      CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.sideRayFluxTerm u hu
+                        k t a =
+                ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                          CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (D + 1) (u t) / ↑(u t) +
+                        ∑ k ∈ Finset.Icc 2 D,
+                          CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k (u N₂) / ↑(u N₂) -
+                      ∑ t ∈ Finset.Ico N₁ N₂,
+                        CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 1 (u t) / ↑(u t) -
+                    ∑ k ∈ Finset.Icc 2 D,
+                      CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k (u N₁) / ↑(u N₁) +
+                  ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                    ∑ k ∈ Finset.Icc 1 D,
+                      CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k (u (t - 1)) /
+                        (↑(u (t - 1)) * (3 * ↑(u (t - 1)) + 1))
+'CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.spine_side_branch_ray_conservation_and_parallelogram_telescoping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.FullFanCesaroFluxVanishingAndSpinePotentialCauchyCore.unconditional_full_fan_cesaro_flux_vanishing_and_spine_potential_cauchy : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {ε : ℝ},
+    0 < ε →
+      ∃ N_ε,
+        1 ≤ N_ε ∧
+          ∀ (S_pairs : Finset (ℕ × ℕ)),
+            (∀ p ∈ S_pairs,
+                N_ε ≤ p.1 ∧
+                  CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu p.1
+                    p.2) →
+              ∃ D₀,
+                2 ≤ D₀ ∧
+                  ∀ (D : ℕ),
+                    D₀ ≤ D →
+                      1 / ↑D *
+                          ∑ p ∈ S_pairs,
+                            3 /
+                                (3 *
+                                    ↑(CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild
+                                        (u p.1) p.2) +
+                                  1) *
+                              ∑ d ∈ Finset.Icc 1 D,
+                                CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (d + 1)
+                                  (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild
+                                    (u p.1) p.2) ≤
+                        ε) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {ε : ℝ},
+      0 < ε →
+        ∃ N_ε,
+          1 ≤ N_ε ∧
+            ∀ (N₁ N₂ A : ℕ),
+              N_ε ≤ N₁ →
+                N₁ < N₂ →
+                  ∃ D₀,
+                    2 ≤ D₀ ∧
+                      ∀ (D : ℕ),
+                        D₀ ≤ D →
+                          1 / ↑D *
+                              ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                                ∑ k ∈ Finset.Icc 1 D,
+                                  ∑ a ∈ Finset.range A,
+                                    CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.sideRayFluxTerm
+                                      u hu k t a ≤
+                            ε) ∧
+    (∃ C_univ,
+        0 < C_univ ∧
+          ∀ {u : ℕ → ℕ},
+            CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+              ∀ (t D : ℕ),
+                1 ≤ t →
+                  5 ≤ u t →
+                    2 ≤ D →
+                      u t ≤ 3 ^ D →
+                        1 / (↑(u t) * ↑D) *
+                            ∑ d ∈ Finset.Icc 1 D,
+                              CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (d + 1) (u t) ≤
+                          C_univ) ∧
+      (∀ (r : ℕ),
+          1 ≤ r →
+            CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.isValidSyrPreimageExp r 4 →
+              3 * (13 * CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild r 4 - 1) =
+                16 * (13 * r - 1)) ∧
+        (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 1 1)⁻¹ <
+            1 / 3 *
+              ((CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 1)⁻¹ +
+                  (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 4)⁻¹ +
+                (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 7)⁻¹) ∧
+          (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 1 2)⁻¹ <
+            1 / 3 *
+              ((CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 2)⁻¹ +
+                  (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 5)⁻¹ +
+                (CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec 2 8)⁻¹)
+'CollatzAnalytic.FullFanCesaroFluxVanishingAndSpinePotentialCauchyCore.unconditional_full_fan_cesaro_flux_vanishing_and_spine_potential_cauchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.supercritical_valley_tail_diff_cap_and_subspace_monotone_cone : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+    0 < C →
+      (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+        ∀ (N K : ℕ),
+          padicValNat 2 (u N + 1) ≤ K →
+            have ΔS := ∑ j ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+            have D := 2 ^ ΔS * (u (N + K) + 1) - 3 ^ K * (u N + 1);
+            1 ≤ D ∧
+              padicValNat 2 D = padicValNat 2 (u N + 1) ∧
+                ↑D <
+                  (Real.exp
+                          (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                            N) -
+                        1) *
+                      3 ^ K *
+                    (↑(u N) + 1)) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) (N : ℕ),
+      StrictMono (CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.syrProjectiveRatio u hu N)) ∧
+    (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        (N : ℕ),
+        (∀ (K : ℕ),
+            1 ≤ K →
+              2 ^ ∑ j ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) <
+                3 ^ K) →
+          ∀ (K : ℕ),
+            1 ≤ K →
+              1 ≤ CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.syrRawDrift u hu N K ∧
+                CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.syrRawDrift u hu N K ≤
+                  K * 3 ^ (K - 1)) ∧
+      (CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.OpenAITwoThreeIntegerSubspaceHypothesis →
+        ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+          (N : ℕ),
+          (∀ (K : ℕ),
+              1 ≤ K →
+                2 ^ ∑ j ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) <
+                  3 ^ K) →
+            ∀ (ε : ℝ),
+              0 < ε →
+                ∃ K₀,
+                  1 ≤ K₀ ∧
+                    ∀ (K : ℕ),
+                      K₀ ≤ K →
+                        have ΔS :=
+                          ∑ j ∈ Finset.range K,
+                            CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+                        ↑(2 ^ ΔS * u (N + K)) ^ (-ε) < ↑K * 3 ^ (K - 1) * ↑(u N) / 2 ^ ΔS)
+'CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.supercritical_valley_tail_diff_cap_and_subspace_monotone_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TubeDriftLinearityAndExactShortcutFibreLogCapCore.unconditional_tube_drift_linearity_and_exact_shortcut_fibre_log_cap : (∀
+    (a_base W_strip : ℝ),
+    0 ≤ W_strip →
+      ∀ (K : ℕ) (u : Fin K → Bool),
+        CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3) a_base W_strip K u →
+          ↑(CollatzAnalytic.TwoSwapCutRotation.wordC K (CollatzAnalytic.ValuationShellCore.extendWord K u)) ≤
+            3 ^ W_strip * ↑K * 2 ^ K) ∧
+  (∀ (K jStar : ℕ),
+      jStar < K →
+        ∀ (u₁ u₂ : Fin K → Bool),
+          CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u₁) =
+              CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u₂) →
+            (∀ i < jStar,
+                CollatzAnalytic.ValuationShellCore.extendWord K u₁ i =
+                  CollatzAnalytic.ValuationShellCore.extendWord K u₂ i) →
+              CollatzAnalytic.ValuationShellCore.extendWord K u₁ jStar ≠
+                  CollatzAnalytic.ValuationShellCore.extendWord K u₂ jStar →
+                2 ^ jStar ∣
+                    ↑(CollatzAnalytic.TwoSwapCutRotation.wordC K (CollatzAnalytic.ValuationShellCore.extendWord K u₁)) -
+                      ↑(CollatzAnalytic.TwoSwapCutRotation.wordC K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u₂)) ∧
+                  ¬2 ^ (jStar + 1) ∣
+                      ↑(CollatzAnalytic.TwoSwapCutRotation.wordC K
+                            (CollatzAnalytic.ValuationShellCore.extendWord K u₁)) -
+                        ↑(CollatzAnalytic.TwoSwapCutRotation.wordC K
+                            (CollatzAnalytic.ValuationShellCore.extendWord K u₂))) ∧
+    ∀ (a_base W_strip : ℝ),
+      0 ≤ W_strip →
+        ∀ (K A y : ℕ),
+          have U :=
+            {u ∈
+                Finset.filter
+                  (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3) a_base
+                    W_strip K)
+                  Finset.univ |
+              CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) = A};
+          ↑{u ∈ U |
+                  CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                      (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                    y}.card ≤
+            3 ^ (W_strip - a_base) * ↑K + 1
+'CollatzAnalytic.TubeDriftLinearityAndExactShortcutFibreLogCapCore.unconditional_tube_drift_linearity_and_exact_shortcut_fibre_log_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.openai_family148_dyadic_cell_renyi2_and_short_window_ap_reduction : (∀
+    (K M : ℕ),
+    Function.Injective fun u =>
+      CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.zeroPadLiftVal K M
+        (CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u))
+        (CollatzAnalytic.ValuationShellCore.extendWord K u)) ∧
+  (∀ (K M A : ℕ) (w₁ w₂ : ℕ → Bool),
+      CollatzAnalytic.TwoSwapCutRotation.onesTotal K w₁ = A →
+        CollatzAnalytic.TwoSwapCutRotation.onesTotal K w₂ = A →
+          (↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K w₁) =
+              ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K w₂) ↔
+            CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.zeroPadLiftVal K M A w₁ / 2 ^ K =
+              CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.zeroPadLiftVal K M A w₂ /
+                2 ^ K)) ∧
+    (∀ (K M A : ℕ) (U : Finset (Fin K → Bool)),
+        (∀ u ∈ U,
+            CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) = A) →
+          ∑ x,
+                ↑{u ∈ U |
+                        ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                              (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                          x}.card ^
+                  2 =
+              ∑ q ∈ Finset.range (2 ^ M),
+                ↑{u ∈ U |
+                        CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.zeroPadLiftVal K M A
+                              (CollatzAnalytic.ValuationShellCore.extendWord K u) /
+                            2 ^ K =
+                          q}.card ^
+                  2 ∧
+            ↑U.card ^ 2 / 2 ^ M ≤
+              ∑ x,
+                ↑{u ∈ U |
+                        ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                              (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                          x}.card ^
+                  2) ∧
+      ∀ (a_base W_strip : ℝ),
+        0 ≤ W_strip →
+          ∀ (K M A : ℕ) (x : ZMod (2 ^ M)),
+            have U :=
+              {u ∈
+                  Finset.filter
+                    (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3) a_base
+                      W_strip K)
+                    Finset.univ |
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) = A};
+            ↑{u ∈ U |
+                    ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                      x}.card ≤
+              ((3 ^ A + 3 ^ W_strip * ↑K + 1) / 2 ^ M + 1) * (3 ^ (W_strip - a_base) * ↑K + 1)
+'CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.openai_family148_dyadic_cell_renyi2_and_short_window_ap_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAIExplicitABCTowerAndIrrationalLogRatioBridgeCore.openai_explicit_abc_cutoff_irrational_log_ratio_and_campaign61_synthesis : Irrational
+    (Real.log 2 / Real.log 3) ∧
+  (CollatzAnalytic.OpenAIExplicitABCTowerAndIrrationalLogRatioBridgeCore.OpenAICurvePeriodGeneralApproximation →
+      CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo) ∧
+    (CollatzAnalytic.OpenAIExplicitABCTowerAndIrrationalLogRatioBridgeCore.OpenAIExplicitABCBound →
+        CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis ∧
+          CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAIClassicalABCVariantLt) ∧
+      (∃ C_univ,
+          0 < C_univ ∧
+            ∀ {u : ℕ → ℕ},
+              CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+                ∀ (t D : ℕ),
+                  1 ≤ t →
+                    5 ≤ u t →
+                      2 ≤ D →
+                        u t ≤ 3 ^ D →
+                          1 / (↑(u t) * ↑D) *
+                              ∑ d ∈ Finset.Icc 1 D,
+                                CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (d + 1) (u t) ≤
+                            C_univ) ∧
+        (CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.OpenAITwoThreeIntegerSubspaceHypothesis →
+            ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+              (N : ℕ),
+              (∀ (K : ℕ),
+                  1 ≤ K →
+                    2 ^
+                        ∑ j ∈ Finset.range K,
+                          CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) <
+                      3 ^ K) →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ∃ K₀,
+                      1 ≤ K₀ ∧
+                        ∀ (K : ℕ),
+                          K₀ ≤ K →
+                            have ΔS :=
+                              ∑ j ∈ Finset.range K,
+                                CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+                            ↑(2 ^ ΔS * u (N + K)) ^ (-ε) < ↑K * 3 ^ (K - 1) * ↑(u N) / 2 ^ ΔS) ∧
+          ∀ (a_base W_strip : ℝ),
+            0 ≤ W_strip →
+              ∀ (K M A : ℕ) (x : ZMod (2 ^ M)),
+                have U :=
+                  {u ∈
+                      Finset.filter
+                        (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3)
+                          a_base W_strip K)
+                        Finset.univ |
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                      A};
+                ↑{u ∈ U |
+                        ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                              (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                          x}.card ≤
+                  ((3 ^ A + 3 ^ W_strip * ↑K + 1) / 2 ^ M + 1) * (3 ^ (W_strip - a_base) * ↑K + 1)
+'CollatzAnalytic.OpenAIExplicitABCTowerAndIrrationalLogRatioBridgeCore.openai_explicit_abc_cutoff_irrational_log_ratio_and_campaign61_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.UntruncatedTsumSideRayCesaroAndTopShellTailFoldCore.unconditional_untruncated_tsum_side_ray_cesaro_vanishing : ∀
+  {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {ε : ℝ},
+  0 < ε →
+    ∃ N_ε,
+      1 ≤ N_ε ∧
+        ∀ (N₁ N₂ : ℕ),
+          N_ε ≤ N₁ →
+            N₁ < N₂ →
+              ∃ D₀,
+                2 ≤ D₀ ∧
+                  ∀ (D : ℕ),
+                    D₀ ≤ D →
+                      1 / ↑D *
+                          ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                            ∑ k ∈ Finset.Icc 1 D,
+                              ∑' (a : ℕ),
+                                CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.sideRayFluxTerm
+                                  u hu k t a ≤
+                        ε
+'CollatzAnalytic.UntruncatedTsumSideRayCesaroAndTopShellTailFoldCore.unconditional_untruncated_tsum_side_ray_cesaro_vanishing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.riesz_c2_parallelogram_balance_and_positive_potential_supercritical_trigger : (∀
+    {u : ℕ → ℕ},
+    CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+      ∀ {t : ℕ},
+        1 ≤ t →
+          ∀ {ε : ℝ},
+            0 < ε →
+              ∃ H₀,
+                2 ≤ H₀ ∧
+                  ∀ (H : ℕ),
+                    H₀ ≤ H →
+                      1 / ↑H *
+                          ∑ D ∈ Finset.Icc 1 H,
+                            CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (D + 1) (u t) /
+                              (↑D * ↑(u t)) ≤
+                        ε) ∧
+  (∀ {u : ℕ → ℕ},
+      CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+        ∀ {ε : ℝ},
+          0 < ε →
+            ∃ N_ε,
+              1 ≤ N_ε ∧
+                ∀ (N₁ N₂ : ℕ),
+                  N_ε ≤ N₁ →
+                    N₁ < N₂ →
+                      ∃ H₀,
+                        2 ≤ H₀ ∧
+                          ∀ (H : ℕ),
+                            H₀ ≤ H →
+                              CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineRieszC2Pot
+                                    (u N₂) H -
+                                  CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineRieszC2Pot
+                                    (u N₁) H ≤
+                                ε) ∧
+    (∀ {u : ℕ → ℕ},
+        CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+          ∀ {c₀ : ℝ},
+            0 < c₀ →
+              ∀ {N₀ : ℕ},
+                1 ≤ N₀ →
+                  (∀ (N₁ N₂ H₀ : ℕ),
+                      N₀ ≤ N₁ →
+                        N₁ < N₂ →
+                          ∃ H,
+                            H₀ ≤ H ∧
+                              ∀ s ∈ Finset.Icc N₁ N₂,
+                                c₀ ≤
+                                  CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                    (u s) H) →
+                    ∃ C, 0 < C ∧ ∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) ∧
+      ∀ {u : ℕ → ℕ},
+        CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+          ∀ {C : ℝ},
+            0 < C →
+              (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+                ∀ {ε : ℝ},
+                  0 < ε →
+                    ∃ N_ε,
+                      1 ≤ N_ε ∧
+                        ∀ (N₁ N₂ : ℕ),
+                          N_ε ≤ N₁ →
+                            N₁ < N₂ →
+                              ∃ H₀,
+                                2 ≤ H₀ ∧
+                                  ∀ (H : ℕ),
+                                    H₀ ≤ H →
+                                      |CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineRieszC2Pot
+                                              (u N₂) H -
+                                            CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineRieszC2Pot
+                                              (u N₁) H| ≤
+                                        ε
+'CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.riesz_c2_parallelogram_balance_and_positive_potential_supercritical_trigger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalConeExitTelescopingAndWuPeriodHorizonCore.supercritical_joint_starvation_cone_exit_telescoping_and_wu_horizon : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+    0 < C →
+      (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+        (∀ (N K : ℕ),
+            padicValNat 2 (u N + 1) ≤ K →
+              have ΔS :=
+                ∑ j ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+              0 < Real.log ((↑(u (N + K)) + 1) / (↑(u N) + 1)) - (↑K * Real.log 3 - ↑ΔS * Real.log 2) ∧
+                Real.log ((↑(u (N + K)) + 1) / (↑(u N) + 1)) - (↑K * Real.log 3 - ↑ΔS * Real.log 2) <
+                  CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu N) ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ K₀,
+                1 ≤ K₀ ∧
+                  ∀ (K : ℕ),
+                    K₀ ≤ K →
+                      |Real.log (↑(u K) + 1) / ↑K +
+                              ↑(∑ i ∈ Finset.range K,
+                                      CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu i) *
+                                  Real.log 2 /
+                                ↑K -
+                            Real.log 3| <
+                        ε) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+      0 < C →
+        (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+          ∀ (N K : ℕ),
+            have ΔS := ∑ j ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+            ↑ΔS * Real.log 2 - ↑K * Real.log 3 + Real.log ((↑(u (N + K)) + 1) / (↑(u N) + 1)) ≤
+              CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu N -
+                CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu (N + K)) ∧
+    (∃ C₉,
+        0 < C₉ ∧
+          ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+            {C : ℝ},
+            0 < C →
+              (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+                ∀ {N K : ℕ},
+                  1 ≤ K →
+                    (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                      have ΔS :=
+                        ∑ j ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+                      3 ^ K < 2 ^ ΔS →
+                        1 ≤
+                          C₉ *
+                              (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                                  N -
+                                CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u
+                                  hu (N + K)) *
+                            ↑ΔS ^ 9) ∧
+      (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ C_ε,
+                0 < C_ε ∧
+                  ∀ {u : ℕ → ℕ}
+                    (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+                    {C : ℝ},
+                    0 < C →
+                      (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+                        ∀ {N K : ℕ},
+                          1 ≤ K →
+                            (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                              have ΔS :=
+                                ∑ j ∈ Finset.range K,
+                                  CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+                              3 ^ K < 2 ^ ΔS →
+                                1 ≤
+                                  C_ε *
+                                      (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                          u hu N -
+                                        CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                          u hu (N + K)) *
+                                    ↑ΔS ^ (1 + ε)) ∧
+        (243 + 1 = 244 ∧
+            Nat.Coprime 243 1 ∧
+              244 < CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat (243 * 1 * 244)) ∧
+          2187 + 757 = 2944 ∧
+            Nat.Coprime 2187 757 ∧
+              2944 < CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat (2187 * 757 * 2944)
+'CollatzAnalytic.SupercriticalConeExitTelescopingAndWuPeriodHorizonCore.supercritical_joint_starvation_cone_exit_telescoping_and_wu_horizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.openai_family148_frostman_close_pair_sandwich_and_disjoint_ap_windows : (∀
+    (K M A : ℕ) (U : Finset (Fin K → Bool)),
+    (∀ u ∈ U, CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) = A) →
+      have E_mod :=
+        ∑ x,
+          ↑{u ∈ U |
+                  ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                        (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                    x}.card ^
+            2;
+      E_mod ≤
+          ↑(CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.frostmanClosePairEnergy K M A U) ∧
+        ↑(CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.frostmanClosePairEnergy K M A U) ≤
+          3 * E_mod) ∧
+  (CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.TubeOutputModTwoPowL2Bound ↔
+      CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.TubeFrostmanClosePairQuasiUniformBound) ∧
+    ∀ (a_base W_strip : ℝ),
+      0 ≤ W_strip →
+        ∀ (K M A : ℕ),
+          3 ^ (a_base + W_strip) * (3 ^ (W_strip - a_base) * ↑K + 2) < 2 ^ M →
+            have U :=
+              {u ∈
+                  Finset.filter
+                    (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3) a_base
+                      W_strip K)
+                    Finset.univ |
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) = A};
+            (∀ u ∈ U,
+                ∀ (x : ZMod (2 ^ M)),
+                  ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                      x →
+                    have r :=
+                      CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u) /
+                        2 ^ M;
+                    (CollatzAnalytic.ValuationShellCore.wordLift K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u)).val ∈
+                      CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.apShortWindow a_base
+                        W_strip K M A r x.val) ∧
+              (U.Nonempty →
+                ∀ (x : ZMod (2 ^ M)) (r₁ r₂ : ℕ),
+                  r₁ ≠ r₂ →
+                    Disjoint
+                      (CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.apShortWindow a_base
+                        W_strip K M A r₁ x.val)
+                      (CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.apShortWindow a_base
+                        W_strip K M A r₂ x.val))
+'CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.openai_family148_frostman_close_pair_sandwich_and_disjoint_ap_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.two_block_twisted_carry_convolution_and_young_l1_l2_barrier : (∀
+    (K₁ K₂ : ℕ) (w₁ : Fin K₁ → Bool) (w₂ : Fin K₂ → Bool),
+    have w_full :=
+      CollatzAnalytic.ValuationShellCore.extendWord (K₁ + K₂)
+        (CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.concatWord K₁ K₂ w₁ w₂);
+    have ew₁ := CollatzAnalytic.ValuationShellCore.extendWord K₁ w₁;
+    have ew₂ := CollatzAnalytic.ValuationShellCore.extendWord K₂ w₂;
+    have A₁ := CollatzAnalytic.TwoSwapCutRotation.onesTotal K₁ ew₁;
+    have A₂ := CollatzAnalytic.TwoSwapCutRotation.onesTotal K₂ ew₂;
+    CollatzAnalytic.TwoSwapCutRotation.onesTotal (K₁ + K₂) w_full = A₁ + A₂ ∧
+      CollatzAnalytic.TwoSwapCutRotation.wordC (K₁ + K₂) w_full =
+          3 ^ A₂ * CollatzAnalytic.TwoSwapCutRotation.wordC K₁ ew₁ +
+            2 ^ K₁ * CollatzAnalytic.TwoSwapCutRotation.wordC K₂ ew₂ ∧
+        (CollatzAnalytic.ValuationShellCore.wordLift (K₁ + K₂) w_full).val % 2 ^ K₁ =
+            (CollatzAnalytic.ValuationShellCore.wordLift K₁ ew₁).val ∧
+          ↑((CollatzAnalytic.ValuationShellCore.wordLift (K₁ + K₂) w_full).val / 2 ^ K₁) =
+              ↑(CollatzAnalytic.OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.zeroPadLiftVal K₁ K₂ A₁ ew₁ /
+                    2 ^ K₁) +
+                CollatzAnalytic.BilinearCarryConvolutionEnergy.inv3ZMod K₂ ^ A₁ *
+                  CollatzAnalytic.ValuationShellCore.wordLift K₂ ew₂ ∧
+            2 ^ K₂ * CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut (K₁ + K₂) w_full =
+              3 ^ (A₁ + A₂) * ((CollatzAnalytic.ValuationShellCore.wordLift (K₁ + K₂) w_full).val / 2 ^ K₁) +
+                  3 ^ A₂ * CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K₁ ew₁ +
+                CollatzAnalytic.TwoSwapCutRotation.wordC K₂ ew₂) ∧
+  (∀ {N : ℕ} [inst : NeZero N] (f g : ZMod N → ℝ),
+      (∀ (y : ZMod N), 0 ≤ f y) →
+        ∑ x, CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.addGroupConv f g x ^ 2 ≤
+          (∑ y, f y) ^ 2 * ∑ z, g z ^ 2) ∧
+    686 < 432 + 432 ^ 2 / 2 ^ 9 ∧ 26 * (432 + 432 ^ 2 / 2 ^ 9) < 24 ^ 2 * 36
+'CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.two_block_twisted_carry_convolution_and_young_l1_l2_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.openai_exact_comparator_cutoff_ereal_exponent_and_gm_period_synthesis : (∀
+    (δ : ℝ),
+    (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiCut δ).Finite ∧
+      (1, 1, 2) ∈ CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiCut δ ∧
+        0 < CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiOptimum δ ∧
+          IsGreatest
+            (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiRatio δ ''
+              CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiCut δ)
+            (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiOptimum δ)) ∧
+  (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.OAIExactStrictCutoff →
+      (∀ (δ : ℝ),
+          0 < δ →
+            IsLeast (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiMultipliers δ)
+              (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiOptimum δ)) ∧
+        CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis) ∧
+    (2 ≤
+          CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiERealIrrationalityExponent
+            (Real.log 2 / Real.log 3) ∧
+        (CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.oaiERealIrrationalityExponent
+              (Real.log 2 / Real.log 3) =
+            2 ↔
+          CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo)) ∧
+      ∫ (s : ℝ) in 0..1, (1 + s)⁻¹ = Real.log 2 ∧ ∫ (s : ℝ) in 0..1, 2 * (1 + 2 * s)⁻¹ = Real.log 3
+'CollatzAnalytic.OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.openai_exact_comparator_cutoff_ereal_exponent_and_gm_period_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.riesz_c2_integrating_factor_damping_subsequence_trigger_and_de0148 : ∀
+  {u : ℕ → ℕ},
+  CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+    (∀ (s : ℕ),
+        1 ≤ s →
+          CollatzAnalytic.RieszC2ZeroDensityOptionalStoppingBase.HasNaturalDensityZero
+              (CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u s)) →
+            ∀ {ε : ℝ},
+              0 < ε →
+                ∃ H₀,
+                  2 ≤ H₀ ∧
+                    ∀ (H : ℕ),
+                      H₀ ≤ H →
+                        CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot (u s)
+                            H ≤
+                          ε) ∧
+      (∀ {ε : ℝ},
+          0 < ε →
+            ∃ N_ε,
+              1 ≤ N_ε ∧
+                ∀ (N₁ N₂ : ℕ),
+                  N_ε ≤ N₁ →
+                    N₁ < N₂ →
+                      ∃ H₀,
+                        2 ≤ H₀ ∧
+                          ∀ (H : ℕ),
+                            H₀ ≤ H →
+                              CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                  (u N₂) H ≤
+                                (CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.rieszSpineCu +
+                                        8 / 5 +
+                                      1) *
+                                    CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.spineDampingProd
+                                      u N₁ N₂ +
+                                  ε) ∧
+        (∀ (N₁ N₂ : ℕ),
+            1 ≤ N₁ →
+              N₁ < N₂ →
+                ∀ {ε : ℝ},
+                  0 < ε →
+                    ∃ H₀,
+                      2 ≤ H₀ ∧
+                        ∀ (H : ℕ),
+                          H₀ ≤ H →
+                            CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.spineDampingProd u
+                                    N₁ N₂ *
+                                  CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                    (u N₁) H -
+                                ε ≤
+                              CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                (u N₂) H) ∧
+          ∀ {c₀ : ℝ},
+            0 < c₀ →
+              (∀ (N₀ : ℕ),
+                  ∃ t,
+                    N₀ ≤ t ∧
+                      ∀ (H₀ : ℕ),
+                        ∃ H,
+                          H₀ ≤ H ∧
+                            c₀ ≤
+                              CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                (u t) H) →
+                ∃ C, 0 < C ∧ ∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C
+'CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.riesz_c2_integrating_factor_damping_subsequence_trigger_and_de0148' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonical_off_spine_low_ray_linear_harmonic_starvation_and_trigger : ∀
+  {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u),
+  (∀ (t : ℕ),
+      1 ≤ t →
+        1 ≤ CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineExp u hu t ∧
+          CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineExp u hu t ≤ 6 ∧
+            CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu t
+                (CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineExp u hu t) ∧
+              CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineChild u hu t <
+                22 * u t) ∧
+    (∀ {ε : ℝ},
+        0 < ε →
+          ∃ N_ε,
+            1 ≤ N_ε ∧
+              ∀ (N₁ N₂ : ℕ),
+                N_ε ≤ N₁ →
+                  N₁ < N₂ →
+                    ∃ D₀,
+                      2 ≤ D₀ ∧
+                        ∀ (D : ℕ),
+                          D₀ ≤ D →
+                            ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                                CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.unnormTowerCesaroMean
+                                    (CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineChild
+                                      u hu t)
+                                    D /
+                                  ↑(u t) ≤
+                              64 / 3 * ε) ∧
+      (∀ {c₀ θ₀ : ℝ},
+          0 < c₀ →
+            0 < θ₀ →
+              ∀ {N₀ : ℕ},
+                1 ≤ N₀ →
+                  (∀ (N₁ N₂ D₀ : ℕ),
+                      N₀ ≤ N₁ →
+                        N₁ < N₂ →
+                          ∃ D,
+                            D₀ ≤ D ∧
+                              θ₀ * ∑ t ∈ Finset.Icc (N₁ + 1) N₂, 1 / ↑(u t) ≤
+                                ∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                                  if
+                                      c₀ ≤
+                                        CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.unnormTowerCesaroMean
+                                          (CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineChild
+                                            u hu t)
+                                          D then
+                                    1 / ↑(u t)
+                                  else 0) →
+                    ∃ C, 0 < C ∧ ∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) ∧
+        ∀ {c₀ ε : ℝ},
+          0 < c₀ →
+            0 < ε →
+              ∃ N_ε,
+                1 ≤ N_ε ∧
+                  ∀ (N₁ N₂ : ℕ),
+                    N_ε ≤ N₁ →
+                      N₁ < N₂ →
+                        ∃ D₀,
+                          2 ≤ D₀ ∧
+                            ∀ (D : ℕ),
+                              D₀ ≤ D →
+                                (∑ t ∈ Finset.Icc (N₁ + 1) N₂,
+                                    if
+                                        c₀ ≤
+                                          CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.unnormTowerCesaroMean
+                                            (CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonicalOffSpineChild
+                                              u hu t)
+                                            D then
+                                      1 / ↑(u t)
+                                    else 0) ≤
+                                  ε
+'CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.canonical_off_spine_low_ray_linear_harmonic_starvation_and_trigger' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.supercritical_cone_series_sandwich_exit_summability_and_parity_free_abc : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+    0 < C →
+      (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+        ∀ (N : ℕ),
+          (Summable fun k =>
+              2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N (k + 1) /
+                3 ^ (k + 1)) ∧
+            3 / 4 * (↑(u N) + 1) *
+                  CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u N ≤
+                ∑' (k : ℕ),
+                  2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N (k + 1) /
+                    3 ^ (k + 1) ∧
+              ∑' (k : ℕ),
+                    2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N (k + 1) /
+                      3 ^ (k + 1) ≤
+                  Real.exp
+                        (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu N) *
+                      (↑(u N) + 1) *
+                    CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u N ∧
+                ∀ (S : Finset ℕ),
+                  (∀ k ∈ S,
+                      3 ^ (k + 1) ≤
+                        2 ^
+                          CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N (k + 1)) →
+                    ↑S.card ≤
+                      Real.exp
+                            (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                              N) *
+                          (↑(u N) + 1) *
+                        CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u N) ∧
+  (∃ C₉,
+      0 < C₉ ∧
+        ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+          {C : ℝ},
+          0 < C →
+            (∀ (N : ℕ), ∑ t ∈ Finset.Icc 1 N, 1 / ↑(u t) ≤ C) →
+              ∀ (m : ℕ) (M K : Fin (m + 1) → ℕ),
+                (∀ (i : Fin m), M i.castSucc + K i.castSucc ≤ M i.succ) →
+                  (∀ (i : Fin m),
+                      1 ≤ K i.castSucc ∧
+                        (∀ (R : ℕ), M i.castSucc < R → u (M i.castSucc) + 2 ≤ u R) ∧
+                          3 ^ K i.castSucc <
+                            2 ^
+                              CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu
+                                (M i.castSucc) (K i.castSucc)) →
+                    ∑ i,
+                        ↑(CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu
+                              (M i.castSucc) (K i.castSucc)) ^
+                          (-9) ≤
+                      C₉ *
+                        CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                          (M 0)) ∧
+    (∃ C₉,
+        0 < C₉ ∧
+          ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+            (N : ℕ),
+            (∀ (K : ℕ),
+                1 ≤ K →
+                  2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K < 3 ^ K) →
+              ∀ (K : ℕ),
+                1 ≤ K → u N + 2 ≤ u (N + K) ∧ Real.exp (1 / (512 * C₉ * ↑K ^ 9)) ≤ (↑(u (N + K)) + 1) / (↑(u N) + 1)) ∧
+      (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+        ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+          {N K : ℕ},
+          1 ≤ N →
+            1 ≤ K →
+              ∀ {ε : ℝ},
+                0 < ε →
+                  ∃ K_ε,
+                    0 < K_ε ∧
+                      3 ^ K ≤
+                        K_ε * (6 * ↑(u N)) ^ (1 + ε) *
+                          ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat
+                                (u (N + K) *
+                                  CollatzAnalytic.SupercriticalEternalConeDifferenceCapAndSubspaceCore.syrRawDrift u hu
+                                    N K)) ^
+                            (1 + ε))
+'CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.supercritical_cone_series_sandwich_exit_summability_and_parity_free_abc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.two_block_twisted_plancherel_valuation_shells_and_de0149_duality : (∀
+    {N : ℕ} [inst : NeZero N],
+    1 ≤ N →
+      ∀ (f g : ZMod N → ℝ),
+        ∑ x, CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.addGroupConv f g x ^ 2 =
+          1 / ↑N * (∑ x, f x) ^ 2 * (∑ x, g x) ^ 2 +
+            1 / ↑N *
+              ∑ ξ ∈ Finset.univ.erase 0, ‖CollatzAnalytic.zmodFT N f ξ‖ ^ 2 * ‖CollatzAnalytic.zmodFT N g ξ‖ ^ 2) ∧
+  ∀ {M : ℕ},
+    1 ≤ M →
+      ∀ (γ : (ZMod (2 ^ M))ˣ) (f g : ZMod (2 ^ M) → ℝ),
+        (∀ (z : ZMod (2 ^ M)), z.val % 2 = 0 → g z = 0) →
+          ∑ x,
+                CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.addGroupConv f
+                    (CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.unitTwistPush γ g) x ^
+                  2 =
+              1 / ↑(2 ^ M) * (∑ x, f x) ^ 2 * (∑ x, g x) ^ 2 +
+                1 / ↑(2 ^ M) *
+                  ∑ v ∈ Finset.range M,
+                    ∑ ξ ∈ CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.twoAdicFreqShell M v,
+                      ‖CollatzAnalytic.zmodFT (2 ^ M) f ξ‖ ^ 2 * ‖CollatzAnalytic.zmodFT (2 ^ M) g (↑γ * ξ)‖ ^ 2 ∧
+            ∃ ξ_pin ∈ Finset.univ.erase 0,
+              ‖CollatzAnalytic.zmodFT (2 ^ M)
+                      (CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.unitTwistPush γ g) ξ_pin‖ ^
+                  2 =
+                (∑ z, g z) ^ 2
+'CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.two_block_twisted_plancherel_valuation_shells_and_de0149_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.openai_family148_wavelet_martingales_and_subhalf_ap_disjointness : (∀
+    (K M A : ℕ) (U : Finset (Fin K → Bool)),
+    U.card ^ 2 =
+      CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.frostmanClosePairEnergy K M A U +
+        ∑ ℓ ∈ Finset.range M,
+          CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.dyadicBandPairEnergy K M A U ℓ) ∧
+  (∀ (K M A : ℕ) (U : Finset (Fin K → Bool)),
+      (∀ u ∈ U,
+          CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) = A) →
+        have E_mod :=
+          ∑ x,
+            ↑{u ∈ U |
+                    ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                      x}.card ^
+              2;
+        E_mod =
+            ↑U.card ^ 2 / 2 ^ M +
+              ∑ m ∈ Finset.range M,
+                CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.haarWaveletImbalance K M A U
+                    m /
+                  2 ^ (M - m) ∧
+          E_mod =
+            ↑U.card ^ 2 / 2 ^ M +
+              ∑ m ∈ Finset.range M,
+                CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.bohrWaveletImbalance K U m /
+                  2 ^ (M - m)) ∧
+    (CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.TubeLinearHaarWaveletImbalanceBound ∨
+          CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.TubeLinearBohrWaveletImbalanceBound →
+        CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.TubeOutputModTwoPowL2Bound ∧
+          CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.TubeFrostmanClosePairQuasiUniformBound) ∧
+      ∀ (a_base W_strip : ℝ),
+        -1 ≤ a_base →
+          a_base ≤ 0 →
+            0 ≤ W_strip →
+              65 * W_strip + 64 * |65 * (Real.log 2 / Real.log 3) - 41| < 114 →
+                ∀ (K A : ℕ),
+                  24 ≤ K →
+                    have M := 58 * K / 100;
+                    have U :=
+                      {u ∈
+                          Finset.filter
+                            (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3)
+                              a_base W_strip K)
+                            Finset.univ |
+                        CollatzAnalytic.TwoSwapCutRotation.onesTotal K
+                            (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                          A};
+                    U.Nonempty →
+                      ∀ (x : ZMod (2 ^ M)) (r₁ r₂ : ℕ),
+                        r₁ ≠ r₂ →
+                          Disjoint
+                            (CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.apShortWindow
+                              a_base W_strip K M A r₁ x.val)
+                            (CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.apShortWindow
+                              a_base W_strip K M A r₂ x.val)
+'CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.openai_family148_wavelet_martingales_and_subhalf_ap_disjointness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.openai_curve_period_simultaneous_and_self_similar_system_synthesis : (∀
+    (ξ : ℝ) (d : ℕ), 1 ≤ d → CollatzAnalytic.OpenAICurvePeriodSimultaneousBase.oaiSimultaneousApproxUpper ξ d) ∧
+  (∀ {ξ : ℝ},
+      0 ≤ ξ →
+        ξ ≤ 1 →
+          (CollatzAnalytic.OpenAICurvePeriodSimultaneousBase.oaiSimultaneousApproxLower ξ 1 ↔
+            CollatzAnalytic.OpenAICurvePeriodSimultaneousBase.oaiPolynomialApproxLower ξ 1)) ∧
+    (CollatzAnalytic.OpenAICurvePeriodSimultaneousBase.oaiSimultaneousApproxLower (Real.log 2 / Real.log 3) 1 ↔
+        CollatzAnalytic.ConstantBandSliceExtinctionCore.TwoThreeLogIrrationalityExponentTwo) ∧
+      (∀ (ι : Type u_1) [inst : Fintype ι] [Nonempty ι]
+          (S : CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem ι) (n : ℕ),
+          0 < S.lyapunov ∧
+            0 ≤ S.walkEntropy n ∧
+              S.walkEntropy n ≤
+                  ↑n *
+                    CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                      S.weight ∧
+                0 ≤ S.entropyRate ∧
+                  S.entropyRate ≤
+                    CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                      S.weight) ∧
+        ∀ {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1),
+          (CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.binaryCarrySystem r hr0 hr1).lyapunov =
+            -Real.log r / Real.log 2
+'CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.openai_curve_period_simultaneous_and_self_similar_system_synthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OffSpineRieszC2ExtinctionAndDE0150KakutaniCore.unconditional_off_spine_riesz_c2_extinction_and_de0150_kakutani_inheritance : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {ε : ℝ},
+    0 < ε →
+      ∃ N_ε,
+        1 ≤ N_ε ∧
+          ∀ (t a : ℕ),
+            N_ε ≤ t →
+              CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu t a →
+                ∃ H₀,
+                  2 ≤ H₀ ∧
+                    ∀ (H : ℕ),
+                      H₀ ≤ H →
+                        CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullCesaroPot
+                              (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild
+                                (u t) a)
+                              H ≤
+                            ε ∧
+                          CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                              (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild
+                                (u t) a)
+                              H ≤
+                            ε) ∧
+  (∀ (r a k : ℕ),
+      1 ≤ k →
+        CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.isValidSyrPreimageExp r a →
+          3 / 2 ^ a *
+              CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec k
+                (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild r a) ≤
+            CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (k + 1) r) ∧
+    (∀ (r a D : ℕ),
+        1 ≤ D →
+          CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.isValidSyrPreimageExp r a →
+            CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.unnormTowerCesaroMean
+                (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild r a) D ≤
+              2 ^ a * (↑D + 1) / (3 * ↑D) *
+                CollatzAnalytic.CanonicalOffSpineLowRayLinearHarmonicStarvationCore.unnormTowerCesaroMean r (D + 1)) ∧
+      ∀ {u : ℕ → ℕ},
+        CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+          ∀ (s n : ℕ),
+            CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u 0) n →
+              CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u s) n ∧
+                ¬CollatzAnalytic.TaoFloorEquivalenceAndArchimedeanRemainderCore.CollatzMinBound (u 0) n
+'CollatzAnalytic.OffSpineRieszC2ExtinctionAndDE0150KakutaniCore.unconditional_off_spine_riesz_c2_extinction_and_de0150_kakutani_inheritance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ForwardSpineTowerAmplificationAndDiagonalFloorCore.forward_spine_tower_amplification_and_diagonal_supercritical_floor : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) (N K : ℕ),
+    1 ≤ N →
+      7 * (3 ^ K / 2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K) ≤
+        CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (K + 1) (u (N + K))) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+      (N M : ℕ),
+      1 ≤ N →
+        7 * ↑M ≤
+          ∑ K ∈ Finset.range M,
+            2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K / 3 ^ K *
+              CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (K + 1) (u (N + K))) ∧
+    ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+      0 < C →
+        (∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) →
+          ∀ (N K : ℕ),
+            1 ≤ N →
+              7 /
+                    ((↑(u N) + 1) *
+                      Real.exp
+                        (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu N)) ≤
+                  CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (K + 1) (u (N + K)) /
+                    ↑(u (N + K)) ∧
+                ∀ (D : ℕ),
+                  K + 1 ≤ D →
+                    7 /
+                        (↑D * (↑(u N) + 1) *
+                          Real.exp
+                            (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                              N)) ≤
+                      CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullCesaroPot
+                        (u (N + K)) D
+'CollatzAnalytic.ForwardSpineTowerAmplificationAndDiagonalFloorCore.forward_spine_tower_amplification_and_diagonal_supercritical_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalLinearRankGrowthAndTandemClimbABCCore.supercritical_sublevel_linear_rank_growth_and_tandem_climb_abc_repulsion : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {C : ℝ},
+    0 < C →
+      (∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) →
+        ((∀ (N : ℕ), 0 < CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u N) ∧
+            Filter.Tendsto (CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u)
+              Filter.atTop (nhds 0)) ∧
+          (∀ (N : ℕ) (B : ℝ),
+              0 < B →
+                ∀ (S : Finset ℕ),
+                  (∀ k ∈ S, ↑(u (N + k + 1)) ≤ B) →
+                    ↑S.card ≤
+                      B * CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u N) ∧
+            (∀ (N : ℕ) (S : Finset ℕ),
+                S.Nonempty →
+                  ∃ k ∈ S,
+                    ↑S.card /
+                        CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u N ≤
+                      ↑(u (N + k + 1))) ∧
+              (∀ (M_slope : ℝ),
+                  ∃ N₀,
+                    ∀ (N : ℕ), N₀ ≤ N → ∀ (S : Finset ℕ), S.Nonempty → ∃ k ∈ S, M_slope * ↑S.card ≤ ↑(u (N + k + 1))) ∧
+                ∀ (N : ℕ) (η : ℝ),
+                  0 < η →
+                    ∀ (S : Finset ℕ),
+                      (∀ k ∈ S,
+                          η ≤
+                            2 ^
+                                CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N
+                                  (k + 1) /
+                              3 ^ (k + 1)) →
+                        ↑S.card ≤
+                          1 / η *
+                                Real.exp
+                                  (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                    u hu N) *
+                              (↑(u N) + 1) *
+                            CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u
+                              N) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+      (N K₁ K₂ m₀ m₁ : ℕ),
+      u N + 1 = 2 ^ (K₁ + 1) * m₀ →
+        (∀ j < K₁, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) = 1) →
+          2 ≤ CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + K₁) →
+            u (N + K₁ + 1) + 1 = 2 ^ (K₂ + 1) * m₁ →
+              have a := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + K₁);
+              u (N + K₁) + 1 = 2 * 3 ^ K₁ * m₀ ∧
+                3 ^ (K₁ + 1) * m₀ + (2 ^ (a - 1) - 1) = 2 ^ (a + K₂) * m₁ ∧
+                  1 ≤ m₀ ∧ m₀ % 2 = 1 ∧ 1 ≤ m₁ ∧ 1 ≤ 2 ^ (a - 1) - 1 ∧ (2 ^ (a - 1) - 1) % 2 = 1) ∧
+    (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+      ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        (N K₁ K₂ m₀ m₁ : ℕ),
+        u N + 1 = 2 ^ (K₁ + 1) * m₀ →
+          (∀ j < K₁, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) = 1) →
+            2 ≤ CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + K₁) →
+              u (N + K₁ + 1) + 1 = 2 ^ (K₂ + 1) * m₁ →
+                ∀ {ε : ℝ},
+                  0 < ε →
+                    ∃ K_ε,
+                      0 < K_ε ∧
+                        have a := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + K₁);
+                        2 ^ (a + K₂) ≤
+                          K_ε *
+                              (6 * ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat m₀) *
+                                  ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat
+                                      (2 ^ (a - 1) - 1))) ^
+                                (1 + ε) *
+                            ↑m₁ ^ ε)
+'CollatzAnalytic.SupercriticalLinearRankGrowthAndTandemClimbABCCore.supercritical_sublevel_linear_rank_growth_and_tandem_climb_abc_repulsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ShellBohrWaveletPlancherelDualityAndBijectiveAPCore.shell_bohr_wavelet_plancherel_duality_de0151_hybrid_and_bijective_ap_fibres : (∀
+    (M m K : ℕ) (U : Finset (Fin K → Bool)),
+    1 ≤ M →
+      m < M →
+        1 / 2 ^ M *
+            CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellPlancherelEnergy M
+              (fun x =>
+                CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.bohrCellCount K U M x.val)
+              (M - 1 - m) =
+          CollatzAnalytic.OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.bohrWaveletImbalance K U m /
+            2 ^ (M - m)) ∧
+  (∀ (M : ℕ),
+      1 ≤ M →
+        ∀ (γ : (ZMod (2 ^ M))ˣ),
+          ∀ v < M,
+            (∀ ξ ∈ CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.twoAdicFreqShell M v,
+                ↑γ * ξ ∈ CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.twoAdicFreqShell M v) ∧
+              ∀ (g : ZMod (2 ^ M) → ℝ),
+                CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellPlancherelEnergy M
+                      (CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.unitTwistPush γ g) v =
+                    CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellPlancherelEnergy M g v ∧
+                  CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellFourierL4 M
+                      (CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.unitTwistPush γ g) v =
+                    CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellFourierL4 M g v) ∧
+    (∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (γ : (ZMod (2 ^ M))ˣ) (f g : ZMod (2 ^ M) → ℝ),
+            have acEnergy :=
+              ∑ x,
+                  CollatzAnalytic.TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.addGroupConv f
+                      (CollatzAnalytic.TwoBlockTwistedPlancherelShellsAndDE0149Core.unitTwistPush γ g) x ^
+                    2 -
+                1 / 2 ^ M * (∑ x, f x) ^ 2 * (∑ x, g x) ^ 2;
+            acEnergy ≤
+              1 / 2 ^ M *
+                ∑ v ∈ Finset.range M,
+                  √(CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellFourierL4 M f v) *
+                    √(CollatzAnalytic.ShellBohrWaveletPlancherelDualityBase.shellFourierL4 M g v)) ∧
+      ∀ (a_base W_strip : ℝ),
+        -1 ≤ a_base →
+          a_base ≤ 0 →
+            0 ≤ W_strip →
+              65 * W_strip + 64 * |65 * (Real.log 2 / Real.log 3) - 41| < 114 →
+                ∀ (K A : ℕ),
+                  24 ≤ K →
+                    have M := 58 * K / 100;
+                    have R_max := (3 ^ A + 9 * K + 1) / 2 ^ M;
+                    have U :=
+                      {u ∈
+                          Finset.filter
+                            (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3)
+                              a_base W_strip K)
+                            Finset.univ |
+                        CollatzAnalytic.TwoSwapCutRotation.onesTotal K
+                            (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                          A};
+                    ∀ (x : ZMod (2 ^ M)),
+                      have F_mod :=
+                        {u ∈ U |
+                          ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                                (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                            x};
+                      have liftF :=
+                        Finset.image
+                          (fun u =>
+                            (CollatzAnalytic.ValuationShellCore.wordLift K
+                                (CollatzAnalytic.ValuationShellCore.extendWord K u)).val)
+                          F_mod;
+                      (U.Nonempty →
+                          F_mod.card =
+                            ∑ r ∈ Finset.range (R_max + 1),
+                              (liftF ∩
+                                  CollatzAnalytic.OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.apShortWindow
+                                    a_base W_strip K M A r x.val).card) ∧
+                        ↑F_mod.card ≤
+                          (27 * ↑K + 1) *
+                            ↑{r ∈ Finset.range (R_max + 1) |
+                                  {u ∈ U |
+                                      CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                                          (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                                        r * 2 ^ M + x.val}.Nonempty}.card
+'CollatzAnalytic.ShellBohrWaveletPlancherelDualityAndBijectiveAPCore.shell_bohr_wavelet_plancherel_duality_de0151_hybrid_and_bijective_ap_fibres' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.openai_self_similar_fekete_subadditivity_blocks_and_syracuse_no_overlaps : (∀
+    {ι : Type u_1} [inst : Fintype ι]
+    (S : CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem ι) (m n : ℕ),
+    S.walkEntropy (m + n) ≤ S.walkEntropy m + S.walkEntropy n ∧
+      Filter.Tendsto (fun k => S.walkEntropy k / ↑k) Filter.atTop (nhds S.entropyRate)) ∧
+  (∀ {ι : Type u_2} [inst : Fintype ι]
+      (S : CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem ι) (b : ℕ)
+      (hb : 1 ≤ b),
+      (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.oaiBlocks S b hb).lyapunov = ↑b * S.lyapunov ∧
+        (∀ (n : ℕ),
+            (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.oaiBlocks S b hb).walkEntropy n =
+              S.walkEntropy (n * b)) ∧
+          (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.oaiBlocks S b hb).entropyRate =
+            ↑b * S.entropyRate) ∧
+    (∀ {ι : Type u_3} [inst : Fintype ι]
+        (S : CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem ι),
+        (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.OAINoExactOverlaps S ↔
+            CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.OAISameLengthNoExactOverlaps S) ∧
+          (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.OAISameLengthNoExactOverlaps S →
+            (∀ (n : ℕ),
+                S.walkEntropy n =
+                  ↑n *
+                    CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                      S.weight) ∧
+              ∀ [Nonempty ι],
+                S.entropyRate =
+                  CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                    S.weight)) ∧
+      (∀ (p : ℝ) (hp0 : 0 < p) (hp1 : p < 1),
+          CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.OAINoExactOverlaps
+              (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.collatzRunBlockIFS p hp0
+                hp1) ∧
+            (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.collatzRunBlockIFS p hp0
+                  hp1).entropyRate =
+              CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.collatzRunBlockIFS p hp0
+                    hp1).weight) ∧
+        ∀ (A_max : ℕ) (hA : 2 ≤ A_max) (w : Fin (A_max - 1) → ℝ) (hw_pos : ∀ (i : Fin (A_max - 1)), 0 < w i)
+          (hw_sum : ∑ i, w i = 1),
+          CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.OAINoExactOverlaps
+              (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.syracuseCutoffIFS A_max hA
+                w hw_pos hw_sum) ∧
+            (CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.syracuseCutoffIFS A_max hA w
+                  hw_pos hw_sum).entropyRate =
+              CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                w
+'CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.openai_self_similar_fekete_subadditivity_blocks_and_syracuse_no_overlaps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.openai_two_three_flint_hills_summability_and_sharp_higher_abc_bridge : (∀
+    (x : ℝ),
+    2 * CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.distNearestInt x ≤ |Real.sin (Real.pi * x)|) ∧
+  ((Summable fun q =>
+        1 /
+          (↑q ^ 11 *
+            CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.distNearestInt
+              (↑q * (Real.log 2 / Real.log 3)))) ∧
+      Summable fun q => 1 / (↑q ^ 20 * Real.sin (Real.pi * ↑q * (Real.log 2 / Real.log 3)) ^ 2)) ∧
+    (CollatzAnalytic.OpenAICurvePeriodSimultaneousBase.oaiSimultaneousApproxLower (Real.log 2 / Real.log 3) 1 →
+        ∀ (η : ℝ),
+          0 < η → Summable fun q => 1 / (↑q ^ (3 + η) * Real.sin (Real.pi * ↑q * (Real.log 2 / Real.log 3)) ^ 2)) ∧
+      ((CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.OAISharpHigherABC 2 ↔
+            CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis) ∧
+          (CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.OAISharpHigherABC 2 ↔
+            CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAIClassicalABCVariantLt)) ∧
+        CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.collatzDegenerateSubsumPoly ≠ 0 ∧
+          CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.collatzDegenerateSubsumPoly.IsHomogeneous 3
+'CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.openai_two_three_flint_hills_summability_and_sharp_higher_abc_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OrbitTailCatchmentExtinctionAndPureNatContrapositiveCore.unconditional_orbit_tail_catchment_extinction_and_pure_nat_riesz_contrapositive : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+    {d N s n : ℕ},
+    1 ≤ N →
+      s = N + d →
+        1 ≤ n →
+          CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u s) n →
+            ¬CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u N) n →
+              ∃ t ∈ Finset.Icc (N + 1) s,
+                (∃ j, n = 2 ^ j * u t) ∨
+                  (∃ a j,
+                      1 ≤ a ∧
+                        2 ^ a * u t % 3 = 1 ∧
+                          CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild (u t) a %
+                                3 =
+                              0 ∧
+                            3 *
+                                    CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild
+                                      (u t) a +
+                                  1 =
+                                2 ^ a * u t ∧
+                              n =
+                                2 ^ j *
+                                  CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild
+                                    (u t) a) ∨
+                    ∃ a,
+                      CollatzAnalytic.SpineSideBranchRayConservationAndParallelogramTelescopingCore.isValidSideRay u hu
+                          t a ∧
+                        CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed
+                          (CollatzAnalytic.BackwardTreeGenerationDisjointnessAndPathExcessBase.syrPreimageChild (u t) a)
+                          n) ∧
+  (∀ {u : ℕ → ℕ},
+      CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+        ∀ {δ : ℝ},
+          0 < δ →
+            ∃ N_δ X₀,
+              1 ≤ N_δ ∧
+                1 ≤ X₀ ∧
+                  ∀ (X : ℕ),
+                    X₀ ≤ X →
+                      ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount
+                              (fun n =>
+                                CollatzAnalytic.OrbitTailCatchmentExtinctionAndPureNatContrapositiveCore.ReachesOrbit u
+                                    n ∧
+                                  ¬CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u N_δ) n)
+                              X) ≤
+                          δ * ↑X ∧
+                        CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.logHarmonicSum
+                            (fun n =>
+                              CollatzAnalytic.OrbitTailCatchmentExtinctionAndPureNatContrapositiveCore.ReachesOrbit u
+                                  n ∧
+                                ¬CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u N_δ) n)
+                            X ≤
+                          δ * Real.log ↑X) ∧
+    (∀ {w : ℕ},
+        5 ≤ w →
+          w % 2 = 1 →
+            w % 3 ≠ 0 →
+              (∀ (j : ℕ), 1 ≤ j → CollatzAnalytic.CycleWordFoundations.iterShortcut j w ≠ w) →
+                ∀ {ε : ℝ},
+                  0 < ε →
+                    (∀ (H₀ : ℕ),
+                        2 ≤ H₀ →
+                          ∃ H,
+                            H₀ ≤ H ∧
+                              (ε <
+                                  CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullCesaroPot
+                                    w H ∨
+                                ε <
+                                  CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                    w H)) →
+                      ∃ δ,
+                        0 < δ ∧
+                          ∀ (X₀ : ℕ),
+                            ∃ X,
+                              X₀ ≤ X ∧
+                                δ * ↑X <
+                                  ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount
+                                      (CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed w) X)) ∧
+      (CollatzAnalytic.RidoutBridge1ClosureAndPairedDensityCore.AlmostAllBoundedOrbits →
+        ∀ {u : ℕ → ℕ},
+          CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+            ∀ {s : ℕ},
+              1 ≤ s →
+                ∀ {ε : ℝ},
+                  0 < ε →
+                    ∃ H₀,
+                      2 ≤ H₀ ∧
+                        ∀ (H : ℕ),
+                          H₀ ≤ H →
+                            CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullCesaroPot
+                                  (u s) H ≤
+                                ε ∧
+                              CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                  (u s) H ≤
+                                ε)
+'CollatzAnalytic.OrbitTailCatchmentExtinctionAndPureNatContrapositiveCore.unconditional_orbit_tail_catchment_extinction_and_pure_nat_riesz_contrapositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.supercritical_damping_riesz_propagation_and_de0152_superlinear_rank_growth : (∀
+    {u : ℕ → ℕ},
+    CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+      ∀ {C : ℝ},
+        0 < C →
+          (∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) →
+            (∀ (N₁ N₂ : ℕ),
+                1 ≤ N₁ →
+                  Real.exp
+                        (-(2 / 3 *
+                            CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u
+                              (N₁ - 1))) ≤
+                      CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.spineDampingProd u N₁
+                        N₂ ∧
+                    Real.exp (-(2 / 3 * C)) ≤
+                      CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.spineDampingProd u N₁
+                        N₂) ∧
+              ∀ {η : ℝ},
+                0 < η →
+                  ∃ N₀,
+                    1 ≤ N₀ ∧
+                      ∀ (N₁ N₂ : ℕ),
+                        N₀ ≤ N₁ →
+                          N₁ ≤ N₂ →
+                            1 - η ≤
+                              CollatzAnalytic.RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.spineDampingProd
+                                u N₁ N₂) ∧
+  (∀ {u : ℕ → ℕ},
+      CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+        ∀ {C : ℝ},
+          0 < C →
+            (∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) →
+              ∀ {N₁ : ℕ},
+                1 ≤ N₁ →
+                  ∀ {η : ℝ},
+                    0 < η →
+                      (∀ (H₀ : ℕ),
+                          2 ≤ H₀ →
+                            ∃ H,
+                              H₀ ≤ H ∧
+                                η ≤
+                                  CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                    (u N₁) H) →
+                        (∀ (N₂ : ℕ),
+                            N₁ ≤ N₂ →
+                              ∀ (H₀ : ℕ),
+                                2 ≤ H₀ →
+                                  ∃ H,
+                                    H₀ ≤ H ∧
+                                      1 / 2 * Real.exp (-(2 / 3 * C)) * η / 2 <
+                                        CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                          (u N₂) H) ∧
+                          (∃ δ_star,
+                              0 < δ_star ∧
+                                ∀ (N₂ : ℕ),
+                                  N₁ ≤ N₂ →
+                                    ∀ (X₀ : ℕ),
+                                      ∃ X,
+                                        X₀ ≤ X ∧
+                                          δ_star * ↑X <
+                                            ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount
+                                                (CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed (u N₂)) X)) ∧
+                            ¬CollatzAnalytic.RidoutBridge1ClosureAndPairedDensityCore.AlmostAllBoundedOrbits) ∧
+    (∀ {u : ℕ → ℕ},
+        CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u →
+          ∀ {C : ℝ},
+            0 < C →
+              (∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) →
+                ∀ (Λ : ℝ), ∃ M_Λ, ∀ (S : Finset ℕ), M_Λ ≤ S.card → ∃ k ∈ S, Λ * ↑S.card ≤ ↑(u (k + 1))) ∧
+      (Summable fun k =>
+          ↑(CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152BlockLen k) /
+            CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152BlockVal k) ∧
+        (∀ (K : ℕ),
+            CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152BlockLen K ≤
+                CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152CumRank K ∧
+              CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152CumRank K ≤
+                2 * CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152BlockLen K) ∧
+          ∀ (c : ℝ),
+            0 < c →
+              ∃ K,
+                CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152BlockVal K <
+                  c * ↑(CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152CumRank K) *
+                    Real.log ↑(CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.de0152CumRank K)
+'CollatzAnalytic.SupercriticalDampingPersistenceAndSuperlinearRankCore.supercritical_damping_riesz_propagation_and_de0152_superlinear_rank_growth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonical_zero_climb_valley_decomposition_de0153_and_multivalley_abc_chain : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) (N : ℕ),
+    have K₁ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u N;
+    have K₂ :=
+      CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u
+        (CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonNextStep u N);
+    have m₀ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonOddCore u N;
+    have m₁ :=
+      CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonOddCore u
+        (CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonNextStep u N);
+    have a := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + K₁);
+    (∀ j < K₁, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) = 1) ∧
+      2 ≤ a ∧ 3 ^ (K₁ + 1) * m₀ + (2 ^ (a - 1) - 1) = 2 ^ (a + K₂) * m₁ ∧ 1 ≤ m₀ ∧ m₀ % 2 = 1 ∧ 1 ≤ m₁ ∧ m₁ % 2 = 1) ∧
+  (∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) (N : ℕ),
+      have N₁ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonNextStep u N;
+      have N₂ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonNextStep u N₁;
+      have K₁ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u N;
+      have K₂ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u N₁;
+      have K₃ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u N₂;
+      have m₀ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonOddCore u N;
+      have m₂ := CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonOddCore u N₂;
+      have a₁ := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + K₁);
+      have a₂ := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N₁ + K₂);
+      3 ^ (K₁ + K₂ + 2) * m₀ +
+            CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.twoValleyMixedDrift K₂ a₁ a₂ =
+          2 ^ (a₁ + a₂ + K₂ + K₃) * m₂ ∧
+        CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.twoValleyMixedDrift K₂ a₁ a₂ % 2 =
+            1 ∧
+          3 ^ (K₂ + 1) <
+              CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.twoValleyMixedDrift K₂ a₁ a₂ ∧
+            ((2 ^ (a₂ - 1) - 1) % 3 ≠ 0 →
+              (CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.twoValleyMixedDrift K₂ a₁
+                    a₂).Coprime
+                6)) ∧
+    (CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.EffectiveABCHypothesis →
+      ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        {ε : ℝ},
+        0 < ε →
+          ∃ K_ε,
+            0 < K_ε ∧
+              ∀ (N r : ℕ),
+                (∏ j ∈ Finset.range r,
+                    have N_j :=
+                      CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.iterCanonEpisode u j N;
+                    have K_j :=
+                      CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u N_j;
+                    have K_nxt :=
+                      CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u
+                        (CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonNextStep u
+                          N_j);
+                    have a_j := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N_j + K_j);
+                    2 ^ (a_j + K_nxt)) ≤
+                  K_ε ^ r *
+                    ∏ j ∈ Finset.range r,
+                      have N_j :=
+                        CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.iterCanonEpisode u j
+                          N;
+                      have K_j :=
+                        CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonClimbLen u N_j;
+                      have a_j := CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N_j + K_j);
+                      have m_j :=
+                        CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonOddCore u N_j;
+                      have m_nxt :=
+                        CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonOddCore u
+                          (CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonNextStep u
+                            N_j);
+                      (6 * ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat m_j) *
+                            ↑(CollatzAnalytic.ConstantGapValleyABCRadicalAndF3SeparationCore.radNat
+                                (2 ^ (a_j - 1) - 1))) ^
+                          (1 + ε) *
+                        ↑m_nxt ^ ε)
+'CollatzAnalytic.CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.canonical_zero_climb_valley_decomposition_de0153_and_multivalley_abc_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ActiveCarryCauchySchwarzAndOpenAIWordTypesParikhCore.active_carry_cauchy_schwarz_factorisation_and_openai_wordtypes_parikh_sumset : (∀
+    (a_base W_strip : ℝ),
+    -1 ≤ a_base →
+      a_base ≤ 0 →
+        0 ≤ W_strip →
+          65 * W_strip + 64 * |65 * (Real.log 2 / Real.log 3) - 41| < 114 →
+            ∀ (K A : ℕ),
+              24 ≤ K →
+                have M := 58 * K / 100;
+                have R_max := (3 ^ A + 9 * K + 1) / 2 ^ M;
+                have U :=
+                  {u ∈
+                      Finset.filter
+                        (CollatzAnalytic.TubeTransferMatrixSubwordEntropyBase.inFixedStrip (Real.log 2 / Real.log 3)
+                          a_base W_strip K)
+                        Finset.univ |
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal K (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                      A};
+                have F_mod := fun x =>
+                  {u ∈ U |
+                    ↑(CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                          (CollatzAnalytic.ValuationShellCore.extendWord K u)) =
+                      x};
+                have F_r := fun x r =>
+                  {u ∈ U |
+                    CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore.wordShortcutOut K
+                        (CollatzAnalytic.ValuationShellCore.extendWord K u) =
+                      r * 2 ^ M + x.val};
+                have N_act := fun x => {r ∈ Finset.range (R_max + 1) | (F_r x r).Nonempty}.card;
+                have E_exact := ∑ x, ∑ r ∈ Finset.range (R_max + 1), ↑(F_r x r).card ^ 2;
+                have E_mod := ∑ x, ↑(F_mod x).card ^ 2;
+                have this := ⋯;
+                E_mod ≤ (Finset.univ.sup' ⋯ fun x => ↑(N_act x)) * E_exact ∧ E_exact ≤ (27 * ↑K + 1) * ↑U.card) ∧
+  (∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [Nonempty ι]
+      (S : CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem ι) (b : ℕ),
+      (∀ (w : Fin b → ι),
+          (S.completeMap w).1 =
+            ∏ i,
+              S.ratio i ^ ↑(CollatzAnalytic.ActiveCarryCauchySchwarzAndOpenAIWordTypesParikhCore.oaiParikhType w i)) ∧
+        S.walkEntropy b - ↑(Fintype.card ι) * Real.log (↑b + 1) ≤
+          CollatzAnalytic.ActiveCarryCauchySchwarzAndOpenAIWordTypesParikhCore.oaiCondEntropy (fun w => S.wordWeight w)
+            (fun w => (S.completeMap w).2)
+            CollatzAnalytic.ActiveCarryCauchySchwarzAndOpenAIWordTypesParikhCore.oaiParikhType) ∧
+    ∀ {A : Type u_2} [inst : AddCommMonoid A] [inst_1 : DecidableEq A] (D : Finset A) (k : ℕ),
+      (Finset.image (fun w => ∑ j, ↑(w j)) Finset.univ).card ≤ (k + 1) ^ D.card
+'CollatzAnalytic.ActiveCarryCauchySchwarzAndOpenAIWordTypesParikhCore.active_carry_cauchy_schwarz_factorisation_and_openai_wordtypes_parikh_sumset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.openai_self_similar_coding_attractor_hausdorff_and_similarity_dimension : (∀
+    (p : ℝ) (hp0 : 0 < p) (hp1 : p < 1),
+    have S :=
+      CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.collatzRunBlockIFS p hp0 hp1;
+    IsCompact (CollatzAnalytic.OpenAISelfSimilarCodingAttractorBase.oaiAttractor S) ∧
+      (CollatzAnalytic.OpenAISelfSimilarCodingAttractorBase.oaiAttractor S).Nonempty ∧
+        CollatzAnalytic.OpenAISelfSimilarCodingAttractorBase.oaiAttractor S =
+            ⋃ i,
+              CollatzAnalytic.OpenAISelfSimilarCodingAttractorBase.oaiAffineMap S i ''
+                CollatzAnalytic.OpenAISelfSimilarCodingAttractorBase.oaiAttractor S ∧
+          1 < CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.oaiSimilarityDimension S ⋯ ∧
+            CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.oaiSimilarityDimension S ⋯ < 2 ∧
+              CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+                    S.weight /
+                  CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.naturalLyapunov S ≤
+                CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.oaiSimilarityDimension S ⋯) ∧
+  ∀ (A_max : ℕ) (hA : 3 ≤ A_max) (w : Fin (A_max - 2) → ℝ) (hw_pos : ∀ (i : Fin (A_max - 2)), 0 < w i)
+    (hw_sum : ∑ i, w i = 1),
+    have S :=
+      CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.syracuseHighHalvingIFS A_max hA w
+        hw_pos hw_sum;
+    CollatzAnalytic.OpenAISelfSimilarSubadditivityBlocksBase.OAINoExactOverlaps S ∧
+      S.entropyRate =
+          CollatzAnalytic.OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.OAISelfSimilarSystem.shannonEntropy
+            S.weight ∧
+        ∀ (_hA4 : 4 ≤ A_max),
+          have hcard := ⋯;
+          CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.oaiSimilarityDimension S hcard <
+              1 ∧
+            dimH (CollatzAnalytic.OpenAISelfSimilarCodingAttractorBase.oaiAttractor S) < 1
+'CollatzAnalytic.OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.openai_self_similar_coding_attractor_hausdorff_and_similarity_dimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.openai_duffin_schaeffer_inhomogeneous_wu_and_irrational_rotation_birkhoff : (∀
+    (γ : ℝ) (ψ : ℕ → ℝ) (q : ℕ),
+    (0 ≤ ψ q →
+        0 ≤ CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiTotientMass ψ q ∧
+          CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiTotientMass ψ q ≤ ψ q) ∧
+      (∀ (k : ℤ),
+          CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiInhomApproxSet (γ + ↑k) ψ q =
+            CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiInhomApproxSet γ ψ q) ∧
+        (1 / 2 < ψ q →
+          CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiInhomApproxSet γ ψ q =
+            Set.univ)) ∧
+  (∀ (ψ : ℕ → ℝ),
+      (∀ (q : ℕ), 0 ≤ ψ q) →
+        Summable ψ →
+          Summable (CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiTotientMass ψ) ∧
+            ∀ (ε : ℝ), 0 < ε → ∃ Q₀, ∀ (Q : ℕ), Q₀ ≤ Q → ∑' (q : ℕ), ψ (q + Q) < ε) ∧
+    ∃ c₉,
+      0 < c₉ ∧
+        (∀ (b : ℕ),
+            2 ≤ b →
+              ∀ (a : ℤ),
+                ¬↑b ∣ a →
+                  ∀ (q : ℕ),
+                    1 ≤ q →
+                      c₉ / ↑b ^ 10 / ↑q ^ 9 ≤
+                        CollatzAnalytic.OpenAITwoThreeFlintHillsAndSharpHigherABCCore.distNearestInt
+                          (↑q * (Real.log 2 / Real.log 3) - ↑a / ↑b)) ∧
+          ∀ (x : ℝ) (m : ℤ),
+            m ≠ 0 →
+              ∀ (N : ℕ),
+                1 ≤ N →
+                  ‖CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.oaiBirkhoffMode
+                        (Real.log 2 / Real.log 3) x m N‖ ≤
+                    |↑m| ^ 9 / (2 * c₉) / ↑N
+'CollatzAnalytic.OpenAIInhomogeneousApproximationAndIrrationalRotationCore.openai_duffin_schaeffer_inhomogeneous_wu_and_irrational_rotation_birkhoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

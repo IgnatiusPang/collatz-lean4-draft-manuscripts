@@ -10,10 +10,10 @@ import KernelVerification.Part3
 # End-to-End Lean 4 Kernel Verification (`KernelVerification`)
 
 Root verification manifest importing `KernelVerification.Part1` (declarations `1-121`),
-`KernelVerification.Part2` (declarations `122-391`), and `KernelVerification.Part3`
-(declarations `392-420`), closing the `374`-file `.lean` tree (`370` formalisation modules +
-`4` `KernelVerification` modules) across all `420` principal declarations with zero `sorryAx`
+Continuation of `KernelVerification.Part2`: `KernelVerification.Part3`
+(declarations `392-462`), closing the `429`-file `.lean` tree (`425` formalisation modules +
+`4` `KernelVerification` modules) across all `462` principal declarations with zero `sorryAx`
 and zero `Lean.ofReduceBool`.
 -/
 
-/- APAF Bioinformatics | KernelVerification.lean | Approved | 2026-12-15 -/
+/- APAF Bioinformatics | KernelVerification.lean | Approved | 2026-12-16 -/

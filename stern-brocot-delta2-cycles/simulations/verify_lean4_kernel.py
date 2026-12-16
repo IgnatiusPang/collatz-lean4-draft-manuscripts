@@ -1,13 +1,13 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 284 `.lean` targets (281 formalisation modules +
-   3 `KernelVerification` modules) and compiles them fresh when `--rebuild` is passed
+1. Checks exact disk parity across all 403 `.lean` targets (399 formalisation modules +
+   4 `KernelVerification` modules) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
-   entry emitted by `#print axioms` in `KernelVerification/Part1.lean` and
-   `KernelVerification/Part2.lean`.
-3. Asserts that ALL 388 principal declarations are kernel-verified and depend strictly on
+   entry emitted by `#print axioms` in `KernelVerification/Part1.lean`,
+   `KernelVerification/Part2.lean`, and `KernelVerification/Part3.lean`.
+3. Asserts that ALL 444 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -393,6 +393,61 @@ PAPER_TARGETS = (
     "CollatzAnalytic/DoobMaximalTopShellInjectivityAndLiminfAlphaOneCore.lean",
     "CollatzAnalytic/UnconditionalTao2019DischargeAndTier3CCascadeCore.lean",
     "CollatzAnalytic/Campaign58OpenAICompositeABCCarryAndTreeMartingaleDuality.lean",
+    "CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean",
+    "CollatzAnalytic/MartingaleDifferenceTraceAndStarvationEscapeCore.lean",
+    "CollatzAnalytic/DoobSubcriticalLpMaximalAndLogFreeTreeDensityCore.lean",
+    "CollatzAnalytic/TauberianWinWinCollapseAndJointSideBranchCore.lean",
+    "CollatzAnalytic/HighCarryPointConvolutionParsevalAndF3SeparationCore.lean",
+    "CollatzAnalytic/EffectiveABCCompositeParsevalAndTier3ASynthesisCore.lean",
+    "CollatzAnalytic/Campaign59SubcriticalLpLogShaveAndHighCarryParseval.lean",
+    "CollatzAnalytic/ModNineResolventScalingAndLowerTailNonDegeneracyCore.lean",
+    "CollatzAnalytic/AdaptiveFloorDischargeOfDE0141AndHarmonicCascadeCore.lean",
+    "CollatzAnalytic/SupercriticalBallotConeDichotomyAndEffectiveABCCore.lean",
+    "CollatzAnalytic/HighCarryShortcutOutputFibreMultiplicityCore.lean",
+    "CollatzAnalytic/OneBlockDispersionStripBase.lean",
+    "CollatzAnalytic/OneBlockDispersionHoverExpulsionAndGlobal35TubeCore.lean",
+    "CollatzAnalytic/OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.lean",
+    "CollatzAnalytic/Campaign60CesaroFloorDE0141DischargeAndHighCarryDispersion.lean",
+    "CollatzAnalytic/SpineSideBranchRayConservationAndParallelogramTelescopingCore.lean",
+    "CollatzAnalytic/FullFanCesaroFluxVanishingAndSpinePotentialCauchyCore.lean",
+    "CollatzAnalytic/SupercriticalEternalConeDifferenceCapAndSubspaceCore.lean",
+    "CollatzAnalytic/TubeDriftLinearityAndExactShortcutFibreLogCapCore.lean",
+    "CollatzAnalytic/OpenAISelfSimilarDyadicCellAndShortWindowAPReductionCore.lean",
+    "CollatzAnalytic/OpenAIExplicitABCTowerAndIrrationalLogRatioBridgeCore.lean",
+    "CollatzAnalytic/Campaign61SpineRayConservationSupercriticalSandwichAndTubeDriftDispersion.lean",
+    "CollatzAnalytic/UntruncatedTsumSideRayCesaroAndTopShellTailFoldCore.lean",
+    "CollatzAnalytic/RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.lean",
+    "CollatzAnalytic/SupercriticalConeExitTelescopingAndWuPeriodHorizonCore.lean",
+    "CollatzAnalytic/OpenAIFamily148FrostmanClosePairAndDisjointAPWindowCore.lean",
+    "CollatzAnalytic/TwoBlockTwistedCarryConvolutionAndYoungBarrierCore.lean",
+    "CollatzAnalytic/OpenAIComparatorExactCutoffERealExponentAndCurvePeriodCore.lean",
+    "CollatzAnalytic/Campaign62UntruncatedParallelogramRieszBalanceFrostmanAndExactOpenAI.lean",
+    "CollatzAnalytic/RieszC2ZeroDensityOptionalStoppingBase.lean",
+    "CollatzAnalytic/RieszC2IntegratingFactorDampingAndSubsequenceTriggerCore.lean",
+    "CollatzAnalytic/CanonicalOffSpineLowRayLinearHarmonicStarvationCore.lean",
+    "CollatzAnalytic/SupercriticalConeSeriesSandwichAndParityFreeABCCore.lean",
+    "CollatzAnalytic/TwoBlockTwistedPlancherelShellsAndDE0149Core.lean",
+    "CollatzAnalytic/OpenAIFamily148WaveletMartingaleAndSubHalfAPDisjointCore.lean",
+    "CollatzAnalytic/OpenAICurvePeriodSimultaneousBase.lean",
+    "CollatzAnalytic/OpenAICurvePeriodSimultaneousAndSelfSimilarSystemCore.lean",
+    "CollatzAnalytic/Campaign63RieszIntegratingFactorConeSeriesWaveletAndOpenAISimultaneous.lean",
+    "CollatzAnalytic/OffSpineRieszC2ExtinctionAndDE0150KakutaniCore.lean",
+    "CollatzAnalytic/ForwardSpineTowerAmplificationAndDiagonalFloorCore.lean",
+    "CollatzAnalytic/SupercriticalLinearRankGrowthAndTandemClimbABCCore.lean",
+    "CollatzAnalytic/ShellBohrWaveletPlancherelDualityBase.lean",
+    "CollatzAnalytic/ShellBohrWaveletPlancherelDualityAndBijectiveAPCore.lean",
+    "CollatzAnalytic/OpenAISelfSimilarSubadditivityBlocksBase.lean",
+    "CollatzAnalytic/OpenAISelfSimilarSubadditivityBlocksAndSyracuseNoOverlapsCore.lean",
+    "CollatzAnalytic/OpenAITwoThreeFlintHillsAndSharpHigherABCCore.lean",
+    "CollatzAnalytic/Campaign64OffSpineExtinctionTandemABCWaveletShellsAndOpenAINoOverlaps.lean",
+    "CollatzAnalytic/OrbitTailCatchmentExtinctionAndPureNatContrapositiveCore.lean",
+    "CollatzAnalytic/SupercriticalDampingPersistenceAndSuperlinearRankCore.lean",
+    "CollatzAnalytic/CanonicalZeroClimbValleyDecompositionAndMultiValleyABCCore.lean",
+    "CollatzAnalytic/ActiveCarryCauchySchwarzAndOpenAIWordTypesParikhCore.lean",
+    "CollatzAnalytic/OpenAISelfSimilarCodingAttractorBase.lean",
+    "CollatzAnalytic/OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.lean",
+    "CollatzAnalytic/OpenAIInhomogeneousApproximationAndIrrationalRotationCore.lean",
+    "CollatzAnalytic/Campaign65OrbitTailExtinctionZeroClimbABCActiveCarryAndOpenAIAttractor.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -561,7 +616,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 420) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 462) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -593,7 +648,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 374 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 429 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -617,8 +672,10 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=420)
+    audit_axiom_log(log_txt, expected_count=462)
 
 
 if __name__ == "__main__":
     main()
+
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-16

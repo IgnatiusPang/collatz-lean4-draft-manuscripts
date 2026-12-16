@@ -1,0 +1,73 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import Mathlib.Tactic
+import CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore
+import CollatzAnalytic.AdaptiveFloorDischargeOfDE0141AndHarmonicCascadeCore
+import CollatzAnalytic.SupercriticalBallotConeDichotomyAndEffectiveABCCore
+import CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore
+import CollatzAnalytic.OneBlockDispersionStripBase
+import CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore
+import CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore
+
+/-!
+# Campaign 60 Synthesis Facade: `DE-0141` Discharge, Supercritical Cone, & One-Block Dispersion (`#427..#432`)
+
+Clean synthesis facade re-exporting all six principal declarations of Campaign 60:
+
+- `#427`: `mod9_sibling_antistarvation_and_unconditional_lower_tail_nondegeneracy`
+- `#428`: `unconditional_de0141_discharge_and_adaptive_harmonic_cascade`
+- `#429`: `supercritical_cone_linear_tail_dichotomy_and_effective_abc_radical`
+- `#430`: `high_carry_shortcut_output_equivalence_and_polynomial_fibre_cap`
+- `#431`: `one_block_dispersion_hover_expulsion_and_global_35_radical_surplus`
+- `#432`: `openai_comparator_adapters_and_campaign60_tier3a_tier3c_synthesis`
+-/
+
+namespace CollatzAnalytic.Campaign60CesaroFloorDE0141DischargeAndHighCarryDispersion
+
+export CollatzAnalytic.ModNineResolventScalingAndLowerTailNonDegeneracyCore
+  (mod9_sibling_antistarvation_and_unconditional_lower_tail_nondegeneracy
+    LogarithmicPointwiseSeedCesaroTowerFloor
+    LargeEnsemblePostRecordCesaroTowerFloor
+    towerEigVec_coprimeMean_eq_twenty_one_halves
+    unconditional_towerEigVec_lower_tail_nondegeneracy)
+
+export CollatzAnalytic.AdaptiveFloorDischargeOfDE0141AndHarmonicCascadeCore
+  (unconditional_de0141_discharge_and_adaptive_harmonic_cascade
+    post_record_cofinite_trees_inside_collatzMinBound
+    large_ensemble_cesaro_floor_alone_forces_harmonic_convergence
+    logarithmic_pointwise_floor_alone_forces_log_valley_summability)
+
+export CollatzAnalytic.SupercriticalBallotConeDichotomyAndEffectiveABCCore
+  (supercritical_cone_linear_tail_dichotomy_and_effective_abc_radical
+    supercritical_asymptotic_halving_starvation
+    supercritical_post_record_forever_cone_or_linear_tail_dichotomy
+    effective_abc_supercritical_even_peak_radical_growth)
+
+export CollatzAnalytic.HighCarryShortcutOutputFibreMultiplicityCore
+  (high_carry_shortcut_output_equivalence_and_polynomial_fibre_cap
+    wordShortcutOut
+    iterShortcut_eq_quot_add_wordShortcutOut
+    alpha_div_two_pow_eq_neg_inv3_mul_wordShortcutOut
+    high_carry_point_convolution_eq_shortcut_output_diff
+    primitive_cycle_wordShortcutOut_fibre_cap
+    delta_eq_h_subhalf_minimax_cert)
+
+export CollatzAnalytic.OneBlockDispersionHoverExpulsionAndGlobal35TubeCore
+  (one_block_dispersion_hover_expulsion_and_global_35_radical_surplus
+    TubeOutputModTwoPowL2Bound
+    one_block_dispersion_expels_53_35_hover_without_abc
+    tube_19_12_w64_r32_cert
+    global_exit_free_1_35_tube_and_abc_radical_surplus)
+
+export CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore
+  (openai_comparator_adapters_and_campaign60_tier3a_tier3c_synthesis
+    OpenAIClassicalABCVariantLt
+    openai_classical_abc_iff_effective_abc
+    OpenAILogTwoDivLogThreeExponentTwo
+    openai_period_exponent_two_iff_two_three_log_exponent_two)
+
+end CollatzAnalytic.Campaign60CesaroFloorDE0141DischargeAndHighCarryDispersion
+
+-- APAF Bioinformatics | Campaign60CesaroFloorDE0141DischargeAndHighCarryDispersion.lean | Approved | 2026-12-16
