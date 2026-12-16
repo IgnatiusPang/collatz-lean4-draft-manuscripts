@@ -200,11 +200,11 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 518-file `.lean` closure (`514` library modules across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification/Part1.lean`](KernelVerification/Part1.lean), [`KernelVerification/Part2.lean`](KernelVerification/Part2.lean), [`KernelVerification/Part3.lean`](KernelVerification/Part3.lean), and [`KernelVerification.lean`](KernelVerification.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete 519-file `.lean` closure (`514` library modules across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification/Part1.lean`](KernelVerification/Part1.lean), [`KernelVerification/Part2.lean`](KernelVerification/Part2.lean), [`KernelVerification/Part3.lean`](KernelVerification/Part3.lean), [`KernelVerification.lean`](KernelVerification.lean), and [`MainTheorem.lean`](MainTheorem.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 514 library modules + 4 KernelVerification modules fresh from .lean source
-# and assert all 536 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 514 library modules + KernelVerification + MainTheorem modules fresh from .lean source
+# and assert all 538 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 <!-- Campaign 82 verification probe (DE-0167 Pinsker self-consistency & Seam-1 sub-S^(8/7) shrinkage #533, Seam-2A/2B split #534, refined Tier 3A master theorem #535, synthesis #536) -->
 python3 ../simulations/verify_campaign82_seam1_sub87_and_seam2_decomposition.py

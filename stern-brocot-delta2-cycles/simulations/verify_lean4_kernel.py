@@ -541,6 +541,7 @@ PAPER_TARGETS = (
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
     "KernelVerification.lean",
+    "MainTheorem.lean",
 )
 
 
@@ -692,6 +693,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
         "KernelVerification/Part2.lean",
         "KernelVerification/Part3.lean",
         "KernelVerification.lean",
+        "MainTheorem.lean",
     )
 
     def run_verif(acc: str, rel: str) -> str:
@@ -761,7 +763,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=536)
+    audit_axiom_log(log_txt, expected_count=538)
 
 
 if __name__ == "__main__":

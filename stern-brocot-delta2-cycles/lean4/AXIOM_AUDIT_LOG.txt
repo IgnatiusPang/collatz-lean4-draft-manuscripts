@@ -19172,3 +19172,15 @@ CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.campaign82_seam1_sub87
 'CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.campaign82_seam1_sub87_and_seam2_decomposition_suite' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore.refined_tier3a_narrowed_seams_master' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.ConditionalTier3AThreeBandAndLongTypeReductionCore.conditional_tier3a_r545_three_band_and_branch3_reduction_suite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
