@@ -303,7 +303,7 @@ private lemma usop_good_shell_summable (C : ℝ) (hC : 0 < C) (p : ℕ) :
             ((5 * K + 1 : ℕ) : ℝ) / (2 : ℝ) ^ K)‖ ≤ 2 * ((1 / 2 : ℝ) ^ (1 / 2 : ℝ)) ^ K
       rwa [Real.norm_of_nonneg hnn])
 
-private lemma usop_iterShortcut_pow2_mul (y k : ℕ) :
+lemma usop_iterShortcut_pow2_mul (y k : ℕ) :
     ∀ j : ℕ, j ≤ k → iterShortcut j (2 ^ k * y) = 2 ^ (k - j) * y
   | 0, _ => by simp [iterShortcut]
   | j + 1, hj => by
@@ -315,7 +315,7 @@ private lemma usop_iterShortcut_pow2_mul (y k : ℕ) :
         rw [← pow_succ, show k - (j + 1) + 1 = k - j by omega], mul_right_comm,
         Nat.mul_div_cancel _ (by decide)]
 
-private lemma usop_syracuse_embeds_strictMono {u : ℕ → ℕ} (hu : IsNonperiodicSyracuseOrbit u) :
+lemma usop_syracuse_embeds_strictMono {u : ℕ → ℕ} (hu : IsNonperiodicSyracuseOrbit u) :
     ∃ idx : ℕ → ℕ, StrictMono idx ∧ (∀ t : ℕ, iterShortcut (idx t) (u 0) = u t) ∧
       Function.Injective (fun n : ℕ => iterShortcut n (u 0)) := by
   let a_seq : ℕ → ℕ := fun t => (hu.2.2 t).choose
