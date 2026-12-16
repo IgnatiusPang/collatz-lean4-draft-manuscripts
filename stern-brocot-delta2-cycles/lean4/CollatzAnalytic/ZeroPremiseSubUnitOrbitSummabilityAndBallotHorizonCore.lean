@@ -527,7 +527,7 @@ theorem unconditional_divergent_suffix_min_power_tail_and_linear_ballot_horizon
     omega
   exact lt_of_le_of_ne hnat_le hne
 
-private lemma shortcutStep_log_step_bound {x : ℕ} (hx : 1 ≤ x) :
+theorem shortcutStep_log_step_bound {x : ℕ} (hx : 1 ≤ x) :
     Real.log (shortcutStep x : ℝ) - Real.log (x : ℝ) ≤
       (if x % 2 = 1 then Real.log 3 + 1 / (3 * (x : ℝ)) else 0) - Real.log 2 := by
   have hx_pos : (0 : ℝ) < (x : ℝ) := by exact_mod_cast hx

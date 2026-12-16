@@ -19701,6 +19701,90 @@ CollatzAnalytic.ZeroPremiseSubUnitOrbitSummabilityAndBallotHorizonCore.unconditi
 'CollatzAnalytic.ZeroPremiseSubUnitOrbitSummabilityAndBallotHorizonCore.unconditional_divergent_suffix_min_power_tail_ballot_horizon_and_seam2a_sub_power_discharge' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.ExponentialBallotHorizonAndSuffixRepulsionCore.unconditional_exponential_ballot_horizon_and_suffix_minimum_repulsion : (∀
+    {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u) {N K : ℕ},
+    1 ≤ K →
+      (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+        2 * ↑K * 3 ^ K < ↑(u N) →
+          2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K < 3 ^ K) ∧
+  (∃ C_wu C_rep,
+      0 < C_wu ∧
+        0 < C_rep ∧
+          ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+            {N K : ℕ},
+            1 ≤ K →
+              (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                C_wu * ↑K ^ 10 < ↑(u N) →
+                  2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K < 3 ^ K ∧
+                    ↑(u N) / (C_rep * ↑K ^ 9) < ↑(u (N + K)) - ↑(u N)) ∧
+    (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ C_wu C_rep,
+            0 < C_wu ∧
+              0 < C_rep ∧
+                ∀ {u : ℕ → ℕ}
+                  (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+                  {N K : ℕ},
+                  1 ≤ K →
+                    (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                      C_wu * ↑K ^ (2 + ε) < ↑(u N) →
+                        2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K <
+                            3 ^ K ∧
+                          ↑(u N) / (C_rep * ↑K ^ (1 + ε)) < ↑(u (N + K)) - ↑(u N))
+'CollatzAnalytic.ExponentialBallotHorizonAndSuffixRepulsionCore.unconditional_exponential_ballot_horizon_and_suffix_minimum_repulsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UniversalCycleMedianFloorAndTwoSidedBallotCore.universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion : (∀
+    {σ : ℝ},
+    CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy (Real.log 2 / Real.log 3) < σ →
+      ∃ c_σ,
+        0 < c_σ ∧
+          ∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness),
+            ↑W.S / 2 ≤
+              ↑{t ∈ Finset.range W.S |
+                    c_σ * ↑W.S ^ (1 / σ) < ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t W.x_min)}.card) ∧
+  (∃ c_19,
+      0 < c_19 ∧
+        ∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness),
+          ↑W.S / 2 ≤
+            ↑{t ∈ Finset.range W.S |
+                  c_19 * ↑W.S ^ (20 / 19) < ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t W.x_min)}.card) ∧
+    (∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness) {L : ℕ},
+        1 ≤ L →
+          L ≤ W.S →
+            (3 ^
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut (W.S - L + k) W.x_min % 2 == 1) <
+              2 ^ L) ∧
+      (∃ C₉,
+          0 < C₉ ∧
+            ∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness) {L : ℕ},
+              1 ≤ L →
+                C₉ * ↑L ^ 10 < 3 * ↑W.x_min →
+                  have m_fwd :=
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k W.x_min % 2 == 1;
+                  2 ^ L < 3 ^ m_fwd ∧
+                    ↑W.x_min / (C₉ * ↑L ^ 9) <
+                      ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut L W.x_min) - ↑W.x_min) ∧
+        (CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∃ C_ε,
+                0 < C_ε ∧
+                  ∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness) {L : ℕ},
+                    1 ≤ L →
+                      C_ε * ↑L ^ (2 + ε) < 3 * ↑W.x_min →
+                        have m_fwd :=
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut k W.x_min % 2 == 1;
+                        2 ^ L < 3 ^ m_fwd ∧
+                          ↑W.x_min / (C_ε * ↑L ^ (1 + ε)) <
+                            ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut L W.x_min) - ↑W.x_min)
+'CollatzAnalytic.UniversalCycleMedianFloorAndTwoSidedBallotCore.universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

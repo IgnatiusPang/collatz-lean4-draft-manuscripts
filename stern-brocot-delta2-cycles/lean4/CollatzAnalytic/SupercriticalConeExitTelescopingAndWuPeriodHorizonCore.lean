@@ -184,7 +184,7 @@ private lemma syrValleyHarmonicTail_summable {u : ℕ → ℕ} (hu : IsNonperiod
   · exact le_rfl
   · positivity
 
-private lemma syrValleyHarmonicTail_split_range {u : ℕ → ℕ} (hu : IsNonperiodicSyracuseOrbit u)
+theorem syrValleyHarmonicTail_split_range {u : ℕ → ℕ} (hu : IsNonperiodicSyracuseOrbit u)
     {C : ℝ} (hC : 0 < C) (hser : ∀ N : ℕ, ∑ t ∈ Finset.Icc 1 N, (1 : ℝ) / (u t : ℝ) ≤ C)
     (N K : ℕ) :
     syrValleyHarmonicTail u hu N =
