@@ -19172,6 +19172,256 @@ CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.campaign82_seam1_sub87
 'CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.campaign82_seam1_sub87_and_seam2_decomposition_suite' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.unconditional_supercritical_tier3c_promotion_suite : CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.ExactErgodicQuasiPolylogShellDecay →
+  ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u),
+    (Summable fun t => 1 / ↑(u t)) ∧
+      (∀ (p : ℕ), Summable fun t => Real.log ↑(u t) ^ p / ↑(u t)) ∧
+        ∃ C,
+          0 < C ∧
+            (∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) ∧
+              ((∀ (K : ℕ),
+                    (2 ^ ∑ i ∈ Finset.range K, CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu i) *
+                        ↑(u K) <
+                      3 ^ K * CollatzAnalytic.TaoFloorEquivalenceAndArchimedeanRemainderCore.syrArchimedeanLimit u hu) ∧
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ K₀,
+                        ∀ (K : ℕ),
+                          K₀ ≤ K →
+                            ↑(∑ i ∈ Finset.range K,
+                                    CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu i) /
+                                ↑K <
+                              Real.log 3 / Real.log 2 + ε) ∧
+                (∀ {N : ℕ},
+                    5 ≤ u N →
+                      (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                        (∀ (K : ℕ),
+                            1 ≤ K →
+                              2 ^
+                                  ∑ j ∈ Finset.range K,
+                                    CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j) <
+                                3 ^ K) ∨
+                          Real.log (1 + 2 / (↑(u N) + 1)) <
+                              CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                                N ∧
+                            1 / ↑(u N) <
+                              CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u hu
+                                N) ∧
+                  (∀ (N : ℕ),
+                      (Summable fun k =>
+                          2 ^
+                              CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N
+                                (k + 1) /
+                            3 ^ (k + 1)) ∧
+                        3 / 4 * (↑(u N) + 1) *
+                              CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail u
+                                N ≤
+                            ∑' (k : ℕ),
+                              2 ^
+                                  CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N
+                                    (k + 1) /
+                                3 ^ (k + 1) ∧
+                          ∑' (k : ℕ),
+                                2 ^
+                                    CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N
+                                      (k + 1) /
+                                  3 ^ (k + 1) ≤
+                              Real.exp
+                                    (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                      u hu N) *
+                                  (↑(u N) + 1) *
+                                CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                  u N ∧
+                            ∀ (S : Finset ℕ),
+                              (∀ k ∈ S,
+                                  3 ^ (k + 1) ≤
+                                    2 ^
+                                      CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N
+                                        (k + 1)) →
+                                ↑S.card ≤
+                                  Real.exp
+                                        (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                          u hu N) *
+                                      (↑(u N) + 1) *
+                                    CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                      u N) ∧
+                    ((∀ (N K : ℕ),
+                          padicValNat 2 (u N + 1) ≤ K →
+                            have ΔS :=
+                              ∑ j ∈ Finset.range K,
+                                CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j);
+                            0 < Real.log ((↑(u (N + K)) + 1) / (↑(u N) + 1)) - (↑K * Real.log 3 - ↑ΔS * Real.log 2) ∧
+                              Real.log ((↑(u (N + K)) + 1) / (↑(u N) + 1)) - (↑K * Real.log 3 - ↑ΔS * Real.log 2) <
+                                CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail u
+                                  hu N) ∧
+                        ∀ (ε : ℝ),
+                          0 < ε →
+                            ∃ K₀,
+                              1 ≤ K₀ ∧
+                                ∀ (K : ℕ),
+                                  K₀ ≤ K →
+                                    |Real.log (↑(u K) + 1) / ↑K +
+                                            ↑(∑ i ∈ Finset.range K,
+                                                    CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu
+                                                      i) *
+                                                Real.log 2 /
+                                              ↑K -
+                                          Real.log 3| <
+                                      ε) ∧
+                      (∀ {N : ℕ},
+                          1 ≤ N →
+                            ∀ (K : ℕ),
+                              2 ^ CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K *
+                                    (↑(u (N + K)) + 1) ≤
+                                  Real.exp
+                                        (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                          u hu N) *
+                                      3 ^ K *
+                                    (↑(u N) + 1) ∧
+                                7 /
+                                      ((↑(u N) + 1) *
+                                        Real.exp
+                                          (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                            u hu N)) ≤
+                                    CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec (K + 1)
+                                        (u (N + K)) /
+                                      ↑(u (N + K)) ∧
+                                  ∀ (D : ℕ),
+                                    K + 1 ≤ D →
+                                      7 /
+                                          (↑D * (↑(u N) + 1) *
+                                            Real.exp
+                                              (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                                u hu N)) ≤
+                                        CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullCesaroPot
+                                          (u (N + K)) D) ∧
+                        (((∀ (N : ℕ),
+                                0 <
+                                  CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                    u N) ∧
+                              Filter.Tendsto
+                                (CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                  u)
+                                Filter.atTop (nhds 0)) ∧
+                            (∀ (N : ℕ) (B : ℝ),
+                                0 < B →
+                                  ∀ (S : Finset ℕ),
+                                    (∀ k ∈ S, ↑(u (N + k + 1)) ≤ B) →
+                                      ↑S.card ≤
+                                        B *
+                                          CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                            u N) ∧
+                              (∀ (N : ℕ) (S : Finset ℕ),
+                                  S.Nonempty →
+                                    ∃ k ∈ S,
+                                      ↑S.card /
+                                          CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                            u N ≤
+                                        ↑(u (N + k + 1))) ∧
+                                (∀ (M_slope : ℝ),
+                                    ∃ N₀,
+                                      ∀ (N : ℕ),
+                                        N₀ ≤ N →
+                                          ∀ (S : Finset ℕ),
+                                            S.Nonempty → ∃ k ∈ S, M_slope * ↑S.card ≤ ↑(u (N + k + 1))) ∧
+                                  ∀ (N : ℕ) (η : ℝ),
+                                    0 < η →
+                                      ∀ (S : Finset ℕ),
+                                        (∀ k ∈ S,
+                                            η ≤
+                                              2 ^
+                                                  CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS
+                                                    hu N (k + 1) /
+                                                3 ^ (k + 1)) →
+                                          ↑S.card ≤
+                                            1 / η *
+                                                  Real.exp
+                                                    (CollatzAnalytic.DualExcessTwoThreeSeriesAndValleyTailFloorCore.syrValleyHarmonicTail
+                                                      u hu N) *
+                                                (↑(u N) + 1) *
+                                              CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrFullHarmonicTail
+                                                u N) ∧
+                          (∀ {N₁ : ℕ},
+                              1 ≤ N₁ →
+                                ∀ {η : ℝ},
+                                  0 < η →
+                                    (∀ (H₀ : ℕ),
+                                        2 ≤ H₀ →
+                                          ∃ H,
+                                            H₀ ≤ H ∧
+                                              η ≤
+                                                CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                                  (u N₁) H) →
+                                      (∀ (N₂ : ℕ),
+                                          N₁ ≤ N₂ →
+                                            ∀ (H₀ : ℕ),
+                                              2 ≤ H₀ →
+                                                ∃ H,
+                                                  H₀ ≤ H ∧
+                                                    1 / 2 * Real.exp (-(2 / 3 * C)) * η / 2 <
+                                                      CollatzAnalytic.RieszC2ParallelogramBalanceAndSpinePotentialLimitCore.spineFullRieszC2Pot
+                                                        (u N₂) H) ∧
+                                        (∃ δ_star,
+                                            0 < δ_star ∧
+                                              ∀ (N₂ : ℕ),
+                                                N₁ ≤ N₂ →
+                                                  ∀ (X₀ : ℕ),
+                                                    ∃ X,
+                                                      X₀ ≤ X ∧
+                                                        δ_star * ↑X <
+                                                          ↑(CollatzAnalytic.SeedInvariantBackwardTree.seedReachCount
+                                                              (CollatzAnalytic.SeedInvariantBackwardTree.ReachesSeed
+                                                                (u N₂))
+                                                              X)) ∧
+                                          ¬CollatzAnalytic.RidoutBridge1ClosureAndPairedDensityCore.AlmostAllBoundedOrbits) ∧
+                            (∀ {N : ℕ},
+                                1 ≤ N →
+                                  ∀ (K : ℕ),
+                                    (2 ^
+                                          ∑ j ∈ Finset.range K,
+                                            CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu (N + j)) *
+                                        ↑(u (N + K)) ≤
+                                      Real.exp (1 / 3 * C) * 3 ^ K * ↑(u N)) ∧
+                              (∀ (M : ℕ),
+                                  ∑ t ∈ Finset.Icc 1 M,
+                                      CollatzAnalytic.AdelicIdeleNormProductFormulaAndSupercriticalTamePrimeHeightCore.tameIdeleNorm
+                                        (u t) ≤
+                                    C) ∧
+                                ∀ {N : ℕ},
+                                  1 ≤ N →
+                                    ∀ (K : ℕ),
+                                      -Real.log
+                                            (CollatzAnalytic.AdelicIdeleNormProductFormulaAndSupercriticalTamePrimeHeightCore.tameIdeleNorm
+                                              (u (N + K))) ≤
+                                        1 / 3 * C + ↑K * Real.log 3 -
+                                            ↑(∑ j ∈ Finset.range K,
+                                                  CollatzAnalytic.LogDensityTreePackingAndCarryLockCore.syrExp u hu
+                                                    (N + j)) *
+                                              Real.log 2 +
+                                          Real.log ↑(u N)
+'CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.unconditional_supercritical_tier3c_promotion_suite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.frontier_cycle_superpoly_shell_forced_into_ergodic_exceptional_set : CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.ExactErgodicQuasiPolylogShellDecay →
+  ∃ C_ε,
+    0 < C_ε ∧
+      have α := 2 / (2 - Real.log 3 / Real.log 2) + 1 / 10;
+      have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+      have τ_ε := fun n => ⌊α * ↑(Nat.log 2 n)⌋₊;
+      have E_ε := {n | 1 ≤ n ∧ ∀ t ≤ τ_ε n, f_ε n < ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t n)};
+      (∀ (K : ℕ),
+          4 ≤ K →
+            CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.ergodicShellDensity E_ε K ≤
+              2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+        ∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness) (K t : ℕ),
+          4 ≤ K →
+            Real.exp (C_ε * Real.log (↑(K + 1) * Real.log 2) ^ 2) < ↑W.x_min →
+              2 ^ K ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t W.x_min →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut t W.x_min < 2 ^ (K + 1) →
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut t W.x_min ∈ E_ε
+'CollatzAnalytic.UnconditionalSupercriticalOrbitPromotionCore.frontier_cycle_superpoly_shell_forced_into_ergodic_exceptional_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

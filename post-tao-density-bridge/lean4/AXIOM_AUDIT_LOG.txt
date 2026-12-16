@@ -3734,3 +3734,55 @@ PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa_one_plus_eps_cycle_compressi
 'PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa_one_plus_eps_cycle_compression_and_zigzag_barrier' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_shortcut_orbit_harmonic_convergence : ∀
+  {x₀ : ℕ},
+  1 ≤ x₀ →
+    (Function.Injective fun n => PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[n] x₀) →
+      (Summable fun n => 1 / ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[n] x₀)) ∧
+        ∃ C,
+          0 < C ∧
+            ∀ (N : ℕ), ∑ n ∈ Finset.range N, 1 / ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[n] x₀) ≤ C
+'PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_shortcut_orbit_harmonic_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_syracuse_orbit_harmonic_convergence : ∀
+  {u : ℕ → ℕ},
+  (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+    Function.Injective u →
+      (∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + 1) →
+        (Summable fun t => 1 / ↑(u t)) ∧ ∃ C, 0 < C ∧ ∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C
+'PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_syracuse_orbit_harmonic_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_syracuse_orbit_log_power_harmonic_convergence : ∀
+  {u : ℕ → ℕ},
+  (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+    Function.Injective u →
+      (∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + 1) →
+        ∀ (p : ℕ), Summable fun t => Real.log ↑(u t) ^ p / ↑(u t)
+'PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_syracuse_orbit_log_power_harmonic_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.periodic_cycle_superpoly_shell_forced_into_ergodic_exceptional_set : ∃
+  C_ε,
+  0 < C_ε ∧
+    have α := 2 / (2 - Real.log 3 / Real.log 2) + 1 / 10;
+    have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+    have τ_ε := fun n => ⌊α * ↑(Nat.log 2 n)⌋₊;
+    have E_ε := {n | 1 ≤ n ∧ ∀ t ≤ τ_ε n, f_ε n < ↑(PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] n)};
+    (∀ (K : ℕ),
+        4 ≤ K → PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_ε K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+      ∀ {S x_min : ℕ},
+        1 ≤ S →
+          3 ≤ x_min →
+            PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[S] x_min = x_min →
+              (∀ (t : ℕ), x_min ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x_min) →
+                ∀ (K t : ℕ),
+                  4 ≤ K →
+                    Real.exp (C_ε * Real.log (↑(K + 1) * Real.log 2) ^ 2) < ↑x_min →
+                      2 ^ K ≤ PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x_min →
+                        PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x_min < 2 ^ (K + 1) →
+                          PostTaoBridge.DyadicShellNaturalDensity.collatzShortcut^[t] x_min ∈ E_ε
+'PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.periodic_cycle_superpoly_shell_forced_into_ergodic_exceptional_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

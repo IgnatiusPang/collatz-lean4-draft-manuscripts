@@ -117,6 +117,7 @@ PAPER_TARGETS = (
     "PostTaoBridge/StrictValleyDriftBase.lean",
     "PostTaoBridge/StrictValleyPairwiseABCRepulsion.lean",
     "PostTaoBridge/KappaOnePlusEpsCycleCompression.lean",
+    "PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean",
     "KernelVerification.lean",
 )
 
@@ -218,7 +219,7 @@ def main() -> None:
         log_path.write_text(log_txt, encoding="utf-8")
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=219)
+    audit_axiom_log(log_txt, expected_count=223)
 
 
 if __name__ == "__main__":

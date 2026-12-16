@@ -537,6 +537,8 @@ PAPER_TARGETS = (
     "CollatzAnalytic/Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore.lean",
     "CollatzAnalytic/RefinedTier3ANarrowedSeamsMasterCore.lean",
     "CollatzAnalytic/Campaign82Seam1Sub87AndSeam2Decomposition.lean",
+    "CollatzAnalytic/UnconditionalSupercriticalOrbitPromotionCore.lean",
+    "CollatzAnalytic/Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -763,7 +765,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=538)
+    audit_axiom_log(log_txt, expected_count=540)
 
 
 if __name__ == "__main__":

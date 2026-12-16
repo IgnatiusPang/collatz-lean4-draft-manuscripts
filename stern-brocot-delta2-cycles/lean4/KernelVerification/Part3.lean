@@ -41,6 +41,7 @@ import CollatzAnalytic.Campaign78AdaptiveCutCenteredL4BohrDecouplingAndThreeBand
 import CollatzAnalytic.Campaign79R545ThreeBandBranch2ClosureDE0166AndTier3ABridge
 import CollatzAnalytic.Campaign80ConditionalTier3AMasterTheoremAndSeamNormalForm
 import CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition
+import CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
@@ -444,5 +445,11 @@ kernel axiom footprint of declarations `392-462`:
 #print axioms CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.refined_tier3a_narrowed_seams_master
 #check @CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.campaign82_seam1_sub87_and_seam2_decomposition_suite
 #print axioms CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition.campaign82_seam1_sub87_and_seam2_decomposition_suite
+
+-- Campaign 84 (Track 84A): Unconditional Tier 3C Stage 1 Harmonic & Log-Power Convergence, Supercritical Orbit Promotion Suite (#440/#447/#452/#453/#458/#464/#491), & Frontier Cycle Shell Confinement (#537-#538)
+#check @CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion.unconditional_supercritical_tier3c_promotion_suite
+#print axioms CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion.unconditional_supercritical_tier3c_promotion_suite
+#check @CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion.frontier_cycle_superpoly_shell_forced_into_ergodic_exceptional_set
+#print axioms CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion.frontier_cycle_superpoly_shell_forced_into_ergodic_exceptional_set
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-17 -/
