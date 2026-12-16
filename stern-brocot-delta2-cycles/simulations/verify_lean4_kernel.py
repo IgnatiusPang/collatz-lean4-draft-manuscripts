@@ -448,6 +448,95 @@ PAPER_TARGETS = (
     "CollatzAnalytic/OpenAISelfSimilarCodingAttractorAndSimilarityDimensionCore.lean",
     "CollatzAnalytic/OpenAIInhomogeneousApproximationAndIrrationalRotationCore.lean",
     "CollatzAnalytic/Campaign65OrbitTailExtinctionZeroClimbABCActiveCarryAndOpenAIAttractor.lean",
+    "CollatzAnalytic/BackwardIntertwinerGoursatTriangleAndDE0154Core.lean",
+    "CollatzAnalytic/AdelicProductFormulaAndMultiEpisodeHeightRigidityCore.lean",
+    "CollatzAnalytic/HalaszFiberEnergyAndParikhSumProductCarryCore.lean",
+    "CollatzAnalytic/FalconerDyadicRieszEnergyAndFrostmanCollisionCore.lean",
+    "CollatzAnalytic/ModularSpectralTraceFormulaAndDE0155UnitBlindnessCore.lean",
+    "CollatzAnalytic/TwoThreeFejerEquidistributionAndVanDerCorputCore.lean",
+    "CollatzAnalytic/Campaign66LanglandsAdelicTraceIntertwinersHalaszAndFalconer.lean",
+    "CollatzAnalytic/TreePotentialQuadraticLeakageAndGoursatSpineGapCore.lean",
+    "CollatzAnalytic/EsscherTiltedRenewalAndSupercriticalAdelicDecayCore.lean",
+    "CollatzAnalytic/PrefixRadixAffineDisjointnessAndFrostmanPackingCore.lean",
+    "CollatzAnalytic/OrliczLLogLCarryTailCompressionAndDE0156Core.lean",
+    "CollatzAnalytic/CRTDirichletCharacterTransportAndCoupledTraceCore.lean",
+    "CollatzAnalytic/IterativeLargeSieveBootstrapAndBilinearGramDualityCore.lean",
+    "CollatzAnalytic/Campaign67TreeLeakageEsscherRadixOrliczCRTAndLargeSieve.lean",
+    "CollatzAnalytic/RecursiveTreePotentialHolderAndSpineGapCore.lean",
+    "CollatzAnalytic/GeodesicMatrixScalingAndSupercriticalTraceRigidityCore.lean",
+    "CollatzAnalytic/StrongRayleighNegativeAssociationAndDE0157CarryBarrierCore.lean",
+    "CollatzAnalytic/PretentiousDistanceTwoThreeExcisionAndCharacterCouplingCore.lean",
+    "CollatzAnalytic/InhomogeneousDuffinSchaefferTotientPackingCore.lean",
+    "CollatzAnalytic/MobiusCubicLargeSieveAmplificationAndGramContractionCore.lean",
+    "CollatzAnalytic/Campaign68RecursivePotentialsGeodesicRayleighPretentiousDSAndCubicSieve.lean",
+    "CollatzAnalytic/W113TubeFrostmanPointBallAndPrefixRadixDischargeCore.lean",
+    "CollatzAnalytic/MiddleCorridorPFactorSeamAndDE0127PinskerPinchCore.lean",
+    "CollatzAnalytic/PadicHodgeWeakAdmissibilityAndKirchhoffSpineRigidityCore.lean",
+    "CollatzAnalytic/BrownMeasureLogDetDerivativeAndSupercriticalVarianceCore.lean",
+    "CollatzAnalytic/PrimePacketConditionalOrbitEntropyAndTubeDisintegrationCore.lean",
+    "CollatzAnalytic/RotationWeightSuperlevelArcsAndDiophantineTailCore.lean",
+    "CollatzAnalytic/Campaign69W113TubeFrostmanMiddleCorridorSeamPadicHodgeBrownAndRotation.lean",
+    "CollatzAnalytic/W113CutStateProductConvolutionSmoothingAndDoeblinMinorizationCore.lean",
+    "CollatzAnalytic/PiExponentDeterminantContradictionAndTwoThreeLogIrrationalityCore.lean",
+    "CollatzAnalytic/MultiScaleValleyKakeyaShellPinchAndDE0127ThresholdCore.lean",
+    "CollatzAnalytic/UnimodularEscapeCollisionTailAndDoeblinGoursatGapCore.lean",
+    "CollatzAnalytic/AdelicIdeleNormProductFormulaAndSupercriticalTamePrimeHeightCore.lean",
+    "CollatzAnalytic/SmoothTotientFiberOrbitGrowthEquivariantProjectionAndCampaign70SynthesisCore.lean",
+    "CollatzAnalytic/Campaign70CutStateConvolutionPiExponentKakeyaUnimodularAdelicAndSmoothFibers.lean",
+    "CollatzAnalytic/W113CutStateCartesianFactorizationAndTwoCarryConvolutionCore.lean",
+    "CollatzAnalytic/W113ShellStratifiedParsevalL2DischargeAndDE0159BarrierCore.lean",
+    "CollatzAnalytic/MultiScaleDyadicLayerCakeSteinerAndShiftedShellPinchCore.lean",
+    "CollatzAnalytic/MultiScaleWeightedPinskerAndDE0127MiddleCorridorSynthesisCore.lean",
+    "CollatzAnalytic/Campaign71W113CutStateParsevalAndLayerCakePinsker.lean",
+    "CollatzAnalytic/W113ExactIntegerLiftAndDE0161PrefixAdditiveEnergyBarrierCore.lean",
+    "CollatzAnalytic/W113AsymmetricCutAdditiveEnergyL4DischargeAndShellSharpeningCore.lean",
+    "CollatzAnalytic/MultiShellLogFreePinskerPinchAndGlobalSteinerLogScaleCore.lean",
+    "CollatzAnalytic/LowShellTallVsFlatExcursionDichotomyAndShortReturnPinchCore.lean",
+    "CollatzAnalytic/Campaign72AsymmetricL4AdditiveEnergyAndMultiShellPinch.lean",
+    "CollatzAnalytic/W113DE0162UniversalMDiagonalBarrierAndAt58WeakeningCore.lean",
+    "CollatzAnalytic/W113TwoAdicToThreeAdicPrefixAdditiveEnergyBridgeCore.lean",
+    "CollatzAnalytic/W113ThreeAdicWordCTowerSubmultiplicativityCore.lean",
+    "CollatzAnalytic/LowShellShortFlatMonochromaticPigeonholeAndConstantBandPinchCore.lean",
+    "CollatzAnalytic/Campaign73ThreeAdicTowerAt58AndMonochromaticPinch.lean",
+    "CollatzAnalytic/W113DE0163FourierSpikeBarrierAndDirectTwoToThreeAdicL2DualityCore.lean",
+    "CollatzAnalytic/W113ThreeAdicFejerBohrKernelDualityCore.lean",
+    "CollatzAnalytic/W113ThreeAdicWordCInjectivityAndDiagonalL2CapCore.lean",
+    "CollatzAnalytic/LowShellDenseBandRunDecompositionAndMonochromaticWordSplitCore.lean",
+    "CollatzAnalytic/Campaign74DirectThreeAdicFejerDualityAndDenseBandPinch.lean",
+    "CollatzAnalytic/W113ThreeAdicFejerLeeDecayAndHighValuationTailCore.lean",
+    "CollatzAnalytic/W113ThreeAdicExactProductFactorisationAndCosetFibreBase.lean",
+    "CollatzAnalytic/W113ThreeAdicExactProductFactorisationAndCosetFibreCore.lean",
+    "CollatzAnalytic/W113ThreeAdicCosetFibrePhysicalInversionAndDiagonalSplitCore.lean",
+    "CollatzAnalytic/LowShellBranch2TwoWayClosureAndMonochromaticAffinePinchCore.lean",
+    "CollatzAnalytic/Campaign75ThreeAdicValuationTailProductCosetDualityAndBranch2Closure.lean",
+    "CollatzAnalytic/W113DE0164CosetFibreResonantBarrierAndBohrProgressionReductionCore.lean",
+    "CollatzAnalytic/W113BohrProgressionDyadicShellsAndPrefixPlateauCapCore.lean",
+    "CollatzAnalytic/W113BohrProgressionProductDecouplingAnd135ExpulsionCore.lean",
+    "CollatzAnalytic/LowShellBranch2DeepResidenceExpulsionAndBranch3RunCapCore.lean",
+    "CollatzAnalytic/Campaign76BohrProgressionDE0164PrefixPlateauAndMonochromaticRunCap.lean",
+    "CollatzAnalytic/W113ThreeAdicBohrBallCollisionReductionAnd135ExpulsionCore.lean",
+    "CollatzAnalytic/W113ThreeAdicBohrBallPrefixPeelingAndSelfSimilarRecursionCore.lean",
+    "CollatzAnalytic/W113BohrProgressionUpperTailDischargeAndSmallBallDiophantineCore.lean",
+    "CollatzAnalytic/LowShellBranch2ConcreteOrbitBridgeAndBranch3ClosedFibreExpulsionCore.lean",
+    "CollatzAnalytic/Campaign77ThreeAdicBohrBallPrefixPeelingAndOrbitStepBranch2Closure.lean",
+    "CollatzAnalytic/W113AdaptiveCutCenteredL4BohrDecouplingCore.lean",
+    "CollatzAnalytic/W113CenteredL4To135ExpulsionAndSuffixBohrL4BridgeCore.lean",
+    "CollatzAnalytic/LowShellBranch2ThreeBandCoveringAndDownCrossingPinskerCore.lean",
+    "CollatzAnalytic/LowShellBranch3NonMonochromaticSwitchingAndShortExcursionDichotomyCore.lean",
+    "CollatzAnalytic/Campaign78AdaptiveCutCenteredL4BohrDecouplingAndThreeBandBranch2Closure.lean",
+    "CollatzAnalytic/R545ThreeBandSublinearResidenceAndBranch2UnconditionalCore.lean",
+    "CollatzAnalytic/Branch3ShortExcursionL4CollapseAndBaseShellPinchCore.lean",
+    "CollatzAnalytic/DE0166SingleExcursionABCBarrierAndPairDifferenceCore.lean",
+    "CollatzAnalytic/ConditionalTier3AThreeBandAndLongTypeReductionCore.lean",
+    "CollatzAnalytic/Campaign79R545ThreeBandBranch2ClosureDE0166AndTier3ABridge.lean",
+    "CollatzAnalytic/FrontierWitnessSharpCeilingBoxScaleAndDichotomyCore.lean",
+    "CollatzAnalytic/Tier3ATwoSeamIsolationAndExitFreeCollapseCore.lean",
+    "CollatzAnalytic/ConditionalTier3AMasterTheoremCore.lean",
+    "CollatzAnalytic/Campaign80ConditionalTier3AMasterTheoremAndSeamNormalForm.lean",
+    "CollatzAnalytic/Seam1SubPowerEightSeventhsDischargeAndRadicalSurplusCore.lean",
+    "CollatzAnalytic/Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore.lean",
+    "CollatzAnalytic/RefinedTier3ANarrowedSeamsMasterCore.lean",
+    "CollatzAnalytic/Campaign82Seam1Sub87AndSeam2Decomposition.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -616,7 +705,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 462) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 512) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -648,7 +737,7 @@ def main() -> None:
     mode.add_argument(
         "--rebuild",
         action="store_true",
-        help="Recompile all 429 Lean targets in topological parallel DAG order from source",
+        help="Recompile all 490 Lean targets in topological parallel DAG order from source",
     )
     mode.add_argument(
         "--incremental",
@@ -672,10 +761,10 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=462)
+    audit_axiom_log(log_txt, expected_count=536)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-16
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-17

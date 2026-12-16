@@ -330,12 +330,12 @@ lemma obd_deep_dispersion_card_le {S x_min K M N_buck : ℕ}
     (hNb : N_buck = Nat.floor ((W_0 + η) / ε_s) + 1)
     (hk_gap : ((K + M : ℕ) : ℝ) / (3 * (x_min : ℝ)) < η)
     (hCdisp_ge : 1 ≤ C_disp)
-    (hL2 : ∀ (a_base : ℝ) (L₁ L₂ A : ℕ), 1 ≤ L₁ → 1 ≤ L₂ → A ≤ L₁ →
-      let U := (Finset.univ.filter (inFixedStrip (Real.log 2 / Real.log 3) a_base W_strip L₁)).filter
-        (fun u => onesTotal L₁ (extendWord L₁ u) = A)
-      ∑ x : ZMod (2 ^ L₂),
-        (((U.filter (fun u => (wordShortcutOut L₁ (extendWord L₁ u) : ZMod (2 ^ L₂)) = x)).card : ℝ)) ^ 2 ≤
-        C_disp * ((U.card : ℝ) + (U.card : ℝ) ^ 2 / (2 : ℝ) ^ L₂))
+    (hL2 : ∀ (a_base : ℝ) (A : ℕ), A ≤ K →
+      let U := (Finset.univ.filter (inFixedStrip (Real.log 2 / Real.log 3) a_base W_strip K)).filter
+        (fun u => onesTotal K (extendWord K u) = A)
+      ∑ x : ZMod (2 ^ M),
+        (((U.filter (fun u => (wordShortcutOut K (extendWord K u) : ZMod (2 ^ M)) = x)).card : ℝ)) ^ 2 ≤
+        C_disp * ((U.card : ℝ) + (U.card : ℝ) ^ 2 / (2 : ℝ) ^ M))
     (I_deep : Finset ℕ) (hI_sub_S : I_deep ⊆ Finset.range S)
     (hI_band : ∀ t ∈ I_deep, ∀ j ≤ K + M,
       (53 / 10 : ℝ) * (x_min : ℝ) ≤ (iterShortcut (t + j) x_min : ℝ) ∧
@@ -531,7 +531,7 @@ lemma obd_deep_dispersion_card_le {S x_min K M N_buck : ℕ}
         (((U₁ ×ˢ W₂).filter (fun uw => uw.2 - ϕ uw.1 = s₀)).card : ℝ) := by
       exact_mod_cast Finset.card_le_card_of_injOn _ hmaps_uv hinj_uv
     have hpars := zmod_fibre_indicator_parseval_bound hM1 U₁ W₂ ϕ s₀
-    have hL2_u := hL2 (-((j₁ : ℝ) + 1) * ε_s) K M A hK1 hM1 hA_le_K
+    have hL2_u := hL2 (-((j₁ : ℝ) + 1) * ε_s) A hA_le_K
     dsimp only at hL2_u
     have hU_card : (U₁.card : ℝ) ≤ (2 : ℝ) ^ 64 * (2 : ℝ) ^ (h_cert * (K : ℝ)) :=
       (by exact_mod_cast Finset.card_filter_le _ _ : (U₁.card : ℝ) ≤ (rowU j₁).card).trans

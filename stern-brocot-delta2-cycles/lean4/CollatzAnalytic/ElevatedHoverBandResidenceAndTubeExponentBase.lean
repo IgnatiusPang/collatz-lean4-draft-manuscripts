@@ -477,6 +477,64 @@ theorem elevated_hover_band_general_tube_card_bound
     hhr_eq hBexp_eq hCF_eq hCM_eq hXs hCS_eq hCt_eq hk_le_cx (fun t ht => (Finset.mem_filter.mp ht).2) hinj_word
   rw [← hhr_eq]; linarith
 
+/-- **General Arbitrary-Altitude Deep-Subset Card Bound (`Track 54A`, reused in `#525`):**
+Bounds any subset `I_sub ⊆ hoverBandSet S x_min B₁ B₂` whose points remain in `[B₁ * x_min, B₂ * x_min]`
+throughout `[t, t + hoverBoxScale x_min B₂]`, with zero `hoverExitSet` overhead. -/
+theorem elevated_hover_band_deep_subset_card_bound
+    {W F : ℕ} {B₁ B₂ : ℝ} (hW : W < 128) (hF : 1 ≤ F) (hF_cert : (iterTubeTree W 24 41 64 (initTubeTree W)).foldMax ≤ F)
+    (hB1 : 1 ≤ B₁) (hB12 : B₁ ≤ B₂)
+    (hfit0 : (65 : ℝ) * (Real.log (B₂ / B₁) / Real.log 3) +
+      (64 : ℝ) * |((24 + 41 : ℕ) : ℝ) * (Real.log 2 / Real.log 3) - (41 : ℝ)| < (W + 1 : ℝ)) :
+    ∃ C_tube : ℝ, 0 < C_tube ∧
+      ∀ (S x_min : ℕ), 1 ≤ S → 3 ≤ x_min → iterShortcut S x_min = x_min →
+        (∀ p, 1 ≤ p → p < S → iterShortcut p x_min ≠ x_min) →
+        ∀ (I_sub : Finset ℕ), I_sub ⊆ hoverBandSet S x_min B₁ B₂ →
+          (∀ t ∈ I_sub, ∀ j ≤ hoverBoxScale x_min B₂,
+            B₁ * (x_min : ℝ) ≤ (iterShortcut (t + j) x_min : ℝ) ∧
+            (iterShortcut (t + j) x_min : ℝ) ≤ B₂ * (x_min : ℝ)) →
+          (I_sub.card : ℝ) ≤ C_tube * (B₂ * (x_min : ℝ)) ^ (Real.log (F : ℝ) / ((64 : ℝ) * Real.log 2)) := by
+  let err_r : ℝ := (64 : ℝ) * |((24 + 41 : ℕ) : ℝ) * (Real.log 2 / Real.log 3) - (41 : ℝ)|
+  obtain ⟨W_0, hW0_eq⟩ : ∃ x : ℝ, x = Real.log (B₂ / B₁) / Real.log 3 := ⟨_, rfl⟩
+  let gap_W : ℝ := (W + 1 : ℝ) - (65 * W_0 + err_r)
+  have hgap_pos : 0 < gap_W := by dsimp [gap_W, err_r]; rw [hW0_eq]; linarith
+  obtain ⟨ε_s, hεs_eq⟩ : ∃ x : ℝ, x = gap_W / (4 * 65) := ⟨_, rfl⟩
+  obtain ⟨η, hη_eq⟩ : ∃ x : ℝ, x = gap_W / (4 * 65) := ⟨_, rfl⟩
+  have hεs_pos : 0 < ε_s := by rw [hεs_eq]; positivity
+  have hη_pos : 0 < η := by rw [hη_eq]; positivity
+  obtain ⟨W_strip, hWs_eq⟩ : ∃ x : ℝ, x = W_0 + 2 * η + ε_s := ⟨_, rfl⟩
+  have hW0_nn : 0 ≤ W_0 := by rw [hW0_eq]; exact div_nonneg (Real.log_nonneg ((one_le_div (by linarith : 0 < B₁)).mpr hB12)) (Real.log_pos (by norm_num)).le
+  have hW_nn : 0 ≤ W_strip := by rw [hWs_eq]; positivity
+  have hfit : ((24 + 41 : ℕ) : ℝ) * W_strip + err_r < W + 1 := by
+    have hmul : (65 : ℝ) * (2 * η + ε_s) = (3 / 4 : ℝ) * gap_W := by rw [hη_eq, hεs_eq]; ring
+    rw [show (24 + 41 : ℕ) = 65 by decide, Nat.cast_ofNat, hWs_eq]; linarith [mul_add (65 : ℝ) W_0 (2 * η + ε_s)]
+  obtain ⟨N_buck, hNb_eq⟩ : ∃ n : ℕ, n = Nat.floor ((W_0 + η) / ε_s) + 1 := ⟨_, rfl⟩
+  obtain ⟨C_ceil, hCc_eq⟩ : ∃ n : ℕ, n = 4 * (Nat.ceil B₂ + 1) := ⟨_, rfl⟩
+  have hC4 : 4 ≤ C_ceil := by have : 1 ≤ Nat.ceil B₂ := Nat.one_le_ceil_iff.mpr (by linarith); omega
+  obtain ⟨h_r, hhr_eq⟩ : ∃ x : ℝ, x = Real.log (F : ℝ) / ((64 : ℝ) * Real.log 2) := ⟨_, rfl⟩
+  obtain ⟨B_exp, hBexp_eq⟩ : ∃ x : ℝ, x = (C_ceil : ℝ) / B₂ := ⟨_, rfl⟩
+  obtain ⟨C_F, hCF_eq⟩ : ∃ x : ℝ, x = (F : ℝ) * Real.exp (Real.log (F : ℝ) * Real.log B_exp / ((64 : ℝ) * Real.log 2)) := ⟨_, rfl⟩
+  obtain ⟨C_main, hCM_eq⟩ : ∃ x : ℝ, x = (N_buck : ℝ) * (2 : ℝ) ^ (64 : ℕ) * C_F := ⟨_, rfl⟩
+  obtain ⟨X_small, hXs⟩ := exists_nat_ge ((3 / (3 * η * Real.log 2) + (C_ceil : ℝ) + 1) ^ 2)
+  obtain ⟨C_small, hCS_eq⟩ : ∃ x : ℝ, x = (C_ceil : ℝ) * (X_small : ℝ) := ⟨_, rfl⟩
+  obtain ⟨C_tube, hCt_eq⟩ : ∃ x : ℝ, x = max C_main C_small + 1 := ⟨_, rfl⟩
+  have hCF_nn : 0 ≤ C_F := by rw [hCF_eq]; positivity
+  have hCM_nn : 0 ≤ C_main := by rw [hCM_eq]; positivity
+  have hCS_nn : 0 ≤ C_small := by rw [hCS_eq]; positivity
+  have hCt_pos : 0 < C_tube := by rw [hCt_eq]; positivity
+  refine ⟨C_tube, hCt_pos, fun S x_min hS hx3 hcyc hprim I_sub hsub hstay => ?_⟩
+  set k_B := hoverBoxScale x_min B₂
+  have hk_le_cx : 2 ^ k_B ≤ C_ceil * x_min := by
+    have hlog := Nat.pow_log_le_self 2 (Nat.mul_ne_zero (Nat.succ_ne_zero (Nat.ceil B₂)) (by omega : x_min ≠ 0))
+    have hk_pow : 2 ^ k_B = 4 * 2 ^ Nat.log 2 ((Nat.ceil B₂ + 1) * x_min) := by dsimp [k_B, hoverBoxScale]; rw [pow_add]; norm_num; ring
+    calc 2 ^ k_B = 4 * 2 ^ Nat.log 2 ((Nat.ceil B₂ + 1) * x_min) := hk_pow
+      _ ≤ 4 * ((Nat.ceil B₂ + 1) * x_min) := Nat.mul_le_mul_left 4 hlog
+      _ = C_ceil * x_min := by rw [hCc_eq]; ring
+  have hinj_word : Set.InjOn (fun t => parityVec k_B (iterShortcut t x_min)) (I_sub : Set ℕ) :=
+    (hover_band_local_box_word_inj hS (by omega) hB1 hB12 hcyc hprim).mono (Finset.coe_subset.mpr hsub)
+  have hdeep_le := ehb_deep_card_bound hS hx3 hW hF hC4 hB1 hB12 hεs_pos hη_pos hW0_eq hWs_eq hW_nn hfit hNb_eq hF_cert
+    hhr_eq hBexp_eq hCF_eq hCM_eq hXs hCS_eq hCt_eq hk_le_cx hstay hinj_word
+  rwa [← hhr_eq]
+
 /-- **Elevated Hover-Band `65/41` Exponent-Shaving Lock (`Track 54A`, `> 72.1%`):** -/
 theorem elevated_hover_band_65_41_exponent_shaving_lock
     {B₁ B₂ c₀ : ℝ} (hB1 : 1 ≤ B₁) (hB12 : B₁ ≤ B₂) (hRatio : B₂ / B₁ ≤ 350 / 53)

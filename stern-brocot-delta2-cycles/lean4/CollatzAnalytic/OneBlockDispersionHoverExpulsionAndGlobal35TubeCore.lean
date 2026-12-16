@@ -56,7 +56,29 @@ def TubeOutputModTwoPowL2Bound : Prop :=
           (((U.filter (fun u => (wordShortcutOut K (extendWord K u) : ZMod (2 ^ M)) = x)).card : ℝ)) ^ 2 ≤
           C_disp * ((U.card : ℝ) + (U.card : ℝ) ^ 2 / (2 : ℝ) ^ M)
 
-private lemma obd_near_exits_le {S x_min k₀ : ℕ} {B₁ B₂ : ℝ} (hS : 1 ≤ S) (hcyc : iterShortcut S x_min = x_min) :
+/-- **One-Block `L²` Dispersion Restricted to `#431` Parameters (`128 ≤ K`, `M = ⌊0.58 K⌋`):**
+Exact weakening of `TubeOutputModTwoPowL2Bound` matching every call site in the `[5.30, 35]`
+hover-expulsion proof (`#501`), bypassing `DE-0162` at large `M`. -/
+def TubeOutputModTwoPowL2BoundAt58 : Prop :=
+  ∀ W_strip : ℝ, 0 ≤ W_strip →
+    (65 : ℝ) * W_strip + (64 : ℝ) * |(65 : ℝ) * (Real.log 2 / Real.log 3) - (41 : ℝ)| < 114 →
+    ∃ C_disp : ℝ, 1 ≤ C_disp ∧
+      ∀ (a_base : ℝ) (K A : ℕ), 128 ≤ K → A ≤ K →
+        let M := (58 * K) / 100
+        let U := (Finset.univ.filter (inFixedStrip (Real.log 2 / Real.log 3) a_base W_strip K)).filter
+          (fun u => onesTotal K (extendWord K u) = A)
+        ∑ x : ZMod (2 ^ M),
+          (((U.filter (fun u => (wordShortcutOut K (extendWord K u) : ZMod (2 ^ M)) = x)).card : ℝ)) ^ 2 ≤
+          C_disp * ((U.card : ℝ) + (U.card : ℝ) ^ 2 / (2 : ℝ) ^ M)
+
+theorem tubeOutputModTwoPowL2Bound_implies_at58 :
+    TubeOutputModTwoPowL2Bound → TubeOutputModTwoPowL2BoundAt58 := by
+  intro hdisp W_strip hW_nn hW_lt
+  obtain ⟨C_disp, hC_ge, hinst⟩ := hdisp W_strip hW_nn hW_lt
+  refine ⟨C_disp, hC_ge, fun a_base K A hK128 hAK => ?_⟩
+  exact hinst a_base K ((58 * K) / 100) A (by omega) (by omega) hAK
+
+lemma obd_near_exits_le {S x_min k₀ : ℕ} {B₁ B₂ : ℝ} (hS : 1 ≤ S) (hcyc : iterShortcut S x_min = x_min) :
     let I_hov := hoverBandSet S x_min B₁ B₂
     let I_deep := I_hov.filter (fun t => ∀ j ≤ k₀, B₁ * (x_min : ℝ) ≤ (iterShortcut (t + j) x_min : ℝ) ∧
       (iterShortcut (t + j) x_min : ℝ) ≤ B₂ * (x_min : ℝ))
@@ -115,7 +137,7 @@ private lemma obd_near_exits_le {S x_min k₀ : ℕ} {B₁ B₂ : ℝ} (hS : 1 �
   exact (Finset.card_le_card_of_injOn phi hmaps hinj).trans
     (by rw [Finset.card_product, Finset.card_range]; exact Nat.mul_le_mul_left _ (by omega))
 
-private lemma obd_log_xmin_cap {x_min X_small : ℕ} {η C_ceil : ℝ} (hC : 4 ≤ C_ceil) (hη : 0 < η)
+lemma obd_log_xmin_cap {x_min X_small : ℕ} {η C_ceil : ℝ} (hC : 4 ≤ C_ceil) (hη : 0 < η)
     (hx_pos : 0 < x_min) (hlog_bd : η * (3 * (x_min : ℝ)) ≤ Real.log (C_ceil * (x_min : ℝ)) / Real.log 2)
     (hXs : (3 / (3 * η * Real.log 2) + C_ceil + 1) ^ 2 ≤ (X_small : ℝ)) :
     (x_min : ℝ) ≤ (X_small : ℝ) := by
@@ -182,7 +204,8 @@ private lemma obd_deep_53_35_tube_bound
       (64 : ℝ) * |((24 + 41 : ℕ) : ℝ) * (Real.log 2 / Real.log 3) - (41 : ℝ)| < (113 + 1 : ℝ))
     (hNb : N_buck = Nat.floor ((Real.log (35 / (53 / 10 : ℝ)) / Real.log 3 + η) / ε_s) + 1)
     (hCdisp_ge : 1 ≤ C_disp)
-    (hL2 : ∀ (a_base : ℝ) (K M A : ℕ), 1 ≤ K → 1 ≤ M → A ≤ K →
+    (hL2 : ∀ (a_base : ℝ) (K A : ℕ), 128 ≤ K → A ≤ K →
+      let M := (58 * K) / 100
       let U := (Finset.univ.filter (inFixedStrip (Real.log 2 / Real.log 3) a_base W_strip K)).filter
         (fun u => onesTotal K (extendWord K u) = A)
       ∑ x : ZMod (2 ^ M),
@@ -224,8 +247,8 @@ private lemma obd_deep_53_35_tube_bound
           (iterShortcut (t + j) x_min : ℝ) ≤ 35 * (x_min : ℝ) := fun t ht => (Finset.mem_filter.mp ht).2
     have hWs' : W_strip = Real.log (35 / (53 / 10 : ℝ)) / Real.log 3 + 2 * η + ε_s := hW0_eq.symm
     have hd := obd_deep_dispersion_card_le (S := S) (x_min := x_min) (K := K) (M := M) (N_buck := N_buck)
-      hS hx3 hbig.1 rfl rfl hcyc hprim hεs_pos hη_pos rfl hWs' hW_nn hfit hNb hbig.2 hCdisp_ge hL2
-      I_deep hsub_S hsub_band
+      hS hx3 hbig.1 rfl rfl hcyc hprim hεs_pos hη_pos rfl hWs' hW_nn hfit hNb hbig.2 hCdisp_ge
+      (fun a_base A hA => hL2 a_base K A hbig.1 hA) I_deep hsub_S hsub_band
     have hCm_le : C_main ≤ C_tube := (le_max_left _ _).trans (by rw [hCt_eq]; linarith)
     exact (hd.trans_eq (by rw [hCm_eq])).trans (mul_le_mul_of_nonneg_right hCm_le (by positivity))
   · have hinj_y := (obd_primitive_cycle_injOn hS hcyc hprim).mono (Finset.coe_subset.mpr hsub_S)
@@ -274,12 +297,10 @@ private lemma obd_deep_53_35_tube_bound
       _ ≤ C_tube := (le_max_right _ _).trans (by rw [hCt_eq]; linarith)
       _ ≤ C_tube * (x_min : ℝ) ^ (47 / 100 : ℝ) := le_mul_of_one_le_right hCt_pos.le hx47
 
-/-- **`EffectiveABC`-Free `[5.30 x_min, 35 x_min]` Hover Expulsion (`Track 60C`, `#431`):**
-From `TubeOutputModTwoPowL2Bound` and `TwoThreeLogIrrationalityExponentTwo` alone (zero
-`EffectiveABCHypothesis`), any primitive shortcut cycle spends at most
-`2 * |E| * (hoverBoxScale x_min 35 + 128) + C_exp * S^(95/100)` steps inside `[5.30 x_min, 35 x_min]`. -/
-theorem one_block_dispersion_expels_53_35_hover_without_abc
-    (hdisp : TubeOutputModTwoPowL2Bound) (hmu : TwoThreeLogIrrationalityExponentTwo) :
+/-- **`EffectiveABC`-Free `[5.30 x_min, 35 x_min]` Hover Expulsion at `M = ⌊0.58 K⌋` (`Track 73A`, `#501`):**
+Identical to `#431`, requiring only `TubeOutputModTwoPowL2BoundAt58` (`128 ≤ K`, `M = (58 * K) / 100`). -/
+theorem one_block_dispersion_expels_53_35_hover_at58_without_abc
+    (hdisp : TubeOutputModTwoPowL2BoundAt58) (hmu : TwoThreeLogIrrationalityExponentTwo) :
     ∃ C_exp : ℝ, 0 < C_exp ∧
       ∀ (S x_min : ℕ), 1 ≤ S → 3 ≤ x_min → iterShortcut S x_min = x_min →
         (∀ p, 1 ≤ p → p < S → iterShortcut p x_min ≠ x_min) →
@@ -371,6 +392,22 @@ theorem one_block_dispersion_expels_53_35_hover_without_abc
     _ ≤ C_exp * (S : ℝ) ^ (95 / 100 : ℝ) := mul_le_mul_of_nonneg_right (by dsimp [C_exp]; linarith) (by positivity)
   linarith
 
+/-- **`EffectiveABC`-Free `[5.30 x_min, 35 x_min]` Hover Expulsion (`Track 60C`, `#431`):**
+From `TubeOutputModTwoPowL2Bound` and `TwoThreeLogIrrationalityExponentTwo` alone (zero
+`EffectiveABCHypothesis`), any primitive shortcut cycle spends at most
+`2 * |E| * (hoverBoxScale x_min 35 + 128) + C_exp * S^(95/100)` steps inside `[5.30 x_min, 35 x_min]`. -/
+theorem one_block_dispersion_expels_53_35_hover_without_abc
+    (hdisp : TubeOutputModTwoPowL2Bound) (hmu : TwoThreeLogIrrationalityExponentTwo) :
+    ∃ C_exp : ℝ, 0 < C_exp ∧
+      ∀ (S x_min : ℕ), 1 ≤ S → 3 ≤ x_min → iterShortcut S x_min = x_min →
+        (∀ p, 1 ≤ p → p < S → iterShortcut p x_min ≠ x_min) →
+        (∀ t : ℕ, x_min ≤ iterShortcut t x_min) →
+        ((hoverBandSet S x_min (53 / 10) 35).card : ℝ) ≤
+          2 * ((hoverExitSet S x_min (53 / 10) 35).card : ℝ) * ((hoverBoxScale x_min 35 + 128 : ℕ) : ℝ) +
+          C_exp * (S : ℝ) ^ (95 / 100 : ℝ) :=
+  one_block_dispersion_expels_53_35_hover_at58_without_abc
+    (tubeOutputModTwoPowL2Bound_implies_at58 hdisp) hmu
+
 /-! ## 2. Global `19/12` `W=64, r=32` Tube Certificate & Exit-Free `[1, 35]` `EffectiveABC` Surplus (`#431`) -/
 
 /-- Certified `19/12` global `[1, 35]` (`W = 64`, `r = 32`) tube count `185738832 < 2^28`. -/
@@ -379,17 +416,15 @@ theorem tube_19_12_w64_r32_cert :
     185738832 < 2 ^ 28 :=
   ⟨by decide, by decide⟩
 
-/-- **Global Exit-Free `[x_min, 35 x_min]` `W=64` Tube Bound & `EffectiveABC` Radical Surplus (`Track 60C`, `#431`):** -/
-theorem global_exit_free_1_35_tube_and_abc_radical_surplus
-    (habc : EffectiveABCHypothesis) :
-    (∃ C_glob : ℝ, 0 < C_glob ∧
-      ∀ (S x_min : ℕ), 1 ≤ S → 3 ≤ x_min → iterShortcut S x_min = x_min →
-        (∀ p, 1 ≤ p → p < S → iterShortcut p x_min ≠ x_min) →
-        (∀ t : ℕ, (x_min : ℝ) ≤ (iterShortcut t x_min : ℝ) ∧ (iterShortcut t x_min : ℝ) ≤ 35 * (x_min : ℝ)) →
-        (S : ℝ) ≤ C_glob * (x_min : ℝ) ^ (7 / 8 : ℝ)) ∧
-    (∃ c_ε : ℝ, 0 < c_ε ∧ ∀ P m : ℕ, 1 ≤ P → 1 ≤ m →
-      c_ε * ((2 : ℝ) ^ P) ^ (16 / 17 : ℝ) ≤ (radNat (absTwoThreeDiff P m) : ℝ)) := by
-  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+/-- Certified `19/12` `[1, 35]` strip parameters fitting `W = 64 < 128` (`up = 7, dn = 12, r = 32`). -/
+lemma tube_19_12_strip_params :
+    ∃ (ε_s η W_strip : ℝ) (N_buck : ℕ),
+      0 < ε_s ∧ 0 < η ∧
+      Real.log 35 / Real.log 3 + 2 * η + ε_s = W_strip ∧
+      0 ≤ W_strip ∧
+      ((7 + 12 : ℕ) : ℝ) * W_strip +
+        (32 : ℝ) * |((7 + 12 : ℕ) : ℝ) * (Real.log 2 / Real.log 3) - (12 : ℝ)| < (64 + 1 : ℝ) ∧
+      N_buck = Nat.floor ((Real.log 35 / Real.log 3 + η) / ε_s) + 1 := by
   have hl3 : 0 < Real.log 3 := Real.log_pos (by norm_num)
   have hlog35 : Real.log 35 / Real.log 3 < 13 / 4 := by
     have h1 := Real.log_lt_log (by positivity) (by norm_num : (35 : ℝ) ^ 4 < (3 : ℝ) ^ 13)
@@ -428,7 +463,22 @@ theorem global_exit_free_1_35_tube_and_abc_radical_surplus
     have hmul : (19 : ℝ) * (2 * η + ε_s) = (3 / 4 : ℝ) * gap_W := by dsimp [η, ε_s]; ring
     rw [show (7 + 12 : ℕ) = 19 by decide, Nat.cast_ofNat]; dsimp [W_strip, gap_W] at hmul ⊢
     linarith [mul_add (19 : ℝ) W_0 (2 * η + ε_s)]
-  let N_buck : ℕ := Nat.floor ((W_0 + η) / ε_s) + 1
+  exact ⟨ε_s, η, W_strip, Nat.floor ((W_0 + η) / ε_s) + 1, hεs_pos, hη_pos, rfl, hW_nn, hfit, rfl⟩
+
+/-- Unconditional `19/12` `W = 64` deep-subset `[1, 35]` cardinality bound `|I_sub| ≤ C_glob * x_min^(7/8)`
+for any subset `I_sub ⊆ Finset.range S` staying inside `[x_min, 35 * x_min]` across `hoverBoxScale x_min 35` steps. -/
+lemma tube_19_12_deep_subset_card_le_seven_eighths :
+    ∃ C_glob : ℝ, 0 < C_glob ∧
+      ∀ (S x_min : ℕ), 1 ≤ S → 3 ≤ x_min → iterShortcut S x_min = x_min →
+        (∀ p, 1 ≤ p → p < S → iterShortcut p x_min ≠ x_min) →
+        ∀ (I_sub : Finset ℕ), I_sub ⊆ Finset.range S →
+          (∀ t ∈ I_sub, ∀ j ≤ hoverBoxScale x_min 35,
+            (x_min : ℝ) ≤ (iterShortcut (t + j) x_min : ℝ) ∧
+            (iterShortcut (t + j) x_min : ℝ) ≤ 35 * (x_min : ℝ)) →
+          (I_sub.card : ℝ) ≤ C_glob * (x_min : ℝ) ^ (7 / 8 : ℝ) := by
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  obtain ⟨ε_s, η, W_strip, N_buck, hεs_pos, hη_pos, hWs_eq, hW_nn, hfit, hNb_eq⟩ := tube_19_12_strip_params
+  let W_0 : ℝ := Real.log 35 / Real.log 3
   obtain ⟨X_small, hXs⟩ := exists_nat_ge ((3 / (3 * η * Real.log 2) + 144 + 1) ^ 2)
   let F : ℕ := 185738832
   have hF_cert : (iterTubeTree 64 7 12 32 (initTubeTree 64)).foldMax ≤ F := le_of_eq tube_19_12_w64_r32_cert.1
@@ -436,11 +486,7 @@ theorem global_exit_free_1_35_tube_and_abc_radical_surplus
   let C_small : ℝ := 144 * (X_small : ℝ)
   let C_glob : ℝ := max C_main C_small + 1
   have hCg_pos : 0 < C_glob := by dsimp [C_glob, C_main, C_small]; positivity
-  obtain ⟨c_ε, hc_pos, habc_bd⟩ := effective_abc_composite_radical_pow_two_lower_bound habc (ε := 1 / 16) (by norm_num)
-  refine ⟨⟨C_glob, hCg_pos, fun S x_min hS hx3 hcyc hprim hband => ?_⟩,
-    ⟨c_ε, hc_pos, fun P m hP hm => by
-      have hbd := habc_bd P m hP hm
-      rwa [show (1 : ℝ) / (1 + 1 / 16) = 16 / 17 by norm_num] at hbd⟩⟩
+  refine ⟨C_glob, hCg_pos, fun S x_min hS hx3 hcyc hprim I_sub hsub_S hstay => ?_⟩
   let k_B := hoverBoxScale x_min 35
   have hk_le_144 : 2 ^ k_B ≤ 144 * x_min := by
     have hlog := Nat.pow_log_le_self 2 (Nat.mul_ne_zero (Nat.succ_ne_zero (Nat.ceil (35 : ℝ))) (by omega : x_min ≠ 0))
@@ -453,14 +499,16 @@ theorem global_exit_free_1_35_tube_and_abc_radical_surplus
       _ = 144 * x_min := by ring
   have hx_ge1 : (1 : ℝ) ≤ (x_min : ℝ) := by exact_mod_cast (by omega : 1 ≤ x_min)
   have hx_78 : (1 : ℝ) ≤ (x_min : ℝ) ^ (7 / 8 : ℝ) := Real.one_le_rpow hx_ge1 (by norm_num)
-  have hinj_word := (hover_band_local_box_word_inj (S := S) (x_min := x_min) (B₁ := 1) (B₂ := 35)
-    hS (by omega) le_rfl (by norm_num) hcyc hprim)
-  have hS_word_inj : Set.InjOn (fun t => parityVec k_B (iterShortcut t x_min)) (Finset.range S : Set ℕ) := by
-    intro t₁ ht1 t₂ ht2 heq
-    exact hinj_word (Finset.mem_filter.mpr ⟨ht1, by simpa using hband t₁⟩)
-      (Finset.mem_filter.mpr ⟨ht2, by simpa using hband t₂⟩) heq
+  have hinj_word := hover_band_local_box_word_inj (S := S) (x_min := x_min) (B₁ := 1) (B₂ := 35)
+    hS (by omega) le_rfl (by norm_num) hcyc hprim
+  have hsub_band : I_sub ⊆ hoverBandSet S x_min 1 35 := fun t ht => by
+    have h0 := hstay t ht 0 (Nat.zero_le _)
+    rw [add_zero] at h0
+    exact Finset.mem_filter.mpr ⟨hsub_S ht, by simpa using h0⟩
+  have hS_word_inj : Set.InjOn (fun t => parityVec k_B (iterShortcut t x_min)) (I_sub : Set ℕ) :=
+    hinj_word.mono (Finset.coe_subset.mpr hsub_band)
   by_cases hk_gap : (k_B : ℝ) / (3 * (x_min : ℝ)) < η
-  · let Img := (Finset.range S).image (fun t => parityVec k_B (iterShortcut t x_min))
+  · let Img := I_sub.image (fun t => parityVec k_B (iterShortcut t x_min))
     let toFun : List Bool → Fin k_B → Bool := fun l i => l.getD i.1 false
     let U : Finset (Fin k_B → Bool) := (Finset.range N_buck).biUnion fun j =>
       Finset.univ.filter (inFixedStrip (Real.log 2 / Real.log 3) (-((j : ℝ) + 1) * ε_s) W_strip k_B)
@@ -471,17 +519,19 @@ theorem global_exit_free_1_35_tube_and_abc_radical_surplus
       have hi : i < k_B := by simpa [parityVec_length] using hi1
       simpa [toFun, List.getElem?_eq_getElem hi1, List.getElem?_eq_getElem hi2] using congrFun heq ⟨i, hi⟩
     have hmaps_U : Set.MapsTo toFun (Img : Set (List Bool)) (U : Set (Fin k_B → Bool)) := fun l hl => by
-      rcases Finset.mem_image.mp (Finset.mem_coe.mp hl) with ⟨t, _, rfl⟩
+      rcases Finset.mem_image.mp (Finset.mem_coe.mp hl) with ⟨t, ht_mem, rfl⟩
       have horb : ∀ j ≤ k_B, (1 : ℝ) * (x_min : ℝ) ≤ (iterShortcut j (iterShortcut t x_min) : ℝ) ∧
-          (iterShortcut j (iterShortcut t x_min) : ℝ) ≤ 35 * (x_min : ℝ) := fun j _ => by
-        rw [← iterShortcut_add]; simpa using hband (t + j)
+          (iterShortcut j (iterShortcut t x_min) : ℝ) ≤ 35 * (x_min : ℝ) := fun j hj => by
+        rw [← iterShortcut_add]; simpa using hstay t ht_mem j hj
       have hstrip := obd_inFixedStrip_of_band hx3 le_rfl (by norm_num) hη_pos (iterShortcut t x_min) horb hk_gap
       rw [Finset.mem_coe, Finset.mem_biUnion]
       set a_y := -Real.log (((iterShortcut t x_min : ℝ)) / ((1 : ℝ) * (x_min : ℝ))) / Real.log 3
       set j := Nat.floor (-(a_y - η) / ε_s)
       have hj_lt : j < N_buck := by
-        have := Nat.floor_mono (div_le_div_of_nonneg_right
-          (by dsimp [W_0]; linarith [hstrip.1] : -(a_y - η) ≤ W_0 + η) hεs_pos.le); omega
+        have hfl := Nat.floor_mono (div_le_div_of_nonneg_right
+          (by dsimp [W_0]; linarith [hstrip.1] : -(a_y - η) ≤ W_0 + η) hεs_pos.le)
+        dsimp only [W_0] at hfl
+        rw [hNb_eq]; omega
       refine ⟨j, Finset.mem_range.mpr hj_lt, Finset.mem_filter.mpr ⟨Finset.mem_univ _, fun s hs => ?_⟩⟩
       have hlo : (j : ℝ) * ε_s ≤ -(a_y - η) :=
         (le_div_iff₀ hεs_pos).mp (Nat.floor_le (div_nonneg (by linarith [hstrip.2.1]) hεs_pos.le))
@@ -490,11 +540,10 @@ theorem global_exit_free_1_35_tube_and_abc_radical_surplus
       have h1' : -(↑j + 1) * ε_s < a_y - η := by rw [neg_mul]; linarith
       have h2' : a_y - η ≤ -(↑j + 1) * ε_s + ε_s := by
         rw [show -(↑j + 1 : ℝ) * ε_s + ε_s = -(↑j * ε_s) by ring]; linarith
-      exact ⟨by linarith [hsub.1, h1'], by dsimp [W_strip, W_0] at hsub ⊢; linarith [hsub.2, h2']⟩
-    have hcard_le : S ≤ N_buck * (2 ^ 32 * F ^ (k_B / 32)) := by
-      have h1 : S ≤ U.card := by
-        calc S = (Finset.range S).card := (Finset.card_range S).symm
-          _ = Img.card := (Finset.card_image_of_injOn hS_word_inj).symm
+      exact ⟨by linarith [hsub.1, h1'], by rw [← hWs_eq]; linarith [hsub.2, h2']⟩
+    have hcard_le : I_sub.card ≤ N_buck * (2 ^ 32 * F ^ (k_B / 32)) := by
+      have h1 : I_sub.card ≤ U.card := by
+        calc I_sub.card = Img.card := (Finset.card_image_of_injOn hS_word_inj).symm
           _ ≤ U.card := Finset.card_le_card_of_injOn toFun hmaps_U hinj_toFun
       have hrow : ∀ j ∈ Finset.range N_buck,
           (Finset.univ.filter (inFixedStrip (Real.log 2 / Real.log 3) (-((j : ℝ) + 1) * ε_s) W_strip k_B)).card ≤
@@ -532,35 +581,55 @@ theorem global_exit_free_1_35_tube_and_abc_radical_surplus
               Real.rpow_def_of_pos (by norm_num), Real.rpow_def_of_pos (by positivity)]
             congr 1; field_simp [hl2.ne']
         _ ≤ (F : ℝ) * (144 * (x_min : ℝ)) ^ (7 / 8 : ℝ) := le_mul_of_one_le_left (by positivity) hF1
-    have hS_R : (S : ℝ) ≤ (N_buck : ℝ) * (2 : ℝ) ^ (32 : ℕ) * (F : ℝ) ^ (k_B / 32) := by
-      exact_mod_cast (by simpa [mul_assoc] using hcard_le : S ≤ N_buck * 2 ^ 32 * F ^ (k_B / 32))
-    calc (S : ℝ)
+    have hI_R : (I_sub.card : ℝ) ≤ (N_buck : ℝ) * (2 : ℝ) ^ (32 : ℕ) * F ^ (k_B / 32) := by
+      exact_mod_cast (by simpa [mul_assoc] using hcard_le : I_sub.card ≤ N_buck * 2 ^ 32 * F ^ (k_B / 32))
+    calc (I_sub.card : ℝ)
         ≤ (N_buck : ℝ) * (2 : ℝ) ^ (32 : ℕ) * ((F : ℝ) * (144 * (x_min : ℝ)) ^ (7 / 8 : ℝ)) :=
-          hS_R.trans (mul_le_mul_of_nonneg_left hFk_bd (by positivity))
+          hI_R.trans (mul_le_mul_of_nonneg_left hFk_bd (by positivity))
       _ = C_main * (x_min : ℝ) ^ (7 / 8 : ℝ) := by
           rw [Real.mul_rpow (by norm_num) (Nat.cast_nonneg _)]; dsimp [C_main]; ring
       _ ≤ C_glob * (x_min : ℝ) ^ (7 / 8 : ℝ) :=
           mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (by dsimp [C_glob]; linarith)) (by positivity)
-  · have hS_le_2k : S ≤ 2 ^ k_B := by
+  · have hI_le_2k : I_sub.card ≤ 2 ^ k_B := by
       have hm : Set.MapsTo (fun t => (fun i : Fin k_B => (parityVec k_B (iterShortcut t x_min)).getD i.1 false))
-          (Finset.range S : Set ℕ) ((Finset.univ : Finset (Fin k_B → Bool)) : Set _) := fun _ _ => Finset.mem_univ _
+          (I_sub : Set ℕ) ((Finset.univ : Finset (Fin k_B → Bool)) : Set _) := fun _ _ => Finset.mem_univ _
       have hi : Set.InjOn (fun t => (fun i : Fin k_B => (parityVec k_B (iterShortcut t x_min)).getD i.1 false))
-          (Finset.range S : Set ℕ) := fun t₁ ht1 t₂ ht2 heq => by
+          (I_sub : Set ℕ) := fun t₁ ht1 t₂ ht2 heq => by
         refine hS_word_inj ht1 ht2 (List.ext_getElem (by simp [parityVec_length]) fun i hi1 hi2 => ?_)
         have hi' : i < k_B := by simpa [parityVec_length] using hi1
         simpa [List.getElem?_eq_getElem hi1, List.getElem?_eq_getElem hi2] using congrFun heq ⟨i, hi'⟩
-      simpa [Finset.card_range] using Finset.card_le_card_of_injOn _ hm hi
+      simpa using Finset.card_le_card_of_injOn _ hm hi
     have hlog_bd : η * (3 * (x_min : ℝ)) ≤ Real.log (144 * (x_min : ℝ)) / Real.log 2 := by
       have hk_ge : η * (3 * (x_min : ℝ)) ≤ (k_B : ℝ) := (le_div_iff₀ (by positivity)).mp (not_lt.mp hk_gap)
       have hl := Real.log_le_log (by positivity) (by exact_mod_cast hk_le_144 : (2 : ℝ) ^ k_B ≤ 144 * (x_min : ℝ))
       rw [Real.log_pow] at hl; exact hk_ge.trans ((le_div_iff₀ hl2).mpr hl)
     have hx_le_Xs := obd_log_xmin_cap (X_small := X_small) (by norm_num : (4 : ℝ) ≤ 144)
       hη_pos (by omega) hlog_bd hXs
-    calc (S : ℝ) ≤ (2 : ℝ) ^ k_B := by exact_mod_cast hS_le_2k
+    calc (I_sub.card : ℝ) ≤ (2 : ℝ) ^ k_B := by exact_mod_cast hI_le_2k
       _ ≤ 144 * (x_min : ℝ) := by exact_mod_cast hk_le_144
       _ ≤ C_small := by dsimp [C_small]; linarith
       _ ≤ C_glob := (le_max_right _ _).trans (by dsimp [C_glob]; linarith)
       _ ≤ C_glob * (x_min : ℝ) ^ (7 / 8 : ℝ) := le_mul_of_one_le_right hCg_pos.le hx_78
+
+/-- **Global Exit-Free `[x_min, 35 x_min]` `W=64` Tube Bound & `EffectiveABC` Radical Surplus (`Track 60C`, `#431`):** -/
+theorem global_exit_free_1_35_tube_and_abc_radical_surplus
+    (habc : EffectiveABCHypothesis) :
+    (∃ C_glob : ℝ, 0 < C_glob ∧
+      ∀ (S x_min : ℕ), 1 ≤ S → 3 ≤ x_min → iterShortcut S x_min = x_min →
+        (∀ p, 1 ≤ p → p < S → iterShortcut p x_min ≠ x_min) →
+        (∀ t : ℕ, (x_min : ℝ) ≤ (iterShortcut t x_min : ℝ) ∧ (iterShortcut t x_min : ℝ) ≤ 35 * (x_min : ℝ)) →
+        (S : ℝ) ≤ C_glob * (x_min : ℝ) ^ (7 / 8 : ℝ)) ∧
+    (∃ c_ε : ℝ, 0 < c_ε ∧ ∀ P m : ℕ, 1 ≤ P → 1 ≤ m →
+      c_ε * ((2 : ℝ) ^ P) ^ (16 / 17 : ℝ) ≤ (radNat (absTwoThreeDiff P m) : ℝ)) := by
+  obtain ⟨C_glob, hCg_pos, hsub⟩ := tube_19_12_deep_subset_card_le_seven_eighths
+  obtain ⟨c_ε, hc_pos, habc_bd⟩ :=
+    effective_abc_composite_radical_pow_two_lower_bound habc (ε := 1 / 16) (by norm_num)
+  refine ⟨⟨C_glob, hCg_pos, fun S x_min hS hx3 hcyc hprim hband => ?_⟩,
+    ⟨c_ε, hc_pos, fun P m hP hm => by
+      have hbd := habc_bd P m hP hm
+      rwa [show (1 : ℝ) / (1 + 1 / 16) = 16 / 17 by norm_num] at hbd⟩⟩
+  simpa only [Finset.card_range] using
+    hsub S x_min hS hx3 hcyc hprim (Finset.range S) (Finset.Subset.refl _) (fun t _ j _ => hband (t + j))
 
 /-- **Principal Declaration `#431` (`Track 60C`: `EffectiveABC`-Free `[5.30, 35]` Hover Expulsion & Global `19/12` `W=64` Radical Surplus):** -/
 theorem one_block_dispersion_hover_expulsion_and_global_35_radical_surplus :
