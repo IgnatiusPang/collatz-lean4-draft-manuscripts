@@ -4,16 +4,17 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore
-import CollatzAnalytic.Campaign79R545ThreeBandBranch2ClosureDE0166AndTier3ABridge
+import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
 
 /-!
-# 30-Second Textbook Collatz Entrypoint & Transitive Axiom Audit
+# 30-Second Textbook Collatz Entrypoint & Conditional Two-Wall Reductions (`MainTheorem`)
 
 Defines the standard un-shortcut textbook Collatz step `collatzStep`, proves
 unconditionally that `Tier3A_NoNontrivialPositiveCycles` implies no positive
 integer `n ≥ 1` returns to itself under `k ≥ 1` textbook steps except on
-`{1, 2, 4}`, instantiates the theorem with Campaign 82's sharpened seam suite
-(`#535`), and runs `#print axioms` on the headline declarations.
+`{1, 2, 4}`, instantiates the theorem with both Campaign 82's three narrowed
+seams (`#535`) and Campaign 87's two-wall `k`-checkpoint reduction (`#543`)
+using clean mathematical hypothesis abbreviations, and runs `#print axioms`.
 -/
 
 namespace MainTheorem
@@ -24,6 +25,16 @@ open CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore
 open CollatzAnalytic.Seam1SubPowerEightSeventhsDischargeAndRadicalSurplusCore
 open CollatzAnalytic.Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore
 open CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore
+open CollatzAnalytic.ParametricCheckpointSeamCollapseCore
+open CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
+
+/-- Irrationality exponent `μ(log 2 / log 3) = 2` (clean mathematical alias). -/
+abbrev LogTwoDivLogThreeIrrationalityExponentTwo : Prop :=
+  OpenAILogTwoDivLogThreeExponentTwo
+
+/-- Effective `abc` radical lower bound `(rad(2^S - 3^m) ≥ c_ε * (2^S)^(1 - ε))` alias. -/
+abbrev EffectiveABCRadicalBound : Prop :=
+  OpenAIClassicalABCVariantLt
 
 /-- Textbook Collatz map on `ℕ`. -/
 def collatzStep (n : ℕ) : ℕ :=
@@ -153,13 +164,13 @@ theorem tier3a_implies_textbook_collatz_no_nontrivial_cycles
   rw [← hn_from_m, hm_one]
   exact collatzStep_iterate_one_mem (k - j)
 
-/-- **Conditional Headline Collatz Theorem (Textbook Statement):**
-Assuming OpenAI Families `382`–`383` (`OpenAILogTwoDivLogThreeExponentTwo` and
-`OpenAIClassicalABCVariantLt`) and Campaign 82's three sharpened Tier 3A seams,
-every periodic positive orbit of `collatzStep` lies in `{1, 2, 4}`. -/
+/-- **Conditional Headline Collatz Theorem (Campaign 82 Narrowed Seams, Textbook Statement):**
+Assuming `LogTwoDivLogThreeIrrationalityExponentTwo`, `EffectiveABCRadicalBound`, and
+Campaign 82's three sharpened Tier 3A seams, every periodic positive orbit of `collatzStep`
+lies in `{1, 2, 4}`. -/
 theorem textbook_collatz_no_nontrivial_cycles_from_refined_seams
-    (h_per : OpenAILogTwoDivLogThreeExponentTwo)
-    (h_abc : OpenAIClassicalABCVariantLt)
+    (h_per : LogTwoDivLogThreeIrrationalityExponentTwo)
+    (h_abc : EffectiveABCRadicalBound)
     (h_seam1 : NarrowedSeam1_SuperEightSeventhsDeepResidence)
     (h_seam2a : Seam2A_ShortPolynomialPeakExcursions)
     (h_seam2b : Seam2B_MacroscopicHighAltitudeResidence) :
@@ -167,11 +178,29 @@ theorem textbook_collatz_no_nontrivial_cycles_from_refined_seams
   tier3a_implies_textbook_collatz_no_nontrivial_cycles
     (refined_tier3a_narrowed_seams_master h_per h_abc h_seam1 h_seam2a h_seam2b)
 
+/-- **Conditional Headline Collatz Theorem (Campaign 87 Two-Wall Reduction, Textbook Statement):**
+For any `k : ℕ`, assuming `LogTwoDivLogThreeIrrationalityExponentTwo`, `EffectiveABCRadicalBound`,
+`ParametricHighAltitudeExclusion k`, and an asymptotic `O(X^β)` bound (`0 ≤ β < 100 / 201`) on
+`checkpointSurvivorSet k X`, there exists `X_max : ℕ` such that excluding `FrontierCycleWitness`
+with `W.x_min ≤ X_max` implies every periodic positive orbit of `collatzStep` lies in `{1, 2, 4}`. -/
+theorem textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls
+    (k : ℕ)
+    (h_per : LogTwoDivLogThreeIrrationalityExponentTwo)
+    (h_abc : EffectiveABCRadicalBound)
+    (h_hi : ParametricHighAltitudeExclusion k)
+    {β C_k : ℝ} (hβ0 : 0 ≤ β) (hβ_lt : β < 100 / 201) (hCk : 0 < C_k)
+    (h_surv : ∀ X : ℕ, 3 ≤ X → ((checkpointSurvivorSet k X).card : ℝ) ≤ C_k * (X : ℝ) ^ β) :
+    ∃ X_max : ℕ, (∀ W : FrontierCycleWitness, W.x_min ≤ X_max → False) →
+      ∀ n ≥ 1, ∀ m ≥ 1, collatzStep^[m] n = n → n = 1 ∨ n = 2 ∨ n = 4 := by
+  obtain ⟨X_max, h3a⟩ :=
+    parametric_tier3a_two_wall_reduction.2 k h_per h_abc h_hi hβ0 hβ_lt hCk h_surv
+  exact ⟨X_max, fun h_small => tier3a_implies_textbook_collatz_no_nontrivial_cycles (h3a h_small)⟩
+
 end MainTheorem
 
 #print axioms MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles
 #print axioms MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams
+#print axioms MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls
 #print axioms CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore.refined_tier3a_narrowed_seams_master
-#print axioms CollatzAnalytic.Campaign79R545ThreeBandBranch2ClosureDE0166AndTier3ABridge.conditional_tier3a_r545_three_band_and_branch3_reduction_suite
 
 -- APAF Bioinformatics | MainTheorem.lean | Approved | 2026-12-17

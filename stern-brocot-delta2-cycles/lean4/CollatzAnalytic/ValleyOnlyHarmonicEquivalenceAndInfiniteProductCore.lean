@@ -338,12 +338,12 @@ theorem syr_valley_harmonic_dichotomy {u : ℕ → ℕ} (hu : IsNonperiodicSyrac
     have hV_unb : ∀ M : ℝ, ∃ N : ℕ,
         M ≤ ∑ t ∈ (Finset.Icc 1 N).filter (isSyrValleyEntry u hu), (1 : ℝ) / (u t : ℝ) := fun M => by
       by_contra hnot
-      push_neg at hnot
+      push Not at hnot
       exact hbd ⟨max M 1, by positivity, fun N => (hnot N).le.trans (le_max_left _ _)⟩
     have hA_unb : ∀ M : ℝ, ∃ N : ℕ,
         M ≤ (2 : ℝ) ^ (∑ k ∈ Finset.range N, syrExp u hu k) * (u N : ℝ) / (3 : ℝ) ^ N := fun M => by
       by_contra hnot
-      push_neg at hnot
+      push Not at hnot
       exact hbd ((syr_archimedean_bounded_four_way_equivalence hu).2.1.mp
         ((syr_archimedean_bounded_four_way_equivalence hu).1.mp
           ⟨max M 1, by positivity, fun N => (hnot N).le.trans (le_max_left _ _)⟩))

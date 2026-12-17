@@ -44,6 +44,9 @@ import CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition
 import CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion
 import CollatzAnalytic.Campaign85ZeroPremiseSubUnitPowerSummabilityAndBallotHorizon
 import CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor
+import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
+import UnconditionalFlagships
+import MainTheorem
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
@@ -463,5 +466,23 @@ kernel axiom footprint of declarations `392-462`:
 #print axioms CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor.unconditional_exponential_ballot_horizon_and_suffix_minimum_repulsion
 #check @CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor.universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion
 #print axioms CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor.universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion
+
+-- 543. Campaign 87: Parametric k-checkpoint endpoint slope locking, Seam-2A unification into checkpointSurvivorSet, and intact k = 1 Seam-2B equivalence
+#check @CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse.parametric_tier3a_two_wall_reduction
+#print axioms CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse.parametric_tier3a_two_wall_reduction
+
+-- 544-549. Post-Campaign-87 Publication Entrypoints (UnconditionalFlagships & MainTheorem)
+#check @MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles
+#print axioms MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles
+#check @MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams
+#print axioms MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams
+#check @MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls
+#print axioms MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls
+#check @UnconditionalFlagships.nonperiodic_shortcut_orbit_nineteen_twentieths_summable
+#print axioms UnconditionalFlagships.nonperiodic_shortcut_orbit_nineteen_twentieths_summable
+#check @UnconditionalFlagships.one_run_transposition_sturmian_effective_finiteness
+#print axioms UnconditionalFlagships.one_run_transposition_sturmian_effective_finiteness
+#check @UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound
+#print axioms UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-17 -/

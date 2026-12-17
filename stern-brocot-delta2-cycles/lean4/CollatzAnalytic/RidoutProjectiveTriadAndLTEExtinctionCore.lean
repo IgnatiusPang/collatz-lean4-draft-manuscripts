@@ -57,10 +57,6 @@ lemma not_eight_dvd_three_pow_add_one : ∀ K : ℕ, ¬ ((8 : ℤ) ∣ (3 : ℤ)
       rw [pow_add] at hm
       linarith
 
-private lemma three_pow_mod_two : ∀ k : ℕ, (3 : ℤ) ^ k % 2 = 1
-  | 0 => by norm_num
-  | k + 1 => by have ih := three_pow_mod_two k; rw [pow_succ]; omega
-
 private lemma four_nmid_three_pow_odd_sub_one (j : ℕ) :
     ¬ ((4 : ℤ) ∣ (3 : ℤ) ^ (2 * j + 1) - 1) := by
   induction j with
@@ -107,7 +103,7 @@ private lemma two_pow_dvd_three_pow_sub_one_le_four_mul_aux :
                 rw [← pow_succ, Nat.sub_add_cancel (by omega)]
               -- Factor `(3^K' - 1) * (3^K' + 1)` cleanly via Int parity of `((3^K' + 1) / 2)`
               have h2_dvd_add : (2 : ℤ) ∣ (3 : ℤ) ^ K' + 1 :=
-                Int.dvd_of_emod_eq_zero (by have := three_pow_mod_two K'; omega)
+                Int.dvd_of_emod_eq_zero (by have := CollatzAnalytic.CycleWordFoundations.three_pow_int_mod_two K'; omega)
               rcases h2_dvd_add with ⟨u, hu⟩
               have hu_odd : Int.gcd u (2 ^ (M - 1)) = 1 := by
                 have hnot2 : ¬ ((2 : ℤ) ∣ u) := fun ⟨t, ht⟩ => hnot4 ⟨t, by rw [hu, ht]; ring⟩
@@ -143,7 +139,7 @@ private lemma two_pow_dvd_three_pow_sub_one_le_four_mul_aux :
           have hnot16 : ¬ ((2 : ℤ) ^ 4 ∣ (3 : ℤ) ^ (K + 1) - 1) := by
             intro h16
             rw [hfac] at h16
-            have hoddK' : (3 : ℤ) ^ K' % 2 = 1 := three_pow_mod_two K'
+            have hoddK' : (3 : ℤ) ^ K' % 2 = 1 := CollatzAnalytic.CycleWordFoundations.three_pow_int_mod_two K'
             have h2a : ((3 : ℤ) ^ K' - 1) % 4 = 2 := by
               have h4 : (3 : ℤ) ^ K' - 1 % 4 ≠ 0 := by omega
               have h4' : ¬ ((4 : ℤ) ∣ (3 : ℤ) ^ K' - 1) := hnot4
@@ -228,7 +224,7 @@ theorem two_adic_lte_unrestricted_q_pure_three_pow_extinction
     have h2_dvd_3A : (2 : ℤ) ∣ εs * (3 : ℤ) ^ A := by
       have h1 : εs * (3 : ℤ) ^ A = (2 : ℤ) ^ M * q₀ + (2 : ℤ) ^ u * (3 : ℤ) ^ d := by linarith
       rw [h1]; exact dvd_add h2_dvd_2M h2_dvd_rhs
-    have hodd : (3 : ℤ) ^ A % 2 = 1 := three_pow_mod_two A
+    have hodd : (3 : ℤ) ^ A % 2 = 1 := CollatzAnalytic.CycleWordFoundations.three_pow_int_mod_two A
     rcases hεs with rfl | rfl
     · rcases h2_dvd_3A with ⟨t, ht⟩; omega
     · rcases h2_dvd_3A with ⟨t, ht⟩; omega

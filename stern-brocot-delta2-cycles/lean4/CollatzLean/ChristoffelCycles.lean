@@ -65,4 +65,38 @@ theorem shortcutWordDrift_append (u v : List Bool) :
         Nat.mul_add (3 ^ shortcutOnes v) (3 ^ shortcutOnes bs) (2 * shortcutWordDrift bs),
         Nat.add_assoc]
 
+/-- Oddness of powers of `3`. -/
+theorem three_pow_mod_two (n : Nat) : 3 ^ n % 2 = 1 := by
+  induction n with
+  | zero => decide
+  | succ k ih => rw [Nat.pow_succ, Nat.mul_mod, ih]
+
+/-- No positive power of `2` equals any power of `3`. -/
+theorem two_pow_ne_three_pow {d a : Nat} (hd : 1 ≤ d) : 2 ^ d ≠ 3 ^ a := by
+  intro heq
+  cases d with
+  | zero => omega
+  | succ d =>
+    have h2 : 2 ^ (d + 1) % 2 = 0 := by rw [Nat.pow_succ]; omega
+    have h3 : 3 ^ a % 2 = 1 := three_pow_mod_two a
+    have hmod := congrArg (· % 2) heq
+    rw [h2, h3] at hmod
+    exact absurd hmod (by decide)
+
+/-- No power of `2` equals a positive power of `3`. -/
+theorem two_pow_ne_three_pow_of_rhs_pos {d a : Nat} (ha : 1 ≤ a) : 2 ^ d ≠ 3 ^ a := by
+  intro heq
+  cases d with
+  | zero =>
+    have h3 : 3 ≤ 3 ^ a := by
+      cases a with
+      | zero => omega
+      | succ k =>
+        have hk : 1 ≤ 3 ^ k := Nat.one_le_pow k 3 (by decide)
+        rw [Nat.pow_succ]
+        omega
+    rw [Nat.pow_zero] at heq
+    omega
+  | succ d => exact two_pow_ne_three_pow (Nat.succ_pos d) heq
+
 end CollatzLean

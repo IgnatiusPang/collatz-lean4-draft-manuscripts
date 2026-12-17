@@ -552,14 +552,6 @@ lemma natDrift_ge_zero_of_max {m : ℕ} (u : Fin m → Bool) (j₀ : Fin (m + 1)
   unfold cramerP0; rw [div_mul_eq_mul_div, div_le_iff₀ (Real.log_pos (by norm_num))]
   linarith only [hlog]
 
-private lemma two_pow_ne_three_pow_ir (d a : ℕ) (hd : 1 ≤ d) : 2 ^ d ≠ 3 ^ a := by
-  intro heq; rcases d with _ | d
-  · omega
-  · have h2 : 2 ^ (d + 1) % 2 = 0 := by rw [pow_succ]; simp
-    have hodd : 3 ^ a % 2 = 1 := by
-      clear heq; induction a with | zero => simp | succ n ih => rw [pow_succ]; omega
-    have hmod := congrArg (· % 2) heq; rw [h2, hodd] at hmod; exact absurd hmod (by decide)
-
 lemma natDrift_ne_of_lt {m : ℕ} (u : Fin m → Bool) {j₁ j₂ : Fin (m + 1)} (hlt : j₁.val < j₂.val) :
     natDrift m u j₁ ≠ natDrift m u j₂ := by
   have ha_le : finOnesPrefix j₁.val u ≤ finOnesPrefix j₂.val u := by
@@ -576,7 +568,7 @@ lemma natDrift_ne_of_lt {m : ℕ} (u : Fin m → Bool) {j₁ j₂ : Fin (m + 1)}
       rw [← pow_add, Nat.add_sub_cancel' ha_le]
     unfold natDrift; rw [hpow3]; ring
   rw [h1, h2]
-  exact fun h => two_pow_ne_three_pow_ir (j₂.val - j₁.val) _ (by omega) (Nat.mul_left_cancel hbase_pos h)
+  exact fun h => CollatzLean.two_pow_ne_three_pow (by omega : 1 ≤ j₂.val - j₁.val) (Nat.mul_left_cancel hbase_pos h)
 
 lemma finOnesPrefix_sub_rev {m j₀ d : ℕ} (hj₀ : j₀ ≤ m) (hd : d ≤ j₀) (u : Fin m → Bool) :
     let u₁ : Fin j₀ → Bool := fun i => u ⟨j₀ - 1 - i.val, by have := i.isLt; omega⟩

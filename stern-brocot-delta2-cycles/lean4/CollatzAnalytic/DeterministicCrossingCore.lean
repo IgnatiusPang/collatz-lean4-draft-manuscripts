@@ -76,7 +76,7 @@ lemma proj3Residue_cast_mul_three_pow {L r a₁ a₂ : ℕ} (ha : a₁ ≤ a₂)
           ((3 : ZMod (2 ^ M)) ^ (a₂ - a₁) * (inv3ZMod M) ^ (a₂ - a₁)) := by rw [hexp, pow_add]; ring
     _ = f ξ * (inv3ZMod M) ^ (a₁ + 1) := by rw [inv3_pow_cancel, mul_one]
 
-private lemma same_slice_srem_dvd {L r a₁ a₂ : ℕ} (ha : a₁ ≤ a₂) (ξ : ZMod (2 ^ L)) :
+lemma same_slice_srem_dvd {L r a₁ a₂ : ℕ} (ha : a₁ ≤ a₂) (ξ : ZMod (2 ^ L)) :
     (2 : ℤ) ^ (L - 3 * r) ∣
       srem (L - 3 * r) (proj3Residue L ξ r a₁) -
         (3 : ℤ) ^ (a₂ - a₁) * srem (L - 3 * r) (proj3Residue L ξ r a₂) := by
@@ -160,17 +160,13 @@ lemma tiltedThreeStepMat_nonneg (L : ℕ) (ξ : ZMod (2 ^ L)) (r₀ a₀ a₃ : 
     mul_nonneg (mul_nonneg (tiltedStepMat_nonneg L ξ _ _ _) (tiltedStepMat_nonneg L ξ _ _ _))
       (tiltedStepMat_nonneg L ξ _ _ _)
 
-private lemma tiltedDPBlock_succ_eq (L : ℕ) (ξ : ZMod (2 ^ L)) (k a' : ℕ) :
-    tiltedDPBlock L ξ (k + 1) a' =
-      ∑ a ∈ Finset.range (3 * k + 1), tiltedDPBlock L ξ k a * tiltedStepMat L ξ k a a' := rfl
-
 theorem tiltedDPBlock_add_three (L : ℕ) (ξ : ZMod (2 ^ L)) (r₀ a₃ : ℕ) :
     tiltedDPBlock L ξ (r₀ + 3) a₃ =
       ∑ a₀ ∈ Finset.range (3 * r₀ + 1),
         tiltedDPBlock L ξ r₀ a₀ * tiltedThreeStepMat L ξ r₀ a₀ a₃ := by
   conv_lhs =>
-    rw [show r₀ + 3 = (r₀ + 2) + 1 by omega, tiltedDPBlock_succ_eq]
-    arg 2; ext a₂; rw [tiltedDPBlock_succ_eq]; arg 1; arg 2; ext a₁; rw [tiltedDPBlock_succ_eq]
+    rw [show r₀ + 3 = (r₀ + 2) + 1 by omega, CollatzAnalytic.DoobSuffixAndMeanderLowerBoundCore.tiltedDPBlock_succ_eq]
+    arg 2; ext a₂; rw [CollatzAnalytic.DoobSuffixAndMeanderLowerBoundCore.tiltedDPBlock_succ_eq]; arg 1; arg 2; ext a₁; rw [CollatzAnalytic.DoobSuffixAndMeanderLowerBoundCore.tiltedDPBlock_succ_eq]
   simp_rw [Finset.sum_mul]
   rw [Finset.sum_comm]; conv_lhs => arg 2; ext a₁; rw [Finset.sum_comm]
   rw [Finset.sum_comm]

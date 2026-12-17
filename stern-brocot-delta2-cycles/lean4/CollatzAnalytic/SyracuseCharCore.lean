@@ -8,6 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import CollatzLean.ChristoffelCycles
 
 /-!
 # `CollatzAnalytic.SyracuseCharCore`
@@ -52,15 +53,8 @@ theorem neZero_three_pow (k : ℕ) : NeZero (3 ^ k) := ⟨pow_ne_zero k (by deci
 def halfMod3Pow (n : ℕ) : ZMod (3 ^ n) :=
   ((3 ^ n + 1) / 2 : ℕ)
 
-private theorem three_pow_mod_two (n : ℕ) : 3 ^ n % 2 = 1 := by
-  induction n with
-  | zero => norm_num
-  | succ n ih =>
-    rw [pow_succ]
-    omega
-
 theorem two_mul_halfMod3Pow (n : ℕ) : (2 : ZMod (3 ^ n)) * halfMod3Pow n = 1 := by
-  have hodd : 3 ^ n % 2 = 1 := three_pow_mod_two n
+  have hodd : 3 ^ n % 2 = 1 := CollatzLean.three_pow_mod_two n
   have hnat : 2 * ((3 ^ n + 1) / 2) = 3 ^ n + 1 := by omega
   have hcast : ((2 * ((3 ^ n + 1) / 2) : ℕ) : ZMod (3 ^ n)) = ((3 ^ n + 1 : ℕ) : ZMod (3 ^ n)) :=
     congrArg (Nat.cast : ℕ → ZMod (3 ^ n)) hnat

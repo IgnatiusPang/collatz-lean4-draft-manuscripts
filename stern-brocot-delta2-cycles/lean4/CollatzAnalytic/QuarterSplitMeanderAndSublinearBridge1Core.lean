@@ -92,8 +92,6 @@ noncomputable def ballotColDP (t₀ a₃ : ℕ) : ℕ → ℕ → ℝ
 private lemma ballotColDP_zero_eq (t₀ a₃ a : ℕ) : ballotColDP t₀ a₃ 0 a = if a = a₃ then 1 else 0 := rfl
 private lemma ballotColDP_succ_eq (t₀ a₃ k a' : ℕ) :
     ballotColDP t₀ a₃ (k + 1) a' = ∑ a ∈ Finset.range (t₀ + k + 1), ballotColDP t₀ a₃ k a * tiltedTailMat (t₀ + k) a a' := rfl
-private lemma tiltedDPBlock_succ_eq_q4 (L : ℕ) (ξ : ZMod (2 ^ L)) (k a' : ℕ) :
-    tiltedDPBlock L ξ (k + 1) a' = ∑ a ∈ Finset.range (3 * k + 1), tiltedDPBlock L ξ k a * tiltedStepMat L ξ k a a' := rfl
 private lemma tiltedDPTail_zero_eq_q4 (L : ℕ) (ξ : ZMod (2 ^ L)) (a : ℕ) :
     tiltedDPTail L ξ 0 a = tiltedDPBlock L ξ (L / 3) a := rfl
 private lemma tiltedDPTail_succ_eq_q4 (L : ℕ) (ξ : ZMod (2 ^ L)) (m a' : ℕ) :
@@ -232,7 +230,7 @@ private lemma ballotColDP_block_dom {L : ℕ} (hL : 4 ≤ L) (ξ : ZMod (2 ^ L))
           (ballotColDP_nonneg _ _ _ _)
   | n + 1, a' => by
       have ih := ballotColDP_block_dom hL ξ n
-      rw [show L / 4 + (n + 1) = (L / 4 + n) + 1 by omega, tiltedDPBlock_succ_eq_q4]
+      rw [show L / 4 + (n + 1) = (L / 4 + n) + 1 by omega, CollatzAnalytic.DoobSuffixAndMeanderLowerBoundCore.tiltedDPBlock_succ_eq]
       calc ∑ a ∈ Finset.range (3 * (L / 4 + n) + 1), tiltedDPBlock L ξ (L / 4 + n) a * tiltedStepMat L ξ (L / 4 + n) a a'
           ≤ ∑ a ∈ Finset.range (3 * (L / 4 + n) + 1),
               (∑ a₃ ∈ Finset.range (3 * (L / 4) + 1),

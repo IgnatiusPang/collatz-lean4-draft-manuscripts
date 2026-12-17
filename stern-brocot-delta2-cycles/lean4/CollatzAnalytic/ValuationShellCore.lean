@@ -129,6 +129,17 @@ lemma three_inv3_cancel (n : ℕ) : (3 : ZMod (2 ^ n)) * inv3ZMod n = 1 := by
   change (u : ZMod (2 ^ n)) * ((u⁻¹ : (ZMod (2 ^ n))ˣ) : ZMod (2 ^ n)) = 1
   rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
 
+lemma inv3ZMod_val_odd {L : ℕ} (hL : 1 ≤ L) : (inv3ZMod L).val % 2 = 1 := by
+  have : Fact (1 < 2 ^ L) := ⟨one_lt_pow₀ (by decide : 1 < 2) (by omega)⟩
+  have hmod := congrArg (fun z : ZMod (2 ^ L) => z.val % 2) (three_inv3_cancel L)
+  have h3d : (3 : ZMod (2 ^ L)).val % 2 = 1 := by
+    show ((3 : ℕ) : ZMod (2 ^ L)).val % 2 = 1
+    rw [ZMod.val_natCast, Nat.mod_mod_of_dvd 3 (dvd_pow_self 2 (by omega))]
+  have h3v : ((3 : ZMod (2 ^ L)) * inv3ZMod L).val % 2 = (3 * (inv3ZMod L).val) % 2 := by
+    rw [ZMod.val_mul, Nat.mod_mod_of_dvd _ (dvd_pow_self 2 (by omega)), Nat.mul_mod, h3d]; omega
+  rw [ZMod.val_one] at hmod
+  omega
+
 lemma inv3_pow_cancel (n A : ℕ) :
     (3 : ZMod (2 ^ n)) ^ A * (inv3ZMod n) ^ A = 1 := by
   rw [← mul_pow, three_inv3_cancel, one_pow]

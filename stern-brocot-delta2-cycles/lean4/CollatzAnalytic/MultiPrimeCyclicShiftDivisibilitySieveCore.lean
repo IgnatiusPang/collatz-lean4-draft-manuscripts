@@ -34,12 +34,6 @@ open CollatzAnalytic.SkewProductModQTraceAndDiamondPhaseBase
 
 /-! ## 1. Skew-Product Step Operator & Zero-Mean Subspace Invariance -/
 
-private lemma zmod_two_ne_zero' (q : ℕ) [Fact q.Prime] (hq5 : 5 ≤ q) : (2 : ZMod q) ≠ 0 := by
-  intro hz
-  have hd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using hz)
-  have := Nat.le_of_dvd (by decide) hd
-  omega
-
 private lemma zmod_three_ne_zero' (q : ℕ) [Fact q.Prime] (hq5 : 5 ≤ q) : (3 : ZMod q) ≠ 0 := by
   intro hz
   have hd : q ∣ 3 := (ZMod.natCast_eq_zero_iff 3 q).mp (by simpa using hz)
@@ -74,7 +68,7 @@ for every prime `q ≥ 5` and arbitrary `W, up, dn : ℕ`. -/
 theorem skewProductStep_preserves_zeroMean (W q up dn : ℕ) [Fact q.Prime] (hq5 : 5 ≤ q)
     (f : (Fin (W + 1) × ZMod q) → ℂ) (hf : InZeroMeanSubspace W q f) :
     InZeroMeanSubspace W q (skewProductStep W q up dn f) := by
-  have h2ne : (2 : ZMod q) ≠ 0 := zmod_two_ne_zero' q hq5
+  have h2ne : (2 : ZMod q) ≠ 0 := CollatzAnalytic.MultiPrimeTransferExclusion.zmod_two_ne_zero q (by omega)
   have h3ne : (3 : ZMod q) ≠ 0 := zmod_three_ne_zero' q hq5
   have hbij_up : Function.Bijective (fun r' : ZMod q => (3 : ZMod q)⁻¹ * (2 * r' - 1)) := by
     have heq : (fun r' : ZMod q => (3 : ZMod q)⁻¹ * (2 * r' - 1)) =

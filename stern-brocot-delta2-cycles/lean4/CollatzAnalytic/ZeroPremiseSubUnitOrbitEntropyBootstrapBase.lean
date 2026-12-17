@@ -4,7 +4,10 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import CollatzAnalytic.LegendreNonConvergentSpreadBase
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Analysis.PSeries
+import CollatzAnalytic.CycleWordFoundations
+import CollatzAnalytic.TwoSwapCutRotation
 
 /-!
 # Zero-Premise Sub-Unit Orbit Power Summability & Linear Ballot-Cone Horizon (`Track 85A`, `#539`–`#540`)
@@ -45,7 +48,6 @@ open CollatzLean
 open CollatzAnalytic
 open CollatzAnalytic.CycleWordFoundations
 open CollatzAnalytic.TwoSwapCutRotation
-open CollatzAnalytic.LegendreNonConvergentSpreadBase
 
 /-! ## 1. Elementary `K`-Step Upper Bound, Chernoff Entropy Tail, & `H₂(log₃ 2) < 19 / 20` -/
 
@@ -552,6 +554,204 @@ theorem forward_invariant_inj_prefix_card_bound {β : ℝ}
         _ ≤ C₀ * (2 : ℝ) ^ (β * ((k + 1 : ℕ) : ℝ)) * 1 := by
               gcongr; linarith [hterm1, hterm2, hterm3, hsum_coeff]
         _ = C₀ * (2 : ℝ) ^ (β * ((k + 1 : ℕ) : ℝ)) := mul_one _
+
+/-! ## 3. Standalone Shortcut Orbit Power Summability & Drift Helpers -/
+
+private lemma rpow_sub_norm_eq (C₀ β σ : ℝ) (K : ℕ) :
+    C₀ * (2 : ℝ) ^ (β * ((K + 1 : ℕ) : ℝ)) / ((2 : ℝ) ^ K) ^ σ =
+      C₀ * (2 : ℝ) ^ β * ((2 : ℝ) ^ (β - σ)) ^ K := by
+  have h2_pos : (0 : ℝ) < 2 := by norm_num
+  rw [← Real.rpow_natCast (2 : ℝ) K, ← Real.rpow_mul h2_pos.le,
+    ← Real.rpow_natCast ((2 : ℝ) ^ (β - σ)) K, ← Real.rpow_mul h2_pos.le,
+    div_eq_mul_inv, mul_assoc C₀, ← Real.rpow_neg h2_pos.le,
+    ← Real.rpow_add h2_pos]
+  have hid : β * ((K + 1 : ℕ) : ℝ) + -((K : ℝ) * σ) = β + (β - σ) * (K : ℝ) := by
+    rw [Nat.cast_add, Nat.cast_one]; ring
+  rw [hid, Real.rpow_add h2_pos]
+  ring
+
+/-- **Uniform Finite-Set Power Sum Bound for Forward-Invariant `shortcutStep`-Injective Sets:**
+For every `σ > binaryEntropy (Real.log 2 / Real.log 3)`, there exists `C_σ > 0` independent of `A`
+and `S` such that every finite subset `S ⊆ A` obeys `∑ x ∈ S, 1 / x ^ σ ≤ C_σ`. -/
+theorem forward_invariant_inj_finset_rpow_sum_le {σ : ℝ}
+    (hσ : binaryEntropy (Real.log 2 / Real.log 3) < σ) :
+    ∃ C_σ : ℝ, 0 < C_σ ∧
+      ∀ (A : Set ℕ), (∀ x ∈ A, 1 ≤ x) → (∀ x ∈ A, shortcutStep x ∈ A) → Set.InjOn shortcutStep A →
+        ∀ (S : Finset ℕ), (∀ x ∈ S, x ∈ A) →
+          ∑ x ∈ S, (1 : ℝ) / (x : ℝ) ^ σ ≤ C_σ := by
+  let β : ℝ := (binaryEntropy (Real.log 2 / Real.log 3) + σ) / 2
+  have hH_lt_β : binaryEntropy (Real.log 2 / Real.log 3) < β := by dsimp [β]; linarith
+  have hβ_lt_σ : β < σ := by dsimp [β]; linarith
+  obtain ⟨C₀, hC0_pos, hpref⟩ := forward_invariant_inj_prefix_card_bound hH_lt_β
+  let q : ℝ := (2 : ℝ) ^ (β - σ)
+  have hq_nn : 0 ≤ q := by positivity
+  have hq_lt1 : q < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
+  let C_σ : ℝ := C₀ * (2 : ℝ) ^ β / (1 - q)
+  have hCσ_pos : 0 < C_σ := div_pos (mul_pos hC0_pos (by positivity)) (by linarith)
+  have hσ_pos : 0 < σ := by
+    have hl2 := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+    have hl3 := Real.log_pos (by norm_num : (1 : ℝ) < 3)
+    have hp := binaryEntropy_pos_of_mem (div_pos hl2 hl3)
+      ((div_lt_one hl3).mpr (Real.log_lt_log (by norm_num) (by norm_num)))
+    linarith
+  refine ⟨C_σ, hCσ_pos, fun A hA1 hinv hinj S hSA => ?_⟩
+  let maxVal := S.sup id
+  let Kmax := Nat.log 2 maxVal + 1
+  let S_sh : ℕ → Finset ℕ := fun K => S.filter (fun x => 2 ^ K ≤ x ∧ x < 2 ^ (K + 1))
+  have hcov : S = (Finset.range Kmax).biUnion S_sh := by
+    ext x; simp only [Finset.mem_biUnion, Finset.mem_range, Finset.mem_filter, S_sh]
+    refine ⟨fun hx => ?_, fun ⟨_, _, hx, _⟩ => hx⟩
+    have hx_pos : 0 < x := hA1 x (hSA x hx)
+    exact ⟨Nat.log 2 x,
+      Nat.lt_succ_of_le (Nat.log_mono_right (b := 2) (Finset.le_sup (f := id) hx)),
+      hx, Nat.pow_log_le_self 2 hx_pos.ne', Nat.lt_pow_succ_log_self (by decide : 1 < 2) _⟩
+  have hdisj : Set.PairwiseDisjoint (Finset.range Kmax : Set ℕ) S_sh := by
+    intro K₁ _ K₂ _ hne; dsimp only [Function.onFun]; rw [Finset.disjoint_left]; intro x hx1 hx2
+    have h1 := (Finset.mem_filter.mp hx1).2; have h2 := (Finset.mem_filter.mp hx2).2
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have := Nat.pow_le_pow_right (by decide : 1 ≤ 2) (by omega : K₁ + 1 ≤ K₂); omega
+    · have := Nat.pow_le_pow_right (by decide : 1 ≤ 2) (by omega : K₂ + 1 ≤ K₁); omega
+  have hsh_le : ∀ K : ℕ, ∑ x ∈ S_sh K, (1 : ℝ) / (x : ℝ) ^ σ ≤ C₀ * (2 : ℝ) ^ β * q ^ K := fun K => by
+    have hsub : S_sh K ⊆ (Finset.range (2 ^ (K + 1))).filter (· ∈ A) := fun x hx => by
+      have hm := Finset.mem_filter.mp hx
+      exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hm.2.2, hSA x hm.1⟩
+    have hcard_R : ((S_sh K).card : ℝ) ≤ C₀ * (2 : ℝ) ^ (β * ((K + 1 : ℕ) : ℝ)) :=
+      (by exact_mod_cast Finset.card_le_card hsub : ((S_sh K).card : ℝ) ≤ _).trans
+        (hpref A hinv hinj (K + 1))
+    have hterm : ∑ x ∈ S_sh K, (1 : ℝ) / (x : ℝ) ^ σ ≤ ((S_sh K).card : ℝ) / ((2 : ℝ) ^ K) ^ σ := by
+      calc _ ≤ ∑ _x ∈ S_sh K, (1 : ℝ) / ((2 : ℝ) ^ K) ^ σ := Finset.sum_le_sum fun x hx => by
+              have h2K : (2 : ℝ) ^ K ≤ (x : ℝ) := by exact_mod_cast (Finset.mem_filter.mp hx).2.1
+              exact one_div_le_one_div_of_le (Real.rpow_pos_of_pos (by positivity) _)
+                (Real.rpow_le_rpow (by positivity) h2K hσ_pos.le)
+        _ = ((S_sh K).card : ℝ) / ((2 : ℝ) ^ K) ^ σ := by rw [Finset.sum_const, nsmul_eq_mul]; ring
+    have h2K_pos : (0 : ℝ) < ((2 : ℝ) ^ K) ^ σ := by positivity
+    exact hterm.trans ((div_le_div_of_nonneg_right hcard_R h2K_pos.le).trans_eq (rpow_sub_norm_eq C₀ β σ K))
+  have hgeom : ∑ K ∈ Finset.range Kmax, q ^ K ≤ (1 - q)⁻¹ := by
+    rw [geom_sum_eq hq_lt1.ne,
+      show (q ^ Kmax - 1) / (q - 1) = (1 - q ^ Kmax) / (1 - q) by
+        field_simp [sub_ne_zero.mpr hq_lt1.ne, sub_ne_zero.mpr hq_lt1.ne']; ring,
+      sub_div, inv_eq_one_div]
+    have hsub_nn : 0 ≤ q ^ Kmax / (1 - q) := div_nonneg (pow_nonneg hq_nn _) (by linarith)
+    linarith
+  calc ∑ x ∈ S, (1 : ℝ) / (x : ℝ) ^ σ
+      = ∑ K ∈ Finset.range Kmax, ∑ x ∈ S_sh K, (1 : ℝ) / (x : ℝ) ^ σ := by
+          conv_lhs => rw [hcov]
+          exact Finset.sum_biUnion hdisj
+    _ ≤ ∑ K ∈ Finset.range Kmax, C₀ * (2 : ℝ) ^ β * q ^ K := Finset.sum_le_sum fun K _ => hsh_le K
+    _ = C₀ * (2 : ℝ) ^ β * ∑ K ∈ Finset.range Kmax, q ^ K := by rw [← Finset.mul_sum]
+    _ ≤ C₀ * (2 : ℝ) ^ β * (1 - q)⁻¹ := mul_le_mul_of_nonneg_left hgeom (by positivity)
+    _ = C_σ := by dsimp [C_σ]; rw [div_eq_mul_inv]
+
+/-- **Uniform Dyadic-Shell Power Summability for Forward-Invariant `shortcutStep`-Injective Sequences:** -/
+theorem forward_invariant_inj_rpow_summable {σ : ℝ}
+    (hσ : binaryEntropy (Real.log 2 / Real.log 3) < σ) :
+    ∃ C_σ : ℝ, 0 < C_σ ∧
+      ∀ (A : Set ℕ), (∀ x ∈ A, 1 ≤ x) → (∀ x ∈ A, shortcutStep x ∈ A) → Set.InjOn shortcutStep A →
+        ∀ (y : ℕ → ℕ), (∀ n, y n ∈ A) → Function.Injective y →
+          Summable (fun n : ℕ => (1 : ℝ) / (y n : ℝ) ^ σ) ∧
+          ∀ N : ℕ, ∑ n ∈ Finset.range N, (1 : ℝ) / (y n : ℝ) ^ σ ≤ C_σ := by
+  obtain ⟨C_σ, hCσ_pos, hfin⟩ := forward_invariant_inj_finset_rpow_sum_le hσ
+  refine ⟨C_σ, hCσ_pos, fun A hA1 hinv hinj y hyA hy_inj => ?_⟩
+  have hrange_le : ∀ N : ℕ, ∑ n ∈ Finset.range N, (1 : ℝ) / (y n : ℝ) ^ σ ≤ C_σ := fun N => by
+    have heq : ∑ n ∈ Finset.range N, (1 : ℝ) / (y n : ℝ) ^ σ =
+        ∑ x ∈ (Finset.range N).image y, (1 : ℝ) / (x : ℝ) ^ σ :=
+      (Finset.sum_image (f := fun x : ℕ => (1 : ℝ) / (x : ℝ) ^ σ) fun a _ b _ heq => hy_inj heq).symm
+    rw [heq]
+    exact hfin A hA1 hinv hinj _ fun x hx => by
+      rcases Finset.mem_image.mp hx with ⟨n, _, rfl⟩
+      exact hyA n
+  exact ⟨summable_of_sum_range_le (fun _ => by positivity) hrange_le, hrange_le⟩
+
+/-- Unconditional sub-unit power summability for every nonperiodic shortcut Collatz orbit. -/
+theorem nonperiodic_shortcut_orbit_rpow_summable {σ : ℝ}
+    (hσ : binaryEntropy (Real.log 2 / Real.log 3) < σ) :
+    ∃ C_σ : ℝ, 0 < C_σ ∧
+      ∀ {x₀ : ℕ}, 1 ≤ x₀ → Function.Injective (fun n : ℕ => iterShortcut n x₀) →
+        Summable (fun n : ℕ => (1 : ℝ) / (iterShortcut n x₀ : ℝ) ^ σ) ∧
+        ∀ N : ℕ, ∑ n ∈ Finset.range N, (1 : ℝ) / (iterShortcut n x₀ : ℝ) ^ σ ≤ C_σ := by
+  obtain ⟨C_σ, hCσ_pos, hseq⟩ := forward_invariant_inj_rpow_summable hσ
+  refine ⟨C_σ, hCσ_pos, fun {x₀} hx hinj => ?_⟩
+  let A : Set ℕ := Set.range (fun n : ℕ => iterShortcut n x₀)
+  refine hseq A ?_ ?_ ?_ (fun n => iterShortcut n x₀) (fun n => ⟨n, rfl⟩) hinj
+  · rintro _ ⟨n, rfl⟩; exact iterShortcut_pos hx n
+  · rintro _ ⟨n, rfl⟩; exact ⟨n + 1, iterShortcut_succ_right n x₀⟩
+  · rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ heq
+    have heq' : iterShortcut (a + 1) x₀ = iterShortcut (b + 1) x₀ := by
+      rw [iterShortcut_succ_right, iterShortcut_succ_right, heq]
+    have hab : a = b := by have := hinj heq'; omega
+    subst hab; rfl
+
+theorem shortcutStep_log_step_bound {x : ℕ} (hx : 1 ≤ x) :
+    Real.log (shortcutStep x : ℝ) - Real.log (x : ℝ) ≤
+      (if x % 2 = 1 then Real.log 3 + 1 / (3 * (x : ℝ)) else 0) - Real.log 2 := by
+  have hx_pos : (0 : ℝ) < (x : ℝ) := by exact_mod_cast hx
+  by_cases hev : x % 2 = 0
+  · have hodd_ne : ¬ (x % 2 = 1) := by omega
+    have hsc : shortcutStep x = x / 2 := by unfold shortcutStep; simp [hev]
+    have hx_even : (2 : ℕ) * (x / 2) = x := by omega
+    have hdiv : (shortcutStep x : ℝ) = (x : ℝ) / 2 := by
+      rw [hsc]; exact_mod_cast (by
+        have h : ((x / 2 : ℕ) : ℝ) * 2 = (x : ℝ) := by exact_mod_cast (by omega : x / 2 * 2 = x)
+        linarith)
+    simp only [hodd_ne, ↓reduceIte]
+    rw [hdiv, Real.log_div hx_pos.ne' (by norm_num)]
+    linarith
+  · have hodd : x % 2 = 1 := by omega
+    have hsc : shortcutStep x = (3 * x + 1) / 2 := by unfold shortcutStep; simp [hodd]
+    have hval : (shortcutStep x : ℝ) = (3 * (x : ℝ) + 1) / 2 := by
+      rw [hsc]
+      have h : ((3 * x + 1) / 2 : ℕ) * 2 = 3 * x + 1 := by omega
+      have hR : (((3 * x + 1) / 2 : ℕ) : ℝ) * 2 = 3 * (x : ℝ) + 1 := by exact_mod_cast h
+      linarith
+    have hfac : (shortcutStep x : ℝ) = (3 / 2 : ℝ) * (x : ℝ) * (1 + 1 / (3 * (x : ℝ))) := by
+      rw [hval]; field_simp [hx_pos.ne']
+    have h1_pos : (0 : ℝ) < 1 + 1 / (3 * (x : ℝ)) := by positivity
+    simp only [hodd, ↓reduceIte]
+    rw [hfac, Real.log_mul (by positivity) h1_pos.ne',
+      Real.log_mul (by norm_num) hx_pos.ne', Real.log_div (by norm_num) (by norm_num)]
+    have hlog1 : Real.log (1 + 1 / (3 * (x : ℝ))) ≤ 1 / (3 * (x : ℝ)) := by
+      linarith [Real.log_le_sub_one_of_pos h1_pos]
+    linarith
+
+/-- Exact shortcut `L`-step multiplicative drift `3^m * y ≤ 2^L * iterShortcut L y`, with
+strict inequality whenever `1 ≤ m`. -/
+theorem iterShortcut_three_pow_mul_le_two_pow_mul (L y : ℕ) :
+    let m := onesTotal L (fun k => (iterShortcut k y % 2 == 1))
+    3 ^ m * y ≤ 2 ^ L * iterShortcut L y ∧ (1 ≤ m → 3 ^ m * y < 2 ^ L * iterShortcut L y) := by
+  induction L with
+  | zero =>
+      intro m
+      exact ⟨by simp [m, onesTotal, iterShortcut], fun h => by
+        exfalso
+        simp [m, onesTotal] at h⟩
+  | succ L ih =>
+      intro m
+      let mL := onesTotal L (fun k => (iterShortcut k y % 2 == 1))
+      have hm_eq : m = mL + if (iterShortcut L y % 2 == 1) = true then 1 else 0 := by
+        dsimp [m, mL]; exact onesTotal_succ L _
+      rw [iterShortcut_succ_right]
+      by_cases hev : iterShortcut L y % 2 = 0
+      · have hm' : m = mL := by
+          rw [hm_eq]; have hb : (iterShortcut L y % 2 == 1) = false := by simp [hev]
+          simp [hb]
+        have hsc : 2 * shortcutStep (iterShortcut L y) = iterShortcut L y := by
+          unfold shortcutStep; simp [hev]; omega
+        rw [hm', pow_succ', mul_comm 2 (2 ^ L), mul_assoc (2 ^ L), hsc]
+        exact ih
+      · have hodd : iterShortcut L y % 2 = 1 := by omega
+        have hm' : m = mL + 1 := by
+          rw [hm_eq]; have hb : (iterShortcut L y % 2 == 1) = true := by simp [hodd]
+          simp [hb]
+        have hsc : 2 * shortcutStep (iterShortcut L y) = 3 * iterShortcut L y + 1 := by
+          unfold shortcutStep; simp [hodd]; omega
+        have h2_pos : 1 ≤ 2 ^ L := Nat.one_le_pow L 2 (by decide)
+        rw [hm', pow_succ', pow_succ', mul_assoc 3, mul_comm 2 (2 ^ L), mul_assoc (2 ^ L), hsc]
+        have hstrict : 3 * (3 ^ mL * y) < 2 ^ L * (3 * iterShortcut L y + 1) := by
+          have hns := ih.1
+          calc 3 * (3 ^ mL * y) ≤ 3 * (2 ^ L * iterShortcut L y) := Nat.mul_le_mul_left 3 hns
+            _ = 2 ^ L * (3 * iterShortcut L y) := by ring
+            _ < 2 ^ L * (3 * iterShortcut L y + 1) := by nlinarith
+        exact ⟨hstrict.le, fun _ => hstrict⟩
 
 
 end CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase

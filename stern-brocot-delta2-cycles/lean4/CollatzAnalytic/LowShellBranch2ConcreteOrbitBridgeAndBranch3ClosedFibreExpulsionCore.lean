@@ -216,16 +216,6 @@ theorem low_shell_branch2_concrete_orbit_bridge_expulsion
 
 /-! ## 2. Branch-3 Closed Monochromatic Fibre Impossibility & Forced Exit Cap (`0` Premises) -/
 
-private lemma two_pow_ne_three_pow_of_pos {a b : ℕ} (ha : 1 ≤ a) :
-    (2 : ℤ) ^ a ≠ (3 : ℤ) ^ b := by
-  intro heq
-  have hnat : 2 ^ a = 3 ^ b := by exact_mod_cast heq
-  have h2_mod : 2 ^ a % 2 = 0 := by
-    have ha1 : a = (a - 1) + 1 := (Nat.sub_add_cancel ha).symm
-    rw [ha1, pow_add]; omega
-  have h3_mod : 3 ^ b % 2 = 1 := Nat.odd_iff.mp ((by decide : Odd 3).pow)
-  omega
-
 /-- **Branch-3 Closed Monochromatic Fibre Impossibility (`0` Premises, `#520`):**
 No finite set `S` of cardinality `≥ 2` can be invariant (`f(S) ⊆ S`) under a single monochromatic
 affine return map `2^{L_*} * f(x) = 3^{K_*} * x + C` with `L_* ≥ 1`. -/
@@ -250,7 +240,7 @@ theorem monochromatic_closed_fibre_impossible {L_star K_star C : ℕ} (hL1 : 1 �
       exact_mod_cast h1
     have hmul : ((2 : ℤ) ^ L_star - (3 : ℤ) ^ K_star) * ((x : ℤ) - (y : ℤ)) = 0 := by linarith
     have hne : (2 : ℤ) ^ L_star - (3 : ℤ) ^ K_star ≠ 0 :=
-      sub_ne_zero.mpr (two_pow_ne_three_pow_of_pos hL1)
+      sub_ne_zero.mpr (CollatzAnalytic.CycleWordFoundations.two_pow_int_ne_three_pow hL1)
     have hxy0 : (x : ℤ) - (y : ℤ) = 0 := (mul_eq_zero.mp hmul).resolve_left hne
     omega
   obtain ⟨a, ha⟩ := Finset.card_pos.mp (by omega : 0 < S.card)
@@ -316,7 +306,7 @@ theorem monochromatic_closed_fibre_impossible {L_star K_star C : ℕ} (hL1 : 1 �
   have h23 : (2 : ℤ) ^ (r * L_star) = (3 : ℤ) ^ (r * K_star) :=
     sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_right hx10)
   have hrL1 : 1 ≤ r * L_star := Nat.mul_pos hr1 hL1
-  exact two_pow_ne_three_pow_of_pos hrL1 h23
+  exact CollatzAnalytic.CycleWordFoundations.two_pow_int_ne_three_pow hrL1 h23
 
 /-- **Forced Chain Exit & Unified Branch-3 Fibre Cap (`0` Premises, `#520`):**
 Unifies closed-fibre impossibility (`#520`), small-valley `|S| ≤ 2^{L_*}` (`#512`), large-valley

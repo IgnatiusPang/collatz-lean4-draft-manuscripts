@@ -75,7 +75,7 @@ theorem conditional_tier3a_counterexample_normal_form
         c_rad * ((2 : ℝ) ^ W.S) ^ (100 / 101 : ℝ) ≤ (radNat (2 ^ W.S - 3 ^ m) : ℝ) ∧
         (¬ GlobalCycleDeepResidenceKLPinskerSeam ∨ ¬ GlobalCycleNonDeepExcursionReturnSeam) := by
   unfold Tier3A_NoNontrivialPositiveCycles at h_neg
-  push_neg at h_neg
+  push Not at h_neg
   obtain ⟨S, x₀, hS, hx, hcyc, hn1, hn2⟩ := h_neg
   have hnontriv : ¬ (x₀ = 1 ∨ x₀ = 2) := by
     rintro (rfl | rfl)

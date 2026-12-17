@@ -90,19 +90,6 @@ private lemma tailPathSum_add_three {L k r a : ℕ} (ξ : ZMod (2 ^ L))
   refine Finset.sum_congr rfl fun b₀ _ => Finset.sum_congr rfl fun b₁ _ =>
     Finset.sum_congr rfl fun b₂ _ => by ring
 
-private lemma greedyNSCount_stubborn_cons {L k r a : ℕ} (ξ : ZMod (2 ^ L))
-    (hns : ¬ IsStubbornState L ξ r a) (b₀ b₁ b₂ : Fin 4) (ω : Fin k → Fin 4) :
-    greedyNSCount L ξ (k + 3) r a (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω))) =
-      1 + greedyNSCount L ξ k (r + 3) (a + b₀.1 + b₁.1 + b₂.1) ω := by
-  conv_lhs => unfold greedyNSCount
-  simp only [hns, not_false_eq_true, ↓reduceIte]
-  have h0 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) 0 = b₀ := rfl
-  have h1 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨1, by omega⟩ = b₁ := rfl
-  have h2 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨2, by omega⟩ = b₂ := rfl
-  have h3 : (fun i : Fin k => (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨i.1 + 3, by omega⟩) = ω := by
-    ext i; rfl
-  rw [h0, h1, h2, h3]
-
 private lemma greedyNSCount_nonstubborn_cons {L k r a : ℕ} (ξ : ZMod (2 ^ L))
     (hst : IsStubbornState L ξ r a) (b : Fin 4) (ω : Fin (k + 2) → Fin 4) :
     greedyNSCount L ξ (k + 3) r a (Fin.cons b ω) =

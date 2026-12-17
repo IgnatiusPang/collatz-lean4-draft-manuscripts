@@ -26,11 +26,6 @@ theorem norm_exp_twist (θ : ℝ) (n : ℕ) :
     ‖Complex.exp (((θ * (n : ℝ) : ℝ) : ℂ) * Complex.I)‖ = 1 :=
   Complex.norm_exp_ofReal_mul_I (θ * (n : ℝ))
 
-private lemma t22Four_three_pow_mod_two (m : ℕ) : 3 ^ m % 2 = 1 := by
-  induction m with
-  | zero => norm_num
-  | succ m ih => rw [pow_succ]; omega
-
 /-- Complex-valued discrete Fourier transform on `ZMod M`. -/
 def zmodFTC (M : ℕ) [NeZero M] (f : ZMod M → ℂ) (ξ : ZMod M) : ℂ :=
   ∑ w : ZMod M, f w * stdChar M (ξ * w)
@@ -294,7 +289,7 @@ theorem not_three_dvd_mul_halfMod3Pow {n L₀ : ℕ} (hn1 : 1 ≤ n) {ξ : ZMod 
     rw [hcast, map_natCast]
     exact (ZMod.natCast_eq_zero_iff _ 3).mpr hdvd
   have htwo_half : (2 : ZMod (3 ^ n)) * halfMod3Pow n = 1 := by
-    have hodd : 3 ^ n % 2 = 1 := t22Four_three_pow_mod_two n
+    have hodd : 3 ^ n % 2 = 1 := CollatzLean.three_pow_mod_two n
     have hnat : 2 * ((3 ^ n + 1) / 2) = 3 ^ n + 1 := by omega
     have hc := congrArg (Nat.cast : ℕ → ZMod (3 ^ n)) hnat
     simp only [Nat.cast_mul, Nat.cast_ofNat, Nat.cast_add, ZMod.natCast_self, zero_add,

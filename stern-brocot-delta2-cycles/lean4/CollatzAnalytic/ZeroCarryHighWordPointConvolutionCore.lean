@@ -168,16 +168,6 @@ private lemma zmod_odd_mul_half_pow {M : ℕ} (hM : 1 ≤ M) {u : ZMod (2 ^ M)}
       _ = 0 := mul_zero _
   rw [hz, zero_add]
 
-private lemma inv3ZMod_val_odd_zc {L : ℕ} (hL : 1 ≤ L) : (inv3ZMod L).val % 2 = 1 := by
-  have : Fact (1 < 2 ^ L) := ⟨one_lt_pow₀ (by decide : 1 < 2) (by omega)⟩
-  have hmod := congrArg (fun z : ZMod (2 ^ L) => z.val % 2) (three_inv3_cancel L)
-  have h3d : (3 : ZMod (2 ^ L)).val % 2 = 1 := by
-    show ((3 : ℕ) : ZMod (2 ^ L)).val % 2 = 1
-    rw [ZMod.val_natCast, Nat.mod_mod_of_dvd 3 (dvd_pow_self 2 (by omega))]
-  have h3v : ((3 : ZMod (2 ^ L)) * inv3ZMod L).val % 2 = (3 * (inv3ZMod L).val) % 2 := by
-    rw [ZMod.val_mul, Nat.mod_mod_of_dvd _ (dvd_pow_self 2 (by omega)), Nat.mul_mod, h3d]; omega
-  rw [ZMod.val_one] at hmod; omega
-
 private lemma zmod_odd_pow_zc {L : ℕ} (hL : 1 ≤ L) {u : ZMod (2 ^ L)} (hu : u.val % 2 = 1) :
     ∀ k : ℕ, (u ^ k).val % 2 = 1
   | 0 => by
@@ -224,7 +214,7 @@ theorem korobov_three_pow_orthogonality_and_m3_sharpness :
       rw [h2M, mul_zero, add_zero] at h0
       exact h0
     have hinv_odd : ∀ k : ℕ, ((inv3ZMod M) ^ k).val % 2 = 1 :=
-      zmod_odd_pow_zc hM1 (inv3ZMod_val_odd_zc hM1)
+      zmod_odd_pow_zc hM1 (CollatzAnalytic.ValuationShellCore.inv3ZMod_val_odd hM1)
     have hstep_inv : (inv3ZMod M) ^ (2 ^ (M - 3)) = 1 + (2 : ZMod (2 ^ M)) ^ (M - 1) := by
       have h1 : (inv3ZMod M) ^ (2 ^ (M - 3)) * ((3 : ZMod (2 ^ M)) ^ (2 ^ (M - 3))) = 1 := by
         rw [mul_comm, inv3_pow_cancel]

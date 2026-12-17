@@ -42,11 +42,6 @@ private lemma completeMap_singleton {ι : Type*} [Fintype ι] (S : OAISelfSimila
     (i : ι) : S.completeMap (fun _ : Fin 1 => i) = S.affine i := by
   simp [completeMap, affine]
 
-private lemma three_pow_mod_two (m : ℕ) : 3 ^ m % 2 = 1 := by
-  induction m with
-  | zero => norm_num
-  | succ k ih => rw [pow_succ, Nat.mul_mod, ih]
-
 private lemma two_pow_mul_odd_eq_local {a₁ a₂ n₁ n₂ : ℕ} (h1 : n₁ % 2 = 1) (h2 : n₂ % 2 = 1)
     (heq : 2 ^ a₁ * n₁ = 2 ^ a₂ * n₂) : a₁ = a₂ ∧ n₁ = n₂ := by
   have hexp : a₁ = a₂ := by
@@ -149,12 +144,12 @@ private lemma rb_inj_of_eq : ∀ {n : ℕ} {u v : Fin n → Fin 2},
         · have hv1 : v (Fin.last m) = 1 := by omega
           have hL : rbNum u = 2 * rbNum (Fin.init u) := by simp [rbNum, hu]
           have hR : rbNum v = 3 ^ rbOnes (Fin.init v) + 4 * rbNum (Fin.init v) := by simp [rbNum, hv]
-          have h3odd := three_pow_mod_two (rbOnes (Fin.init v))
+          have h3odd := CollatzLean.three_pow_mod_two (rbOnes (Fin.init v))
           omega
         · have hu1 : u (Fin.last m) = 1 := by omega
           have hL : rbNum u = 3 ^ rbOnes (Fin.init u) + 4 * rbNum (Fin.init u) := by simp [rbNum, hu]
           have hR : rbNum v = 2 * rbNum (Fin.init v) := by simp [rbNum, hv]
-          have h3odd := three_pow_mod_two (rbOnes (Fin.init u))
+          have h3odd := CollatzLean.three_pow_mod_two (rbOnes (Fin.init u))
           omega
         · omega
       have hinit_k : rbOnes (Fin.init u) = rbOnes (Fin.init v) := by
@@ -257,7 +252,7 @@ private lemma syrWordNum_odd {A_max : ℕ} : ∀ {n : ℕ} (_hn : 1 ≤ n) (w : 
     syrWordNum w % 2 = 1
   | 0, h, _ => by omega
   | m + 1, _, w => by
-      have h3odd := three_pow_mod_two m
+      have h3odd := CollatzLean.three_pow_mod_two m
       have h2ev : 2 ^ ((w (Fin.last m)).val + 2) % 2 = 0 := by
         have : 2 ∣ 2 ^ ((w (Fin.last m)).val + 2) := dvd_pow_self 2 (by omega)
         omega

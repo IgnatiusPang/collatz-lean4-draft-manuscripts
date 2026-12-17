@@ -351,19 +351,6 @@ private lemma tailPathSum_add_three_harm {L k r a : ℕ} (ξ : ZMod (2 ^ L))
   refine Finset.sum_congr rfl fun b₀ _ => Finset.sum_congr rfl fun b₁ _ =>
     Finset.sum_congr rfl fun b₂ _ => by ring
 
-private lemma greedyNSCount_stubborn_cons_h {L k r a : ℕ} (ξ : ZMod (2 ^ L))
-    (hns : ¬ IsStubbornState L ξ r a) (b₀ b₁ b₂ : Fin 4) (ω : Fin k → Fin 4) :
-    greedyNSCount L ξ (k + 3) r a (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω))) =
-      1 + greedyNSCount L ξ k (r + 3) (a + b₀.1 + b₁.1 + b₂.1) ω := by
-  conv_lhs => unfold greedyNSCount
-  simp only [hns, not_false_eq_true, ↓reduceIte]
-  have h0 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) 0 = b₀ := rfl
-  have h1 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨1, by omega⟩ = b₁ := rfl
-  have h2 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨2, by omega⟩ = b₂ := rfl
-  have h3 : (fun i : Fin k => (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨i.1 + 3, by omega⟩) = ω := by
-    ext i; rfl
-  rw [h0, h1, h2, h3]
-
 /-- **Greedy `3`-Spaced Doob Harmonic Supermartingale (`Track 49A`):**
 Across every suffix length `k` (`3 * (r + k) < L + 3` with `3 * (r + k) ≤ L` for `k ≥ 3` and
 `a ≤ 3 * r` from a valid ballot start `(r = 0 ∧ a = 0) ∨ 2^(3r) < 3^a`),
@@ -454,7 +441,7 @@ theorem greedy_three_spaced_harmonic_supermartingale_le (L : ℕ) (ξ : ZMod (2 
                 have h02 : (Fin.cons b₀ (Fin.cons b₁ (Fin.cons b₂ ω)) : Fin (k + 3) → Fin 4) ⟨2, by omega⟩ = b₂ := rfl
                 rw [h00, h01, h02, htl] at h1
                 simpa only [Nat.add_comm 3 k] using h1
-              rw [hpa, greedyNSCount_stubborn_cons_h ξ hns b₀ b₁ b₂ ω, Nat.cast_add, Nat.cast_one, neg_add,
+              rw [hpa, CollatzAnalytic.LadderLockPathAndZ3DualityBase.greedyNSCount_stubborn_cons ξ hns b₀ b₁ b₂ ω, Nat.cast_add, Nat.cast_one, neg_add,
                 zpow_add₀ harmonicNSFactor_pos.ne', zpow_neg_one, show r + (k + 3) = r + 3 + k by omega]
               have hmul_le : harmonicNSFactor⁻¹ *
                   (harmonicNSFactor ^ (-(greedyNSCount L ξ k (r + 3) (a + b₀.1 + b₁.1 + b₂.1) ω : ℤ)) *

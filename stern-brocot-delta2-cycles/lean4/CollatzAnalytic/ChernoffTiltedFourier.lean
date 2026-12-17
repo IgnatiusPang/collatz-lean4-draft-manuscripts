@@ -503,7 +503,7 @@ theorem char_strict_lt_one_away {d : ℕ} (hd : 1 ≤ d) {p : (Fin d → ℤ) �
           (fun x => mul_nonneg (mul_nonneg (hp.nonneg x.1) (hp.nonneg x.2)) (sub_nonneg.mpr (Real.cos_le_one _)))
           hdiff_sum hdiff0
       have hex_a : ∃ a : Fin d → ℤ, p a ≠ 0 := by
-        by_contra hno; push_neg at hno
+        by_contra hno; push Not at hno
         have := hp.tsum_eq_one; simp [hno] at this
       obtain ⟨a, ha⟩ := hex_a
       let H : AddSubgroup (Fin d → ℤ) :=

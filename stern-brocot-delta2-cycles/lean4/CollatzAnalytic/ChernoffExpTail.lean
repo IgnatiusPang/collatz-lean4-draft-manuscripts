@@ -403,7 +403,7 @@ theorem tao_lemma_2_2_tail {d : ℕ} (hd : 1 ≤ d) {p : (Fin d → ℤ) → ℝ
         split_ifs with hL
         · have hcoord : ∃ i : Fin d, a_fac * lam ≤ |Δ L i| := by
             by_contra hno
-            push_neg at hno
+            push Not at hno
             have hsum_abs : vecL2Norm (Δ L) ≤ ∑ i : Fin d, |Δ L i| := vecL2Norm_le_sum_abs _
             have hlt : ∑ i : Fin d, |Δ L i| < ∑ _i : Fin d, (a_fac * lam) := by
               refine Finset.sum_lt_sum (fun i _ => (hno i).le) ⟨⟨0, hd⟩, Finset.mem_univ _, hno ⟨0, hd⟩⟩

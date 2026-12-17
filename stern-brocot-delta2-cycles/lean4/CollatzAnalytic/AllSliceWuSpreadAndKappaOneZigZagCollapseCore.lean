@@ -41,19 +41,11 @@ open CollatzAnalytic.Kappa9CycleAndValleyUpgrades
 
 /-! ## 1. All-Slice Cycle Minimum Rotation & Word/Prefix Bridges -/
 
-private lemma iterShortcut_mul_period {S x r : ℕ} (hcyc : iterShortcut S x = x) :
-    ∀ q : ℕ, iterShortcut (q * S + r) x = iterShortcut r x
-  | 0 => by simp
-  | q + 1 => by
-      have hadd : (q + 1) * S + r = S + (q * S + r) := by ring
-      rw [hadd, iterShortcut_add, hcyc]
-      exact iterShortcut_mul_period hcyc q
-
 private lemma iterShortcut_mod_period {S x t : ℕ} (_hS : 1 ≤ S) (hcyc : iterShortcut S x = x) :
     iterShortcut t x = iterShortcut (t % S) x := by
   have hdiv : t / S * S + t % S = t := by rw [mul_comm]; exact Nat.div_add_mod t S
   conv_lhs => rw [← hdiv]
-  exact iterShortcut_mul_period hcyc (t / S)
+  exact CollatzAnalytic.CycleWordFoundations.iterShortcut_mul_period_add hcyc (t / S)
 
 private lemma cycle_rotate_to_min_preserves_spread
     (S x₀ x_low x_max : ℕ) (hS : 1 ≤ S) (hx_low : 3 ≤ x_low)

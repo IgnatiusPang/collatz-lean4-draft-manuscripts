@@ -19785,15 +19785,142 @@ CollatzAnalytic.UniversalCycleMedianFloorAndTwoSidedBallotCore.universal_frontie
 'CollatzAnalytic.UniversalCycleMedianFloorAndTwoSidedBallotCore.universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.ParametricCheckpointSeamCollapseCore.parametric_tier3a_two_wall_reduction : (CollatzAnalytic.ParametricCheckpointSeamCollapseCore.ParametricHighAltitudeExclusion
+      1 ↔
+    CollatzAnalytic.Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore.Seam2B_MacroscopicHighAltitudeResidence) ∧
+  ∀ (k : ℕ),
+    CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAILogTwoDivLogThreeExponentTwo →
+      CollatzAnalytic.OpenAIComparatorEffectiveABCAndPeriodExponentBridgeCore.OpenAIClassicalABCVariantLt →
+        CollatzAnalytic.ParametricCheckpointSeamCollapseCore.ParametricHighAltitudeExclusion k →
+          ∀ {β C_k : ℝ},
+            0 ≤ β →
+              β < 100 / 201 →
+                0 < C_k →
+                  (∀ (X : ℕ),
+                      3 ≤ X →
+                        ↑(CollatzAnalytic.ParametricCheckpointSeamCollapseCore.checkpointSurvivorSet k X).card ≤
+                          C_k * ↑X ^ β) →
+                    ∃ X_max,
+                      (∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness), W.x_min ≤ X_max → False) →
+                        CollatzAnalytic.Tier3AFrontierProblem.Tier3A_NoNontrivialPositiveCycles
+'CollatzAnalytic.ParametricCheckpointSeamCollapseCore.parametric_tier3a_two_wall_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles : CollatzAnalytic.Tier3AFrontierProblem.Tier3A_NoNontrivialPositiveCycles →
+  ∀ n ≥ 1, ∀ k ≥ 1, MainTheorem.collatzStep^[k] n = n → n = 1 ∨ n = 2 ∨ n = 4
+'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams : MainTheorem.LogTwoDivLogThreeIrrationalityExponentTwo →
+  MainTheorem.EffectiveABCRadicalBound →
+    CollatzAnalytic.Seam1SubPowerEightSeventhsDischargeAndRadicalSurplusCore.NarrowedSeam1_SuperEightSeventhsDeepResidence →
+      CollatzAnalytic.Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore.Seam2A_ShortPolynomialPeakExcursions →
+        CollatzAnalytic.Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore.Seam2B_MacroscopicHighAltitudeResidence →
+          ∀ n ≥ 1, ∀ k ≥ 1, MainTheorem.collatzStep^[k] n = n → n = 1 ∨ n = 2 ∨ n = 4
+'MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls : ∀ (k : ℕ),
+  MainTheorem.LogTwoDivLogThreeIrrationalityExponentTwo →
+    MainTheorem.EffectiveABCRadicalBound →
+      CollatzAnalytic.ParametricCheckpointSeamCollapseCore.ParametricHighAltitudeExclusion k →
+        ∀ {β C_k : ℝ},
+          0 ≤ β →
+            β < 100 / 201 →
+              0 < C_k →
+                (∀ (X : ℕ),
+                    3 ≤ X →
+                      ↑(CollatzAnalytic.ParametricCheckpointSeamCollapseCore.checkpointSurvivorSet k X).card ≤
+                        C_k * ↑X ^ β) →
+                  ∃ X_max,
+                    (∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness), W.x_min ≤ X_max → False) →
+                      ∀ n ≥ 1, ∀ m ≥ 1, MainTheorem.collatzStep^[m] n = n → n = 1 ∨ n = 2 ∨ n = 4
+'MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UnconditionalFlagships.nonperiodic_shortcut_orbit_nineteen_twentieths_summable : ∃ C,
+  0 < C ∧
+    ∀ {x₀ : ℕ},
+      1 ≤ x₀ →
+        (Function.Injective fun n => CollatzAnalytic.CycleWordFoundations.iterShortcut n x₀) →
+          (Summable fun n => 1 / ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut n x₀) ^ (19 / 20)) ∧
+            ∀ (N : ℕ),
+              ∑ n ∈ Finset.range N, 1 / ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut n x₀) ^ (19 / 20) ≤ C
+'UnconditionalFlagships.nonperiodic_shortcut_orbit_nineteen_twentieths_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UnconditionalFlagships.one_run_transposition_sturmian_effective_finiteness : ∀ (b : ℕ),
+  1 ≤ b →
+    ∃ S₀,
+      ∀ (A S c : ℕ),
+        S₀ ≤ S →
+          2 ≤ A →
+            A < S →
+              c ≤ S - 2 →
+                A.Coprime S →
+                  3 ^ A < 2 ^ S →
+                    2 ^ S < 2 * 3 ^ A →
+                      have wc := fun k => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S));
+                      ((∀ i < b, wc i = true) ∧ wc b = false →
+                          ¬2 ^ S - 3 ^ A ∣
+                              CollatzAnalytic.TwoSwapCutRotation.wordC S
+                                (CollatzAnalytic.RunTranspositionChristoffelReduction.rotPrefixRight S b wc)) ∧
+                        ((wc 0 = false ∧ ∀ (i : ℕ), 1 ≤ i → i ≤ b → wc i = true) →
+                          ¬2 ^ S - 3 ^ A ∣
+                              CollatzAnalytic.TwoSwapCutRotation.wordC S
+                                (CollatzAnalytic.RunTranspositionChristoffelReduction.rotPrefixLeft S b wc))
+'UnconditionalFlagships.one_run_transposition_sturmian_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound : ∃ C₉,
+  0 < C₉ ∧
+    ∀ (S x_min : ℕ),
+      1 ≤ S →
+        1 ≤ x_min →
+          CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+            (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → ↑x_min ≤ C₉ / 3 * ↑S ^ 10
+'UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore.refined_tier3a_narrowed_seams_master' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-'CollatzAnalytic.ConditionalTier3AThreeBandAndLongTypeReductionCore.conditional_tier3a_r545_three_band_and_branch3_reduction_suite' depends on axioms: [propext,
+'CollatzAnalytic.ChristoffelClosedFormModD.christoffelC_closed_form_monomial_mod_cycleDen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.LorenzBraidKnotRigidity.unknot_unique_torus_braid_collatz_cycle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnconditionalFlagships.nonperiodic_shortcut_orbit_nineteen_twentieths_summable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.AdjacentSwapEffectiveFiniteness.adjacent_swap_christoffel_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnconditionalFlagships.one_run_transposition_sturmian_effective_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.PadicTwoLogUnconditional.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.LinearDefectPolyBoxExclusion.parametric_linear_sturmian_defect_poly_box_finiteness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzSynthesis.tao_remark_1_16_unconditional_natural_density_one' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

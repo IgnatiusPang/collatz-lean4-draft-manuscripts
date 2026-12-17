@@ -306,7 +306,7 @@ theorem c1_low_core_unconditional_three_adic_valuation_cap {m : ℕ} (x a : Fin 
   have hV_pos : (0 : ℝ) < (V.card : ℝ) := by exact_mod_cast Finset.Nonempty.card_pos hneV
   have hlow_exists : ∃ w ∈ V, (x w : ℝ) < C₉ * (V.card : ℝ) * (P : ℝ) ^ 9 := by
     by_contra hnot
-    push_neg at hnot
+    push Not at hnot
     have hsum_le : ∑ v ∈ V, (1 : ℝ) / (x v : ℝ) ≤
         ∑ _v ∈ V, (1 : ℝ) / (C₉ * (V.card : ℝ) * (P : ℝ) ^ 9) := by
       refine Finset.sum_le_sum fun v hv => ?_

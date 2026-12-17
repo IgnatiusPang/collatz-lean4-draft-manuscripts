@@ -167,14 +167,6 @@ theorem post_burnin_cushioned_q_nonzero_and_s_lower_bound
 
 /-! ## 2. Same-Slice Asymmetric Gap & Cross-Slice Divisibility Dichotomy -/
 
-private lemma acorr_same_slice_srem_dvd {L r a₁ a₂ : ℕ} (ha : a₁ ≤ a₂) (ξ : ZMod (2 ^ L)) :
-    (2 : ℤ) ^ (L - 3 * r) ∣
-      srem (L - 3 * r) (proj3Residue L ξ r a₁) -
-        (3 : ℤ) ^ (a₂ - a₁) * srem (L - 3 * r) (proj3Residue L ξ r a₂) := by
-  refine (ZMod.intCast_zmod_eq_zero_iff_dvd _ (2 ^ (L - 3 * r))).mp ?_
-  rw [Int.cast_sub, Int.cast_mul, Int.cast_pow, Int.cast_ofNat, srem_cast_zmod, srem_cast_zmod,
-    proj3Residue_cast_mul_three_pow ha ξ, sub_self]
-
 private lemma acorr_coprime_three_two_pow_cancel {M k : ℕ} {rhs m : ℤ}
     (hm : m ≠ 0) (hdvd : (3 : ℤ) ^ k * rhs = (2 : ℤ) ^ M * m) :
     (2 : ℤ) ^ M ≤ |rhs| := by
@@ -220,7 +212,7 @@ theorem same_slice_asymmetric_corridor_interval_gap
   let s₂ := srem M (proj3Residue L ξ r a₂)
   have hgap : ∀ n : ℕ, (3 : ℤ) ^ n ∣ s₁ → a₁ + n + 5 ≤ a₂ := by
     intro n ⟨m₁, hm1⟩
-    rcases acorr_same_slice_srem_dvd (L := L) (r := r) ha ξ with ⟨m, hm⟩
+    rcases CollatzAnalytic.DeterministicCrossingCore.same_slice_srem_dvd (L := L) (r := r) ha ξ with ⟨m, hm⟩
     have hm_ne : m ≠ 0 := fun h0 => by
       apply hdiff; rw [h0, mul_zero] at hm; exact eq_of_sub_eq_zero hm
     have hm1_abs : (3 : ℤ) ^ n * |m₁| = |s₁| := by

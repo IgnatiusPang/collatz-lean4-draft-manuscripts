@@ -191,10 +191,6 @@ noncomputable def tiltedNSliceMat (L : ℕ) (ξ : ZMod (2 ^ L)) (r₀ : ℕ) : �
       ∑ a ∈ Finset.range (3 * (r₀ + n) + 1),
         tiltedNSliceMat L ξ r₀ n a₀ a * tiltedStepMat L ξ (r₀ + n) a a'
 
-private lemma tiltedDPBlock_succ_eq (L : ℕ) (ξ : ZMod (2 ^ L)) (k a' : ℕ) :
-    tiltedDPBlock L ξ (k + 1) a' =
-      ∑ a ∈ Finset.range (3 * k + 1), tiltedDPBlock L ξ k a * tiltedStepMat L ξ k a a' := rfl
-
 private lemma tiltedNSliceMat_succ_eq (L : ℕ) (ξ : ZMod (2 ^ L)) (r₀ n a₀ a' : ℕ) :
     tiltedNSliceMat L ξ r₀ (n + 1) a₀ a' =
       ∑ a ∈ Finset.range (3 * (r₀ + n) + 1),
@@ -231,7 +227,7 @@ lemma tiltedDPBlock_add_nslice (L : ℕ) (ξ : ZMod (2 ^ L)) (r₀ : ℕ) :
         have h0_le : a₀ ≤ 3 * r₀ := Nat.lt_succ_iff.mp (Finset.mem_range.mp h0)
         unfold tiltedNSliceMat; simp [show a' ≠ a₀ by omega]
   | n + 1, a' => by
-      rw [show r₀ + (n + 1) = (r₀ + n) + 1 by omega, tiltedDPBlock_succ_eq]
+      rw [show r₀ + (n + 1) = (r₀ + n) + 1 by omega, CollatzAnalytic.DoobSuffixAndMeanderLowerBoundCore.tiltedDPBlock_succ_eq]
       simp_rw [tiltedDPBlock_add_nslice L ξ r₀ n]
       calc _ = ∑ a ∈ Finset.range (3 * (r₀ + n) + 1), ∑ a₀ ∈ Finset.range (3 * r₀ + 1),
               tiltedDPBlock L ξ r₀ a₀ * (tiltedNSliceMat L ξ r₀ n a₀ a * tiltedStepMat L ξ (r₀ + n) a a') := by

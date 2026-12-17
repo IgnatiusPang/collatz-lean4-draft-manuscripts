@@ -121,45 +121,7 @@ private lemma onesTotal_pos_of_first {L : ℕ} (hL : 1 ≤ L) {w : ℕ → Bool}
       · subst hL0; simp [onesTotal, hw0]
       · have := ih (by omega); omega
 
-/-- Exact shortcut `L`-step multiplicative drift `3^m * y ≤ 2^L * iterShortcut L y`, with
-strict inequality whenever `1 ≤ m`. -/
-theorem iterShortcut_three_pow_mul_le_two_pow_mul (L y : ℕ) :
-    let m := onesTotal L (fun k => (iterShortcut k y % 2 == 1))
-    3 ^ m * y ≤ 2 ^ L * iterShortcut L y ∧ (1 ≤ m → 3 ^ m * y < 2 ^ L * iterShortcut L y) := by
-  induction L with
-  | zero =>
-      intro m
-      exact ⟨by simp [m, onesTotal, iterShortcut], fun h => by
-        exfalso
-        simp [m, onesTotal] at h⟩
-  | succ L ih =>
-      intro m
-      let mL := onesTotal L (fun k => (iterShortcut k y % 2 == 1))
-      have hm_eq : m = mL + if (iterShortcut L y % 2 == 1) = true then 1 else 0 := by
-        dsimp [m, mL]; exact onesTotal_succ L _
-      rw [iterShortcut_succ_right]
-      by_cases hev : iterShortcut L y % 2 = 0
-      · have hm' : m = mL := by
-          rw [hm_eq]; have hb : (iterShortcut L y % 2 == 1) = false := by simp [hev]
-          simp [hb]
-        have hsc : 2 * shortcutStep (iterShortcut L y) = iterShortcut L y := by
-          unfold shortcutStep; simp [hev]; omega
-        rw [hm', pow_succ', mul_comm 2 (2 ^ L), mul_assoc (2 ^ L), hsc]
-        exact ih
-      · have hodd : iterShortcut L y % 2 = 1 := by omega
-        have hm' : m = mL + 1 := by
-          rw [hm_eq]; have hb : (iterShortcut L y % 2 == 1) = true := by simp [hodd]
-          simp [hb]
-        have hsc : 2 * shortcutStep (iterShortcut L y) = 3 * iterShortcut L y + 1 := by
-          unfold shortcutStep; simp [hodd]; omega
-        have h2_pos : 1 ≤ 2 ^ L := Nat.one_le_pow L 2 (by decide)
-        rw [hm', pow_succ', pow_succ', mul_assoc 3, mul_comm 2 (2 ^ L), mul_assoc (2 ^ L), hsc]
-        have hstrict : 3 * (3 ^ mL * y) < 2 ^ L * (3 * iterShortcut L y + 1) := by
-          have hns := ih.1
-          calc 3 * (3 ^ mL * y) ≤ 3 * (2 ^ L * iterShortcut L y) := Nat.mul_le_mul_left 3 hns
-            _ = 2 ^ L * (3 * iterShortcut L y) := by ring
-            _ < 2 ^ L * (3 * iterShortcut L y + 1) := by nlinarith
-        exact ⟨hstrict.le, fun _ => hstrict⟩
+export CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase (iterShortcut_three_pow_mul_le_two_pow_mul)
 
 /-- **Universal Backward Ballot Cone Across the Entire Cycle (`0` Premises):**
 For every `W : FrontierCycleWitness` and every `1 ≤ L ≤ W.S`, the trailing length-`L` block

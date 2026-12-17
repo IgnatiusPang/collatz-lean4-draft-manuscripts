@@ -271,10 +271,6 @@ theorem cosetFibreFejerAvg_eq_physical_sum (A₁ A₂ T : ℕ) (s : ZMod (3 ^ (A
 
 /-! ## 2. `t = 0` Diagonal Cap (`≤ 3 * A₂ / |U₂|`) & Zero-Mode Lower Bound (`0` Premises) -/
 
-private lemma isUnit_two_pow_mod_three_pow_pi (k A : ℕ) : IsUnit ((2 ^ k : ℕ) : ZMod (3 ^ A)) := by
-  rw [ZMod.isUnit_iff_coprime]
-  exact Nat.Coprime.pow_left k (Nat.Coprime.pow_right A (by decide : Nat.Coprime 2 3))
-
 /-- **Exact `t = 0` (`j₁ = j₂`) Diagonal Cap inside `cosetFibreFejerAvg` (`0` Premises, `#511`):**
 On any suffix slice `U₂ ⊆ w113TubeStrip a_base₂ W_strip K₂ A₂` (`W_strip < 2`, `1 ≤ A₂`), the
 diagonal `j₁ = j₂` sum in `cosetFibreFejerAvg_eq_physical_sum` is unconditionally bounded by
@@ -469,7 +465,7 @@ theorem cosetFibreFejerAvg_diag_le_three_A2_div_card (a_base₂ W_strip : ℝ) (
       _ = ∑ x : ZMod (3 ^ A₂), ν₂_proj x ^ 2 := by
           refine Finset.sum_congr rfl fun x _ => by rw [hproj_eq x, sq]
   have hfib_cap : ∀ x : ZMod (3 ^ A₂), (U₂.filter (fun u₂ => f₂ u₂ = x)).card ≤ 3 * A₂ := fun x => by
-    rcases isUnit_two_pow_mod_three_pow_pi K₁ A₂ with ⟨u2k, hu2k⟩
+    rcases CollatzAnalytic.W113ThreeAdicFejerLeeDecayAndHighValuationTailCore.isUnit_two_pow_mod_three_pow K₁ A₂ with ⟨u2k, hu2k⟩
     have heq_f : U₂.filter (fun u₂ => f₂ u₂ = x) =
         U₂.filter (fun u₂ => (wordC K₂ (extendWord K₂ u₂) : ZMod (3 ^ A₂)) = (u2k⁻¹ : ZMod (3 ^ A₂)) * x) := by
       ext u₂

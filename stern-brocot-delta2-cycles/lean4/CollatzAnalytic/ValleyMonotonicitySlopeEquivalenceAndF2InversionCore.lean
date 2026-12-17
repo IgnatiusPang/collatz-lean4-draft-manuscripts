@@ -47,15 +47,6 @@ private lemma vmse_pow3_mod2 (n : ℕ) : 3 ^ n % 2 = 1 := by
   | zero => simp
   | succ t iht => rw [pow_succ, Nat.mul_mod, iht]
 
-private lemma vmse_two_pow_ne_three_pow {p q : ℕ} (hq : 1 ≤ q) : 2 ^ p ≠ 3 ^ q := by
-  intro heq
-  have h2dvd : 2 ∣ 2 ^ p := dvd_pow_self 2 (by
-    intro hp0; rw [hp0, pow_zero] at heq
-    have h3 : 3 ≤ 3 ^ q := le_trans (by decide : 3 ≤ 3 ^ 1) (Nat.pow_le_pow_right (by decide) hq)
-    omega)
-  have h3odd := vmse_pow3_mod2 q
-  omega
-
 /-- **Exact `c = 1` Valley Monotonicity–Slope Equivalence & Wu–Baker Jump Floor (`Track 49C`):** -/
 theorem c1_valley_monotonicity_iff_two_three_slope_and_wu_jump :
     ∃ (X_inv : ℕ) (C₉ : ℝ), 1 ≤ X_inv ∧ 0 < C₉ ∧ HasTwoLogMeasure 9 C₉ ∧
@@ -129,7 +120,7 @@ theorem c1_valley_monotonicity_iff_two_three_slope_and_wu_jump :
         Nat.mul_lt_mul_of_pos_right hslope (by have := hgt v; omega)
       rw [mul_add, mul_one] at hlaw
       omega
-    have hpow_ne : 2 ^ (h v + d v) ≠ 3 ^ h v := vmse_two_pow_ne_three_pow hh1
+    have hpow_ne : 2 ^ (h v + d v) ≠ 3 ^ h v := CollatzLean.two_pow_ne_three_pow_of_rhs_pos hh1
     have hdesc : x (nextV v) < x v ↔ 3 ^ h v < 2 ^ (h v + d v) := by
       constructor
       · intro hlt
@@ -269,7 +260,7 @@ private lemma vmse_dyadic_centring {h : ℕ} (hh4 : 4 ≤ h) :
     · exact hlt
     · exfalso
       have hNh_pos : 1 ≤ Nh := by dsimp [Nh]; omega
-      have h3_odd := vmse_two_pow_ne_three_pow (p := Nh - 1) (by omega : 1 ≤ h)
+      have h3_odd := CollatzLean.two_pow_ne_three_pow_of_rhs_pos (d := Nh - 1) (by omega : 1 ≤ h)
       have h2eq : 2 ^ Nh = 2 * 2 ^ (Nh - 1) := by
         rw [← pow_succ' 2 (Nh - 1), show Nh - 1 + 1 = Nh by omega]
       omega

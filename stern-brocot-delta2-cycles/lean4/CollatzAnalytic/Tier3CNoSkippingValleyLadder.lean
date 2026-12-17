@@ -67,13 +67,6 @@ private lemma iterShortcut_one_eq_one_or_two :
       rcases iterShortcut_one_eq_one_or_two k with hk | hk <;>
         · rw [hk]; unfold shortcutStep; simp
 
-private lemma iterShortcut_mul_period {S x₀ : ℕ} (hcyc : iterShortcut S x₀ = x₀) :
-    ∀ q : ℕ, iterShortcut (q * S) x₀ = x₀
-  | 0 => by simp [iterShortcut]
-  | q + 1 => by
-      rw [Nat.succ_mul, iterShortcut_periodic_add hcyc]
-      exact iterShortcut_mul_period hcyc q
-
 theorem full_collatz_iff_tier3a_and_tier3c :
     FullCollatzShortcutConjecture ↔
       (Tier3A_NoNontrivialPositiveCycles ∧ Tier3C_NoUnboundedOrbits) := by
@@ -87,7 +80,7 @@ theorem full_collatz_iff_tier3a_and_tier3c :
           _ = (t + 1) * 1 := (Nat.mul_one _).symm
           _ ≤ (t + 1) * S := Nat.mul_le_mul_left (t + 1) hS
       have hx_eq : x₀ = iterShortcut ((t + 1) * S - t) 1 := by
-        calc x₀ = iterShortcut ((t + 1) * S) x₀ := (iterShortcut_mul_period hcyc (t + 1)).symm
+        calc x₀ = iterShortcut ((t + 1) * S) x₀ := (CollatzAnalytic.CycleWordFoundations.iterShortcut_mul_period hcyc (t + 1)).symm
           _ = iterShortcut (t + ((t + 1) * S - t)) x₀ := by rw [Nat.add_sub_of_le hts]
           _ = iterShortcut ((t + 1) * S - t) (iterShortcut t x₀) := iterShortcut_add _ _ _
           _ = iterShortcut ((t + 1) * S - t) 1 := by rw [ht]

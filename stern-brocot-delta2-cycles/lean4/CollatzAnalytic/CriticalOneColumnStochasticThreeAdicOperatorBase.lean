@@ -46,14 +46,9 @@ noncomputable def critOneOddTerm (k r c : ℕ) : ℝ :=
 noncomputable def critOneTransferMat (k r c : ℕ) : ℝ :=
   critOneEvenTerm k r c + critOneOddTerm k r c
 
-private lemma c1_three_pow_mod_two (n : ℕ) : 3 ^ n % 2 = 1 := by
-  induction n with
-  | zero => decide
-  | succ k ih => rw [pow_succ, Nat.mul_mod, ih]
-
 private lemma c1_two_mul_inv2 (k : ℕ) : 2 * inv2Mod3Pow k = 3 ^ k + 1 := by
   unfold inv2Mod3Pow
-  have h := c1_three_pow_mod_two k
+  have h := CollatzLean.three_pow_mod_two k
   omega
 
 private lemma c1_even_col_sum {k c : ℕ} (hk : 2 ≤ k) (hc : c ∈ coprimeClasses k) :
@@ -89,7 +84,7 @@ private lemma c1_odd_col_sum {k c : ℕ} (hk : 2 ≤ k) (hc : c ∈ coprimeClass
   have hc3 : c % 3 ≠ 0 := hc'.2
   let P := 3 ^ (k - 1)
   have hP_pos : 0 < P := pow_pos (by decide) (k - 1)
-  have hP_odd : P % 2 = 1 := c1_three_pow_mod_two (k - 1)
+  have hP_odd : P % 2 = 1 := CollatzLean.three_pow_mod_two (k - 1)
   have h3_dvd_P : 3 ∣ P := ⟨3 ^ (k - 2), by dsimp [P]; rw [show k - 1 = 1 + (k - 2) by omega, pow_add, pow_one]⟩
   have hpow_k : 3 ^ k = 3 * P := calc
     3 ^ k = 3 ^ ((k - 1) + 1) := by congr 1; omega

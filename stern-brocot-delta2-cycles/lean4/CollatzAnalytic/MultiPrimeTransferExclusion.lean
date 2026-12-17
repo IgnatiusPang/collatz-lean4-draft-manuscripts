@@ -53,7 +53,7 @@ noncomputable def blockTransferMat (q : ℕ) [Fact q.Prime] (w : List Bool) :
     | 1, 0 => 0
     | 1, 1 => 1
 
-private lemma zmod_two_ne_zero (q : ℕ) [Fact q.Prime] (hq3 : 3 ≤ q) : (2 : ZMod q) ≠ 0 := by
+lemma zmod_two_ne_zero (q : ℕ) [Fact q.Prime] (hq3 : 3 ≤ q) : (2 : ZMod q) ≠ 0 := by
   intro hz
   have hd : q ∣ 2 := (ZMod.natCast_eq_zero_iff 2 q).mp (by simpa using hz)
   have := Nat.le_of_dvd (by decide) hd

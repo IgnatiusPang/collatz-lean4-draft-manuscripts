@@ -106,19 +106,6 @@ theorem supercritical_asymptotic_halving_starvation
 
 /-! ## 2. Eternal Supercritical Cone vs Linear `1 / u(N) < V_N` Tail Dichotomy -/
 
-private lemma two_pow_ne_three_pow_succ {A B : ℕ} (hB : 1 ≤ B) : 2 ^ A ≠ 3 ^ B := by
-  intro heq
-  have h3odd : ∀ t : ℕ, 3 ^ t % 2 = 1 := fun t => by
-    induction t with
-    | zero => simp
-    | succ s ih => rw [pow_succ, Nat.mul_mod, ih]
-  have h2dvd : 2 ∣ 2 ^ A := dvd_pow_self 2 fun hA0 => by
-    rw [hA0, pow_zero] at heq
-    have h3 : 3 ≤ 3 ^ B := le_trans (by decide : 3 ≤ 3 ^ 1) (Nat.pow_le_pow_right (by decide) hB)
-    omega
-  have := h3odd B
-  omega
-
 /-- **Unconditional Supercritical Cone vs Linear Valley-Tail Dichotomy (`Track 60B`, `#429`):**
 At every strict tail record `N` (`5 ≤ u N`, `∀ M > N, u N + 2 ≤ u M`), either the orbit stays
 forever inside the supercritical Raney ballot cone `2 ^ ΔS_K < 3 ^ K` (`∀ K ≥ 1`), or
@@ -137,7 +124,7 @@ theorem supercritical_post_record_forever_cone_or_linear_tail_dichotomy
     rcases hcone with ⟨K, hK1, hK_ge⟩
     set ΔS := ∑ j ∈ Finset.range K, syrExp u hu (N + j)
     have h32 : 3 ^ K < 2 ^ ΔS :=
-      lt_of_le_of_ne hK_ge (two_pow_ne_three_pow_succ hK1).symm
+      lt_of_le_of_ne hK_ge (CollatzLean.two_pow_ne_three_pow_of_rhs_pos hK1).symm
     have hsand := syr_excess_ratio_two_sided_valley_tail_sandwich hu hC hser
     have hboot := harmonic_convergent_remainder_bootstrap_and_peak_series hu hC hser
     have hdual := (syr_dual_remainder_infinite_product_envelope hu hC hser).1

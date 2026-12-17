@@ -24,11 +24,6 @@ namespace CollatzAnalytic.GeneralKConstantZBulkUniquenessCore
 open CollatzAnalytic.SwapGridConstantZCore
 open CollatzAnalytic.SwapGridExitJumpAndBulkLTECore
 
-private lemma three_pow_mod_two_eq_one (v : ℕ) : 3 ^ v % 2 = 1 := by
-  induction v with
-  | zero => decide
-  | succ n ih => rw [pow_succ]; omega
-
 private lemma isBadGridPoint_three_pow_lt_len {L k r a v : ℕ}
     (hb : IsBadGridPoint L k r a) (ha : a ≤ 2 * r) (hbulk : 4 * L < 2 ^ (L - 2 * r))
     (hz : |zGrid L k r a| = (3 : ℤ) ^ v) : v < L := by
@@ -79,7 +74,7 @@ theorem even_k_zGrid_ne_three_pow {L k r a : ℕ} (hr : 2 * r < L) (heven : k % 
     · rw [abs_of_neg hneg]; exact hdvd_Z.neg_right
   rw [habs] at hdvd_abs
   have hdvdN : 2 ∣ 3 ^ v := by exact_mod_cast hdvd_abs
-  have hm := three_pow_mod_two_eq_one v
+  have hm := CollatzLean.three_pow_mod_two v
   omega
 
 /-- For every `{2, 3}`-smooth `k = 2^w * 3^u` with `u < a ≤ 2 * r` inside `4 * L < 2 ^ (L - 2 * r)`,

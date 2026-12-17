@@ -348,10 +348,30 @@ theorem repeatBlock_succ_right (B : List Bool) (n : ℕ) :
 
 /-! ## 5. Modular Parity & `List.foldl` Extrema Bounds -/
 
-theorem three_pow_mod_two (a : ℕ) : 3 ^ a % 2 = 1 := by
-  induction a with
-  | zero => decide
-  | succ a ih => rw [pow_succ, Nat.mul_mod, ih]
+export CollatzLean (three_pow_mod_two two_pow_ne_three_pow two_pow_ne_three_pow_of_rhs_pos)
+
+theorem three_pow_int_mod_two (k : ℕ) : (3 : ℤ) ^ k % 2 = 1 := by
+  exact_mod_cast three_pow_mod_two k
+
+theorem two_pow_int_ne_three_pow {a b : ℕ} (ha : 1 ≤ a) : (2 : ℤ) ^ a ≠ (3 : ℤ) ^ b := by
+  intro heq
+  exact two_pow_ne_three_pow ha (by exact_mod_cast heq)
+
+theorem two_pow_real_ne_three_pow {P m : ℕ} (hP : 1 ≤ P) : (2 : ℝ) ^ P ≠ (3 : ℝ) ^ m := by
+  intro heq
+  exact two_pow_ne_three_pow hP (by exact_mod_cast heq)
+
+theorem iterShortcut_mul_period_add {S x r : ℕ} (hcyc : iterShortcut S x = x) :
+    ∀ q : ℕ, iterShortcut (q * S + r) x = iterShortcut r x
+  | 0 => by simp
+  | q + 1 => by
+      have hadd : (q + 1) * S + r = S + (q * S + r) := by ring
+      rw [hadd, iterShortcut_add, hcyc]
+      exact iterShortcut_mul_period_add hcyc q
+
+theorem iterShortcut_mul_period {S x : ℕ} (hcyc : iterShortcut S x = x) (q : ℕ) :
+    iterShortcut (q * S) x = x := by
+  simpa [iterShortcut] using iterShortcut_mul_period_add (r := 0) hcyc q
 
 theorem two_pow_sub_three_pow_odd {S A : ℕ} (hS : 1 ≤ S) (hlt : 3 ^ A < 2 ^ S) :
     (2 ^ S - 3 ^ A) % 2 = 1 := by
@@ -411,5 +431,41 @@ theorem foldl_min_le_of_mem {l : List ℕ} {init x : ℕ} (hx : x ∈ l) :
     rcases List.mem_cons.mp hx with rfl | htail
     · exact le_trans (foldl_min_le_init as (min init x)) (min_le_right init x)
     · exact ih htail
+
+/-- Equal length-`k` `parityVec` prefixes force congruence modulo `2 ^ k`. -/
+theorem parityVec_eq_imp_modEq : ∀ (k a b : ℕ), parityVec k a = parityVec k b → a ≡ b [MOD 2 ^ k] := by
+  intro k
+  induction k with
+  | zero => intro a b _; rw [pow_zero]; exact Nat.modEq_one
+  | succ k ih =>
+    intro a b heq
+    have hcons : (a % 2 == 1) :: parityVec k (shortcutStep a) =
+        (b % 2 == 1) :: parityVec k (shortcutStep b) := heq
+    have hhead : (a % 2 == 1) = (b % 2 == 1) := (List.cons.inj hcons).1
+    have htail : parityVec k (shortcutStep a) = parityVec k (shortcutStep b) := (List.cons.inj hcons).2
+    have hmod_step : shortcutStep a ≡ shortcutStep b [MOD 2 ^ k] := ih _ _ htail
+    have hmod2 : a % 2 = b % 2 := by
+      by_cases ha : a % 2 = 1 <;> by_cases hb : b % 2 = 1 <;> simp_all
+    have h2_step : 2 * shortcutStep a ≡ 2 * shortcutStep b [MOD 2 ^ (k + 1)] := by
+      rw [Nat.ModEq, pow_succ', Nat.mul_mod_mul_left, Nat.mul_mod_mul_left, hmod_step]
+    by_cases ha0 : a % 2 = 0
+    · have hb0 : b % 2 = 0 := by omega
+      have h1 : 2 * shortcutStep a = a := by unfold shortcutStep; simp only [ha0, ↓reduceIte]; omega
+      have h2 : 2 * shortcutStep b = b := by unfold shortcutStep; simp only [hb0, ↓reduceIte]; omega
+      simpa [h1, h2] using h2_step
+    · have hb0 : b % 2 ≠ 0 := by omega
+      have h1 : 2 * shortcutStep a = 3 * a + 1 := by unfold shortcutStep; simp only [ha0, ↓reduceIte]; omega
+      have h2 : 2 * shortcutStep b = 3 * b + 1 := by unfold shortcutStep; simp only [hb0, ↓reduceIte]; omega
+      rw [h1, h2] at h2_step
+      have hcop : Nat.Coprime (2 ^ (k + 1)) 3 := Nat.Coprime.pow_left (k + 1) (by decide)
+      rcases Nat.le_total a b with hab | hba
+      · have hd1 : 2 ^ (k + 1) ∣ (3 * b + 1) - (3 * a + 1) :=
+          (Nat.modEq_iff_dvd' (by omega)).mp h2_step
+        have hd3 : 2 ^ (k + 1) ∣ 3 * (b - a) := by convert hd1 using 1; omega
+        exact (Nat.modEq_iff_dvd' hab).mpr (hcop.dvd_of_dvd_mul_left hd3)
+      · have hd1 : 2 ^ (k + 1) ∣ (3 * a + 1) - (3 * b + 1) :=
+          (Nat.modEq_iff_dvd' (by omega)).mp h2_step.symm
+        have hd3 : 2 ^ (k + 1) ∣ 3 * (a - b) := by convert hd1 using 1; omega
+        exact ((Nat.modEq_iff_dvd' hba).mpr (hcop.dvd_of_dvd_mul_left hd3)).symm
 
 end CollatzAnalytic.CycleWordFoundations

@@ -91,15 +91,6 @@ private lemma zmod_odd_pow_val {L : ℕ} (hL : 1 ≤ L) {u : ZMod (2 ^ L)} (hu :
     simp [ZMod.val_one]
   | k + 1 => by rw [pow_succ]; exact zmod_odd_mul hL (zmod_odd_pow_val hL hu k) hu
 
-private lemma inv3ZMod_val_odd {L : ℕ} (hL : 1 ≤ L) : (inv3ZMod L).val % 2 = 1 := by
-  have : Fact (1 < 2 ^ L) := ⟨one_lt_pow₀ (by decide : 1 < 2) (by omega)⟩
-  have hmod := congrArg (fun z : ZMod (2 ^ L) => z.val % 2) (three_inv3_cancel L)
-  have h3d : (3 : ZMod (2 ^ L)).val % 2 = 1 := by simpa using zmod_val_mod2_eq hL 3
-  have h3v : ((3 : ZMod (2 ^ L)) * inv3ZMod L).val % 2 = (3 * (inv3ZMod L).val) % 2 := by
-    rw [ZMod.val_mul, Nat.mod_mod_of_dvd _ (dvd_pow_self 2 (by omega)), Nat.mul_mod, h3d]; omega
-  rw [ZMod.val_one] at hmod
-  omega
-
 private lemma zmod_odd_add_two_mul_odd {L : ℕ} (hL : 1 ≤ L) {u : ZMod (2 ^ L)}
     (hu : u.val % 2 = 1) (v : ZMod (2 ^ L)) :
     (u + 2 * v).val % 2 = 1 := by
@@ -118,7 +109,8 @@ private lemma tripleShiftZMod_diff_form {L : ℕ} (hL : 1 ≤ L) (w₀ : Fin L �
   unfold tripleShiftZMod
   set a := tripleOnesBefore L w₀ r.1
   set inv3 := inv3ZMod L
-  have hpow : ∀ k : ℕ, (inv3 ^ k).val % 2 = 1 := zmod_odd_pow_val hL (inv3ZMod_val_odd hL)
+  have hpow : ∀ k : ℕ, (inv3 ^ k).val % 2 = 1 :=
+    zmod_odd_pow_val hL (CollatzAnalytic.ValuationShellCore.inv3ZMod_val_odd hL)
   have hodd3 : ∀ k : ℕ, ((3 : ZMod (2 ^ L)) * inv3 ^ k).val % 2 = 1 := fun k =>
     zmod_odd_mul hL (by simpa using zmod_val_mod2_eq hL 3) (hpow k)
   have hodd5 : ∀ k : ℕ, ((5 : ZMod (2 ^ L)) * inv3 ^ k).val % 2 = 1 := fun k =>

@@ -545,11 +545,14 @@ PAPER_TARGETS = (
     "CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean",
     "CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean",
     "CollatzAnalytic/Campaign86ExponentialBallotHorizonAndCycleMedianFloor.lean",
+    "CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean",
+    "CollatzAnalytic/Campaign87ParametricCheckpointSeamCollapse.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
     "KernelVerification.lean",
     "MainTheorem.lean",
+    "UnconditionalFlagships.lean",
 )
 
 
@@ -673,7 +676,13 @@ def compile_fresh(lean4_dir: pathlib.Path, jobs: int) -> str:
 
             collected = tuple(map(collect, enumerate(done_futs, done_count + 1)))
             done_rels = frozenset(map(lambda x: x[0], collected))
-            new_verifs = dict(filter(lambda x: x[0].startswith("KernelVerification"), collected))
+            new_verifs = dict(
+                filter(
+                    lambda x: x[0].startswith("KernelVerification")
+                    or x[0] in ("MainTheorem.lean", "UnconditionalFlagships.lean"),
+                    collected,
+                )
+            )
             next_inflight = dict(map(lambda f: (f, merged_inflight[f]), pending_futs))
             return drive(completed | done_rels, next_inflight, {**verifs, **new_verifs}, done_count + len(collected))
 
@@ -702,6 +711,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
         "KernelVerification/Part3.lean",
         "KernelVerification.lean",
         "MainTheorem.lean",
+        "UnconditionalFlagships.lean",
     )
 
     def run_verif(acc: str, rel: str) -> str:
@@ -771,7 +781,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=544)
+    audit_axiom_log(log_txt, expected_count=549)
 
 
 if __name__ == "__main__":

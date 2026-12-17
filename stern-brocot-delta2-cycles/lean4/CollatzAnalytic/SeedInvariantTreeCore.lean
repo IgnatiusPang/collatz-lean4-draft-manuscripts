@@ -347,14 +347,9 @@ theorem checkBinPow_sound {p : ℕ → Bool} {d lo : ℕ} (h : checkBinPow p d l
 def coprimeLifts (k r₀ : ℕ) : Finset ℕ :=
   (coprimeClasses k).filter (fun r => r % 3 ^ (k - 1) = r₀)
 
-private lemma three_pow_mod_two (k : ℕ) : 3 ^ k % 2 = 1 := by
-  induction k with
-  | zero => decide
-  | succ k ih => rw [pow_succ, Nat.mul_mod, ih]
-
 private lemma two_mul_inv2Mod3Pow (k : ℕ) : 2 * inv2Mod3Pow k = 3 ^ k + 1 := by
   unfold inv2Mod3Pow
-  have h := three_pow_mod_two k
+  have h := CollatzLean.three_pow_mod_two k
   omega
 
 private lemma three_dvd_three_pow {k : ℕ} (hk : 1 ≤ k) : 3 ∣ 3 ^ k := by

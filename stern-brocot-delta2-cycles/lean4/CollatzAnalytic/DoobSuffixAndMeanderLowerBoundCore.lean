@@ -106,6 +106,11 @@ noncomputable def tiltedDPBlock (L : ℕ) (ξ : ZMod (2 ^ L)) : ℕ → ℕ → 
   | 0, a => if a = 0 then 1 else 0
   | k + 1, a' => ∑ a ∈ Finset.range (3 * k + 1), tiltedDPBlock L ξ k a * tiltedStepMat L ξ k a a'
 
+/-- Records the step recursion of `tiltedDPBlock`. -/
+lemma tiltedDPBlock_succ_eq (L : ℕ) (ξ : ZMod (2 ^ L)) (k a' : ℕ) :
+    tiltedDPBlock L ξ (k + 1) a' =
+      ∑ a ∈ Finset.range (3 * k + 1), tiltedDPBlock L ξ k a * tiltedStepMat L ξ k a a' := rfl
+
 /-- Forward Cramér-tilted tail DP vector for remainder steps. -/
 noncomputable def tiltedDPTail (L : ℕ) (ξ : ZMod (2 ^ L)) : ℕ → ℕ → ℝ
   | 0, a => tiltedDPBlock L ξ (L / 3) a

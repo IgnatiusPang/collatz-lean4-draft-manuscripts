@@ -208,14 +208,6 @@ theorem primitive_root_checkpoint_total_cushioned_stubborn_lock {M₀ L : ℕ}
 
 /-! ## 2. Same-Slice Stubborn Inter-Block Gap (`a₁ + 9 ≤ a₂`) -/
 
-private lemma same_slice_srem_dvd' {L r a₁ a₂ : ℕ} (ha : a₁ ≤ a₂) (ξ : ZMod (2 ^ L)) :
-    (2 : ℤ) ^ (L - 3 * r) ∣
-      srem (L - 3 * r) (proj3Residue L ξ r a₁) -
-        (3 : ℤ) ^ (a₂ - a₁) * srem (L - 3 * r) (proj3Residue L ξ r a₂) := by
-  refine (ZMod.intCast_zmod_eq_zero_iff_dvd _ (2 ^ (L - 3 * r))).mp ?_
-  rw [Int.cast_sub, Int.cast_mul, Int.cast_pow, Int.cast_ofNat, srem_cast_zmod, srem_cast_zmod,
-    proj3Residue_cast_mul_three_pow ha ξ, sub_self]
-
 /-- On any fixed slice `r`, an `81 ∣ s₁` stubborn-box state (`160 * |s₁| ≤ 2^M`) is separated from
 any distinct higher `q`-line `1 / 160` state `a₂ ≥ a₁` by `a₁ + 9 ≤ a₂` (`160 * 81 - 1 = 12959 > 3^8`). -/
 theorem same_slice_stubborn_interblock_gap_ge_nine {L r a₁ a₂ : ℕ} (ha : a₁ ≤ a₂) (ξ : ZMod (2 ^ L))
@@ -228,7 +220,7 @@ theorem same_slice_stubborn_interblock_gap_ge_nine {L r a₁ a₂ : ℕ} (ha : a
   let M := L - 3 * r
   let s₁ := srem M (proj3Residue L ξ r a₁)
   let s₂ := srem M (proj3Residue L ξ r a₂)
-  rcases same_slice_srem_dvd' ha ξ with ⟨m, hm⟩
+  rcases CollatzAnalytic.DeterministicCrossingCore.same_slice_srem_dvd ha ξ with ⟨m, hm⟩
   have hm_ne : m ≠ 0 := fun h0 => by subst h0; apply hdiff; linarith
   have h2M_pos : (0 : ℤ) < (2 : ℤ) ^ M := by positivity
   have hdiff_abs1 : (2 : ℤ) ^ M ≤ |s₁ - (3 : ℤ) ^ (a₂ - a₁) * s₂| := by

@@ -75,14 +75,6 @@ theorem pi_eventualLowerBound_iff_integer (x : ℝ) :
 
 /-! ## 2. Exact Equivalence `PiEventualLowerBound (log 2 / log 3) ↔ TwoThreeLogIrrationalityExponentTwo` -/
 
-private lemma two_pow_ne_three_pow {P m : ℕ} (hP : 1 ≤ P) : (2 : ℝ) ^ P ≠ (3 : ℝ) ^ m := by
-  intro heq
-  have heqN : 2 ^ P = 3 ^ m := by exact_mod_cast heq
-  have h2dvd : 2 ∣ 3 ^ m := heqN ▸ dvd_pow_self 2 (by omega)
-  have hcop : Nat.Coprime 2 (3 ^ m) := Nat.Coprime.pow_right m (by decide : Nat.Coprime 2 3)
-  have hd : 2 ∣ 1 := hcop ▸ Nat.dvd_gcd (dvd_refl 2) h2dvd
-  omega
-
 private lemma log_two_three_pair_pos {P m : ℕ} (hP : 1 ≤ P) :
     0 < |(P : ℝ) * Real.log 2 - (m : ℝ) * Real.log 3| := by
   rw [abs_pos, sub_ne_zero]
@@ -93,7 +85,7 @@ private lemma log_two_three_pair_pos {P m : ℕ} (hP : 1 ≤ P) :
   have hm3 : Real.exp ((m : ℝ) * Real.log 3) = (3 : ℝ) ^ m := by
     rw [Real.exp_nat_mul, Real.exp_log (by norm_num)]
   rw [hP2, hm3] at hexp
-  exact two_pow_ne_three_pow hP hexp
+  exact CollatzAnalytic.CycleWordFoundations.two_pow_real_ne_three_pow hP hexp
 
 /-- **`OAI/NumberTheory/PiExponent` Bridge to `TwoThreeLogIrrationalityExponentTwo` (`0` Premises):**
 `PiEventualLowerBound (Real.log 2 / Real.log 3)` is **equivalent** to `TwoThreeLogIrrationalityExponentTwo`,

@@ -3,6 +3,7 @@ Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
+import CollatzLean.ChristoffelCycles
 
 /-!
 # Pure-`ℕ`/`ℤ` Spitzer Ballot Core & Baxter Wiener-Hopf Convolution
@@ -55,20 +56,6 @@ def tailWordCount (n : ℕ) : ℕ := (tailWords n).card
 def natDrift (K : ℕ) (w : Fin K → Bool) (t : Fin (K + 1)) : ℕ :=
   3 ^ finOnesPrefix t.val w * 2 ^ (K - t.val)
 
-private lemma two_pow_ne_three_pow (d a : ℕ) (hd : 1 ≤ d) : 2 ^ d ≠ 3 ^ a := by
-  intro heq
-  rcases d with _ | d
-  · omega
-  · have h2 : 2 ^ (d + 1) % 2 = 0 := by rw [pow_succ]; simp
-    have hodd : 3 ^ a % 2 = 1 := by
-      clear heq
-      induction a with
-      | zero => simp
-      | succ n ih => rw [pow_succ]; omega
-    have hmod := congrArg (· % 2) heq
-    rw [h2, hodd] at hmod
-    exact absurd hmod (by decide)
-
 lemma finOnesPrefix_zero {K : ℕ} (w : Fin K → Bool) : finOnesPrefix 0 w = 0 := by
   simp [finOnesPrefix]
 
@@ -97,7 +84,7 @@ private lemma natDrift_cmp_of_lt {K : ℕ} (w : Fin K → Bool) {t₁ t₂ : Fin
     unfold natDrift; rw [hK_split, pow_add]; ring
   have h2_eq : natDrift K w t₂ = (3 ^ finOnesPrefix t₁.val w * 2 ^ (K - t₂.val)) * 3 ^ da := by
     unfold natDrift; rw [ha_split, pow_add]; ring
-  have hne23 : 2 ^ d ≠ 3 ^ da := two_pow_ne_three_pow d da (by dsimp [d]; omega)
+  have hne23 : 2 ^ d ≠ 3 ^ da := CollatzLean.two_pow_ne_three_pow (by dsimp [d]; omega)
   rw [h1_eq, h2_eq]
   refine ⟨fun h => hne23 (Nat.mul_left_cancel hbase_pos h), Nat.mul_lt_mul_left hbase_pos,
     Nat.mul_lt_mul_left hbase_pos⟩

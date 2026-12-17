@@ -244,7 +244,7 @@ theorem fejerBohrKernel_le_lee_inv_sq (N T : ℕ) [NeZero N] (s η : ZMod N) (hn
 
 /-! ## 3. `3`-Adic High-Valuation Cutoff & Unconditional Tail Elimination (`0` Premises) -/
 
-private lemma isUnit_two_pow_mod_three_pow (k A : ℕ) : IsUnit ((2 ^ k : ℕ) : ZMod (3 ^ A)) := by
+lemma isUnit_two_pow_mod_three_pow (k A : ℕ) : IsUnit ((2 ^ k : ℕ) : ZMod (3 ^ A)) := by
   rw [ZMod.isUnit_iff_coprime]
   exact Nat.Coprime.pow_left k (Nat.Coprime.pow_right A (by decide : Nat.Coprime 2 3))
 
