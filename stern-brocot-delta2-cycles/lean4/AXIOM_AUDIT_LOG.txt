@@ -19916,6 +19916,23 @@ MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction : �
 'MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.CarryRippleFiltrationCore.shortcutStep_eq_carryFree_add_exactCarry : ∀ (x : ℕ),
+  CollatzAnalytic.CycleWordFoundations.shortcutStep x =
+    CollatzAnalytic.CarryRippleFiltrationCore.carryFreeShortcutStep x +
+      CollatzAnalytic.CarryRippleFiltrationCore.exactCarry x
+'CollatzAnalytic.CarryRippleFiltrationCore.shortcutStep_eq_carryFree_add_exactCarry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence : (∀ (x : ℕ),
+    CollatzAnalytic.CycleWordFoundations.shortcutStep x =
+      CollatzAnalytic.CarryRippleFiltrationCore.carryFreeShortcutStep x +
+        CollatzAnalytic.CarryRippleFiltrationCore.exactCarry x) ∧
+  (∀ (x B t : ℕ), x < 2 ^ B → CollatzAnalytic.CarryRippleFiltrationCore.iterCarryFree t x < 2 ^ B) ∧
+    (∀ (x : ℕ), ∃ M, ∀ (t : ℕ), CollatzAnalytic.CarryRippleFiltrationCore.iterCarryFree t x ≤ M) ∧
+      ∀ (t : ℕ), CollatzAnalytic.CarryRippleFiltrationCore.iterCarryFree t 1 = 1
+'CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

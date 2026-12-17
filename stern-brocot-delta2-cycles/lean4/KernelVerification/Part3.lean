@@ -46,6 +46,7 @@ import CollatzAnalytic.Campaign85ZeroPremiseSubUnitPowerSummabilityAndBallotHori
 import CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor
 import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
 import CollatzAnalytic.UnifiedBallotConeCollatzReductionCore
+import CollatzAnalytic.CarryRippleFiltrationCore
 import UnconditionalFlagships
 import MainTheorem
 
@@ -491,5 +492,11 @@ kernel axiom footprint of declarations `392-462`:
 #print axioms CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.unconditional_unified_ballot_cone_collatz_reduction
 #check @MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
 #print axioms MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
+
+-- 552-553. Carry-Ripple Filtration Core: Exact Carry-Splitting (#552) & Carry-Free Zero Divergence (#553)
+#check @CollatzAnalytic.CarryRippleFiltrationCore.shortcutStep_eq_carryFree_add_exactCarry
+#print axioms CollatzAnalytic.CarryRippleFiltrationCore.shortcutStep_eq_carryFree_add_exactCarry
+#check @CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence
+#print axioms CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-17 -/
