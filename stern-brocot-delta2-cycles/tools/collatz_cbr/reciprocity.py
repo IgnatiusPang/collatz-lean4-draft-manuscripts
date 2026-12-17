@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import math
 from typing import Dict, List, Set, Tuple
+
+from .core import carry_chain_length, exact_carry, popcount
 
 
 def christoffel_word(S: int, m: int) -> Tuple[int, ...]:
@@ -183,4 +186,151 @@ def analyse_witt_quotients(S: int, m: int, max_words: int = 5000) -> Dict[str, o
         "exact_D_hits": sum(1 for c in c_vals if c % D == 0),
         "prime_stats": prime_stats,
         "pair_couplings": pair_couplings,
+    }
+
+
+def _metric_summary(vals: List[float]) -> Dict[str, float]:
+    if not vals:
+        return {"count": 0, "min": 0.0, "max": 0.0, "mean": 0.0}
+    return {
+        "count": len(vals),
+        "min": round(min(vals), 4),
+        "max": round(max(vals), 4),
+        "mean": round(sum(vals) / len(vals), 4),
+    }
+
+
+def _trace_2adic_carry_metrics(
+    x0_ext: int, steps: int, mod2k: int, mod_ext: int, k_bits: int, map_sign: int = 1
+) -> Dict[str, float]:
+    """Trace S shortcut steps modulo 2^K (computed from 2^(K+S) precision) and record carry metrics."""
+    mask_k = mod2k - 1
+    mask_ext = mod_ext - 1
+    cur_ext = x0_ext & mask_ext
+    x0_k = cur_ext & mask_k
+    odd_chains: List[int] = []
+    carry_pop_sum = 0
+
+    for _ in range(steps):
+        cur_k = cur_ext & mask_k
+        if cur_ext & 1:
+            if map_sign > 0:
+                odd_chains.append(carry_chain_length(cur_k, map_name="3x+1"))
+                carry_pop_sum += popcount(exact_carry(cur_k) & mask_k)
+                cur_ext = ((3 * cur_ext + 1) >> 1) & mask_ext
+            else:
+                odd_chains.append(carry_chain_length(cur_k, map_name="3x-1"))
+                c_val = ((cur_k & (cur_k >> 1)) << 1) & mask_k
+                carry_pop_sum += popcount(c_val)
+                cur_ext = ((3 * cur_ext - 1) >> 1) & mask_ext
+        else:
+            cur_ext = (cur_ext >> 1) & mask_ext
+
+    mean_chain = sum(odd_chains) / len(odd_chains) if odd_chains else 0.0
+    return {
+        "low_K_popcount_ratio": popcount(x0_k) / k_bits,
+        "mean_carry_chain_2adic": mean_chain,
+        "total_carry_popcount": float(carry_pop_sum),
+    }
+
+
+def analyse_seam2b_carry_coupling(
+    S: int = 20,
+    m: int = 12,
+    max_words: int = 5000,
+    k_bits: int | None = None,
+) -> Dict[str, object]:
+    """Probe whether 2-adic carry-chain metrics separate divisible/integer cycles from DE-0168 pseudo-cycles."""
+    D = (1 << S) - (3 ** m)
+    if D <= 0:
+        raise ValueError(f"Expected 2^{S} - 3^{m} > 0, got D={D}")
+
+    K = k_bits if k_bits is not None else 2 * S
+    mod2k = 1 << K
+    mod_ext = 1 << (K + S)
+    inv_d_ext = pow(D, -1, mod_ext)
+    facs = factorise_int(D)
+    sqf_primes = [p for p, exp in facs if exp == 1]
+
+    words = _generate_ballot_words(S, m, max_words)
+    div_metrics: List[Dict[str, float]] = []
+    cop_metrics: List[Dict[str, float]] = []
+    exact_d_hits = 0
+    div_carry_mod_p: Dict[int, Dict[int, int]] = {p: {} for p in sqf_primes}
+    cop_carry_mod_p: Dict[int, Dict[int, int]] = {p: {} for p in sqf_primes}
+
+    for w in words:
+        c_val = cycle_sum_C(w)
+        g = math.gcd(c_val, D)
+        if c_val % D == 0:
+            exact_d_hits += 1
+        x0_ext = (c_val * inv_d_ext) % mod_ext
+        met = _trace_2adic_carry_metrics(x0_ext, S, mod2k, mod_ext, K, map_sign=1)
+        tcp_int = int(met["total_carry_popcount"])
+        bucket = div_carry_mod_p if g > 1 else cop_carry_mod_p
+        for p in sqf_primes:
+            if p <= 97:
+                rem = tcp_int % p
+                bucket[p][rem] = bucket[p].get(rem, 0) + 1
+        if g > 1:
+            div_metrics.append(met)
+        else:
+            cop_metrics.append(met)
+
+    def _group_stats(items: List[Dict[str, float]]) -> Dict[str, object]:
+        return {
+            "low_K_popcount_ratio": _metric_summary([it["low_K_popcount_ratio"] for it in items]),
+            "mean_carry_chain_2adic": _metric_summary([it["mean_carry_chain_2adic"] for it in items]),
+            "total_carry_popcount": _metric_summary([it["total_carry_popcount"] for it in items]),
+        }
+
+    overlap: Dict[str, float] = {}
+    for key in ("low_K_popcount_ratio", "mean_carry_chain_2adic", "total_carry_popcount"):
+        if div_metrics and cop_metrics:
+            c_min = min(it[key] for it in cop_metrics)
+            c_max = max(it[key] for it in cop_metrics)
+            in_range = sum(1 for it in div_metrics if c_min <= it[key] <= c_max)
+            overlap[key] = round(in_range / len(div_metrics), 4)
+        else:
+            overlap[key] = 0.0
+
+    # Genuine integer 3x-1 reference cycles (5->7->10->5, 17->25->...->17)
+    ref_3m1 = []
+    for seed, cyc_s in ((5, 3), (17, 11)):
+        m_ref = _trace_2adic_carry_metrics(seed, cyc_s, mod2k, mod_ext, K, map_sign=-1)
+        ref_3m1.append(
+            {
+                "seed": seed,
+                "S": cyc_s,
+                "low_K_popcount_ratio": round(m_ref["low_K_popcount_ratio"], 4),
+                "mean_carry_chain_2adic": round(m_ref["mean_carry_chain_2adic"], 4),
+                "total_carry_popcount": int(m_ref["total_carry_popcount"]),
+            }
+        )
+
+    prime_carry_mod_coverage = [
+        {
+            "prime": p,
+            "div_residues_hit": len(div_carry_mod_p[p]),
+            "cop_residues_hit": len(cop_carry_mod_p[p]),
+        }
+        for p in sqf_primes
+        if p <= 97
+    ]
+
+    return {
+        "S": S,
+        "m": m,
+        "K": K,
+        "D": D,
+        "factors": facs,
+        "words_scanned": len(words),
+        "divisible_count": len(div_metrics),
+        "coprime_count": len(cop_metrics),
+        "exact_D_hits": exact_d_hits,
+        "divisible_stats": _group_stats(div_metrics),
+        "coprime_stats": _group_stats(cop_metrics),
+        "div_inside_cop_range_frac": overlap,
+        "integer_3x_minus_1_cycles": ref_3m1,
+        "prime_carry_mod_coverage": prime_carry_mod_coverage,
     }

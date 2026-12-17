@@ -7,10 +7,14 @@ import json
 from typing import Dict, List, Sequence
 
 from . import run_unified_report
-from .carry import scan_carry_filtration
-from .core import analyse_orbit
-from .reciprocity import analyse_sturmian_defect, analyse_witt_quotients
-from .walsh import signed_walsh_spectrum
+from .carry import scan_carry_filtration, scan_carry_phase_diagram
+from .core import VALID_MAPS, analyse_orbit
+from .reciprocity import (
+    analyse_seam2b_carry_coupling,
+    analyse_sturmian_defect,
+    analyse_witt_quotients,
+)
+from .walsh import compare_foil_walsh_and_carries, signed_walsh_spectrum
 
 
 def _format_table(headers: Sequence[str], rows: Sequence[Sequence[object]]) -> str:
@@ -199,6 +203,115 @@ def _print_report(res: Dict[str, object]) -> None:
     _print_witt(res["layer4_witt"])
 
 
+def _print_carry_phase(res: Dict[str, object]) -> None:
+    lo, hi = res["odd_range"]
+    print(
+        f"=== Stage 1 Carry-Phase Diagram (map = {res['map_name']}, odd [{lo}, {hi}], "
+        f"{res['odd_count']} inputs, first non-trivial r* = {res['first_nontrivial_cycle_r']}) ==="
+    )
+    print(f"T2 interior 4-bit law: {res['t2_local_rule']['formula']}")
+    print()
+    table_rows = [
+        [
+            row["label"],
+            row["extinct_to_zero_or_one"],
+            row["nontrivial_cycle_count"],
+            row["unresolved_or_growing"],
+            row["max_drop_steps"],
+            row["max_drop_witness"],
+            row["max_bit_gain"],
+        ]
+        for row in res["rows"]
+    ]
+    print(
+        _format_table(
+            ["r", "extinct_01", "cycles", "growing", "max_drop", "drop_wit", "max_bit_gain"],
+            table_rows,
+        )
+    )
+    for row in res["rows"]:
+        if row["nontrivial_cycles"]:
+            previews = "; ".join(
+                f"min={c['min_val']} len={c['length']} {c['preview']}"
+                for c in row["nontrivial_cycles"][:5]
+            )
+            print(f"  [r={row['label']}] Non-trivial cycles: {previews}")
+
+
+def _print_foil_diff(res: Dict[str, object]) -> None:
+    lo, hi = res["room_range"]
+    print(
+        f"=== Stage 2 Foil Walsh & Carry Comparison (B = {res['bits']}, steps = {res['steps']}, "
+        f"Room 0 [{lo}, {hi}], N = {res['n_odd']}) ==="
+    )
+    print(f"Mean full carry chains: {res['mean_full_carry_chains']}")
+    print()
+    for map_name in VALID_MAPS:
+        print(f"--- Map: {map_name} ---")
+        t_rows = [
+            [
+                row["label"],
+                row["survivors"],
+                row["ballot_cone_survivors"],
+                row["l1_norm"],
+                row["neg_fraction"],
+                row["low_wt_signed_sum"],
+                row["mid_wt_signed_sum"],
+                row["high_wt_signed_sum"],
+                row["mean_carry_chain"],
+            ]
+            for row in res["by_map"][map_name]
+        ]
+        print(
+            _format_table(
+                ["r", "room0_surv", "cone_surv", "L1", "neg_frac", "low_wt", "mid_wt", "high_wt", "mean_chain"],
+                t_rows,
+            )
+        )
+        print()
+    print("--- Direct Delta: (3x+1) minus (3x-1) ---")
+    d_rows = [
+        [
+            d["label"],
+            d["delta_survivors"],
+            d["delta_l1"],
+            d["delta_low_wt_signed"],
+            d["delta_mean_carry_chain"],
+        ]
+        for d in res["diff_3x_plus_1_vs_3x_minus_1"]
+    ]
+    print(_format_table(["r", "d_surv", "d_L1", "d_low_wt", "d_chain"], d_rows))
+
+
+def _print_seam2b_carry(res: Dict[str, object]) -> None:
+    fac_str = " * ".join(f"{p}^{e}" if e > 1 else str(p) for p, e in res["factors"])
+    print(
+        f"=== Stage 3 Seam2B 2-Adic Carry Coupling (S = {res['S']}, m = {res['m']}, K = {res['K']}, "
+        f"D = {res['D']} = {fac_str}) ==="
+    )
+    print(
+        f"Words scanned: {res['words_scanned']} | Divisible (gcd > 1): {res['divisible_count']} | "
+        f"Coprime (gcd = 1): {res['coprime_count']} | Exact D|C(w): {res['exact_D_hits']}"
+    )
+    print()
+    rows = []
+    for metric in ("low_K_popcount_ratio", "mean_carry_chain_2adic", "total_carry_popcount"):
+        ds = res["divisible_stats"][metric]
+        cs = res["coprime_stats"][metric]
+        ov = res["div_inside_cop_range_frac"][metric]
+        rows.append(
+            [
+                metric,
+                f"{ds['min']}..{ds['max']} ({ds['mean']})",
+                f"{cs['min']}..{cs['max']} ({cs['mean']})",
+                ov,
+            ]
+        )
+    print(_format_table(["metric", "div_min..max (mean)", "cop_min..max (mean)", "div_in_cop_frac"], rows))
+    print()
+    print(f"Reference 3x-1 integer cycles: {res['integer_3x_minus_1_cycles']}")
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create the argument parser for the CBR CLI."""
     parser = argparse.ArgumentParser(
@@ -243,6 +356,26 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("--S", type=int, default=20, help="Cycle word length S for Layer 4")
     p_rep.add_argument("--m", type=int, default=12, help="Odd-step count m for Layer 4")
     p_rep.add_argument("--json", action="store_true", help="Emit JSON instead of ASCII tables")
+
+    p_phase = sub.add_parser("carry-phase", help="Scan full orbit fate and cycles across T_r depths")
+    p_phase.add_argument("--bits", type=int, default=14, help="Bit width B (scans odd [1, 2^B - 1])")
+    p_phase.add_argument("--max-r", type=int, default=6, help="Maximum carry-ripple depth r")
+    p_phase.add_argument("--max-steps", type=int, default=2000, help="Step cap per orbit")
+    p_phase.add_argument("--map", dest="map_name", choices=VALID_MAPS, default="3x+1", help="Foil map")
+    p_phase.add_argument("--json", action="store_true", help="Emit JSON instead of ASCII tables")
+
+    p_foil = sub.add_parser("foil-diff", help="Compare Walsh spectra and carries across 3x+1, 3x-1, 5x+1")
+    p_foil.add_argument("--bits", type=int, default=12, help="Room 0 bit width B")
+    p_foil.add_argument("--steps", type=int, default=12, help="Horizon steps")
+    p_foil.add_argument("--max-r", type=int, default=6, help="Maximum carry-ripple depth r")
+    p_foil.add_argument("--json", action="store_true", help="Emit JSON instead of ASCII tables")
+
+    p_s2b = sub.add_parser("seam2b-carry", help="Probe 2-adic carry coupling across Seam2B ballot words")
+    p_s2b.add_argument("--S", type=int, default=20, help="Cycle word length S")
+    p_s2b.add_argument("--m", type=int, default=12, help="Odd-step count m")
+    p_s2b.add_argument("--max-words", type=int, default=5000, help="Maximum ballot words to scan")
+    p_s2b.add_argument("--k-bits", type=int, default=None, help="2-adic truncation precision K (default 2S)")
+    p_s2b.add_argument("--json", action="store_true", help="Emit JSON instead of ASCII tables")
 
     return parser
 
@@ -290,4 +423,26 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(res, indent=2))
         else:
             _print_report(res)
+    elif args.command == "carry-phase":
+        res = scan_carry_phase_diagram(
+            bits=args.bits, max_r=args.max_r, max_steps=args.max_steps, map_name=args.map_name
+        )
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_carry_phase(res)
+    elif args.command == "foil-diff":
+        res = compare_foil_walsh_and_carries(bits=args.bits, steps=args.steps, max_r=args.max_r)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_foil_diff(res)
+    elif args.command == "seam2b-carry":
+        res = analyse_seam2b_carry_coupling(
+            S=args.S, m=args.m, max_words=args.max_words, k_bits=args.k_bits
+        )
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_seam2b_carry(res)
     return 0

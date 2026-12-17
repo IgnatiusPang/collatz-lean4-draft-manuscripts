@@ -1,11 +1,15 @@
 """Carry-Ballot-Reciprocity (CBR) unified Python toolset for Collatz analysis."""
 
-from .carry import scan_carry_filtration
+from .carry import extract_t2_local_rule, scan_carry_filtration, scan_carry_phase_diagram
 from .core import (
+    VALID_MAPS,
     analyse_orbit,
     ballot_cone_depth,
+    carry_chain_length,
     carry_free_step,
     exact_carry,
+    foil_shortcut_step,
+    foil_truncated_carry_step,
     iter_step,
     popcount,
     room0_depth,
@@ -13,13 +17,14 @@ from .core import (
     truncated_carry_step,
 )
 from .reciprocity import (
+    analyse_seam2b_carry_coupling,
     analyse_sturmian_defect,
     analyse_witt_quotients,
     christoffel_word,
     cycle_sum_C,
     factorise_int,
 )
-from .walsh import fwht, signed_walsh_spectrum
+from .walsh import compare_foil_walsh_and_carries, fwht, signed_walsh_spectrum
 
 
 def run_unified_report(bits: int = 10, max_r: int = 6, S: int = 20, m: int = 12) -> dict:
@@ -39,21 +44,29 @@ def run_unified_report(bits: int = 10, max_r: int = 6, S: int = 20, m: int = 12)
 
 
 __all__ = [
+    "VALID_MAPS",
     "analyse_orbit",
+    "analyse_seam2b_carry_coupling",
     "analyse_sturmian_defect",
     "analyse_witt_quotients",
     "ballot_cone_depth",
+    "carry_chain_length",
     "carry_free_step",
     "christoffel_word",
+    "compare_foil_walsh_and_carries",
     "cycle_sum_C",
     "exact_carry",
+    "extract_t2_local_rule",
     "factorise_int",
+    "foil_shortcut_step",
+    "foil_truncated_carry_step",
     "fwht",
     "iter_step",
     "popcount",
     "room0_depth",
     "run_unified_report",
     "scan_carry_filtration",
+    "scan_carry_phase_diagram",
     "shortcut_step",
     "signed_walsh_spectrum",
     "truncated_carry_step",

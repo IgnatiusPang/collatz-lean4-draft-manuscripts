@@ -13,14 +13,21 @@ if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
 from collatz_cbr import (  # noqa: E402
+    VALID_MAPS,
     analyse_orbit,
+    analyse_seam2b_carry_coupling,
+    carry_chain_length,
     carry_free_step,
     christoffel_word,
+    compare_foil_walsh_and_carries,
     cycle_sum_C,
     exact_carry,
+    foil_shortcut_step,
+    foil_truncated_carry_step,
     fwht,
     run_unified_report,
     scan_carry_filtration,
+    scan_carry_phase_diagram,
     shortcut_step,
     signed_walsh_spectrum,
     truncated_carry_step,
@@ -104,6 +111,49 @@ class TestCollatzCBR(unittest.TestCase):
         )
         parsed = json.loads(proc.stdout)
         self.assertEqual(parsed["layer1_carry_filtration"]["bits"], 8)
+
+    def test_foil_truncated_convergence(self) -> None:
+        for map_name in VALID_MAPS:
+            for x in range(1, 1000):
+                exact = foil_shortcut_step(x, map_name=map_name)
+                r_needed = carry_chain_length(x, map_name=map_name)
+                self.assertEqual(foil_truncated_carry_step(x, r_needed + 2, map_name=map_name), exact)
+                if map_name == "3x+1":
+                    self.assertEqual(foil_truncated_carry_step(x, 2, map_name="3x+1"), truncated_carry_step(x, 2))
+
+    def test_carry_phase_diagram_and_3x_minus_1_cycle(self) -> None:
+        res_p = scan_carry_phase_diagram(bits=6, max_r=3, max_steps=400, map_name="3x+1")
+        self.assertEqual(res_p["rows"][0]["nontrivial_cycle_count"], 0)
+        self.assertEqual(res_p["rows"][1]["nontrivial_cycle_count"], 0)
+
+        res_m = scan_carry_phase_diagram(bits=6, max_r=4, max_steps=400, map_name="3x-1")
+        inf_row = res_m["rows"][-1]
+        mins = {c["min_val"] for c in inf_row["nontrivial_cycles"]}
+        self.assertIn(5, mins)
+        self.assertIn(17, mins)
+
+    def test_foil_diff_and_seam2b_carry_and_cli(self) -> None:
+        foil_res = compare_foil_walsh_and_carries(bits=6, steps=6, max_r=2)
+        self.assertEqual(set(foil_res["by_map"].keys()), set(VALID_MAPS))
+        self.assertEqual(len(foil_res["diff_3x_plus_1_vs_3x_minus_1"]), 4)
+
+        s2b_res = analyse_seam2b_carry_coupling(S=16, m=10, max_words=500)
+        self.assertGreater(s2b_res["words_scanned"], 100)
+        self.assertIn("low_K_popcount_ratio", s2b_res["div_inside_cop_range_frac"])
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        for subcmd in (
+            ["carry-phase", "--bits", "6", "--max-r", "2", "--json"],
+            ["foil-diff", "--bits", "6", "--steps", "6", "--max-r", "2", "--json"],
+            ["seam2b-carry", "--S", "16", "--m", "10", "--max-words", "200", "--json"],
+        ):
+            proc = subprocess.run(
+                [sys.executable, cli_path] + subcmd,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            self.assertIsInstance(json.loads(proc.stdout), dict)
 
 
 if __name__ == "__main__":
