@@ -493,10 +493,12 @@ kernel axiom footprint of declarations `392-462`:
 #check @MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
 #print axioms MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
 
--- 552-553. Carry-Ripple Filtration Core: Exact Carry-Splitting (#552) & Carry-Free Zero Divergence (#553)
+-- 552-554. Carry-Ripple Filtration Core: Exact Carry-Splitting (#552), Carry-Free Zero Divergence (#553), & Single-Bit Carry Extinction (#554)
 #check @CollatzAnalytic.CarryRippleFiltrationCore.shortcutStep_eq_carryFree_add_exactCarry
 #print axioms CollatzAnalytic.CarryRippleFiltrationCore.shortcutStep_eq_carryFree_add_exactCarry
 #check @CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence
 #print axioms CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence
+#check @CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction
+#print axioms CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-17 -/

@@ -783,7 +783,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=553)
+    audit_axiom_log(log_txt, expected_count=554)
 
 
 if __name__ == "__main__":

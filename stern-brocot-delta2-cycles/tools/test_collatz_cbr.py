@@ -50,6 +50,13 @@ class TestCollatzCBR(unittest.TestCase):
             for x in range(bound):
                 self.assertLess(carry_free_step(x), bound)
 
+    def test_one_bit_carry_two_step_drop(self) -> None:
+        self.assertEqual(truncated_carry_step(1, 1), 0)
+        for x in range(2, 2001):
+            y = truncated_carry_step(x, 1)
+            z = truncated_carry_step(y, 1)
+            self.assertTrue(y < x or z < x, f"Expected <= 2 step drop for x={x}")
+
     def test_orbit_27(self) -> None:
         orb = analyse_orbit(27, max_steps=150)
         self.assertEqual(orb["stopping_time"], 59)

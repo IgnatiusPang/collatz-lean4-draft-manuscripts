@@ -63,7 +63,7 @@ python3 stern-brocot-delta2-cycles/tools/test_collatz_cbr.py -v
 
 ## Link to Lean 4 Formalisations
 
-- **Layer 1 Exact Carry Split & Carry-Free Zero-Divergence (`#552`, `#553`)**: [`CarryRippleFiltrationCore.lean`](../lean4/CollatzAnalytic/CarryRippleFiltrationCore.lean)
+- **Layer 1 Carry Split, Carry-Free Zero-Divergence, & `r = 1` Single-Bit Extinction (`#552`–`#554`)**: [`CarryRippleFiltrationCore.lean`](../lean4/CollatzAnalytic/CarryRippleFiltrationCore.lean)
 - **Layer 2 Unconditional Unified Ballot-Cone Reduction (`#550`, `#551`)**: [`UnifiedBallotConeCollatzReductionCore.lean`](../lean4/CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean) and [`MainTheorem.lean`](../lean4/MainTheorem.lean)
 
 <!-- APAF Bioinformatics | tools/README.md | Approved | 2026-12-17 -->

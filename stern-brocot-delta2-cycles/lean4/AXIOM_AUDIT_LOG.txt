@@ -19933,6 +19933,16 @@ CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_
 'CollatzAnalytic.CarryRippleFiltrationCore.carryFree_bit_length_invariant_and_no_divergence' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction : (∀ (x : ℕ),
+    2 ≤ x →
+      CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarryShortcutStep x < x ∨
+        CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarryShortcutStep
+            (CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarryShortcutStep x) <
+          x) ∧
+  ∀ (x : ℕ), ∃ t, CollatzAnalytic.CarryRippleFiltrationCore.iterOneBitCarry t x = 0
+'CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
