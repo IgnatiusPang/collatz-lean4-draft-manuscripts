@@ -4,7 +4,7 @@
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 0. Reviewer Entrypoints & Minimal Transitive Dependency Cones (`532` Total `.lean` Files)
+## 0. Reviewer Entrypoints & Minimal Transitive Dependency Cones (`535` Total `.lean` Files)
 
 | Entrypoint / Module | Scope | Transitive `.lean` Cone | Transitive Lines |
 | :--- | :--- | ---: | ---: |
@@ -13,6 +13,9 @@
 | [`CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean`](CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean) | Sub-unit shortcut orbit power summability (`sigma > H_2(log_3 2)`, including `sigma = 19/20`) | `7` | `2,249` |
 | [`CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean`](CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean) | Unconditional (`0`-premise, zero-`abc`, zero-`Seam2B`) unified ballot-cone Tier 3A + Tier 3C reduction (`#550`) | `62` | `28,127` |
 | [`CollatzAnalytic/CarryRippleFiltrationCore.lean`](CollatzAnalytic/CarryRippleFiltrationCore.lean) | Exact shortcut carry-splitting identity (`#552`), carry-free `𝔽₂[t]` bit-length invariance / zero divergence (`#553`), & single-bit carry (`r = 1`) universal 2-step drop / extinction (`#554`) | `5` | `~1,150` |
+| [`CollatzAnalytic/CarryRippleFiltrationPhaseCore.lean`](CollatzAnalytic/CarryRippleFiltrationPhaseCore.lean) | General `T_r` filtration convergence (`r ≥ log₂ x + 2 → T_r = T`, `#555`), sharp `r* = 2` phase transition + 4-bit CA law + cycle `[7, 11, 9, 14]` (`#556`), & universal `r = 3` `[11·2^k, 12·2^k)` cusp crush (`#557`) | `6` | `~1,490` |
+| [`CollatzAnalytic/CarryFuelDissipationCore.lean`](CollatzAnalytic/CarryFuelDissipationCore.lean) | Fibbinary ceiling, power-of-two exclusion, forward-min bit-length gain `≤ #IsCarryActive` (`#558`), & divergent infinite carry-active steps (`#559`) | `8` | `2,084` |
+| [`CollatzAnalytic/CarryActiveDensityBallotBridge.lean`](CollatzAnalytic/CarryActiveDensityBallotBridge.lean) | Unconditional forward-min `1/3` carry-active density floor `L <= 3 * #IsCarryActive + 1` (`#560`) & density-drop Collatz extinction reduction (`#561`) | `64` | `~28,360` |
 | [`MainTheorem.lean`](MainTheorem.lean) | Textbook `collatzStep` equivalence & conditional reductions (`#535` narrowed seams, `#543` two-wall checkpoint reduction, `#551` unified ballot-cone Collatz reduction) | `359` | `174,172` |
 
 ## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid, Tao (2019/2022) & Barrier Modules (104 Rows / 129 Primary Modules)
@@ -214,11 +217,11 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete `532`-file `.lean` closure (`526` library modules across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification/Part1.lean`](KernelVerification/Part1.lean), [`KernelVerification/Part2.lean`](KernelVerification/Part2.lean), [`KernelVerification/Part3.lean`](KernelVerification/Part3.lean), [`KernelVerification.lean`](KernelVerification.lean), [`MainTheorem.lean`](MainTheorem.lean), and [`UnconditionalFlagships.lean`](UnconditionalFlagships.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete `535`-file `.lean` closure (`529` library modules across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification/Part1.lean`](KernelVerification/Part1.lean), [`KernelVerification/Part2.lean`](KernelVerification/Part2.lean), [`KernelVerification/Part3.lean`](KernelVerification/Part3.lean), [`KernelVerification.lean`](KernelVerification.lean), [`MainTheorem.lean`](MainTheorem.lean), and [`UnconditionalFlagships.lean`](UnconditionalFlagships.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 526 library modules + KernelVerification + MainTheorem + UnconditionalFlagships modules fresh from .lean source
-# and assert all 554 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 529 library modules + KernelVerification + MainTheorem + UnconditionalFlagships modules fresh from .lean source
+# and assert all 561 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 <!-- Campaign 87 verification probe (Parametric k-checkpoint endpoint slope locking #543, k=1 Seam-2B equivalence, DE-0183 3-adic Bohr sqrt(N) floor) -->
 python3 ../simulations/verify_campaign87_parametric_checkpoint_and_wall_audit.py
@@ -324,4 +327,4 @@ python3 ../simulations/verify_campaign12_sturmian_swap_reduction.py
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-17 -->
+<!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-18 -->

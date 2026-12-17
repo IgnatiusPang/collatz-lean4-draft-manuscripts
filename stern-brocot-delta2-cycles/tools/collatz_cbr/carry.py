@@ -129,7 +129,7 @@ def extract_t2_local_rule(map_name: str = "3x+1") -> Dict[str, object]:
             }
         )
     formula = (
-        "y_k = x_{k+1} XOR x_k XOR x_{k-1} XOR (x_{k-1} & x_{k-2} & NOT x_k)"
+        "y_k = x_{k+1} XOR (x_k & NOT x_{k-1}) XOR (NOT x_k & x_{k-1} & x_{k-2})"
         if map_name in ("3x+1", "3x-1")
         else "5x+1 depends on x_{k+1}..x_{k-3}"
     )

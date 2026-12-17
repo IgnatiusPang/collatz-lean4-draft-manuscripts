@@ -47,6 +47,9 @@ import CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor
 import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
 import CollatzAnalytic.UnifiedBallotConeCollatzReductionCore
 import CollatzAnalytic.CarryRippleFiltrationCore
+import CollatzAnalytic.CarryRippleFiltrationPhaseCore
+import CollatzAnalytic.CarryFuelDissipationCore
+import CollatzAnalytic.CarryActiveDensityBallotBridge
 import UnconditionalFlagships
 import MainTheorem
 
@@ -501,4 +504,24 @@ kernel axiom footprint of declarations `392-462`:
 #check @CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction
 #print axioms CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction
 
-/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-17 -/
+-- 555-557. Carry-Ripple Filtration Phase Transition Core: Universal Convergence (#555), Sharp r* = 2 Phase Transition (#556), & Universal r = 3 Cusp Crush (#557)
+#check @CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_filtration_convergence
+#print axioms CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_filtration_convergence
+#check @CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_two_sharp_phase_transition
+#print axioms CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_two_sharp_phase_transition
+#check @CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_three_universal_cusp_crush
+#print axioms CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_three_universal_cusp_crush
+
+-- 558-559. Carry-Fuel Dissipation Core: Forward-Minimum Bit-Length Carry-Active Bound (#558) & Divergent Infinite Carry-Active Steps (#559)
+#check @CollatzAnalytic.CarryFuelDissipationCore.forward_min_bitLength_gain_le_carryActive_card
+#print axioms CollatzAnalytic.CarryFuelDissipationCore.forward_min_bitLength_gain_le_carryActive_card
+#check @CollatzAnalytic.CarryFuelDissipationCore.divergent_orbit_infinitely_many_carryActive_steps
+#print axioms CollatzAnalytic.CarryFuelDissipationCore.divergent_orbit_infinitely_many_carryActive_steps
+
+-- 560-561. Carry-Active Density Bridge: Forward-Minimum 1/3 Carry-Active Density Floor (#560) & Density-Extinction Collatz Reduction (#561)
+#check @CollatzAnalytic.CarryActiveDensityBallotBridge.forward_min_linear_third_carryActive_density
+#print axioms CollatzAnalytic.CarryActiveDensityBallotBridge.forward_min_linear_third_carryActive_density
+#check @CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction
+#print axioms CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction
+
+/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-18 -/

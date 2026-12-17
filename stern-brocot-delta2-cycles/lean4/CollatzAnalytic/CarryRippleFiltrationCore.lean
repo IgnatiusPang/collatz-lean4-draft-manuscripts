@@ -211,13 +211,13 @@ theorem oneBitCarryShortcutStep_lt_two_pow {x B : ℕ} (hx : x < 2 ^ B) :
     · simp only [hodd, ↓reduceIte]
       exact lt_of_le_of_lt (Nat.div_le_self x 2) hx
 
-private lemma testBit_two_mul_add_one_succ (n k : ℕ) :
+lemma testBit_two_mul_add_one_succ (n k : ℕ) :
     (2 * n + 1).testBit (k + 1) = n.testBit k := by
   rw [Nat.testBit_succ]
   congr 1
   omega
 
-private lemma testBit_eq_true_of_le_lt {x B : ℕ} (hlo : 2 ^ B ≤ x) (hhi : x < 2 ^ (B + 1)) :
+lemma testBit_eq_true_of_le_lt {x B : ℕ} (hlo : 2 ^ B ≤ x) (hhi : x < 2 ^ (B + 1)) :
     x.testBit B = true := by
   rw [Nat.testBit_eq_decide_div_mod_eq, decide_eq_true_iff]
   have hpow : 0 < 2 ^ B := by positivity
@@ -232,7 +232,7 @@ private lemma eq_zero_of_lt_two_of_mod_ne_one {q : ℕ} (hlt : q < 2) (hmod : q 
 private lemma pos_of_mod_two_eq_one {q : ℕ} (hmod : q % 2 = 1) : 1 ≤ q := by
   omega
 
-private lemma lt_two_pow_of_lt_succ_of_testBit_false {y B : ℕ}
+lemma lt_two_pow_of_lt_succ_of_testBit_false {y B : ℕ}
     (hhi : y < 2 ^ (B + 1)) (htb : y.testBit B = false) : y < 2 ^ B := by
   rw [Nat.testBit_eq_decide_div_mod_eq, decide_eq_false_iff_not] at htb
   have hpow : 0 < 2 ^ B := by positivity

@@ -19943,6 +19943,108 @@ CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_an
 'CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarry_universal_two_step_drop_and_extinction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_filtration_convergence : (∀ (x : ℕ),
+    CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 0 x =
+      CollatzAnalytic.CarryRippleFiltrationCore.carryFreeShortcutStep x) ∧
+  (∀ (x : ℕ),
+      CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 1 x =
+        CollatzAnalytic.CarryRippleFiltrationCore.oneBitCarryShortcutStep x) ∧
+    (∀ (x r : ℕ),
+        CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep r x ≤
+          CollatzAnalytic.CycleWordFoundations.shortcutStep x) ∧
+      ∀ (x r : ℕ),
+        Nat.log 2 x + 2 ≤ r →
+          CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep r x =
+            CollatzAnalytic.CycleWordFoundations.shortcutStep x
+'CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_filtration_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_two_sharp_phase_transition : (∀ (x k : ℕ),
+    x % 2 = 1 →
+      2 ≤ k →
+        (CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 2 x).testBit k =
+          (x.testBit (k + 1) ^^
+            (x.testBit k && !x.testBit (k - 1) ^^ !x.testBit k && x.testBit (k - 1) && x.testBit (k - 2)))) ∧
+  CollatzAnalytic.CarryRippleFiltrationPhaseCore.iterTruncatedCarry 2 4 7 = 7 ∧
+    CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 2 7 = 11 ∧
+      CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 2 11 = 9 ∧
+        CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 2 9 = 14 ∧
+          CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 2 14 = 7
+'CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_two_sharp_phase_transition' depends on axioms: [propext,
+ Quot.sound]
+CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_three_universal_cusp_crush : (∀ (k x : ℕ),
+    x % 2 = 1 →
+      11 * 2 ^ k ≤ x →
+        x < 12 * 2 ^ k → CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 3 x < 2 ^ (k + 1)) ∧
+  ∀ (k x : ℕ),
+    x % 2 = 1 →
+      11 * 2 ^ k ≤ x →
+        x < 12 * 2 ^ k → 11 * CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep 3 x < 2 * x
+'CollatzAnalytic.CarryRippleFiltrationPhaseCore.truncatedCarryStep_three_universal_cusp_crush' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.CarryFuelDissipationCore.forward_min_bitLength_gain_le_carryActive_card : ∀ {x₀ : ℕ},
+  2 ≤ x₀ →
+    (∀ (t : ℕ), x₀ ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) →
+      ∀ (L : ℕ),
+        Nat.log 2 (CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀) ≤
+          Nat.log 2 x₀ +
+            {t ∈ Finset.range L |
+                CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                  (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card
+'CollatzAnalytic.CarryFuelDissipationCore.forward_min_bitLength_gain_le_carryActive_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.CarryFuelDissipationCore.divergent_orbit_infinitely_many_carryActive_steps : ∀ {x : ℕ},
+  Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t x) Filter.atTop Filter.atTop →
+    ∀ (T : ℕ),
+      ∃ t,
+        T ≤ t ∧
+          CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+              (CollatzAnalytic.CycleWordFoundations.iterShortcut t x) ∧
+            3 ≤
+              CollatzAnalytic.CarryRippleFiltrationCore.exactCarry
+                (CollatzAnalytic.CycleWordFoundations.iterShortcut t x)
+'CollatzAnalytic.CarryFuelDissipationCore.divergent_orbit_infinitely_many_carryActive_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.CarryActiveDensityBallotBridge.forward_min_linear_third_carryActive_density : ∀ {x₀ : ℕ},
+  2 ≤ x₀ →
+    (∀ (t : ℕ), x₀ ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) →
+      ∀ (L : ℕ),
+        L ≤
+          3 *
+              {t ∈ Finset.range L |
+                  CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                    (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card +
+            1
+'CollatzAnalytic.CarryActiveDensityBallotBridge.forward_min_linear_third_carryActive_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction : ∀
+  (X₀ : ℕ),
+  (∀ (x₀ : ℕ),
+      X₀ ≤ x₀ →
+        ∃ L,
+          3 *
+                {t ∈ Finset.range L |
+                    CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                      (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card +
+              1 <
+            L) →
+    (∀ (n : ℕ),
+        1 ≤ n →
+          ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop Filter.atTop) ∧
+      (∀ (S x_min : ℕ),
+          1 ≤ S →
+            max 2 X₀ ≤ x_min →
+              CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+        ((∀ (x : ℕ), 2 ≤ x → x < X₀ → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+          ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)
+'CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

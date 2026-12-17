@@ -9,11 +9,14 @@ from typing import Dict, List, Sequence
 from . import run_unified_report
 from .carry import scan_carry_filtration, scan_carry_phase_diagram
 from .core import VALID_MAPS, analyse_orbit
+from .literature_probes import run_all_literature_probes
 from .reciprocity import (
     analyse_seam2b_carry_coupling,
     analyse_sturmian_defect,
     analyse_witt_quotients,
 )
+from .sign_asymmetric_probes import run_sign_asymmetric_probes
+from .superlog_and_lattice_probes import run_superlog_and_lattice_probes
 from .walsh import compare_foil_walsh_and_carries, signed_walsh_spectrum
 
 
@@ -312,6 +315,161 @@ def _print_seam2b_carry(res: Dict[str, object]) -> None:
     print(f"Reference 3x-1 integer cycles: {res['integer_3x_minus_1_cycles']}")
 
 
+def _print_sign_asymmetric(res: Dict[str, object]) -> None:
+    a1 = res["probe_a1"]
+    print("=== Probe A1 + Track CF-2 (All Odd vs Cone Survivors) ===")
+    a1_rows = []
+    for sh in a1["shells"]:
+        B = sh["bits"]
+        for m_name in VALID_MAPS:
+            ao = sh["by_map"][m_name]["all_odd"]
+            cs = sh["by_map"][m_name]["cone_survivors"]
+            a1_rows.append(
+                [
+                    B,
+                    m_name,
+                    ao["mean_delta_s2"]["1"],
+                    ao["carry_fuel_cf2"]["mean_delta_a11"],
+                    ao["carry_fuel_cf2"]["persist_given_active"],
+                    cs.get("count", 0),
+                    cs.get("mean_delta_s2", {}).get("1", "-"),
+                    cs.get("carry_fuel_cf2", {}).get("mean_delta_a11", "-"),
+                ]
+            )
+    print(_format_table(["B", "map", "ds2_all", "da11_all", "pers_all", "cone_n", "ds2_cone", "da11_cone"], a1_rows))
+    print()
+
+    a2 = res["probe_a2"]
+    print("=== Probe A2 (Boundary Layers & Weighted Gowers Diff 3x+1 - 3x-1) ===")
+    a2_rows = []
+    for sh in a2["shells"]:
+        d = sh["diff_3p1_minus_3m1"]
+        a2_rows.append(
+            [
+                sh["bits"],
+                d["room0_minus_cone_diff"],
+                d["cone_minus_room0_diff"],
+                d["u2_diff"]["f0"],
+                d["u2_diff"]["f_invx"],
+                d["u2_diff"]["f_delta"],
+                d.get("u3_diff", {}).get("f_delta", "-"),
+            ]
+        )
+    print(_format_table(["B", "r0-cone_diff", "cone-r0_diff", "u2_f0_diff", "u2_invx_diff", "u2_delta_diff", "u3_delta_diff"], a2_rows))
+    print()
+
+    b1 = res["probe_b1"]
+    print("=== Probe B1 (Cyclic-Minimum Polytope M_+ vs M_-) ===")
+    b1_rows = []
+    for c in b1["positive_3p1_cases"]:
+        b1_rows.append(
+            [
+                f"({c['S']},{c['m']})",
+                c["D"],
+                c["ballot_scanned"],
+                c["m_plus_count"],
+                c["m_plus_thinning_ratio"],
+                c["gcd_gt_1_rate_m_plus"],
+                c["exact_D_hits_m_plus"],
+            ]
+        )
+    print(_format_table(["(S,m)", "D", "ballot_n", "M+_n", "M+_ratio", "gcd>1_M+", "D|C_M+"], b1_rows))
+    print("3x-1 foils:", [(f["S"], f["m"], f["m_foil_min_count"], f["exact_D_minus_hits_min"]) for f in b1["foil_3m1_cases"]])
+    print()
+
+    b2 = res["probe_b2"]
+    print("=== Probe B2 (Block Complexity & x_min on M_+) ===")
+    b2_rows = []
+    for c in b2["cases"]:
+        b2_rows.append(
+            [
+                f"({c['S']},{c['m']})",
+                c["block_complexity_all"]["mean"],
+                c["block_complexity_m_plus"]["mean"],
+                c["block_complexity_m_plus"]["le_2_frac"],
+                c["x_min_m_plus"]["min"],
+                c["x_min_m_plus"]["max"],
+            ]
+        )
+    print(_format_table(["(S,m)", "kblk_all", "kblk_M+", "k<=2_M+", "xmin_min", "xmin_max"], b2_rows))
+
+
+def _print_superlog_lattice(res: Dict[str, object]) -> None:
+    sh_data = res["superlog_horizon"]
+    print(f"=== Track 1A Super-Logarithmic Horizon Extinction (critical beta < {sh_data['critical_beta_threshold']}) ===")
+    rows = []
+    for sh in sh_data["shells"]:
+        B = sh["bits"]
+        for m_name in VALID_MAPS:
+            for r in sh["by_map"][m_name]:
+                rows.append(
+                    [
+                        B,
+                        m_name,
+                        r["multiplier"],
+                        r["horizon"],
+                        r["room0_survivors"],
+                        r["beta_room0"] if r["beta_room0"] is not None else "-",
+                        r["mean_prefix_carry_active_density"] if r["mean_prefix_carry_active_density"] is not None else "-",
+                        r["mean_tail_carry_active_density"] if r["mean_tail_carry_active_density"] is not None else "-",
+                        r["min_total_carry_active_density"] if r["min_total_carry_active_density"] is not None else "-",
+                    ]
+                )
+    print(_format_table(["B", "map", "c", "L", "r0_surv", "beta_r0", "pref_act", "tail_act", "min_act"], rows))
+    print()
+
+    mb = res["multiblock_decay"]
+    print("=== Track 1B Multi-Block Checkpoint Decay (L = k*B vs L = k*(B//2)) ===")
+    mb_rows = []
+    for sh in mb["shells"]:
+        B = sh["bits"]
+        for m_name in VALID_MAPS:
+            for r in sh["by_map"][m_name]:
+                mb_rows.append(
+                    [
+                        B,
+                        m_name,
+                        r["k"],
+                        r["room0_full"],
+                        r["beta_room0_full"] if r["beta_room0_full"] is not None else "-",
+                        r["room0_half"],
+                        r["beta_room0_half"] if r["beta_room0_half"] is not None else "-",
+                        r["full_below_100_201"],
+                    ]
+                )
+    print(_format_table(["B", "map", "k", "r0_kB", "beta_kB", "r0_kB/2", "beta_kB/2", "<100/201"], mb_rows))
+    print()
+
+    w2 = res["wall2_lattice"]
+    print("=== Track 3 Wall 2 Global Modular Knapsack LLL Lattice ===")
+    w2_rows = []
+    for c in w2["positive_3p1_cases"]:
+        w2_rows.append(
+            [
+                "3x+1",
+                f"({c['S']},{c['m']})",
+                c["D"],
+                c["words_analysed"],
+                c["mean_v1_over_gh"],
+                c["total_small_ternary_hits"],
+                c["any_all_ones_hit"],
+            ]
+        )
+    for c in w2["foil_3m1_cases"]:
+        w2_rows.append(
+            [
+                "3x-1",
+                f"({c['S']},{c['m']})",
+                c["D_minus"],
+                c["words_analysed"],
+                c["mean_v1_over_gh"],
+                c["total_small_ternary_hits"],
+                c["any_all_ones_hit"],
+            ]
+        )
+    print(_format_table(["map", "(S,m)", "D", "words", "mean_v1/GH", "ternary_hits", "all_ones_hit"], w2_rows))
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create the argument parser for the CBR CLI."""
     parser = argparse.ArgumentParser(
@@ -376,6 +534,32 @@ def build_parser() -> argparse.ArgumentParser:
     p_s2b.add_argument("--max-words", type=int, default=5000, help="Maximum ballot words to scan")
     p_s2b.add_argument("--k-bits", type=int, default=None, help="2-adic truncation precision K (default 2S)")
     p_s2b.add_argument("--json", action="store_true", help="Emit JSON instead of ASCII tables")
+
+    p_lit = sub.add_parser("lit-probes", help="Run the 4 Phase-0 Wall 1 & Wall 2 literature-takeaway probes")
+    p_lit.add_argument("--t3-bits", type=int, default=18, help="Bit limit for T_3 scan (default 18)")
+    p_lit.add_argument("--t5-bits", type=int, default=16, help="Bit limit for T_5 scan (default 16)")
+    p_lit.add_argument("--gowers-bits", type=int, default=9, help="Room 0 bit width for Gowers U^2/U^3")
+    p_lit.add_argument("--seam-max-words", type=int, default=4000, help="Word cap for Seam2B probes")
+    p_lit.add_argument("--json", action="store_true", help="Emit JSON instead of summary text")
+
+    p_sa = sub.add_parser(
+        "sign-asymmetric",
+        help="Run Phase-1 sign-asymmetric Wall 1 (A1+CF-2, A2) and Wall 2 (B1, B2) probes",
+    )
+    p_sa.add_argument("--bits", nargs="+", type=int, default=[10, 12, 14], help="Odd shell bit widths")
+    p_sa.add_argument("--u3-max-bits", type=int, default=10, help="Max B for O(N^2 log N) Gowers U^3")
+    p_sa.add_argument("--max-words", type=int, default=5000, help="Max strict ballot words for B1/B2")
+    p_sa.add_argument("--json", action="store_true", help="Emit JSON instead of formatted tables")
+
+    p_sl = sub.add_parser(
+        "superlog-lattice",
+        help="Run Track 1 (superlog-horizon, multiblock-decay) and Track 3 (wall2-lattice) probes",
+    )
+    p_sl.add_argument("--bits", nargs="+", type=int, default=[10, 12, 14, 16], help="Odd shell bit widths")
+    p_sl.add_argument("--multipliers", nargs="+", type=float, default=[1.0, 1.5, 2.0, 3.0, 4.0, 6.0], help="Horizon multipliers c for L=c*B")
+    p_sl.add_argument("--k-values", nargs="+", type=int, default=[2, 3, 4, 6], help="Checkpoint block counts k")
+    p_sl.add_argument("--max-words", type=int, default=3000, help="Max strict ballot words for Wall 2 lattice sampling")
+    p_sl.add_argument("--json", action="store_true", help="Emit JSON instead of formatted tables")
 
     return parser
 
@@ -445,4 +629,33 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(res, indent=2))
         else:
             _print_seam2b_carry(res)
+    elif args.command == "lit-probes":
+        res = run_all_literature_probes(
+            t3_bits=args.t3_bits,
+            t5_bits=args.t5_bits,
+            gowers_bits=args.gowers_bits,
+            seam_max_words=args.seam_max_words,
+        )
+        print(json.dumps(res, indent=2))
+    elif args.command == "sign-asymmetric":
+        res = run_sign_asymmetric_probes(
+            bits_list=tuple(args.bits),
+            u3_max_bits=args.u3_max_bits,
+            max_words=args.max_words,
+        )
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_sign_asymmetric(res)
+    elif args.command == "superlog-lattice":
+        res = run_superlog_and_lattice_probes(
+            bits_list=tuple(args.bits),
+            multipliers=tuple(args.multipliers),
+            k_values=tuple(args.k_values),
+            max_words=args.max_words,
+        )
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_superlog_lattice(res)
     return 0

@@ -25,6 +25,17 @@ from collatz_cbr import (  # noqa: E402
     foil_shortcut_step,
     foil_truncated_carry_step,
     fwht,
+    probe_a1_lsb_avalanche_and_carry_fuel,
+    probe_a2_archimedean_overshoot_coupling,
+    probe_b1_cyclic_minimum_polytope,
+    probe_b2_2adic_positivity_and_crt_on_mplus,
+    probe_carry_transfer_and_odd_r,
+    probe_gowers_uniformity,
+    probe_multiblock_checkpoint_decay,
+    probe_seam2b_block_arity,
+    probe_superlog_horizon_extinction,
+    probe_toric_height_and_radical,
+    probe_wall2_global_lattice,
     run_unified_report,
     scan_carry_filtration,
     scan_carry_phase_diagram,
@@ -146,6 +157,7 @@ class TestCollatzCBR(unittest.TestCase):
             ["carry-phase", "--bits", "6", "--max-r", "2", "--json"],
             ["foil-diff", "--bits", "6", "--steps", "6", "--max-r", "2", "--json"],
             ["seam2b-carry", "--S", "16", "--m", "10", "--max-words", "200", "--json"],
+            ["lit-probes", "--t3-bits", "8", "--t5-bits", "8", "--gowers-bits", "6", "--seam-max-words", "100", "--json"],
         ):
             proc = subprocess.run(
                 [sys.executable, cli_path] + subcmd,
@@ -154,6 +166,109 @@ class TestCollatzCBR(unittest.TestCase):
                 text=True,
             )
             self.assertIsInstance(json.loads(proc.stdout), dict)
+
+    def test_literature_probes_smoke(self) -> None:
+        p1 = probe_carry_transfer_and_odd_r(t3_bits=8, t5_bits=8, max_r=4)
+        self.assertEqual(len(p1["scans"]["T2"]["distinct_cycles"]) > 0, True)
+        self.assertEqual(p1["scans"]["T3"]["extinct"], 128)
+        p2 = probe_gowers_uniformity(bits=6, steps=6, max_r=3, compute_u3=True)
+        self.assertEqual(set(p2["by_map"].keys()), set(VALID_MAPS))
+        p3 = probe_seam2b_block_arity(cases=((16, 10),), max_words=200)
+        self.assertGreater(len(p3["cases"][0]["strata_by_block_count"]), 1)
+        p4 = probe_toric_height_and_radical(S=16, m=10, max_words=200)
+        self.assertGreater(p4["coprime_DE0168_n_abc_q"]["count"], 0)
+
+    def test_sign_asymmetric_probes_and_cli(self) -> None:
+        from collatz_cbr.sign_asymmetric_probes import _all_cyclic_sums
+
+        w_17 = (1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0)
+        d_minus_11_7 = (3 ** 7) - (1 << 11)
+        expected_shifts = [cycle_sum_C(w_17[t:] + w_17[:t]) for t in range(len(w_17))]
+        self.assertEqual(_all_cyclic_sums(w_17, -d_minus_11_7), expected_shifts)
+
+        a1 = probe_a1_lsb_avalanche_and_carry_fuel(bits_list=(8,), high_glide_seeds=(27,))
+        self.assertEqual(a1["shells"][0]["bits"], 8)
+        self.assertIn("3x+1", a1["shells"][0]["by_map"])
+        self.assertIn("carry_fuel_cf2", a1["shells"][0]["by_map"]["3x+1"]["all_odd"])
+        self.assertGreater(a1["high_glide_seeds"]["27"]["3x+1"]["L_room0"], 20)
+
+        a2 = probe_a2_archimedean_overshoot_coupling(bits_list=(8,), u3_max_bits=8)
+        self.assertIn("u3", a2["shells"][0]["by_map"]["3x+1"])
+        self.assertIn("f_delta", a2["shells"][0]["diff_3p1_minus_3m1"]["u2_diff"])
+
+        b1 = probe_b1_cyclic_minimum_polytope(
+            pairs=((18, 11),), foil_pairs=((11, 7),), max_words=200
+        )
+        self.assertGreater(b1["positive_3p1_cases"][0]["m_plus_count"], 0)
+        self.assertIn(17, b1["foil_3m1_cases"][0]["exact_D_minus_hits_min"])
+
+        b2 = probe_b2_2adic_positivity_and_crt_on_mplus(pairs=((18, 11),), max_words=200)
+        self.assertGreater(b2["cases"][0]["block_complexity_m_plus"]["count"], 0)
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                cli_path,
+                "sign-asymmetric",
+                "--bits",
+                "8",
+                "--u3-max-bits",
+                "8",
+                "--max-words",
+                "100",
+                "--json",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("probe_a1", parsed)
+        self.assertIn("probe_b2", parsed)
+
+    def test_superlog_and_lattice_probes_and_cli(self) -> None:
+        sl = probe_superlog_horizon_extinction(bits_list=(8,), multipliers=(1.0, 2.0, 3.0))
+        self.assertEqual(sl["shells"][0]["bits"], 8)
+        rows_3p1 = sl["shells"][0]["by_map"]["3x+1"]
+        self.assertTrue(all(r["min_above_3p1_floor"] for r in rows_3p1))
+
+        mb = probe_multiblock_checkpoint_decay(bits_list=(8,), k_values=(2, 3))
+        self.assertEqual(len(mb["shells"][0]["by_map"]["3x+1"]), 2)
+
+        w2 = probe_wall2_global_lattice(pairs=((18, 11),), foil_pairs=((11, 7),), max_words=200)
+        foil_11_7 = w2["foil_3m1_cases"][0]
+        x17_sample = [s for s in foil_11_7["samples"] if s["label"] == "cycle_x17"][0]
+        self.assertEqual(x17_sample["C_mod_D"], 0)
+        self.assertGreater(foil_11_7["total_small_ternary_hits"], 0)
+        self.assertIsNotNone(foil_11_7["cyclic_shift_lll"])
+        self.assertEqual(foil_11_7["cyclic_shift_lll"]["v1_last_coord"], 0)
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                cli_path,
+                "superlog-lattice",
+                "--bits",
+                "8",
+                "--multipliers",
+                "1.0",
+                "2.0",
+                "--k-values",
+                "2",
+                "--max-words",
+                "100",
+                "--json",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("superlog_horizon", parsed)
+        self.assertIn("multiblock_decay", parsed)
+        self.assertIn("wall2_lattice", parsed)
 
 
 if __name__ == "__main__":

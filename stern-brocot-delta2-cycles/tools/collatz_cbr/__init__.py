@@ -1,6 +1,14 @@
 """Carry-Ballot-Reciprocity (CBR) unified Python toolset for Collatz analysis."""
 
 from .carry import extract_t2_local_rule, scan_carry_filtration, scan_carry_phase_diagram
+from .literature_probes import (
+    fast_prime_factors,
+    probe_carry_transfer_and_odd_r,
+    probe_gowers_uniformity,
+    probe_seam2b_block_arity,
+    probe_toric_height_and_radical,
+    run_all_literature_probes,
+)
 from .core import (
     VALID_MAPS,
     analyse_orbit,
@@ -23,6 +31,20 @@ from .reciprocity import (
     christoffel_word,
     cycle_sum_C,
     factorise_int,
+)
+from .sign_asymmetric_probes import (
+    probe_a1_lsb_avalanche_and_carry_fuel,
+    probe_a2_archimedean_overshoot_coupling,
+    probe_b1_cyclic_minimum_polytope,
+    probe_b2_2adic_positivity_and_crt_on_mplus,
+    run_sign_asymmetric_probes,
+)
+from .superlog_and_lattice_probes import (
+    lll_reduce,
+    probe_multiblock_checkpoint_decay,
+    probe_superlog_horizon_extinction,
+    probe_wall2_global_lattice,
+    run_superlog_and_lattice_probes,
 )
 from .walsh import compare_foil_walsh_and_carries, fwht, signed_walsh_spectrum
 
@@ -58,12 +80,28 @@ __all__ = [
     "exact_carry",
     "extract_t2_local_rule",
     "factorise_int",
+    "fast_prime_factors",
     "foil_shortcut_step",
     "foil_truncated_carry_step",
     "fwht",
     "iter_step",
+    "lll_reduce",
     "popcount",
+    "probe_a1_lsb_avalanche_and_carry_fuel",
+    "probe_a2_archimedean_overshoot_coupling",
+    "probe_b1_cyclic_minimum_polytope",
+    "probe_b2_2adic_positivity_and_crt_on_mplus",
+    "probe_carry_transfer_and_odd_r",
+    "probe_gowers_uniformity",
+    "probe_multiblock_checkpoint_decay",
+    "probe_seam2b_block_arity",
+    "probe_superlog_horizon_extinction",
+    "probe_toric_height_and_radical",
+    "probe_wall2_global_lattice",
     "room0_depth",
+    "run_all_literature_probes",
+    "run_sign_asymmetric_probes",
+    "run_superlog_and_lattice_probes",
     "run_unified_report",
     "scan_carry_filtration",
     "scan_carry_phase_diagram",

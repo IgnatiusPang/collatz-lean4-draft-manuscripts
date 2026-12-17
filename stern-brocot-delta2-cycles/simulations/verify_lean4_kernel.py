@@ -549,6 +549,9 @@ PAPER_TARGETS = (
     "CollatzAnalytic/Campaign87ParametricCheckpointSeamCollapse.lean",
     "CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean",
     "CollatzAnalytic/CarryRippleFiltrationCore.lean",
+    "CollatzAnalytic/CarryRippleFiltrationPhaseCore.lean",
+    "CollatzAnalytic/CarryFuelDissipationCore.lean",
+    "CollatzAnalytic/CarryActiveDensityBallotBridge.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -783,10 +786,10 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=554)
+    audit_axiom_log(log_txt, expected_count=561)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-17
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-18
