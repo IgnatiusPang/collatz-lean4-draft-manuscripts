@@ -29,13 +29,30 @@ from collatz_cbr import (  # noqa: E402
     probe_a2_archimedean_overshoot_coupling,
     probe_b1_cyclic_minimum_polytope,
     probe_b2_2adic_positivity_and_crt_on_mplus,
+    probe_backward_ifs_branching,
+    probe_ballot_exit_pinch_and_shifted_even_defect,
+    probe_ballot_fourier_l1,
     probe_carry_transfer_and_odd_r,
+    probe_divergence_upward_exit_frequent_shell,
+    probe_garner_terras_and_rational_ghost_shells,
+    probe_glide_peak_excursion_and_backward_preimages,
     probe_gowers_uniformity,
+    probe_horizon_extension_near_critical_bohr,
+    probe_korec_phase_transition_and_ghost_topological_density,
+    probe_linear_horizon_disjointness,
     probe_multiblock_checkpoint_decay,
     probe_seam2b_block_arity,
+    probe_subshell_capacity_and_foil_five,
     probe_superlog_horizon_extinction,
+    probe_three_adic_fiber_collapse_and_half_fib_basin,
     probe_toric_height_and_radical,
+    probe_transcendental_carry_floor_and_mirror_shells,
+    probe_uncoupled_prefix_suffix_cushion_barrier,
+    probe_unit1_polynomial_anf_degree,
+    probe_unit2_supercritical_subhorizon_evacuation,
+    probe_unit3_offset_dominance_and_growing_foils,
     probe_wall2_global_lattice,
+    probe_zero_wrap_two_prime_reciprocity,
     run_unified_report,
     scan_carry_filtration,
     scan_carry_phase_diagram,
@@ -269,6 +286,257 @@ class TestCollatzCBR(unittest.TestCase):
         self.assertIn("superlog_horizon", parsed)
         self.assertIn("multiblock_decay", parsed)
         self.assertIn("wall2_lattice", parsed)
+
+    def test_wall1_disjointness_and_backward_ifs_and_cli(self) -> None:
+        w1 = probe_linear_horizon_disjointness(max_bits=6, word_lengths=(8, 10), seed_bits_list=(2, 3))
+        self.assertEqual(set(w1["L_max_by_map"].keys()), set(VALID_MAPS))
+        self.assertGreater(len(w1["modular_disjointness"]), 0)
+        w3 = probe_backward_ifs_branching(depths=(6,), targets=(5, 7))
+        self.assertEqual(len(w3["paths_3x_plus_1"]), 2)
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        proc = subprocess.run(
+            [sys.executable, cli_path, "wall1-probes", "--max-bits", "6", "--seam-max-words", "200", "--json"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("probe_w1_1_disjointness", parsed)
+        self.assertIn("probe_w1_3_backward_ifs", parsed)
+
+    def test_fourier_l1_probes_and_cli(self) -> None:
+        fl1 = probe_ballot_fourier_l1(word_lengths=(8, 10), box_bits_list=(2, 3))
+        self.assertEqual(len(fl1["rows"]), 2)
+        for row in fl1["rows"]:
+            self.assertLess(row["max_abs_diff_3x_plus_minus"], 1e-9)
+            self.assertGreater(row["wiener_l1"], 0.0)
+            for bx in row["boxes"]:
+                self.assertLess(bx["plancherel_diff_err"], 1e-6)
+                self.assertAlmostEqual(
+                    bx["signed_imag_diff_box"],
+                    bx["hits_plus"] - bx["hits_minus"],
+                    places=6,
+                )
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                cli_path,
+                "fourier-l1",
+                "--lengths",
+                "8,10",
+                "--box-bits",
+                "2,3",
+                "--json",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("ballot_fourier_l1", parsed)
+        self.assertEqual(len(parsed["ballot_fourier_l1"]["rows"]), 2)
+
+    def test_dual_reciprocity_probes_and_cli(self) -> None:
+        zr = probe_zero_wrap_two_prime_reciprocity(
+            full_word_max_L=8,
+            ballot_word_lengths=(10, 12),
+            split_B_list=(2, 3),
+        )
+        for row in zr["full_word_zero_wrap"]:
+            self.assertEqual(row["zero_wrap_violations"], 0)
+        for row in zr["ballot_reciprocity_and_sandwich"]:
+            self.assertEqual(row["reciprocity_violations"], 0)
+            self.assertEqual(row["carry_sandwich_violations"], 0)
+            self.assertEqual(row["min_pos_z"], 27)
+            self.assertEqual(row["neg_cycle_hits"], [-17, -5, -1])
+        for row in zr["prefix_suffix_collisions"]:
+            self.assertEqual(row["mismatches"], 0)
+
+        uc = probe_uncoupled_prefix_suffix_cushion_barrier(B_list=(2, 3), L_list=(12,))
+        self.assertEqual(len(uc["rows"]), 2)
+
+        sc = probe_subshell_capacity_and_foil_five(L_list=(10, 12), shell_B_list=(2, 3))
+        for wrow in sc["word_rows"]:
+            self.assertEqual(wrow["witness_bijection_mismatches"], 0)
+            self.assertTrue(wrow["below_nineteen_twentieths"])
+            self.assertTrue(wrow["foil_five_half_bound_ok"])
+        for srow in sc["shell_rows"]:
+            self.assertTrue(srow["k1_below_power_saving"])
+
+        tc = probe_transcendental_carry_floor_and_mirror_shells(L_list=(8, 10, 12), shell_B_list=(2, 3))
+        for r in tc["transcendental_floor_and_reciprocity"]:
+            self.assertEqual(r["mirror_reciprocity_violations"], 0)
+            self.assertEqual(r["ev_le_act_violations"], 0)
+            self.assertEqual(r["carry_floor_violations"], 0)
+        for f in tc["foil_minus_cycle_violations"]:
+            self.assertTrue(f["violates_exponential_carry_floor"])
+        for s in tc["mirror_shell_bijections"]:
+            self.assertEqual(s["mirror_shell_bijection_mismatches"], 0)
+        for t in tc["top_shell_b6_localisation"]:
+            self.assertTrue(t["in_top_shell"])
+            self.assertTrue(t["is_strict_ballot"])
+            self.assertTrue(t["three_adic_band_ok"])
+
+        gt = probe_garner_terras_and_rational_ghost_shells(max_seed=20000)
+        self.assertEqual(gt["garner_terras_mismatches_plus"], 0)
+        self.assertEqual(gt["chi_le_sigma_violations_plus"], 0)
+        self.assertEqual(gt["sigma_le_chi_violations_minus"], 0)
+        self.assertEqual(gt["low_shell32_plus_witnesses_L63"], 0)
+        self.assertEqual(gt["low_shell32_minus_witnesses_L63"], [1, 5, 17])
+        self.assertEqual(gt["period5_witness_violations"], 0)
+        self.assertTrue(gt["s8_below_tenth"])
+        self.assertEqual(gt["fixed_ghost_evacuation_violations"], 0)
+
+        kd = probe_korec_phase_transition_and_ghost_topological_density()
+        self.assertEqual(kd["bijection_mismatches"], 0)
+        self.assertEqual(kd["telescoping_violations"], 0)
+        self.assertEqual(kd["lower_bound_violations"], 0)
+        self.assertEqual(kd["midpoint_violations"], 0)
+        self.assertEqual(kd["minus_upper_violations"], 0)
+        self.assertEqual(kd["even_defect_violations"], 0)
+        self.assertEqual(kd["single_zero_run_violations"], 0)
+        self.assertEqual(kd["covered_deciles"], 10)
+        self.assertEqual(kd["linear_weight_evacuation_violations"], 0)
+        self.assertTrue(kd["exact_lift_witness"]["div_ok"])
+        self.assertGreater(
+            kd["phase_transition_rows"][-1]["subcritical_theta_065"],
+            kd["phase_transition_rows"][-1]["supercritical_theta_090"],
+        )
+
+        be = probe_ballot_exit_pinch_and_shifted_even_defect(max_L_shifted=9)
+        self.assertEqual(be["anti_constant_drop_violations"], 0)
+        self.assertGreater(be["max_anti_drop_exit_ratio"], 0.97)
+        self.assertEqual(be["plus_sandwich_violations"], 0)
+        self.assertEqual(be["minus_drop_violations"], 0)
+        self.assertEqual(be["shifted_plus_violations"], 0)
+        self.assertEqual(be["shifted_minus_violations"], 0)
+        self.assertEqual(be["valuation_lock_violations"], 0)
+        self.assertEqual(be["strict_ballot_even_bound_violations"], 0)
+        self.assertEqual(be["trajectory_ratio_violations"], 0)
+        self.assertEqual(be["mersenne_and_high_u_violations"], 0)
+
+        gp = probe_glide_peak_excursion_and_backward_preimages(
+            max_seed_envelope=2048,
+            max_L_phase=8,
+            max_L_preimage=7,
+            max_y_preimage=150,
+        )
+        self.assertGreater(gp["alpha_exponent"], 1.36)
+        self.assertEqual(gp["plus_all_time_envelope_violations"], 0)
+        self.assertEqual(gp["minus_all_time_envelope_violations"], 0)
+        self.assertEqual(gp["single_glide_poly_cap_violations"], 0)
+        self.assertEqual(gp["superlinear_pinch_violations"], 0)
+        self.assertEqual(gp["wordc_v2_lock_violations"], 0)
+        self.assertEqual(gp["mod3_phase_plus_violations"], 0)
+        self.assertEqual(gp["mod3_phase_minus_violations"], 0)
+        self.assertEqual(gp["three_pow_trailing_ones_violations"], 0)
+        self.assertTrue(gp["y26_saturation_ok"])
+        self.assertEqual(gp["card_L4_y80"], 7)
+        self.assertEqual(gp["mod3_desert_violations"], 0)
+        self.assertEqual(gp["sub_fib_violations"], 0)
+        self.assertEqual(gp["half_bit_violations"], 0)
+        self.assertEqual(gp["mod9_weight_violations"], 0)
+
+        fc = probe_three_adic_fiber_collapse_and_half_fib_basin(
+            max_L_inj=12,
+            max_L_fib=10,
+            max_y_fib=120,
+        )
+        self.assertEqual(fc["plus_mod4_violations"], 0)
+        self.assertEqual(fc["minus_mod4_violations"], 0)
+        self.assertEqual(fc["low_weight_mod3m_collisions"], 0)
+        self.assertTrue(fc["collision_witness_ok"])
+        self.assertEqual(fc["wall1_fiber_violations"], 0)
+        self.assertTrue(fc["fin27_superadditive_ok"])
+        self.assertEqual(fc["half_fib_floor_violations"], 0)
+        self.assertEqual(fc["half_fib_jump_violations"], 0)
+        self.assertTrue(fc["half_fib_saturation_ok"])
+        self.assertTrue(fc["half_fib_jump_witness_ok"])
+        self.assertEqual(fc["bipartite_basin_violations"], 0)
+        self.assertEqual(fc["minus_escape_violations"], 0)
+
+        ue = probe_divergence_upward_exit_frequent_shell(max_B=8)
+        self.assertEqual(ue["plus_top_sixth_violations"], 0)
+        self.assertEqual(ue["minus_top_sixth_violations"], 0)
+        self.assertEqual(ue["card_cap_violations"], 0)
+        self.assertEqual(ue["mersenne_barrier_violations"], 0)
+        self.assertEqual(ue["linear_21B_upward_exits"], 0)
+        self.assertEqual(ue["b5_card_L2"], 6)
+        self.assertTrue(ue["falsifier_L1_mod4_fired"])
+        self.assertTrue(ue["falsifier_cyc17_B6_L1_fired"])
+        self.assertEqual(ue["minus_cycle_high_violations"], 0)
+        self.assertEqual(ue["five_divergent_shell_exits_B3_16"], 14)
+
+        hb = probe_horizon_extension_near_critical_bohr(B_dp_list=(20, 40, 60))
+        self.assertEqual(hb["shell_shift_violations"], 0)
+        self.assertTrue(hb["high_weight_entropy_drop_ok"])
+        self.assertEqual(hb["near_critical_continuation_violations"], 0)
+        self.assertEqual(hb["bohr_rigidity_violations"], 0)
+        self.assertTrue(hb["falsifier_rigidity_boundary_fired"])
+        self.assertTrue(hb["bohr_beats_eta1_monotone_ok"])
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                cli_path,
+                "dual-reciprocity",
+                "--full-max-L",
+                "8",
+                "--lengths",
+                "10,12",
+                "--split-bits",
+                "2,3",
+                "--json",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("zero_wrap_reciprocity", parsed)
+        self.assertIn("uncoupled_cushion_barrier", parsed)
+        self.assertIn("subshell_capacity_and_foil_five", parsed)
+        self.assertIn("transcendental_carry_and_mirror_shells", parsed)
+        self.assertIn("garner_terras_and_ghost_shells", parsed)
+        self.assertIn("korec_and_ghost_density", parsed)
+        self.assertIn("ballot_exit_and_even_defect", parsed)
+        self.assertIn("glide_peak_and_backward_preimages", parsed)
+        self.assertIn("fiber_collapse_and_half_fib_basin", parsed)
+        self.assertIn("upward_exit_frequent_shell", parsed)
+        self.assertIn("horizon_extension_near_critical_bohr", parsed)
+
+    def test_stepping_stones_probes_and_cli(self) -> None:
+        u1 = probe_unit1_polynomial_anf_degree(full_lengths=(6, 8, 10), shell_bits=(6, 8, 10))
+        self.assertTrue(u1["all_live_core_saturated"])
+
+        u2 = probe_unit2_supercritical_subhorizon_evacuation(bits_list=(2, 3, 4))
+        self.assertGreater(u2["supercritical_ghosts_tested"], 1000)
+        self.assertEqual(u2["evacuation_violations"], 0)
+        self.assertEqual(u2["trailing_identity_violations"], 0)
+        self.assertEqual(u2["witness_head_floor_violations"], 0)
+        self.assertEqual(len(u2["foil3_translated_shells"]), 3)
+
+        u3 = probe_unit3_offset_dominance_and_growing_foils(growing_bits_list=(5, 8, 12))
+        self.assertEqual(u3["shifted_identity_mismatches"], 0)
+        self.assertEqual(u3["foil1b_minus_k_violations"], 0)
+        self.assertEqual(u3["foil1b_plus_5k_violations"], 0)
+        self.assertEqual(u3["foil1a_3x_minus_1_low_cycles_in_cone"], [5, 17])
+
+        cli_path = os.path.join(TOOLS_DIR, "cbr.py")
+        proc = subprocess.run(
+            [sys.executable, cli_path, "stepping-stones", "--json"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        parsed = json.loads(proc.stdout)
+        self.assertIn("unit1_anf_polynomial", parsed)
+        self.assertIn("unit2_supercritical_evacuation", parsed)
+        self.assertIn("unit3_offset_dominance_and_foils", parsed)
 
 
 if __name__ == "__main__":

@@ -9,9 +9,9 @@ description: >-
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-08 -->
+<!-- last_verified_date: 2026-12-18 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: "1.6.0" -->
+<!-- apaf_version: "1.7.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Collatz Anti-Treadmill Structural Gate & 5-Foil Sieve (`collatz-anti-treadmill`)
@@ -51,6 +51,9 @@ Before proposing, planning, or formalising any theorem, script, or Lean 4 module
    - Reject any Tier-3A exclusion or formalisation assuming $\forall t,\; R_t \le C_0 S^d$ ($x_{\max} \le \mathrm{poly}(S)$) unless accompanied by an unconditional theorem closing Regime-II super-polynomial excursions ($x_{\max} \gg S^{14}$).
 13. **Equivalent-Frontier Witness Re-Packaging Treadmill (`Pattern #13`):**
    - Reject authoring new `Witness` wrapper structures (`SharpenedFrontierCycleWitness -> ...`) whose non-emptiness is merely `↔ Tier3A_NoNontrivialPositiveCycles`.
+14. **High-Height / $2$-Adic Sign-Blindness & Three-Filter Wall-1 Probe Freeze (`Pattern #14`, `DE-0187`–`DE-0198`):**
+   - Any new Wall 1 / Wall 2 ansatz must pass all three filters upfront: (i) **Filter 1 ($x \mapsto -x$ & High-Height $O(1/x_0)$ Blindness):** reject invariants symmetric under $2$-adic negation (unsigned Walsh/Gowers/Fourier $\ell^1$, NAF weight) or relying on $O(1/x_0)$ high-height perturbations (`DE-0192`, `DE-0198`); (ii) **Filter 2 (Dimension-Zero / Measure-Zero Blindness):** reject fractal-dimension or Haar-measure theorems claimed to eliminate `0`-dimensional integer exceptions (`DE-0197`); (iii) **Filter 3 (Fixed-Rank / Per-Word / Local-Relation Collapse):** reject fixed-arity `abc`/Vojta bounds (`DE-0190`), homogeneous LLL collapsing onto $3 w_{j+1} = 2^d w_j$ (`DE-0195`), and per-word inhomogeneous CVP restatements of $D \mid C(w)$ (`DE-0198`).
+   - **Low-Height Sign-Asymmetry Localisation & Probe Freeze:** Because `+1` vs. `-1` is invisible $2$-adically and vanishes as $O(1/x_0)$ at large Archimedean heights (while `#563` proves `3x - 1` shares `#560`'s universal `1/3` carry-active floor and saturates `1/3` at low height `x_0 = 5`), **freeze** further local, spectral, or fixed-word lattice Wall 1 probing unless a proposed mechanism clears Filters 1–3 and transports large-$x_0$ orbits down to bounded height where $2^S > 3^m$ vs. $3^m > 2^S$ acts.
 
 ---
 
@@ -122,4 +125,4 @@ To accumulate institutional memory across sessions and prevent retrying disguise
 3. **Active & Hard Tier-3A Lean-Freeze Enforcement (`v1.9.0` Terminal Boundary):**
    - **Hard Tier-3A Lean Freeze (`stern-brocot-delta2-cycles/lean4/` past `v1.9.0`, `259/259` declarations across `86` files):** Do **not** translate newly discovered dead ends into redundant Lean 4 barrier modules (`Pattern #9`) and do **not** launch further Tier-3A Lean campaigns caught by `Patterns #11–#13` or `DE-0043`. Record certified refutations in `AF-XXXX` and `DE-XXXX`, and spend proof effort in Lean 4 only if a genuinely post-Subspace-Theorem mechanism first separates `F1`, all `250` `F2` (`3x + c`) cycles, `F3` (`wEvader65`), and full-entropy `0.94996` Raney valley words in Rust + Python.
 
-<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-08 -->
+<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-18 -->

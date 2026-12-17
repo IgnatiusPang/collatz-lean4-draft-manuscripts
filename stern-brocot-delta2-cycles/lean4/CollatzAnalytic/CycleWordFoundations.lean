@@ -468,4 +468,29 @@ theorem parityVec_eq_imp_modEq : ∀ (k a b : ℕ), parityVec k a = parityVec k 
         have hd3 : 2 ^ (k + 1) ∣ 3 * (a - b) := by convert hd1 using 1; omega
         exact ((Nat.modEq_iff_dvd' hba).mpr (hcop.dvd_of_dvd_mul_left hd3)).symm
 
+/-- Modulo `3` residue of powers of `2`. -/
+theorem pow_two_mod_three_ite (k : ℕ) :
+    2 ^ k % 3 = if k % 2 = 0 then 1 else 2 := by
+  induction k with
+  | zero => decide
+  | succ k ih =>
+      rw [pow_succ, Nat.mul_mod, ih]
+      rcases Nat.mod_two_eq_zero_or_one k with hk | hk <;>
+        simp [hk, Nat.add_mod]
+
+/-- Every `t`-step shortcut iterate satisfies `iterShortcut t n ≤ 2 ^ t * n`. -/
+theorem iterShortcut_le_two_pow_mul (t n : ℕ) :
+    iterShortcut t n ≤ 2 ^ t * n := by
+  induction t with
+  | zero => simp [iterShortcut]
+  | succ t ih =>
+      rw [iterShortcut_succ_right, pow_succ]
+      have hstep_le : shortcutStep (iterShortcut t n) ≤ 2 * iterShortcut t n := by
+        unfold shortcutStep
+        split_ifs <;> omega
+      calc
+        shortcutStep (iterShortcut t n) ≤ 2 * iterShortcut t n := hstep_le
+        _ ≤ 2 * (2 ^ t * n) := Nat.mul_le_mul_left 2 ih
+        _ = 2 ^ t * 2 * n := by ring
+
 end CollatzAnalytic.CycleWordFoundations

@@ -1,6 +1,33 @@
 """Carry-Ballot-Reciprocity (CBR) unified Python toolset for Collatz analysis."""
 
+from .ballot_exit_and_even_defect_probes import (
+    probe_ballot_exit_pinch_and_shifted_even_defect,
+)
 from .carry import extract_t2_local_rule, scan_carry_filtration, scan_carry_phase_diagram
+from .dual_reciprocity_probes import (
+    probe_garner_terras_and_rational_ghost_shells,
+    probe_subshell_capacity_and_foil_five,
+    probe_transcendental_carry_floor_and_mirror_shells,
+    probe_uncoupled_prefix_suffix_cushion_barrier,
+    probe_zero_wrap_two_prime_reciprocity,
+    run_dual_reciprocity_probes,
+)
+from .fourier_l1_probes import probe_ballot_fourier_l1, run_fourier_l1_probes
+from .fiber_collapse_and_half_fib_probes import (
+    probe_three_adic_fiber_collapse_and_half_fib_basin,
+)
+from .upward_exit_frequent_shell_probes import (
+    probe_divergence_upward_exit_frequent_shell,
+)
+from .horizon_extension_bohr_probes import (
+    probe_horizon_extension_near_critical_bohr,
+)
+from .korec_and_ghost_density_probes import (
+    probe_korec_phase_transition_and_ghost_topological_density,
+)
+from .peak_excursion_and_preimage_probes import (
+    probe_glide_peak_excursion_and_backward_preimages,
+)
 from .literature_probes import (
     fast_prime_factors,
     probe_carry_transfer_and_odd_r,
@@ -39,6 +66,12 @@ from .sign_asymmetric_probes import (
     probe_b2_2adic_positivity_and_crt_on_mplus,
     run_sign_asymmetric_probes,
 )
+from .stepping_stones_probes import (
+    probe_unit1_polynomial_anf_degree,
+    probe_unit2_supercritical_subhorizon_evacuation,
+    probe_unit3_offset_dominance_and_growing_foils,
+    run_all_stepping_stone_probes,
+)
 from .superlog_and_lattice_probes import (
     lll_reduce,
     probe_multiblock_checkpoint_decay,
@@ -47,6 +80,11 @@ from .superlog_and_lattice_probes import (
     run_superlog_and_lattice_probes,
 )
 from .walsh import compare_foil_walsh_and_carries, fwht, signed_walsh_spectrum
+from .wall1_disjointness_probes import (
+    probe_backward_ifs_branching,
+    probe_linear_horizon_disjointness,
+    run_all_wall1_disjointness_probes,
+)
 
 
 def run_unified_report(bits: int = 10, max_r: int = 6, S: int = 20, m: int = 12) -> dict:
@@ -91,15 +129,36 @@ __all__ = [
     "probe_a2_archimedean_overshoot_coupling",
     "probe_b1_cyclic_minimum_polytope",
     "probe_b2_2adic_positivity_and_crt_on_mplus",
+    "probe_backward_ifs_branching",
+    "probe_ballot_exit_pinch_and_shifted_even_defect",
+    "probe_ballot_fourier_l1",
     "probe_carry_transfer_and_odd_r",
+    "probe_divergence_upward_exit_frequent_shell",
+    "probe_garner_terras_and_rational_ghost_shells",
+    "probe_glide_peak_excursion_and_backward_preimages",
     "probe_gowers_uniformity",
+    "probe_horizon_extension_near_critical_bohr",
+    "probe_korec_phase_transition_and_ghost_topological_density",
+    "probe_linear_horizon_disjointness",
     "probe_multiblock_checkpoint_decay",
     "probe_seam2b_block_arity",
+    "probe_subshell_capacity_and_foil_five",
     "probe_superlog_horizon_extinction",
+    "probe_three_adic_fiber_collapse_and_half_fib_basin",
     "probe_toric_height_and_radical",
+    "probe_transcendental_carry_floor_and_mirror_shells",
+    "probe_uncoupled_prefix_suffix_cushion_barrier",
+    "probe_unit1_polynomial_anf_degree",
+    "probe_unit2_supercritical_subhorizon_evacuation",
+    "probe_unit3_offset_dominance_and_growing_foils",
     "probe_wall2_global_lattice",
+    "probe_zero_wrap_two_prime_reciprocity",
     "room0_depth",
     "run_all_literature_probes",
+    "run_all_stepping_stone_probes",
+    "run_all_wall1_disjointness_probes",
+    "run_dual_reciprocity_probes",
+    "run_fourier_l1_probes",
     "run_sign_asymmetric_probes",
     "run_superlog_and_lattice_probes",
     "run_unified_report",

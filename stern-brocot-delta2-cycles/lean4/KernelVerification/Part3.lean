@@ -50,6 +50,24 @@ import CollatzAnalytic.CarryRippleFiltrationCore
 import CollatzAnalytic.CarryRippleFiltrationPhaseCore
 import CollatzAnalytic.CarryFuelDissipationCore
 import CollatzAnalytic.CarryActiveDensityBallotBridge
+import CollatzAnalytic.LinearHorizonBallotDisjointnessCore
+import CollatzAnalytic.PuncturedShellLagariasUnificationCore
+import CollatzAnalytic.LinearHorizonSubShellExtinctionCore
+import CollatzAnalytic.TranscendentalCarryActiveFloorCore
+import CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore
+import CollatzAnalytic.GarnerTerrasStoppingTimeCore
+import CollatzAnalytic.RationalGhostShellAccumulationCore
+import CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore
+import CollatzAnalytic.RationalGhostTopologicalDensityCore
+import CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore
+import CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore
+import CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore
+import CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore
+import CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore
+import CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore
+import CollatzAnalytic.DivergenceUpwardExitFrequentShellCore
+import CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore
+import CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore
 import UnconditionalFlagships
 import MainTheorem
 
@@ -523,5 +541,85 @@ kernel axiom footprint of declarations `392-462`:
 #print axioms CollatzAnalytic.CarryActiveDensityBallotBridge.forward_min_linear_third_carryActive_density
 #check @CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction
 #print axioms CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction
+
+-- 562. Linear-Horizon Ballot-Cone Modular Disjointness Reduction (#562)
+#check @CollatzAnalytic.LinearHorizonBallotDisjointnessCore.unconditional_linear_horizon_ballot_disjointness_reduction
+#print axioms CollatzAnalytic.LinearHorizonBallotDisjointnessCore.unconditional_linear_horizon_ballot_disjointness_reduction
+
+-- 563. Foil 3x - 1 Linear 1/3 Carry-Active Density Floor & x₀ = 5 Exact 1/3 Cycle Sharpness (#563)
+#check @CollatzAnalytic.CarryActiveDensityBallotBridge.foil_minus_linear_third_carryActive_density_and_five_cycle_sharpness
+#print axioms CollatzAnalytic.CarryActiveDensityBallotBridge.foil_minus_linear_third_carryActive_density_and_five_cycle_sharpness
+
+-- 564. Zero-Wrap Two-Prime Reciprocity, Strict-Ballot Linear Carry Sandwich, & Dual 3-Adic Short-Interval Reduction (#564)
+#check @CollatzAnalytic.LinearHorizonBallotDisjointnessCore.zero_wrap_two_prime_reciprocity_and_strict_ballot_carry_sandwich
+#print axioms CollatzAnalytic.LinearHorizonBallotDisjointnessCore.zero_wrap_two_prime_reciprocity_and_strict_ballot_carry_sandwich
+
+-- 565. Infinite-Horizon 3x - 1 Ballot Cone & Punctured-Shell [1, 32) Unification (#565)
+#check @CollatzAnalytic.PuncturedShellLagariasUnificationCore.foil_minus_infinite_ballot_cone_and_lagarias_punctured_shell_unification
+#print axioms CollatzAnalytic.PuncturedShellLagariasUnificationCore.foil_minus_infinite_ballot_cone_and_lagarias_punctured_shell_unification
+
+-- 566. Critical 21 * B Sub-Shell Capacity Extinction, Power-Saving Wall-1 Closure, & 5x + 1 Foil Separation (#566)
+#check @CollatzAnalytic.LinearHorizonSubShellExtinctionCore.linear_horizon_twentyone_subshell_extinction_and_power_saving
+#print axioms CollatzAnalytic.LinearHorizonSubShellExtinctionCore.linear_horizon_twentyone_subshell_extinction_and_power_saving
+
+-- 567. Sign-Asymmetric Transcendental Carry-Active Floor & 3x - 1 Foil Cycle Separation (#567)
+#check @CollatzAnalytic.TranscendentalCarryActiveFloorCore.sign_asymmetric_transcendental_carryActive_floor_and_foil_cycle_separation
+#print axioms CollatzAnalytic.TranscendentalCarryActiveFloorCore.sign_asymmetric_transcendental_carryActive_floor_and_foil_cycle_separation
+
+-- 568. Mirror-Shell 2-Adic Reciprocity, 3-Adic Band Localisation, & Top-Shell Obstruction (#568)
+#check @CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.mirror_shell_reciprocity_three_adic_band_and_top_shell_obstruction
+#print axioms CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.mirror_shell_reciprocity_three_adic_band_and_top_shell_obstruction
+
+-- 569. Garner-Terras-Lagarias Power-Saving Stopping Time & Sign Duality (#569)
+#check @CollatzAnalytic.GarnerTerrasStoppingTimeCore.garner_terras_stopping_time_power_saving_and_sign_duality
+#print axioms CollatzAnalytic.GarnerTerrasStoppingTimeCore.garner_terras_stopping_time_power_saving_and_sign_duality
+
+-- 570. 2-Adic Rational Ghost Interior Shell Accumulation & Target Evacuation (#570)
+#check @CollatzAnalytic.RationalGhostShellAccumulationCore.rational_ghost_interior_shell_accumulation_and_target_evacuation
+#print axioms CollatzAnalytic.RationalGhostShellAccumulationCore.rational_ghost_interior_shell_accumulation_and_target_evacuation
+
+-- 571. Korec Horizon Power-Saving Exponent Drop & Phase Transition (#571)
+#check @CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korec_power_saving_exponent_drop_and_phase_transition
+#print axioms CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korec_power_saving_exponent_drop_and_phase_transition
+
+-- 572. [0, 1] Topological Density & Linear-Weight Evacuation of 2-Adic Rational Ghost Shells (#572)
+#check @CollatzAnalytic.RationalGhostTopologicalDensityCore.rational_ghost_topological_density_and_linear_weight_evacuation
+#print axioms CollatzAnalytic.RationalGhostTopologicalDensityCore.rational_ghost_topological_density_and_linear_weight_evacuation
+
+-- 573. Diophantine Ballot-Exit Pinch & Polylogarithmic Total Stopping Time (#573)
+#check @CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.diophantine_ballot_exit_pinch_and_polylog_total_stopping
+#print axioms CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.diophantine_ballot_exit_pinch_and_polylog_total_stopping
+
+-- 574. Shifted +1 Even-Defect 2-Adic Valuation Lock & Sub-Critical Shell Gap (#574)
+#check @CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.shifted_even_defect_valuation_lock_and_subcritical_shell_gap
+#print axioms CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.shifted_even_defect_valuation_lock_and_subcritical_shell_gap
+
+-- 575. Glide Peak-Excursion Pinch & Global Polynomial Orbit Cap (#575)
+#check @CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glide_peak_excursion_pinch_and_polynomial_orbit_cap
+#print axioms CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glide_peak_excursion_pinch_and_polynomial_orbit_cap
+
+-- 576. Backward-Preimage Half-Bit Cap & Three-Adic Phase Lock (#576)
+#check @CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.backward_preimage_half_bit_cap_and_three_adic_phase_lock
+#print axioms CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.backward_preimage_half_bit_cap_and_three_adic_phase_lock
+
+-- 577. Strict-Ballot 3-Adic Fiber Collapse & Equal-Weight Collision Pinch (#577)
+#check @CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.strict_ballot_three_adic_fiber_collapse_and_collision_pinch
+#print axioms CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.strict_ballot_three_adic_fiber_collapse_and_collision_pinch
+
+-- 578. Backward-Preimage Half-Fibonacci Floor, Bipartite 1-Basin Duality, & Wall-1 Absorption (#578)
+#check @CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.backward_preimage_half_fibonacci_floor_and_bipartite_basin
+#print axioms CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.backward_preimage_half_fibonacci_floor_and_bipartite_basin
+
+-- 579. Frequent-Shell Top-Sixth Upward-Exit Divergence Split (#579)
+#check @CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.divergence_upward_exit_top_sixth_and_frequent_shell_reduction
+#print axioms CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.divergence_upward_exit_top_sixth_and_frequent_shell_reduction
+
+-- 580. Sub-Horizon Supercritical Ghost Evacuation & Offset-Scale Dominance (#580)
+#check @CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.supercritical_subhorizon_ghost_evacuation_and_offset_dominance
+#print axioms CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.supercritical_subhorizon_ghost_evacuation_and_offset_dominance
+
+-- 581. Translated-Shell Shift Identity, Near-Critical Band Pruning, & Negative-Power Bohr Phase Rigidity (#581)
+#check @CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity
+#print axioms CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-18 -/

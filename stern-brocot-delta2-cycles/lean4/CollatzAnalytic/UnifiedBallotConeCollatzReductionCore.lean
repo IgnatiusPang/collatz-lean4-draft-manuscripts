@@ -33,7 +33,7 @@ def ObeysStrictForwardBallotCone (C₉ : ℝ) (x₀ : ℕ) : Prop :=
   ∀ L : ℕ, 1 ≤ L → C₉ * (L : ℝ) ^ (10 : ℕ) < 3 * (x₀ : ℝ) →
     2 ^ L < 3 ^ onesTotal L (fun k => (iterShortcut k x₀ % 2 == 1))
 
-private lemma onesTotal_parity_le (x₀ L : ℕ) :
+lemma onesTotal_parity_le (x₀ L : ℕ) :
     onesTotal L (fun k => (iterShortcut k x₀ % 2 == 1)) ≤ L := by
   induction L with
   | zero => simp [onesTotal]
@@ -41,7 +41,7 @@ private lemma onesTotal_parity_le (x₀ L : ℕ) :
       rw [onesTotal_succ]
       split_ifs <;> omega
 
-private lemma onesTotal_parity_eq_card_filter (x₀ L : ℕ) :
+lemma onesTotal_parity_eq_card_filter (x₀ L : ℕ) :
     onesTotal L (fun k => (iterShortcut k x₀ % 2 == 1)) =
       ((Finset.range L).filter (fun k => (iterShortcut k x₀ % 2 == 1) = true)).card := by
   induction L with
@@ -62,10 +62,10 @@ theorem forward_min_is_odd {x₀ : ℕ} (hx : 2 ≤ x₀)
     simp [iterShortcut, shortcutStep, hev]
   omega
 
-/-- Logarithmic defect cap along `L` forward steps from any forward minimum `x₀ ≥ 3`:
-`L * log 2 - m * log 3 ≤ L / (3 * x₀)`. -/
-theorem forward_min_log_cap {x₀ : ℕ} (hx : 3 ≤ x₀)
-    (hmin : ∀ t : ℕ, x₀ ≤ iterShortcut t x₀) (L : ℕ) :
+/-- Finite-prefix logarithmic defect cap along `L` non-dropping steps (`t ≤ L → x₀ ≤ iterShortcut t x₀`)
+from any `x₀ ≥ 3`: `L * log 2 - m * log 3 ≤ L / (3 * x₀)`. -/
+theorem finite_prefix_min_log_cap {x₀ L : ℕ} (hx : 3 ≤ x₀)
+    (hmin : ∀ t : ℕ, t ≤ L → x₀ ≤ iterShortcut t x₀) :
     (L : ℝ) * Real.log 2 -
         (onesTotal L (fun k => (iterShortcut k x₀ % 2 == 1)) : ℝ) * Real.log 3 ≤
       (L : ℝ) / (3 * (x₀ : ℝ)) := by
@@ -80,16 +80,17 @@ theorem forward_min_log_cap {x₀ : ℕ} (hx : 3 ≤ x₀)
     rw [Finset.sum_range_sub (fun t => Real.log (iterShortcut t x₀ : ℝ))]
     rfl
   have htel_nn : 0 ≤ Real.log (iterShortcut L x₀ : ℝ) - Real.log (x₀ : ℝ) := by
-    have hle : (x₀ : ℝ) ≤ (iterShortcut L x₀ : ℝ) := by exact_mod_cast hmin L
+    have hle : (x₀ : ℝ) ≤ (iterShortcut L x₀ : ℝ) := by exact_mod_cast hmin L le_rfl
     linarith [Real.log_le_log hx_pos hle]
   have hterm : ∑ t ∈ Finset.range L,
       (Real.log (iterShortcut (t + 1) x₀ : ℝ) - Real.log (iterShortcut t x₀ : ℝ)) ≤
       ∑ t ∈ Finset.range L,
         ((if iterShortcut t x₀ % 2 = 1 then Real.log 3 else 0) +
           (1 / 3 : ℝ) / (iterShortcut t x₀ : ℝ) - Real.log 2) := by
-    refine Finset.sum_le_sum fun t _ => ?_
+    refine Finset.sum_le_sum fun t ht => ?_
     rw [iterShortcut_succ_right]
-    have hx1 : 1 ≤ iterShortcut t x₀ := le_trans (by omega) (hmin t)
+    have ht_le : t ≤ L := le_of_lt (Finset.mem_range.mp ht)
+    have hx1 : 1 ≤ iterShortcut t x₀ := le_trans (by omega) (hmin t ht_le)
     have hst := shortcutStep_log_step_bound hx1
     have h13 : (1 / 3 : ℝ) / (iterShortcut t x₀ : ℝ) =
         1 / (3 * (iterShortcut t x₀ : ℝ)) := by ring
@@ -106,9 +107,10 @@ theorem forward_min_log_cap {x₀ : ℕ} (hx : 3 ≤ x₀)
   have h13_sum : ∑ t ∈ Finset.range L, (1 / 3 : ℝ) / (iterShortcut t x₀ : ℝ) ≤
       (L : ℝ) / (3 * (x₀ : ℝ)) := by
     calc ∑ t ∈ Finset.range L, (1 / 3 : ℝ) / (iterShortcut t x₀ : ℝ)
-        ≤ ∑ _t ∈ Finset.range L, (1 : ℝ) / (3 * (x₀ : ℝ)) := Finset.sum_le_sum fun t _ => by
+        ≤ ∑ _t ∈ Finset.range L, (1 : ℝ) / (3 * (x₀ : ℝ)) := Finset.sum_le_sum fun t ht => by
+          have ht_le : t ≤ L := le_of_lt (Finset.mem_range.mp ht)
           have hge : 3 * (x₀ : ℝ) ≤ 3 * (iterShortcut t x₀ : ℝ) := by
-            gcongr; exact_mod_cast hmin t
+            gcongr; exact_mod_cast hmin t ht_le
           rw [show (1 / 3 : ℝ) / (iterShortcut t x₀ : ℝ) =
               1 / (3 * (iterShortcut t x₀ : ℝ)) by ring]
           exact one_div_le_one_div_of_le (by positivity) hge
@@ -123,6 +125,15 @@ theorem forward_min_log_cap {x₀ : ℕ} (hx : 3 ≤ x₀)
       Finset.card_range, nsmul_eq_mul, hm_eq]
     ring
   linarith
+
+/-- Logarithmic defect cap along `L` forward steps from any forward minimum `x₀ ≥ 3`:
+`L * log 2 - m * log 3 ≤ L / (3 * x₀)`. -/
+theorem forward_min_log_cap {x₀ : ℕ} (hx : 3 ≤ x₀)
+    (hmin : ∀ t : ℕ, x₀ ≤ iterShortcut t x₀) (L : ℕ) :
+    (L : ℝ) * Real.log 2 -
+        (onesTotal L (fun k => (iterShortcut k x₀ % 2 == 1)) : ℝ) * Real.log 3 ≤
+      (L : ℝ) / (3 * (x₀ : ℝ)) :=
+  finite_prefix_min_log_cap hx (fun t _ => hmin t)
 
 /-- Unconditional Wu `κ = 9` forward ballot-cone theorem (`0` premises): every forward minimum
 `x₀ ≥ 3` obeys the strict forward ballot cone up to `C₉ * L^10 < 3 * x₀`. -/

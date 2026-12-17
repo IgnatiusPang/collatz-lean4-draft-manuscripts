@@ -73,5 +73,20 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `schinzel1975` | A. Schinzel, "On power residues and exponential congruences", *Acta Arithmetica* **27**(1) (1975), 397–420 | https://doi.org/10.4064/aa-27-1-397-420 |
 | `bilu-hanrot-voutier2001` | Y. Bilu, G. Hanrot, and P. M. Voutier, "Existence of primitive divisors of Lucas and Lehmer numbers", *Journal für die reine und angewandte Mathematik* **539** (2001), 75–122 | https://doi.org/10.1515/crll.2001.080 |
 | `stewart2013` | C. L. Stewart, "On divisors of Lucas and Lehmer numbers", *Acta Mathematica* **211**(2) (2013), 291–314 | https://doi.org/10.1007/s11511-013-0105-y |
+| `alon1999` | N. Alon, "Combinatorial Nullstellensatz", *Combinatorics, Probability and Computing* **8**(1–2) (1999), 7–29 | https://doi.org/10.1017/S0963548398003411 |
+| `ball-serra2009` | S. Ball and O. Serra, "Punctured Combinatorial Nullstellensätze", *Combinatorica* **29**(5) (2009), 511–522 | https://doi.org/10.1007/s00493-009-2509-z |
+| `croot-lev-pach2017` | E. Croot, V. F. Lev, and P. P. Pach, "Progression-free sets in $\mathbb{Z}_4^n$ are exponentially small", *Annals of Mathematics* **185**(1) (2017), 331–337 | https://doi.org/10.4007/annals.2017.185.1.7 |
+| `dvir-kopparty-saraf-sudan2013` | Z. Dvir, S. Kopparty, S. Saraf, and M. Sudan, "Extensions to the Method of Multiplicities, with Applications to Kakeya Sets and Mergers", *SIAM Journal on Computing* **42**(6) (2013), 2305–2328 | https://doi.org/10.1137/100783704 |
+| `heath-brown2002` | D. R. Heath-Brown (with an appendix by J.-L. Colliot-Thélène), "The density of rational points on curves and surfaces", *Annals of Mathematics* **155**(2) (2002), 553–598 | https://doi.org/10.2307/3062125 |
+| `akiyama-frougny-sakarovitch2008` | S. Akiyama, C. Frougny, and J. Sakarovitch, "Powers of rationals modulo 1 and rational base number systems", *Israel Journal of Mathematics* **168** (2008), 53–91 | https://doi.org/10.1007/s11856-008-1056-4 |
+| `zudilin2007` | W. Zudilin, "A new lower bound for $\|(3/2)^k\|$", *Journal de Théorie des Nombres de Bordeaux* **19**(1) (2007), 311–323 | https://doi.org/10.5802/jtnb.588 |
+| `dubickas2006` | A. Dubickas, "On the distance from a rational power to the nearest integer", *Journal of Number Theory* **117**(1) (2006), 222–239 | https://doi.org/10.1016/j.jnt.2005.07.004 |
+| `bugeaud2004` | Y. Bugeaud, "Linear mod one transformations and the distribution of fractional parts $\{\xi(p/q)^n\}$", *Acta Arithmetica* **114**(4) (2004), 301–311 | https://doi.org/10.4064/aa114-4-1 |
+| `beukers1981` | F. Beukers, "Fractional parts of powers of rationals", *Mathematical Proceedings of the Cambridge Philosophical Society* **90**(1) (1981), 13–20 | https://doi.org/10.1017/S0305004100058485 |
+| `belaga-mignotte1998` | E. G. Belaga and M. Mignotte, "Embedding the $3x + 1$ Conjecture in a $3x + d$ Context", *Experimental Mathematics* **7**(2) (1998), 145–151 | https://doi.org/10.1080/10586458.1998.10504364 |
+| `belaga-mignotte2006` | E. G. Belaga and M. Mignotte, "Walking Cautiously Into the Collatz Wilderness: Algorithmically, Number Theoretically, Randomly", *DMTCS Proceedings* **AG** (2006), 249–260 | https://doi.org/10.46298/dmtcs.3512 |
+| `simons2008` | J. L. Simons, "On the (non-)existence of $m$-cycles for generalized Syracuse sequences", *Acta Arithmetica* **131**(3) (2008), 217–254 | https://doi.org/10.4064/aa131-3-2 |
+| `applegate-lagarias2003` | D. Applegate and J. C. Lagarias, "Lower bounds for the total stopping time of $3x + 1$ iterates", *Mathematics of Computation* **72**(242) (2003), 1035–1049 | https://doi.org/10.1090/S0025-5718-02-01425-4 |
+| `terras1976` | R. Terras, "A stopping time problem on the positive integers", *Acta Arithmetica* **30**(3) (1976), 241–252 | https://doi.org/10.4064/aa-30-3-241-252 |
 
-<!-- APAF Bioinformatics | references.md | Approved | 2026-12-17 -->
+<!-- APAF Bioinformatics | references.md | Approved | 2026-12-18 -->

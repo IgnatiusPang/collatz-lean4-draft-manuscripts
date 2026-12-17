@@ -9,6 +9,8 @@ from typing import Dict, List, Sequence
 from . import run_unified_report
 from .carry import scan_carry_filtration, scan_carry_phase_diagram
 from .core import VALID_MAPS, analyse_orbit
+from .dual_reciprocity_probes import run_dual_reciprocity_probes
+from .fourier_l1_probes import run_fourier_l1_probes
 from .literature_probes import run_all_literature_probes
 from .reciprocity import (
     analyse_seam2b_carry_coupling,
@@ -16,8 +18,10 @@ from .reciprocity import (
     analyse_witt_quotients,
 )
 from .sign_asymmetric_probes import run_sign_asymmetric_probes
+from .stepping_stones_probes import run_all_stepping_stone_probes
 from .superlog_and_lattice_probes import run_superlog_and_lattice_probes
 from .walsh import compare_foil_walsh_and_carries, signed_walsh_spectrum
+from .wall1_disjointness_probes import run_all_wall1_disjointness_probes
 
 
 def _format_table(headers: Sequence[str], rows: Sequence[Sequence[object]]) -> str:
@@ -470,6 +474,249 @@ def _print_superlog_lattice(res: Dict[str, object]) -> None:
     print(_format_table(["map", "(S,m)", "D", "words", "mean_v1/GH", "ternary_hits", "all_ones_hit"], w2_rows))
 
 
+def _print_fourier_l1(res: Dict[str, object]) -> None:
+    bf = res["ballot_fourier_l1"]
+    print(f"=== Chow-Varju-Yu Fourier l1 Probe (H2(log_3 2) ref = {bf['entropy_ref_H2_log3_2']}) ===")
+    spec_rows = []
+    box_rows = []
+    for r in bf["rows"]:
+        pk = r["peak_slice"]
+        spec_rows.append(
+            [
+                r["L"],
+                r["card"],
+                r["entropy_exp"],
+                r["wiener_l1"],
+                r["gamma1"],
+                r["wiener_l1_over_sqrt_card"],
+                f"{r['max_abs_diff_3x_plus_minus']:.2e}",
+                r["peak_m"],
+                pk["gamma1"],
+            ]
+        )
+        for bx in r["boxes"]:
+            box_rows.append(
+                [
+                    r["L"],
+                    bx["B"],
+                    bx["hits_plus"],
+                    bx["hits_minus"],
+                    bx["main_term"],
+                    bx["unsigned_l1_err_box"],
+                    bx["fejer_main"],
+                    bx["unsigned_l1_err_fejer"],
+                    bx["fejer_err_log2_over_L"],
+                    bx["low_freq_l1_share"],
+                ]
+            )
+    print(
+        _format_table(
+            ["L", "|A_L|", "H_exp", "W_l1", "gamma1", "W_l1/sqrt|A|", "max|f+-f-|", "m*", "pk_g1"],
+            spec_rows,
+        )
+    )
+    print()
+    print("=== Dyadic Box & Fejer Coupling on Z / 2^L Z ===")
+    print(
+        _format_table(
+            ["L", "B", "hit+", "hit-", "main", "L1err_box", "fej_main", "L1err_fej", "log2_fej/L", "low_share"],
+            box_rows,
+        )
+    )
+
+
+def _print_dual_reciprocity(res: Dict[str, object]) -> None:
+    zr = res["zero_wrap_reciprocity"]
+    print("=== Zero-Wrap Two-Prime Reciprocity & Carry Sandwich (#564) ===")
+    fw_rows = [
+        [r["L"], r["total_seeds"], r["zero_wrap_violations"], r["max_TL_over_3m"]]
+        for r in zr["full_word_zero_wrap"]
+    ]
+    print(_format_table(["L", "2^L", "wrap_viol", "max(T^L/3^m)"], fw_rows))
+    print()
+
+    br_rows = [
+        [
+            r["L"],
+            r["ballot_words"],
+            r["reciprocity_violations"],
+            r["carry_sandwich_violations"],
+            r["max_3C_over_m3m"],
+            r["min_pos_z"],
+            r["neg_cycle_hits"],
+            r["min_neg_noncycle_mag"],
+            r["min_y3_over_3m"],
+        ]
+        for r in zr["ballot_reciprocity_and_sandwich"]
+    ]
+    print(
+        _format_table(
+            ["L", "|C_L|", "rec_v", "sand_v", "max_3C/m3^m", "min_z+", "neg_cyc", "min_z-_non", "min_y/3^m"],
+            br_rows,
+        )
+    )
+    print()
+
+    col_rows = [
+        [c["L"], c["B"], c["L1"], c["L2"], c["direct_hits"], c["collision_hits"], c["mismatches"]]
+        for c in zr["prefix_suffix_collisions"]
+    ]
+    if col_rows:
+        print("=== Exact Prefix-3-Adic == Suffix-2-Adic Collisions ===")
+        print(_format_table(["L", "B", "L1", "L2", "direct", "collision", "mismatch"], col_rows))
+        print()
+
+    uc = res["uncoupled_cushion_barrier"]
+    uc_rows = [
+        [
+            u["L"],
+            u["B"],
+            u["L1"],
+            u["L2"],
+            u["no_wrap_3L1_lt_2L2"],
+            u["prefix_word_count"],
+            u["unique_Y1_count"],
+            u["sup_suffix_words"],
+            u["sqrt_sup_suffix_parseval_floor"],
+            u["coupled_hits"],
+            u["uncoupled_hits"],
+        ]
+        for u in uc["rows"]
+    ]
+    print("=== Uncoupled Prefix-3-Adic / Suffix-2-Adic Cushion Barrier (DE-0199) ===")
+    print(
+        _format_table(
+            ["L", "B", "L1", "L2", "nowrap", "|W1|", "|Y1|", "|W2_sup|", "sqrt|W2|", "coupled", "uncoupled"],
+            uc_rows,
+        )
+    )
+    sc = res.get("subshell_capacity_and_foil_five", {})
+    if sc:
+        print()
+        print("=== Sub-Shell Capacity, k=1 Power Saving, & 5x+1 Foil (#566) ===")
+        sc_rows = [
+            [s["L"], s["B"], s["num_shells"], s["empty_shells"], s["actual_shell_k1_survivors"], s["foil_five_exceeds_two_shells"]]
+            for s in sc.get("shell_rows", [])
+        ]
+        print(_format_table(["L", "B", "shells", "empty", "k1_surv", "foil5>=2*shells"], sc_rows))
+    tc = res.get("transcendental_carry_and_mirror_shells", {})
+    if tc:
+        print()
+        print("=== Transcendental Carry Floor (#567) & Mirror-Shell Reciprocity (#568) ===")
+        tc_rows = [
+            [
+                r["L"],
+                r["strict_witnesses"],
+                r["mirror_reciprocity_violations"],
+                r["ev_le_act_violations"],
+                r["carry_floor_violations"],
+            ]
+            for r in tc.get("transcendental_floor_and_reciprocity", [])
+        ]
+        print(_format_table(["L", "witnesses", "rec_v", "ev_act_v", "floor_v"], tc_rows))
+        ms_rows = [
+            [
+                s["L"],
+                s["B"],
+                s["num_shells"],
+                s["mirror_shell_bijection_mismatches"],
+                s["top_plus_shell_count"],
+                s["bottom_minus_shell_count"],
+            ]
+            for s in tc.get("mirror_shell_bijections", [])
+        ]
+        print(_format_table(["L", "B", "shells", "bij_mism", "top+", "bot-"], ms_rows))
+    gt = res.get("garner_terras_and_ghost_shells", {})
+    if gt:
+        print()
+        print("=== Garner-Terras Stopping-Time (#569) & Rational Ghost Geometry (#570) ===")
+        print(
+            f"Max seed: {gt['max_seed_scanned']} | GT mismatches (+): {gt['garner_terras_mismatches_plus']} | "
+            f"chi<=sigma viol (+): {gt['chi_le_sigma_violations_plus']} | sigma<=chi viol (-): {gt['sigma_le_chi_violations_minus']} | "
+            f"[0,32) plus_L63: {gt['low_shell32_plus_witnesses_L63']} | [0,32) minus_L63: {gt['low_shell32_minus_witnesses_L63']}"
+        )
+        print(
+            f"Period-5 (16/49) violations: {gt['period5_witness_violations']} | "
+            f"S=8 (1^7 0) B=2 ratio: {gt['s8_interior_shell_ratio_B2']} | "
+            f"Fixed-ghost evacuation violations: {gt['fixed_ghost_evacuation_violations']}"
+        )
+    kd = res.get("korec_and_ghost_density", {})
+    if kd:
+        print()
+        print("=== Korec Phase Transition (#571) & Ghost [0,1] Topological Density (#572) ===")
+        print(
+            f"theta_c: {kd['theta_crit']} | bijection mism: {kd['bijection_mismatches']} | "
+            f"telescoping viol: {kd['telescoping_violations']} | lower viol: {kd['lower_bound_violations']} | "
+            f"midpoint viol: {kd['midpoint_violations']} | deciles covered: {kd['covered_deciles']}/10 | "
+            f"even-defect viol: {kd['even_defect_violations']} | linear-wt evac viol: {kd['linear_weight_evacuation_violations']}"
+        )
+    be = res.get("ballot_exit_and_even_defect", {})
+    if be:
+        print()
+        print("=== Diophantine Ballot-Exit Pinch (#573) & Shifted Even-Defect Lock (#574) ===")
+        print(
+            f"max anti-drop ratio: {be['max_anti_drop_exit_ratio']} | anti-drop viol: {be['anti_constant_drop_violations']} | "
+            f"plus sandwich viol: {be['plus_sandwich_violations']} | minus drop viol: {be['minus_drop_violations']} | "
+            f"shifted (+/-) viol: {be['shifted_plus_violations']}/{be['shifted_minus_violations']} | "
+            f"v2 lock viol: {be['valuation_lock_violations']} | strict-ballot ratio viol: {be['trajectory_ratio_violations']} | "
+            f"Mersenne/high-u viol: {be['mersenne_and_high_u_violations']}"
+        )
+    gp = res.get("glide_peak_and_backward_preimages", {})
+    if gp:
+        print()
+        print("=== Glide Peak Pinch (#575) & Backward-Preimage Half-Bit / 3-Adic Lock (#576) ===")
+        print(
+            f"alpha: {gp['alpha_exponent']} | env viol (+/-): {gp['plus_all_time_envelope_violations']}/{gp['minus_all_time_envelope_violations']} | "
+            f"poly cap viol: {gp['single_glide_poly_cap_violations']} | lower pinch viol: {gp['superlinear_pinch_violations']} | "
+            f"wordC v2 viol: {gp['wordc_v2_lock_violations']} | mod-3 phase viol (+/-): {gp['mod3_phase_plus_violations']}/{gp['mod3_phase_minus_violations']} | "
+            f"3^trailingOnes viol: {gp['three_pow_trailing_ones_violations']}"
+        )
+        print(
+            f"y=26 sat(0..3): {gp['y26_saturation_cards_0_to_3']} | card(4,80): {gp['card_L4_y80']} | "
+            f"mod3 desert viol: {gp['mod3_desert_violations']} | sub-Fib viol: {gp['sub_fib_violations']} | "
+            f"half-bit viol: {gp['half_bit_violations']} | mod-9 viol: {gp['mod9_weight_violations']}"
+        )
+    fc = res.get("fiber_collapse_and_half_fib_basin", {})
+    if fc:
+        print()
+        print("=== 3-Adic Fiber Collapse (#577) & Half-Fibonacci Bipartite Basin (#578) ===")
+        print(
+            f"mod-4 viol (+/-): {fc['plus_mod4_violations']}/{fc['minus_mod4_violations']} | "
+            f"low-wt mod3^m coll (L<= {fc['max_L_inj_checked']}): {fc['low_weight_mod3m_collisions']} | "
+            f"collision >2^42 ok: {fc['collision_witness_ok']} | wall1 fiber viol: {fc['wall1_fiber_violations']}"
+        )
+        print(
+            f"Fin27 superadd ok: {fc['fin27_superadditive_ok']} | half-Fib floor/jump viol: {fc['half_fib_floor_violations']}/{fc['half_fib_jump_violations']} | "
+            f"sat ok: {fc['half_fib_saturation_ok']} | jump ok: {fc['half_fib_jump_witness_ok']} | "
+            f"bipartite/minus-esc viol: {fc['bipartite_basin_violations']}/{fc['minus_escape_violations']}"
+        )
+    ue = res.get("upward_exit_frequent_shell", {})
+    if ue:
+        print()
+        print("=== Frequent-Shell Upward-Exit Divergence Split (#579) ===")
+        print(
+            f"top-1/6 viol (+/-): {ue['plus_top_sixth_violations']}/{ue['minus_top_sixth_violations']} | "
+            f"card-cap viol: {ue['card_cap_violations']} (B=5 card={ue['b5_card_L2']}) | "
+            f"Mersenne viol: {ue['mersenne_barrier_violations']} | 21B exits: {ue['linear_21B_upward_exits']}"
+        )
+        print(
+            f"falsifiers fired (L=1 mod4 / cyc17 B=6): {ue['falsifier_L1_mod4_fired']}/{ue['falsifier_cyc17_B6_L1_fired']} | "
+            f"minus-cyc high viol: {ue['minus_cycle_high_violations']} | 5x+1 x0=7 shell exits: {ue['five_divergent_shell_exits_B3_16']}"
+        )
+    hb = res.get("horizon_extension_near_critical_bohr", {})
+    if hb:
+        print()
+        print("=== Track B Shell-Shift, Near-Critical Band, & Bohr Phase Rigidity (#581 / DE-0202) ===")
+        print(
+            f"shell-shift viol: {hb['shell_shift_violations']} | H(16/25)={hb['h_high_16_25']} < H(log3 2)={hb['h_crit_log3_2']} ({hb['high_weight_entropy_drop_ok']}) | "
+            f"near-crit cont viol: {hb['near_critical_continuation_violations']}"
+        )
+        print(
+            f"1/26 Bohr rigidity viol: {hb['bohr_rigidity_violations']} | boundary falsifier: {hb['falsifier_rigidity_boundary_fired']} | "
+            f"Bohr vs eta=1 monotone sep: {hb['bohr_beats_eta1_monotone_ok']}"
+        )
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create the argument parser for the CBR CLI."""
     parser = argparse.ArgumentParser(
@@ -560,6 +807,54 @@ def build_parser() -> argparse.ArgumentParser:
     p_sl.add_argument("--k-values", nargs="+", type=int, default=[2, 3, 4, 6], help="Checkpoint block counts k")
     p_sl.add_argument("--max-words", type=int, default=3000, help="Max strict ballot words for Wall 2 lattice sampling")
     p_sl.add_argument("--json", action="store_true", help="Emit JSON instead of formatted tables")
+
+    p_w1 = sub.add_parser("wall1-probes", help="Run linear-horizon Wall 1 disjointness & backward IFS probes")
+    p_w1.add_argument("--max-bits", type=int, default=16, help="Bit limit for L_max(B) scan (default 16)")
+    p_w1.add_argument("--seam-max-words", type=int, default=5000, help="Word cap for B1 cyclic-minimum polytope")
+    p_w1.add_argument("--json", action="store_true", help="Emit JSON")
+
+    p_fl1 = sub.add_parser(
+        "fourier-l1",
+        help="Measure DFT l1 norm of strict ballot-cone preimages and dyadic box / Fejer coupling",
+    )
+    p_fl1.add_argument(
+        "--lengths",
+        type=str,
+        default="8,10,12,14,16",
+        help="Comma-separated word lengths L (<= 18)",
+    )
+    p_fl1.add_argument(
+        "--box-bits",
+        type=str,
+        default="2,3,4",
+        help="Comma-separated dyadic box bit widths B",
+    )
+    p_fl1.add_argument("--json", action="store_true", help="Emit JSON")
+
+    p_dr = sub.add_parser(
+        "dual-reciprocity",
+        help="Verify Zero-Wrap Two-Prime Reciprocity (#564) and Uncoupled Cushion Barrier (DE-0199)",
+    )
+    p_dr.add_argument("--full-max-L", type=int, default=12, help="Max L for full 2^L zero-wrap check (<= 16)")
+    p_dr.add_argument(
+        "--lengths",
+        type=str,
+        default="10,12,14,16",
+        help="Comma-separated strict ballot word lengths L (<= 18)",
+    )
+    p_dr.add_argument(
+        "--split-bits",
+        type=str,
+        default="2,3,4",
+        help="Comma-separated dyadic shell indices B for prefix-suffix splits",
+    )
+    p_dr.add_argument("--json", action="store_true", help="Emit JSON")
+
+    p_ss = sub.add_parser(
+        "stepping-stones",
+        help="Run Phase-3 stepping-stone probes (Units 1-3 ANF degree, sub-horizon ghosts, offset dominance)",
+    )
+    p_ss.add_argument("--json", action="store_true", help="Emit JSON")
 
     return parser
 
@@ -658,4 +953,33 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(res, indent=2))
         else:
             _print_superlog_lattice(res)
+    elif args.command == "wall1-probes":
+        res = run_all_wall1_disjointness_probes(
+            max_bits=args.max_bits,
+            seam_max_words=args.seam_max_words,
+        )
+        print(json.dumps(res, indent=2))
+    elif args.command == "fourier-l1":
+        lengths = tuple(int(x.strip()) for x in args.lengths.split(",") if x.strip())
+        box_bits = tuple(int(x.strip()) for x in args.box_bits.split(",") if x.strip())
+        res = run_fourier_l1_probes(word_lengths=lengths, box_bits_list=box_bits)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_fourier_l1(res)
+    elif args.command == "dual-reciprocity":
+        lengths = tuple(int(x.strip()) for x in args.lengths.split(",") if x.strip())
+        split_bits = tuple(int(x.strip()) for x in args.split_bits.split(",") if x.strip())
+        res = run_dual_reciprocity_probes(
+            full_word_max_L=args.full_max_L,
+            ballot_word_lengths=lengths,
+            split_B_list=split_bits,
+        )
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            _print_dual_reciprocity(res)
+    elif args.command == "stepping-stones":
+        res = run_all_stepping_stone_probes()
+        print(json.dumps(res, indent=2))
     return 0

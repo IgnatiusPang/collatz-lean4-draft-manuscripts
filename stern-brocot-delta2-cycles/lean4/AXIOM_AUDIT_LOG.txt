@@ -20045,6 +20045,1269 @@ CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density
 'CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density_extinction_collatz_reduction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.LinearHorizonBallotDisjointnessCore.unconditional_linear_horizon_ballot_disjointness_reduction : ∃
+  B_lin,
+  ∀ (B₀ : ℕ),
+    CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint (fun B => 21 * B) (max B₀ B_lin) →
+      (∀ (n : ℕ),
+          1 ≤ n →
+            ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                Filter.atTop) ∧
+        (∀ (S x_min : ℕ),
+            1 ≤ S →
+              max 3 (2 ^ max B₀ B_lin) ≤ x_min →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                  (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+          ((∀ (x : ℕ), 2 ≤ x → x < 2 ^ max B₀ B_lin → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+            ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)
+'CollatzAnalytic.LinearHorizonBallotDisjointnessCore.unconditional_linear_horizon_ballot_disjointness_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CarryActiveDensityBallotBridge.foil_minus_linear_third_carryActive_density_and_five_cycle_sharpness : (∀
+    (x₀ : ℕ),
+    2 ≤ x₀ →
+      (∀ (t : ℕ), x₀ ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x₀) →
+        ∀ (L : ℕ),
+          L ≤
+            3 *
+                {t ∈ Finset.range L |
+                    CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                      (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x₀)}.card +
+              1) ∧
+  (∀ (t : ℕ), 5 ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 5) ∧
+    ∀ (k : ℕ),
+      CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut (3 * k) 5 = 5 ∧
+        {t ∈ Finset.range (3 * k) |
+              CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 5)}.card =
+          k
+'CollatzAnalytic.CarryActiveDensityBallotBridge.foil_minus_linear_third_carryActive_density_and_five_cycle_sharpness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LinearHorizonBallotDisjointnessCore.zero_wrap_two_prime_reciprocity_and_strict_ballot_carry_sandwich : (∀
+    (L x₀ : ℕ),
+    x₀ < 2 ^ L →
+      have w := fun k => CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1;
+      CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ < 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w ∧
+        2 ^ L * CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ =
+          3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w * x₀ + CollatzAnalytic.TwoSwapCutRotation.wordC L w) ∧
+  (∀ (L : ℕ) (w : ℕ → Bool),
+      3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w ≤
+          CollatzAnalytic.TwoSwapCutRotation.wordC L w + 2 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w ∧
+        (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w →
+          3 * CollatzAnalytic.TwoSwapCutRotation.wordC L w ≤
+            CollatzAnalytic.TwoSwapCutRotation.onesTotal L w * 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w)) ∧
+    ∃ B_lin,
+      ∀ (B₀ : ℕ),
+        CollatzAnalytic.LinearHorizonBallotDisjointnessCore.DualThreeAdicShortIntervalDisjoint (max 6 (max B₀ B_lin)) →
+          (∀ (n : ℕ),
+              1 ≤ n →
+                ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                    Filter.atTop) ∧
+            (∀ (S x_min : ℕ),
+                1 ≤ S →
+                  max 3 (2 ^ max 6 (max B₀ B_lin)) ≤ x_min →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                      (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+              ((∀ (x : ℕ),
+                  2 ≤ x →
+                    x < 2 ^ max 6 (max B₀ B_lin) → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)
+'CollatzAnalytic.LinearHorizonBallotDisjointnessCore.zero_wrap_two_prime_reciprocity_and_strict_ballot_carry_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PuncturedShellLagariasUnificationCore.foil_minus_infinite_ballot_cone_and_lagarias_punctured_shell_unification : (∀
+    (x₀ : ℕ),
+    2 ≤ x₀ →
+      (∀ (t : ℕ), x₀ ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x₀) →
+        ∀ (L : ℕ),
+          CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+            CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) ∧
+  ((∀ (x : ℕ),
+        1 ≤ x →
+          x < 32 →
+            (∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x = 1) ∧
+              ∃ t ≤ 10,
+                CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x = 1 ∨
+                  CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x = 5 ∨
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x = 17) ∧
+      ∀ (t : ℕ),
+        5 ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 5 ∧
+          17 ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 17) ∧
+    (CollatzAnalytic.PuncturedShellLagariasUnificationCore.LinearHorizonMinusBallotDisjoint (fun B => 21 * B) 5 →
+      (∀ (n : ℕ),
+          1 ≤ n →
+            ¬Filter.Tendsto (fun t => CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n) Filter.atTop
+                Filter.atTop) ∧
+        (∀ (S x_min : ℕ),
+            1 ≤ S →
+              32 ≤ x_min →
+                CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut S x_min = x_min →
+                  (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x_min) →
+                    False) ∧
+          ∀ (n : ℕ),
+            1 ≤ n →
+              ∃ t,
+                CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n = 1 ∨
+                  CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n = 5 ∨
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n = 17)
+'CollatzAnalytic.PuncturedShellLagariasUnificationCore.foil_minus_infinite_ballot_cone_and_lagarias_punctured_shell_unification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.LinearHorizonSubShellExtinctionCore.linear_horizon_twentyone_subshell_extinction_and_power_saving : ((∀
+      (L x₀ : ℕ),
+      CollatzAnalytic.LinearHorizonSubShellExtinctionCore.IsBallotCongruenceWitness L x₀ ↔
+        CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+          CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∧
+    ∀ (L_fn : ℕ → ℕ) (B₀ : ℕ),
+      CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint L_fn B₀ ↔
+        ∀ (B : ℕ),
+          B₀ ≤ B →
+            CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1)) (L_fn B) =
+              ∅) ∧
+  (∀ (B : ℕ),
+      1 ≤ B →
+        (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B).card +
+              (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.nonEmptyTranslatedShells B).card =
+            2 ^ (20 * B) ∧
+          ↑(CollatzAnalytic.LinearHorizonSubShellExtinctionCore.nonEmptyTranslatedShells B).card <
+              2 ^ (20 * B) * 2 ^ (-↑B / 20) ∧
+            (1 - 2 ^ (-↑B / 20)) * 2 ^ (20 * B) <
+                ↑(CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B).card ∧
+              (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B).Nonempty) ∧
+    ((∀ (B : ℕ),
+          1 ≤ B →
+            ↑(CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                    (21 * B)).card <
+              2 ^ (19 / 20 * ↑B)) ∧
+        (∀ (N : ℕ),
+            2 ≤ N →
+              ↑(CollatzAnalytic.LinearHorizonSubShellExtinctionCore.wall1LinearHorizonSurvivors N).card ≤
+                2 ^ (19 / 20) / (2 ^ (19 / 20) - 1) * ↑N ^ (19 / 20)) ∧
+          Filter.Tendsto
+            (fun N => ↑(CollatzAnalytic.LinearHorizonSubShellExtinctionCore.wall1LinearHorizonSurvivors N).card / ↑N)
+            Filter.atTop (nhds 0)) ∧
+      ∀ (c B : ℕ),
+        2 ≤ B →
+          2 * 2 ^ (c * B) ≤
+            (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.foilFiveHighOnesWords ((c + 1) * B)).card
+'CollatzAnalytic.LinearHorizonSubShellExtinctionCore.linear_horizon_twentyone_subshell_extinction_and_power_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TranscendentalCarryActiveFloorCore.sign_asymmetric_transcendental_carryActive_floor_and_foil_cycle_separation : (∀
+    (L x₀ : ℕ),
+    2 ≤ x₀ →
+      CollatzAnalytic.LinearHorizonSubShellExtinctionCore.IsBallotCongruenceWitness L x₀ →
+        {t ∈ Finset.range L | CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 = 0}.card ≤
+            {t ∈ Finset.range L |
+                CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                  (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card ∧
+          3 ^ L <
+            2 ^ (L + 1) *
+              3 ^
+                {t ∈ Finset.range L |
+                    CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                      (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card) ∧
+  (∀ (x₀ : ℕ),
+      2 ≤ x₀ →
+        (∀ (t : ℕ), x₀ ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) →
+          ∀ (L : ℕ),
+            3 ^ L <
+                2 ^ (L + 1) *
+                  3 ^
+                    {t ∈ Finset.range L |
+                        CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                          (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card ∧
+              (1 - Real.log 2 / Real.log 3) * ↑L - Real.log 2 / Real.log 3 <
+                ↑{t ∈ Finset.range L |
+                      CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                        (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card) ∧
+    (∀ (S x_min : ℕ),
+        1 ≤ S →
+          2 ≤ x_min →
+            CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+              (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) →
+                3 ^ S <
+                    2 ^ S *
+                      3 ^
+                        {t ∈ Finset.range S |
+                            CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                              (CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min)}.card ∧
+                  4 * S <
+                      11 *
+                        {t ∈ Finset.range S |
+                            CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                              (CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min)}.card ∧
+                    (1 - Real.log 2 / Real.log 3) * ↑S <
+                      ↑{t ∈ Finset.range S |
+                            CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                              (CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min)}.card) ∧
+      ((∀ (k : ℕ),
+            6 ≤ k →
+              2 ^ (3 * k + 1) *
+                  3 ^
+                    {t ∈ Finset.range (3 * k) |
+                        CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                          (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 5)}.card <
+                3 ^ (3 * k)) ∧
+          (∀ (k : ℕ),
+              {t ∈ Finset.range (11 * k) |
+                    CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                      (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 17)}.card =
+                4 * k) ∧
+            ∀ (k : ℕ),
+              11 ≤ k →
+                2 ^ (11 * k + 1) *
+                    3 ^
+                      {t ∈ Finset.range (11 * k) |
+                          CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                            (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 17)}.card <
+                  3 ^ (11 * k)) ∧
+        ∀ (X₀ : ℕ),
+          (∀ (x₀ : ℕ),
+              X₀ ≤ x₀ →
+                ∃ L,
+                  2 ^ (L + 1) *
+                      3 ^
+                        {t ∈ Finset.range L |
+                            CollatzAnalytic.CarryFuelDissipationCore.IsCarryActive
+                              (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)}.card ≤
+                    3 ^ L) →
+            (∀ (n : ℕ),
+                1 ≤ n →
+                  ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                      Filter.atTop) ∧
+              (∀ (S x_min : ℕ),
+                  1 ≤ S →
+                    max 2 X₀ ≤ x_min →
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                        (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+                ((∀ (x : ℕ), 2 ≤ x → x < X₀ → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                  ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)
+'CollatzAnalytic.TranscendentalCarryActiveFloorCore.sign_asymmetric_transcendental_carryActive_floor_and_foil_cycle_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.mirror_shell_reciprocity_three_adic_band_and_top_shell_obstruction : (∀
+    (L x₀ z₀ : ℕ),
+    1 ≤ x₀ →
+      1 ≤ z₀ →
+        x₀ + z₀ = 2 ^ L →
+          (∀ k < L,
+              (CollatzAnalytic.CycleWordFoundations.iterShortcut k z₀ % 2 == 1) =
+                (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1)) ∧
+            CollatzAnalytic.CycleWordFoundations.iterShortcut L z₀ +
+                CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut L x₀ =
+              3 ^
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                  CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) ∧
+  (∀ (B kplus kminus : ℕ),
+      1 ≤ B →
+        kplus + kminus + 1 = 2 ^ (20 * B) →
+          (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (kplus * 2 ^ B) ((kplus + 1) * 2 ^ B)
+                (21 * B)).card =
+            (CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.minusBallotWitnessFinset (kminus * 2 ^ B)
+                ((kminus + 1) * 2 ^ B) (21 * B)).card) ∧
+    (∀ (B k x₀ : ℕ),
+        6 ≤ B →
+          k < 2 ^ (20 * B) →
+            x₀ ∈
+                CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (k * 2 ^ B) ((k + 1) * 2 ^ B)
+                  (21 * B) →
+              have m :=
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal (21 * B) fun j =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1;
+              k * 3 ^ m < 2 ^ (20 * B) * CollatzAnalytic.CycleWordFoundations.iterShortcut (21 * B) x₀ ∧
+                2 ^ (20 * B) * CollatzAnalytic.CycleWordFoundations.iterShortcut (21 * B) x₀ < (k + 2) * 3 ^ m) ∧
+      ((∀ (B ktop : ℕ),
+            3 ≤ B →
+              ktop + 1 = 2 ^ (20 * B) →
+                ktop ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.nonEmptyTranslatedShells B ∧
+                  (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B).card + 1 ≤
+                    2 ^ (20 * B)) ∧
+          ∀ (B ktop : ℕ),
+            5 ≤ B →
+              ktop + 1 = 2 ^ (20 * B) →
+                2 ≤
+                  (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (ktop * 2 ^ B)
+                      ((ktop + 1) * 2 ^ B) (21 * B)).card) ∧
+        ((∀ (B kpen : ℕ),
+            5 ≤ B →
+              kpen + 2 = 2 ^ (20 * B) →
+                kpen ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B) →
+          (∀ (n : ℕ),
+              1 ≤ n →
+                ¬Filter.Tendsto (fun t => CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n)
+                    Filter.atTop Filter.atTop) ∧
+            (∀ (S x_min : ℕ),
+                1 ≤ S →
+                  32 ≤ x_min →
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut S x_min = x_min →
+                      (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x_min) →
+                        False) ∧
+              ∀ (n : ℕ),
+                1 ≤ n →
+                  ∃ t,
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n = 1 ∨
+                      CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n = 5 ∨
+                        CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t n = 17)
+'CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.mirror_shell_reciprocity_three_adic_band_and_top_shell_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.GarnerTerrasStoppingTimeCore.garner_terras_stopping_time_power_saving_and_sign_duality : (∀ (t₀ x₀ : ℕ),
+    1 ≤ x₀ →
+      CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ →
+        (∀ (k : ℕ), 1 ≤ k → k < t₀ → x₀ < CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀) ∧
+          ∀ (t₁ : ℕ), CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₁ x₀ → t₀ ≤ t₁) ∧
+  (∀ (t₀ x₀ : ℕ),
+      2 ≤ x₀ →
+        CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasMinusCoeffStoppingTimeAt t₀ x₀ →
+          CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t₀ x₀ < x₀ ∧
+            ∃ t₁ ≤ t₀, CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasMinusStoppingTimeAt t₁ x₀) ∧
+    (∃ C₉,
+        0 < C₉ ∧
+          ∀ {t₀ x₀ : ℕ},
+            3 ≤ x₀ →
+              CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ →
+                C₉ * ↑t₀ ^ 10 < 3 * ↑x₀ → CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₀ x₀) ∧
+      ((∀ (B : ℕ), 3 ≤ B → CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset 0 32 (21 * B) = ∅) ∧
+          ∀ (B : ℕ),
+            1 ≤ B →
+              3 ≤
+                (CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.minusBallotWitnessFinset 0 32
+                    (21 * B)).card) ∧
+        (∃ B_GT,
+            ∀ (B x₀ : ℕ),
+              B_GT ≤ B →
+                2 ^ B ≤ x₀ →
+                  x₀ < 2 ^ (B + 1) →
+                    x₀ ∉
+                        CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                          (21 * B) →
+                      ∃ t₀ ≤ 21 * B,
+                        CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₀ x₀ ∧
+                          CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀) ∧
+          ∃ C_GT,
+            0 < C_GT ∧
+              (∀ (N : ℕ),
+                  2 ≤ N →
+                    ↑(CollatzAnalytic.GarnerTerrasStoppingTimeCore.garnerTerrasLinearExceptions N).card ≤
+                      C_GT * ↑N ^ (19 / 20)) ∧
+                Filter.Tendsto
+                  (fun N => ↑(CollatzAnalytic.GarnerTerrasStoppingTimeCore.garnerTerrasLinearExceptions N).card / ↑N)
+                  Filter.atTop (nhds 0)
+'CollatzAnalytic.GarnerTerrasStoppingTimeCore.garner_terras_stopping_time_power_saving_and_sign_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.RationalGhostShellAccumulationCore.rational_ghost_interior_shell_accumulation_and_target_evacuation : (∀
+    {S L D z : ℕ} {w : ℕ → Bool},
+    1 ≤ S →
+      CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord S w →
+        2 ^ S + D = 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w →
+          z < 2 ^ L →
+            2 ^ L ∣ D * z + CollatzAnalytic.TwoSwapCutRotation.wordC S w →
+              z ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset 0 (2 ^ L) L) ∧
+  (∀ (B : ℕ),
+      1 ≤ B →
+        ∃ k_B ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.nonEmptyTranslatedShells B,
+          2 ^ (20 * B) < 4 * (k_B + 1) ∧ 3 * k_B < 2 ^ (20 * B)) ∧
+    (∀ (ε : ℝ) (B₀ : ℕ),
+        0 < ε →
+          ∃ B k_B,
+            B₀ ≤ B ∧
+              1 ≤ k_B ∧
+                k_B ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.nonEmptyTranslatedShells B ∧
+                  ↑k_B < ε * 2 ^ (20 * B)) ∧
+      ∀ (D C B z : ℕ),
+        1 ≤ D →
+          1 ≤ C →
+            D * 2 ^ (B + 1) + C < 2 ^ (21 * B) →
+              (2 ^ (21 * B) ∣ D * z + C → 2 ^ (B + 1) ≤ z) ∧ (¬D ∣ C → D * z ≡ C [MOD 2 ^ (21 * B)] → 2 ^ (B + 1) ≤ z)
+'CollatzAnalytic.RationalGhostShellAccumulationCore.rational_ghost_interior_shell_accumulation_and_target_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korec_power_saving_exponent_drop_and_phase_transition : (∀
+    (a₀ B : ℕ) (w : Fin B → Bool),
+    ∃! x₀,
+      x₀ ∈ Finset.Ico a₀ (a₀ + 2 ^ B) ∧
+        ∀ (i : Fin B), (CollatzAnalytic.CycleWordFoundations.iterShortcut (↑i) x₀ % 2 == 1) = w i) ∧
+  ((∀ (L M x₀ : ℕ),
+        (∀ t < L, M ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) →
+          (2 ^ L *
+                M ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) *
+              CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ ≤
+            ((3 * M + 1) ^
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) *
+              x₀) ∧
+      (∀ (B x₀ : ℕ),
+          2 ^ B ≤ x₀ →
+            (3 ^
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal B fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ≤
+              CollatzAnalytic.CycleWordFoundations.iterShortcut B x₀) ∧
+        ∀ (L x₀ : ℕ),
+          1 ≤ x₀ →
+            2 ^ L * CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut L x₀ ≤
+              (3 ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) *
+                x₀) ∧
+    (∀ (θ : ℝ),
+        Real.log 3 / (2 * Real.log 2) < θ →
+          θ < 1 →
+            ∃ δ C_θ,
+              0 < δ ∧
+                δ < 1 ∧
+                  0 < C_θ ∧
+                    (∀ (N : ℕ),
+                        2 ≤ N →
+                          ↑(CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korecHorizonExceptions θ N).card ≤
+                            C_θ * ↑N ^ (1 - δ)) ∧
+                      Filter.Tendsto
+                        (fun N =>
+                          ↑(CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korecHorizonExceptions θ N).card /
+                            ↑N)
+                        Filter.atTop (nhds 0)) ∧
+      (∀ (B : ℕ),
+          1 ≤ B →
+            2 ^ B ≤
+              2 *
+                {x₀ ∈ Finset.Ico (2 ^ B) (2 ^ (B + 1)) |
+                    3 ^ B ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut B x₀ ^ 2}.card) ∧
+        ∀ (θ : ℝ),
+          0 < θ →
+            θ < Real.log 3 / (2 * Real.log 2) →
+              ∃ η,
+                0 < η ∧
+                  ∃ B₀,
+                    1 ≤ B₀ ∧
+                      ∀ (B : ℕ),
+                        B₀ ≤ B →
+                          (1 - 2 ^ (-η * ↑B)) * 2 ^ B <
+                            ↑{x₀ ∈ Finset.Ico (2 ^ B) (2 ^ (B + 1)) |
+                                  ↑x₀ ^ θ < ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut B x₀)}.card
+'CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korec_power_saving_exponent_drop_and_phase_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.RationalGhostTopologicalDensityCore.rational_ghost_topological_density_and_linear_weight_evacuation : ((∀
+      (L : ℕ) (w : ℕ → Bool),
+      CollatzAnalytic.TwoSwapCutRotation.wordC L w + 2 ^ L =
+        3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w +
+          CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L w) ∧
+    ∀ (u r b : ℕ),
+      CollatzAnalytic.TwoSwapCutRotation.onesTotal (u + r + b)
+            (CollatzAnalytic.RationalGhostTopologicalDensityCore.singleZeroRunWord u r) =
+          u + b ∧
+        CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC (u + r + b)
+                (CollatzAnalytic.RationalGhostTopologicalDensityCore.singleZeroRunWord u r) +
+              2 ^ u * 3 ^ b =
+            2 ^ (u + r) * 3 ^ b ∧
+          (1 ≤ u →
+            1 ≤ r →
+              2 ^ (u + r) < 3 ^ u →
+                CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord (u + r + b)
+                  (CollatzAnalytic.RationalGhostTopologicalDensityCore.singleZeroRunWord u r))) ∧
+  (∀ (α β : ℝ) (B₀ : ℕ),
+      0 ≤ α →
+        α < β →
+          β ≤ 1 →
+            ∃ B k_B,
+              B₀ ≤ B ∧
+                1 ≤ k_B ∧
+                  k_B ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.nonEmptyTranslatedShells B ∧
+                    α < ↑k_B / 2 ^ (20 * B) ∧ ↑k_B / 2 ^ (20 * B) < β) ∧
+    (∀ {B S D z : ℕ} {w : ℕ → Bool},
+        2 ≤ B →
+          1 ≤ S →
+            CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord S w →
+              2 ^ S + D = 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w →
+                1 ≤ D →
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal S w ≤ 11 * B →
+                    2 ^ (21 * B) ∣ D * z + CollatzAnalytic.TwoSwapCutRotation.wordC S w → 2 ^ (B + 1) ≤ z) ∧
+      ((∀ (B : ℕ), 5 ≤ B → 1 ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B) ↔
+          ∀ (B : ℕ),
+            5 ≤ B →
+              0 ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B ∧
+                1 ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B) ∧
+        ∀ (B : ℕ),
+          5 ≤ B →
+            3 ≤
+              (CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.minusBallotWitnessFinset 0 (2 ^ B)
+                  (21 * B)).card
+'CollatzAnalytic.RationalGhostTopologicalDensityCore.rational_ghost_topological_density_and_linear_weight_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.diophantine_ballot_exit_pinch_and_polylog_total_stopping : (∀
+    (ε : ℝ),
+    0 < ε →
+      ∀ (X₀ : ℕ),
+        ∃ x₀ t₀,
+          X₀ ≤ x₀ ∧
+            1 ≤ t₀ ∧
+              CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₀ x₀ ∧
+                CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ ∧
+                  (1 - ε) * ↑x₀ < ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t₀ x₀)) ∧
+  (∃ c_gap,
+      0 < c_gap ∧
+        c_gap < 1 ∧
+          (∀ (t₀ x₀ : ℕ),
+              CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ →
+                ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t₀ x₀) ≤ (1 - c_gap / ↑t₀ ^ 9) * ↑x₀ + ↑t₀ / 3) ∧
+            ∀ (t₀ x₀ : ℕ),
+              1 ≤ x₀ →
+                CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasMinusCoeffStoppingTimeAt t₀ x₀ →
+                  ↑(CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t₀ x₀) ≤
+                    (1 - c_gap / ↑t₀ ^ 9) * ↑x₀) ∧
+    (∃ c_drop,
+        0 < c_drop ∧
+          c_drop < 1 ∧
+            ∃ B_drop,
+              1 ≤ B_drop ∧
+                (∀ (B : ℕ),
+                    B_drop ≤ B →
+                      ∀ (x₀ : ℕ),
+                        2 ^ B ≤ x₀ →
+                          x₀ < 2 ^ (B + 1) →
+                            x₀ ∉
+                                CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B)
+                                  (2 ^ (B + 1)) (21 * B) →
+                              ∃ t₀,
+                                1 ≤ t₀ ∧
+                                  t₀ ≤ 21 * B ∧
+                                    CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₀ x₀ ∧
+                                      CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ ∧
+                                        ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t₀ x₀) ≤
+                                          (1 - c_drop / ↑B ^ 9) * ↑x₀) ∧
+                  ∃ C_ex,
+                    0 < C_ex ∧
+                      (∀ (N : ℕ),
+                          2 ≤ N →
+                            ↑(CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.quantDropLinearExceptions
+                                    c_drop N).card ≤
+                              C_ex * ↑N ^ (19 / 20)) ∧
+                        Filter.Tendsto
+                          (fun N =>
+                            ↑(CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.quantDropLinearExceptions
+                                    c_drop N).card /
+                              ↑N)
+                          Filter.atTop (nhds 0)) ∧
+      ∃ B_poly,
+        1 ≤ B_poly ∧
+          ∀ (B₀ : ℕ),
+            CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint (fun B => 21 * B) B₀ →
+              (∀ (x : ℕ),
+                  2 ≤ x → x < 2 ^ max B₀ B_poly → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                ∃ C_tot,
+                  1 ≤ C_tot ∧
+                    ∀ (n : ℕ),
+                      1 ≤ n →
+                        ∃ t ≤ C_tot * (Nat.log 2 n + 1) ^ 11, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1
+'CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.diophantine_ballot_exit_pinch_and_polylog_total_stopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.shifted_even_defect_valuation_lock_and_subcritical_shell_gap : ((∀
+      (L x₀ : ℕ),
+      2 ^ L * (CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ + 1) =
+        (3 ^
+              CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) *
+            (x₀ + 1) +
+          CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L fun k =>
+            CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∧
+    (∀ {x₀ : ℕ} (L : ℕ),
+        1 ≤ x₀ →
+          2 ^ L * (↑(CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut L x₀) - 1) +
+              ↑(CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L fun k =>
+                  CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) =
+            (3 ^
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                  CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) *
+              (↑x₀ - 1)) ∧
+      ∀ {L : ℕ} {w : ℕ → Bool},
+        1 ≤ L →
+          CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w →
+            CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L w +
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal L w *
+                    3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w ≤
+                L * 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w ∧
+              3 * CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L w <
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal L w *
+                  3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w) ∧
+  ((∀ (L : ℕ) (w : ℕ → Bool),
+        CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.firstZeroIdx L w = L ↔
+          CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L w = 0) ∧
+      (∀ (L : ℕ) (w : ℕ → Bool),
+          CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.firstZeroIdx L w < L →
+            ∃ q,
+              q % 2 = 1 ∧
+                CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L w =
+                  2 ^ CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.firstZeroIdx L w * q) ∧
+        (∀ {B z : ℕ} {w : ℕ → Bool},
+            1 ≤ B →
+              B + 2 ≤ CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.firstZeroIdx (21 * B) w →
+                2 ^ (21 * B) ∣
+                    3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal (21 * B) w * z +
+                      CollatzAnalytic.TwoSwapCutRotation.wordC (21 * B) w →
+                  2 ^ (B + 1) ≤ z) ∧
+          ∀ {B x₀ : ℕ},
+            1 ≤ B →
+              2 ^ B ≤ x₀ →
+                x₀ < 2 ^ (B + 1) →
+                  have w := fun k => CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1;
+                  CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.firstZeroIdx (21 * B) w ≤ B + 1 ∧
+                    (CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.firstZeroIdx (21 * B) w =
+                          B + 1 ↔
+                        x₀ + 1 = 2 ^ (B + 1)) ∧
+                      (x₀ + 1 = 2 ^ (B + 1) →
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut (B + 1) x₀ + 1 = 3 ^ (B + 1))) ∧
+    (∀ {L x₀ : ℕ},
+        1 ≤ L →
+          x₀ < 2 ^ L →
+            CollatzAnalytic.LinearHorizonSubShellExtinctionCore.IsBallotCongruenceWitness L x₀ →
+              have m :=
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1;
+              0 < ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀) / 3 ^ m - ↑x₀ / 2 ^ L ∧
+                ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀) / 3 ^ m - ↑x₀ / 2 ^ L ≤ ↑L / (3 * 2 ^ L)) ∧
+      (∀ {c₀ B r : ℕ},
+          1 ≤ c₀ →
+            5 ≤ B →
+              c₀ * (B + r) ≤ 21 * B →
+                CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint (fun b => c₀ * b) 5 →
+                  ∀ k < 2 ^ (r + 1), k ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.emptyTranslatedShells B) ∧
+        ∀ (B : ℕ),
+          5 ≤ B →
+            3 ≤
+              (CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.minusBallotWitnessFinset 0 (2 ^ B)
+                  (21 * B)).card
+'CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.shifted_even_defect_valuation_lock_and_subcritical_shell_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glide_peak_excursion_pinch_and_polynomial_orbit_cap : ((∀
+      {t₀ x₀ t : ℕ},
+      CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ →
+        t ≤ t₀ →
+          (3 *
+                2 ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀ fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) *
+              CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ ≤
+            (3 ^
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀ fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) *
+              (3 * x₀ +
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀ fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1)) ∧
+    ∀ {t₀ x₀ t : ℕ},
+      1 ≤ x₀ →
+        CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasMinusCoeffStoppingTimeAt t₀ x₀ →
+          t ≤ t₀ →
+            (2 ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀ fun k =>
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) *
+                CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x₀ ≤
+              (3 ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀ fun k =>
+                    CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) *
+                x₀) ∧
+  (∀ (u : ℕ),
+      2 ≤ u →
+        have t₀ := Nat.log 2 (3 ^ u) + 1;
+        ∃ x₀,
+          3 ^ u < x₀ ∧
+            x₀ < 4 * 3 ^ u ∧
+              CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₀ x₀ ∧
+                CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ ∧
+                  u < t₀ ∧
+                    1 / 4 * ↑x₀ ^ (2 - Real.log 2 / Real.log 3) <
+                      ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut u x₀)) ∧
+    (∃ B_pk,
+        5 ≤ B_pk ∧
+          (∀ (B : ℕ),
+              B_pk ≤ B →
+                ∀ (x₀ : ℕ),
+                  2 ^ B ≤ x₀ →
+                    x₀ < 2 ^ (B + 1) →
+                      x₀ ∉
+                          CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                            (21 * B) →
+                        ∃ t₀,
+                          1 ≤ t₀ ∧
+                            t₀ ≤ 21 * B ∧
+                              CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasStoppingTimeAt t₀ x₀ ∧
+                                CollatzAnalytic.GarnerTerrasStoppingTimeCore.HasCoeffStoppingTimeAt t₀ x₀ ∧
+                                  ∀ t ≤ t₀, CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ < 2 * x₀ ^ 9) ∧
+            ∃ C_pk,
+              0 < C_pk ∧
+                (∀ (N : ℕ),
+                    2 ≤ N →
+                      ↑(CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glidePeakLinearExceptions
+                              N).card ≤
+                        C_pk * ↑N ^ (19 / 20)) ∧
+                  Filter.Tendsto
+                    (fun N =>
+                      ↑(CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glidePeakLinearExceptions
+                              N).card /
+                        ↑N)
+                    Filter.atTop (nhds 0)) ∧
+      ∃ B_pk,
+        5 ≤ B_pk ∧
+          ∀ (B₀ : ℕ),
+            CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint (fun B => 21 * B) B₀ →
+              (∀ (x : ℕ),
+                  2 ≤ x → x < 2 ^ max B₀ B_pk → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                ∃ C_peak,
+                  1 ≤ C_peak ∧
+                    ∀ (n t : ℕ), 1 ≤ n → CollatzAnalytic.CycleWordFoundations.iterShortcut t n ≤ C_peak * n ^ 9
+'CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glide_peak_excursion_pinch_and_polynomial_orbit_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.backward_preimage_half_bit_cap_and_three_adic_phase_lock : ((∀
+      (L : ℕ) (w : ℕ → Bool),
+      CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.firstOneIdx L w = L ↔
+        CollatzAnalytic.TwoSwapCutRotation.wordC L w = 0) ∧
+    (∀ (L : ℕ) (w : ℕ → Bool),
+        CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.firstOneIdx L w < L →
+          ∃ q,
+            q % 2 = 1 ∧
+              CollatzAnalytic.TwoSwapCutRotation.wordC L w =
+                2 ^ CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.firstOneIdx L w * q) ∧
+      ∀ (L : ℕ) (w : ℕ → Bool),
+        1 ≤ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w →
+          2 ^ (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.trailingZeros L w + 1) *
+                  CollatzAnalytic.TwoSwapCutRotation.wordC L w %
+                3 =
+              2 ^ L % 3 ∧
+            CollatzAnalytic.TwoSwapCutRotation.wordC L w % 3 ≠ 0) ∧
+  ((∀ (L x₀ : ℕ),
+        have w := fun k => CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1;
+        1 ≤ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w →
+          CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ % 3 =
+              2 - CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.trailingZeros L w % 2 ∧
+            CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ % 3 ≠ 0) ∧
+      (∀ (L x₀ : ℕ),
+          1 ≤ x₀ →
+            have w := fun k => CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1;
+            1 ≤ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w →
+              CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut L x₀ % 3 =
+                  1 + CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.trailingZeros L w % 2 ∧
+                CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut L x₀ % 3 ≠ 0) ∧
+        (∀ (L : ℕ) (w : ℕ → Bool),
+            3 ^ CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.trailingOnes L w ∣
+              CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L w) ∧
+          (∀ (L x₀ : ℕ),
+              (3 ^
+                  CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.trailingOnes L fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∣
+                CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ + 1) ∧
+            (∀ {x₀ : ℕ} (L : ℕ),
+                1 ≤ x₀ →
+                  (3 ^
+                      CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.trailingOnes L fun k =>
+                        CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) ∣
+                    ↑(CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut L x₀) - 1) ∧
+              ∀ {B x₀ : ℕ},
+                1 ≤ B →
+                  x₀ ∈
+                      CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                        (21 * B) →
+                    2 ^ B < CollatzAnalytic.CycleWordFoundations.iterShortcut (21 * B) x₀ ∧
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut (21 * B) x₀ % 3 ≠ 0) ∧
+    ((∀ (L y x₀ : ℕ),
+          x₀ ∈ CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y ↔
+            CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ = y) ∧
+        (∀ (L y : ℕ),
+            (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (L + 1) y).card =
+              if y % 3 = 2 then
+                (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L (2 * y)).card +
+                  (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L
+                      ((2 * y - 1) / 3)).card
+              else
+                (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L (2 * y)).card) ∧
+          ∀ (L y : ℕ),
+            y % 3 = 0 →
+              CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y = {2 ^ L * y}) ∧
+      ((∀ (L y : ℕ),
+            (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y).card ≤
+              Nat.fib (L + 2)) ∧
+          ((CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 0 26).card = Nat.fib 2 ∧
+              (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 1 26).card =
+                  Nat.fib 3 ∧
+                (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 2 26).card =
+                    Nat.fib 4 ∧
+                  (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 3 26).card =
+                    Nat.fib 5) ∧
+            (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 4 80).card = 7 ∧
+              ∀ (L y : ℕ),
+                4 ≤ L →
+                  (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y).card <
+                    Nat.fib (L + 2)) ∧
+        (∀ (k : ℕ),
+            2 ≤ k →
+              (∀ (y : ℕ),
+                  4 *
+                        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (2 * k)
+                            y).card ≤
+                      CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.evenMod9Weight y * 2 ^ k ∧
+                    4 *
+                        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (2 * k)
+                            y).card ≤
+                      7 * 2 ^ k) ∧
+                ∀ (y : ℕ),
+                  4 *
+                        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (2 * k + 1)
+                            y).card ≤
+                      CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.oddMod9Weight y * 2 ^ k ∧
+                    2 *
+                        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (2 * k + 1)
+                            y).card ≤
+                      5 * 2 ^ k) ∧
+          ∀ (L y : ℕ),
+            (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y).card ^ 2 <
+              2 ^ (L + 2)
+'CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.backward_preimage_half_bit_cap_and_three_adic_phase_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.strict_ballot_three_adic_fiber_collapse_and_collision_pinch : ((∀
+      {L x₀ : ℕ},
+      2 ≤ L →
+        (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+            CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) →
+          x₀ % 4 = 3) ∧
+    ∀ {L x₀ : ℕ},
+      2 ≤ L →
+        (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+            CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut k x₀ % 2 == 1) →
+          x₀ % 4 = 1) ∧
+  ((∀ {L x₁ x₂ m : ℕ},
+        x₁ < 2 ^ L →
+          x₂ < 2 ^ L →
+            (CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut k x₁ % 2 == 1) =
+                m →
+              (CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₂ % 2 == 1) =
+                  m →
+                (CollatzAnalytic.CycleWordFoundations.iterShortcut L x₁ =
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut L x₂ ↔
+                  (CollatzAnalytic.TwoSwapCutRotation.wordC L fun k =>
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut k x₁ % 2 == 1) %
+                      3 ^ m =
+                    (CollatzAnalytic.TwoSwapCutRotation.wordC L fun k =>
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut k x₂ % 2 == 1) %
+                      3 ^ m)) ∧
+      ∀ {L x₁ x₂ m : ℕ},
+        x₁ < x₂ →
+          (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+              CollatzAnalytic.CycleWordFoundations.iterShortcut k x₁ % 2 == 1) →
+            (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+                CollatzAnalytic.CycleWordFoundations.iterShortcut k x₂ % 2 == 1) →
+              (CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₁ % 2 == 1) =
+                  m →
+                (CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k x₂ % 2 == 1) =
+                    m →
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut L x₁ =
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut L x₂ →
+                    4 ∣ x₂ - x₁ ∧ 3 * (x₂ - x₁) + 3 ≤ m ∧ 15 ≤ m ∧ 15 ≤ L) ∧
+    ((∀ {L m : ℕ},
+          m ≤ 14 →
+            ∀ {w₁ w₂ : ℕ → Bool},
+              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w₁ →
+                CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w₂ →
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₁ = m →
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₂ = m →
+                      CollatzAnalytic.TwoSwapCutRotation.wordC L w₁ % 3 ^ m =
+                          CollatzAnalytic.TwoSwapCutRotation.wordC L w₂ % 3 ^ m →
+                        ∀ k < L, w₁ k = w₂ k) ∧
+        ∃ x₁ x₂,
+          2 ^ 27 < 2 ^ 42 ∧
+            2 ^ 42 ≤ x₁ ∧
+              x₁ < x₂ ∧
+                x₂ < 2 ^ 43 ∧
+                  x₂ - x₁ = 4 ∧
+                    x₁ ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ 42) (2 ^ 43) 43 ∧
+                      x₂ ∈
+                          CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ 42) (2 ^ 43) 43 ∧
+                        have w₁ := fun k => CollatzAnalytic.CycleWordFoundations.iterShortcut k x₁ % 2 == 1;
+                        have w₂ := fun k => CollatzAnalytic.CycleWordFoundations.iterShortcut k x₂ % 2 == 1;
+                        CollatzAnalytic.TwoSwapCutRotation.onesTotal 43 w₁ = 28 ∧
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal 43 w₂ = 28 ∧
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut 43 x₁ = 19626209408962 ∧
+                              CollatzAnalytic.CycleWordFoundations.iterShortcut 43 x₂ = 19626209408962 ∧
+                                (∃ k < 43, w₁ k ≠ w₂ k) ∧
+                                  CollatzAnalytic.TwoSwapCutRotation.wordC 43 w₁ % 3 ^ 28 =
+                                    CollatzAnalytic.TwoSwapCutRotation.wordC 43 w₂ % 3 ^ 28) ∧
+      ∀ {B : ℕ},
+        6 ≤ B →
+          (∀ (y x₁ x₂ : ℕ),
+              x₁ ∈ CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.wall1OutputFiber B y →
+                x₂ ∈ CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.wall1OutputFiber B y →
+                  (CollatzAnalytic.TwoSwapCutRotation.onesTotal (21 * B) fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k x₁ % 2 == 1) =
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal (21 * B) fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k x₂ % 2 == 1) ∧
+            (∀ (y : ℕ),
+                (CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.wall1OutputFiber B y).card ≤
+                  2 * B) ∧
+              (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                    (21 * B)).card ≤
+                2 * B *
+                  (Finset.image (CollatzAnalytic.CycleWordFoundations.iterShortcut (21 * B))
+                      (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                        (21 * B))).card
+'CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.strict_ballot_three_adic_fiber_collapse_and_collision_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.backward_preimage_half_fibonacci_floor_and_bipartite_basin : ((∀
+      (L y : ℕ),
+      y % 3 ≠ 0 →
+        Nat.fib (L / 2 + 2) ≤
+          (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y).card) ∧
+    (∀ (y : ℕ),
+        y % 3 ≠ 0 →
+          Nat.fib 5 < (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 7 y).card) ∧
+      (∀ (L y : ℕ),
+          9 ≤ L →
+            y % 3 ≠ 0 →
+              Nat.fib (L / 2 + 2) <
+                (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L y).card) ∧
+        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 0 1).card = Nat.fib 2 ∧
+          (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 1 1).card = Nat.fib 2 ∧
+            (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 2 1).card = Nat.fib 3 ∧
+              (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 3 1).card =
+                  Nat.fib 3 ∧
+                (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 4 5).card =
+                    Nat.fib 4 ∧
+                  (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 5 7).card =
+                      Nat.fib 4 ∧
+                    (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 6 7).card =
+                        Nat.fib 5 ∧
+                      (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 8 25).card =
+                          Nat.fib 6 ∧
+                        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 7 7).card =
+                            6 ∧
+                          (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 9
+                                  25).card =
+                              10 ∧
+                            (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages 10
+                                  34).card =
+                              14) ∧
+  ((∀ (y : ℕ),
+        1 ≤ y →
+          CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages 0 y = {y}) ∧
+      (∀ (L y : ℕ),
+          1 ≤ y →
+            (CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages (L + 1)
+                  y).card =
+              if y % 3 = 1 then
+                (CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L
+                      (2 * y)).card +
+                  (CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L
+                      ((2 * y + 1) / 3)).card
+              else
+                (CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L
+                    (2 * y)).card) ∧
+        ∀ (L y : ℕ),
+          1 ≤ y →
+            y % 3 = 0 →
+              CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L y =
+                {2 ^ L * y}) ∧
+    (((∀ (L : ℕ),
+            CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L 1 ⊂
+              CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages (L + 1)
+                1) ∧
+          ∀ (L x₀ : ℕ),
+            x₀ ∈ CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L 1 ↔
+              1 ≤ x₀ ∧ ∃ t ≤ L, CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t x₀ = 1) ∧
+        (∀ (L : ℕ),
+            Disjoint (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L 1)
+              (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (L + 1) 1)) ∧
+          (∀ (k : ℕ),
+              1 ∈ CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (2 * k) 1 ∧
+                1 ∉ CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (2 * k + 1) 1) ∧
+            (∀ (L : ℕ),
+                CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L 1 ⊂
+                  CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (L + 2) 1) ∧
+              (∀ (L x₀ : ℕ),
+                  x₀ ∈ CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.cumShortcutBasinOne L ↔
+                    ∃ t ≤ L, CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ = 1) ∧
+                ∀ (L : ℕ),
+                  1 ≤ L →
+                    (CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.cumShortcutBasinOne
+                          L).card =
+                      (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages L 1).card +
+                        (CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.shortcutPreimages (L - 1)
+                            1).card) ∧
+      (∃ B_poly,
+          1 ≤ B_poly ∧
+            ∀ (B₀ : ℕ),
+              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint (fun B => 21 * B) B₀ →
+                (∀ (x : ℕ),
+                    2 ≤ x → x < 2 ^ max B₀ B_poly → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                  ∃ C_tot,
+                    1 ≤ C_tot ∧
+                      ∀ (B x₀ : ℕ),
+                        2 ^ B ≤ x₀ →
+                          x₀ < 2 ^ (B + 1) →
+                            x₀ ∈
+                              CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.cumShortcutBasinOne
+                                (C_tot * (B + 1) ^ 11)) ∧
+        ∀ (B : ℕ),
+          5 ≤ B →
+            5 * 2 ^ (B - 2) ∈ Finset.Ico (2 ^ B) (2 ^ (B + 1)) ∧
+              17 * 2 ^ (B - 4) ∈ Finset.Ico (2 ^ B) (2 ^ (B + 1)) ∧
+                5 * 2 ^ (B - 2) ≠ 17 * 2 ^ (B - 4) ∧
+                  ∀ (L : ℕ),
+                    5 * 2 ^ (B - 2) ∉
+                        CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L
+                          1 ∧
+                      17 * 2 ^ (B - 4) ∉
+                        CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.minusShortcutPreimages L
+                          1
+'CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.backward_preimage_half_fibonacci_floor_and_bipartite_basin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.divergence_upward_exit_top_sixth_and_frequent_shell_reduction : (∀
+    (n : ℕ),
+    (¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop Filter.atTop ↔
+        ∃ t₁ t₂,
+          t₁ < t₂ ∧
+            CollatzAnalytic.CycleWordFoundations.iterShortcut t₁ n =
+              CollatzAnalytic.CycleWordFoundations.iterShortcut t₂ n) ∧
+      ((∃ t₁ t₂,
+          t₁ < t₂ ∧
+            CollatzAnalytic.CycleWordFoundations.iterShortcut t₁ n =
+              CollatzAnalytic.CycleWordFoundations.iterShortcut t₂ n) →
+        ∃ M, ∀ (t : ℕ), CollatzAnalytic.CycleWordFoundations.iterShortcut t n ≤ M)) ∧
+  (∀ (B L : ℕ),
+      2 ≤ L →
+        (∀ (x : ℕ),
+            CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.IsUpwardExit B L x →
+              2 ^ (B + 2) ≤ 3 * x + 1 ∧ x % 4 = 3 ∧ CollatzAnalytic.CycleWordFoundations.shortcutStep x % 2 = 1) ∧
+          6 * (CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B L).card ≤ 2 ^ B + 5 ∧
+            ∀ (x : ℕ),
+              CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.IsMinusUpwardExit B L x →
+                2 ^ (B + 2) + 1 ≤ 3 * x ∧
+                  2 ^ B < x ∧ x % 4 = 1 ∧ CollatzAnalytic.CarryActiveDensityBallotBridge.shortcutMinusStep x % 2 = 1) ∧
+    (∀ (B L : ℕ),
+        L ≤ B + 1 →
+          CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.IsUpwardExit B L (2 ^ (B + 1) - 1) ∧
+            ¬CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.NoUpwardExit B L) ∧
+      ((∀ {B L S x : ℕ},
+            1 ≤ S →
+              S ≤ L →
+                CollatzAnalytic.CycleWordFoundations.iterShortcut S x = x →
+                  ¬CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.IsUpwardExit B L x) ∧
+          ∀ (B L : ℕ),
+            7 ≤ B ∧ 1 ≤ L ∨ 11 ≤ L →
+              ∀ (t : ℕ),
+                ¬CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.IsMinusUpwardExit B L
+                      (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 5) ∧
+                  ¬CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.IsMinusUpwardExit B L
+                      (CollatzAnalytic.CarryActiveDensityBallotBridge.iterMinusShortcut t 17)) ∧
+        (∀ (L : ℕ → ℕ),
+            (∃ᶠ (B : ℕ) in Filter.atTop, CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.NoUpwardExit B (L B)) →
+              ∀ (n : ℕ),
+                ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                      Filter.atTop ∧
+                  (∃ t₁ t₂,
+                      t₁ < t₂ ∧
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut t₁ n =
+                          CollatzAnalytic.CycleWordFoundations.iterShortcut t₂ n) ∧
+                    ∃ M, ∀ (t : ℕ), CollatzAnalytic.CycleWordFoundations.iterShortcut t n ≤ M) ∧
+          (∃ B_up,
+              1 ≤ B_up ∧
+                ∀ (B : ℕ),
+                  B_up ≤ B →
+                    CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B (21 * B) ⊆
+                        CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                          (21 * B) ∧
+                      ↑(CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B (21 * B)).card <
+                        2 ^ (19 / 20 * ↑B)) ∧
+            ∀ (B₀ : ℕ),
+              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.LinearHorizonBallotDisjoint (fun B => 21 * B) B₀ →
+                (∀ᶠ (B : ℕ) in Filter.atTop,
+                    CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.NoUpwardExit B (21 * B)) ∧
+                  ∃ᶠ (B : ℕ) in Filter.atTop,
+                    CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.NoUpwardExit B (21 * B)
+'CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.divergence_upward_exit_top_sixth_and_frequent_shell_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.supercritical_subhorizon_ghost_evacuation_and_offset_dominance : (∀
+    {B S₀ b D z : ℕ} {w : ℕ → Bool},
+    1 ≤ S₀ + b →
+      S₀ + b ≤ 21 * B →
+        (∀ (j : ℕ), S₀ ≤ j → j < S₀ + b → w j = true) →
+          2 ^ (S₀ + b) + D = 3 ^ (CollatzAnalytic.TwoSwapCutRotation.onesTotal S₀ w + b) →
+            3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S₀ w * 2 ^ (B + 1) +
+                  CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC S₀ w <
+                2 ^ (S₀ + b) →
+              2 ^ (21 * B) ∣ D * z + CollatzAnalytic.TwoSwapCutRotation.wordC (S₀ + b) w → 2 ^ (B + 1) ≤ z) ∧
+  (∀ {B u r b D z : ℕ},
+      2 ≤ B →
+        1 ≤ u →
+          1 ≤ r →
+            1 ≤ b →
+              u + r + b ≤ 20 * B →
+                2 ^ (u + r + b) + D = 3 ^ (u + b) →
+                  1 ≤ D →
+                    2 ^ (21 * B) ∣
+                        D * z +
+                          CollatzAnalytic.TwoSwapCutRotation.wordC (u + r + b)
+                            (CollatzAnalytic.RationalGhostTopologicalDensityCore.singleZeroRunWord u r) →
+                      2 ^ (B + 1) ≤ z) ∧
+    (∀ {B x₀ S₀ : ℕ},
+        2 ≤ B →
+          x₀ ∈ CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1)) (21 * B) →
+            S₀ ≤ 21 * B →
+              (∀ (j : ℕ),
+                  S₀ ≤ j → j < 21 * B → (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) = true) →
+                (2 ^ (21 * B) ≤
+                    (3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal S₀ fun k =>
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) *
+                        (x₀ + 1) +
+                      CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC S₀ fun k =>
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∧
+                  11 * B <
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal S₀ fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∧
+      (∀ {c : ℤ},
+          c % 2 = 1 →
+            ∀ (L : ℕ) (x₀ : ℤ),
+              2 ^ L *
+                  (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c L
+                      x₀ +
+                    c) =
+                3 ^
+                      CollatzAnalytic.TwoSwapCutRotation.onesTotal L
+                        (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀) *
+                    (x₀ + c) +
+                  c *
+                    ↑(CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC L
+                        (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                          x₀))) ∧
+        (∀ {B c x₀ S₀ : ℕ},
+            1 ≤ c →
+              c % 2 = 1 →
+                S₀ ≤ 21 * B →
+                  (∀ (j : ℕ),
+                      S₀ ≤ j →
+                        j < 21 * B →
+                          CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord (↑c)
+                              (↑x₀) j =
+                            true) →
+                    2 ^ (21 * B) ≤
+                      3 ^
+                            CollatzAnalytic.TwoSwapCutRotation.onesTotal S₀
+                              (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                ↑c ↑x₀) *
+                          (x₀ + c) +
+                        c *
+                          CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC S₀
+                            (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord ↑c
+                              ↑x₀)) ∧
+          (∀ {k : ℕ},
+              k % 2 = 1 →
+                CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut (-↑k) 3
+                      (5 * ↑k) =
+                    5 * ↑k ∧
+                  ∀ (L : ℕ),
+                    1 ≤ L →
+                      CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                        (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord (-↑k)
+                          (5 * ↑k))) ∧
+            ∀ {k : ℕ},
+              k % 2 = 1 →
+                CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                      (↑(5 * k)) 5 (19 * ↑k) =
+                    19 * ↑k ∧
+                  ∀ (t : ℕ),
+                    19 * ↑k ≤
+                      CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                        (↑(5 * k)) t (19 * ↑k)
+'CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.supercritical_subhorizon_ghost_evacuation_and_offset_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity : (∀
+    {B r : ℕ},
+    r < 2 ^ B →
+      ∀ (k : ℕ),
+        have w := fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t r % 2 == 1;
+        (∀ t < B, (CollatzAnalytic.CycleWordFoundations.iterShortcut t (k * 2 ^ B + r) % 2 == 1) = w t) ∧
+          CollatzAnalytic.CycleWordFoundations.iterShortcut B (k * 2 ^ B + r) =
+              k * 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal B w +
+                CollatzAnalytic.CycleWordFoundations.iterShortcut B r ∧
+            CollatzAnalytic.CycleWordFoundations.iterShortcut B r <
+              3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal B w) ∧
+  ((∀ {p q : ℝ},
+        1 / 2 < p →
+          p < q →
+            q < 1 →
+              CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy q <
+                CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy p) ∧
+      CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy (16 / 25) <
+          CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy (Real.log 2 / Real.log 3) ∧
+        ∀ {B : ℕ},
+          1 ≤ B →
+            ∀ (L : ℕ),
+              (CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1)) L).card =
+                  (CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.highWeightShellWitnesses B
+                        L).card +
+                    (CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.nearCriticalShellWitnesses B
+                        L).card ∧
+                ↑(CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.highWeightShellWitnesses B
+                          L).card ≤
+                    2 ^ (CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy (16 / 25) * ↑B) ∧
+                  ↑(CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.highWeightShellWitnesses B
+                          L).card <
+                    2 ^
+                      (CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy
+                          (Real.log 2 / Real.log 3) *
+                        ↑B)) ∧
+    ((∀ (k : ℕ),
+          ↑(CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.thinContResidues k).card ≤
+              2 ^ (CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy (14 / 25) * ↑k) ∧
+            CollatzAnalytic.ZeroPremiseSubUnitOrbitEntropyBootstrapBase.binaryEntropy (14 / 25) < 1) ∧
+        (∀ {B k : ℕ},
+            B ≤ 4 * k →
+              ∀ {x₀ : ℕ},
+                x₀ ∈
+                    CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.nearCriticalShellWitnesses B
+                      (B + k) →
+                  have r := x₀ - 2 ^ B;
+                  have m₁ :=
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal B fun t =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut t r % 2 == 1;
+                  have m₂ :=
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal k fun t =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut t
+                            (3 ^ m₁ + CollatzAnalytic.CycleWordFoundations.iterShortcut B r) %
+                          2 ==
+                        1;
+                  14 * k < 25 * m₂ ∧
+                    (3 ^ m₁ + CollatzAnalytic.CycleWordFoundations.iterShortcut B r) % 2 ^ k ∈
+                      CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.thinContResidues k) ∧
+          ∀ (S A : Finset ℕ) (f : ℕ → ℕ), {x ∈ S | f x ∈ A}.card ^ 2 ≤ A.card * ∑ u ∈ A, {x ∈ S | f x = u}.card ^ 2) ∧
+      ∀ {a b B k m₁ : ℕ},
+        a ≤ b →
+          ∀ (j : ℕ → ℕ) (u : ℕ → ℤ) (η ξ : ℤ),
+            (∀ (t : ℕ), a ≤ t → t < b → j t ≤ j (t + 1) ∧ j (t + 1) ≤ j t + 2) →
+              (∀ (t : ℕ), a ≤ t → t ≤ b → 3 ^ (j t + 1) ∣ u t - η * 2 ^ (2 * t)) →
+                (∀ (t : ℕ), a ≤ t → t ≤ b → 26 * |u t| < 3 ^ (j t + 1)) →
+                  u b = 4 ^ (b - a) * u a ∧
+                    (j b + 1 ≤ m₁ ∧ 2 * b ≤ B + k ∧ 3 ^ m₁ ∣ 2 ^ (B + k) * η - ξ →
+                      3 ^ (j b + 1) ∣ 2 ^ (B + k - 2 * a) * u a - ξ ∧
+                        (1 ≤ |ξ| ∧ |ξ| ≤ 2 ^ (2 * k) ∧ 2 * a + k < B →
+                          2 ^ (B + k - 2 * a) * u a ≠ ξ ∧
+                            26 * (3 ^ (j b + 1) - |ξ|) < 2 ^ (B + k - 2 * a) * 3 ^ (j a + 1)))
+'CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -20088,5 +21351,62 @@ CollatzAnalytic.CarryActiveDensityBallotBridge.unconditional_carryActive_density
  Classical.choice,
  Quot.sound]
 'CollatzSynthesis.tao_remark_1_16_unconditional_natural_density_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.LinearHorizonBallotDisjointnessCore.unconditional_linear_horizon_ballot_disjointness_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.LinearHorizonBallotDisjointnessCore.zero_wrap_two_prime_reciprocity_and_strict_ballot_carry_sandwich' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.PuncturedShellLagariasUnificationCore.foil_minus_infinite_ballot_cone_and_lagarias_punctured_shell_unification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.LinearHorizonSubShellExtinctionCore.linear_horizon_twentyone_subshell_extinction_and_power_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.TranscendentalCarryActiveFloorCore.sign_asymmetric_transcendental_carryActive_floor_and_foil_cycle_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.MirrorShellReciprocityAndTopObstructionCore.mirror_shell_reciprocity_three_adic_band_and_top_shell_obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.GarnerTerrasStoppingTimeCore.garner_terras_stopping_time_power_saving_and_sign_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.RationalGhostShellAccumulationCore.rational_ghost_interior_shell_accumulation_and_target_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.KorecPowerSavingAndPhaseTransitionCore.korec_power_saving_exponent_drop_and_phase_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.RationalGhostTopologicalDensityCore.rational_ghost_topological_density_and_linear_weight_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.DiophantineBallotExitDropAndPolylogTotalStoppingCore.diophantine_ballot_exit_pinch_and_polylog_total_stopping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.ShiftedEvenDefectValuationAndSubcriticalShellGapCore.shifted_even_defect_valuation_lock_and_subcritical_shell_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.GlidePeakExcursionPinchAndPolynomialOrbitCapCore.glide_peak_excursion_pinch_and_polynomial_orbit_cap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.backward_preimage_half_bit_cap_and_three_adic_phase_lock' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.strict_ballot_three_adic_fiber_collapse_and_collision_pinch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.backward_preimage_half_fibonacci_floor_and_bipartite_basin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.divergence_upward_exit_top_sixth_and_frequent_shell_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.supercritical_subhorizon_ghost_evacuation_and_offset_dominance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

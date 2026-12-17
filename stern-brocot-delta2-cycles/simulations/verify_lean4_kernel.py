@@ -552,6 +552,24 @@ PAPER_TARGETS = (
     "CollatzAnalytic/CarryRippleFiltrationPhaseCore.lean",
     "CollatzAnalytic/CarryFuelDissipationCore.lean",
     "CollatzAnalytic/CarryActiveDensityBallotBridge.lean",
+    "CollatzAnalytic/LinearHorizonBallotDisjointnessCore.lean",
+    "CollatzAnalytic/PuncturedShellLagariasUnificationCore.lean",
+    "CollatzAnalytic/LinearHorizonSubShellExtinctionCore.lean",
+    "CollatzAnalytic/TranscendentalCarryActiveFloorCore.lean",
+    "CollatzAnalytic/MirrorShellReciprocityAndTopObstructionCore.lean",
+    "CollatzAnalytic/GarnerTerrasStoppingTimeCore.lean",
+    "CollatzAnalytic/RationalGhostShellAccumulationCore.lean",
+    "CollatzAnalytic/KorecPowerSavingAndPhaseTransitionCore.lean",
+    "CollatzAnalytic/RationalGhostTopologicalDensityCore.lean",
+    "CollatzAnalytic/DiophantineBallotExitDropAndPolylogTotalStoppingCore.lean",
+    "CollatzAnalytic/ShiftedEvenDefectValuationAndSubcriticalShellGapCore.lean",
+    "CollatzAnalytic/GlidePeakExcursionPinchAndPolynomialOrbitCapCore.lean",
+    "CollatzAnalytic/BackwardPreimageHalfBitAndThreeAdicPhaseLockCore.lean",
+    "CollatzAnalytic/StrictBallotThreeAdicFiberCollapseAndCollisionPinchCore.lean",
+    "CollatzAnalytic/BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore.lean",
+    "CollatzAnalytic/DivergenceUpwardExitFrequentShellCore.lean",
+    "CollatzAnalytic/SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.lean",
+    "CollatzAnalytic/ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -786,7 +804,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=561)
+    audit_axiom_log(log_txt, expected_count=581)
 
 
 if __name__ == "__main__":
