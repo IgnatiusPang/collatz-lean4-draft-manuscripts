@@ -19882,6 +19882,40 @@ UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound : ∃ C₉,
 'UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.unconditional_unified_ballot_cone_collatz_reduction : ∃ C₉,
+  0 < C₉ ∧
+    ∀ (X₀ : ℕ),
+      (∀ (x₀ : ℕ),
+          X₀ ≤ x₀ → ¬CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.ObeysStrictForwardBallotCone C₉ x₀) →
+        (∀ (n : ℕ),
+            1 ≤ n →
+              ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                  Filter.atTop) ∧
+          (∀ (S x_min : ℕ),
+              1 ≤ S →
+                max 3 X₀ ≤ x_min →
+                  CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                    (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+            ((∀ (x : ℕ), 2 ≤ x → x < X₀ → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+              ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)
+'CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.unconditional_unified_ballot_cone_collatz_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction : ∃ C₉,
+  0 < C₉ ∧
+    ∀ (X₀ : ℕ),
+      (∀ (x₀ : ℕ),
+          X₀ ≤ x₀ → ¬CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.ObeysStrictForwardBallotCone C₉ x₀) →
+        (∀ (n : ℕ),
+            1 ≤ n →
+              ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                  Filter.atTop) ∧
+          (∀ (W : CollatzAnalytic.Tier3AFrontierProblem.FrontierCycleWitness), W.x_min < X₀) ∧
+            ((∀ (x : ℕ), 2 ≤ x → x < X₀ → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+              ∀ (n : ℕ), 1 ≤ n → ∃ k, MainTheorem.collatzStep^[k] n = 1)
+'MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -19889,6 +19923,9 @@ UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound : ∃ C₉,
  Classical.choice,
  Quot.sound]
 'MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 'CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore.refined_tier3a_narrowed_seams_master' depends on axioms: [propext,

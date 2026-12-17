@@ -1,0 +1,420 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=TealLink,citecolor=NavyBlue,bookmarksopen=true]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{12355B}
+\definecolor{TealLink}{HTML}{0E6E78}
+\definecolor{WarmSand}{HTML}{F7F4EC}
+\definecolor{SoftIce}{HTML}{EEF5FA}
+\definecolor{SoftMint}{HTML}{EEF8F4}
+\definecolor{SoftRose}{HTML}{FDF2F2}
+\definecolor{BorderSlate}{HTML}{5C7388}
+\definecolor{BorderMint}{HTML}{2B7A5B}
+\definecolor{BorderRose}{HTML}{9E3A3A}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+\newcommand{\repoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/stern-brocot-delta2-cycles/lean4}
+\newcommand{\leanfile}[1]{\href{\repoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\leandecl}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}}}
+\newcommand{\leandeclline}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{BorderSlate}{Undergraduate Guide to the Collatz Lean 4 Formalisation}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{551/551} Audited Declarations}}
+\cfoot{\small\thepage}
+
+\newtcolorbox{intuitionbox}[1][Intuition]{
+  enhanced,breakable,
+  colback=SoftIce,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{leanbox}[1][Lean 4 Formal Anchor]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{barrierbox}[1][Open Mathematical Wall]{
+  enhanced,breakable,
+  colback=SoftRose,colframe=BorderRose,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\title{\vspace{-1.0cm}\textbf{\Large A Human Guide to the Collatz Lean 4 Proof So Far}\\
+\vspace{0.3em}
+\large From Coin-Flip Entropy and Pad\'e Approximants to the Unified Ballot-Cone Reduction\\
+(\texttt{551/551} Kernel-Audited Declarations, Zero \texttt{sorryAx})}
+\author{Ignatius Pang \\
+\small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (\texttt{stern-brocot-delta2-cycles/lean4})}
+\date{December 17, 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{2.5em}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+The Collatz conjecture has a notoriously deceptive reputation: its statement needs only primary-school arithmetic, yet a complete proof has resisted modern mathematics for nearly a century. Rather than claiming a premature solution, this project asks a disciplined question: \emph{how far can we push machine-checked mathematics unconditionally in Lean 4, and can we isolate the exact remaining walls in their cleanest possible form?}
+
+Across \texttt{531} Lean 4 files and \texttt{551/551} kernel-audited declarations (verified with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), we prove strong unconditional theorems about cycles, divergent orbits, $p$-adic prime growth, and Tao-style natural-density convergence, and we compress the remaining open conjecture into two crystal-clear reductions. Written for a reader comfortable with undergraduate calculus, elementary modular arithmetic, and basic probability, this guide explains the big ideas in plain English and links every mathematical claim directly to its exact Lean 4 file and declaration line.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{The Big Picture in Three Minutes}
+
+Pick any positive whole number $n$:
+\begin{itemize}[leftmargin=1.8em]
+  \item If $n$ is even, divide it by $2$.
+  \item If $n$ is odd, replace it by $3n + 1$.
+\end{itemize}
+Whenever $n$ is odd, $3n + 1$ is automatically even, so the next move always divides by $2$. Merging those two steps gives the \textbf{shortcut Collatz map} $T(n)$:
+\[
+T(n) \;=\;
+\begin{cases}
+n / 2 & \text{if } n \text{ is even},\\
+(3n + 1)/2 & \text{if } n \text{ is odd}.
+\end{cases}
+\]
+In Lean 4, the standard map is \leandeclline{MainTheorem.lean}{42}{MainTheorem.collatzStep} and the shortcut map is \leandeclline{CollatzAnalytic/CycleWordFoundations.lean}{36}{shortcutStep}. Because every odd step of \texttt{collatzStep} reaches \texttt{shortcutStep} in two moves, excluding nontrivial cycles of $T$ on positive integers cleanly excludes nontrivial cycles of the textbook Collatz map outside $\{1, 2, 4\}$ (\leandeclline{MainTheorem.lean}{144}{tier3a_implies_textbook_collatz_no_nontrivial_cycles}).
+
+For $n \ge 1$ to fail to reach $1$, at least one of two things must happen:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Tier 3A (Cycles):} Some integer $x_{\min} \ge 3$ returns to itself after $S \ge 1$ shortcut steps, creating a nontrivial positive loop.
+  \item \textbf{Tier 3C (Divergence):} Some starting integer $n \ge 1$ wanders to $+\infty$ without ever repeating or visiting $1$.
+\end{enumerate}
+
+Historically, cycle exclusions and divergence exclusions were attacked with separate toolkits. The central outcome of our formalisation is that \textbf{they merge into one master geometric problem} (Figure~\ref{fig:roadmap}):
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Unconditional pillars} prove that forward-minimal points along both cycles and divergent orbits obey an exponentially long \textbf{strict ballot cone} $2^L < 3^m$, while nonperiodic orbits decay fast enough that $\sum x_t^{-19/20} < \infty$ (\leandeclline{UnconditionalFlagships.lean}{69}{nonperiodic_shortcut_orbit_nineteen_twentieths_summable}).
+  \item \textbf{The Unified Ballot-Cone Reduction (\texttt{\#550} and \texttt{\#551})} proves unconditionally (with zero external conjectures) that ruling out large strict-ballot-cone integers simultaneously kills \emph{every} divergent orbit and \emph{every} large cycle at once (\leandeclline{MainTheorem.lean}{221}{textbook_collatz_conjecture_from_unified_ballot_cone_extinction}).
+  \item \textbf{The Two-Wall Cycle Reduction (\texttt{\#543})} offers an alternative route for cycles alone, collapsing cycles into two explicit quantitative obstacles: a $< 100/201$ checkpoint survival bound (\textbf{Wall 1}) and a high-altitude cycle exclusion (\textbf{Wall 2}, \texttt{Seam2B}) (\leandeclline{MainTheorem.lean}{188}{textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.65cm,
+  box/.style={draw=NavyBlue!75!black,rounded corners=4pt,fill=SoftIce,align=center,
+              font=\small,inner sep=6pt,text width=4.6cm},
+  pillar/.style={draw=BorderMint,rounded corners=4pt,fill=SoftMint,align=center,
+                 font=\small,inner sep=6pt,text width=4.6cm},
+  wall/.style={draw=BorderRose,rounded corners=4pt,fill=SoftRose,align=center,
+               font=\small,inner sep=6pt,text width=6.1cm},
+  arr/.style={-{Stealth[length=6pt]},thick,NavyBlue!80!black}
+]
+\node[pillar] (wu) {\textbf{Wu's $\kappa=9$ Linear Form}\\Unconditional $|L\log 2 - m\log 3|$\\\footnotesize\texttt{TwoLogWuPadeKappa9.lean}};
+\node[pillar,right=of wu] (ent) {\textbf{Entropy \& Coin-Flip Tilt}\\$H_2(\log_3 2) \approx 0.94996 < 19/20$\\\footnotesize\texttt{ZeroPremiseSubUnit...lean}};
+\node[pillar,right=of ent] (sturm) {\textbf{Sturmian \& $p$-Adic Rigidity}\\Christoffel, Lorenz Unknot, Swaps\\\footnotesize\texttt{UnconditionalFlagships.lean}};
+
+\node[box,below=1.0cm of wu] (horizon) {\textbf{Ballot-Cone Horizon}\\Every cycle/orbit minimum satisfies $2^L < 3^m$ up to $L \asymp x_0^{1/10}$ (\texttt{\#541}, \texttt{\#542})};
+\node[box,below=1.0cm of ent] (unified) {\textbf{Unified Reduction}\\(\texttt{\#550} and \texttt{\#551})\\Ballot-cone extinction $\implies$\\No Divergence \textbf{AND} No Large Cycles};
+\node[box,below=1.0cm of sturm] (twowall) {\textbf{Two-Wall Reduction}\\(\texttt{\#543}, on OAI \texttt{382} + \texttt{abc})\\Cycles $\implies$ Wall 1 \textbf{OR} Wall 2};
+
+\node[wall,below=1.1cm of $(horizon.south)!0.5!(unified.south)$,xshift=-0.5cm] (w1) {\textbf{Remaining Wall A (\texttt{DE-0183}): Parseval / Shift-Invariance}\\Fourier \& Walsh $L^2$ averages hit a $\sqrt{N}$ floor because shifted boxes $t \cdot 2^B + [0, 2^B)$ genuinely hold solutions.};
+\node[wall,below=1.1cm of $(unified.south)!0.5!(twowall.south)$,xshift=1.8cm] (w2) {\textbf{Remaining Wall B (\texttt{DE-0168}): Variable-Arity Integrality}\\Rational $C(w)/(2^S - 3^m)$ pseudo-cycles defeat fixed-dimension \texttt{abc} and $p$-adic Schanuel as $m \asymp S \to \infty$.};
+
+\draw[arr] (wu) -- (horizon);
+\draw[arr] (wu) -- (unified);
+\draw[arr] (ent) -- (unified);
+\draw[arr] (ent) -- (twowall);
+\draw[arr] (sturm) -- (twowall);
+\draw[arr] (horizon) -- (unified);
+\draw[arr,dashed,BorderRose] (unified) -- (w1);
+\draw[arr,dashed,BorderRose] (twowall) -- (w1);
+\draw[arr,dashed,BorderRose] (twowall) -- (w2);
+\end{tikzpicture}
+\caption{Proof architecture at \texttt{551/551} kernel-audited declarations. Green boxes are complete unconditional pillars; blue boxes are our exact reductions; red dashed boxes show the two mathematical walls.}
+\label{fig:roadmap}
+\end{figure}
+
+\begin{leanbox}[How to Read the Links in This Document]
+Every blue or teal monospace link in this PDF (for example \leandeclline{MainTheorem.lean}{42}{MainTheorem.collatzStep}) opens the exact \texttt{.lean} file on GitHub at the exact declaration line. Locally inside your repository, all paths live under \texttt{stern-brocot-delta2-cycles/lean4/}.
+\end{leanbox}
+
+\section{The Fundamental Equation of a Collatz Trajectory}
+
+Let $y_0 = x_0$, and iterate $y_{t+1} = T(y_t)$ using \leandeclline{CollatzAnalytic/CycleWordFoundations.lean}{40}{iterShortcut}. Record a binary string $w = (w_0, w_1, \dots, w_{L-1}) \in \{0, 1\}^L$, called the \textbf{parity vector} (\leandeclline{CollatzAnalytic/CycleWordFoundations.lean}{45}{parityVec}), where $w_t = 1$ if $y_t$ is odd and $w_t = 0$ if $y_t$ is even. Suppose there are $m$ odd steps among the first $L$ steps, occurring at positions $0 \le A_0 < A_1 < \dots < A_{m-1} < L$.
+
+Each even step multiplies by $1/2$, while each odd step multiplies by $3/2$ and adds $1/2$. Unrolling $L$ steps cleanly by induction gives the \textbf{master affine identity}:
+\begin{equation}
+\label{eq:master}
+2^L y_L \;=\; 3^m x_0 \;+\; C(w), \qquad \text{where } C(w) \;=\; \sum_{j=0}^{m-1} 3^{m-1-j}\, 2^{A_j}.
+\end{equation}
+
+\begin{example}[Hand Check at $x_0 = 7$]
+Start at $x_0 = 7$ and take $L = 3$ shortcut steps:
+\[
+7 \xrightarrow{\text{odd }(w_0=1)} 11 \xrightarrow{\text{odd }(w_1=1)} 17 \xrightarrow{\text{odd }(w_2=1)} 26.
+\]
+Here $L = 3$, $m = 3$, and the odd steps occur at $(A_0, A_1, A_2) = (0, 1, 2)$. The carry term is:
+\[
+C(111) = 3^2 \cdot 2^0 + 3^1 \cdot 2^1 + 3^0 \cdot 2^2 = 9 + 6 + 4 = 19.
+\]
+Check equation~\eqref{eq:master}: $2^3 \cdot 26 = 208$, and $3^3 \cdot 7 + 19 = 189 + 19 = 208$. Exact match!
+\end{example}
+
+Now look at what happens in the two frontier cases:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Cycles ($y_S = x_0$):} Setting $L = S$ and $y_S = x_0$ in~\eqref{eq:master} yields the \textbf{B\"ohm--Sontacchi cycle equation}:
+  \begin{equation}
+  \label{eq:cycle}
+  (2^S - 3^m)\, x_0 \;=\; C(w) \quad\Longleftrightarrow\quad x_0 \;=\; \frac{C(w)}{2^S - 3^m}.
+  \end{equation}
+  Because $C(w) > 0$ and $x_0 \ge 1$, any positive cycle forces $2^S > 3^m$, i.e., $m / S < \log_3 2 \approx 0.63093$. Notice the \textbf{integrality trap}: for \emph{every} binary word $w$, the fraction $C(w)/(2^S - 3^m)$ defines a perfectly valid \emph{rational} periodic orbit of $T$! A genuine counterexample to Tier 3A (\leandeclline{CollatzAnalytic/Tier3AFrontierProblem.lean}{47}{Tier3A_NoNontrivialPositiveCycles}, packaged via \leandeclline{CollatzAnalytic/Tier3AFrontierProblem.lean}{117}{FrontierCycleWitness}) requires the denominator $D = 2^S - 3^m$ to divide $C(w)$ evenly as an integer.
+  \item \textbf{Divergent Orbits ($y_t \to \infty$):} Equation~\eqref{eq:master} still holds at every prefix length $L$. For an orbit to climb on average rather than drop back below $x_0$, the factor $3^m / 2^L$ plus the tiny carry term $C(w) / 2^L$ must keep $y_L \ge x_0$.
+\end{itemize}
+
+\begin{intuitionbox}[Why $x_0 \bmod 2^L$ Determines Everything for $L$ Steps]
+Because $3$ is odd, $3^m$ is invertible modulo $2^L$. Taking equation~\eqref{eq:master} modulo $2^L$ kills the left-hand side $2^L y_L \equiv 0 \pmod{2^L}$, leaving:
+\[
+x_0 \;\equiv\; -3^{-m} C(w) \pmod{2^L}.
+\]
+So the bottom $L$ binary digits of $x_0$ uniquely determine the parity word $w$ of length $L$, and conversely each parity word $w$ picks out \textbf{one unique residue class} $x_0 \bmod 2^L$!
+\end{intuitionbox}
+
+\section{Why Orbits Almost Always Shrink: Coin Flips, Entropy, and Sub-Unit Summability}
+
+Suppose we pick an odd/even sequence $w \in \{0,1\}^L$ at random by flipping a fair coin at each step. On average, half of the $L$ steps are odd ($m \approx L/2$). After $L$ steps, $x_0$ is multiplied by roughly
+\[
+\frac{3^{L/2}}{2^L} \;=\; \left(\frac{\sqrt{3}}{2}\right)^L \;\approx\; (0.866)^L \;\longrightarrow\; 0.
+\]
+So \emph{typical} orbits shrink exponentially fast! An exceptional orbit that \emph{refuses} to drop below its starting value $x_0$ (a \textbf{forward minimum}, such as the minimum element $x_{\min}$ of a cycle or a record-low valley along a divergent orbit) must avoid shrinking: roughly speaking, it needs $3^m \gtrsim 2^L$, meaning an unusually high fraction of odd steps:
+\[
+\frac{m}{L} \;\gtrsim\; p_0 \;:=\; \frac{\log 2}{\log 3} \;=\; \log_3 2 \;\approx\; 0.63093 \quad (\text{far above } 50\%!).
+\]
+
+How rare are binary words of length $L$ that stay above the $63.09\%$ odd-step fraction? By elementary binomial counting (proved without Stirling's formula in Lean via an exact Chernoff exponential tilt!), the number of length-$L$ binary words with $m \ge p_0 L$ odd steps is at most $2^{H_2(p_0) L}$, where
+\[
+H_2(p) \;=\; -p \log_2 p - (1 - p) \log_2(1 - p)
+\]
+is the \textbf{binary entropy function}. Plugging in $p_0 = \log_3 2$ gives a fundamental constant of the Collatz map:
+\[
+H_2(\log_3 2) \;\approx\; 0.949956 \;<\; \frac{19}{20} \;=\; 0.95 \;<\; 1.
+\]
+This strict inequality is proved in Lean 4 as \leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{184}{binaryEntropy_log3_two_lt_nineteen_twentieths}.
+
+\subsection{Three Major Unconditional Theorems Built From \texorpdfstring{$H_2(\log_3 2) < 19/20$}{H2(log3 2) < 19/20}}
+
+Because every parity word of length $L$ picks out one residue modulo $2^L$, any family of numbers in $[0, 2^L)$ preserved and injected by $T$ can have at most $O(2^{\beta L})$ elements for every $\beta > H_2(\log_3 2)$ (\leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{344}{forward_invariant_inj_prefix_card_bound}). Dyadically summing over scales $[2^K, 2^{K+1})$ gives $\sum_K 2^{(\beta - \sigma) K} < \infty$ whenever $\sigma > \beta$, proving three headline theorems with \textbf{zero unproved assumptions}:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Sub-Unit Power Summability of Nonperiodic Orbits (\texttt{\#539}):} For every nonperiodic shortcut orbit starting at $x_0 \ge 1$ and every exponent $\sigma > H_2(\log_3 2)$ (explicitly $\sigma = 19/20$),
+  \[
+  \sum_{t=0}^{\infty} \frac{1}{T^t(x_0)^{19/20}} \;\le\; C \;<\; \infty,
+  \]
+  proved in \leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{666}{nonperiodic_shortcut_orbit_rpow_summable} and exported in \leandeclline{UnconditionalFlagships.lean}{69}{nonperiodic_shortcut_orbit_nineteen_twentieths_summable}. Not only does the harmonic series $\sum 1/T^t(x_0)$ converge, even the $19/20$-th power reciprocal series converges!
+  \item \textbf{Universal Half-Cycle Altitude Floor (\texttt{\#542}):} Along any nontrivial cycle of period $S$ and minimum $x_{\min}$, the elements $x_t$ ($0 \le t < S$) are distinct integers satisfying $\sum_{t < S} x_t^{-19/20} \le C$. Therefore, at least half of all $S$ cycle elements must exceed $c_{19} S^{20/19}$ (\leandeclline{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean}{49}{frontier_cycle_half_elements_super_power_floor}): no long cycle can hug the bottom!
+  \item \textbf{Unconditional Natural-Density-One Orbit Minimums:} Pairing twisted $3$-adic Fourier decay with an Orlicz--Tauberian argument upgrades Terence Tao's famous logarithmic-density theorem (\cite{tao2019}) to \emph{ordinary} natural density $1$: for any function $f(n) \to \infty$ (as slowly as $\log\log\log n$), $100\%$ of integers $n$ satisfy $\min_t T^t(n) < f(n)$ (\leandeclline{CollatzSynthesis/UnconditionalNaturalDensityOne.lean}{417}{tao_remark_1_16_unconditional_natural_density_one}).
+\end{enumerate}
+
+\section{The Two-Logarithm Ruler and the Ballot-Cone Horizon}
+
+Section~3 shows why long stretches cannot drift upward on average. To merge cycles and divergent orbits completely, we need something even sharper: a rule governing \emph{every single prefix} $L = 1, 2, 3, \dots$ starting from a forward minimum $x_0$.
+
+\subsection{Step-by-Step Derivation of the Strict Ballot Cone}
+Suppose $x_0 \ge 3$ is a \textbf{forward minimum}: $T^t(x_0) \ge x_0$ for all $t \ge 0$. Look at the logarithm of one step (\leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{684}{shortcutStep_log_step_bound}):
+\[
+\log T(y) - \log y \;\le\;
+\begin{cases}
+-\log 2 & \text{if } y \text{ is even},\\
+\log 3 - \log 2 + \dfrac{1}{3y} & \text{if } y \text{ is odd, since } \log\bigl(1 + \frac{1}{3y}\bigr) \le \frac{1}{3y}.
+\end{cases}
+\]
+Now sum (telescope) this inequality over $t = 0, 1, \dots, L-1$, where $m$ steps are odd. Because $y_L = T^L(x_0) \ge x_0$, the left-hand sum $\log y_L - \log x_0 \ge 0$. Meanwhile, every odd step satisfies $y_t \ge x_0$, so $\frac{1}{3y_t} \le \frac{1}{3 x_0}$. Putting the two sides together gives a remarkably clean $5$-line inequality (\leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{67}{forward_min_log_cap}):
+\begin{equation}
+\label{eq:logcap}
+L \log 2 - m \log 3 \;\le\; \frac{L}{3 x_0}.
+\end{equation}
+
+Could a forward minimum cheat by setting $2^L > 3^m$ (so $L \log 2 - m \log 3 > 0$) while sneaking inside the tiny gap $\frac{L}{3 x_0}$? That is where \textbf{Diophantine approximation of $\log 2$ and $\log 3$} enters! Because $2$ and $3$ are multiplicatively independent primes, Baker-type Pad\'e approximants give an unconditional lower bound on how close $L \log 2 - m \log 3$ can get to zero. Using Wu's simultaneous Pad\'e kernel and Chebyshev bounds on $\mathrm{lcm}(1 \dots N)$, we formalised the unconditional $\kappa = 9$ linear-form measure (\leandeclline{CollatzAnalytic/TwoLogWuPadeKappa9.lean}{507}{linear_form_two_log_kappa9_unconditional}): there exists an explicit constant $C_9 > 0$ such that for all integers $1 \le m \le L$,
+\begin{equation}
+\label{eq:wu}
+\bigl|L \log 2 - m \log 3\bigr| \;\ge\; \frac{1}{C_9 L^9}.
+\end{equation}
+Compare~\eqref{eq:logcap} and~\eqref{eq:wu}: whenever $L \log 2 - m \log 3 > 0$, we must have $\frac{1}{C_9 L^9} \le \frac{L}{3 x_0}$, i.e., $3 x_0 \le C_9 L^{10}$! Flipping this around gives the \textbf{Strict Forward Ballot-Cone Theorem} (\leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{129}{forward_min_obeys_strict_ballot_cone_of_wu_kappa9}):
+
+\begin{theorem}[Exponential Ballot-Cone Horizon]
+\label{thm:ballotcone}
+There exists an explicit constant $C_9 > 0$ such that for \textbf{every} forward minimum $x_0 \ge 3$ ($\forall t,\, x_0 \le T^t(x_0)$) and every step count $L \ge 1$ inside the horizon $C_9 L^{10} < 3 x_0$ (meaning $L \lesssim x_0^{1/10}$ steps, which is exponential in the bit-length $B \approx \log_2 x_0$!), the orbit strictly stays above the critical line:
+\[
+2^L \;<\; 3^m, \qquad\text{or equivalently}\qquad m \;>\; L \log_3 2.
+\]
+\end{theorem}
+
+Figure~\ref{fig:ballot} visualises why this boundary is called a \emph{ballot cone}: just as in the classical ballot problem (where Candidate~A stays strictly ahead of Candidate~B throughout a count), the cumulative odd count $m(L)$ can never touch or cross below the irrational line $L \log_3 2$ anywhere inside $1 \le L < (3 x_0 / C_9)^{1/10}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  % Axes
+  \draw[-{Stealth[length=6pt]},thick] (0,0) -- (11.2,0) node[right] {\small Steps $L$};
+  \draw[-{Stealth[length=6pt]},thick] (0,0) -- (0,6.8) node[above] {\small Odd steps $m(L)$};
+
+  % Shaded forbidden region below L * log_3(2) up to horizon L_max
+  \fill[SoftRose] (0,0) -- (8.8,0) -- (8.8,5.55) -- cycle;
+  \fill[SoftMint,opacity=0.65] (0,0) -- (8.8,5.55) -- (8.8,6.5) -- (0,6.5) -- cycle;
+
+  % Critical line 2^L = 3^m
+  \draw[NavyBlue,very thick] (0,0) -- (10.4,6.56) node[pos=0.58,below,sloped,font=\footnotesize] {$m = L \log_3 2$ ($2^L = 3^m$)};
+
+  % Horizon vertical line
+  \draw[BorderRose,dashed,thick] (8.8,0) -- (8.8,6.6);
+  \node[below,font=\footnotesize,BorderRose] at (8.8,-0.1) {$L_{\max} \approx (3x_0/C_9)^{1/10}$};
+
+  % Sample ballot path staying strictly above
+  \draw[BorderMint,ultra thick]
+    (0,0) -- (0,0.65) -- (0.7,1.3) -- (1.4,1.3) -- (1.4,1.95) -- (2.1,1.95) --
+    (2.1,2.6) -- (2.8,3.25) -- (3.5,3.25) -- (3.5,3.9) -- (4.9,3.9) -- (4.9,4.55) --
+    (5.6,4.55) -- (5.6,5.2) -- (7.0,5.2) -- (7.0,5.85) -- (8.4,5.85) -- (8.4,6.4);
+
+  \node[align=center,font=\small,BorderMint!80!black] at (3.2,5.3) {\textbf{Allowed Ballot Cone}\\($2^L < 3^m$ everywhere)};
+  \node[align=center,font=\small,BorderRose!90!black] at (5.9,1.8) {\textbf{Forbidden Below Line}\\Blocked by~\eqref{eq:logcap} + Wu~\eqref{eq:wu}};
+\end{tikzpicture}
+\caption{The strict forward ballot cone up to $L_{\max} \approx (3x_0/C_9)^{1/10}$. For a $B$-bit integer $x_0 \approx 2^B$, this horizon spans $L_{\max} \asymp 2^{B/10}$ steps, exponentially larger than the $B$ bits needed to specify $x_0$.}
+\label{fig:ballot}
+\end{figure}
+
+In Lean 4, we also prove the full twin theorems extending this repulsion:
+\begin{itemize}[leftmargin=1.8em]
+  \item For divergent orbits, suffix minima repel upward by $u(N + K) - u(N) > u(N)/(C_{\mathrm{rep}} K^9)$ across the ballot horizon (\leandeclline{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean}{296}{unconditional_wu_exponential_ballot_horizon_and_repulsion}, bundled at \texttt{\#541} \leandeclline{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean}{418}{unconditional_exponential_ballot_horizon_and_suffix_minimum_repulsion}).
+  \item For cycles, the minimum $x_{\min}$ satisfies \textbf{two-sided asymmetry}: strictly \emph{above} the line forward up to $C_9 L^{10} < 3 x_{\min}$ and strictly \emph{below} the line backward ($3^{m_{\mathrm{back}}} < 2^L$) over the whole period $1 \le L \le S$, alongside the polynomial cap $x_{\min} \le (C_9/3) S^{10}$ (\texttt{\#542} \leandeclline{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean}{305}{universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion} and \leandeclline{UnconditionalFlagships.lean}{93}{shortcut_cycle_kappa9_polynomial_min_bound}).
+\end{itemize}
+
+\section{The Unconditional Unified Reduction (\texorpdfstring{\texttt{\#550} and \texttt{\#551}}{\#550 and \#551})}
+
+Theorem~\ref{thm:ballotcone} gives us a remarkable unification: define the predicate \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{32}{ObeysStrictForwardBallotCone} to mean that $2^L < 3^m$ holds for every $1 \le L$ with $C_9 L^{10} < 3 x_0$. Notice that this single predicate \textbf{mentions neither cycles nor divergence}: it is purely a property of the first $O(x_0^{1/10})$ shortcut steps of a single integer $x_0$!
+
+Suppose we knew \textbf{ballot-cone extinction above $X_0$}: no integer $x_0 \ge X_0$ satisfies \texttt{ObeysStrictForwardBallotCone}. Inside our \texttt{270}-line standalone Lean module\\
+\centerline{\leanfile{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}}\\
+using \textbf{zero \texttt{abc}, zero OpenAI bridges, and zero \texttt{Seam2B}}, we prove that this single hypothesis implies all three conclusions of Collatz at once:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Every $x_0 \ge \max(3, X_0)$ drops strictly below itself} in finite time (\leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{129}{forward_min_obeys_strict_ballot_cone_of_wu_kappa9} by contrapositive).
+  \item \textbf{No divergent orbits (\texttt{Tier 3C Stage 2}):} If an orbit $T^t(n) \to \infty$, then past some step $N$ every iterate satisfies $T^t(n) \ge \max(3, X_0)$. By the Well-Ordering Principle (\texttt{Nat.find}), the tail set $\{T^t(n) : t \ge N\}$ has a smallest integer $x_0$. That $x_0$ is a forward minimum $\ge \max(3, X_0)$, contradicting (1)! (\leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{181}{ballot_cone_extinction_implies_no_divergent_shortcut_orbits}).
+  \item \textbf{No large cycles (\texttt{Tier 3A} across all seams, with zero \texttt{Seam2B}):} Any cycle with minimum $x_{\min} \ge \max(3, X_0)$ trivially satisfies $T^t(x_{\min}) \ge x_{\min}$ for all $t$, contradicting (1) immediately without ever needing to worry about high-altitude cycle excursions!
+  \item \textbf{Full convergence to $1$:} Paired with a finite verification box $2 \le x < X_0 \implies \exists t,\, T^t(x) < x$, strong induction drives every integer $n \ge 1$ down to $1$ (\leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{222}{ballot_cone_extinction_and_finite_box_implies_all_reach_one_shortcut}, bundled in \texttt{\#550} \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{251}{unconditional_unified_ballot_cone_collatz_reduction} and exported in textbook form at \texttt{\#551} \leandeclline{MainTheorem.lean}{221}{textbook_collatz_conjecture_from_unified_ballot_cone_extinction}).
+\end{enumerate}
+
+\section{Structured Cycle Exclusions and the Alternative Two-Wall Route}
+
+Because proving \emph{full} ballot-cone extinction (\texttt{zero} survivors) is just as hard as the full Collatz conjecture, our formalisation also attacks cycles from two complementary angles: ruling out huge structured families unconditionally, and compressing the general cycle problem (\texttt{Tier 3A}) into the mildest possible conditional thresholds.
+
+\subsection{Unconditional Cycle and \texorpdfstring{$p$}{p}-Adic Flagships (\texorpdfstring{\texttt{149}}{149}-File Reviewers' Cone)}
+Inside the clean \leanfile{UnconditionalFlagships.lean} target, we prove:
+\begin{itemize}[leftmargin=1.8em]
+  \item \textbf{Closed-Form Christoffel Congruence Modulo $D$:} For perfectly balanced (Sturmian/Christoffel) parity words, $(3^{A_r} - 2^r) C(w) \equiv \text{single monomial} \pmod{2^S - 3^A}$\\ (\leandeclline{CollatzAnalytic/ChristoffelClosedFormModD.lean}{341}{christoffelC_closed_form_monomial_mod_cycleDen}).
+  \item \textbf{Birman--Williams Lorenz Braid Unknot Theorem:} Viewing a Collatz cycle as a periodic braid on a branched template (like Lorenz knots), a positive cycle realises a zero-defect torus braid if and only if it is the trivial unknot $\{1, 2\}$ (\leandeclline{CollatzAnalytic/LorenzBraidKnotRigidity.lean}{247}{unknot_unique_torus_braid_collatz_cycle}).
+  \item \textbf{Perturbed Sturmian Effective Finiteness:} Effective exclusions for adjacent swaps (\leandeclline{CollatzAnalytic/AdjacentSwapEffectiveFiniteness.lean}{543}{adjacent_swap_christoffel_effective_finiteness}), $1$-run transpositions (\leandeclline{CollatzAnalytic/RunTranspositionEffectiveFiniteness.lean}{306}{one_run_transposition_dual_pinch_and_effective_finiteness}), and linear Sturmian defect families in polynomial boxes (\leandeclline{CollatzAnalytic/LinearDefectPolyBoxExclusion.lean}{486}{parametric_linear_sturmian_defect_poly_box_finiteness}).
+  \item \textbf{Unconditional $p$-Adic Prime Growth:} The greatest prime factor $\mathrm{gpf}(2^S - 3^A)$ tends unconditionally to $+\infty$ along cycle denominators (\leandeclline{CollatzAnalytic/PadicTwoLogUnconditional.lean}{333}{unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop}).
+\end{itemize}
+
+\subsection{The Two-Wall Cycle Reduction (\texorpdfstring{\texttt{\#543}}{\#543})}
+In Campaign~82, assuming an irrationality exponent of $2$ for $\log 2/\log 3$ (OpenAI Family \texttt{382}) and an effective \texttt{abc}-style radical bound for $2^S - 3^m$ (OpenAI Family \texttt{383}), Tier 3A reduced to three seams (\texttt{NarrowedSeam1}, \texttt{Seam2A}, \texttt{Seam2B}: \leandeclline{MainTheorem.lean}{173}{textbook_collatz_no_nontrivial_cycles_from_refined_seams}).
+
+Campaign~87 eliminated \texttt{Seam2A} cleanly as a separate obstacle (\leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{389}{parametric_tier3a_two_wall_reduction}, wired at \leandeclline{MainTheorem.lean}{188}{textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls}). By proving \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{99}{frontier_cycle_block_endpoint_slope_lock}, even if a cycle spikes far above $35 x_{\min}$ inside a block, merely checking that the trajectory is back inside $[X, 35X]$ at $k+1$ evenly spaced checkpoints locks the block's odd-step slope! Thus cycles reduce to just \textbf{two walls}:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Wall 1 (\leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{60}{checkpointSurvivorSet}):} Show that at most $C_k X^\beta$ integers in $[X, 35X]$ with $\beta < 100/201 \approx 0.4975$ survive $k$ checkpoints (using \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{213}{parametric_k_checkpoint_pigeonhole}). Notice $\beta < 0.4975$ is far milder than full extinction ($\beta < 0$), at the price of still needing Wall~2!
+  \item \textbf{Wall 2 (\leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{68}{ParametricHighAltitudeExclusion}):} Rule out cycles spending at least $S/(2(k+1))$ steps strictly above $35 x_{\min}$ (at $k=1$, identical to \texttt{Seam2B}).
+\end{enumerate}
+
+\section{Honest Map of What Still Blocks a Full Proof}
+
+Why could we not close Wall~1, Wall~2, or full ballot-cone extinction, even after cross-checking against the \texttt{380}-family OpenAI mathematics corpus? Because we have hit \textbf{two genuine foundational barriers of modern number theory}, catalogued rigorously across \texttt{186} dead-end entries (\texttt{DE-0001} to \texttt{DE-0186}) so future work does not repeat failed turns:
+
+\begin{barrierbox}[Wall A (\texttt{DE-0183}): The Shift-Invariance and $\sqrt{N}$ Parseval Barrier]
+Divide the $L$-bit integers $[0, 2^L)$ into $2^{L - B}$ shifted boxes $t \cdot 2^B + [0, 2^B)$ ($t = 0, 1, \dots$). Our genuine Collatz ballot-cone integers sit inside the \textbf{first box $t = 0$} ($x_0 < 2^B$). Because there are roughly $2^{0.95 L}$ strict ballot words, almost every shifted box $t \ne 0$ genuinely contains ballot solutions!
+
+\smallskip
+Consequently, \textbf{any method whose upper bound treats all shifts $t$ symmetrically} (including taking absolute values of Fourier or Walsh--Hadamard coefficients, $L^q$-flattening across bins, or generic $3$-adic digit entropy) faces a mathematical hard floor of $\sqrt{|\mathcal{W}|} \approx 2^{0.475 L}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item Inside the \emph{sub-Parseval} zone ($\alpha = 1 - B/L < 0.475$), unsigned Fourier gives real new bounds (beating the $1$-block barrier $0.949956$ toward $\approx 0.905$).
+  \item To cross $\beta < 100/201$ (\textbf{Wall 1}) or $\beta < 0$ (\textbf{Unified Extinction}), one needs a genuinely \emph{phase-sensitive} or \emph{zero-box-specific} principle that separates $t = 0$ from generic $t \ne 0$. No paper in our OpenAI corpus survey bridges this gap for deterministic Collatz carries.
+\end{itemize}
+\end{barrierbox}
+
+\begin{barrierbox}[Wall B (\texttt{DE-0168}): The Variable-Arity $m$-Term Integrality Barrier (\texttt{Seam2B})]
+On Wall~2 (\texttt{Seam2B}), a hypothetical high-altitude cycle satisfies $(2^S - 3^m) x_{\min} = C(w)$ with $x_{\min} \lesssim S^{2.01}$ and peak height around $x_{\min} \exp(\Theta(\sqrt{S}))$. Why do big Diophantine hammers like \texttt{abc}, Vojta's conjecture, and $p$-adic Schanuel stall here?
+
+\smallskip
+Because those theorems bound \textbf{fixed-dimension equations} (a fixed number of terms, such as $a + b = c$), whereas $C(w) = \sum_{j=0}^{m-1} 3^{m-1-j} 2^{A_j}$ has $m \asymp S \to \infty$ summands! In \texttt{DE-0168}, rational pseudo-cycles $C(w)/(2^S - 3^m) \in \mathbb{Z}[1/D]_+$ replicate every local congruence, smooth-$2$-adic, and Archimedean profile of an integer cycle while failing only global divisibility $(2^S - 3^m) \mid C(w)$. Separating an $m$-term exponential sum that merely \emph{is} divisible by $2^S - 3^m$ from one that has a small integer quotient remains completely open.
+\end{barrierbox}
+
+\subsection{Master Index of Key Lean 4 Files and Functions}
+
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{4.9cm} @{}}
+\toprule
+\textbf{Lean 4 File} & \textbf{Function / Theorem (with Line)} & \textbf{Role in Proof} \\
+\midrule
+\endhead
+\leanfile{MainTheorem.lean} & \leandeclline{MainTheorem.lean}{42}{collatzStep} & Textbook un-shortcut Collatz map. \\
+\leanfile{MainTheorem.lean} & \leandeclline{MainTheorem.lean}{144}{tier3a_implies_textbook_collatz_no_nontrivial_cycles}, \leandeclline{MainTheorem.lean}{173}{textbook_collatz_no_nontrivial_cycles_from_refined_seams} & Shortcut no-cycles $\implies$ textbook no-cycles; Campaign~82 narrowed-seam entry. \\
+\leanfile{MainTheorem.lean} & \leandeclline{MainTheorem.lean}{188}{textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls} & Conditional two-wall cycle theorem (\texttt{\#543}). \\
+\leanfile{MainTheorem.lean} & \leandeclline{MainTheorem.lean}{221}{textbook_collatz_conjecture_from_unified_ballot_cone_extinction} & Unconditional unified ballot-cone Collatz reduction (\texttt{\#551}). \\
+\midrule
+\leanfile{UnconditionalFlagships.lean} & \leandeclline{UnconditionalFlagships.lean}{69}{nonperiodic_shortcut_orbit_nineteen_twentieths_summable} & Unconditional $\sum T^t(x_0)^{-19/20} < \infty$ (\texttt{149}-file cone). \\
+\leanfile{UnconditionalFlagships.lean} & \leandeclline{UnconditionalFlagships.lean}{79}{one_run_transposition_sturmian_effective_finiteness} & $1$-run transposition Sturmian cycle exclusion. \\
+\leanfile{UnconditionalFlagships.lean} & \leandeclline{UnconditionalFlagships.lean}{93}{shortcut_cycle_kappa9_polynomial_min_bound} & Unconditional $x_{\min} \le (C_9/3) S^{10}$ bound. \\
+\midrule
+\leanfile{CollatzAnalytic/CycleWordFoundations.lean} & \leandeclline{CollatzAnalytic/CycleWordFoundations.lean}{36}{shortcutStep}, \leandeclline{CollatzAnalytic/CycleWordFoundations.lean}{40}{iterShortcut}, \leandeclline{CollatzAnalytic/CycleWordFoundations.lean}{45}{parityVec} & Core shortcut map, iteration, and parity words. \\
+\leanfile{CollatzAnalytic/Tier3AFrontierProblem.lean} & \leandeclline{CollatzAnalytic/Tier3AFrontierProblem.lean}{47}{Tier3A_NoNontrivialPositiveCycles}, \leandeclline{CollatzAnalytic/Tier3AFrontierProblem.lean}{117}{FrontierCycleWitness} & Formal statement of Tier 3A and cycle witness structure. \\
+\midrule
+\leanfile{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean} & \leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{184}{binaryEntropy_log3_two_lt_nineteen_twentieths} & Proves $H_2(\log_3 2) < 19/20$. \\
+\leanfile{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean} & \leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{344}{forward_invariant_inj_prefix_card_bound} & $O(2^{\beta K})$ card bound on $T$-invariant injective sets. \\
+\leanfile{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean} & \leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{666}{nonperiodic_shortcut_orbit_rpow_summable}, \leandeclline{CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean}{684}{shortcutStep_log_step_bound} & Sub-unit $\sigma$-summability and single-step $\log$ bound. \\
+\midrule
+\leanfile{CollatzAnalytic/TwoLogWuPadeKappa9.lean} & \leandeclline{CollatzAnalytic/TwoLogWuPadeKappa9.lean}{507}{linear_form_two_log_kappa9_unconditional} & Unconditional Wu $\kappa = 9$ lower bound for $|L\log 2 - m\log 3|$. \\
+\leanfile{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean} & \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{32}{ObeysStrictForwardBallotCone}, \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{56}{forward_min_is_odd}, \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{67}{forward_min_log_cap} & Strict ballot-cone predicate, oddness of minima, and $5$-line $\log$ cap. \\
+\leanfile{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean} & \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{129}{forward_min_obeys_strict_ballot_cone_of_wu_kappa9} & All forward minima obey ballot cone to $C_9 L^{10} < 3 x_0$. \\
+\leanfile{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean} & \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{181}{ballot_cone_extinction_implies_no_divergent_shortcut_orbits}, \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{222}{ballot_cone_extinction_and_finite_box_implies_all_reach_one_shortcut}, \leandeclline{CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean}{251}{unconditional_unified_ballot_cone_collatz_reduction} & Unified Tier 3A + 3C extinction reduction (\texttt{\#550}, \texttt{62}-file cone). \\
+\midrule
+\leanfile{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean} & \leandeclline{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean}{296}{unconditional_wu_exponential_ballot_horizon_and_repulsion}, \leandeclline{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean}{418}{unconditional_exponential_ballot_horizon_and_suffix_minimum_repulsion} & Suffix-minimum ballot horizon \& repulsion (\texttt{\#541}). \\
+\leanfile{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean} & \leandeclline{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean}{49}{frontier_cycle_half_elements_super_power_floor}, \leandeclline{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean}{305}{universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion} & $S^{20/19}$ half-cycle floor \& two-sided ballot cone (\texttt{\#542}). \\
+\midrule
+\leanfile{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean} & \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{60}{checkpointSurvivorSet}, \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{68}{ParametricHighAltitudeExclusion}, \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{99}{frontier_cycle_block_endpoint_slope_lock}, \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{213}{parametric_k_checkpoint_pigeonhole}, \leandeclline{CollatzAnalytic/ParametricCheckpointSeamCollapseCore.lean}{389}{parametric_tier3a_two_wall_reduction} & Two-wall cycle reduction eliminating \texttt{Seam2A} (\texttt{\#543}). \\
+\leanfile{CollatzAnalytic/ChristoffelClosedFormModD.lean} & \leandeclline{CollatzAnalytic/ChristoffelClosedFormModD.lean}{341}{christoffelC_closed_form_monomial_mod_cycleDen} & Closed-form Stern--Brocot Christoffel congruence mod $D$. \\
+\leanfile{CollatzAnalytic/LorenzBraidKnotRigidity.lean} & \leandeclline{CollatzAnalytic/LorenzBraidKnotRigidity.lean}{247}{unknot_unique_torus_braid_collatz_cycle} & Lorenz torus-braid unknot rigidity theorem. \\
+\leanfile{CollatzAnalytic/AdjacentSwapEffectiveFiniteness.lean} & \leandeclline{CollatzAnalytic/AdjacentSwapEffectiveFiniteness.lean}{543}{adjacent_swap_christoffel_effective_finiteness} & Adjacent-swap Christoffel effective finiteness. \\
+\leanfile{CollatzAnalytic/RunTranspositionEffectiveFiniteness.lean} & \leandeclline{CollatzAnalytic/RunTranspositionEffectiveFiniteness.lean}{306}{one_run_transposition_dual_pinch_and_effective_finiteness} & $1$-run transposition dual-pinch effective finiteness. \\
+\leanfile{CollatzAnalytic/LinearDefectPolyBoxExclusion.lean} & \leandeclline{CollatzAnalytic/LinearDefectPolyBoxExclusion.lean}{486}{parametric_linear_sturmian_defect_poly_box_finiteness} & Linear Sturmian defect polynomial-box cycle exclusion. \\
+\leanfile{CollatzAnalytic/PadicTwoLogUnconditional.lean} & \leandeclline{CollatzAnalytic/PadicTwoLogUnconditional.lean}{333}{unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop} & Unconditional $\mathrm{gpf}(2^S - 3^A) \to \infty$. \\
+\leanfile{CollatzSynthesis/UnconditionalNaturalDensityOne.lean} & \leandeclline{CollatzSynthesis/UnconditionalNaturalDensityOne.lean}{417}{tao_remark_1_16_unconditional_natural_density_one} & Unconditional natural-density-$1$ Tao convergence. \\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{9}
+\bibitem{tao2019}
+T.~Tao, ``Almost all orbits of the Collatz map attain almost bounded values,'' \emph{Forum of Mathematics, Pi} \textbf{10} (2022), e12.
+\end{thebibliography}
+
+\end{document}

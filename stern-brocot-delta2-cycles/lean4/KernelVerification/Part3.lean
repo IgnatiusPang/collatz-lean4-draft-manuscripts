@@ -45,6 +45,7 @@ import CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromot
 import CollatzAnalytic.Campaign85ZeroPremiseSubUnitPowerSummabilityAndBallotHorizon
 import CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor
 import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
+import CollatzAnalytic.UnifiedBallotConeCollatzReductionCore
 import UnconditionalFlagships
 import MainTheorem
 
@@ -484,5 +485,11 @@ kernel axiom footprint of declarations `392-462`:
 #print axioms UnconditionalFlagships.one_run_transposition_sturmian_effective_finiteness
 #check @UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound
 #print axioms UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound
+
+-- 550-551. Unified Zero-abc, Zero-Seam2B Ballot-Cone Reduction (#550) & Textbook Entrypoint (#551)
+#check @CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.unconditional_unified_ballot_cone_collatz_reduction
+#print axioms CollatzAnalytic.UnifiedBallotConeCollatzReductionCore.unconditional_unified_ballot_cone_collatz_reduction
+#check @MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
+#print axioms MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-17 -/

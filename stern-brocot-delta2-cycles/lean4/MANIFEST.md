@@ -4,14 +4,15 @@
 - **Upstream Verified Repository:** `collatz-lean4-verified` (`v1.0.0+`, see [`../../references.md`](../../references.md))
 - **Kernel Trust Audit:** Every theorem below compiles with **zero** `sorryAx`, **zero** `Lean.ofReduceBool` / `native_decide`, and depends exclusively on the standard Lean 4 foundational axioms `[propext, Classical.choice, Quot.sound]`.
 
-## 0. Reviewer Entrypoints & Minimal Transitive Dependency Cones (`530` Total `.lean` Files)
+## 0. Reviewer Entrypoints & Minimal Transitive Dependency Cones (`531` Total `.lean` Files)
 
 | Entrypoint / Module | Scope | Transitive `.lean` Cone | Transitive Lines |
 | :--- | :--- | ---: | ---: |
 | [`UnconditionalFlagships.lean`](UnconditionalFlagships.lean) | Standalone `0`-premise unconditional headline theorems (`ChristoffelClosedFormModD`, `LorenzBraidKnotRigidity`, sub-unit shortcut orbit power summability, perturbed Sturmian effective finiteness, `p`-adic prime growth, Wu `kappa = 9`, linear Sturmian defect poly-box, Tao Remark 1.16 natural density `1`) | `149` (`28.1%`) | `76,806` |
 | [`CollatzAnalytic/ChristoffelClosedFormModD.lean`](CollatzAnalytic/ChristoffelClosedFormModD.lean) | Closed-form Stern-Brocot Christoffel congruence modulo `2^S - 3^A` | `7` | `1,907` |
 | [`CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean`](CollatzAnalytic/ZeroPremiseSubUnitOrbitEntropyBootstrapBase.lean) | Sub-unit shortcut orbit power summability (`sigma > H_2(log_3 2)`, including `sigma = 19/20`) | `7` | `2,249` |
-| [`MainTheorem.lean`](MainTheorem.lean) | Textbook `collatzStep` equivalence & conditional Tier 3A reductions (`#535` narrowed seams, `#543` two-wall checkpoint reduction) | `358` | `173,860` |
+| [`CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean`](CollatzAnalytic/UnifiedBallotConeCollatzReductionCore.lean) | Unconditional (`0`-premise, zero-`abc`, zero-`Seam2B`) unified ballot-cone Tier 3A + Tier 3C reduction (`#550`) | `62` | `28,127` |
+| [`MainTheorem.lean`](MainTheorem.lean) | Textbook `collatzStep` equivalence & conditional reductions (`#535` narrowed seams, `#543` two-wall checkpoint reduction, `#551` unified ballot-cone Collatz reduction) | `359` | `174,172` |
 
 ## 1. Primary $\Delta(w) = 2$, $p$-Adic Prime Growth, Transfer Exclusion, Lorenz Braid, Tao (2019/2022) & Barrier Modules (104 Rows / 129 Primary Modules)
 
@@ -212,11 +213,11 @@
 
 ## 3. Standalone Lake Project & End-to-End Kernel Verification
 
-This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete `530`-file `.lean` closure (`524` library modules across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification/Part1.lean`](KernelVerification/Part1.lean), [`KernelVerification/Part2.lean`](KernelVerification/Part2.lean), [`KernelVerification/Part3.lean`](KernelVerification/Part3.lean), [`KernelVerification.lean`](KernelVerification.lean), [`MainTheorem.lean`](MainTheorem.lean), and [`UnconditionalFlagships.lean`](UnconditionalFlagships.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
+This `lean4/` folder is configured as a self-contained Lean 4 (`v4.36.0`) Lake workspace ([`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json)) containing the complete `531`-file `.lean` closure (`525` library modules across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, plus [`KernelVerification/Part1.lean`](KernelVerification/Part1.lean), [`KernelVerification/Part2.lean`](KernelVerification/Part2.lean), [`KernelVerification/Part3.lean`](KernelVerification/Part3.lean), [`KernelVerification.lean`](KernelVerification.lean), [`MainTheorem.lean`](MainTheorem.lean), and [`UnconditionalFlagships.lean`](UnconditionalFlagships.lean)) and its captured kernel output [`AXIOM_AUDIT_LOG.txt`](AXIOM_AUDIT_LOG.txt):
 
 ```bash
-# Recompile all 524 library modules + KernelVerification + MainTheorem + UnconditionalFlagships modules fresh from .lean source
-# and assert all 549 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
+# Recompile all 525 library modules + KernelVerification + MainTheorem + UnconditionalFlagships modules fresh from .lean source
+# and assert all 551 audited declarations depend strictly on {propext, Classical.choice, Quot.sound}:
 python3 ../simulations/verify_lean4_kernel.py --rebuild
 <!-- Campaign 87 verification probe (Parametric k-checkpoint endpoint slope locking #543, k=1 Seam-2B equivalence, DE-0183 3-adic Bohr sqrt(N) floor) -->
 python3 ../simulations/verify_campaign87_parametric_checkpoint_and_wall_audit.py

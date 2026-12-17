@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 import Mathlib.Tactic
 import CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore
 import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
+import CollatzAnalytic.UnifiedBallotConeCollatzReductionCore
 
 /-!
 # 30-Second Textbook Collatz Entrypoint & Conditional Two-Wall Reductions (`MainTheorem`)
@@ -27,6 +28,7 @@ open CollatzAnalytic.Seam2BoundaryCrossingShortExcursionAndHighAltitudeSplitCore
 open CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore
 open CollatzAnalytic.ParametricCheckpointSeamCollapseCore
 open CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
+open CollatzAnalytic.UnifiedBallotConeCollatzReductionCore
 
 /-- Irrationality exponent `μ(log 2 / log 3) = 2` (clean mathematical alias). -/
 abbrev LogTwoDivLogThreeIrrationalityExponentTwo : Prop :=
@@ -196,11 +198,52 @@ theorem textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls
     parametric_tier3a_two_wall_reduction.2 k h_per h_abc h_hi hβ0 hβ_lt hCk h_surv
   exact ⟨X_max, fun h_small => tier3a_implies_textbook_collatz_no_nontrivial_cycles (h3a h_small)⟩
 
+private lemma iterShortcut_eq_collatzStep_iterate (t n : ℕ) :
+    ∃ k : ℕ, iterShortcut t n = collatzStep^[k] n := by
+  induction t with
+  | zero => exact ⟨0, rfl⟩
+  | succ t ih =>
+      obtain ⟨k, hk⟩ := ih
+      rw [iterShortcut_succ_right, hk]
+      by_cases hev : (collatzStep^[k] n) % 2 = 0
+      · refine ⟨k + 1, ?_⟩
+        rw [Function.iterate_succ_apply', collatzStep_even hev]
+      · have hodd : (collatzStep^[k] n) % 2 = 1 := by omega
+        refine ⟨k + 2, ?_⟩
+        rw [Function.iterate_succ_apply', Function.iterate_succ_apply', collatzStep_odd_two hodd]
+
+/-- **Conditional Headline Collatz Theorem (Unified Zero-`abc`, Zero-`Seam2B` Ballot-Cone Reduction, `#551`):**
+Unconditionally, there exists `C₉ > 0` such that asymptotic extinction of strict forward
+ballot-cone minima above `X₀` rules out all divergent orbits (`Tier 3C Stage 2`) and all
+`FrontierCycleWitness` cycles with `W.x_min ≥ X₀` (across `NarrowedSeam1`, `Seam2A`, and `Seam2B`
+simultaneously, without `abc` or OpenAI Family `382`). Paired with a finite verification box below
+`X₀`, every positive integer reaches `1` under textbook `collatzStep`. -/
+theorem textbook_collatz_conjecture_from_unified_ballot_cone_extinction :
+    ∃ C₉ : ℝ, 0 < C₉ ∧
+      ∀ X₀ : ℕ, (∀ x₀ : ℕ, X₀ ≤ x₀ → ¬ ObeysStrictForwardBallotCone C₉ x₀) →
+        (∀ n : ℕ, 1 ≤ n → ¬ Filter.Tendsto (fun t : ℕ => iterShortcut t n) Filter.atTop Filter.atTop) ∧
+        (∀ W : FrontierCycleWitness, W.x_min < X₀) ∧
+        ((∀ x : ℕ, 2 ≤ x → x < X₀ → ∃ t : ℕ, iterShortcut t x < x) →
+          ∀ n : ℕ, 1 ≤ n → ∃ k : ℕ, collatzStep^[k] n = 1) := by
+  obtain ⟨C₉, hC9_pos, hred⟩ := unconditional_unified_ballot_cone_collatz_reduction
+  refine ⟨C₉, hC9_pos, fun X₀ hext => ?_⟩
+  obtain ⟨hndiv, hnocyc, hreach⟩ := hred X₀ hext
+  refine ⟨hndiv, ?_, ?_⟩
+  · intro W
+    by_contra hlt
+    have hge : max 3 X₀ ≤ W.x_min := max_le W.hx_ge3 (not_lt.mp hlt)
+    exact hnocyc W.S W.x_min W.hS hge W.hcyc W.hmin
+  · intro hbox n hn
+    obtain ⟨t, ht⟩ := hreach hbox n hn
+    obtain ⟨k, hk⟩ := iterShortcut_eq_collatzStep_iterate t n
+    exact ⟨k, hk ▸ ht⟩
+
 end MainTheorem
 
 #print axioms MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles
 #print axioms MainTheorem.textbook_collatz_no_nontrivial_cycles_from_refined_seams
 #print axioms MainTheorem.textbook_collatz_no_nontrivial_cycles_from_checkpoint_two_walls
+#print axioms MainTheorem.textbook_collatz_conjecture_from_unified_ballot_cone_extinction
 #print axioms CollatzAnalytic.RefinedTier3ANarrowedSeamsMasterCore.refined_tier3a_narrowed_seams_master
 
 -- APAF Bioinformatics | MainTheorem.lean | Approved | 2026-12-17
