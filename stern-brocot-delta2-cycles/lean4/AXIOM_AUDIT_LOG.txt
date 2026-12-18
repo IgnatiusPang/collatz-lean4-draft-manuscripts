@@ -21308,6 +21308,1333 @@ CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_n
 'CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.multi_cut_tower_and_bounded_zero_run_ghost_evacuation : (∀
+    (Sⱼ d : ℕ) (w : ℕ → Bool),
+    ∃ Q,
+      CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC (Sⱼ + d) w =
+        3 ^
+              (CollatzAnalytic.TwoSwapCutRotation.onesTotal (Sⱼ + d) w -
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal Sⱼ w) *
+            CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC Sⱼ w +
+          2 ^ Sⱼ * Q) ∧
+  (∀ {B Hⱼ Sⱼ S D z : ℕ} {w : ℕ → Bool},
+      Hⱼ ≤ Sⱼ →
+        Sⱼ ≤ S →
+          S ≤ 21 * B →
+            (∀ (j : ℕ), Hⱼ ≤ j → j < Sⱼ → w j = true) →
+              2 ^ S + D = 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w →
+                2 ^ (21 * B) ∣ D * z + CollatzAnalytic.TwoSwapCutRotation.wordC S w →
+                  2 ^ Sⱼ ∣
+                    3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal Hⱼ w * (z + 1) +
+                      CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC Hⱼ w) ∧
+    (∀ {c x₀ : ℤ},
+        c % 2 = 1 →
+          ∀ {Hⱼ Sⱼ L : ℕ},
+            Hⱼ ≤ Sⱼ →
+              Sⱼ ≤ L →
+                (∀ (j : ℕ),
+                    Hⱼ ≤ j →
+                      j < Sⱼ →
+                        CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀ j =
+                          true) →
+                  2 ^ Sⱼ ∣
+                    3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal Hⱼ
+                            (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                              x₀) *
+                        (x₀ + c) +
+                      c *
+                        ↑(CollatzAnalytic.RationalGhostTopologicalDensityCore.zeroWordC Hⱼ
+                            (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                              x₀))) ∧
+      (∀ {B u₀ r₁ u₁ r₂ b D z : ℕ},
+          4 ≤ B →
+            1 ≤ u₀ →
+              1 ≤ r₁ →
+                1 ≤ u₁ →
+                  1 ≤ r₂ →
+                    1 ≤ b →
+                      u₀ + r₁ + u₁ + r₂ + b ≤ 20 * B →
+                        2 ^ (u₀ + r₁ + u₁ + r₂ + b) + D = 3 ^ (u₀ + u₁ + b) →
+                          1 ≤ D →
+                            2 ^ (21 * B) ∣
+                                D * z +
+                                  CollatzAnalytic.TwoSwapCutRotation.wordC (u₀ + r₁ + u₁ + r₂ + b)
+                                    (CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.doubleZeroRunWord
+                                      u₀ r₁ u₁ r₂) →
+                              2 ^ (B + 1) ≤ z) ∧
+        ∀ {B x₀ u₀ r₁ u₁ r₂ u₂ r₃ u₃ r₄ u₄ : ℕ},
+          6 ≤ B →
+            x₀ ∈
+                CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1)) (21 * B) →
+              1 ≤ r₁ →
+                1 ≤ u₁ →
+                  1 ≤ r₂ →
+                    1 ≤ u₂ →
+                      1 ≤ r₃ →
+                        1 ≤ u₃ →
+                          1 ≤ r₄ →
+                            1 ≤ u₄ →
+                              u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ + r₄ + u₄ ≤ 21 * B →
+                                (∀ j < u₀, (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) = true) →
+                                  (∀ (j : ℕ),
+                                      u₀ ≤ j →
+                                        j < u₀ + r₁ →
+                                          (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) = false) →
+                                    (∀ (j : ℕ),
+                                        u₀ + r₁ ≤ j →
+                                          j < u₀ + r₁ + u₁ →
+                                            (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) = true) →
+                                      (∀ (j : ℕ),
+                                          u₀ + r₁ + u₁ ≤ j →
+                                            j < u₀ + r₁ + u₁ + r₂ →
+                                              (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) =
+                                                false) →
+                                        (∀ (j : ℕ),
+                                            u₀ + r₁ + u₁ + r₂ ≤ j →
+                                              j < u₀ + r₁ + u₁ + r₂ + u₂ →
+                                                (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) =
+                                                  true) →
+                                          (∀ (j : ℕ),
+                                              u₀ + r₁ + u₁ + r₂ + u₂ ≤ j →
+                                                j < u₀ + r₁ + u₁ + r₂ + u₂ + r₃ →
+                                                  (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) =
+                                                    false) →
+                                            (∀ (j : ℕ),
+                                                u₀ + r₁ + u₁ + r₂ + u₂ + r₃ ≤ j →
+                                                  j < u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ →
+                                                    (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) =
+                                                      true) →
+                                              (∀ (j : ℕ),
+                                                  u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ ≤ j →
+                                                    j < u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ + r₄ →
+                                                      (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 ==
+                                                          1) =
+                                                        false) →
+                                                (∀ (j : ℕ),
+                                                    u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ + r₄ ≤ j →
+                                                      j < u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ + r₄ + u₄ →
+                                                        (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 ==
+                                                            1) =
+                                                          true) →
+                                                  u₀ + r₁ + u₁ + r₂ + u₂ + r₃ + u₃ + r₄ + u₄ < 20 * B
+'CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.multi_cut_tower_and_bounded_zero_run_ghost_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution : (∀
+    {c x₀ : ℤ},
+    c % 2 = 1 →
+      ∀ {H u : ℕ},
+        (∀ (j : ℕ),
+            H ≤ j →
+              j < H + u →
+                CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀ j = true) →
+          2 ^ u ∣
+            CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c H x₀ +
+              c) ∧
+  (∀ {c x₀ q_prev q_cur : ℤ},
+      c % 2 = 1 →
+        ∀ {H_prev S_prev H_cur u_cur : ℕ},
+          H_prev ≤ S_prev →
+            S_prev ≤ H_cur →
+              1 ≤ H_cur - S_prev →
+                (∀ (j : ℕ),
+                    H_prev ≤ j →
+                      j < S_prev →
+                        CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀ j =
+                          true) →
+                  (∀ (j : ℕ),
+                      S_prev ≤ j →
+                        j < H_cur →
+                          CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀
+                              j =
+                            false) →
+                    CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c
+                            H_prev x₀ +
+                          c =
+                        2 ^ (S_prev - H_prev) * q_prev →
+                      CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c
+                              H_cur x₀ +
+                            c =
+                          2 ^ u_cur * q_cur →
+                        have u_prev := S_prev - H_prev;
+                        have r := H_cur - S_prev;
+                        2 ^ (r + u_cur) * q_cur - 3 ^ u_prev * q_prev = c * (2 ^ r - 1) ∧
+                          (c = 1 → 3 ^ u_prev * q_prev < 2 ^ (r + u_cur) * q_cur) ∧
+                            (c = -1 → 2 ^ (r + u_cur) * q_cur < 3 ^ u_prev * q_prev) ∧
+                              (1 ≤ u_prev → ¬3 ∣ c → Odd r → ¬3 ∣ q_cur) ∧
+                                (1 ≤ u_prev → Even r → 3 ∣ q_cur) ∧
+                                  ∀ e < u_prev,
+                                    ¬3 ∣ c →
+                                      3 ^ e ∣ 2 ^ r - 1 →
+                                        ¬3 ^ (e + 1) ∣ 2 ^ r - 1 → 3 ^ e ∣ q_cur ∧ ¬3 ^ (e + 1) ∣ q_cur) ∧
+    ((∀ {B x₀ H S_prev r u : ℕ},
+          6 ≤ B →
+            x₀ ∈
+                CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1)) (21 * B) →
+              1 ≤ u →
+                S_prev ≤ 21 * B →
+                  S_prev + r + u ≤ 21 * B →
+                    (∀ t ≤ 21 * B,
+                        (3 ^
+                            CollatzAnalytic.TwoSwapCutRotation.onesTotal t fun k =>
+                              CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ≤
+                          2 ^ (t + H)) →
+                      (∀ (j : ℕ),
+                          S_prev ≤ j →
+                            j < S_prev + r →
+                              (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) = false) →
+                        (∀ (j : ℕ),
+                            S_prev + r ≤ j →
+                              j < S_prev + r + u →
+                                (CollatzAnalytic.CycleWordFoundations.iterShortcut j x₀ % 2 == 1) = true) →
+                          r + u ≤ H + B + 2) ∧
+        ∀ (k L B H : ℕ) (S : ℕ → ℕ),
+          S 0 ≤ B + 1 → L ≤ S k → (∀ j < k, S (j + 1) ≤ S j + (H + B + 2)) → L ≤ (k + 1) * (H + B + 2)) ∧
+      ((∃ C₉,
+            0 < C₉ ∧
+              ∀ {B L : ℕ},
+                1 ≤ B →
+                  1 ≤ L →
+                    C₉ * ↑L ^ 10 < 3 * 2 ^ B →
+                      CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B L ⊆
+                        CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B) (2 ^ (B + 1))
+                          L) ∧
+          ∃ c₀,
+            0 < c₀ ∧
+              ∃ B_exp,
+                ∀ (B : ℕ),
+                  B_exp ≤ B →
+                    have L := ⌊c₀ * 2 ^ (↑B / 10)⌋₊;
+                    21 * B < L ∧
+                      L < 3 * 2 ^ B ∧
+                        CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B L ⊆
+                            CollatzAnalytic.LinearHorizonSubShellExtinctionCore.ballotWitnessFinset (2 ^ B)
+                              (2 ^ (B + 1)) L ∧
+                          ∀ x₀ ∈ CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B L,
+                            2 ^ (L - B) * CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ <
+                              3 *
+                                3 ^
+                                  CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∧
+        (∀ (B₁ B₂ : ℕ) (u v : ℕ → Bool),
+            CollatzAnalytic.TwoSwapCutRotation.onesTotal (B₁ + B₂)
+                  (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord B₁ u v) =
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal B₁ u + CollatzAnalytic.TwoSwapCutRotation.onesTotal B₂ v ∧
+              CollatzAnalytic.TwoSwapCutRotation.wordC (B₁ + B₂)
+                    (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord B₁ u v) =
+                  3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal B₂ v *
+                      CollatzAnalytic.TwoSwapCutRotation.wordC B₁ u +
+                    2 ^ B₁ * CollatzAnalytic.TwoSwapCutRotation.wordC B₂ v ∧
+                have a₁ := CollatzAnalytic.TwoSwapCutRotation.onesTotal B₁ u;
+                have a₂ := CollatzAnalytic.TwoSwapCutRotation.onesTotal B₂ v;
+                CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.inv2ThreePow (a₁ + a₂) ^
+                      (B₁ + B₂) *
+                    ↑(CollatzAnalytic.TwoSwapCutRotation.wordC (B₁ + B₂)
+                        (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord B₁ u v)) =
+                  3 ^ a₂ *
+                      (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.inv2ThreePow (a₁ + a₂) ^
+                          (B₁ + B₂) *
+                        ↑(CollatzAnalytic.TwoSwapCutRotation.wordC B₁ u)) +
+                    CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.inv2ThreePow (a₁ + a₂) ^ B₂ *
+                      ↑(CollatzAnalytic.TwoSwapCutRotation.wordC B₂ v)) ∧
+          ∀ (a₁ k : ℕ),
+            2 ^ k < 3 ^ a₁ →
+              Set.InjOn
+                (fun r =>
+                  CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.inv2ThreePow a₁ ^ k * ↑r)
+                ↑(Finset.range (2 ^ k))
+'CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation : ((∀
+      (B₁ B₂ B₃ : ℕ) (u v w : ℕ → Bool),
+      CollatzAnalytic.TwoSwapCutRotation.onesTotal (B₁ + B₂ + B₃)
+            (CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.concat3NatWord B₁ B₂ u v w) =
+          CollatzAnalytic.TwoSwapCutRotation.onesTotal B₁ u + CollatzAnalytic.TwoSwapCutRotation.onesTotal B₂ v +
+            CollatzAnalytic.TwoSwapCutRotation.onesTotal B₃ w ∧
+        CollatzAnalytic.TwoSwapCutRotation.wordC (B₁ + B₂ + B₃)
+            (CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.concat3NatWord B₁ B₂ u v w) =
+          3 ^ (CollatzAnalytic.TwoSwapCutRotation.onesTotal B₂ v + CollatzAnalytic.TwoSwapCutRotation.onesTotal B₃ w) *
+                CollatzAnalytic.TwoSwapCutRotation.wordC B₁ u +
+              3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal B₃ w * 2 ^ B₁ *
+                CollatzAnalytic.TwoSwapCutRotation.wordC B₂ v +
+            2 ^ (B₁ + B₂) * CollatzAnalytic.TwoSwapCutRotation.wordC B₃ w) ∧
+    (∀ {B₃ k a₁ m₁ : ℕ} {η_tilde ξ : ℤ},
+        0 < |η_tilde| →
+          |η_tilde| < 3 ^ a₁ → |ξ| < 2 ^ k → 2 ^ (B₃ + k) * 3 ^ a₁ ≤ 3 ^ m₁ → ¬3 ^ m₁ ∣ 2 ^ (B₃ + k) * η_tilde - ξ) ∧
+      ∀ (L : ℕ) (v : ℕ → Bool),
+        CollatzAnalytic.TwoSwapCutRotation.onesTotal (3 + L)
+              (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord 3
+                CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.word100 v) =
+            1 + CollatzAnalytic.TwoSwapCutRotation.onesTotal L v ∧
+          CollatzAnalytic.TwoSwapCutRotation.onesTotal (3 + L)
+                (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord 3
+                  CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.word001 v) =
+              1 + CollatzAnalytic.TwoSwapCutRotation.onesTotal L v ∧
+            CollatzAnalytic.TwoSwapCutRotation.wordC (3 + L)
+                (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord 3
+                  CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.word001 v) =
+              CollatzAnalytic.TwoSwapCutRotation.wordC (3 + L)
+                  (CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.concatNatWord 3
+                    CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.word100 v) +
+                3 ^ (1 + CollatzAnalytic.TwoSwapCutRotation.onesTotal L v)) ∧
+  (∀ (k d : ℕ),
+      (∀ (q r : ℕ), 1 ≤ q → q < 3 ^ d → 1 ≤ r → r < 2 ^ k → 2 ^ k * ↑q - 3 ^ d * ↑r ≠ 0) ∧
+        Set.InjOn (fun p => 2 ^ k * ↑p.1 - 3 ^ d * ↑p.2) ↑(Finset.Ico 1 (3 ^ d) ×ˢ Finset.Ico 1 (2 ^ k))) ∧
+    (∀ {r J j_a k : ℕ},
+        j_a ≤ J →
+          ∀ {u₁ ξ₁ u₂ ξ₂ : ℤ},
+            3 ^ (J + 1) ∣ 2 ^ r * u₁ - ξ₁ →
+              3 ^ (J + 1) ∣ 2 ^ r * u₂ - ξ₂ →
+                26 * |u₁| < 3 ^ (j_a + 1) →
+                  26 * |u₂| < 3 ^ (j_a + 1) →
+                    |ξ₁| ≤ 2 ^ (2 * k) → |ξ₂| ≤ 2 ^ (2 * k) → 2 ^ (2 * k) < 13 * 3 ^ (J - j_a) → u₁ * ξ₂ = u₂ * ξ₁) ∧
+      (∀ {B x₀ k : ℕ},
+          1 ≤ x₀ →
+            x₀ < 2 ^ (B + 1) →
+              ∀ (H S : ℕ → ℕ),
+                (∀ j ≤ k, H j ≤ S j) →
+                  (∀ j < k, S j ≤ H (j + 1)) →
+                    (∀ t < H 0, (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 == 1) = false) →
+                      (∀ j ≤ k,
+                          ∀ (t : ℕ),
+                            H j ≤ t →
+                              t < S j → (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 == 1) = true) →
+                        (∀ j < k,
+                            ∀ (t : ℕ),
+                              S j ≤ t →
+                                t < H (j + 1) →
+                                  (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 == 1) = false) →
+                          ↑(S k) ≤
+                            (↑B + 2) * ((Real.log 3 / Real.log 2) ^ (k + 1) - 1) / (Real.log 3 / Real.log 2 - 1)) ∧
+        (∀ {B k : ℕ},
+            6 ≤ B →
+              k ≤ 4 → (↑B + 2) * ((Real.log 3 / Real.log 2) ^ (k + 1) - 1) / (Real.log 3 / Real.log 2 - 1) < 21 * ↑B) ∧
+          ∃ c₀,
+            0 < c₀ ∧
+              ∃ B_lin,
+                ∀ (B : ℕ),
+                  B_lin ≤ B →
+                    have L := ⌊c₀ * 2 ^ (↑B / 10)⌋₊;
+                    ∀ x₀ ∈ CollatzAnalytic.DivergenceUpwardExitFrequentShellCore.upwardExitFinset B L,
+                      ∀ (k : ℕ) (H S : ℕ → ℕ),
+                        (∀ j ≤ k, H j ≤ S j) →
+                          (∀ j < k, S j ≤ H (j + 1)) →
+                            (∀ t < H 0, (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 == 1) = false) →
+                              (∀ j ≤ k,
+                                  ∀ (t : ℕ),
+                                    H j ≤ t →
+                                      t < S j →
+                                        (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 == 1) = true) →
+                                (∀ j < k,
+                                    ∀ (t : ℕ),
+                                      S j ≤ t →
+                                        t < H (j + 1) →
+                                          (CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 == 1) = false) →
+                                  L ≤ S k → ↑B / 20 ≤ ↑k
+'CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore.even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge : ((∀
+      {P : ℕ} {w : ℕ → Bool},
+      CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord (2 * P) w →
+        CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.evenStepBallotWord P w) ∧
+    (∀ {P M : ℕ} {σ : Fin P → Fin 3},
+        CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.IsEvenStepBallotSkeleton P M σ →
+          (∀ (τ : Fin P → Bool),
+              CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.evenStepBallotWord P
+                  (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.wordOfSkel σ τ) ∧
+                CollatzAnalytic.TwoSwapCutRotation.onesTotal (2 * P)
+                    (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.wordOfSkel σ τ) =
+                  M) ∧
+            (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.skelSwapChoices σ).card =
+              2 ^ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.swapCount σ) ∧
+      ∀ (P : ℕ) (σ : Fin P → Fin 3) (γ : ℝ),
+        ‖∑ τ ∈ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.skelSwapChoices σ,
+              Complex.exp
+                (2 * ↑Real.pi * Complex.I *
+                  (↑γ *
+                    ↑↑(CollatzAnalytic.TwoSwapCutRotation.wordC (2 * P)
+                          (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.wordOfSkel σ τ))))‖ =
+          2 ^ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.swapCount σ *
+            ∏ s with ↑(σ s) = 1,
+              |Real.cos
+                  (Real.pi *
+                    (γ *
+                      ↑(3 ^ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.remOnesAfter σ s *
+                          2 ^ (2 * ↑s))))|) ∧
+  ((∀ {M : ℕ},
+        16 ≤ M →
+          ∀ (Y : ℤ),
+            0 ≤ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi1 M Y ∧
+              0 ≤ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi2 M Y ∧
+                (0 ≤ Y ∧ Y < ↑M →
+                    1 ≤
+                      CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi1 M Y +
+                        CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi2 M Y) ∧
+                  ∑ n ∈ {-1, 0, 1},
+                      (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi1 M (Y + n * ↑M) +
+                        CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi2 M (Y + n * ↑M)) ≤
+                    2) ∧
+      (∀ (W L_A : ℕ),
+          1 ≤ W →
+            ∀ (θ : ℝ),
+              Real.sin (Real.pi * θ) ≠ 0 →
+                ‖∑ Z ∈ Finset.Ico (-↑W + 1) ↑L_A,
+                      ↑(CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.trapPhi W L_A Z) *
+                        Complex.exp (2 * ↑Real.pi * Complex.I * ↑θ * ↑Z)‖ ≤
+                  1 / (↑W * |Real.sin (Real.pi * θ)| ^ 2)) ∧
+        (∀ (t : ℝ), |t| ≤ 1 / 2 → 2 * |t| ≤ |Real.sin (Real.pi * t)|) ∧
+          ∀ (H₀ N : ℕ), 2 ≤ H₀ → ∑ h ∈ Finset.Ico H₀ N, 1 / ↑h ^ 2 ≤ 2 / ↑H₀) ∧
+    (∀ (n R : ℕ) (wt : (Fin n → Fin 3) → ℝ) (good : (Fin n → Fin 3) → Prop) (loudCount : (Fin n → Fin 3) → ℕ)
+        (prodCos : (Fin n → Fin 3) → ℝ) (p_min δ_c : ℝ),
+        0 ≤ p_min →
+          p_min ≤ 1 →
+            0 ≤ δ_c →
+              δ_c ≤ 1 →
+                CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore.IsConditionedBridgeSystem n wt good
+                    loudCount prodCos p_min δ_c →
+                  ∑ σ, wt σ * prodCos σ ≤
+                    ∑ σ with ¬(good σ ∧ R ≤ loudCount σ), wt σ + (1 - p_min * δ_c) ^ R * ∑ σ, wt σ) ∧
+      (∀ {k M r H₀ j_a j_b E : ℕ},
+          1 ≤ k →
+            1 ≤ r →
+              r < 2 ^ k →
+                ∀ {η_r ξ_r h u_a : ℤ},
+                  2 ^ k * η_r - ↑r * 3 ^ M = ξ_r →
+                    |ξ_r| ≤ 2 ^ (k - 1) →
+                      |h| ≤ ↑H₀ →
+                        2 ^ k * (↑H₀ + 1) < 3 ^ (j_a + 1) →
+                          j_a ≤ j_b →
+                            3 ^ (j_b + 1) ∣ 2 ^ E * u_a - (ξ_r + 2 ^ k * h) →
+                              ξ_r + 2 ^ k * h ≠ 0 ∧ |ξ_r + 2 ^ k * h| ≤ 2 ^ k * (↑H₀ + 1) ∧ u_a ≠ 0) ∧
+        (∀ {s_lo Δ_max : ℕ} (j : ℕ → ℕ) (isLoud : ℕ → Bool),
+            (∀ (t : ℕ), s_lo ≤ t → j t ≤ j (t + 1) ∧ j (t + 1) ≤ j t + 2) →
+              ∀ (d : ℕ),
+                (∀ (a b : ℕ),
+                    s_lo ≤ a →
+                      a ≤ b → b ≤ s_lo + d → (∀ (t : ℕ), a ≤ t → t < b → isLoud t = false) → j b - j a ≤ Δ_max) →
+                  j (s_lo + d) - j s_lo ≤
+                    Δ_max + (Δ_max + 2) * {s ∈ Finset.Ico s_lo (s_lo + d) | isLoud s = true}.card) ∧
+          ∀ {R J j_a k H₀ M : ℕ},
+            1 ≤ k →
+              j_a ≤ J →
+                ∀ {h : ℤ},
+                  |h| ≤ ↑H₀ →
+                    ∀ {S_bad : Finset ℕ},
+                      S_bad.Nonempty →
+                        S_bad ⊆ Finset.Ico 1 (2 ^ k) →
+                          ∀ (u ξ η : ℕ → ℤ),
+                            (∀ r ∈ S_bad, 2 ^ k * η r - ↑r * 3 ^ M = ξ r) →
+                              (∀ r ∈ S_bad, |ξ r| ≤ 2 ^ (k - 1)) →
+                                (∀ r ∈ S_bad, 3 ^ (J + 1) ∣ 2 ^ R * u r - (ξ r + 2 ^ k * h)) →
+                                  (∀ r ∈ S_bad, 26 * |u r| < 3 ^ (j_a + 1)) →
+                                    2 ^ k * (↑H₀ + 1) < 13 * 3 ^ (J - j_a) →
+                                      ∃ u₀ ξ₀,
+                                        u₀.natAbs.Coprime ξ₀.natAbs ∧
+                                          ξ₀ ≠ 0 ∧
+                                            (∀ r ∈ S_bad, ∃ m, u r = m * u₀ ∧ ξ r + 2 ^ k * h = m * ξ₀) ∧
+                                              13 * ↑S_bad.card * |u₀| < 3 ^ (j_a + 1) ∧ ↑(S_bad.card - 1) * |ξ₀| ≤ 2 ^ k
+'CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore.even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore.carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core : ((∀
+      {P : ℕ} {w : ℕ → Bool},
+      CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.evenStepBallotWord P w →
+        CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord (2 * P + 2)
+            (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.prependTT w) ∧
+          CollatzAnalytic.TwoSwapCutRotation.onesTotal (2 * P + 2)
+              (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.prependTT w) =
+            CollatzAnalytic.TwoSwapCutRotation.onesTotal (2 * P) w + 2) ∧
+    (∀ (P M : ℕ),
+        (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.finEvenStepBallotWords P M).card ≤
+          (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.finStrictBallotWords (2 * P + 2)
+              (M + 2)).card) ∧
+      ∀ {r m s j : ℕ},
+        1 ≤ m →
+          m ≤ 2 * r →
+            m * (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.ballotCompletions r m s j).card ≤
+                (2 * r - m + 1) *
+                  (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.ballotCompletions r (m - 1) s
+                      (j + 1)).card ∧
+              ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.ballotCompletions r m s j).card /
+                  ↑((2 * r).choose m) ≤
+                ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.ballotCompletions r (m - 1) s
+                        (j + 1)).card /
+                  ↑((2 * r).choose (m - 1))) ∧
+  ((∀ {P M : ℕ} {σ : Fin P → Fin 3},
+        ∑ i, ↑(σ i) = M →
+          ∀ {τ₁ τ₂ : Fin P → Bool},
+            τ₁ ∈ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.skelSwapChoices σ →
+              τ₂ ∈ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.skelSwapChoices σ →
+                τ₁ ≠ τ₂ →
+                  ¬3 ^ M ∣
+                      ↑(CollatzAnalytic.TwoSwapCutRotation.wordC (2 * P)
+                            (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.wordOfSkel σ τ₁)) -
+                        ↑(CollatzAnalytic.TwoSwapCutRotation.wordC (2 * P)
+                            (CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.wordOfSkel σ τ₂))) ∧
+      (∀ {P M : ℕ} (σ : Fin P → Fin 3) (inv2B : ℕ) (τ : Fin P → Bool),
+          CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapWrapVal σ inv2B M τ =
+              CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapLinSum σ inv2B M τ % 3 ^ M ∧
+            ∃ q ≤ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.swapCount σ,
+              CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapWrapVal σ inv2B M τ + q * 3 ^ M =
+                CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapLinSum σ inv2B M τ) ∧
+        (∀ {P M k beta_Ek inv2B : ℕ} {σ : Fin P → Fin 3},
+            ∑ i, ↑(σ i) = M →
+              ∀ (s : Fin P),
+                ↑(σ s) = 1 →
+                  2 ^ (2 * P) * inv2B % 3 ^ M = 1 →
+                    (1 + 3 ^ (∑ j with ↑j < ↑s, ↑(σ j) + 1) * beta_Ek) % 2 ^ (2 * P - 2 * ↑s + k) = 0 →
+                      (3 ^ M * ↑(beta_Ek / 2 ^ (2 * P - 2 * ↑s)) +
+                            ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M s)) %
+                          2 ^ k =
+                        0) ∧
+          ∀ {P M : ℕ} (σ : Fin P → Fin 3) (inv2B s : ℕ) (hs : s + 1 < P),
+            3 ^ ↑(σ ⟨s + 1, hs⟩) *
+                ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M ⟨s + 1, hs⟩) ≡
+              4 * ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M ⟨s, ⋯⟩) [ZMOD
+              3 ^ M]) ∧
+    (∀ {s_lo Λ : ℕ},
+        2 ≤ Λ →
+          ∀ (j : ℕ → ℕ) (isLoud : ℕ → Bool),
+            (∀ (t : ℕ), s_lo ≤ t → j t ≤ j (t + 1) ∧ j (t + 1) ≤ j t + 2) →
+              ∀ (d : ℕ),
+                (∀ (a b : ℕ),
+                    s_lo ≤ a →
+                      a ≤ b → b ≤ s_lo + d → (∀ (t : ℕ), a ≤ t → t < b → isLoud t = false) → j b + 1 ≤ Λ * (j a + 1)) →
+                  have R := {s ∈ Finset.Ico s_lo (s_lo + d) | isLoud s = true}.card;
+                  j (s_lo + d) + 1 ≤ (3 * Λ) ^ (R + 1) * (j s_lo + 1) ∧
+                    Real.log (↑(j (s_lo + d) + 1) / ↑(j s_lo + 1)) / Real.log (3 * ↑Λ) - 1 ≤ ↑R) ∧
+      (∀ {P M k inv2B : ℕ} (σ : Fin P → Fin 3),
+          1 ≤ k →
+            ∑ v ∈ Finset.range (2 ^ k),
+                ↑{τ ∈ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.skelSwapChoices σ |
+                        CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapLinSum σ inv2B M τ % 2 ^ k =
+                          v}.card ^
+                  2 =
+              (2 ^ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.swapCount σ) ^ 2 / 2 ^ k *
+                ∑ r ∈ Finset.range (2 ^ k),
+                  ∏ s with ↑(σ s) = 1,
+                    Real.cos
+                        (Real.pi *
+                            ↑(r * CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M s) /
+                          2 ^ k) ^
+                      2) ∧
+        ∀ {P M k inv2B : ℕ},
+          1 ≤ k →
+            ∀ E_k ⊆ Finset.range (2 ^ k),
+              ∀ (B_set : Finset (Fin P → Fin 3)),
+                (∑ σ ∈ B_set,
+                      ↑{τ ∈ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.skelSwapChoices σ |
+                            CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapWrapVal σ inv2B M τ %
+                                2 ^ k ∈
+                              E_k}.card) ^
+                    2 ≤
+                  ((↑P + 1) ^ 2 * ↑E_k.card *
+                      ∑ σ ∈ B_set, 2 ^ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.swapCount σ) *
+                    ∑ σ ∈ B_set,
+                      2 ^ CollatzAnalytic.EvenStepBallotSwapAndTrapezoidTransferBase.swapCount σ *
+                        (1 / 2 ^ k *
+                          ∑ r ∈ Finset.range (2 ^ k),
+                            ∏ s with ↑(σ s) = 1,
+                              Real.cos
+                                  (Real.pi *
+                                      ↑(r *
+                                          CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M
+                                            s) /
+                                    2 ^ k) ^
+                                2)
+'CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore.carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core : ((∀
+      {P M : ℕ} {σ : Fin P → Fin 3},
+      ∑ i, ↑(σ i) = M →
+        ∀ (inv2B : ℕ) (s : Fin P),
+          ↑(σ s) = 1 →
+            2 ^ (2 * P) * inv2B % 3 ^ M = 1 →
+              CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M s =
+                  3 ^ (M - 1 - CollatzAnalytic.FareyLiftingQuietSlabBase.jPref σ s) *
+                    CollatzAnalytic.FareyLiftingQuietSlabBase.swapInvA σ inv2B s ∧
+                CollatzAnalytic.FareyLiftingQuietSlabBase.swapInvA σ inv2B s <
+                    3 ^ (CollatzAnalytic.FareyLiftingQuietSlabBase.jPref σ s + 1) ∧
+                  2 ^ (2 * (P - ↑s)) * CollatzAnalytic.FareyLiftingQuietSlabBase.swapInvA σ inv2B s ≡ 1 [MOD
+                    3 ^ (CollatzAnalytic.FareyLiftingQuietSlabBase.jPref σ s + 1)]) ∧
+    ∀ {P M : ℕ} (σ : Fin P → Fin 3) (inv2B s : ℕ) (hs : s + 1 < P),
+      ∃ q_s,
+        -3 ^ ↑(σ ⟨s + 1, hs⟩) + 1 ≤ q_s ∧
+          q_s ≤ 3 ∧
+            4 * ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M ⟨s, ⋯⟩) -
+                3 ^ ↑(σ ⟨s + 1, hs⟩) *
+                  ↑(CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.swapGen σ inv2B M ⟨s + 1, hs⟩) =
+              q_s * 3 ^ M) ∧
+  ((∀ {S : Finset ℕ} (hne : S.Nonempty),
+        S ⊆ Finset.Icc 1 8 →
+          have q₀ := S.gcd id;
+          ∃ c, ∑ a ∈ S, c a * ↑a = ↑q₀ ∧ ∑ a ∈ S, |c a| ≤ 5 ∧ (∑ a ∈ S, |c a|) * ↑(S.max' hne / q₀) ≤ 40) ∧
+      (∀ {a b : ℕ},
+          a ≤ b →
+            ∀ (j : ℕ → ℕ) (ε : ℕ → ℤ),
+              (∀ (s : ℕ), a ≤ s → s < b → j s ≤ j (s + 1)) →
+                (∀ (s : ℕ), a ≤ s → s < b → 3 ^ (j (s + 1) - j s) * ε (s + 1) = 4 * ε s) →
+                  ε a ≠ 0 →
+                    3 ^ (j b - j a) * ε b = 4 ^ (b - a) * ε a ∧
+                      4 ^ (b - a) ∣ ε b ∧ 3 ^ (j b - j a) ∣ ε a ∧ 4 ^ (b - a) ≤ |ε b| ∧ 3 ^ (j b - j a) ≤ |ε a|) ∧
+        ∀ {P M ℓ q₀ a b : ℕ},
+          a ≤ b →
+            1 ≤ q₀ →
+              q₀ ≤ 8 →
+                ∀ (r_odd h K₀ xi_tilde : ℤ),
+                  ↑q₀ * r_odd * 3 ^ M = 2 ^ ℓ * K₀ - xi_tilde →
+                    (∀ (m_s : ℤ), |m_s| * ↑q₀ ≤ 8 → 1067 * |m_s * xi_tilde| ≤ 520 * 2 ^ ℓ) →
+                      ∀ (j N u_invA α : ℕ → ℕ),
+                        (∀ (s : ℕ), a ≤ s → s ≤ b → j s + 1 ≤ M) →
+                          (∀ (s : ℕ), a ≤ s → s < b → j (s + 1) - j s ≤ 2 ∧ j s ≤ j (s + 1)) →
+                            (∀ (s : ℕ), a ≤ s → s ≤ b → 0 ≤ ↑(u_invA s) ∧ ↑(u_invA s) < 3 ^ (j s + 1)) →
+                              (∀ (s : ℕ), a ≤ s → s ≤ b → 2 ^ (2 * (P - s)) * ↑(u_invA s) ≡ 1 [ZMOD 3 ^ (j s + 1)]) →
+                                (∀ (s : ℕ), a ≤ s → s ≤ b → ↑(α s) = 3 ^ (M - 1 - j s) * ↑(u_invA s)) →
+                                  (∀ (s : ℕ),
+                                      a ≤ s →
+                                        s < b →
+                                          ∃ m_s,
+                                            |m_s| * ↑q₀ ≤ 8 ∧
+                                              4 * ↑(α s) - 3 ^ (j (s + 1) - j s) * ↑(α (s + 1)) = ↑q₀ * m_s * 3 ^ M) →
+                                    (∀ (s : ℕ),
+                                        a ≤ s →
+                                          s ≤ b →
+                                            1067 *
+                                                |r_odd * ↑(α s) * 3 ^ M + h * ↑(α s) * 2 ^ ℓ - ↑(N s) * 2 ^ ℓ * 3 ^ M| <
+                                              2 ^ ℓ * 3 ^ M) →
+                                      have U := fun s => ↑q₀ * ↑(N s) * 3 ^ (j s + 1) - (K₀ + ↑q₀ * h) * ↑(u_invA s);
+                                      have T := xi_tilde + 2 ^ ℓ * ↑q₀ * h;
+                                      (∀ (s : ℕ), a ≤ s → s < b → U (s + 1) = 4 * U s) ∧
+                                        U b = 4 ^ (b - a) * U a ∧
+                                          (∀ (s : ℕ),
+                                              a ≤ s →
+                                                s ≤ b →
+                                                  1067 * |xi_tilde| ≤ 65 * 2 ^ ℓ → 1067 * |U s| < 73 * 3 ^ (j s + 1)) ∧
+                                            (∀ (s : ℕ),
+                                                a ≤ s → s ≤ b → |xi_tilde| ≤ 2 ^ ℓ / 2 → |U s| < 3 ^ (j s + 1)) ∧
+                                              (b ≤ P → 3 ^ (j b + 1) ∣ 2 ^ (2 * (P - a) + ℓ) * U a + T) ∧
+                                                ((ℓ ≤ 3 → h ≠ 0) →
+                                                  |xi_tilde| < 2 ^ ℓ →
+                                                    (ℓ ≥ 4 → xi_tilde ≠ 0) →
+                                                      (ℓ ≤ 3 → xi_tilde = 0) → T ≠ 0 ∧ |T| ≤ 2 ^ ℓ * (8 * |h| + 1))) ∧
+    ((∀ (M r s : ℕ),
+          CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.IsLogConcaveInterval
+            (CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r s)) ∧
+        (∀ (M r s j : ℕ),
+            4 ^ (s + r) < 3 ^ M →
+              j ≤ M →
+                s = 0 ∨ 4 ^ s < 3 ^ j →
+                  CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r s ↑j =
+                    (CollatzAnalytic.CarryQuotientUnwrapAndBallotMonotonicityBase.ballotCompletions r (M - j) s
+                        j).card) ∧
+          ∀ {M r s j : ℕ},
+            4 ^ (s + 1 + r) < 3 ^ M →
+              j + 1 ≤ M →
+                M - j ≤ 2 * r →
+                  4 ^ (s + 1) < 3 ^ j →
+                    CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1) (↑j + 2) ≤
+                        CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1) (↑j + 1) →
+                      0 < CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1) (↑j + 1) →
+                        have d0 :=
+                          ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1) ↑j);
+                        have d1 :=
+                          ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                              (↑j + 1));
+                        have d2 :=
+                          ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                              (↑j + 2));
+                        have m := ↑(M - (j + 1));
+                        2 / (3 + (2 * ↑r - m) / (m + 1)) ≤ 2 * d1 / (d0 + 2 * d1 + d2)) ∧
+      (∀ (P : ℕ) (q₀ q₁ q₂ η : ℝ),
+          0 ≤ q₀ →
+            0 ≤ q₁ →
+              0 ≤ q₂ →
+                q₀ + q₁ + q₂ = 1 →
+                  0 ≤ η →
+                    q₁ * η ≤ 1 →
+                      ∀ (c g : ℕ → ℤ → ℝ) (isLoud : ℕ → ℤ → Prop) (Rmin : ℕ → ℤ → ℕ),
+                        (∀ (s : ℕ) (j : ℤ), s < P → 0 ≤ c s j ∧ c s j ≤ 1) →
+                          (∀ (s : ℕ) (j : ℤ), s < P → isLoud s j → c s j ≤ 1 - η) →
+                            (∀ (j : ℤ), g P j ≤ 1) →
+                              (∀ (j : ℤ), Rmin P j = 0) →
+                                (∀ (s : ℕ) (j : ℤ),
+                                    s < P →
+                                      g s j ≤
+                                        q₀ * g (s + 1) j + q₁ * c s j * g (s + 1) (j + 1) + q₂ * g (s + 1) (j + 2)) →
+                                  (∀ (s : ℕ) (j : ℤ),
+                                      s < P →
+                                        ∀ δ ∈ {0, 1, 2},
+                                          Rmin s j ≤ Rmin (s + 1) (j + δ) + if isLoud s j then 1 else 0) →
+                                    ∀ s ≤ P, ∀ (j : ℤ), g s j ≤ (1 - q₁ * η) ^ Rmin s j) ∧
+        (∀ (P : ℕ) (p₀ p₁ p₂ : ℕ → ℤ → ℝ),
+            (∀ (s : ℕ) (j : ℤ), s < P → 0 ≤ p₀ s j ∧ 0 ≤ p₁ s j ∧ 0 ≤ p₂ s j) →
+              (∀ (s : ℕ) (j : ℤ), s < P → p₀ s j + p₁ s j + p₂ s j = 1) →
+                ∀ (p_star η : ℝ),
+                  0 ≤ p_star →
+                    0 ≤ η →
+                      p_star * η ≤ 1 →
+                        ∀ (c f pEsc : ℕ → ℤ → ℝ) (inG isLoud : ℕ → ℤ → Prop) (RminG : ℕ → ℤ → ℕ),
+                          (∀ (s : ℕ) (j : ℤ), s < P → 0 ≤ c s j ∧ c s j ≤ 1) →
+                            (∀ (j : ℤ), f P j ≤ 1) →
+                              (∀ (s : ℕ) (j : ℤ),
+                                  s < P →
+                                    f s j ≤
+                                      p₀ s j * f (s + 1) j + p₁ s j * c s j * f (s + 1) (j + 1) +
+                                        p₂ s j * f (s + 1) (j + 2)) →
+                                (∀ (s : ℕ) (j : ℤ), s ≤ P → 0 ≤ pEsc s j) →
+                                  (∀ (s : ℕ) (j : ℤ), s < P → ¬inG s j → 1 ≤ pEsc s j) →
+                                    (∀ (s : ℕ) (j : ℤ),
+                                        s < P →
+                                          inG s j →
+                                            p₀ s j * pEsc (s + 1) j + p₁ s j * pEsc (s + 1) (j + 1) +
+                                                p₂ s j * pEsc (s + 1) (j + 2) ≤
+                                              pEsc s j) →
+                                      (∀ (s : ℕ) (j : ℤ),
+                                          s < P → inG s j → isLoud s j → p_star ≤ p₁ s j ∧ c s j ≤ 1 - η) →
+                                        (∀ (j : ℤ), RminG P j = 0) →
+                                          (∀ (s : ℕ) (j : ℤ),
+                                              s < P →
+                                                inG s j →
+                                                  ∀ δ ∈ {0, 1, 2},
+                                                    RminG s j ≤ RminG (s + 1) (j + δ) + if isLoud s j then 1 else 0) →
+                                            ∀ s ≤ P, ∀ (j : ℤ), f s j ≤ pEsc s j + (1 - p_star * η) ^ RminG s j) ∧
+          (∀ {k : ℕ},
+              4 ≤ k →
+                ∀ (C_ek : ℝ),
+                  0 ≤ C_ek →
+                    ∀ (w : ℕ → ℝ),
+                      (∀ (r : ℕ), 0 ≤ w r ∧ w r ≤ 1) →
+                        (∀ r ∈ CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.nonMod8Freqs k,
+                            r ≠ 0 ∧ r < 2 ^ k ∧ 4 ≤ k - padicValNat 2 r) ∧
+                          1 / 2 ^ k * ∑ r ∈ Finset.range (2 ^ k), C_ek * w r ≤
+                            8 * C_ek / 2 ^ k +
+                              1 / 2 ^ k *
+                                ∑ r ∈ CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.nonMod8Freqs k,
+                                  C_ek * w r) ∧
+            ∀ {k H₀ N R_lb : ℕ},
+              4 ≤ k →
+                2 ≤ H₀ →
+                  ∀ (C_ek pEsc p_star η : ℝ),
+                    0 ≤ C_ek →
+                      0 ≤ p_star →
+                        0 ≤ η →
+                          p_star * η ≤ 1 →
+                            ∀ (w : ℕ → ℝ),
+                              (∀ (r : ℕ), 0 ≤ w r ∧ w r ≤ 1) →
+                                ∀ (w_rh : ℕ → ℤ → ℝ) (R_rh : ℕ → ℤ → ℕ),
+                                  (∀ r ∈ CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.nonMod8Freqs k,
+                                      w r ≤ ∑ h ∈ Finset.Icc (-↑H₀) ↑H₀, w_rh r h + ∑ h ∈ Finset.Ico H₀ N, 1 / ↑h ^ 2) →
+                                    (∀
+                                        r ∈
+                                          CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.nonMod8Freqs
+                                            k,
+                                        ∀ h ∈ Finset.Icc (-↑H₀) ↑H₀,
+                                          R_lb ≤ R_rh r h ∧ w_rh r h ≤ pEsc + (1 - p_star * η) ^ R_rh r h) →
+                                      1 / 2 ^ k * ∑ r ∈ Finset.range (2 ^ k), C_ek * w r ≤
+                                        8 * C_ek / 2 ^ k + C_ek * (2 / ↑H₀) +
+                                          C_ek * ((2 * ↑H₀ + 1) * (pEsc + (1 - p_star * η) ^ R_lb))
+'CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore.vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core : ((∀
+      {inv2B M s j : ℕ},
+      j + 1 < M →
+        have t_V := 2 ^ (2 * s) * inv2B / 3 ^ (j + 1) % 3;
+        t_V ≤ 2 ∧
+          CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s (j + 1) =
+              CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j + t_V * 3 ^ (j + 1) ∧
+            3 * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapGen inv2B M s (j + 1) =
+              CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapGen inv2B M s j + t_V * 3 ^ M) ∧
+    (∀ {inv2B M P s j k negInv3m : ℕ},
+        s ≤ P →
+          j + 1 ≤ M →
+            2 ^ (2 * P) * inv2B % 3 ^ (j + 1) = 1 →
+              (3 ^ (j + 1) * negInv3m + 1) % 2 ^ (2 * (P - s) + k) = 0 →
+                (CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapGen inv2B M s j +
+                      3 ^ M * (negInv3m / 2 ^ (2 * (P - s)))) %
+                    2 ^ k =
+                  0) ∧
+      (∀ {w k A₀ B₀ c : ℕ}, 1 ≤ c → c ≤ 3 → k + 2 ≤ w → A₀ < 3 ^ k → ¬3 ^ w ∣ 4 * (A₀ + 9 * 3 ^ k * B₀) + c) ∧
+        ∀ {a b : ℕ},
+          a ≤ b →
+            ∀ (j x : ℕ → ℕ),
+              1 ≤ j a →
+                b - a ≤ j a →
+                  (∀ (s : ℕ), a ≤ s → s < b → j s ≤ j (s + 1) ∧ j (s + 1) ≤ j s + 2) →
+                    (∀ (s : ℕ), a ≤ s → s < b → 4 * x s ≡ x (s + 1) [MOD 3 ^ (j b + 3)]) →
+                      (∀ (s : ℕ), a ≤ s → s ≤ b → x s / 3 ^ (j s + 1) % 9 = 0) →
+                        ∃ L_a,
+                          1 ≤ L_a ∧
+                            L_a ≤ j a + 1 ∧
+                              L_a + (b - a) ≤ j b + 1 ∧
+                                x a % 3 ^ (j b + 3) < 3 ^ L_a ∧
+                                  ∀ (u : ℕ),
+                                    2 ^ u * x a ≡ 1 [MOD 3 ^ (j b + 3)] →
+                                      2 ^ u * (x a % 3 ^ L_a) ≡ 1 [MOD 3 ^ (j b + 3)]) ∧
+  ((∀ {θ₀ θ₁ θ₂ γ C : ℝ},
+        0 < C →
+          ∀ {t₀ t₁ m₀ m₁ : ℤ},
+            t₀ ∈ {0, 1, 2} →
+              t₁ ∈ {0, 1, 2} →
+                t₀ ≠ 0 ∨ t₁ ≠ 0 →
+                  3 * θ₁ - θ₀ + ↑t₀ * γ = ↑m₀ →
+                    3 * θ₂ - θ₁ + ↑t₁ * γ = ↑m₁ →
+                      (∀ t ∈ {1, 2}, ∀ (m : ℤ), 4 / C ≤ |↑t * γ - ↑m|) → 1 / C ≤ |θ₀| ∨ 1 / C ≤ |θ₁| ∨ 1 / C ≤ |θ₂|) ∧
+      (∀ (P_half : ℕ) (q₀ q₁ q₂ η : ℝ),
+          0 ≤ q₀ →
+            0 ≤ q₁ →
+              0 ≤ q₂ →
+                q₀ + q₁ + q₂ = 1 →
+                  0 ≤ η →
+                    q₁ * η ≤ 1 →
+                      ∀ (c g : ℕ → ℤ → ℝ) (good2 : ℕ → ℤ → Prop) (R2 : ℕ → ℤ → ℕ),
+                        (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → 0 ≤ c s j ∧ c s j ≤ 1) →
+                          (∀ (s : ℕ) (j : ℤ),
+                              s + 2 ≤ 2 * P_half → good2 s j → ∃ δ ∈ {0, 1, 2}, c (s + 1) (j + δ) ≤ 1 - η) →
+                            (∀ (j : ℤ), g (2 * P_half) j ≤ 1) →
+                              (∀ (j : ℤ), R2 (2 * P_half) j = 0) →
+                                (∀ (s : ℕ) (j : ℤ),
+                                    s < 2 * P_half →
+                                      g s j ≤
+                                        q₀ * g (s + 1) j + q₁ * c s j * g (s + 1) (j + 1) + q₂ * g (s + 1) (j + 2)) →
+                                  (∀ (s : ℕ) (j : ℤ),
+                                      s + 2 ≤ 2 * P_half →
+                                        ∀ δ₂ ∈ {0, 1, 2, 3, 4},
+                                          R2 s j ≤ R2 (s + 2) (j + δ₂) + if good2 s j then 1 else 0) →
+                                    ∀ m ≤ P_half,
+                                      ∀ (j : ℤ), g (2 * m) j ≤ (1 - min q₀ (min q₁ q₂) * q₁ * η) ^ R2 (2 * m) j) ∧
+        ∀ (P_half : ℕ) (p₀ p₁ p₂ : ℕ → ℤ → ℝ) (p_min p_star η : ℝ),
+          0 ≤ p_min →
+            0 ≤ p_star →
+              0 ≤ η →
+                p_star * η ≤ 1 →
+                  (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → 0 ≤ p₀ s j ∧ 0 ≤ p₁ s j ∧ 0 ≤ p₂ s j) →
+                    (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → p₀ s j + p₁ s j + p₂ s j = 1) →
+                      (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → p_min ≤ p₀ s j ∧ p_min ≤ p₁ s j ∧ p_min ≤ p₂ s j) →
+                        ∀ (c f pEsc : ℕ → ℤ → ℝ) (inG good2 : ℕ → ℤ → Prop) (R2G : ℕ → ℤ → ℕ),
+                          (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → 0 ≤ c s j ∧ c s j ≤ 1) →
+                            (∀ (j : ℤ), f (2 * P_half) j ≤ 1) →
+                              (∀ (s : ℕ) (j : ℤ),
+                                  s < 2 * P_half →
+                                    f s j ≤
+                                      p₀ s j * f (s + 1) j + p₁ s j * c s j * f (s + 1) (j + 1) +
+                                        p₂ s j * f (s + 1) (j + 2)) →
+                                (∀ (s : ℕ) (j : ℤ), s ≤ 2 * P_half → 0 ≤ pEsc s j) →
+                                  (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → ¬inG s j → 1 ≤ pEsc s j) →
+                                    (∀ (s : ℕ) (j : ℤ),
+                                        s < 2 * P_half →
+                                          inG s j →
+                                            p₀ s j * pEsc (s + 1) j + p₁ s j * pEsc (s + 1) (j + 1) +
+                                                p₂ s j * pEsc (s + 1) (j + 2) ≤
+                                              pEsc s j) →
+                                      (∀ (s : ℕ) (j : ℤ),
+                                          s + 2 ≤ 2 * P_half →
+                                            inG s j →
+                                              good2 s j →
+                                                ∃ δ ∈ {0, 1, 2},
+                                                  ¬inG (s + 1) (j + δ) ∨
+                                                    p_star ≤ p₁ (s + 1) (j + δ) ∧ c (s + 1) (j + δ) ≤ 1 - η) →
+                                        (∀ (j : ℤ), R2G (2 * P_half) j = 0) →
+                                          (∀ (s : ℕ) (j : ℤ),
+                                              s + 2 ≤ 2 * P_half →
+                                                inG s j →
+                                                  ∀ δ₂ ∈ {0, 1, 2, 3, 4},
+                                                    R2G s j ≤ R2G (s + 2) (j + δ₂) + if good2 s j then 1 else 0) →
+                                            ∀ m ≤ P_half,
+                                              ∀ (j : ℤ),
+                                                f (2 * m) j ≤
+                                                  pEsc (2 * m) j + (1 - p_min * p_star * η) ^ R2G (2 * m) j) ∧
+    (∀ {f : ℤ → ℕ},
+        CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.IsLogConcaveInterval f →
+          ∀ (j₀ : ℤ) (k : ℕ), 1 ≤ k → ↑(f (j₀ + ↑k + 1)) ^ k * ↑(f j₀) ≤ ↑(f (j₀ + ↑k)) ^ (k + 1)) ∧
+      (∀ {M r s j k : ℕ},
+          1 ≤ k →
+            4 ^ (s + 1 + r) < 3 ^ M →
+              j + 1 ≤ M →
+                M - j ≤ 2 * r →
+                  4 ^ (s + 1) < 3 ^ j →
+                    ∀ (j₀ : ℤ),
+                      j₀ + ↑k = ↑(j + 1) →
+                        ∀ (B_ratio : ℝ),
+                          0 ≤ B_ratio →
+                            0 < CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1) j₀ →
+                              0 <
+                                  CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                                    (↑j + 1) →
+                                ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                                        (↑j + 1)) ≤
+                                    B_ratio ^ k *
+                                      ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r
+                                          (s + 1) j₀) →
+                                  have d0 :=
+                                    ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                                        ↑j);
+                                  have d1 :=
+                                    ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                                        (↑j + 1));
+                                  have d2 :=
+                                    ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M r (s + 1)
+                                        (↑j + 2));
+                                  have m := ↑(M - (j + 1));
+                                  2 / (2 + (2 * ↑r - m) / (m + 1) + B_ratio) ≤ 2 * d1 / (d0 + 2 * d1 + d2)) ∧
+        ∀ (M P : ℕ) (inG : ℕ → ℤ → Prop) (prefWt : ℕ → ℤ → ℕ),
+          prefWt 0 0 = 1 →
+            (∀ (j : ℤ), j ≠ 0 → prefWt 0 j = 0) →
+              (∀ (s : ℕ) (j : ℤ), prefWt s j + 2 * prefWt s (j - 1) + prefWt s (j - 2) ≤ prefWt (s + 1) j) →
+                have p₀ := fun s j =>
+                  (CollatzAnalytic.LogConcavityKRootAndCorridorEscapeBase.ballotStepWeights M P s j).1;
+                have p₁ := fun s j =>
+                  (CollatzAnalytic.LogConcavityKRootAndCorridorEscapeBase.ballotStepWeights M P s j).2.1;
+                have p₂ := fun s j =>
+                  (CollatzAnalytic.LogConcavityKRootAndCorridorEscapeBase.ballotStepWeights M P s j).2.2;
+                have pEsc := CollatzAnalytic.LogConcavityKRootAndCorridorEscapeBase.pEscBallot M P inG;
+                (∀ (s : ℕ) (j : ℤ), s < P → 0 ≤ p₀ s j ∧ 0 ≤ p₁ s j ∧ 0 ≤ p₂ s j) ∧
+                  (∀ (s : ℕ) (j : ℤ), s < P → p₀ s j + p₁ s j + p₂ s j = 1) ∧
+                    (∀ (s : ℕ) (j : ℤ), s ≤ P → 0 ≤ pEsc s j ∧ pEsc s j ≤ 1) ∧
+                      (∀ (s : ℕ) (j : ℤ), s < P → ¬inG s j → 1 ≤ pEsc s j) ∧
+                        (∀ (s : ℕ) (j : ℤ),
+                            s < P →
+                              inG s j →
+                                p₀ s j * pEsc (s + 1) j + p₁ s j * pEsc (s + 1) (j + 1) +
+                                    p₂ s j * pEsc (s + 1) (j + 2) ≤
+                                  pEsc s j) ∧
+                          CollatzAnalytic.LogConcavityKRootAndCorridorEscapeBase.ballotEscapeDP M inG P 0 0 ≤
+                              ∑ s ∈ Finset.range P,
+                                ∑ j ∈ Finset.Icc 0 ↑M with ¬inG s j,
+                                  prefWt s j *
+                                    CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M (P - s) s
+                                      j ∧
+                            (0 < CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M P 0 0 →
+                              pEsc 0 0 ≤
+                                (∑ s ∈ Finset.range P,
+                                    ∑ j ∈ Finset.Icc 0 ↑M with ¬inG s j,
+                                      ↑(prefWt s j) *
+                                        ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M
+                                            (P - s) s j)) /
+                                  ↑(CollatzAnalytic.FareyLiftingQuietSlabAndLogConcavityBase.ballotDPCount M P 0 0))
+'CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore.vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core : ((∀
+      {a b : ℕ},
+      a ≤ b →
+        ∀ (j x : ℕ → ℕ),
+          1 ≤ j a →
+            b - a ≤ j a →
+              (∀ (s : ℕ), a ≤ s → s < b → j s ≤ j (s + 1) ∧ j (s + 1) ≤ j s + 2) →
+                (∀ (s : ℕ), a ≤ s → s < b → 4 * x s ≡ x (s + 1) [MOD 3 ^ (j b + 3)]) →
+                  (∀ (s : ℕ), a ≤ s → s ≤ b → x s / 3 ^ (j s + 1) % 9 = 0) →
+                    4 ^ (b - a) * (x a % 3 ^ (j b + 3)) = x b % 3 ^ (j b + 3) ∧ x b % 3 ^ (j b + 3) < 3 ^ (j b + 1)) ∧
+    (∀ {inv2B M s j : ℕ},
+        j + 1 ≤ M →
+          have q_H :=
+            4 * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j / 3 ^ (j + 1);
+          q_H ≤ 3 ∧
+            CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j =
+                4 * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j % 3 ^ (j + 1) ∧
+              4 * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j =
+                  CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j +
+                    q_H * 3 ^ (j + 1) ∧
+                4 * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapGen inv2B M s j =
+                    CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapGen inv2B M (s + 1) j +
+                      q_H * 3 ^ M ∧
+                  q_H % 2 =
+                    CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 2) ∧
+      (∀ {a j W k : ℕ},
+          1 ≤ k → (a + 3 ^ (j + 1) * W) % 2 ^ k = 0 → a % 2 = W % 2 ∧ (a % 2 = 0 → 2 ^ (k - 1) * W % 2 ^ k = 0)) ∧
+        (∀ {γ C_shell : ℝ},
+            2 ≤ C_shell →
+              (∀ (m : ℤ), 1 / C_shell ≤ |γ - ↑m|) →
+                ∀ {m₂ : ℤ},
+                  |2 * γ - ↑m₂| < 1 / C_shell →
+                    ∃ m_half, m₂ = 2 * m_half + 1 ∧ |γ - (↑m_half + 1 / 2)| < 1 / (2 * C_shell)) ∧
+          (∀ {θ_self θ₀ θ₁ θ₂ γ C_shell : ℝ},
+              6 ≤ C_shell →
+                ∀ {m_half t₀ t₁ q_H m₀ m₁ m_H : ℤ},
+                  |γ - (↑m_half + 1 / 2)| < 1 / (2 * C_shell) →
+                    3 * θ₁ - θ₀ + ↑t₀ * γ = ↑m₀ →
+                      3 * θ₂ - θ₁ + ↑t₁ * γ = ↑m₁ →
+                        4 * θ_self - θ₀ + ↑q_H * γ = ↑m_H →
+                          t₀ = 1 ∨ t₁ = 1 ∨ q_H = 1 ∨ q_H = 3 →
+                            1 / (4 * C_shell) ≤ |θ_self| ∨
+                              1 / (4 * C_shell) ≤ |θ₀| ∨ 1 / (4 * C_shell) ≤ |θ₁| ∨ 1 / (4 * C_shell) ≤ |θ₂|) ∧
+            ∀ {θ_self θ₀ θ₁ θ₂ : ℝ} {ns n0 n1 n2 t₀ t₁ q_H m₀ m₁ m_H : ℤ},
+              2 * θ_self = ↑ns →
+                2 * θ₀ = ↑n0 →
+                  2 * θ₁ = ↑n1 →
+                    2 * θ₂ = ↑n2 →
+                      3 * θ₁ - θ₀ + ↑t₀ * (1 / 2) = ↑m₀ →
+                        3 * θ₂ - θ₁ + ↑t₁ * (1 / 2) = ↑m₁ →
+                          4 * θ_self - θ₀ + ↑q_H * (1 / 2) = ↑m_H →
+                            t₀ = 1 ∨ t₁ = 1 ∨ q_H = 1 ∨ q_H = 3 →
+                              1 / 2 ≤ |θ_self| ∨ 1 / 2 ≤ |θ₀| ∨ 1 / 2 ≤ |θ₁| ∨ 1 / 2 ≤ |θ₂|) ∧
+  ((∀ {j k u a : ℕ} {eps xi W C : ℤ},
+        0 ≤ C →
+          a < 3 ^ (j + 1) →
+            2 ^ k ∣ ↑a + 3 ^ (j + 1) * W →
+              2 ^ k ∣ eps - xi * W →
+                |eps| * C < 2 ^ k →
+                  |xi| * C < 2 ^ k →
+                    0 < |xi| →
+                      |xi| < 3 ^ (j + 1) →
+                        3 ^ (j + 1) ∣ 2 ^ u * ↑a - 1 →
+                          have K :=
+                            CollatzAnalytic.SmallGammaKInvariantAndLatticeCollinearityBase.smallGammaK j k eps xi a;
+                          2 ^ k ∣ 3 ^ (j + 1) * eps + xi * ↑a ∧
+                            2 ^ k * K = 3 ^ (j + 1) * eps + xi * ↑a ∧
+                              |K| * C < 2 * 3 ^ (j + 1) ∧ 3 ^ (j + 1) ∣ 2 ^ (u + k) * K - xi ∧ K ≠ 0) ∧
+      (∀ {j0 d k : ℕ} {K0 K1 eps0 eps1 xi c_step C : ℤ} {a0 a1 : ℕ},
+          d ≤ 2 →
+            3 ^ d + 4 + |c_step| ≤ C →
+              2 ^ k * K0 = 3 ^ (j0 + 1) * eps0 + xi * ↑a0 →
+                2 ^ k * K1 = 3 ^ (j0 + d + 1) * eps1 + xi * ↑a1 →
+                  ↑a1 - 4 * ↑a0 = c_step * 3 ^ (j0 + 1) →
+                    |eps0| * C < 2 ^ k → |eps1| * C < 2 ^ k → |xi| * C < 2 ^ k → K1 = 4 * K0) ∧
+        (∀ {a b u k : ℕ},
+            a ≤ b →
+              ∀ (j : ℕ → ℕ) (K : ℕ → ℤ) {xi C : ℤ},
+                (∀ (s : ℕ), a ≤ s → s < b → K (s + 1) = 4 * K s) →
+                  (∀ (s : ℕ), a ≤ s → s ≤ b → |K s| * C < 2 * 3 ^ (j s + 1)) →
+                    3 ^ (j b + 1) ∣ 2 ^ (u + k) * K b - xi →
+                      K b = 4 ^ (b - a) * K a ∧
+                        3 ^ (j b + 1) ∣ 2 ^ (u + 2 * (b - a) + k) * K a - xi ∧
+                          ∀ (s : ℕ), a ≤ s → s ≤ b → |K a| * 4 ^ (s - a) * C < 2 * 3 ^ (j s + 1)) ∧
+          (∀ {eps eps_next xi q_H : ℤ},
+              0 ≤ q_H →
+                q_H ≤ 3 →
+                  eps_next = 4 * eps + q_H * xi →
+                    (0 < xi → 0 < eps → 4 * eps ≤ eps_next) ∧
+                      (0 < xi → eps < -xi → 4 * -(eps + xi) ≤ -(eps_next + xi)) ∧
+                        (xi < 0 → eps < 0 → 4 * -eps ≤ -eps_next) ∧
+                          (xi < 0 → -xi < eps → 4 * (eps + xi) ≤ eps_next + xi)) ∧
+            (∀ {e0 e1 : ℤ}, -1 ≤ e0 ∧ e0 ≤ 0 → -1 ≤ e1 ∧ e1 ≤ 0 → 3 * e1 ≠ e0 - 1) ∧
+              (∀ {U j_b : ℕ} {K1 xi1 K2 xi2 : ℤ},
+                  3 ^ (j_b + 1) ∣ 2 ^ U * K1 - xi1 →
+                    3 ^ (j_b + 1) ∣ 2 ^ U * K2 - xi2 → |K1 * xi2 - K2 * xi1| < 3 ^ (j_b + 1) → K1 * xi2 = K2 * xi1) ∧
+                ∀ (S : Finset (ℤ × ℤ)),
+                  S.Nonempty →
+                    ∀ {B_K B_xi : ℤ},
+                      (∀ p ∈ S, p.1 ≠ 0) →
+                        (∀ p ∈ S, p.2 ≠ 0) →
+                          (∀ p ∈ S, |p.1| ≤ B_K) →
+                            (∀ p ∈ S, |p.2| ≤ B_xi) →
+                              (∀ p ∈ S, ∀ q ∈ S, p.1 * q.2 = q.1 * p.2) →
+                                (∀ p ∈ S, ∀ q ∈ S, p.2 = q.2 → p = q) →
+                                  ∃ K0 xi0,
+                                    K0 ≠ 0 ∧
+                                      0 < xi0 ∧
+                                        K0.gcd xi0 = 1 ∧
+                                          (∀ p ∈ S,
+                                              ∃ m,
+                                                m ≠ 0 ∧
+                                                  p.1 = m * K0 ∧ p.2 = m * xi0 ∧ |m| * |K0| ≤ B_K ∧ |m| * xi0 ≤ B_xi) ∧
+                                            S.card ≤ 2 * min (B_K / |K0|).toNat (B_xi / xi0).toNat) ∧
+    (∀ (P_half : ℕ) (q₀ q₁ q₂ η : ℝ),
+        0 ≤ q₀ →
+          0 ≤ q₁ →
+            0 ≤ q₂ →
+              q₀ + q₁ + q₂ = 1 →
+                0 ≤ η →
+                  q₁ * η ≤ 1 →
+                    ∀ (c g : ℕ → ℤ → ℝ) (good2 : ℕ → ℤ → Prop) (R2 : ℕ → ℤ → ℕ),
+                      (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → 0 ≤ c s j ∧ c s j ≤ 1) →
+                        (∀ (s : ℕ) (j : ℤ),
+                            s + 2 ≤ 2 * P_half →
+                              good2 s j → c s j ≤ 1 - η ∨ ∃ δ ∈ {0, 1, 2}, c (s + 1) (j + δ) ≤ 1 - η) →
+                          (∀ (j : ℤ), g (2 * P_half) j ≤ 1) →
+                            (∀ (j : ℤ), R2 (2 * P_half) j = 0) →
+                              (∀ (s : ℕ) (j : ℤ),
+                                  s < 2 * P_half →
+                                    g s j ≤
+                                      q₀ * g (s + 1) j + q₁ * c s j * g (s + 1) (j + 1) + q₂ * g (s + 1) (j + 2)) →
+                                (∀ (s : ℕ) (j : ℤ),
+                                    s + 2 ≤ 2 * P_half →
+                                      ∀ δ₂ ∈ {0, 1, 2, 3, 4},
+                                        R2 s j ≤ R2 (s + 2) (j + δ₂) + if good2 s j then 1 else 0) →
+                                  ∀ m ≤ P_half,
+                                    ∀ (j : ℤ), g (2 * m) j ≤ (1 - min q₀ (min q₁ q₂) * q₁ * η) ^ R2 (2 * m) j) ∧
+      ∀ (P_half : ℕ) (p₀ p₁ p₂ : ℕ → ℤ → ℝ) (p_min p_star η : ℝ),
+        0 ≤ p_min →
+          0 ≤ p_star →
+            0 ≤ η →
+              p_star * η ≤ 1 →
+                (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → 0 ≤ p₀ s j ∧ 0 ≤ p₁ s j ∧ 0 ≤ p₂ s j) →
+                  (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → p₀ s j + p₁ s j + p₂ s j = 1) →
+                    (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → p_min ≤ p₀ s j ∧ p_min ≤ p₁ s j ∧ p_min ≤ p₂ s j) →
+                      ∀ (c f pEsc : ℕ → ℤ → ℝ) (inG good2 : ℕ → ℤ → Prop) (R2G : ℕ → ℤ → ℕ),
+                        (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → 0 ≤ c s j ∧ c s j ≤ 1) →
+                          (∀ (j : ℤ), f (2 * P_half) j ≤ 1) →
+                            (∀ (s : ℕ) (j : ℤ),
+                                s < 2 * P_half →
+                                  f s j ≤
+                                    p₀ s j * f (s + 1) j + p₁ s j * c s j * f (s + 1) (j + 1) +
+                                      p₂ s j * f (s + 1) (j + 2)) →
+                              (∀ (s : ℕ) (j : ℤ), s ≤ 2 * P_half → 0 ≤ pEsc s j) →
+                                (∀ (s : ℕ) (j : ℤ), s < 2 * P_half → ¬inG s j → 1 ≤ pEsc s j) →
+                                  (∀ (s : ℕ) (j : ℤ),
+                                      s < 2 * P_half →
+                                        inG s j →
+                                          p₀ s j * pEsc (s + 1) j + p₁ s j * pEsc (s + 1) (j + 1) +
+                                              p₂ s j * pEsc (s + 1) (j + 2) ≤
+                                            pEsc s j) →
+                                    (∀ (s : ℕ) (j : ℤ),
+                                        s + 2 ≤ 2 * P_half →
+                                          inG s j →
+                                            good2 s j →
+                                              p_star ≤ p₁ s j ∧ c s j ≤ 1 - η ∨
+                                                ∃ δ ∈ {0, 1, 2},
+                                                  ¬inG (s + 1) (j + δ) ∨
+                                                    p_star ≤ p₁ (s + 1) (j + δ) ∧ c (s + 1) (j + δ) ≤ 1 - η) →
+                                      (∀ (j : ℤ), R2G (2 * P_half) j = 0) →
+                                        (∀ (s : ℕ) (j : ℤ),
+                                            s + 2 ≤ 2 * P_half →
+                                              inG s j →
+                                                ∀ δ₂ ∈ {0, 1, 2, 3, 4},
+                                                  R2G s j ≤ R2G (s + 2) (j + δ₂) + if good2 s j then 1 else 0) →
+                                          ∀ m ≤ P_half,
+                                            ∀ (j : ℤ),
+                                              f (2 * m) j ≤ pEsc (2 * m) j + (1 - p_min * p_star * η) ^ R2G (2 * m) j
+'CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core : ((∀
+      (inv2B s j : ℕ),
+      CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B s j ≤ 2 ∧
+        CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) j ≤ 2 ∧
+          CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j ≤ 3 ∧
+            CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 1) ≤ 3 ∧
+              4 * CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B s j +
+                    CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j =
+                  CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) j +
+                    3 * CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 1) ∧
+                CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j % 2 =
+                  (CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) j +
+                      CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 1)) %
+                    2) ∧
+    (∀ (inv2B s j : ℕ),
+        CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) j % 2 = 0 →
+          CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) (j + 1) % 2 = 0 →
+            CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j % 2 = 0 →
+              (CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 1) = 0 ∨
+                  CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 1) = 2) ∧
+                (CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 2) = 0 ∨
+                    CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s (j + 2) = 2) ∧
+                  CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 2 = 0 ∧
+                    CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) (j + 1) % 2 =
+                        0 ∧
+                      CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) (j + 2) %
+                          2 =
+                        0) ∧
+      (∀ {j x1 x2 : ℕ},
+          4 * x1 ≡ x2 [MOD 3 ^ (j + 5)] →
+            (x1 / 3 ^ (j + 1) % 9 = 0 ∧ x2 / 3 ^ (j + 1) % 9 = 0 ∧ x2 / 3 ^ (j + 2) % 9 = 0 ∧ x2 / 3 ^ (j + 3) % 9 = 0 ↔
+              4 * (x1 % 3 ^ (j + 1)) / 3 ^ (j + 1) = 0 ∧ x1 / 3 ^ (j + 1) % 81 = 0)) ∧
+        ∀ {dP L A B_b j_b : ℕ},
+          4 ^ L * A = B_b →
+            B_b < 3 ^ (j_b + 1) → 2 ^ (2 * dP) * B_b ≡ 1 [MOD 3 ^ (j_b + 3)] → dP ≠ 1 ∧ (1 ≤ L → dP ≠ 0)) ∧
+  ((∀ {r k e a : ℕ},
+        1 ≤ k →
+          a % 2 = 0 →
+            |Real.cos (Real.pi * ↑((r + 2 ^ (k - 1)) * (3 ^ e * a)) / 2 ^ k)| =
+              |Real.cos (Real.pi * ↑(r * (3 ^ e * a)) / 2 ^ k)|) ∧
+      (∀ {r k e a : ℕ},
+          1 ≤ k →
+            a % 2 = 1 →
+              have θ1 := Real.pi * ↑(r * (3 ^ e * a)) / 2 ^ k;
+              have θ2 := Real.pi * ↑((r + 2 ^ (k - 1)) * (3 ^ e * a)) / 2 ^ k;
+              Real.cos θ1 ^ 2 + Real.cos θ2 ^ 2 = 1 ∧
+                |Real.cos θ1| * |Real.cos θ2| ≤ 1 / 2 ∧ √(|Real.cos θ1| * |Real.cos θ2|) ≤ 1 / √2) ∧
+        (∀ (S : Finset (ℤ × ℤ)),
+            S.Nonempty →
+              ∀ {U j_b : ℕ} {B_K B_xi : ℤ},
+                (∀ p ∈ S, p.1 ≠ 0) →
+                  (∀ p ∈ S, p.2 ≠ 0) →
+                    (∀ p ∈ S, |p.1| ≤ B_K) →
+                      (∀ p ∈ S, |p.2| ≤ B_xi) →
+                        (∀ p ∈ S, 3 ^ (j_b + 1) ∣ 2 ^ U * p.1 - p.2) →
+                          2 * B_K * B_xi < 3 ^ (j_b + 1) →
+                            (∀ p ∈ S, ∀ q ∈ S, p.2 = q.2 → p = q) →
+                              ∃ K0 xi0,
+                                K0 ≠ 0 ∧
+                                  0 < xi0 ∧
+                                    K0.gcd xi0 = 1 ∧
+                                      (∀ p ∈ S,
+                                          ∃ m,
+                                            m ≠ 0 ∧
+                                              p.1 = m * K0 ∧ p.2 = m * xi0 ∧ |m| * |K0| ≤ B_K ∧ |m| * xi0 ≤ B_xi) ∧
+                                        S.card ≤ 2 * min (B_K / |K0|).toNat (B_xi / xi0).toNat ∧
+                                          ((∀ p ∈ S, p.2 % 2 ≠ 0) →
+                                            xi0 % 2 ≠ 0 ∧
+                                              S.card ≤ 2 * ((min (B_K / |K0|).toNat (B_xi / xi0).toNat + 1) / 2))) ∧
+          (∀ {G j0 d u k : ℕ} {K0 K1 xi C : ℤ},
+              d ≤ 2 * G →
+                2 * (4 ^ G + 3 ^ (2 * G)) ≤ C →
+                  3 ^ (j0 + 1) ∣ 2 ^ (u + 2 * G + k) * K0 - xi →
+                    3 ^ (j0 + d + 1) ∣ 2 ^ (u + k) * K1 - xi →
+                      |K0| * C < 2 * 3 ^ (j0 + 1) → |K1| * C < 2 * 3 ^ (j0 + d + 1) → K1 = 4 ^ G * K0) ∧
+            ∀ {T G P2 k : ℕ} {xi C : ℤ} (s j : ℕ → ℕ) (K : ℕ → ℤ),
+              2 * (4 ^ G + 3 ^ (2 * G)) ≤ C →
+                2 * 3 ^ (j 0 + 1) ≤ C →
+                  0 < |xi| →
+                    |xi| < 3 ^ (j T + 1) →
+                      2 * s T ≤ P2 →
+                        (∀ t < T,
+                            s t ≤ s (t + 1) ∧
+                              s (t + 1) - s t ≤ G ∧ j t ≤ j (t + 1) ∧ j (t + 1) - j t ≤ 2 * (s (t + 1) - s t)) →
+                          (∀ t ≤ T, 3 ^ (j t + 1) ∣ 2 ^ (P2 - 2 * s t + k) * K t - xi) →
+                            (∀ t ≤ T, |K t| * C < 2 * 3 ^ (j t + 1)) → False) ∧
+    (∀ (P : ℕ) (q₀ q₁ q₂ c_pair cG C G : ℕ → ℤ → ℝ),
+        (∀ (s : ℕ) (j : ℤ), s < P → 0 ≤ q₀ s j ∧ 0 ≤ q₁ s j ∧ 0 ≤ q₂ s j) →
+          (∀ (s : ℕ) (j : ℤ), s < P → 0 ≤ c_pair s j ∧ c_pair s j ≤ cG s j) →
+            (∀ (s : ℕ) (j : ℤ), s ≤ P → 0 ≤ C s j) →
+              (∀ (j : ℤ), C P j ≤ G P j) →
+                (∀ (s : ℕ) (j : ℤ),
+                    s < P →
+                      C s j ≤
+                        q₀ s j * C (s + 1) j + q₁ s j * c_pair s j * C (s + 1) (j + 1) + q₂ s j * C (s + 1) (j + 2)) →
+                  (∀ (s : ℕ) (j : ℤ),
+                      s < P →
+                        q₀ s j * G (s + 1) j + q₁ s j * cG s j * G (s + 1) (j + 1) + q₂ s j * G (s + 1) (j + 2) ≤
+                          G s j) →
+                    ∀ s ≤ P, ∀ (j : ℤ), C s j ≤ G s j) ∧
+      (∀ (S S_odd : Finset ℕ),
+          S_odd ⊆ S →
+            ∀ (c1 c2 : ℕ → ℝ),
+              (∀ i ∈ S, 0 ≤ c1 i ∧ c1 i ≤ 1 ∧ 0 ≤ c2 i ∧ c2 i ≤ 1) →
+                (∀ i ∈ S_odd, c1 i * c2 i ≤ 1 / 2) →
+                  (∏ i ∈ S, c1 i) * ∏ i ∈ S, c2 i ≤ (1 / 2) ^ S_odd.card ∧
+                    min (∏ i ∈ S, c1 i) (∏ i ∈ S, c2 i) ≤ (1 / √2) ^ S_odd.card) ∧
+        ∀ (k P : ℕ) (q₀ q₁ q₂ : ℝ),
+          0 ≤ q₀ →
+            0 ≤ q₁ →
+              0 ≤ q₂ →
+                q₀ + q₁ + q₂ = 1 →
+                  ∀ (α : (Fin P → Fin 3) → Fin P → ℤ),
+                    2 ^ k * (1 - q₁ / 2) ^ P ≤
+                      ∑ r ∈ Finset.range (2 ^ k),
+                        ∑ π,
+                          (∏ s, if π s = 0 then q₀ else if π s = 1 then q₁ else q₂) *
+                            ∏ s with π s = 1, Real.cos (Real.pi * (↑r * ↑(α π s)) / 2 ^ k) ^ 2
+'CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core : ((∀
+      (inv2B s j : ℕ),
+      (CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 2 = 1 ↔
+          CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j = 1 ∨
+            CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j = 3) ∧
+        (CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 4 = 2 ↔
+            CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j = 2) ∧
+          (CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 4 = 0 ↔
+              CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j = 0) ∧
+            (CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j = 0 →
+              CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j =
+                4 * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j)) ∧
+    (∀ (inv2B s j : ℕ),
+        (CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 4 = 0 ∧
+              CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) (j + 1) % 4 = 0 ∧
+                CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) (j + 2) % 4 = 0 ↔
+            CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B s j = 0 ∧
+              CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B s j = 0 ∧
+                CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B s (j + 1) = 0) ∧
+          (CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) j % 4 = 0 ∧
+              CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) (j + 1) % 4 = 0 ∧
+                CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s + 1) (j + 2) % 4 = 0 →
+            CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) j = 0 ∧
+              CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapDigitV inv2B (s + 1) (j + 1) = 0)) ∧
+      (∀ (inv2B s j t : ℕ),
+          t ≤ s →
+            (4 ^ t ∣ CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j ↔
+                ∀ (ℓ : ℕ),
+                  1 ≤ ℓ →
+                    ℓ ≤ t → CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B (s - ℓ) j = 0) ∧
+              ((∀ (ℓ : ℕ),
+                  1 ≤ ℓ →
+                    ℓ ≤ t → CollatzAnalytic.CarryDigitTransducerAndEndpointZVBase.gridSwapQuotH inv2B (s - ℓ) j = 0) →
+                CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B s j =
+                  4 ^ t * CollatzAnalytic.VerticalRecurrenceAndBaseThreeZeroBlockBase.gridSwapInvA inv2B (s - t) j)) ∧
+        ∀ {k m v u r : ℕ},
+          m ≤ k →
+            v < m →
+              u % 2 = 1 →
+                ∏ t ∈ Finset.range (2 ^ m), |Real.cos (Real.pi * ↑((r + t * 2 ^ (k - m)) * (2 ^ v * u)) / 2 ^ k)| =
+                    (|Real.sin (Real.pi * ↑(2 ^ (m - v) * r * (2 ^ v * u)) / 2 ^ k)| / 2 ^ (2 ^ (m - v) - 1)) ^ 2 ^ v ∧
+                  (∏ t ∈ Finset.range (2 ^ m), |Real.cos (Real.pi * ↑((r + t * 2 ^ (k - m)) * (2 ^ v * u)) / 2 ^ k)|) ^
+                      (1 / 2 ^ m) ≤
+                    (1 / 2) ^ (1 - (1 / 2) ^ (m - v))) ∧
+  ((∀ (L : ℕ) (w₁ w₂ : ℕ → Bool),
+        CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₁ = CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₂ →
+          CollatzAnalytic.TwoSwapCutRotation.wordC L w₁ % 2 ^ L =
+              CollatzAnalytic.TwoSwapCutRotation.wordC L w₂ % 2 ^ L →
+            ∀ i < L, w₁ i = w₂ i) ∧
+      (∀ {L k β : ℕ},
+          L ≤ k →
+            β % 2 = 1 →
+              ∀ (p : ℝ),
+                (2 * p - 1) *
+                    ∑ d ∈ Finset.range (L + 1),
+                      p ^ d * (1 - p) ^ (L - d) / ↑{w | {i | w i = true}.card = d}.card *
+                        (1 / 2 ^ k *
+                          ∑ r ∈ Finset.range (2 ^ k),
+                            ‖∑ w with {i | w i = true}.card = d,
+                                  Complex.exp
+                                    (2 * ↑Real.pi * Complex.I *
+                                        ↑(r * β *
+                                            CollatzAnalytic.TwoSwapCutRotation.wordC L fun i =>
+                                              if h : i < L then w ⟨i, h⟩ else false) /
+                                      2 ^ k)‖ ^
+                              2) =
+                  p ^ (L + 1) - (1 - p) ^ (L + 1)) ∧
+        (∀ (p : ℝ), (1 - p) ^ 2 * p ^ 2 = (2 * p * (1 - p)) ^ 2 / 4) ∧
+          (∀ (b0 b1 b2 b3 : Bool),
+              have d :=
+                (((if b0 = true then 1 else 0) + if b1 = true then 1 else 0) + if b2 = true then 1 else 0) +
+                  if b3 = true then 1 else 0;
+              have c :=
+                CollatzAnalytic.TwoSwapCutRotation.wordC 4 fun i =>
+                  if i = 0 then b0 else if i = 1 then b1 else if i = 2 then b2 else b3;
+              (d = 0 → c = 0) ∧
+                (d = 1 → c ∈ {1, 2, 4, 8}) ∧
+                  (d = 2 → c ∈ {5, 7, 10, 11, 14, 20}) ∧ (d = 3 → c ∈ {19, 23, 29, 38}) ∧ (d = 4 → c = 65)) ∧
+            ∀ (T : ℕ) (Φ₂ : ℕ → ℤ → ℕ → ℂ) (p₂ : ℕ → ℤ → ℕ → ℝ) (F : ℕ → ℤ → ℂ) (pEsc G : ℕ → ℤ → ℝ),
+              (∀ (s : ℕ) (j : ℤ) (d : ℕ), s + 2 ≤ 2 * T → d < 5 → ‖Φ₂ s j d‖ ≤ p₂ s j d) →
+                (∀ (s : ℕ) (j : ℤ), s ≤ 2 * T → 0 ≤ pEsc s j) →
+                  (∀ (s : ℕ) (j : ℤ), s ≤ 2 * T → 0 ≤ G s j) →
+                    (∀ (j : ℤ), ‖F (2 * T) j‖ ≤ pEsc (2 * T) j + G (2 * T) j) →
+                      (∀ (s : ℕ),
+                          s + 2 ≤ 2 * T → ∀ (j : ℤ), F s j = ∑ d ∈ Finset.range 5, Φ₂ s j d * F (s + 2) (j + ↑d)) →
+                        (∀ (s : ℕ),
+                            s + 2 ≤ 2 * T →
+                              ∀ (j : ℤ), ∑ d ∈ Finset.range 5, p₂ s j d * pEsc (s + 2) (j + ↑d) ≤ pEsc s j) →
+                          (∀ (s : ℕ),
+                              s + 2 ≤ 2 * T →
+                                ∀ (j : ℤ), ∑ d ∈ Finset.range 5, ‖Φ₂ s j d‖ * G (s + 2) (j + ↑d) ≤ G s j) →
+                            ∀ t ≤ T, ∀ (j : ℤ), ‖F (2 * T - 2 * t) j‖ ≤ pEsc (2 * T - 2 * t) j + G (2 * T - 2 * t) j) ∧
+    (∀ (N : ℕ) (c₀ : ℝ) (c : ℕ → ℝ),
+        (∀ n ∈ Finset.Icc 1 N, 0 ≤ c n) →
+          (∀ (x : ℝ), c₀ + ∑ n ∈ Finset.Icc 1 N, c n * Real.cos (2 * ↑n * x) ≤ |Real.cos x|) →
+            c₀ ≤ 1 / 2 ∧
+              (∀ (x : ℝ), 1 / 2 + 1 / 2 * Real.cos (2 * x) ≤ |Real.cos x|) ∧
+                (c₀ = 1 / 2 → (∀ (m : ℕ), 1 ≤ m → 2 * m ≤ N → c (2 * m) = 0) ∧ (N ≤ 2 → 1 ≤ N ∧ c 1 = 1 / 2))) ∧
+      ∀ (k P : ℕ) (q₀ q₁ q₂ : ℝ),
+        0 ≤ q₀ →
+          0 ≤ q₁ →
+            0 ≤ q₂ →
+              q₀ + q₁ + q₂ = 1 →
+                ∀ (α : (Fin P → Fin 3) → Fin P → ℤ),
+                  2 ^ k * (1 - q₁ / 2) ^ (2 * P) ≤
+                    ∑ r ∈ Finset.range (2 ^ k),
+                      (∑ π,
+                          (∏ s, if π s = 0 then q₀ else if π s = 1 then q₁ else q₂) *
+                            ∏ s with π s = 1, |Real.cos (Real.pi * (↑r * ↑(α π s)) / 2 ^ k)|) ^
+                        2
+'CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -21408,5 +22735,35 @@ CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_n
  Classical.choice,
  Quot.sound]
 'CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.multi_cut_tower_and_bounded_zero_run_ghost_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore.even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore.carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore.vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

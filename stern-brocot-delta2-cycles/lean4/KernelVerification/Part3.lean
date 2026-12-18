@@ -68,6 +68,15 @@ import CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore
 import CollatzAnalytic.DivergenceUpwardExitFrequentShellCore
 import CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore
 import CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore
+import CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore
+import CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore
+import CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore
+import CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore
+import CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore
+import CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
+import CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
+import CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
+import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 import UnconditionalFlagships
 import MainTheorem
 
@@ -622,4 +631,44 @@ kernel axiom footprint of declarations `392-462`:
 #check @CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity
 #print axioms CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.shell_shift_near_critical_band_and_bohr_phase_rigidity
 
-/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-18 -/
+-- 582. Multi-Cut 2-Adic / 3-Adic Prefix Tower & Bounded Zero-Run Ghost Evacuation (#582)
+#check @CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.multi_cut_tower_and_bounded_zero_run_ghost_evacuation
+#print axioms CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.multi_cut_tower_and_bounded_zero_run_ghost_evacuation
+
+-- 583. Odd-Quotient Run-Pair Recurrence, Universal Single-Shell Step Ceiling, Exponential-Horizon Upward Exit, & Two-Block 3-Adic Bohr-Grid Injectivity (#583)
+#check @CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution
+#print axioms CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore.odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution
+
+-- 584. Three-Block Zero-Wrap Bohr Buffer, Injective Lifting, Slab Collinearity, & Linear Zero-Run Evacuation (#584)
+#check @CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation
+#print axioms CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation
+
+-- 585. Even-Step Ballot Swap-Hypercube, Trapezoid Transfer, Zero-sqrt(B) Bridge Supermartingale, & Collinearity Ray Multiplicity (#585)
+#check @CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore.even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge
+#print axioms CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore.even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge
+
+-- 586. Carry-Quotient Unwrapping, Linear Z / 2^k Z Collision Reduction, Ballot Survival Monotonicity, & Effective Iterated 3-Adic Two-Log Divergence (#586)
+#check @CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore.carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core
+#print axioms CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore.carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core
+
+-- 587. Universal Farey-Lifting All-Frequency Quiet-Slab Lock, Exact Ballot DP Log-Concavity, & Concrete Vertex-Loud Supermartingale (#587)
+#check @CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core
+#print axioms CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore.farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core
+
+-- 588. 2D Vertical Recurrence, Base-3 Zero-Block Expansion, 2-Step Vertical Supermartingale, & Left-of-Mode Log-Concave Corridor Closure (#588)
+#check @CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore.vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core
+#print axioms CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore.vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core
+
+-- 589. Complete 100%-Frequency 3-Regime 2D Partition, Near-1/2 Parity Collapse, Exact 4^L Zero-Block Equality, Small-Gamma K(s,j) Conservation, 2x2 Lattice Collinearity, & Self-or-Child 2-Step Supermartingale (#589)
+#check @CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core
+#print axioms CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core
+
+-- 590. Exact 2D Carry-Digit Transducer, 4-State Z_half Propagation, Terminal Z_V Exclusion, Pythagorean Twin Pairing & Coupled Cross-Correlation Supermartingale, Unified Odd Collinearity, Gap-G K-Persistence, & Single-Path Jensen Diagonal Lower Bound (#590)
+#check @CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core
+#print axioms CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core
+
+-- 591. Exact v_2(a) <-> q_H Trichotomy, Z_4 Collapse, 4^t Zero-Carry Tower, 2^m-Coset Cyclotomic Contraction, L-Bit Block wordC Injectivity, 2-Step Complex Diamond Supermartingale, & Unsigned |cos| Cauchy-Schwarz Barrier (#591, DE-0216)
+#check @CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
+#print axioms CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
+
+/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-19 -/

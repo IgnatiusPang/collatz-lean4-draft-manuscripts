@@ -30,13 +30,23 @@ import CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore
 import CollatzAnalytic.DivergenceUpwardExitFrequentShellCore
 import CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore
 import CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore
+import CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore
+import CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore
+import CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore
+import CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore
+import CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore
+import CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore
+import CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
+import CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
+import CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
+import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 import CollatzSynthesis.UnconditionalNaturalDensityOne
 
 /-!
 # Standalone Unconditional Collatz & Diophantine Flagship Theorems (`UnconditionalFlagships`)
 
 Compact reviewer entrypoint collecting headline unconditional theorems across a strictly bounded
-transitive dependency cone (`171` files out of `553`, `30.9%` of the codebase, `89,915` lines, omitting all
+transitive dependency cone (`193` files out of `575`, `33.6%` of the codebase, `103,182` lines, omitting all
 conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer tiers:
 
 ## Group I. Foundational Diophantine, Sturmian, Braid, & Natural-Density-One Flagships
@@ -100,6 +110,26 @@ conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer ti
     `supercritical_subhorizon_ghost_evacuation_and_offset_dominance`.
 27. **Translated-Shell Shift Identity, Near-Critical `16/25` Pruning, & Negative-Power Bohr Phase Rigidity (`70`-file cone, `#581`):**
     `shell_shift_near_critical_band_and_bohr_phase_rigidity`.
+28. **Multi-Cut `2`-Adic / `3`-Adic Prefix Tower & Bounded Zero-Run Ghost Evacuation (`75`-file cone, `#582`):**
+    `multi_cut_tower_and_bounded_zero_run_ghost_evacuation`.
+29. **Odd-Quotient Run-Pair Recurrence, Universal Single-Shell Step Ceiling, Exponential-Horizon Upward Exit, & Two-Block `3`-Adic Bohr-Grid Injectivity (`77`-file cone, `#583`):**
+    `odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution`.
+30. **Three-Block Zero-Wrap Bohr Buffer, Injective `(q, r)` Lifting, `2D`-Lattice Quiet-Slab Collinearity, & Universal Linear-in-`B` Zero-Run Evacuation (`81`-file cone, `#584`):**
+    `three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation`.
+31. **Even-Step Ballot Swap-Hypercube, Two-Window Trapezoid Transfer, Zero-`sqrt(B)` Conditioned Bridge Supermartingale, & Collinearity Ray Multiplicity (`84`-file cone, `#585`):**
+    `even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge`.
+32. **Carry-Quotient Unwrapping, Linear `Z / 2^k Z` Subset-Sum Collision Reduction, Ballot Survival Monotonicity, & Effective Iterated `3`-Adic Two-Log Divergence (`86`-file cone, `#586`):**
+    `carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core`.
+33. **Universal Farey-Lifting All-Frequency Quiet-Slab Lock, Exact Ballot DP Log-Concavity, & Concrete Vertex-Loud Supermartingale (`89`-file cone, `#587`):**
+    `farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core`.
+34. **2D Vertical Recurrence, Base-`3` Zero-Block Expansion (`DE-0212` `k`-Independence Bypass), 2-Step Vertical Supermartingale, & Left-of-Mode Log-Concave Corridor Closure (`92`-file cone, `#588`):**
+    `vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core`.
+35. **Complete `100%`-Frequency 3-Regime 2D Partition, Near-`1/2` Parity Collapse, Exact `4^L` Zero-Block Equality, Small-`γ` `K(s, j)` Conservation Law, `2 x 2` Lattice Collinearity, & Self-or-Child 2-Step Supermartingale (`95`-file cone, `#589`):**
+    `all_frequency_three_regime_k_invariant_and_lattice_collinearity_core`.
+36. **Exact 2D Carry-Digit Transducer, `4`-State `Z_half` Propagation, Terminal `Z_V` Exclusion, Pythagorean Twin Pairing & Coupled Cross-Correlation Supermartingale, Unified Odd-Frequency Collinearity, Gap-`G` `K`-Persistence, & Single-Path Jensen Diagonal Lower Bound (`98`-file cone, `#590`):**
+    `transducer_pythagorean_twin_gap_k_and_jensen_barrier_core`.
+37. **Exact `2^m`-Coset Cyclotomic Contraction & `Z_4` Collapse, `4^t` Zero-Carry Tower, `L`-Bit Fixed-Popcount `wordC` Injectivity, `2`-Step Complex Diamond Supermartingale, & Unsigned `|cos|` Cauchy-Schwarz Barrier (`101`-file cone, `#591`):**
+    `coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core`.
 -/
 
 namespace UnconditionalFlagships
@@ -133,6 +163,16 @@ open CollatzAnalytic.BackwardPreimageHalfFibonacciFloorAndBipartiteBasinCore
 open CollatzAnalytic.DivergenceUpwardExitFrequentShellCore
 open CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore
 open CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore
+open CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore
+open CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore
+open CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore
+open CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore
+open CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore
+open CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore
+open CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
+open CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
+open CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
+open CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 open CollatzSynthesis
 
 export CollatzAnalytic.ChristoffelClosedFormModD (christoffelC_closed_form_monomial_mod_cycleDen)
@@ -180,6 +220,26 @@ export CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceC
   (supercritical_subhorizon_ghost_evacuation_and_offset_dominance)
 export CollatzAnalytic.ShellShiftNearCriticalBandAndBohrPhaseRigidityCore
   (shell_shift_near_critical_band_and_bohr_phase_rigidity)
+export CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore
+  (multi_cut_tower_and_bounded_zero_run_ghost_evacuation)
+export CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore
+  (odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution)
+export CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore
+  (three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation)
+export CollatzAnalytic.EvenStepBallotSwapTrapezoidSupermartingaleCore
+  (even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge)
+export CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore
+  (carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core)
+export CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore
+  (farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core)
+export CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
+  (vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core)
+export CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
+  (all_frequency_three_regime_k_invariant_and_lattice_collinearity_core)
+export CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
+  (transducer_pythagorean_twin_gap_k_and_jensen_barrier_core)
+export CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
+  (coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core)
 export CollatzSynthesis (tao_remark_1_16_unconditional_natural_density_one)
 
 /-- For every nonperiodic shortcut orbit starting at `x₀ ≥ 1`, the reciprocal power series
@@ -247,5 +307,15 @@ end UnconditionalFlagships
 #print axioms UnconditionalFlagships.divergence_upward_exit_top_sixth_and_frequent_shell_reduction
 #print axioms UnconditionalFlagships.supercritical_subhorizon_ghost_evacuation_and_offset_dominance
 #print axioms UnconditionalFlagships.shell_shift_near_critical_band_and_bohr_phase_rigidity
+#print axioms UnconditionalFlagships.multi_cut_tower_and_bounded_zero_run_ghost_evacuation
+#print axioms UnconditionalFlagships.odd_quotient_run_pair_exponential_upward_exit_and_two_block_convolution
+#print axioms UnconditionalFlagships.three_block_bohr_zero_wrap_lifting_slab_collinearity_and_linear_zero_run_evacuation
+#print axioms UnconditionalFlagships.even_step_ballot_swap_trapezoid_conditioned_supermartingale_and_thinning_bridge
+#print axioms UnconditionalFlagships.carry_quotient_unwrap_linear_collision_ballot_monotonicity_and_effective_two_log_core
+#print axioms UnconditionalFlagships.farey_lifting_log_concavity_vertex_loud_and_all_freq_thinning_core
+#print axioms UnconditionalFlagships.vertical_recurrence_base3_zero_block_two_step_and_corridor_closure_core
+#print axioms UnconditionalFlagships.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core
+#print axioms UnconditionalFlagships.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core
+#print axioms UnconditionalFlagships.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
 
--- APAF Bioinformatics | UnconditionalFlagships.lean | Approved | 2026-12-18
+-- APAF Bioinformatics | UnconditionalFlagships.lean | Approved | 2026-12-19

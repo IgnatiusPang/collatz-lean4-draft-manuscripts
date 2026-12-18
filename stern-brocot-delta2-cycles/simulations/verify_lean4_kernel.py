@@ -570,6 +570,28 @@ PAPER_TARGETS = (
     "CollatzAnalytic/DivergenceUpwardExitFrequentShellCore.lean",
     "CollatzAnalytic/SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.lean",
     "CollatzAnalytic/ShellShiftNearCriticalBandAndBohrPhaseRigidityCore.lean",
+    "CollatzAnalytic/MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.lean",
+    "CollatzAnalytic/OddQuotientRunPairAndExponentialHorizonUpwardExitCore.lean",
+    "CollatzAnalytic/ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore.lean",
+    "CollatzAnalytic/EvenStepBallotSwapAndTrapezoidTransferBase.lean",
+    "CollatzAnalytic/EvenStepBallotSwapTrapezoidSupermartingaleCore.lean",
+    "CollatzAnalytic/CarryQuotientUnwrapAndBallotMonotonicityBase.lean",
+    "CollatzAnalytic/CarryQuotientUnwrapAndEffectiveTwoLogCore.lean",
+    "CollatzAnalytic/FareyLiftingQuietSlabBase.lean",
+    "CollatzAnalytic/FareyLiftingQuietSlabAndLogConcavityBase.lean",
+    "CollatzAnalytic/VertexLoudSupermartingaleAndAllFreqThinningCore.lean",
+    "CollatzAnalytic/VerticalRecurrenceAndBaseThreeZeroBlockBase.lean",
+    "CollatzAnalytic/LogConcavityKRootAndCorridorEscapeBase.lean",
+    "CollatzAnalytic/TwoStepVerticalSupermartingaleAndLeftModeCore.lean",
+    "CollatzAnalytic/NearHalfParityAndExactFourPowZeroBlockBase.lean",
+    "CollatzAnalytic/SmallGammaKInvariantAndLatticeCollinearityBase.lean",
+    "CollatzAnalytic/AllFrequencyThreeRegimeSupermartingaleCore.lean",
+    "CollatzAnalytic/CarryDigitTransducerAndEndpointZVBase.lean",
+    "CollatzAnalytic/PythagoreanTwinPairingAndGapKPersistenceBase.lean",
+    "CollatzAnalytic/TwinGeometricMeanAndJensenDiagonalBarrierCore.lean",
+    "CollatzAnalytic/DyadicValuationZeroCarryTowerAndCosetProductBase.lean",
+    "CollatzAnalytic/BlockWordCInjectivityAndComplexDiamondBase.lean",
+    "CollatzAnalytic/CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -804,10 +826,10 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=581)
+    audit_axiom_log(log_txt, expected_count=591)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-18
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-19

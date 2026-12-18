@@ -14,6 +14,7 @@
 ## 3. Anti-Treadmill Structural Gate (`collatz-anti-treadmill`)
 - Before proposing, planning, or formalising any new Collatz theorem or discovery track, read and enforce [`.agents/skills/collatz-anti-treadmill/SKILL.md`](.agents/skills/collatz-anti-treadmill/SKILL.md): reject incremental finite-`m` Hercher bumps, `+k`-bit sieve extensions, and bounded-`S` `decide` tables in favour of universal (`m \to \infty`, `\forall S`, `\forall n`, `\forall p`) structural theorems and sharp barriers.
 - Screen candidate invariants through `../collatz-lean4-draft-hidden/invariant-discovery-lab/rust_sieve` (`query-profile` and `check <batch.json> --record`) per `collatz-anti-treadmill` Section 4 so certified failures persist in [`AGENT_FAILED_INVARIANT_LEDGER.md`](../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md).
+- Before any Wall 1 Python probe or Lean 4 exploration, read and enforce [`.agents/skills/collatz-wall1-lab/SKILL.md`](.agents/skills/collatz-wall1-lab/SKILL.md) (extending `wall1_lab/` rather than creating throwaway probe scripts, passing the 5-Foil Gate, and syncing the capability registry).
 
 ## 4. Mandatory Git Push & Zenodo Sync Gate (`zenodo-git-push-sync`)
 - Every `git push` to `origin` MUST synchronise Zenodo under permanent Concept DOI `10.5281/zenodo.24750297` (Concept RecID `24750297`) by following [`.agents/skills/zenodo-git-push-sync/SKILL.md`](.agents/skills/zenodo-git-push-sync/SKILL.md):
@@ -23,4 +24,4 @@
   4. Stage explicit file paths (never `git add .` / `-A` over unrelated work) and commit cleanly.
   5. Run `python3 scripts/zenodo_deposit.py --sync-push` (tags `vX.Y.Z`, pushes `origin main vX.Y.Z`, archives strictly from committed Git history, and publishes a new Version DOI on Zenodo).
 
-<!-- APAF Bioinformatics | GEMINI.md | Approved | 2026-12-07 -->
+<!-- APAF Bioinformatics | GEMINI.md | Approved | 2026-12-18 -->
