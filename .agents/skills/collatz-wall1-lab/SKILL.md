@@ -227,9 +227,10 @@ CLI=stern-brocot-delta2-cycles/tools/cbr.py
 - **$m$-Stratified Cascade, Bhargava-Coppersmith LLL, & Super-Critical Record Checks (`test_cascade_bhargava_supercrit_sprint`):** Verifies `exact_ballot_address_tree`, `bhargava_p_ordering_2adic`, `iterated_block_cascade_profile`, `bhargava_coppersmith_lll_profile`, `supercritical_shell_record_profile`, all four audits (`iterated_block_cascade_audit`, `bhargava_coppersmith_lll_audit`, `supercritical_shell_record_audit`, `supercritical_cascade_foil26_audit`), `SupercriticalRecordCascadeHypothesis`, `CascadeBhargavaSupercritProbe` (`DE-0246`), and CLI `--json` round-trips.
 - **OOP Refactor Layer Checks (`test_oop_refactored_layers`):** Verifies legacy OOP suites (`CarryRippleMap`, `OrbitTrace`, `CarryFiltrationAnalyzer`, `WalshSpectrumAnalyzer`, `ChristoffelReciprocityAnalyzer`, and `7` `*LegacySuite` classes), `24` frozen `*Analyzer` facades, `27` `BarrierSprintProbe` subclasses, `CliCommandRegistry`, and non-mutating `scripts/zenodo_deposit.py` OOP checks.
 - **Wu-Horizon Super-Polynomial Record-Floor Checks (`test_wu_horizon_record_sprint_and_gate`):** Verifies `build_wu_horizon_foil_gate(600)` (`16` cases including `2` `Foil1d_LargePosC` witnesses), `WuHorizonRecordProbe`, `exact_viols == 0`, `all_pos_c_lt_600`, `DE-0247` verdict, and CLI `lab wu-horizon-record --json` round-trips.
+- **Lean `#594` Positive-Offset Exit & Residue Dictionary Oracle (`test_lean594_positive_offset_cycle_exit_and_residue_dictionary_oracle`):** Verifies unshifted/shifted `3x + c` block equations, constructive `ℕ` positive-offset exit bounds (`Foil 1c`) vs. supercritical `3x - 1` cycles, coupled `(x_0 + c)` polynomial tube vs. `Foil 1d` (`x_0 = 1, c_L = 2^L - 1`), and exact multiplicative `3x + c` dictionary / `0+ <-> 0-` reflection on `Z_12^(+1)`.
 - **Dual-Interpreter Commands:**
-  - System Python (`3.9.6`): `python3 -m unittest discover -s stern-brocot-delta2-cycles/tools -p 'test_collatz_cbr.py' -v` (`64` pass + `1` SymPy-only skip).
-  - Virtualenv (`SymPy 1.14.0`): `stern-brocot-delta2-cycles/tools/.venv/bin/python -m unittest discover -s stern-brocot-delta2-cycles/tools -p 'test_collatz_cbr.py' -v` (`65/65` pass, `0` skipped).
+  - System Python (`3.9.6`): `python3 -m unittest discover -s stern-brocot-delta2-cycles/tools -p 'test_collatz_cbr.py' -v` (`65` pass + `1` SymPy-only skip).
+  - Virtualenv (`SymPy 1.14.0`): `stern-brocot-delta2-cycles/tools/.venv/bin/python -m unittest discover -s stern-brocot-delta2-cycles/tools -p 'test_collatz_cbr.py' -v` (`66/66` pass, `0` skipped).
 
 ---
 

@@ -427,5 +427,103 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertEqual(parsed["metrics"]["exact_viols"], 0)
         self.assertTrue(parsed["metrics"]["foil2_separated"])
 
+    def test_lean594_positive_offset_cycle_exit_and_residue_dictionary_oracle(self) -> None:
+        # 1. Exact unshifted and shifted 3x + c block equations across odd c.
+        def _check_block(spec: tuple) -> None:
+            c_val, x0, l_val = spec
+            orb = cbr.ShortcutMap(3, c_val).orbit(x0, l_val)
+            y_end = orb.states[-1]
+            m_tot = orb.word.ones
+            c_word = orb.word.word_c
+            z_word = orb.word.zero_word_c
+            self.assertEqual((1 << l_val) * y_end, (3 ** m_tot) * x0 + c_val * c_word)
+            self.assertEqual((1 << l_val) * (y_end + c_val), (3 ** m_tot) * (x0 + c_val) + c_val * z_word)
+
+        tuple(map(_check_block, ((1, 27, 40), (5, 123, 30), (13, 35, 30), (-1, 5, 21), (-1, 17, 22))))
+
+        # 2. Constructive N exit bound vs actual strict-ballot exit on Foil 1c and supercritical 3x - 1.
+        def _check_pos_exit(spec: tuple) -> None:
+            c_val, x0, t0, period_s = spec
+            orb_pre = cbr.ShortcutMap(3, c_val).orbit(x0, t0)
+            y0 = orb_pre.states[-1]
+            orb_cyc = cbr.ShortcutMap(3, c_val).orbit(y0, period_s)
+            self.assertEqual(orb_cyc.states[-1], y0)
+            m0 = orb_pre.word.ones
+            m_cyc = orb_cyc.word.ones
+            self.assertGreaterEqual(orb_cyc.word.word_c, 1)
+            self.assertLess(3 ** m_cyc, 1 << period_s)
+            q_val = 3 ** (m0 + m_cyc)
+            l_exit = t0 + q_val * period_s
+            self.assertGreaterEqual(l_exit, 1)
+            # Check exact integer inequality for small q_val and exact Bernoulli step for large q_val.
+            if l_exit <= 10000:
+                self.assertLess(3 ** (m0 + q_val * m_cyc), 1 << l_exit)
+            else:
+                self.assertLess(3 ** m0, 1 + q_val // (3 ** m_cyc))
+                self.assertLessEqual(3 ** m_cyc + 1, 1 << period_s)
+            orb_full = cbr.ShortcutMap(3, c_val).orbit(x0, min(600, l_exit))
+            self.assertLess(orb_full.ballot_depth, min(600, l_exit))
+
+        tuple(map(_check_pos_exit, ((5, 19, 0, 5), (5, 123, 1, 27), (5, 171, 6, 27), (13, 35, 6, 24), (13, 19, 7, 24))))
+
+        def _check_neg_supercrit(spec: tuple) -> None:
+            x0, period_s = spec
+            orb = cbr.ShortcutMap(3, -1).orbit(x0, period_s)
+            self.assertEqual(orb.states[-1], x0)
+            self.assertGreater(3 ** orb.word.ones, 1 << period_s)
+
+        tuple(map(_check_neg_supercrit, ((1, 1), (5, 3), (17, 11))))
+
+        # 3. Coupled (x0 + c) polynomial tube vs Foil 1d (x0 = 1, c_L = 2^L - 1).
+        orb_p1 = cbr.ShortcutMap(3, 1).orbit(27, 40)
+        b_cap = 27 + 1
+
+        def _check_tube(t_val: int) -> None:
+            pref = cbr.ShortcutMap(3, 1).orbit(27, t_val)
+            m_t = pref.word.ones
+            y_t = pref.states[-1]
+            self.assertLessEqual((3 ** m_t) * b_cap, (1 << t_val) * (y_t + 1))
+            self.assertLess(3 * (1 << t_val) * (y_t + 1), (3 ** m_t) * b_cap * (t_val + 3))
+
+        tuple(map(_check_tube, range(1, min(40, orb_p1.ballot_depth) + 1)))
+
+        def _check_foil1d(l_val: int) -> None:
+            c_l = (1 << l_val) - 1
+            orb_1d = cbr.ShortcutMap(3, c_l).orbit(1, l_val)
+            self.assertGreaterEqual(orb_1d.ballot_depth, l_val)
+            self.assertEqual(orb_1d.word.ones, l_val)
+            tuple(map(lambda k: self.assertEqual(orb_1d.states[k] + c_l, (3 ** k) * (1 << (l_val - k))), range(l_val + 1)))
+
+        tuple(map(_check_foil1d, (1, 5, 12, 20)))
+
+        # 4. Exact multiplicative 3x + c dictionary & 0+ <-> 0- reflection at L = 12.
+        l_dict = 12
+        mod_2l = 1 << l_dict
+        mask_2l = mod_2l - 1
+        tree = cbr.exact_ballot_address_tree(l_dict, 3, 1)
+        z_vals = tuple(map(lambda node: node[0], tree))
+        self.assertIn(mod_2l - 5, z_vals)
+        self.assertIn(mod_2l - 17, z_vals)
+
+        def _check_dict_c(c_val: int) -> None:
+            mu_pred = min(map(lambda z_v: (c_val * z_v) & mask_2l, z_vals))
+            self.assertEqual(mu_pred % 2, 1)
+            orb_mu = cbr.ShortcutMap(3, c_val).orbit(mu_pred, l_dict)
+            self.assertGreaterEqual(orb_mu.ballot_depth, l_dict)
+            if mu_pred > 1:
+                tuple(map(
+                    lambda x_v: self.assertLess(cbr.ShortcutMap(3, c_val).orbit(x_v, l_dict).ballot_depth, l_dict),
+                    range(1, mu_pred, 2),
+                ))
+
+        tuple(map(_check_dict_c, (1, 5, 7, 13, -1, -5)))
+
+        def _check_reflect(z_v: int) -> None:
+            w_pos = cbr.ShortcutMap(3, 1).orbit(z_v, l_dict).word.as_tuple
+            w_neg = cbr.ShortcutMap(3, -1).orbit(mod_2l - z_v, l_dict).word.as_tuple
+            self.assertEqual(w_pos, w_neg)
+
+        tuple(map(_check_reflect, z_vals[:16]))
+
 
 # APAF Bioinformatics | test_wall1_sprints_d.py | Approved | 2026-12-19

@@ -564,21 +564,22 @@ def _build_fig3(
     pt_files = _count_lean_files("post-tao-density-bridge")
     cone_labels = (
         "#550",
+        "#594",
         "#583",
         "#593",
         "post-tao\n(223)",
         "Flagships",
         "MainThm",
         "stern-\nbrocot",
-        "Total\n(816)",
+        "Total\n(817)",
     )
-    cone_files = (62, 77, 106, pt_files, 201, 359, sb_files, sb_files + pt_files)
-    cone_cols = (OI_SKY, OI_SKY, OI_BLUE, OI_TEAL, OI_GOLD, OI_PURPLE, OI_ORANGE, OI_BLACK)
+    cone_files = (62, 76, 77, 106, pt_files, 203, 359, sb_files, sb_files + pt_files)
+    cone_cols = (OI_SKY, "#2B7A5B", OI_SKY, OI_BLUE, OI_TEAL, OI_GOLD, OI_PURPLE, OI_ORANGE, OI_BLACK)
     cxs = np.arange(len(cone_labels))
     cbars = ax.bar(cxs, cone_files, color=cone_cols, width=0.68, edgecolor=OI_BLACK, linewidth=0.55)
-    ax.bar_label(cbars, fmt="%d", padding=3, fontsize=7.2, fontweight="bold")
+    ax.bar_label(cbars, fmt="%d", padding=3, fontsize=6.9, fontweight="bold")
     ax.set_xticks(cxs)
-    ax.set_xticklabels(cone_labels, fontsize=6.9, rotation=28, ha="right")
+    ax.set_xticklabels(cone_labels, fontsize=6.5, rotation=32, ha="right")
     ax.set_ylabel("Lean v4.36.0 files")
     ax.set_title("Audited Lean 4 Architecture")
     ax.set_ylim(0, sb_files + pt_files + 115)

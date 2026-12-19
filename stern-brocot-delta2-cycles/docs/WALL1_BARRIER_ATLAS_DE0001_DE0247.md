@@ -1,10 +1,10 @@
 # Formal and Computational Collatz Barrier Atlas (`DE-0001` to `DE-0247`, `AF-0001` to `AF-0007`)
 
-**Release:** `v1.32.0` (Zenodo Concept DOI `10.5281/zenodo.24750297`)  
+**Release:** `v1.33.0` (Zenodo Concept DOI `10.5281/zenodo.24750297`)  
 **Companion Manuscript:** [`WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf`](WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf) ([TeX source](WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.tex))  
 **Undergraduate Guide:** [`COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf`](COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf) ([TeX source](COLLATZ_PROOF_GUIDE_FOR_HUMANS.tex))  
 **Historical Tier-3A Snapshot (`v1.9.0`, `DE-0001`--`DE-0043`):** [`../ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](../ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md)  
-**Verified Lean `v4.36.0` Frontier:** `816` audited declarations across `684` files (`593` in `stern-brocot-delta2-cycles/lean4/` + `223` in `post-tao-density-bridge/lean4/`), zero `sorryAx`, zero `Lean.ofReduceBool`.
+**Verified Lean `v4.36.0` Frontier:** `817` audited declarations across `686` files (`594` in `stern-brocot-delta2-cycles/lean4/` + `223` in `post-tao-density-bridge/lean4/`), zero `sorryAx`, zero `Lean.ofReduceBool`.
 
 > **Scope note:** This atlas catalogues **verified impossibility barriers, falsified heuristics, and anti-treadmill rules** so future work does not repeat dead ends. It does **not** claim a proof of the full Collatz conjecture.
 

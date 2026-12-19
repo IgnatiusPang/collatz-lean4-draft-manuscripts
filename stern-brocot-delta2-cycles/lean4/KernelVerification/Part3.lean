@@ -681,4 +681,8 @@ kernel axiom footprint of declarations `392-462`:
 #check @CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core
 #print axioms CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core
 
+-- 594. Positive-Offset Cycle Ballot-Exit, Foil 1d Coupling, & 3x + c Multiplicative Residue Dictionary (#594, Side A Framing / Non-Closure)
+#check @CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core
+#print axioms CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core
+
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-19 -/

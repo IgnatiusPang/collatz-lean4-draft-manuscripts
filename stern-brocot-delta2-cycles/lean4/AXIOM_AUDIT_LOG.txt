@@ -22825,6 +22825,188 @@ CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shel
 'CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core : ((∀
+      {c : ℤ},
+      c % 2 = 1 →
+        ∀ (L : ℕ) (x₀ : ℤ),
+          2 ^ L *
+              CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c L x₀ =
+            3 ^
+                  CollatzAnalytic.TwoSwapCutRotation.onesTotal L
+                    (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀) *
+                x₀ +
+              c *
+                ↑(CollatzAnalytic.TwoSwapCutRotation.wordC L
+                    (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀))) ∧
+    (∀ {c x₀ : ℤ} {S : ℕ},
+        c % 2 = 1 →
+          1 ≤ S →
+            1 ≤ x₀ →
+              CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c S x₀ =
+                  x₀ →
+                1 ≤
+                    CollatzAnalytic.TwoSwapCutRotation.wordC S
+                      (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀) ∧
+                  1 ≤
+                      CollatzAnalytic.TwoSwapCutRotation.onesTotal S
+                        (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀) ∧
+                    (0 < c →
+                        3 ^
+                            CollatzAnalytic.TwoSwapCutRotation.onesTotal S
+                              (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                                x₀) <
+                          2 ^ S) ∧
+                      (c < 0 →
+                        2 ^ S <
+                          3 ^
+                            CollatzAnalytic.TwoSwapCutRotation.onesTotal S
+                              (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                                x₀))) ∧
+      ∀ {c x₀ : ℤ} {t₀ S : ℕ},
+        0 < c →
+          c % 2 = 1 →
+            1 ≤ x₀ →
+              1 ≤ S →
+                CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c S
+                      (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c
+                        t₀ x₀) =
+                    CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c t₀
+                      x₀ →
+                  have m₀ :=
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀
+                      (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀);
+                  have m_cyc :=
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal S
+                      (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                        (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                          c t₀ x₀));
+                  have L_exit := t₀ + 3 ^ (m₀ + m_cyc) * S;
+                  1 ≤ L_exit ∧
+                    3 ^
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal L_exit
+                            (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                              x₀) <
+                        2 ^ L_exit ∧
+                      ∀ (L : ℕ),
+                        L_exit ≤ L →
+                          ¬CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                              (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c
+                                x₀)) ∧
+  ((∀ {c x₀ B L t : ℕ},
+        1 ≤ c →
+          c % 2 = 1 →
+            x₀ + c ≤ B →
+              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                  (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord ↑c ↑x₀) →
+                1 ≤ t →
+                  t ≤ L →
+                    have w :=
+                      CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord ↑c ↑x₀;
+                    3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal t w * (↑x₀ + ↑c) ≤
+                        2 ^ t *
+                          (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                              (↑c) t ↑x₀ +
+                            ↑c) ∧
+                      3 * 2 ^ t *
+                          (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                              (↑c) t ↑x₀ +
+                            ↑c) <
+                        3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal t w * (↑B * (↑t + 3))) ∧
+      ∀ {L : ℕ},
+        1 ≤ L →
+          have c_L := 2 ^ L - 1;
+          0 < c_L ∧
+            c_L % 2 = 1 ∧
+              (∀ k ≤ L,
+                  CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut c_L k
+                        1 +
+                      c_L =
+                    3 ^ k * 2 ^ (L - k)) ∧
+                (∀ k < L,
+                    CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c_L 1 k =
+                      true) ∧
+                  CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                    (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c_L 1)) ∧
+    ((∀ {c : ℤ},
+          c % 2 = 1 →
+            ∀ (L : ℕ) (x₀ : ℤ) (w : ℕ → Bool),
+              2 ^ L ∣
+                  3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w * x₀ +
+                    c * ↑(CollatzAnalytic.TwoSwapCutRotation.wordC L w) ↔
+                ∀ k < L,
+                  w k =
+                    CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord c x₀ k) ∧
+        (∀ {L : ℕ} {w : ℕ → Bool},
+            1 ≤ L →
+              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w →
+                ∃! z,
+                  z < 2 ^ L ∧
+                    z % 2 = 1 ∧
+                      2 ^ L ∣
+                        3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w * z +
+                          CollatzAnalytic.TwoSwapCutRotation.wordC L w) ∧
+          ∀ {L z : ℕ} {w : ℕ → Bool},
+            1 ≤ L →
+              z < 2 ^ L →
+                z % 2 = 1 →
+                  2 ^ L ∣
+                      3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w * z +
+                        CollatzAnalytic.TwoSwapCutRotation.wordC L w →
+                    (∀ {c x₀ : ℤ},
+                        c % 2 = 1 →
+                          ((∀ k < L,
+                              w k =
+                                CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                  c x₀ k) ↔
+                            2 ^ L ∣ x₀ - c * ↑z)) ∧
+                      (∀ {c : ℤ},
+                          c % 2 = 1 →
+                            have x_c := (c * ↑z % 2 ^ L).toNat;
+                            x_c < 2 ^ L ∧
+                              x_c % 2 = 1 ∧
+                                (∀ k < L,
+                                    w k =
+                                      CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                        c (↑x_c) k) ∧
+                                  ∀ (x₀ : ℕ),
+                                    (∀ k < L,
+                                        w k =
+                                          CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                            c (↑x₀) k) →
+                                      x_c ≤ x₀) ∧
+                        1 ≤ 2 ^ L - z ∧
+                          2 ^ L - z < 2 ^ L ∧
+                            ∀ k < L,
+                              w k =
+                                CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                  (-1) (↑(2 ^ L - z)) k) ∧
+      ∃ C₉,
+        0 < C₉ ∧
+          ∀ (L₀ : ℕ),
+            (∀ (L : ℕ),
+                L₀ ≤ L →
+                  ∀ z < 2 ^ L,
+                    ∀ (w : ℕ → Bool),
+                      CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w →
+                        2 ^ L ∣
+                            3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal L w * z +
+                              CollatzAnalytic.TwoSwapCutRotation.wordC L w →
+                          C₉ * ↑(L + 1) ^ 10 < 3 * ↑z) →
+              ∃ X₀,
+                (∀ (n : ℕ),
+                    1 ≤ n →
+                      ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                          Filter.atTop) ∧
+                  (∀ (S x_min : ℕ),
+                      1 ≤ S →
+                        max 3 X₀ ≤ x_min →
+                          CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                            (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+                    ((∀ (x : ℕ), 2 ≤ x → x < X₀ → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                      ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)
+'CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -22961,5 +23143,8 @@ CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shel
  Classical.choice,
  Quot.sound]
 'CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

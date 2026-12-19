@@ -42,13 +42,14 @@ import CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
 import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 import CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
 import CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
+import CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore
 import CollatzSynthesis.UnconditionalNaturalDensityOne
 
 /-!
 # Standalone Unconditional Collatz & Diophantine Flagship Theorems (`UnconditionalFlagships`)
 
 Compact reviewer entrypoint collecting headline unconditional theorems across a strictly bounded
-transitive dependency cone (`201` files out of `583`, `34.5%` of the codebase, omitting all
+transitive dependency cone (`203` files out of `585`, `34.7%` of the codebase, omitting all
 conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer tiers:
 
 ## Group I. Foundational Diophantine, Sturmian, Braid, & Natural-Density-One Flagships
@@ -136,6 +137,8 @@ conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer ti
     `transfer_operator_coset_amgm_and_spike_barrier_core`.
 39. **Multiplicative Dirichlet-Character / Mellin Conductor-Shell Diagonalisation, LTE Coset Equivalence & `Q_{B, L}` / `V_B` Conservation, Low-Conductor Annihilation & Unconditional `91.82%` / `93.18%` Bit-Clearance, & Top-Shell Mellin-CS / Dyadic-Clone Spike Barrier (`106`-file cone, `#593`):**
     `mellin_conductor_shell_and_top_shell_barrier_core`.
+40. **Positive-Offset Cycle Ballot-Exit, `Foil 1d` Coupling, & `3x + c` Multiplicative Residue Dictionary (`76`-file cone, `#594`, `Side A` non-closure framing):**
+    `positive_offset_cycle_ballot_exit_and_residue_dictionary_core`.
 -/
 
 namespace UnconditionalFlagships
@@ -181,6 +184,7 @@ open CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
 open CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 open CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
 open CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
+open CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore
 open CollatzSynthesis
 
 export CollatzAnalytic.ChristoffelClosedFormModD (christoffelC_closed_form_monomial_mod_cycleDen)
@@ -252,6 +256,8 @@ export CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
   (transfer_operator_coset_amgm_and_spike_barrier_core)
 export CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
   (mellin_conductor_shell_and_top_shell_barrier_core)
+export CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore
+  (positive_offset_cycle_ballot_exit_and_residue_dictionary_core)
 export CollatzSynthesis (tao_remark_1_16_unconditional_natural_density_one)
 
 /-- For every nonperiodic shortcut orbit starting at `x₀ ≥ 1`, the reciprocal power series
@@ -331,5 +337,6 @@ end UnconditionalFlagships
 #print axioms UnconditionalFlagships.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
 #print axioms UnconditionalFlagships.transfer_operator_coset_amgm_and_spike_barrier_core
 #print axioms UnconditionalFlagships.mellin_conductor_shell_and_top_shell_barrier_core
+#print axioms UnconditionalFlagships.positive_offset_cycle_ballot_exit_and_residue_dictionary_core
 
 -- APAF Bioinformatics | UnconditionalFlagships.lean | Approved | 2026-12-19

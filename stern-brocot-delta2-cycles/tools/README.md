@@ -171,15 +171,15 @@ registry = CliCommandRegistry(specs=(spec.to_subcommand(),), dest_attr="lab_comm
 
 ---
 
-## Running the Automated Tests (`65` Tests Across `tools/tests/`)
+## Running the Automated Tests (`66` Tests Across `tools/tests/`)
 
 The suite lives modularly under [`tools/tests/`](./tests/) (`test_legacy_cbr.py`, `test_wall1_core.py`, `test_wall1_sprints_a.py`, `test_wall1_sprints_b.py`, `test_wall1_sprints_c.py`, `test_wall1_sprints_d.py`) and is re-exported cleanly through [test_collatz_cbr.py](./test_collatz_cbr.py):
 
 ```bash
-# System Python 3.9+ (64 pass, 1 SymPy-only skip)
+# System Python 3.9+ (65 pass, 1 SymPy-only skip)
 python3 -m unittest discover -s stern-brocot-delta2-cycles/tools -p 'test_collatz_cbr.py' -v
 
-# Full .venv suite including SymPy DomainMatrix, HNF, OOP layer tests, and repo-wide AST zero-loop / <1,000L guardrails (65/65 pass)
+# Full .venv suite including SymPy DomainMatrix, HNF, OOP layer tests, and repo-wide AST zero-loop / <1,000L guardrails (66/66 pass)
 stern-brocot-delta2-cycles/tools/.venv/bin/python -m unittest discover -s stern-brocot-delta2-cycles/tools -p 'test_collatz_cbr.py' -v
 ```
 
@@ -200,5 +200,6 @@ stern-brocot-delta2-cycles/tools/.venv/bin/python -m unittest discover -s stern-
 - **Layer 7 Companion Lean `#591` (Exact `v_2(a) <-> q_H` Mod-`4` Trichotomy, `Z_4 ⊂ Z_V` Collapse of `Z_half`, Backward `4^t` Zero-Carry Tower, `2^m`-Coset Cyclotomic Contraction & Supermartingales, `L`-Bit Fixed-Popcount `wordC mod 2^L` Injectivity & Cramér-Tilted Parseval Hierarchy, `2`-Step Complex Diamond Supermartingale, & Sharp Cosine Minorant `c_0 <= 1/2` / Unsigned `|cos|` Cauchy-Schwarz Barrier)**: [`CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.lean`](../lean4/CollatzAnalytic/CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.lean) (paired with [`DyadicValuationZeroCarryTowerAndCosetProductBase.lean`](../lean4/CollatzAnalytic/DyadicValuationZeroCarryTowerAndCosetProductBase.lean) and [`BlockWordCInjectivityAndComplexDiamondBase.lean`](../lean4/CollatzAnalytic/BlockWordCInjectivityAndComplexDiamondBase.lean))
 - **Layer 7 Companion Lean `#592` (`1`-Step `2`-Adic Fourier Transfer Operator, Odd-Shell `L^2` Energy & Hamming-Slice Recurrence, Prefix-Rigid `wordC mod 2^(L-v)` + Zero-Loss `v = 1` Injectivity, `2^(L-v)`-Coset AM-GM Contraction, Global `L^4` `1 + (2p-1)^4 > 1` Barrier, & `r = 3^m` Archimedean Unwrapping Congruence)**: [`TransferOperatorCosetAMGMAndSpikeBarrierCore.lean`](../lean4/CollatzAnalytic/TransferOperatorCosetAMGMAndSpikeBarrierCore.lean) (paired with [`TwoAdicFourierTransferAndOddShellBase.lean`](../lean4/CollatzAnalytic/TwoAdicFourierTransferAndOddShellBase.lean) and [`BlockPrefixRigidityAndCosetAMGMBase.lean`](../lean4/CollatzAnalytic/BlockPrefixRigidityAndCosetAMGMBase.lean))
 - **Layer 7 Companion Lean `#593` (Multiplicative LTE Additive-Multiplicative Coset Equivalence, `Q_{B,L}` Markov Contraction, Hamming Odd-Shell `choose B m` & `V_B` Twin Conservation / Binomial Saddle Cap, Dirichlet-Character Mellin Eigenvalue Diagonalisation, Low-Conductor Short Character Annihilation & Unconditional `91.82%` / `93.18%` Exponential Bit-Clearance, & Top-Shell Mellin-CS / Dyadic-Clone Barriers)**: [`MellinConductorShellAndTopShellBarrierCore.lean`](../lean4/CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean) (paired with [`MultiplicativeCosetAndMellinEigenvalueBase.lean`](../lean4/CollatzAnalytic/MultiplicativeCosetAndMellinEigenvalueBase.lean), [`HammingSliceOddShellAndVConservationBase.lean`](../lean4/CollatzAnalytic/HammingSliceOddShellAndVConservationBase.lean), [`DiscreteLogAndShortCharSumBase.lean`](../lean4/CollatzAnalytic/DiscreteLogAndShortCharSumBase.lean), and [`LowConductorAnnihilationAndCosetWindowBase.lean`](../lean4/CollatzAnalytic/LowConductorAnnihilationAndCosetWindowBase.lean))
+- **Layer 7 Companion Lean `#594` (`Side A` Non-Closure Framing: Positive-Offset Cycle Ballot-Exit, `Foil 1d` Coupling, & `3x + c` Multiplicative Residue Dictionary)**: [`PositiveOffsetCycleExitAndResidueDictionaryCore.lean`](../lean4/CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean) (paired with [`PositiveOffsetCycleExitAndFoil1dBase.lean`](../lean4/CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean))
 
 <!-- APAF Bioinformatics | tools/README.md | Approved | 2026-12-19 -->

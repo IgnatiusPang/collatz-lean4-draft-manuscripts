@@ -600,6 +600,8 @@ PAPER_TARGETS = (
     "CollatzAnalytic/DiscreteLogAndShortCharSumBase.lean",
     "CollatzAnalytic/LowConductorAnnihilationAndCosetWindowBase.lean",
     "CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean",
+    "CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean",
+    "CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -834,7 +836,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=593)
+    audit_axiom_log(log_txt, expected_count=594)
 
 
 if __name__ == "__main__":
