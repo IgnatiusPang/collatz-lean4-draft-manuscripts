@@ -213,6 +213,87 @@ def _build_foil3_cases(bits: int) -> Tuple[FoilCase, FoilCase, FoilCase]:
     )
 
 
+def _build_foil1d_cases(horizon: int) -> Tuple[FoilCase, FoilCase]:
+    """Construct positive primitive large-c strict-ballot survivors at x0=1 over `horizon` steps."""
+    mod_2l = 1 << horizon
+    c_all_ones = mod_2l - 1
+    bits_bal = tuple(1 if (t % 3) != 2 else 0 for t in range(horizon))
+    w_bal = ParityWord.from_bits(bits_bal)
+    z_bal = (-w_bal.word_c * pow(3, -w_bal.ones, mod_2l)) % mod_2l
+    c_bal = pow(z_bal, -1, mod_2l)
+    return (
+        FoilCase(
+            name=f"foil1d_large_pos_c_all_ones_L{horizon}",
+            foil_family="Foil1d_LargePosC",
+            map=ShortcutMap(3, c_all_ones),
+            x0=1,
+            horizon=horizon,
+            expected_survival=True,
+            is_primitive=True,
+            description=f"Positive primitive 3x+(2^{horizon}-1) pure 1^{horizon} survivor at x0=1",
+            shell_B=1,
+        ),
+        FoilCase(
+            name=f"foil1d_large_pos_c_balanced_L{horizon}",
+            foil_family="Foil1d_LargePosC",
+            map=ShortcutMap(3, c_bal),
+            x0=1,
+            horizon=horizon,
+            expected_survival=True,
+            is_primitive=True,
+            description=f"Positive primitive large-c balanced (110)* survivor at x0=1, L={horizon}",
+            shell_B=1,
+        ),
+    )
+
+
+def _build_wu_foil3_cases(horizon: int) -> Tuple[FoilCase, FoilCase, FoilCase]:
+    """Construct 3x+1 translated-shell Foil 3 witnesses at arbitrary Wu horizon `L`."""
+    mod_2l = 1 << horizon
+    sm = ShortcutMap(3, 1)
+    shell_b = max(3, horizon // 21)
+    z_ktop = mod_2l - 5
+    z_p49 = (-65 * pow(49, -1, mod_2l)) % mod_2l
+    w_super = ParityWord.single_zero_run(2, 1, max(1, horizon - 3))
+    d_super = (3 ** w_super.ones) - (1 << w_super.length)
+    z_super = (-w_super.word_c * pow(d_super, -1, mod_2l)) % mod_2l
+    return (
+        FoilCase(
+            name=f"foil3_ktop_shell_L{horizon}",
+            foil_family="Foil3_TranslatedShell",
+            map=sm,
+            x0=z_ktop,
+            horizon=horizon,
+            expected_survival=True,
+            is_primitive=True,
+            description=f"Top translated shell witness z=2^{horizon}-5",
+            shell_B=shell_b,
+        ),
+        FoilCase(
+            name=f"foil3_period5_49_shell_L{horizon}",
+            foil_family="Foil3_TranslatedShell",
+            map=sm,
+            x0=z_p49,
+            horizon=horizon,
+            expected_survival=True,
+            is_primitive=True,
+            description=f"Period-5 (16/49) translated shell witness at L={horizon}",
+            shell_B=shell_b,
+        ),
+        FoilCase(
+            name=f"foil3_supercrit_shell_L{horizon}",
+            foil_family="Foil3_TranslatedShell",
+            map=sm,
+            x0=z_super,
+            horizon=horizon,
+            expected_survival=True,
+            is_primitive=True,
+            description=f"Supercritical 1^2 0 1^({max(1, horizon - 3)}) translated shell witness at L={horizon}",
+            shell_B=shell_b,
+        ),
+    )
+
+
 def _flatten_pairs(acc: Tuple[FoilCase, ...], item: Tuple[FoilCase, ...]) -> Tuple[FoilCase, ...]:
     return acc + item
 
@@ -355,6 +436,91 @@ class FoilGate:
             ),
         )
         return cls(cases=cls.extended_24(bits_list=bits_list).cases + extra)
+
+    @classmethod
+    def wu_horizon(cls, horizon: int = 600) -> "FoilGate":
+        """Build the 16-case Wu-horizon surviving adversarial gate (Foil 1a/1b-/1d/2/3)."""
+        eff_l = max(60, horizon)
+        foil1a = (
+            FoilCase(
+                name="foil1a_3x_minus_1_x5",
+                foil_family="Foil1a",
+                map=ShortcutMap(3, -1),
+                x0=5,
+                horizon=eff_l,
+                expected_survival=True,
+                is_primitive=True,
+                description="Low-height 3x-1 strict-ballot cycle at x0=5",
+            ),
+            FoilCase(
+                name="foil1a_3x_minus_1_x17",
+                foil_family="Foil1a",
+                map=ShortcutMap(3, -1),
+                x0=17,
+                horizon=eff_l,
+                expected_survival=True,
+                is_primitive=True,
+                description="Low-height 3x-1 strict-ballot cycle at x0=17",
+            ),
+        )
+
+        def _scaled_neg(bits: int) -> FoilCase:
+            k_5 = _find_scaled_k5(bits)
+            return FoilCase(
+                name=f"foil1b_scaled_3x_minus_k_B{bits}",
+                foil_family="Foil1b_Scaled",
+                map=ShortcutMap(3, -k_5),
+                x0=5 * k_5,
+                horizon=eff_l,
+                expected_survival=True,
+                is_primitive=False,
+                description=f"3x - {k_5} strict-ballot cycle at 5*{k_5} in [2^{bits}, 2^{bits+1})",
+                shell_B=bits,
+            )
+
+        def _prim_neg(u_val: int) -> FoilCase:
+            x0 = (3 ** u_val) - (1 << u_val)
+            c_val = -((3 ** u_val) - (1 << (u_val + 1)))
+            return FoilCase(
+                name=f"foil1b_primitive_3x_c_u{u_val}",
+                foil_family="Foil1b_Primitive",
+                map=ShortcutMap(3, c_val),
+                x0=x0,
+                horizon=eff_l,
+                expected_survival=True,
+                is_primitive=True,
+                description=f"Primitive negative-c cycle x0={x0}, c={c_val} in strict ballot forever",
+            )
+
+        foil1b_scaled_neg = tuple(map(_scaled_neg, (6, 8, 10)))
+        foil1b_prim_neg = tuple(map(_prim_neg, (3, 4, 5, 6))) + (
+            FoilCase(
+                name="foil1b_primitive_3x_minus_23_B10_x1671",
+                foil_family="Foil1b_Primitive",
+                map=ShortcutMap(3, -23),
+                x0=1671,
+                horizon=eff_l,
+                expected_survival=True,
+                is_primitive=True,
+                description="Primitive gcd(1671, 23)=1 supercritical (19, 12) cycle capture at B=10",
+                shell_B=10,
+            ),
+        )
+        foil1d = _build_foil1d_cases(eff_l)
+        foil2 = (
+            FoilCase(
+                name="foil2_5x_plus_1_x7",
+                foil_family="Foil2",
+                map=ShortcutMap(5, 1),
+                x0=7,
+                horizon=eff_l,
+                expected_survival=True,
+                is_primitive=True,
+                description="Divergent 5x+1 orbit from x0=7 staying in 5-ballot cone",
+            ),
+        )
+        foil3 = _build_wu_foil3_cases(eff_l)
+        return cls(cases=foil1a + foil1b_scaled_neg + foil1b_prim_neg + foil1d + foil2 + foil3)
 
     def screen(self, hypothesis: Hypothesis) -> FoilReport:
         """Evaluate `hypothesis` across all registered FoilCase instances."""
@@ -501,6 +667,11 @@ def build_extended_24_foil_gate() -> FoilGate:
 def build_mod3_augmented_26_foil_gate() -> FoilGate:
     """Extend the 24-case FoilGate with two verified primitive `c == 1 (mod 3)` (`3x + 13`) survivors."""
     return FoilGate.mod3_26()
+
+
+def build_wu_horizon_foil_gate(horizon: int = 600) -> FoilGate:
+    """Build the 16-case Wu-horizon surviving adversarial gate (Foil 1a/1b-/1d/2/3)."""
+    return FoilGate.wu_horizon(horizon=horizon)
 
 
 # APAF Bioinformatics | foil_gate.py | Approved | 2026-12-19

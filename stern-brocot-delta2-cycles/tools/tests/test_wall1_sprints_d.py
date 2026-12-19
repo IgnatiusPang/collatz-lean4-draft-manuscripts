@@ -15,6 +15,7 @@ import unittest
 from unittest.mock import patch
 
 import collatz_cbr as cbr
+from collatz_cbr.cli import main as cli_main
 from collatz_cbr.cli_framework import (
     ArgSpec,
     AsciiTable,
@@ -298,7 +299,7 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertEqual(Base3BitOps().pop2(0b10110), 3)
         self.assertEqual(Base3BitOps().sum_digits_base3(26), 6)
         analyzer_names = tuple(filter(lambda k: k.endswith("Analyzer"), cbr.__all__))
-        self.assertEqual(len(analyzer_names), 23)
+        self.assertEqual(len(analyzer_names), 24)
         tuple(map(lambda name: self.assertTrue(hasattr(cbr, name)), analyzer_names))
         self.assertIsNotNone(cbr.TwoAdicFourierAnalyzer())
         self.assertIsNotNone(cbr.HarmonicBarrierAnalyzer())
@@ -306,8 +307,9 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertIsNotNone(cbr.SpectralOperatorAnalyzer())
         self.assertIsNotNone(cbr.OrbitCensusAnalyzer())
         self.assertIsNotNone(cbr.CascadeBhargavaSupercritAnalyzer())
+        self.assertIsNotNone(cbr.WuHorizonRecordAnalyzer())
 
-        # 3. Sprint Template Method framework & all 26 BarrierSprintProbe subclasses.
+        # 3. Sprint Template Method framework & all 27 BarrierSprintProbe subclasses.
         sprint_probe_classes = tuple(
             filter(
                 lambda obj: isinstance(obj, type)
@@ -316,7 +318,7 @@ class TestWall1LabSprintsD(unittest.TestCase):
                 map(lambda k: getattr(cbr, k), cbr.__all__),
             )
         )
-        self.assertEqual(len(sprint_probe_classes), 26)
+        self.assertEqual(len(sprint_probe_classes), 27)
         self.assertTrue(issubclass(CascadeBhargavaSupercritProbe, BarrierSprintProbe))
         self.assertEqual(mode_k_selector(12, "half"), 6)
         self.assertEqual(mode_k_selector(12, "q3"), 9)
@@ -388,6 +390,42 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertFalse(packager.is_allowed_rel_path("dist/archive.zip"))
         self.assertFalse(packager.is_allowed_rel_path("private_notes/secret.txt"))
         self.assertFalse(packager.is_allowed_rel_path(".env"))
+
+    def test_wu_horizon_record_sprint_and_gate(self) -> None:
+        gate_wu = cbr.build_wu_horizon_foil_gate(horizon=600)
+        self.assertEqual(len(gate_wu.cases), 16)
+        f1d = tuple(filter(lambda cs: cs.foil_family == "Foil1d_LargePosC", gate_wu.cases))
+        self.assertEqual(len(f1d), 2)
+        tuple(map(lambda cs: self.assertGreaterEqual(cs.build_orbit().ballot_depth, 600), f1d))
+        self.assertTrue(issubclass(cbr.WuHorizonRecordProbe, BarrierSprintProbe))
+        cfg = cbr.WuHorizonRecordConfig(
+            max_foil_horizon=800,
+            max_exact_l=14,
+            max_record_bits=11,
+            cmp_record_bits=10,
+            record_l_cap=600,
+        )
+        res = cbr.WuHorizonRecordProbe().run(cfg)
+        self.assertEqual(res.metrics["exact_viols"], 0)
+        self.assertTrue(res.metrics["foil2_separated"])
+        self.assertTrue(res.metrics["audit1"]["all_pos_c_lt_600"])
+        self.assertEqual(res.metrics["audit1"]["pos_c_unextinguished"], 0)
+        self.assertEqual(res.verdict, Verdict.KILLED)
+        self.assertEqual(res.evidence_mode, "de0247_wu_horizon_record_barrier")
+        buf = io.StringIO()
+        with patch("sys.stdout", buf):
+            cli_main([
+                "lab", "wu-horizon-record",
+                "--max-foil-horizon", "800",
+                "--max-exact-l", "12",
+                "--max-record-bits", "10",
+                "--cmp-record-bits", "10",
+                "--record-l-cap", "600",
+                "--json",
+            ])
+        parsed = json.loads(buf.getvalue())
+        self.assertEqual(parsed["metrics"]["exact_viols"], 0)
+        self.assertTrue(parsed["metrics"]["foil2_separated"])
 
 
 # APAF Bioinformatics | test_wall1_sprints_d.py | Approved | 2026-12-19

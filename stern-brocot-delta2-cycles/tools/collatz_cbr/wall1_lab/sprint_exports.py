@@ -28,6 +28,21 @@ from .bilin_walsh_ops import (
 )
 from .burgess_kummer_complexity_ops import BurgessKummerAnalyzer
 from .cascade_bhargava_supercrit_ops import CascadeBhargavaSupercritAnalyzer
+from .wu_horizon_record_ops import (
+    WuHorizonRecordAnalyzer,
+    positive_c_extinction_and_record_atlas_profile,
+    wu_run_pair_baker_dynamics_profile,
+    wu_subspace_corvaja_zannier_height_profile,
+)
+from .wu_horizon_record_sprint import (
+    WuHorizonRecordConfig,
+    WuHorizonRecordHypothesis,
+    WuHorizonRecordProbe,
+    positive_c_extinction_and_record_atlas_audit,
+    wu_horizon_foil_gate_audit,
+    wu_run_pair_baker_dynamics_audit,
+    wu_subspace_corvaja_zannier_height_audit,
+)
 from .chang_pade_coalescence_ops import ChangPadeCoalescenceAnalyzer
 from .fourier_2adic import TwoAdicFourierAnalyzer
 from .haar_lattice_entropy_ops import HaarLatticeEntropyAnalyzer
@@ -541,6 +556,17 @@ __all__ = [
     "VerticalBase3CorridorConfig",
     "VerticalBase3CorridorProbe",
     "WordLatticeChannelAnchorHypothesis",
+    "WuHorizonRecordAnalyzer",
+    "WuHorizonRecordConfig",
+    "WuHorizonRecordHypothesis",
+    "WuHorizonRecordProbe",
+    "positive_c_extinction_and_record_atlas_audit",
+    "positive_c_extinction_and_record_atlas_profile",
+    "wu_horizon_foil_gate_audit",
+    "wu_run_pair_baker_dynamics_audit",
+    "wu_run_pair_baker_dynamics_profile",
+    "wu_subspace_corvaja_zannier_height_audit",
+    "wu_subspace_corvaja_zannier_height_profile",
     "ZsigmondyExtinctionAnchorHypothesis",
     "abs_cos_cauchy_schwarz_barrier_audit",
     "adelic_shadow_foil26_and_nonperiodic_audit",

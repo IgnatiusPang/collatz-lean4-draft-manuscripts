@@ -36,6 +36,7 @@ from .foil_gate import (
     TranslatedShellBlindHypothesis,
     build_extended_24_foil_gate,
     build_mod3_augmented_26_foil_gate,
+    build_wu_horizon_foil_gate,
     run_default_foil_suite,
 )
 from .fourier_2adic import (
@@ -252,6 +253,7 @@ _CORE_EXPORTS = [
     "branching_percolation_and_resultant_profile",
     "build_extended_24_foil_gate",
     "build_mod3_augmented_26_foil_gate",
+    "build_wu_horizon_foil_gate",
     "build_rational_unwrapping_halo",
     "coset_energy_q_table",
     "d_step_window_transfer_split",

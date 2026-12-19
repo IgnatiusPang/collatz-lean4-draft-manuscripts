@@ -1,8 +1,8 @@
 # Repository Python Code Catalogue (`collatz-lean4-draft-manuscripts`)
 
 **Updated:** `2026-12-19`  
-**Total Python Footprint:** `221` `.py` files, `94,956` lines across `3` distinct software roles:
-1. **Unified Reusable Research Workbench** ([`stern-brocot-delta2-cycles/tools/`](../stern-brocot-delta2-cycles/tools)): `101` modules (`58,653` lines), strictly loop-free (`0` `for`/`while`, `0` multi/nested comprehensions), `0` private cross-imports, `87 / 101` files carrying OOP classes (`198` classes total), and strictly modularised below `1,000` lines per file (`955L` max).
+**Total Python Footprint:** `223` `.py` files, `96,504` lines across `3` distinct software roles:
+1. **Unified Reusable Research Workbench** ([`stern-brocot-delta2-cycles/tools/`](../stern-brocot-delta2-cycles/tools)): `103` modules (`60,201` lines), strictly loop-free (`0` `for`/`while`, `0` multi/nested comprehensions), `0` private cross-imports, `89 / 103` files carrying OOP classes (`202` classes total), and strictly modularised below `1,000` lines per file (`955L` max).
 2. **Release & Zenodo Automation** ([`scripts/zenodo_deposit.py`](../scripts/zenodo_deposit.py)): `1` loop-free OOP module (`486` lines, `5` immutable/client classes).
 3. **Historical Standalone Manuscript Verification Scripts** (`stern-brocot-delta2-cycles/simulations/` and `post-tao-density-bridge/simulations/`): `119` standalone zero-dependency scripts (`35,817` lines, `0` loops, `0` multi/nested comprehensions, `0` private cross-imports) preserved to maintain `159` `.tex` / `README.md` reproducibility citations.
 
@@ -11,9 +11,9 @@
 
 ---
 
-## 1. Unified CBR & Wall 1 Lab Package (`stern-brocot-delta2-cycles/tools/collatz_cbr/`, `21` files, `11,214L`)
+## 1. Unified CBR & Wall 1 Lab Package (`stern-brocot-delta2-cycles/tools/collatz_cbr/`, `21` files, `11,393L`)
 
-[`collatz_cbr/__init__.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/__init__.py) dynamically re-exports all `490` symbols of `wall1_lab.__all__` alongside `81` legacy Layer 1–4 & OOP symbols (`571` exports total, zero drift).
+[`collatz_cbr/__init__.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/__init__.py) dynamically re-exports all `502` symbols of `wall1_lab.__all__` alongside `81` legacy Layer 1–4 & OOP symbols (`583` exports total, zero drift).
 
 ### 1.1 Core, Legacy Layers 1–4, & Declarative CLI Modules
 
@@ -24,7 +24,7 @@
 | [`walsh.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/walsh.py) | `228` | Layer 3 `WalshSpectrumAnalyzer` OOP facade, loop-free `fwht_radix2`, `fwht`, `signed_walsh_spectrum`, & `compare_foil_walsh_and_carries` |
 | [`reciprocity.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/reciprocity.py) | `356` | Layer 4 `ChristoffelReciprocityAnalyzer` OOP facade, Christoffel words, Seam2B carries, Witt quotients (`christoffel_word`, `cycle_sum_C`, `analyse_sturmian_defect`, `analyse_witt_quotients`, `analyse_seam2b_carry_coupling`, `generate_ballot_words`, `metric_summary`, `factorise_int`) |
 | [`__init__.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/__init__.py) | `210` | Package facade, `run_unified_report`, & dynamic `wall1_lab.__all__` re-export (`571` exports) |
-| [`cli.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli.py) | `62` | Top-level argparse `build_parser()` & `main()` router (`16` legacy + `47` `lab` subcommands) |
+| [`cli.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli.py) | `62` | Top-level argparse `build_parser()` & `main()` router (`16` legacy + `48` `lab` subcommands) |
 | [`cli_framework.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_framework.py) | `172` | Declarative loop-free CLI primitives (`AsciiTable`, `CliOutputEmitter`, `ArgSpec`, `SubcommandSpec`, `ProbeSubcommandSpec`, `CliCommandRegistry`, public `format_table`, `parse_int_csv`, `emit_output`) |
 | [`cli_legacy.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_legacy.py) | `807` | Loop-free Layer 1–4 formatters & dispatch delegating to `cli_framework.py` |
 | [`cli_lab_core.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_core.py) | `865` | `21` Wall 1 Lab core & `#580`–`#593` CLI subcommands (`symbolic`..`mellin-coset`, `upward-chain`..`base32`) |
@@ -32,7 +32,7 @@
 | [`cli_lab_sprints_b.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_sprints_b.py) | `906` | `7` zero-Lean sprint CLI subcommands (`orbit-postnikov`..`vdc-vanderput`, `peeling-mellin`, `DE-0227`–`DE-0232`, `DE-0235`) |
 | [`cli_lab_sprints_c.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_sprints_c.py) | `778` | `5` zero-Lean sprint CLI subcommands (`renorm-discrepancy`..`mahler-incidence-syracuse`, `DE-0236`–`DE-0240`) |
 | [`cli_lab_sprints_d.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_sprints_d.py) | `904` | Post-`DE-0240` zero-Lean sprint CLI subcommands (`burgess-kummer-complexity`, `odd-jacobi-newton`, `signed-transport-zsigmondy`, `chang-pade-coalescence`, `haar-lattice-entropy`, `DE-0241`–`DE-0245`) |
-| [`cli_lab_sprints_e.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_sprints_e.py) | `257` | Declarative `CliCommandRegistry` + `ProbeSubcommandSpec` module for `cascade-bhargava-supercrit` (`DE-0246`+) |
+| [`cli_lab_sprints_e.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_sprints_e.py) | `436` | Declarative `CliCommandRegistry` + `ProbeSubcommandSpec` module for `cascade-bhargava-supercrit` & `wu-horizon-record` (`DE-0246`–`DE-0247`+) |
 
 ### 1.2 Legacy Layer 1–4 OOP Diagnostic Probe Suites (`7` files, `3,917L`)
 
@@ -43,17 +43,17 @@
 
 ---
 
-## 2. Wall 1 OOP Research Workbench (`stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/`, `71` files, `42,885L`)
+## 2. Wall 1 OOP Research Workbench (`stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/`, `73` files, `44,216L`)
 
-All `71` modules obey AST zero-loops (`for`/`while`/nested comprehensions forbidden), Python `3.9.6` compatibility (`HAS_SYMPY` fallback), `< 1,000` lines per file (`955L` max), zero private sibling cross-imports, and APAF footers.
+All `73` modules obey AST zero-loops (`for`/`while`/nested comprehensions forbidden), Python `3.9.6` compatibility (`HAS_SYMPY` fallback), `< 1,000` lines per file (`955L` max), zero private sibling cross-imports, and APAF footers.
 
-### 2.1 Core OOP Architecture, Shared Primitives, & `20` Reusable Mathematical Domain Libraries
+### 2.1 Core OOP Architecture, Shared Primitives, & `21` Reusable Mathematical Domain Libraries
 
 | Module | Lines | Domain & Key Exports |
 | :--- | ---: | :--- |
 | [`models.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/models.py) | `520` | `AffineMap`, `ShortcutMap`, `ParityWord`, `Orbit`, `Shell`, `Ghost`, `Verdict` |
 | [`symbolic.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/symbolic.py) | `310` | `HAS_SYMPY`, `HomogeneityReport`, `shifted_defect_symbolic`, `analyze_homogeneity` |
-| [`foil_gate.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/foil_gate.py) | `506` | `Hypothesis`, `FoilCase`, `FoilGate` (`default`, `extended_24`, `mod3_26`), `FoilReport` (`to_summary_dict`), `build_extended_24_foil_gate`, `build_mod3_augmented_26_foil_gate`, `run_default_foil_suite` |
+| [`foil_gate.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/foil_gate.py) | `677` | `Hypothesis`, `FoilCase`, `FoilGate` (`default`, `extended_24`, `mod3_26`, `wu_horizon`), `FoilReport` (`to_summary_dict`), `build_extended_24_foil_gate`, `build_mod3_augmented_26_foil_gate`, `build_wu_horizon_foil_gate`, `run_default_foil_suite` |
 | [`probes.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/probes.py) | `179` | `Probe`, `ProbeResult` (`to_dead_end_skeleton`), `HomogeneityProbe`, `fast_prime_factors`, `lll_reduce` |
 | [`math_primitives.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/math_primitives.py) | `440` | Shared deduplicated OOP math engine (`FoilSystemSpec`, `DEFAULT_FIVE_FOIL_SPECS`, `default_foil_map_specs`, `TwoAdicSpectrumEngine`, `Lattice2DReducer`, `InformationMetrics`, `Base3BitOps`, and functional wrappers) |
 | [`sprint_framework.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/sprint_framework.py) | `233` | Template Method sprint base (`BarrierSprintProbe`), `Foil26BenchmarkRunner`, `mode_k_selector`, `build_standard_sprint_probe_cls`, `check_subcrit_survivors_with_runner` |
@@ -77,17 +77,18 @@ All `71` modules obey AST zero-loops (`for`/`while`/nested comprehensions forbid
 | [`chang_pade_coalescence_ops.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/chang_pade_coalescence_ops.py) | `902` | `ChangPadeCoalescenceAnalyzer`, `gauss_lagrange_reduce_2d`, `large_spectrum_chang_croot_profile`, `pade_lattice_cf_profile`, `coalescence_forest_preimage_profile` |
 | [`haar_lattice_entropy_ops.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/haar_lattice_entropy_ops.py) | `887` | `HaarLatticeEntropyAnalyzer`, `weighted_gauss_lagrange_2d`, `lz76_phrase_parse`, `haar_zak_phasespace_profile`, `word_solution_lattice_profile`, `word_mutual_info_lz_profile` |
 | [`cascade_bhargava_supercrit_ops.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/cascade_bhargava_supercrit_ops.py) | `913` | `CascadeBhargavaSupercritAnalyzer`, `exact_ballot_address_tree`, `bhargava_p_ordering_2adic`, `iterated_block_cascade_profile`, `bhargava_coppersmith_lll_profile`, `supercritical_shell_record_profile` |
+| [`wu_horizon_record_ops.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/wu_horizon_record_ops.py) | `852` | `WuHorizonRecordAnalyzer`, `positive_c_extinction_and_record_atlas_profile`, `wu_run_pair_baker_dynamics_profile`, `wu_subspace_corvaja_zannier_height_profile` |
 
-### 2.2 Facade, Stage 1–7 Probes (`#580`–`#593`), & Zero-Lean Sprint Probes (`DE-0219`–`DE-0246`)
+### 2.2 Facade, Stage 1–7 Probes (`#580`–`#593`), & Zero-Lean Sprint Probes (`DE-0219`–`DE-0247`)
 
-- **Package Facades:** [`__init__.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/__init__.py) (`344L`) + [`sprint_exports.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/sprint_exports.py) (`787L`, `490` exported `wall1_lab` symbols across Layers 5–7).
+- **Package Facades:** [`__init__.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/__init__.py) (`346L`) + [`sprint_exports.py`](../stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/sprint_exports.py) (`813L`, `502` exported `wall1_lab` symbols across Layers 5–7).
 - **Stage 1–7 & Lean `#580`–`#593` Probes (`17` modules):** `determinant.py` (`734L`), `ghosts.py` (`304L`), `multi_cut.py` (`415L`), `quiet_slabs.py` (`311L`), `bohr_l2_sieve.py` (`682L`), `upward_chain.py` (`215L`), `quotient_chain.py` (`387L`), `base32_probe.py` (`213L`), `ballot_swap_trapezoid.py` (`570L`), `carry_unwrap.py` (`567L`), `farey_vertex_loud.py` (`631L`), `vertical_base3_corridor.py` (`633L`), `three_regime_k_invariant.py` (`651L`), `transducer_twin_gap_k.py` (`572L`), `coset_complex_diamond.py` (`625L`), `transfer_coset.py` (`588L`), `mellin_coset.py` (`645L`).
-- **Zero-Lean Falsification Sprints (`26` `BarrierSprintProbe` subclasses):** `post_l2_signed_sprint.py` (`701L`), `bilinear_decoupling_sprint.py` (`530L`), `convergent_lyapunov_sprint.py` (`467L`), `ridout_halo_excision_sprint.py` (`618L`), `dual_three_adic_transfer_sprint.py` (`737L`), `full_halo_gauss_automaton_sprint.py` (`726L`), `orbit_postnikov_bernstein_sprint.py` (`484L`), `v3_lyapunov_syracuse_sprint.py` (`495L`), `affine_spectral_shmerkin_sprint.py` (`561L`), `signed_mellin_modp_backward_sprint.py` (`575L`), `sobolev_sumproduct_return_sprint.py` (`579L`), `vdc_vanderput_percolation_sprint.py` (`603L`), `msb_vdc_shadow_sprint.py` (`583L`), `bilin_walsh_shadow_sprint.py` (`580L`), `peeling_mellin_shadow_sprint.py` (`629L`), `renorm_discrepancy_sprint.py` (`629L`), `toeplitz_sieve_slice_sprint.py` (`649L`), `saddle_gowers_ultrametric_sprint.py` (`633L`), `target_benford_circuit_sprint.py` (`531L`), `mahler_incidence_syracuse_sprint.py` (`541L`), `burgess_kummer_complexity_sprint.py` (`471L`), `odd_jacobi_newton_sprint.py` (`462L`), `signed_transport_zsigmondy_sprint.py` (`446L`), `chang_pade_coalescence_sprint.py` (`459L`), `haar_lattice_entropy_sprint.py` (`492L`), `cascade_bhargava_supercrit_sprint.py` (`299L`).
-- **Complete registry of all `47` `cbr.py lab ...` subcommands:** see [`.agents/skills/collatz-wall1-lab/SKILL.md`](../.agents/skills/collatz-wall1-lab/SKILL.md) Section 3.2 and [`stern-brocot-delta2-cycles/tools/README.md`](../stern-brocot-delta2-cycles/tools/README.md).
+- **Zero-Lean Falsification Sprints (`27` `BarrierSprintProbe` subclasses):** `post_l2_signed_sprint.py` (`701L`), `bilinear_decoupling_sprint.py` (`530L`), `convergent_lyapunov_sprint.py` (`467L`), `ridout_halo_excision_sprint.py` (`618L`), `dual_three_adic_transfer_sprint.py` (`737L`), `full_halo_gauss_automaton_sprint.py` (`726L`), `orbit_postnikov_bernstein_sprint.py` (`484L`), `v3_lyapunov_syracuse_sprint.py` (`495L`), `affine_spectral_shmerkin_sprint.py` (`561L`), `signed_mellin_modp_backward_sprint.py` (`575L`), `sobolev_sumproduct_return_sprint.py` (`579L`), `vdc_vanderput_percolation_sprint.py` (`603L`), `msb_vdc_shadow_sprint.py` (`583L`), `bilin_walsh_shadow_sprint.py` (`580L`), `peeling_mellin_shadow_sprint.py` (`629L`), `renorm_discrepancy_sprint.py` (`629L`), `toeplitz_sieve_slice_sprint.py` (`649L`), `saddle_gowers_ultrametric_sprint.py` (`633L`), `target_benford_circuit_sprint.py` (`531L`), `mahler_incidence_syracuse_sprint.py` (`541L`), `burgess_kummer_complexity_sprint.py` (`471L`), `odd_jacobi_newton_sprint.py` (`462L`), `signed_transport_zsigmondy_sprint.py` (`446L`), `chang_pade_coalescence_sprint.py` (`459L`), `haar_lattice_entropy_sprint.py` (`492L`), `cascade_bhargava_supercrit_sprint.py` (`299L`), `wu_horizon_record_sprint.py` (`280L`).
+- **Complete registry of all `48` `cbr.py lab ...` subcommands:** see [`.agents/skills/collatz-wall1-lab/SKILL.md`](../.agents/skills/collatz-wall1-lab/SKILL.md) Section 3.2 and [`stern-brocot-delta2-cycles/tools/README.md`](../stern-brocot-delta2-cycles/tools/README.md).
 
 ---
 
-## 3. Automated Test Suite (`stern-brocot-delta2-cycles/tools/`, `64` Unique Tests, `0` Loops)
+## 3. Automated Test Suite (`stern-brocot-delta2-cycles/tools/`, `65` Unique Tests, `0` Loops)
 
 - [`cbr.py`](../stern-brocot-delta2-cycles/tools/cbr.py) (`16L`): CLI entrypoint.
 - [`test_collatz_cbr.py`](../stern-brocot-delta2-cycles/tools/test_collatz_cbr.py) (`32L`): Compatibility test entrypoint re-exporting all `6` modular suites under `tools/tests/`:
@@ -96,7 +97,7 @@ All `71` modules obey AST zero-loops (`for`/`while`/nested comprehensions forbid
   - [`tests/test_wall1_sprints_a.py`](../stern-brocot-delta2-cycles/tools/tests/test_wall1_sprints_a.py) (`882L`, `10` tests): Lean `#591`–`#593` & `DE-0219`–`DE-0225`, `DE-0233`, `DE-0235` sprints.
   - [`tests/test_wall1_sprints_b.py`](../stern-brocot-delta2-cycles/tools/tests/test_wall1_sprints_b.py) (`902L`, `9` tests): `DE-0226`–`DE-0232`, `DE-0234`, `DE-0236` sprints.
   - [`tests/test_wall1_sprints_c.py`](../stern-brocot-delta2-cycles/tools/tests/test_wall1_sprints_c.py) (`811L`, `8` tests): `DE-0237`–`DE-0244` sprints (`toeplitz-sieve-slice`, `saddle-gowers-ultrametric`, `target-benford-circuit`, `mahler-incidence-syracuse`, `burgess-kummer-complexity`, `odd-jacobi-newton`, `signed-transport-zsigmondy`, `chang-pade-coalescence`).
-  - [`tests/test_wall1_sprints_d.py`](../stern-brocot-delta2-cycles/tools/tests/test_wall1_sprints_d.py) (`393L`, `3` tests): `DE-0245`–`DE-0246` sprints (`haar-lattice-entropy`, `cascade-bhargava-supercrit`) plus `test_oop_refactored_layers` covering all legacy OOP suites, `23` `*Analyzer` facades, `26` `BarrierSprintProbe` subclasses, `CliCommandRegistry`, and non-mutating `zenodo_deposit.py` OOP checks.
+  - [`tests/test_wall1_sprints_d.py`](../stern-brocot-delta2-cycles/tools/tests/test_wall1_sprints_d.py) (`431L`, `4` tests): `DE-0245`–`DE-0247` sprints (`haar-lattice-entropy`, `cascade-bhargava-supercrit`, `wu-horizon-record`) plus `test_oop_refactored_layers` covering all legacy OOP suites, `24` `*Analyzer` facades, `27` `BarrierSprintProbe` subclasses, `CliCommandRegistry`, and non-mutating `zenodo_deposit.py` OOP checks.
 
 ---
 
