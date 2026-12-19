@@ -134,6 +134,8 @@ conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer ti
     `coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core`.
 38. **Exact `1`-Step `2`-Adic Fourier Transfer Operator & Odd-Shell `L^2` Energy, Prefix-Rigid `wordC mod 2^(L - v)` & Zero-Loss `v = 1` Injectivity, `2^(L - v)`-Coset AM-GM Contraction, & Global `L^4` / `r = 3^m` Archimedean Unwrapping Spike Barrier (`104`-file cone, `#592`):**
     `transfer_operator_coset_amgm_and_spike_barrier_core`.
+39. **Multiplicative Dirichlet-Character / Mellin Conductor-Shell Diagonalisation, LTE Coset Equivalence & `Q_{B, L}` / `V_B` Conservation, Low-Conductor Annihilation & Unconditional `91.82%` / `93.18%` Bit-Clearance, & Top-Shell Mellin-CS / Dyadic-Clone Spike Barrier (`106`-file cone, `#593`):**
+    `mellin_conductor_shell_and_top_shell_barrier_core`.
 -/
 
 namespace UnconditionalFlagships

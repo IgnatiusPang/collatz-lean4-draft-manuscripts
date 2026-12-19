@@ -1,11 +1,12 @@
-# Collatz Non-Trivial Cycles (`Tier 3A`): Unconditional Exclusions, Exact Boundary Map, & Reusable Number-Theory Modules
+# Collatz Non-Trivial Cycles (`Tier 3A`), Ballot-Cone Reductions, & `93.18%` Mellin Bit-Clearance
 
-**Status:** Frozen at `v1.9.0` (`86` `.lean` files, `259/259` `#print axioms`-verified declarations under `leanprover/lean4:v4.36.0`, zero `sorryAx`, zero `Lean.ofReduceBool`)  
-**Full Boundary Analysis & Dead-End Synthesis:** [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md)  
-**Manifest & Audit Logs:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt)  
+**Status:** Release **`v1.32.0`** (`583` `.lean` files, `271,028` lines, **`593/593`** `#print axioms`-verified declarations under `leanprover/lean4:v4.36.0`, zero `sorryAx`, zero `Lean.ofReduceBool`; combined with `post-tao-density-bridge/lean4/` for **`816`** declarations across `684` files)  
+**Consolidated Preprint & Guides:** [`docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf`](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf) ([TeX](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.tex)), [`docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf`](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf) ([TeX](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.tex)), and [`docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md`](docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md)  
+**Historical `v1.9.0` Tier-3A Snapshot (`86` files, `259` decls, `DE-0001`--`DE-0043`):** [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md)  
+**Manifest, Audit Logs, & Workbench:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt), [`tools/README.md`](tools/README.md) (`wall1_lab`: `21` modular libs, `24` `*Analyzer` facades, `27` sprint probes, `65/65` tests)  
 **External Citations:** Keys (`bohm-sontacchi1978`, `rhin1987`, `brox2000`, `barina2025`, `birman-williams1983`, `lagarias1985`, `tao2019`) refer to [`../references.md`](../references.md).
 
-> **Scope note:** This suite formalises unconditional partial cycle-exclusion theorems, Diophantine and $p$-adic measure bounds, exact reformulations of non-trivial positive Collatz cycles, and formal obstructions up to an explicit Shannon-entropy boundary. It does **not** claim a proof of the full Collatz conjecture.
+> **Scope note:** This suite formalises unconditional partial cycle-exclusion theorems, `#550`--`#551` unified ballot-cone reductions, `#552`--`#561` carry-ripple phase transitions, `#580`--`#584` run-pair / Bohr chains, `#592`--`#593` `2`-adic Fourier transfer and `91.82%` / `93.18%` Mellin conductor-shell bit-clearance, and the `247`-entry Barrier Atlas (`DE-0001`--`DE-0247`). It does **not** claim a proof of the full Collatz conjecture.
 
 ---
 
@@ -65,4 +66,4 @@ python3 simulations/verify_poly_box_linear_defect_pinch.py
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-08 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-19 -->

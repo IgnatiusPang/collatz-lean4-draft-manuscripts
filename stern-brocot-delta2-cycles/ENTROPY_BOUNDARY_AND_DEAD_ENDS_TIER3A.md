@@ -1,5 +1,7 @@
 # Tier-3A (`No Non-Trivial Cycles`) Machine-Checked Progress, Entropy Boundary (`DE-0043`), & Terminal Freeze
 
+> **Historical Snapshot Notice (`2026-12-19`):** This document is preserved intact as the frozen **`v1.9.0` Tier-3A record** (`86` `.lean` files, `259/259` declarations, `DE-0001`--`DE-0043`). For the current **`v1.32.0`** consolidated frontier (**`816`** audited Lean `v4.36.0` declarations across `684` files, including `#550`--`#593` and `93.18%` Mellin bit-clearance) and the full **`247`-entry Barrier Atlas (`DE-0001`--`DE-0247`)**, see [`docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf`](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf) and [`docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md`](docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md).
+
 **Status:** **Frozen at `v1.9.0` (`86` `.lean` files, `259/259` audited declarations, zero `sorryAx`, zero `Lean.ofReduceBool`)**  
 **Manifest & Verifiers:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt), [`simulations/verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py)  
 **Anti-Treadmill Red-List & Audit Gate:** [`../.agents/skills/collatz-anti-treadmill/SKILL.md`](../.agents/skills/collatz-anti-treadmill/SKILL.md) (`v1.6.0`), `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` (`DE-0001..DE-0043`), and `rust_sieve treadmill-audit` (`v0.9.0`)  
