@@ -12,3 +12,5 @@ from collatz_cbr.cli import main
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+# APAF Bioinformatics | cbr.py | Approved | 2026-12-19

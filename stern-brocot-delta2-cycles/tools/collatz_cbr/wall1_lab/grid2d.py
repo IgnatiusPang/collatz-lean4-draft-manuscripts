@@ -5,10 +5,12 @@ from __future__ import annotations
 import cmath
 from dataclasses import dataclass
 from functools import reduce
-from itertools import combinations
+import importlib
+from itertools import accumulate, chain, combinations, takewhile
 import math
-from typing import Callable, Dict, Sequence, Tuple
+from typing import Callable, Dict, Optional, Sequence, Tuple
 
+from ..core import binary_entropy, signed_mod
 from .models import ParityWord
 
 LOG2_3 = math.log2(3.0)
@@ -26,27 +28,37 @@ class CramerTilt:
     q2: float
     q_min: float
 
-
 def _build_cramer_tilt(p_val: float = LOG2_DIV_LOG3) -> CramerTilt:
     q0 = (1.0 - p_val) ** 2
     q1 = 2.0 * p_val * (1.0 - p_val)
     q2 = p_val ** 2
     return CramerTilt(p=p_val, q0=q0, q1=q1, q2=q2, q_min=min(q0, q1, q2))
 
-
 CRAMER_TILT = _build_cramer_tilt()
-
-
-def signed_mod(val: int, mod: int) -> int:
-    """Return balanced residue of `val` modulo `mod` in `(-mod/2, mod/2]`."""
-    rem = val % mod
-    return rem - mod if 2 * rem > mod else rem
-
 
 def v2(n: int) -> int:
     """Return exact 2-adic valuation of nonzero integer `n` (0 for `n == 0`)."""
     return (n & -n).bit_length() - 1 if n != 0 else 0
 
+def v3(n_val: int, max_steps: Optional[int] = None) -> int:
+    """Return loop-free 3-adic valuation `v_3(n_val)` for nonzero integers."""
+    steps = max_steps if max_steps is not None else (abs(n_val).bit_length() + 1)
+    if n_val == 0:
+        return steps
+    return sum(
+        1
+        for _ in takewhile(
+            lambda v: v > 0 and (v % 3) == 0,
+            accumulate(range(steps + 1), lambda acc, _: acc // 3, initial=abs(n_val)),
+        )
+    )
+
+def is_odd_prime(n_val: int) -> bool:
+    """Primality predicate on small odd integers loop-free via all()."""
+    if n_val < 3 or (n_val & 1) == 0:
+        return n_val == 2
+    lim = int(math.isqrt(n_val))
+    return all((n_val % d) != 0 for d in range(3, lim + 1, 2))
 
 def base3_digits(val: int, count: int) -> Tuple[int, ...]:
     """Return `count` base-3 digits of `val` starting at the least significant digit."""
@@ -58,6 +70,15 @@ def base3_digits(val: int, count: int) -> Tuple[int, ...]:
     _, digits = reduce(_step, range(count), (val, []))
     return tuple(digits)
 
+def word_c_from_mask(length: int, mask: int) -> Tuple[int, int]:
+    """Return exact `(ones, wordC)` for length-`length` bitmask loop-free via reduce."""
+    def _step(acc: Tuple[int, int], bit_idx: int) -> Tuple[int, int]:
+        ones, wc = acc
+        if (mask >> bit_idx) & 1:
+            return (ones + 1, 3 * wc + (1 << bit_idx))
+        return (ones, wc)
+
+    return reduce(_step, range(length), (0, 0))
 
 def slice_words(length: int, ones: int) -> Tuple[ParityWord, ...]:
     """Enumerate all words in W_{length, ones} loop-free via combinations."""
@@ -69,7 +90,6 @@ def slice_words(length: int, ones: int) -> Tuple[ParityWord, ...]:
         return ParityWord(bits=bits_val, length=length)
 
     return tuple(map(_bits_from_pos, combinations(range(length), ones)))
-
 
 def strict_continuation_density(k_ext: int, a_mult: int) -> float:
     """Exact fraction of 2^k words satisfying a_mult^(ones(t, w)) > 2^t for t = 1..k."""
@@ -92,7 +112,6 @@ def strict_continuation_density(k_ext: int, a_mult: int) -> float:
     final_dp = reduce(_step, range(1, k_ext + 1), {0: 1})
     return sum(final_dp.values()) / float(1 << k_ext)
 
-
 def foil2_continuation_separation(
     k_sep: Sequence[int] = (6, 8, 10, 12),
     min_d5: float = 0.0,
@@ -111,6 +130,71 @@ def foil2_continuation_separation(
     sep_rows = tuple(map(_eval_sep, k_sep))
     return sep_rows, all(bool(row["foil2_separated"]) for row in sep_rows)
 
+def strict_ballot_words_exact(b_len: int) -> Tuple[Tuple[int, int, int], ...]:
+    """Enumerate all strict-ballot parity words of length `b_len` loop-free as `(ones, word_c, z_b)`."""
+    if b_len <= 0:
+        return ((0, 0, 0),)
+    mod_b = 1 << b_len
+    mask_b = mod_b - 1
+    pow3_tbl = tuple(pow(3, j) for j in range(b_len + 2))
+    inv3_mod_tbl = tuple(pow(pow3_tbl[j] % mod_b, -1, mod_b) for j in range(b_len + 1))
+
+    def _expand(state: Tuple[int, int], pow2_t: int, pow2_next: int) -> Tuple[Tuple[int, int], ...]:
+        ones, c_val = state
+        b0 = ((ones, c_val),) if pow3_tbl[ones] > pow2_next else ()
+        b1 = ((ones + 1, 3 * c_val + pow2_t),) if pow3_tbl[ones + 1] > pow2_next else ()
+        return b0 + b1
+
+    def _step(cur: Tuple[Tuple[int, int], ...], t_idx: int) -> Tuple[Tuple[int, int], ...]:
+        pow2_t = 1 << t_idx
+        pow2_next = pow2_t << 1
+        return tuple(chain.from_iterable(map(lambda st: _expand(st, pow2_t, pow2_next), cur)))
+
+    end_states = reduce(_step, range(b_len), ((0, 0),))
+    return tuple(
+        map(
+            lambda st: (st[0], st[1], (-inv3_mod_tbl[st[0]] * st[1]) & mask_b),
+            end_states,
+        )
+    )
+
+def strict_ballot_word_counts(max_t: int, a_val: int) -> Tuple[int, ...]:
+    """Return exact strict-ballot parity-word counts `|C_t|` for `t = 0..max_t` loop-free."""
+    pow_2 = tuple(1 << t for t in range(max_t + 1))
+    pow_a = tuple(a_val ** m for m in range(max_t + 1))
+
+    def _step(acc: Tuple[Dict[int, int], Tuple[int, ...]], t_next: int) -> Tuple[Dict[int, int], Tuple[int, ...]]:
+        dp_cur, counts = acc
+        p2 = pow_2[t_next]
+
+        def _acc_m(nxt_dp: Dict[int, int], item: Tuple[int, int]) -> Dict[int, int]:
+            m_val, cnt = item
+            if pow_a[m_val] > p2:
+                nxt_dp[m_val] = nxt_dp.get(m_val, 0) + cnt
+            if m_val + 1 <= max_t and pow_a[m_val + 1] > p2:
+                nxt_dp[m_val + 1] = nxt_dp.get(m_val + 1, 0) + cnt
+            return nxt_dp
+
+        dp_nxt = reduce(_acc_m, dp_cur.items(), {})
+        return (dp_nxt, counts + (sum(dp_nxt.values()),))
+
+    _, all_counts = reduce(_step, range(1, max_t + 1), ({0: 1}, (1,)))
+    return all_counts
+
+def shortcut_prefix_step(
+    x0: int,
+    steps: int,
+    a_val: int,
+    c_val: int,
+) -> Tuple[int, int]:
+    """Return `(ones_count, y_out)` after `steps` shortcut iterations of `a_val*x + c_val`."""
+    def _step(acc: Tuple[int, int], _idx: int) -> Tuple[int, int]:
+        ones_cnt, x_cur = acc
+        if (x_cur & 1) == 0:
+            return (ones_cnt, x_cur >> 1)
+        return (ones_cnt + 1, (a_val * x_cur + c_val) >> 1)
+
+    return reduce(_step, range(steps), (0, x0))
 
 @dataclass(frozen=True)
 class BallotSkeleton:
@@ -169,7 +253,6 @@ class BallotSkeleton:
         """Return sorted active `j` indices at step `s_idx`."""
         return tuple(sorted(self.counts[s_idx].keys()))
 
-
 @dataclass(frozen=True)
 class FrequencyRegime:
     """Three-regime 2D partition classification for a frequency r mod 2^k."""
@@ -202,7 +285,6 @@ class FrequencyRegime:
     def as_tuple(self) -> Tuple[int, int, int]:
         """Return compact `(regime, xi, tilde_xi)` triple."""
         return (self.regime, self.xi, self.tilde_xi)
-
 
 @dataclass(frozen=True)
 class BohrSlabAnalyzer:
@@ -342,7 +424,6 @@ class BohrSlabAnalyzer:
         _, _, best_slab = reduce(_step, range(p_steps), (init_dp, 1, (0, 0, 0, 0, 0)))
         return best_slab
 
-
 @dataclass(frozen=True)
 class CarryDigitTransducer:
     """Exact 2D carry-digit transducer and Z_V / Z_half / Z_4 state classifier."""
@@ -391,7 +472,6 @@ class CarryDigitTransducer:
             or (vv == 1 and q_prev == 2)
             or (vv >= 2 and q_prev == 0)
         )
-
 
 @dataclass(frozen=True)
 class SwapGrid2D:
@@ -599,6 +679,81 @@ class SwapGrid2D:
         final_dp = reduce(_step_s, range(self.p_pairs - 1, -1, -1), init_dp)
         return complex(final_dp[0])
 
+_COMPAT_REEXPORTS: Dict[str, str] = {
+    "affine_block_operator_spectrum": "spectral_operators",
+    "affine_mod_p_walk_and_divisor_profile": "spectral_operators",
+    "bernstein_two_adic_conjugacy_orbit": "orbit_census",
+    "best_2_3_convergent_chords": "orbit_census",
+    "binomial_markov_conductor_shell_decomp": "fourier_2adic",
+    "block_coset_collision_msq": "fourier_2adic",
+    "branching_percolation_and_resultant_profile": "orbit_census",
+    "build_rational_unwrapping_halo": "harmonic_barriers",
+    "coset_energy_q_table": "fourier_2adic",
+    "d_step_window_transfer_split": "fourier_2adic",
+    "dlog_g5_shell": "fourier_2adic",
+    "dlog_shell_reps": "fourier_2adic",
+    "dual_compression_and_v3_shift_profile": "orbit_census",
+    "dual_quotient_abc_champion_profile": "orbit_census",
+    "dual_three_adic_carry_automaton_bits": "three_adic_ops",
+    "exact_mu_single_r": "fourier_2adic",
+    "exact_mu_table": "fourier_2adic",
+    "exact_mu_table_ac": "fourier_2adic",
+    "exact_mu_transfer_step": "fourier_2adic",
+    "exact_three_adic_hamming_table": "three_adic_ops",
+    "exact_three_adic_syracuse_table": "three_adic_ops",
+    "hamming_slice_table": "fourier_2adic",
+    "horizon_b_state_pair": "orbit_census",
+    "hybrid_2adic_3adic_decomposition": "three_adic_ops",
+    "inter_shell_signed_mellin_and_linear_arc": "harmonic_barriers",
+    "interval_fourier_coeff": "fourier_2adic",
+    "is_exact_cramer_hit": "harmonic_barriers",
+    "krasikov_mod3_backward_and_return_profile": "three_adic_ops",
+    "linear_mellin_even_odd": "fourier_2adic",
+    "mat_mul_square": "spectral_operators",
+    "match_odd_multiple_spike": "fourier_2adic",
+    "mellin_alpha_crit": "fourier_2adic",
+    "monotone_lyapunov_prefix_table": "orbit_census",
+    "multiscale_lq_flattening_spectrum": "spectral_operators",
+    "odd_shell_l2_closed_form": "fourier_2adic",
+    "off_halo_moment_profile": "harmonic_barriers",
+    "orbit_cycle_period_and_carry": "orbit_census",
+    "postnikov_block_cancellation_ladder": "harmonic_barriers",
+    "postnikov_two_adic_log_block": "harmonic_barriers",
+    "power_iteration_sigma": "spectral_operators",
+    "radix2_fft": "fourier_2adic",
+    "radix3_fft": "three_adic_ops",
+    "renyi_lq_entropies": "spectral_operators",
+    "ruelle_sobolev_transfer_profile": "spectral_operators",
+    "safe_radical_and_cofactor": "orbit_census",
+    "shell_ballot_and_upward_exit_census": "orbit_census",
+    "shifted_cross_spectrum_table": "fourier_2adic",
+    "signed_mellin_halo_bulk_split": "harmonic_barriers",
+    "strict_ballot_conductor_spectrum": "fourier_2adic",
+    "strict_ballot_three_adic_spectrum": "three_adic_ops",
+    "sum_product_energy_and_physical_lp_profile": "spectral_operators",
+    "syracuse_ballot_three_adic_spectrum": "three_adic_ops",
+    "three_adic_unit_dft": "three_adic_ops",
+    "three_power_orbit_energy_step": "three_adic_ops",
+    "two_adic_gauss_sum_table": "fourier_2adic",
+    "two_block_yz_fourier_pair": "fourier_2adic",
+    "two_checkpoint_chord_metrics": "orbit_census",
+    "upward_exit_backward_preimage_profile": "orbit_census",
+    "v3_weighted_lyapunov_step": "three_adic_ops",
+    "vanderput_kl_transport_profile": "harmonic_barriers",
+    "vdc_vaughan_top_shell_profile": "harmonic_barriers",
+    "weighted_hamming_v_table": "fourier_2adic",
+}
+
+def __getattr__(name: str) -> object:
+    """Lazy PEP 562 compatibility re-exports for split domain libraries (zero circular imports)."""
+    mod_name = _COMPAT_REEXPORTS.get(name)
+    if mod_name is not None:
+        mod = importlib.import_module(f".{mod_name}", __package__)
+        val = getattr(mod, name)
+        globals()[name] = val
+        return val
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 
 __all__ = [
     "BallotSkeleton",
@@ -611,12 +766,81 @@ __all__ = [
     "LOG2_DIV_LOG3",
     "LOG2_DIV_LOG5",
     "SwapGrid2D",
+    "affine_block_operator_spectrum",
+    "affine_mod_p_walk_and_divisor_profile",
     "base3_digits",
+    "bernstein_two_adic_conjugacy_orbit",
+    "best_2_3_convergent_chords",
+    "binary_entropy",
+    "binomial_markov_conductor_shell_decomp",
+    "block_coset_collision_msq",
+    "branching_percolation_and_resultant_profile",
+    "build_rational_unwrapping_halo",
+    "coset_energy_q_table",
+    "d_step_window_transfer_split",
+    "dlog_g5_shell",
+    "dlog_shell_reps",
+    "dual_compression_and_v3_shift_profile",
+    "dual_quotient_abc_champion_profile",
+    "dual_three_adic_carry_automaton_bits",
+    "exact_mu_single_r",
+    "exact_mu_table",
+    "exact_mu_table_ac",
+    "exact_mu_transfer_step",
+    "exact_three_adic_hamming_table",
+    "exact_three_adic_syracuse_table",
     "foil2_continuation_separation",
+    "hamming_slice_table",
+    "horizon_b_state_pair",
+    "hybrid_2adic_3adic_decomposition",
+    "inter_shell_signed_mellin_and_linear_arc",
+    "interval_fourier_coeff",
+    "is_exact_cramer_hit",
+    "is_odd_prime",
+    "krasikov_mod3_backward_and_return_profile",
+    "linear_mellin_even_odd",
+    "mat_mul_square",
+    "match_odd_multiple_spike",
+    "mellin_alpha_crit",
+    "monotone_lyapunov_prefix_table",
+    "multiscale_lq_flattening_spectrum",
+    "odd_shell_l2_closed_form",
+    "off_halo_moment_profile",
+    "orbit_cycle_period_and_carry",
+    "postnikov_block_cancellation_ladder",
+    "postnikov_two_adic_log_block",
+    "power_iteration_sigma",
+    "radix2_fft",
+    "radix3_fft",
+    "renyi_lq_entropies",
+    "ruelle_sobolev_transfer_profile",
+    "safe_radical_and_cofactor",
+    "shell_ballot_and_upward_exit_census",
+    "shifted_cross_spectrum_table",
+    "shortcut_prefix_step",
+    "signed_mellin_halo_bulk_split",
     "signed_mod",
     "slice_words",
+    "strict_ballot_conductor_spectrum",
+    "strict_ballot_three_adic_spectrum",
+    "strict_ballot_word_counts",
+    "strict_ballot_words_exact",
     "strict_continuation_density",
+    "sum_product_energy_and_physical_lp_profile",
+    "syracuse_ballot_three_adic_spectrum",
+    "three_adic_unit_dft",
+    "three_power_orbit_energy_step",
+    "two_adic_gauss_sum_table",
+    "two_block_yz_fourier_pair",
+    "two_checkpoint_chord_metrics",
+    "upward_exit_backward_preimage_profile",
     "v2",
+    "v3",
+    "v3_weighted_lyapunov_step",
+    "vanderput_kl_transport_profile",
+    "vdc_vaughan_top_shell_profile",
+    "weighted_hamming_v_table",
+    "word_c_from_mask",
 ]
 
 # APAF Bioinformatics | grid2d.py | Approved | 2026-12-19

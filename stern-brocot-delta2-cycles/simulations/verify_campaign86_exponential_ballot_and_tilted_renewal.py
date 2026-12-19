@@ -7,10 +7,13 @@ Campaign 86 AST-loop-free verifier:
 4. Supercritical sigma = 19/20 tilted backward Syracuse Perron-Frobenius eigenvalue > 1
 """
 
+from __future__ import annotations
+
 import ast
 from collections import Counter
 import cmath
 import functools
+from itertools import product
 import json
 import math
 import pathlib
@@ -36,11 +39,14 @@ def iter_shortcut_state(x: int, steps: int) -> tuple[int, int]:
 def check_low_precision_y1_l2(B: int = 12, alpha: float = 0.25) -> dict[str, float]:
     lo, hi = 1 << B, 1 << (B + 1)
     m_min = math.ceil(B * math.log(2) / math.log(3))
+    def _eval_x(x: int) -> tuple[int, int]:
+        return iter_shortcut_state(x, B)
+
     outs = tuple(
-        out
-        for x in range(lo, hi)
-        for out, ones in (iter_shortcut_state(x, B),)
-        if ones == m_min
+        map(
+            lambda pair: pair[0],
+            filter(lambda pair: pair[1] == m_min, map(_eval_x, range(lo, hi))),
+        )
     )
     M = max(2, int(alpha * B))
     mod = 1 << M
@@ -67,10 +73,10 @@ def tao_tilted_bohr_step(hat: tuple[complex, ...], t: int, p: float, q: float) -
         (p * (q ** (j - 1)) / denom, pow(inv2, j, mod_prev) if mod_prev > 1 else 0)
         for j in range(1, ord2 + 1)
     )
-    s_prev = tuple(
-        sum(w * hat[(r * mult) % mod_prev] for w, mult in weights)
-        for r in range(mod_prev)
-    )
+    def _eval_s(r: int) -> complex:
+        return sum(map(lambda wm: wm[0] * hat[(r * wm[1]) % mod_prev], weights))
+
+    s_prev = tuple(map(_eval_s, range(mod_prev)))
     phase = 2j * math.pi / mod_cur
     return tuple(cmath.exp(phase * xi) * s_prev[xi % mod_prev] for xi in range(mod_cur))
 
@@ -101,28 +107,33 @@ def check_supercritical_pf(sigma: float = 0.95, mod_level: int = 27) -> float:
 
     def build_row(r: int) -> tuple[float, ...]:
         acc = Counter()
-        pairs = tuple(
-            (a, q, (pow(2, a) * (r + mod_level * q) - 1) // 3 % mod_level)
-            for a in range(1, a_max)
-            if (pow(2, a) * r - 1) % 3 == 0
-            for q in (0, 1, 2)
-        )
-        _ = tuple(
-            acc.__setitem__(cm, acc[cm] + ((3.0 / (2.0 ** a)) ** sigma) / 3.0)
-            for a, _q, cm in pairs
-            if cm % 3 != 0
-        )
-        return tuple(acc[u] for u in units)
+
+        def _record_aq(aq: tuple[int, int]) -> None:
+            a_val, q_val = aq
+            if (pow(2, a_val) * r - 1) % 3 != 0:
+                return
+            cm = ((pow(2, a_val) * (r + mod_level * q_val) - 1) // 3) % mod_level
+            if cm % 3 != 0:
+                acc[cm] += ((3.0 / (2.0 ** a_val)) ** sigma) / 3.0
+
+        _ = tuple(map(_record_aq, product(range(1, a_max), (0, 1, 2))))
+        return tuple(map(lambda u: acc[u], units))
 
     mat = tuple(map(build_row, units))
 
-    def pf_step(vec: tuple[float, ...], _k: int) -> tuple[float, ...]:
-        nv = tuple(sum(mat[i][j] * vec[j] for j in range(n)) for i in range(n))
-        lam = sum(nv) / sum(vec)
-        return tuple(x / lam for x in nv)
+    def _matvec(vec: tuple[float, ...]) -> tuple[float, ...]:
+        def _row_dot(row: tuple[float, ...]) -> float:
+            return sum(map(lambda pair: pair[0] * pair[1], zip(row, vec)))
 
-    vec_final = functools.reduce(pf_step, range(60), tuple(1.0 for _ in range(n)))
-    nv_final = tuple(sum(mat[i][j] * vec_final[j] for j in range(n)) for i in range(n))
+        return tuple(map(_row_dot, mat))
+
+    def pf_step(vec: tuple[float, ...], _k: int) -> tuple[float, ...]:
+        nv = _matvec(vec)
+        lam = sum(nv) / sum(vec)
+        return tuple(map(lambda x: x / lam, nv))
+
+    vec_final = functools.reduce(pf_step, range(60), (1.0,) * n)
+    nv_final = _matvec(vec_final)
     return sum(nv_final) / sum(vec_final)
 
 

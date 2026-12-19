@@ -15,18 +15,14 @@ from .grid2d import (
     BohrSlabAnalyzer,
     LOG2_DIV_LOG3,
     LOG2_DIV_LOG5,
+    binary_entropy,
     signed_mod,
     slice_words,
 )
 from .models import ParityWord, Verdict
 from .probes import Probe, ProbeResult
 
-
-def _binary_entropy(p_val: float) -> float:
-    return -p_val * math.log2(p_val) - (1.0 - p_val) * math.log2(1.0 - p_val)
-
-
-_TAU_14_25 = 1.0 - _binary_entropy(14.0 / 25.0)
+_TAU_14_25 = 1.0 - binary_entropy(14.0 / 25.0)
 
 
 def _dp_bohr_xi(bits: int, m1: int, k_ext: int, xi: int, thresh: float = 1.0 / 26.0) -> Dict[str, float]:
@@ -291,7 +287,7 @@ class BohrL2SieveProbe(Probe):
         )
 
 
-_TAU_CRIT = 1.0 - _binary_entropy(LOG2_DIV_LOG3)
+_TAU_CRIT = 1.0 - binary_entropy(LOG2_DIV_LOG3)
 
 
 def _word_c_gen_for(a_mult: int, w: ParityWord) -> int:

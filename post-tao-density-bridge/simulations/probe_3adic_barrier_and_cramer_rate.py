@@ -23,7 +23,10 @@ from typing import Any
 
 import numpy as np
 
-from probe_3adic_fft_tower_m14 import _assert_loop_free, _pow2_table_mod_q
+from probe_3adic_fft_tower_m14 import (
+    assert_loop_free as _assert_loop_free,
+    pow2_table_mod_q as _pow2_table_mod_q,
+)
 
 CRAMER_RHO = (math.log2(3.0) ** math.log2(3.0)) / (
     (2.0 ** math.log2(3.0)) * ((math.log2(3.0) - 1.0) ** (math.log2(3.0) - 1.0))

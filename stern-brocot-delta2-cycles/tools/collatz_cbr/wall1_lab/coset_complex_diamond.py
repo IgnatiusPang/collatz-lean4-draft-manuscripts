@@ -9,7 +9,13 @@ from itertools import chain, product
 import math
 from typing import Dict, Sequence, Tuple
 
-from .grid2d import CRAMER_TILT, SwapGrid2D, strict_continuation_density, v2
+from .grid2d import (
+    CRAMER_TILT,
+    SwapGrid2D,
+    strict_continuation_density,
+    v2,
+    word_c_from_mask,
+)
 from .models import Verdict
 from .probes import Probe, ProbeResult
 
@@ -31,17 +37,6 @@ _SPECTRA_4: Dict[int, Tuple[int, ...]] = {
     3: (19, 23, 29, 38),
     4: (65,),
 }
-
-
-def _word_c_from_mask(length: int, mask: int) -> Tuple[int, int]:
-    """Return (popcount, wordC) for length-L word encoded by integer bitmask."""
-    def _step(acc: Tuple[int, int], bit_idx: int) -> Tuple[int, int]:
-        ones, wc = acc
-        if (mask >> bit_idx) & 1:
-            return (ones + 1, 3 * wc + (1 << bit_idx))
-        return (ones, wc)
-
-    return reduce(_step, range(length), (0, 0))
 
 
 def _coset_tilted_g_bound(grid: SwapGrid2D, m_coset: int) -> float:
@@ -241,7 +236,7 @@ def block_wordc_injectivity_and_parseval_hierarchy_audit(
 
         def _accum_mask(acc: Tuple[Dict[int, set], Dict[int, list]], mask: int) -> Tuple[Dict[int, set], Dict[int, list]]:
             by_d_mod, by_d_wc = acc
-            ones, wc = _word_c_from_mask(length, mask)
+            ones, wc = word_c_from_mask(length, mask)
             s_mod = by_d_mod.setdefault(ones, set())
             s_mod.add(wc % mod_2l)
             l_wc = by_d_wc.setdefault(ones, [])

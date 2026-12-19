@@ -22635,6 +22635,196 @@ CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclo
 'CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore.transfer_operator_coset_amgm_and_spike_barrier_core : (∀
+    (p : ℝ) (B : ℕ) (r : ZMod (2 ^ (B + 1))),
+    CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p (B + 1) r =
+      ↑(1 - p) *
+          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ((ZMod.castHom ⋯ (ZMod (2 ^ B))) r) +
+        ↑p * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (-(3⁻¹ * r)) *
+          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B
+            ((ZMod.castHom ⋯ (ZMod (2 ^ B))) (3⁻¹ * r))) ∧
+  (∀ (B m : ℕ) (r : ZMod (2 ^ (B + 1))),
+      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu (B + 1) m r =
+        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu B m ((ZMod.castHom ⋯ (ZMod (2 ^ B))) r) +
+          if m = 0 then 0
+          else
+            CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (-(3⁻¹ * r)) *
+              CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu B (m - 1)
+                ((ZMod.castHom ⋯ (ZMod (2 ^ B))) (3⁻¹ * r))) ∧
+    (∀ (p : ℝ) (B v u : ℕ),
+        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p (B + v) ↑(2 ^ v * u) =
+          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ↑u) ∧
+      (∀ (p : ℝ) (B : ℕ),
+          1 / 2 ^ B *
+              ∑ r ∈ Finset.range (2 ^ B), ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ↑r‖ ^ 2 =
+            (p ^ 2 + (1 - p) ^ 2) ^ B) ∧
+        (∀ (p : ℝ) (B : ℕ),
+            1 ≤ B →
+              1 / 2 ^ (B - 1) *
+                  ∑ u ∈ Finset.range (2 ^ (B - 1)),
+                    ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ↑(2 * u + 1)‖ ^ 2 =
+                (2 * p - 1) ^ 2 * (p ^ 2 + (1 - p) ^ 2) ^ (B - 1)) ∧
+          (∀ (p : ℝ) (z₀ z₁ : ℂ),
+              ‖↑(1 - p) * z₀ + ↑p * z₁‖ ^ 2 = (1 - p) * ‖z₀‖ ^ 2 + p * ‖z₁‖ ^ 2 - p * (1 - p) * ‖z₀ - z₁‖ ^ 2) ∧
+            (∀ (L v : ℕ),
+                v ≤ L →
+                  ∀ (w₁ w₂ : ℕ → Bool),
+                    CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₁ =
+                        CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₂ →
+                      (CollatzAnalytic.TwoSwapCutRotation.wordC L w₁ % 2 ^ (L - v) =
+                          CollatzAnalytic.TwoSwapCutRotation.wordC L w₂ % 2 ^ (L - v) ↔
+                        ∀ i < L - v, w₁ i = w₂ i)) ∧
+              (∀ (L : ℕ),
+                  1 ≤ L →
+                    ∀ (w₁ w₂ : ℕ → Bool),
+                      CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₁ =
+                          CollatzAnalytic.TwoSwapCutRotation.onesTotal L w₂ →
+                        CollatzAnalytic.TwoSwapCutRotation.wordC L w₁ % 2 ^ (L - 1) =
+                            CollatzAnalytic.TwoSwapCutRotation.wordC L w₂ % 2 ^ (L - 1) →
+                          ∀ i < L, w₁ i = w₂ i) ∧
+                (∀ (L v d : ℕ),
+                    v ≤ L →
+                      d ≤ L →
+                        CollatzAnalytic.BlockPrefixRigidityAndCosetAMGMBase.blockCosetMeanSq L v d ≤
+                          ↑(v.choose (v / 2)) / ↑(L.choose d)) ∧
+                  (∀ (L v d : ℕ),
+                      v ≤ 1 →
+                        v ≤ L →
+                          d ≤ L →
+                            CollatzAnalytic.BlockPrefixRigidityAndCosetAMGMBase.blockCosetMeanSq L v d =
+                              1 / ↑(L.choose d)) ∧
+                    (∀ (A C : ℂ), ‖A + C‖ ^ 4 + ‖A - C‖ ^ 4 ≤ 2 * ‖A‖ ^ 4 + 2 * ‖C‖ ^ 4 + 12 * ‖A‖ ^ 2 * ‖C‖ ^ 2) ∧
+                      (∀ (p : ℝ),
+                          2 * (1 - p) ^ 4 + 2 * p ^ 4 + 12 * p ^ 2 * (1 - p) ^ 2 = 1 + (2 * p - 1) ^ 4 ∧
+                            (p ≠ 1 / 2 → 1 < 2 * (1 - p) ^ 4 + 2 * p ^ 4 + 12 * p ^ 2 * (1 - p) ^ 2)) ∧
+                        ∀ (B m : ℕ) (w : Fin B → Bool),
+                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes B w ≤ m →
+                            ↑(3 ^ m) * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage B w =
+                              -↑(3 ^ (m - CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes B w) *
+                                    CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC B w)
+'CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore.transfer_operator_coset_amgm_and_spike_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core : (∀
+    (B L r : ℕ),
+    1 ≤ L →
+      L + 2 ≤ B →
+        Odd r →
+          ∀ (f : ZMod (2 ^ B) → ℝ),
+            ∑ t ∈ Finset.range (2 ^ (B - L - 2)), f (↑r * 3 ^ (t * 2 ^ L)) =
+              ∑ j ∈ Finset.range (2 ^ (B - L - 2)), f (↑r + ↑j * ↑(2 ^ (L + 2)))) ∧
+  (∀ (p : ℝ) (B L a : ℕ),
+      3 ≤ B →
+        1 ≤ L →
+          L + 2 ≤ B →
+            CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.cosetEnergyQ p (B + 1) L a =
+              2 * (1 - p) ^ 2 * CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.cosetEnergyQ p B L a +
+                2 * p ^ 2 *
+                  CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.cosetEnergyQ p B L
+                    ((a + 2 ^ L - 1) % 2 ^ L)) ∧
+    (∀ (B m : ℕ),
+        1 ≤ B →
+          ∑ u ∈ Finset.range (2 ^ (B - 1)),
+              ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu B m ↑(2 * u + 1)‖ ^ 2 =
+            2 ^ (B - 1) * ↑(B.choose m)) ∧
+      (∀ (p : ℝ) (B : ℕ) (r : ZMod (2 ^ (B + 1))),
+          CollatzAnalytic.HammingSliceOddShellAndVConservationBase.weightedHammingV p (B + 1) r +
+              CollatzAnalytic.HammingSliceOddShellAndVConservationBase.weightedHammingV p (B + 1) (r + ↑(2 ^ B)) =
+            2 * (1 - p) *
+                CollatzAnalytic.HammingSliceOddShellAndVConservationBase.weightedHammingV p B
+                  ((ZMod.castHom ⋯ (ZMod (2 ^ B))) r) +
+              2 * p *
+                CollatzAnalytic.HammingSliceOddShellAndVConservationBase.weightedHammingV p B
+                  ((ZMod.castHom ⋯ (ZMod (2 ^ B))) (3⁻¹ * r))) ∧
+        (∀ (p : ℝ) (B : ℕ),
+            1 ≤ B →
+              1 / 2 ^ (B - 1) *
+                  ∑ u ∈ Finset.range (2 ^ (B - 1)),
+                    CollatzAnalytic.HammingSliceOddShellAndVConservationBase.weightedHammingV p B ↑(2 * u + 1) =
+                1) ∧
+          (∀ (p : ℝ),
+              0 ≤ p →
+                p ≤ 1 →
+                  ∀ (n : ℕ),
+                    ∑ j ∈ Finset.range (n + 1), p ^ j * (1 - p) ^ (n - j) * ↑(n.choose j) ^ 2 ≤
+                      (√p + √(1 - p)) ^ (2 * n)) ∧
+            (∀ (p : ℝ) (B L u : ℕ),
+                1 ≤ L →
+                  L + 2 ≤ B →
+                    CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.dirichletEnergyE p B L u =
+                      CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.mellinLambda p L u ^ (B - L - 2) *
+                        CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.dirichletEnergyE p (L + 2) L u) ∧
+              (∀ (p : ℝ) (L u : ℕ),
+                  2 ≤ L →
+                    Odd u →
+                      CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.dirichletEnergyE p (L + 2) L u =
+                        ∑ m ∈ Finset.range (2 ^ (L - 1)),
+                          ↑(CollatzAnalytic.HammingSliceOddShellAndVConservationBase.crossSourceTerm p L m) *
+                            CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.e2Pow L (u * m)) ∧
+                (∀ (k L u : ℕ),
+                    2 ≤ k →
+                      1 ≤ L →
+                        L ≤ k - 1 → Odd u → CollatzAnalytic.DiscreteLogAndShortCharSumBase.shortCharSum k L u = 0) ∧
+                  (∀ (k L : ℕ),
+                      2 ≤ k →
+                        k ≤ L →
+                          ∑ j ∈ Finset.range (2 ^ (L - 1)),
+                              ‖CollatzAnalytic.DiscreteLogAndShortCharSumBase.shortCharSum k L (2 * j + 1)‖ ^ 2 =
+                            2 ^ (L - 1) * 2 ^ (k - 1)) ∧
+                    (∀ (p : ℝ),
+                        0 ≤ p →
+                          p ≤ 1 →
+                            ∀ (B L_star k : ℕ),
+                              2 ≤ k →
+                                k ≤ L_star →
+                                  L_star + 2 ≤ B →
+                                    ∑ j ∈ Finset.range (2 ^ (k - 1)),
+                                        CollatzAnalytic.LowConductorAnnihilationAndCosetWindowBase.additiveCosetAvg p B
+                                          L_star (2 * j + 1) ≤
+                                      2 ^ (k - 1) * (2 * p - 1) ^ 2 * (p ^ 2 + (1 - p) ^ 2) ^ (B - 1) +
+                                        ∑ l ∈ Finset.Icc k L_star,
+                                          1 / 2 * (p ^ 2 + (1 - p) ^ 2) ^ (B - l - 2) * √(2 ^ (k - 1)) *
+                                            √(1 / 2 * (2 * p - 1) ^ 2 * (2 * (p ^ 2 + (1 - p) ^ 2)) ^ (l + 1))) ∧
+                      (∀ (p : ℝ),
+                          0 ≤ p →
+                            p ≤ 1 →
+                              ∀ (B L_star k : ℕ),
+                                2 ≤ k →
+                                  k ≤ L_star →
+                                    L_star + 2 ≤ B →
+                                      ∑ j ∈ Finset.range (2 ^ (k - 1)),
+                                          CollatzAnalytic.LowConductorAnnihilationAndCosetWindowBase.weightedCosetAvgV p
+                                            B L_star (2 * j + 1) ≤
+                                        2 ^ (k - 1) +
+                                          ∑ l ∈ Finset.Icc k L_star,
+                                            1 / 2 * √(2 ^ (k - 1)) * √(2 ^ l * (√p + √(1 - p)) ^ (2 * (l + 2)))) ∧
+                        (∀ (p : ℝ) (B k : ℕ),
+                            4 ≤ B →
+                              2 ≤ k →
+                                k ≤ B - 2 →
+                                  1 / 2 ^ (B - 2) *
+                                      √((∑ j ∈ Finset.range (2 ^ (B - 3)),
+                                            ‖CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.dirichletEnergyE
+                                                  p B (B - 2) (2 * j + 1)‖ ^
+                                              2) *
+                                          ∑ j ∈ Finset.range (2 ^ (B - 3)),
+                                            ‖CollatzAnalytic.DiscreteLogAndShortCharSumBase.shortCharSum k (B - 2)
+                                                  (2 * j + 1)‖ ^
+                                              2) =
+                                    1 / 2 * √(2 ^ (k - 1)) *
+                                      √(CollatzAnalytic.LowConductorAnnihilationAndCosetWindowBase.s4DiffOdd p B)) ∧
+                          (∀ (n : ℕ), 3 ≤ n → ∀ (m₀ t : ℕ), 3 ^ (m₀ + t * 2 ^ (n - 2)) = 3 ^ m₀) ∧
+                            ∀ (B m d : ℕ),
+                              d ≤ m →
+                                ∀ (w : Fin B → Bool),
+                                  CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes B w = m →
+                                    3 ^ d *
+                                        (3 ^ (m - d) *
+                                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage B w) =
+                                      -↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC B w)
+'CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -22765,5 +22955,11 @@ CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclo
  Classical.choice,
  Quot.sound]
 'CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore.transfer_operator_coset_amgm_and_spike_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

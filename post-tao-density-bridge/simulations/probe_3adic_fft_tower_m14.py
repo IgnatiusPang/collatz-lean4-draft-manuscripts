@@ -25,7 +25,7 @@ from typing import Any
 import numpy as np
 
 
-def _pow2_table_mod_q(m_exp: int, q_mod: int) -> np.ndarray:
+def pow2_table_mod_q(m_exp: int, q_mod: int) -> np.ndarray:
     """Computes [2^0 % q, ..., 2^{P-1} % q] for P = 2 * 3^m_exp via vectorised tripling."""
     init = np.array([1 % q_mod, 2 % q_mod], dtype=np.int64)
 
@@ -38,7 +38,7 @@ def _pow2_table_mod_q(m_exp: int, q_mod: int) -> np.ndarray:
     return reduce(triple, range(m_exp), init)
 
 
-def _assert_loop_free(path: pathlib.Path) -> None:
+def assert_loop_free(path: pathlib.Path) -> None:
     tree = ast.parse(path.read_text(), filename=str(path))
     forbidden = (
         ast.For,
@@ -51,6 +51,10 @@ def _assert_loop_free(path: pathlib.Path) -> None:
     )
     bad = tuple(filter(lambda node: isinstance(node, forbidden), ast.walk(tree)))
     assert not bad, f"Loop-free AST violation in {path}: {bad}"
+
+
+_pow2_table_mod_q = pow2_table_mod_q
+_assert_loop_free = assert_loop_free
 
 
 def _analyse_level(

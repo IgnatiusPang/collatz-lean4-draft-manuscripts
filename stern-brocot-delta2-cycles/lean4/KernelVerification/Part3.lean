@@ -77,6 +77,8 @@ import CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
 import CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
 import CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
 import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
+import CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
+import CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
 import UnconditionalFlagships
 import MainTheorem
 
@@ -670,5 +672,13 @@ kernel axiom footprint of declarations `392-462`:
 -- 591. Exact v_2(a) <-> q_H Trichotomy, Z_4 Collapse, 4^t Zero-Carry Tower, 2^m-Coset Cyclotomic Contraction, L-Bit Block wordC Injectivity, 2-Step Complex Diamond Supermartingale, & Unsigned |cos| Cauchy-Schwarz Barrier (#591, DE-0216)
 #check @CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
 #print axioms CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
+
+-- 592. Exact 1-Step 2-Adic Fourier Transfer Operator, Scale Collapse, Odd-Shell L^2 Energy, Prefix-Rigid wordC mod 2^(L-v) & Zero-Loss v=1 Injectivity, Coset AM-GM Contraction, & Global L^4 / r=3^m Archimedean Unwrapping Spike Barrier (#592, DE-0217)
+#check @CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore.transfer_operator_coset_amgm_and_spike_barrier_core
+#print axioms CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore.transfer_operator_coset_amgm_and_spike_barrier_core
+
+-- 593. Multiplicative Dirichlet-Character / Mellin Conductor-Shell Diagonalisation, LTE Coset Equivalence & Q_{B,L} / V_B Conservation, Low-Conductor Annihilation & Unconditional 91.82%/93.18% Bit-Clearance, & Top-Shell Mellin-CS / Dyadic-Clone Spike Barrier (#593, DE-0218)
+#check @CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core
+#print axioms CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core
 
 /- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-19 -/

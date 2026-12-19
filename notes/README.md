@@ -1,6 +1,12 @@
 # Research Notes & Archive (`notes/`)
 
-This directory archives completed or superseded scoping plans for `collatz-lean4-draft-manuscripts`.
+This directory indexes repository-wide code catalogues and archives completed or superseded scoping plans for `collatz-lean4-draft-manuscripts`.
+
+## Active Catalogues
+
+| File | Status | Notes |
+| :--- | :--- | :--- |
+| [`PYTHON_CODE_CATALOGUE.md`](PYTHON_CODE_CATALOGUE.md) | **Active (`2026-12-19`)** | Complete post-refactor index of `tools/collatz_cbr/`, `wall1_lab/`, `tools/tests/`, `simulations/`, and `scripts/zenodo_deposit.py` (`190` files, `71,491` lines). |
 
 ## Archived Plans (`archive/`)
 
@@ -11,4 +17,4 @@ This directory archives completed or superseded scoping plans for `collatz-lean4
 
 Unstarted sub-`17/27` procedural notes were pruned in accordance with [`.agents/skills/collatz-anti-treadmill/SKILL.md`](../.agents/skills/collatz-anti-treadmill/SKILL.md).
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-02 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-19 -->

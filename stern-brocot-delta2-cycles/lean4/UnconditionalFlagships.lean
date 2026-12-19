@@ -40,13 +40,15 @@ import CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
 import CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
 import CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
 import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
+import CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
+import CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
 import CollatzSynthesis.UnconditionalNaturalDensityOne
 
 /-!
 # Standalone Unconditional Collatz & Diophantine Flagship Theorems (`UnconditionalFlagships`)
 
 Compact reviewer entrypoint collecting headline unconditional theorems across a strictly bounded
-transitive dependency cone (`193` files out of `575`, `33.6%` of the codebase, `103,182` lines, omitting all
+transitive dependency cone (`201` files out of `583`, `34.5%` of the codebase, omitting all
 conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer tiers:
 
 ## Group I. Foundational Diophantine, Sturmian, Braid, & Natural-Density-One Flagships
@@ -130,6 +132,8 @@ conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer ti
     `transducer_pythagorean_twin_gap_k_and_jensen_barrier_core`.
 37. **Exact `2^m`-Coset Cyclotomic Contraction & `Z_4` Collapse, `4^t` Zero-Carry Tower, `L`-Bit Fixed-Popcount `wordC` Injectivity, `2`-Step Complex Diamond Supermartingale, & Unsigned `|cos|` Cauchy-Schwarz Barrier (`101`-file cone, `#591`):**
     `coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core`.
+38. **Exact `1`-Step `2`-Adic Fourier Transfer Operator & Odd-Shell `L^2` Energy, Prefix-Rigid `wordC mod 2^(L - v)` & Zero-Loss `v = 1` Injectivity, `2^(L - v)`-Coset AM-GM Contraction, & Global `L^4` / `r = 3^m` Archimedean Unwrapping Spike Barrier (`104`-file cone, `#592`):**
+    `transfer_operator_coset_amgm_and_spike_barrier_core`.
 -/
 
 namespace UnconditionalFlagships
@@ -173,6 +177,8 @@ open CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
 open CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
 open CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
 open CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
+open CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
+open CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
 open CollatzSynthesis
 
 export CollatzAnalytic.ChristoffelClosedFormModD (christoffelC_closed_form_monomial_mod_cycleDen)
@@ -240,6 +246,10 @@ export CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
   (transducer_pythagorean_twin_gap_k_and_jensen_barrier_core)
 export CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
   (coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core)
+export CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
+  (transfer_operator_coset_amgm_and_spike_barrier_core)
+export CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
+  (mellin_conductor_shell_and_top_shell_barrier_core)
 export CollatzSynthesis (tao_remark_1_16_unconditional_natural_density_one)
 
 /-- For every nonperiodic shortcut orbit starting at `x₀ ≥ 1`, the reciprocal power series
@@ -317,5 +327,7 @@ end UnconditionalFlagships
 #print axioms UnconditionalFlagships.all_frequency_three_regime_k_invariant_and_lattice_collinearity_core
 #print axioms UnconditionalFlagships.transducer_pythagorean_twin_gap_k_and_jensen_barrier_core
 #print axioms UnconditionalFlagships.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
+#print axioms UnconditionalFlagships.transfer_operator_coset_amgm_and_spike_barrier_core
+#print axioms UnconditionalFlagships.mellin_conductor_shell_and_top_shell_barrier_core
 
 -- APAF Bioinformatics | UnconditionalFlagships.lean | Approved | 2026-12-19

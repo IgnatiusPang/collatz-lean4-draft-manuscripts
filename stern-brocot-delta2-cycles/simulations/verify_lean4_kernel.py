@@ -592,6 +592,14 @@ PAPER_TARGETS = (
     "CollatzAnalytic/DyadicValuationZeroCarryTowerAndCosetProductBase.lean",
     "CollatzAnalytic/BlockWordCInjectivityAndComplexDiamondBase.lean",
     "CollatzAnalytic/CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore.lean",
+    "CollatzAnalytic/TwoAdicFourierTransferAndOddShellBase.lean",
+    "CollatzAnalytic/BlockPrefixRigidityAndCosetAMGMBase.lean",
+    "CollatzAnalytic/TransferOperatorCosetAMGMAndSpikeBarrierCore.lean",
+    "CollatzAnalytic/MultiplicativeCosetAndMellinEigenvalueBase.lean",
+    "CollatzAnalytic/HammingSliceOddShellAndVConservationBase.lean",
+    "CollatzAnalytic/DiscreteLogAndShortCharSumBase.lean",
+    "CollatzAnalytic/LowConductorAnnihilationAndCosetWindowBase.lean",
+    "CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -826,7 +834,7 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=591)
+    audit_axiom_log(log_txt, expected_count=593)
 
 
 if __name__ == "__main__":

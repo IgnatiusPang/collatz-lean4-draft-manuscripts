@@ -100,6 +100,16 @@ class FoilReport:
             "case_results": [r.to_dict() for r in self.case_results],
         }
 
+    def to_summary_dict(self) -> Dict[str, object]:
+        """Return compact FoilGate screening summary matching sprint report tables."""
+        return {
+            "name": self.hypothesis_name,
+            "verdict": self.verdict.value,
+            "primitive_summary": self.primitive_summary,
+            "scaled_summary": self.scaled_summary,
+            "killed_by": list(self.killed_by),
+        }
+
     def to_json(self, indent: int = 2) -> str:
         return json.dumps(self.to_dict(), indent=indent)
 
@@ -301,6 +311,51 @@ class FoilGate:
         foil3 = reduce(_flatten_pairs, map(_build_foil3_cases, (3, 4)), ())
         return cls(cases=foil1a + foil1b_scaled + foil1b_prim + foil1c + foil2 + foil3)
 
+    @classmethod
+    def extended_24(cls, bits_list: Tuple[int, ...] = (6, 8, 10)) -> "FoilGate":
+        """Return the 24-case FoilGate: 23 default cases plus primitive `3x - 23` at `x0 = 1671, B = 10`."""
+        extra_case = FoilCase(
+            name="foil1b_primitive_3x_minus_23_B10_x1671",
+            foil_family="Foil1b_Primitive",
+            map=ShortcutMap(3, -23),
+            x0=1671,
+            horizon=210,
+            expected_survival=True,
+            is_primitive=True,
+            description="Primitive gcd(1671, 23)=1 supercritical (19, 12) cycle capture at B=10",
+            shell_B=10,
+        )
+        return cls(cases=cls.default(bits_list=bits_list).cases + (extra_case,))
+
+    @classmethod
+    def mod3_26(cls, bits_list: Tuple[int, ...] = (6, 8, 10)) -> "FoilGate":
+        """Extend the 24-case FoilGate with two verified primitive `c == 1 (mod 3)` (`3x + 13`) survivors."""
+        extra = (
+            FoilCase(
+                name="foil1c_primitive_3x_plus_13_B5_x35",
+                foil_family="Foil1c",
+                map=ShortcutMap(3, 13),
+                x0=35,
+                horizon=105,
+                expected_survival=True,
+                is_primitive=True,
+                description="Primitive c=13==1(mod 3) strict-ballot & dual-compressed survivor at B=5, L=105",
+                shell_B=5,
+            ),
+            FoilCase(
+                name="foil1c_primitive_3x_plus_13_B6_x19",
+                foil_family="Foil1c",
+                map=ShortcutMap(3, 13),
+                x0=19,
+                horizon=126,
+                expected_survival=True,
+                is_primitive=True,
+                description="Primitive c=13==1(mod 3) strict-ballot & dual-compressed orbit entering 24-cycle at L=126",
+                shell_B=6,
+            ),
+        )
+        return cls(cases=cls.extended_24(bits_list=bits_list).cases + extra)
+
     def screen(self, hypothesis: Hypothesis) -> FoilReport:
         """Evaluate `hypothesis` across all registered FoilCase instances."""
 
@@ -438,4 +493,14 @@ def run_default_foil_suite(bits_list: Tuple[int, ...] = (6, 8, 10)) -> Dict[str,
     }
 
 
-# APAF Bioinformatics | foil_gate.py | Approved | 2026-12-18
+def build_extended_24_foil_gate() -> FoilGate:
+    """Return the 24-case FoilGate: 23 default cases plus primitive `3x - 23` at `x0 = 1671, B = 10`."""
+    return FoilGate.extended_24()
+
+
+def build_mod3_augmented_26_foil_gate() -> FoilGate:
+    """Extend the 24-case FoilGate with two verified primitive `c == 1 (mod 3)` (`3x + 13`) survivors."""
+    return FoilGate.mod3_26()
+
+
+# APAF Bioinformatics | foil_gate.py | Approved | 2026-12-19

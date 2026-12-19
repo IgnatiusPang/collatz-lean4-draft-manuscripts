@@ -9,7 +9,7 @@ description: >-
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-18 -->
+<!-- last_verified_date: 2026-12-19 -->
 <!-- apaf_approved: true -->
 <!-- apaf_version: "1.7.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
@@ -54,6 +54,15 @@ Before proposing, planning, or formalising any theorem, script, or Lean 4 module
 14. **High-Height / $2$-Adic Sign-Blindness & Three-Filter Wall-1 Probe Freeze (`Pattern #14`, `DE-0187`–`DE-0198`):**
    - Any new Wall 1 / Wall 2 ansatz must pass all three filters upfront: (i) **Filter 1 ($x \mapsto -x$ & High-Height $O(1/x_0)$ Blindness):** reject invariants symmetric under $2$-adic negation (unsigned Walsh/Gowers/Fourier $\ell^1$, NAF weight) or relying on $O(1/x_0)$ high-height perturbations (`DE-0192`, `DE-0198`); (ii) **Filter 2 (Dimension-Zero / Measure-Zero Blindness):** reject fractal-dimension or Haar-measure theorems claimed to eliminate `0`-dimensional integer exceptions (`DE-0197`); (iii) **Filter 3 (Fixed-Rank / Per-Word / Local-Relation Collapse):** reject fixed-arity `abc`/Vojta bounds (`DE-0190`), homogeneous LLL collapsing onto $3 w_{j+1} = 2^d w_j$ (`DE-0195`), and per-word inhomogeneous CVP restatements of $D \mid C(w)$ (`DE-0198`).
    - **Low-Height Sign-Asymmetry Localisation & Probe Freeze:** Because `+1` vs. `-1` is invisible $2$-adically and vanishes as $O(1/x_0)$ at large Archimedean heights (while `#563` proves `3x - 1` shares `#560`'s universal `1/3` carry-active floor and saturates `1/3` at low height `x_0 = 5`), **freeze** further local, spectral, or fixed-word lattice Wall 1 probing unless a proposed mechanism clears Filters 1–3 and transports large-$x_0$ orbits down to bounded height where $2^S > 3^m$ vs. $3^m > 2^S$ acts.
+15. **Phase-Transition Horizon & Global-Integrality Gate (`Pattern #15`, `DE-0219`–`DE-0245`):**
+    - Targets *standalone* `L = B` / `L = 2 B` statistical or norm toolkit-shopping while allowing composite transference or integrality mechanisms across $L \in [6 B, 21 B]$:
+    - **If you attack Wall 1 again after banking this milestone**, do not test statistical distributions at $L = B$ or $L = 2 B$ (where survivors exist). Any real attack on the core has to operate **specifically across the phase transition $L \in [6 B, 21 B]$** where the survivor count drops from `> 1` to `0`, using exact global integrality (not statistical averages or $L^2$ norms).
+
+### 1.1 Epistemic Safeguards: False-Negative / False-Positive Prevention & Counterexample Override
+
+1. **False-Negative Guard:** Do not reject a sound mechanism for accepting genuine short-horizon `3x + 1` survivors ($L \le 6 B$) or for combining $L^2$/block estimates with an exact global-integrality piece across $L \in [6 B, 21 B]$.
+2. **False-Positive Guard:** Reject trivial `c == 1` predicate anchoring on `FoilGate` and single-$B$ (`B <= 12`) `< 1` coincidences whose multi-$B$ slope grows toward `>= 1`.
+3. **Counterexample & Evidence-Override Protocol:** Treat `Patterns #10–#15` and `DE-XXXX` hard rules as empirical priors scoped to their tested hypotheses. Whenever an agent exhibits a concrete counterexample or broken assumption backed by reproducible Rust/Python data, open the gate to pursue that evidence and narrow the overstated rule rather than blocking discovery.
 
 ---
 
@@ -125,4 +134,4 @@ To accumulate institutional memory across sessions and prevent retrying disguise
 3. **Active & Hard Tier-3A Lean-Freeze Enforcement (`v1.9.0` Terminal Boundary):**
    - **Hard Tier-3A Lean Freeze (`stern-brocot-delta2-cycles/lean4/` past `v1.9.0`, `259/259` declarations across `86` files):** Do **not** translate newly discovered dead ends into redundant Lean 4 barrier modules (`Pattern #9`) and do **not** launch further Tier-3A Lean campaigns caught by `Patterns #11–#13` or `DE-0043`. Record certified refutations in `AF-XXXX` and `DE-XXXX`, and spend proof effort in Lean 4 only if a genuinely post-Subspace-Theorem mechanism first separates `F1`, all `250` `F2` (`3x + c`) cycles, `F3` (`wEvader65`), and full-entropy `0.94996` Raney valley words in Rust + Python.
 
-<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-18 -->
+<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-19 -->
