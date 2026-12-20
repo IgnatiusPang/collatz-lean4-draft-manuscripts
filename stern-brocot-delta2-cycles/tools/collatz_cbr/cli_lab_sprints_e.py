@@ -9,6 +9,8 @@ from .cli_framework import ArgSpec, CliCommandRegistry, ProbeSubcommandSpec, emi
 from .wall1_lab import (
     CascadeBhargavaSupercritConfig,
     CascadeBhargavaSupercritProbe,
+    RealMellinKrasikovConfig,
+    RealMellinKrasikovProbe,
     WuHorizonRecordConfig,
     WuHorizonRecordProbe,
 )
@@ -370,6 +372,172 @@ def _print_lab_wu_horizon_record(res: Dict[str, object]) -> None:
     )
 
 
+def _print_lab_real_mellin_krasikov(res: Dict[str, object]) -> None:
+    metrics = res["metrics"]
+    a1 = metrics["audit1"]
+    a2 = metrics["audit2"]
+    a3 = metrics["audit3"]
+    a4 = metrics["audit4"]
+    print(
+        f"=== Wall 1 Lab Real-Mellin Krasikov-Lagarias Dual, Zero-Wrap Tree, & Backward-IFS Sprint "
+        f"(exact_viols={metrics['exact_viols']}: "
+        f"a1={a1['prepend_viols']}/{a1['dict_viols']}/{a1['markov_viols']}/{a1['unif_viols']}/{a1['karp_viols']}, "
+        f"a2={a2['zero_wrap_viols']}/{a2['arch_ballot_viols']}/{a2['poly_exit_viols']}, "
+        f"a3={a3['ifs_id_viols']}/{a3['pole_sign_viols']}/{a3['ent_viols']}, "
+        f"a4={a4['foil_exact_viols']}) ==="
+    )
+    print(
+        f"Verdict: {res['verdict']} | Mode: {res['evidence_mode']} | Foil2 separated: {metrics['foil2_separated']} | "
+        f"alpha*={a1['alpha_star']:.6f} | f(alpha*)={a1['f_alpha_star']:.6f} | pi2_crit={a1['pi2_crit_share']:.5f}"
+    )
+    print(
+        _format_table(
+            ["MellinL", "|C_L|", "rho_L", "mu+1", "M+1", "L_lap", "zetaR", "M-1", "M+5", "M+13", "F1d_w", "M_5x1"],
+            [
+                [
+                    r["l_val"],
+                    r["n_words"],
+                    f"{r['rho_l']:.5f}",
+                    r["mu_p1"],
+                    f"{r['m_p1']:.5f}",
+                    f"{r['l_p1']:.2f}",
+                    f"{r['zeta_rat']:.3f}",
+                    f"{r['m_m1']:.4f}",
+                    f"{r['m_p5']:.4f}",
+                    f"{r['m_p13']:.4f}",
+                    f"{r['f1d_w']:.2e}",
+                    f"{r['m_f5']:.4f}" if r["m_f5"] is not None else "-",
+                ]
+                for r in a1["level_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["StratL", "K", "3^K", "pi2(+1)", "neg1(+1)", "pos1(-1)", "liftMax"],
+            [
+                [
+                    r["l_val"],
+                    r["k_mod3"],
+                    r["mod_n"],
+                    f"{r['pi2_p1']:.5f}",
+                    f"{r['neg1_p1']:.5f}",
+                    f"{r['pos1_m1']:.5f}",
+                    f"{r['lift_max']:.5f}",
+                ]
+                for r in a1["emp_strat_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["KarpK", "3^K", "rhoUnif", "full", "no_-1(S,m,r)", "no_int(S,m,r)", "no_rat(S,m,r)"],
+            [
+                [
+                    r["k_mod3"],
+                    r["mod_n"],
+                    f"{r['rho_unif']:.5f}",
+                    f"{r['full']['rho_adv']:.5f}",
+                    f"{r['no_neg1']['rho_adv']:.5f}({r['no_neg1']['cycle_s']},{r['no_neg1']['cycle_m']},{r['no_neg1']['cycle_seed']})",
+                    f"{r['no_int_cycles']['rho_adv']:.5f}({r['no_int_cycles']['cycle_s']},{r['no_int_cycles']['cycle_m']},{r['no_int_cycles']['cycle_seed']})",
+                    f"{r['no_small_rat']['rho_adv']:.5f}({r['no_small_rat']['cycle_s']},{r['no_small_rat']['cycle_m']},{r['no_small_rat']['cycle_seed']})",
+                ]
+                for r in a1["karp_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["ZeroWrap", "L", "B", "sNW", "sNW/L", "bd/L", "nArch", "maxA/L", "injRate", "m/L"],
+            [
+                [
+                    r["label"],
+                    r["l_val"],
+                    r["b_bits"],
+                    r["s_nowrap"],
+                    f"{r['s_nowrap_rat']:.4f}",
+                    f"{r['uncond_bd']:.4f}",
+                    r["n_arches"],
+                    f"{r['max_arch_rat']:.4f}",
+                    f"{r['inj_rate']:.5f}",
+                    f"{r['m_over_l']:.5f}",
+                ]
+                for r in a2["orbit_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["Foil1cPoly", "exit", "t0", "S", "m_cyc", "polyBd", "expLog10"],
+            [
+                [
+                    r["label"],
+                    r["exit_depth"],
+                    r["t0"],
+                    r["period_s"],
+                    r["m_cyc"],
+                    r["poly_bd"],
+                    f"{r['exp_log10']:.2f}",
+                ]
+                for r in a2["foil1c_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["IFS_L", "|C_L|", "min|p*|", "max|p*|", "minGap+1", "minGap-1", "mu+1"],
+            [
+                [
+                    r["l_val"],
+                    r["n_words"],
+                    f"{r['min_abs_p']:.5f}",
+                    f"{r['max_abs_p']:.2f}",
+                    f"{r['min_gap_p1']:.4f}",
+                    f"{r['min_gap_m1']:.5f}",
+                    r["mu_p1"],
+                ]
+                for r in a3["ifs_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["JointEnt", "L", "MI(4,9)", "KL(4,9)", "H(4,9)", "MI(8,9)", "KL(8,9)", "H(8,9)"],
+            [
+                [
+                    r["label"],
+                    r["l_val"],
+                    f"{r['mi_4_9']:.5f}",
+                    f"{r['kl_4_9']:.4f}",
+                    f"{r['h_4_9']:.4f}",
+                    f"{r['mi_8_9']:.5f}",
+                    f"{r['kl_8_9']:.4f}",
+                    f"{r['h_8_9']:.4f}",
+                ]
+                for r in a3["ent_rows"]
+            ],
+        )
+    )
+    print(
+        _format_table(
+            ["Mode", "mod3_26", "k26", "wu600", "kWu", "champFP", "taut?", "k26_by"],
+            [
+                [
+                    m_name,
+                    rep["mod3_26_verdict"],
+                    rep["mod3_26_killed"],
+                    rep["wu_verdict"],
+                    rep["wu_killed"],
+                    rep["champion_fp_count"],
+                    rep["horizon_tautology"],
+                    ",".join(rep["mod3_26_killed_by"]) if rep["mod3_26_killed_by"] else "-",
+                ]
+                for m_name, rep in a4["mode_reports"].items()
+            ],
+        )
+    )
+
+
 _SPRINT_E_REGISTRY = CliCommandRegistry(
     specs=(
         ProbeSubcommandSpec(
@@ -417,6 +585,31 @@ _SPRINT_E_REGISTRY = CliCommandRegistry(
             ),
             probe_cls=WuHorizonRecordProbe,
             printer=_print_lab_wu_horizon_record,
+        ).to_subcommand(),
+        ProbeSubcommandSpec(
+            name="real-mellin-krasikov",
+            help_text="Run DE-0248 real-Mellin Krasikov-Lagarias dual, zero-wrap tree, and backward-IFS sprint",
+            args=(
+                ArgSpec(("--max-exact-l",), {"type": int, "default": 20, "help": "Max exact tree horizon L for Audit 1 (default 20)"}),
+                ArgSpec(("--max-k-mod3",), {"type": int, "default": 5, "help": "Max K for mod-3^K Karp LP dual audit (default 5)"}),
+                ArgSpec(("--max-emp-k",), {"type": int, "default": 4, "help": "Max K for empirical mod-3^K lifting audit (default 4)"}),
+                ArgSpec(("--max-record-bits",), {"type": int, "default": 17, "help": "Max bit-width for 3x+1 champion scan (default 17)"}),
+                ArgSpec(("--cmp-record-bits",), {"type": int, "default": 15, "help": "Max bit-width for comparison maps (default 15)"}),
+                ArgSpec(("--record-l-cap",), {"type": int, "default": 600, "help": "Horizon cap for record scan and wu_horizon gate (default 600)"}),
+                ArgSpec(("--seed",), {"type": int, "default": 42, "help": "Seed recorded in ProbeResult (default 42)"}),
+                ArgSpec(("--json",), {"action": "store_true", "help": "Emit JSON output"}),
+            ),
+            config_factory=lambda ns: RealMellinKrasikovConfig(
+                max_exact_l=ns.max_exact_l,
+                max_k_mod3=ns.max_k_mod3,
+                max_emp_k=ns.max_emp_k,
+                max_record_bits=ns.max_record_bits,
+                cmp_record_bits=ns.cmp_record_bits,
+                record_l_cap=ns.record_l_cap,
+                seed=ns.seed,
+            ),
+            probe_cls=RealMellinKrasikovProbe,
+            printer=_print_lab_real_mellin_krasikov,
         ).to_subcommand(),
     ),
     dest_attr="lab_command",

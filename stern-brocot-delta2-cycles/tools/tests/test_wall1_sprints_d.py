@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 from dataclasses import FrozenInstanceError
 import importlib.util
 import io
@@ -299,7 +300,20 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertEqual(Base3BitOps().pop2(0b10110), 3)
         self.assertEqual(Base3BitOps().sum_digits_base3(26), 6)
         analyzer_names = tuple(filter(lambda k: k.endswith("Analyzer"), cbr.__all__))
-        self.assertEqual(len(analyzer_names), 24)
+        self.assertEqual(len(analyzer_names), 57)
+        self.assertIn("PascalRayGreensSignedMellinAnalyzer", analyzer_names)
+        self.assertIn("AdelicPrunedTreeSynthesisAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeCancellationAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeTechniqueAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeFrontierAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeRealMellinAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeProfiniteAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeZ3ProfiniteAnalyzer", analyzer_names)
+        self.assertIn("AdelicTreeExcisionLaplaceAnalyzer", analyzer_names)
+        self.assertIn("SymbolicTriageAnalyzer", analyzer_names)
+        self.assertIn("RapidTriageAnalyzer", analyzer_names)
+        self.assertIn("Post615TracksAnalyzer", analyzer_names)
+        self.assertIn("BaseDomainAnalyzer", cbr.__all__)
         tuple(map(lambda name: self.assertTrue(hasattr(cbr, name)), analyzer_names))
         self.assertIsNotNone(cbr.TwoAdicFourierAnalyzer())
         self.assertIsNotNone(cbr.HarmonicBarrierAnalyzer())
@@ -308,8 +322,19 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertIsNotNone(cbr.OrbitCensusAnalyzer())
         self.assertIsNotNone(cbr.CascadeBhargavaSupercritAnalyzer())
         self.assertIsNotNone(cbr.WuHorizonRecordAnalyzer())
+        self.assertIsNotNone(cbr.RealMellinKrasikovAnalyzer())
+        self.assertIsNotNone(cbr.WuTargetSieveAnalyzer())
+        self.assertIsNotNone(cbr.OrderedSUnitCarryAnalyzer())
+        self.assertIsNotNone(cbr.KrasikovDualWorkbenchAnalyzer())
+        self.assertIsNotNone(cbr.WuHypothesisHarnessAnalyzer())
+        self.assertIsNotNone(cbr.BabyAOrderedSUnitAnalyzer())
+        self.assertIsNotNone(cbr.BabyBL4MellinAnalyzer())
+        self.assertIsNotNone(cbr.BabyCAuxiliaryMahlerAnalyzer())
+        self.assertIsNotNone(cbr.AperiodicRigidityTelescopingAnalyzer())
+        self.assertIsNotNone(cbr.AdelicSubspaceMitmAnalyzer())
+        self.assertIsNotNone(cbr.PeelingSubspaceBackboneAnalyzer())
 
-        # 3. Sprint Template Method framework & all 27 BarrierSprintProbe subclasses.
+        # 3. Sprint Template Method framework & all 28 BarrierSprintProbe subclasses.
         sprint_probe_classes = tuple(
             filter(
                 lambda obj: isinstance(obj, type)
@@ -318,7 +343,7 @@ class TestWall1LabSprintsD(unittest.TestCase):
                 map(lambda k: getattr(cbr, k), cbr.__all__),
             )
         )
-        self.assertEqual(len(sprint_probe_classes), 27)
+        self.assertEqual(len(sprint_probe_classes), 28)
         self.assertTrue(issubclass(CascadeBhargavaSupercritProbe, BarrierSprintProbe))
         self.assertEqual(mode_k_selector(12, "half"), 6)
         self.assertEqual(mode_k_selector(12, "q3"), 9)
@@ -525,5 +550,41 @@ class TestWall1LabSprintsD(unittest.TestCase):
 
         tuple(map(_check_reflect, z_vals[:16]))
 
+    def test_real_mellin_krasikov_sprint_cli_and_invariants(self) -> None:
+        self.assertAlmostEqual(cbr.F_ALPHA_STAR, 0.96590655, places=6)
+        self.assertLess(cbr.F_ALPHA_STAR, 1.0)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli_main([
+                "lab", "real-mellin-krasikov",
+                "--max-exact-l", "14",
+                "--max-k-mod3", "4",
+                "--max-emp-k", "3",
+                "--max-record-bits", "12",
+                "--cmp-record-bits", "10",
+                "--record-l-cap", "600",
+                "--json",
+            ])
+        self.assertEqual(rc, 0)
+        parsed = json.loads(buf.getvalue())
+        metrics = parsed["metrics"]
+        self.assertEqual(metrics["exact_viols"], 0)
+        self.assertTrue(metrics["foil2_separated"])
+        a1 = metrics["audit1"]
+        self.assertAlmostEqual(a1["top_k_rho_unif"], cbr.F_ALPHA_STAR, places=5)
+        self.assertAlmostEqual(a1["karp_rows"][-1]["full"]["rho_adv"], 1.5 ** cbr.ALPHA_STAR, places=4)
+        self.assertGreater(a1["karp_rows"][-1]["no_neg1"]["rho_adv"], 1.0)
+        a2 = metrics["audit2"]
+        self.assertEqual(a2["zero_wrap_viols"], 0)
+        self.assertEqual(a2["arch_ballot_viols"], 0)
+        self.assertEqual(a2["poly_exit_viols"], 0)
+        a3 = metrics["audit3"]
+        self.assertEqual(a3["ifs_id_viols"], 0)
+        self.assertEqual(a3["pole_sign_viols"], 0)
+        self.assertEqual(a3["ent_viols"], 0)
+        self.assertAlmostEqual(a3["ifs_rows"][-1]["min_gap_m1"], 0.0, places=6)
+        self.assertEqual(metrics["audit4"]["gate_wu_count"], 16)
+        self.assertEqual(metrics["audit4"]["gate26_count"], 26)
 
-# APAF Bioinformatics | test_wall1_sprints_d.py | Approved | 2026-12-19
+
+# APAF Bioinformatics | test_wall1_sprints_d.py | Approved | 2026-12-21

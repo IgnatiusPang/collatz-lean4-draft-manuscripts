@@ -18,65 +18,7 @@ from .grid2d import LOG2_3, v2
 from .models import Orbit, ShortcutMap
 from .probes import fast_prime_factors, lll_reduce
 from .quotient_chain import extract_odd_quotient_chain, verify_odd_quotient_recurrence
-
-
-def _ballot_depth_and_trace(
-    x0: int,
-    a_val: int,
-    c_val: int,
-    l_cap: int,
-    pow_2: Tuple[int, ...],
-    pow_a: Tuple[int, ...],
-) -> int:
-    """Compute strict-ballot depth up to `l_cap` lazily via `takewhile + accumulate`."""
-
-    def _step(state: Tuple[int, int, int, bool], t_idx: int) -> Tuple[int, int, int, bool]:
-        x_cur, m_cur, _, _ = state
-        odd = x_cur & 1
-        m_nxt = m_cur + odd
-        x_nxt = ((a_val * x_cur + c_val) >> 1) if odd else (x_cur >> 1)
-        alive = pow_a[m_nxt] > pow_2[t_idx + 1]
-        return (x_nxt, m_nxt, t_idx + 1, alive)
-
-    stream = accumulate(range(l_cap), _step, initial=(x0, 0, 0, True))
-    return sum(map(lambda _s: 1, takewhile(lambda st: st[3], stream))) - 1
-
-
-def _detect_cycle_info(
-    x0: int,
-    a_val: int,
-    c_val: int,
-    max_horizon: int,
-) -> Optional[Tuple[int, int, int, float]]:
-    """Detect `(t_0, S, m_cyc, surplus_peak)` for an eventually-periodic orbit up to `max_horizon`."""
-    sm = ShortcutMap(a_val, c_val)
-    states = sm.iterate(x0, max_horizon)
-    log2_a = math.log2(float(a_val))
-
-    def _find(
-        acc: Tuple[Dict[int, int], Optional[Tuple[int, int]]],
-        item: Tuple[int, int],
-    ) -> Tuple[Dict[int, int], Optional[Tuple[int, int]]]:
-        seen, found = acc
-        if found is not None:
-            return acc
-        t_idx, x_val = item
-        if x_val in seen:
-            return (seen, (seen[x_val], t_idx - seen[x_val]))
-        nxt_seen = dict(seen)
-        nxt_seen[x_val] = t_idx
-        return (nxt_seen, None)
-
-    _, found = reduce(_find, enumerate(states), ({}, None))
-    if found is None:
-        return None
-    t0, period_s = found
-    m_prefix = tuple(accumulate(states, lambda m_acc, x_v: m_acc + (x_v & 1), initial=0))
-    m_cyc = m_prefix[t0 + period_s] - m_prefix[t0]
-    surplus_peak = max(
-        map(lambda t_i: m_prefix[t_i] * log2_a - float(t_i), range(t0, t0 + period_s + 1))
-    )
-    return (t0, period_s, m_cyc, surplus_peak)
+from .wu_target_sieve import detect_orbit_cycle, strict_ballot_depth
 
 
 def _audit_mod3_26_case_exit(
@@ -90,8 +32,8 @@ def _audit_mod3_26_case_exit(
     a_val = case.map.a
     c_val = case.map.c
     pow_a = pow_5 if a_val == 5 else pow_3
-    exit_d = _ballot_depth_and_trace(case.x0, a_val, c_val, max_foil_horizon, pow_2, pow_a)
-    cyc_info = _detect_cycle_info(case.x0, a_val, c_val, max_foil_horizon)
+    exit_d = strict_ballot_depth(case.x0, a_val, c_val, max_foil_horizon, pow_2, pow_a)
+    cyc_info = detect_orbit_cycle(case.x0, a_val, c_val, max_foil_horizon)
     subcrit_bad = 0
     bound_bad = 0
     t0_v: Optional[int] = None
@@ -142,7 +84,7 @@ def _scan_wu_record_ladder(
         x0: int,
     ) -> Tuple[int, Tuple[Tuple[int, int], ...], Dict[int, Optional[int]]]:
         best_bd, champs, floors = acc
-        bd = _ballot_depth_and_trace(x0, a_val, c_val, l_cap, pow_2, pow_a)
+        bd = strict_ballot_depth(x0, a_val, c_val, l_cap, pow_2, pow_a)
         if bd <= best_bd:
             return acc
         new_champs = champs + ((x0, bd),)
@@ -203,12 +145,12 @@ def _exact_dictionary_level(
 
     def _check_c(c_val: int) -> Tuple[int, int, int]:
         mu_pred = min(map(lambda z_v: (c_val * z_v) & mask_l, z_vals))
-        d_mu = _ballot_depth_and_trace(mu_pred, 3, c_val, l_val, pow_2, pow_3)
+        d_mu = strict_ballot_depth(mu_pred, 3, c_val, l_val, pow_2, pow_3)
         bad = 0 if d_mu >= l_val else 1
         if bad == 0 and mu_pred > 1 and mu_pred <= 1024:
             smaller_bad = sum(
                 map(
-                    lambda x_v: 1 if _ballot_depth_and_trace(x_v, 3, c_val, l_val, pow_2, pow_3) >= l_val else 0,
+                    lambda x_v: 1 if strict_ballot_depth(x_v, 3, c_val, l_val, pow_2, pow_3) >= l_val else 0,
                     range(1, mu_pred, 2),
                 )
             )

@@ -12,6 +12,7 @@ from typing import Dict, Sequence, Tuple
 
 from ..core import binary_entropy, popcount
 from ..walsh import fwht_radix2
+from .domain_base import BaseDomainAnalyzer, mark_complex_slot as _mark_complex_slot
 from .fourier_2adic import dlog_g5_shell, radix2_fft
 from .grid2d import LOG2_DIV_LOG3, base3_digits, strict_ballot_words_exact
 
@@ -59,11 +60,6 @@ DEFAULT_FIVE_FOIL_SPECS: Tuple[Tuple[int, int, str], ...] = (
 )
 
 
-def _mark_complex_slot(buf: list, slot: int, weight: complex = 1.0 + 0.0j) -> list:
-    buf[slot] += weight
-    return buf
-
-
 def _mark_ballot_ac_slot(
     buf: list,
     item: Tuple[int, ...],
@@ -80,12 +76,16 @@ def _mark_ballot_ac_slot(
 
 
 @dataclass(frozen=True)
-class TwoAdicSpectrumEngine:
+class TwoAdicSpectrumEngine(BaseDomainAnalyzer):
     """Immutable OOP engine for 2-adic Cramér/ballot spectra, top-conductors, DFT, and FWHT."""
 
     p_tilt: float = LOG2_DIV_LOG3
     a_val: int = 3
     c_val: int = 1
+
+    @property
+    def domain_name(self) -> str:
+        return "two_adic_spectrum"
 
     def mu_step_ac(
         self,
@@ -263,10 +263,14 @@ class TwoAdicSpectrumEngine:
 
 
 @dataclass(frozen=True)
-class Lattice2DReducer:
+class Lattice2DReducer(BaseDomainAnalyzer):
     """Unified exact integer 2D Gauss-Lagrange lattice reducer for inner product `x1*x2 + W*c1*c2`."""
 
     weight_sq: int = 1
+
+    @property
+    def domain_name(self) -> str:
+        return "lattice_2d_reducer"
 
     def reduce(
         self,
@@ -323,8 +327,12 @@ class Lattice2DReducer:
 
 
 @dataclass(frozen=True)
-class InformationMetrics:
+class InformationMetrics(BaseDomainAnalyzer):
     """Reusable torus distance, Shannon entropy, and KL divergence metrics."""
+
+    @property
+    def domain_name(self) -> str:
+        return "information_metrics"
 
     @staticmethod
     def torus_dist(x_val: float, y_val: float) -> float:
@@ -368,8 +376,12 @@ class InformationMetrics:
 
 
 @dataclass(frozen=True)
-class Base3BitOps:
+class Base3BitOps(BaseDomainAnalyzer):
     """Reusable base-2 popcount and base-3 digit-sum helpers safe on Python 3.9+."""
+
+    @property
+    def domain_name(self) -> str:
+        return "base3_bit_ops"
 
     @staticmethod
     def pop2(val: int) -> int:

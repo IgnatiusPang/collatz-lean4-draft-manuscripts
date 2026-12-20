@@ -43,13 +43,34 @@ import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 import CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
 import CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
 import CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore
+import CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore
+import CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore
+import CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore
+import CollatzAnalytic.SubspaceNonDegeneracyAndSuperlogZeroRunCore
+import CollatzAnalytic.ActualOrbitSchlickeweiAndKrasikovBarrierCore
+import CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore
+import CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore
+import CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore
+import CollatzAnalytic.SubexponentialAndLinearDeltaBallotTreeGapCore
+import CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore
+import CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore
+import CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore
+import CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore
+import CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore
+import CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore
+import CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore
+import CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore
+import CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore
+import CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore
+import CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore
+import CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore
 import CollatzSynthesis.UnconditionalNaturalDensityOne
 
 /-!
 # Standalone Unconditional Collatz & Diophantine Flagship Theorems (`UnconditionalFlagships`)
 
 Compact reviewer entrypoint collecting headline unconditional theorems across a strictly bounded
-transitive dependency cone (`203` files out of `585`, `34.7%` of the codebase, omitting all
+transitive dependency cone (`308` files out of `690`, `44.6%` of the codebase, omitting all
 conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer tiers:
 
 ## Group I. Foundational Diophantine, Sturmian, Braid, & Natural-Density-One Flagships
@@ -139,6 +160,24 @@ conditional Tier 3A `W = 113` / Bohr scaffolding), grouped into four reviewer ti
     `mellin_conductor_shell_and_top_shell_barrier_core`.
 40. **Positive-Offset Cycle Ballot-Exit, `Foil 1d` Coupling, & `3x + c` Multiplicative Residue Dictionary (`76`-file cone, `#594`, `Side A` non-closure framing):**
     `positive_offset_cycle_ballot_exit_and_residue_dictionary_core`.
+41. **Phase-Twisted `L^4` Twin-Parallelogram, Discrete-DFT Single-Hamming-Slice `L^4`, Exact Binomial Mellin Convolution, & Unconditional `96.32%` / `96.37%` Bit-Clearance (`108`-file cone, `#595`, Baby Problem B `Side A`):**
+    `l4_twin_parallelogram_and_single_slice_mellin_clearance_core`.
+42. **Pascal-Triangle Negative-Binomial Ray Green's Function, Mod-`3` Sibling Diff, & Zero-Wrap Weighted Mellin Eigenvalue Barrier (`108`-file cone, `#600`, `Side A` exact ray/trichotomy identities & `Side B` polynomial-only barrier; explicitly non-closure of the post-`#599` cliff face):**
+    `pascal_ray_greens_function_and_weighted_mellin_barrier_core`.
+43. **Coherent `D = 2` Pascal Physical Supermartingale, `h = 4` Quiet-Chain Forcing & `86.4%` Sibling Ejection, Ridout `100.000%` `δ = 0` Clearance, & Weyl Equidistribution (`112`-file cone, `#601`, `Side A` conditional at `δ = 0`; explicitly non-closure of linear `δ = 0.06` & Collatz):**
+    `pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core`.
+44. **Actual Strict-Ballot Tree Weyl Equidistribution, Adaptive `h = 7` Forcing, & Pure-Free Fork Annihilation (`116`-file cone, `#602`, `Side A` conditional Ridout `δ = 0` directly on `C_L` & `0`-axiom tree-branching laws; explicitly non-closure of linear `δ = 0.06` & Collatz):**
+    `actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core`.
+45. **Zero-Dimension Full-Dual-Group Exponential & Super-Polynomial Decay, High-`p` Odd-Shell Moment Collapse, Discrete Optional-Stopping Martingale Barrier, Exact Two-Sided `|C_L|` Order, Uniform Excursion Tightness, & Pruned Boundary-Slice `mod 3`/`mod 9` Rigidity (`142`-file / `75,749`-line cone, `#610`, `Side A` unconditional; explicitly non-closure of permanent boundary spikes `3^{m_0 - O(1)}`, `#595`'s linear `δ = 0.06` `L^2` ceiling `96.693%`, & Collatz):**
+    `unconditional_zero_dim_spectrum_and_ballot_excursion_core`.
+46. **Real-Mellin Exact Wrap Law, Positivity Dirac Kill, Translation-Variance Poisson-Floor Barrier, & Unconditional Joint `ℝ/ℤ × ℤ/3^k ℤ` Equidistribution (`131`-file / `68,360`-line cone, `#612`, `Side A`/`Side B` unconditional; explicitly non-closure of `#595`'s linear `δ = 0.06` `L^2` ceiling `96.693%`, `DE-0271`, Regime-B `h_min = 2` linear-arity chains, & Collatz):**
+    `unconditional_real_mellin_wrap_and_cross_adelic_equidist_core`.
+47. **Odd-Profinite Rational-Ray Clearance, Joint `ℝ/ℤ × ℤ/qℤ` Equidistribution, & Post-Horizon Future-Parity Equidistribution (`140`-file / `73,379`-line cone, `#613`, `Side A` unconditional; explicitly non-closure of `#595`'s linear `δ = 0.06` `L^2` ceiling `96.693%`, `DE-0272`, Regime-B `h_min = 2` linear-arity chains, & Collatz):**
+    `unconditional_odd_profinite_and_future_parity_equidist_core`.
+48. **Growing-Codimension & Growing-Modulus Equidistribution, Full `z3Output` Coprime-to-`3` Profinite Equidistribution, & Origin-Anchored Re/Im Reflection Barrier (`146`-file / `77,426`-line cone, `#614`, `Side A`/`Side B` unconditional; explicitly non-closure of `#595`'s linear `δ = 0.06` `L^2` ceiling `96.693%`, `DE-0273`, Regime-B `h_min = 2` linear-arity chains, & Collatz):**
+    `unconditional_z3_profinite_output_and_reflection_barrier_core`.
+49. **Prefix-Subtree Excision & Arbitrary-Signed-Real `50/50` Parseval Equipartition, One-Sided Tree Laplace & `t = B` Bilinear Split, All-Shell Malliavin Parity-Wave & Complete Dyadic-Shell Parseval Partition, & `00`-Free Supercritical Regime-B Subshift Decay (`139`-file / `73,490`-line cone, `#615`, `Side A`/`Side B` unconditional; explicitly non-closure of `#595`'s linear `δ = 0.06` `L^2` ceiling `96.693%`, `#612`'s Poisson variance floor, `DE-0274`, Regime-B `h_min = 2` on `000`-free/general `C_L^{aper}`, & Collatz):**
+    `unconditional_tree_excision_laplace_malliavin_and_subshift_core`.
 -/
 
 namespace UnconditionalFlagships
@@ -185,6 +224,7 @@ open CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 open CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
 open CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
 open CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore
+open CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore
 open CollatzSynthesis
 
 export CollatzAnalytic.ChristoffelClosedFormModD (christoffelC_closed_form_monomial_mod_cycleDen)
@@ -258,6 +298,48 @@ export CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
   (mellin_conductor_shell_and_top_shell_barrier_core)
 export CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore
   (positive_offset_cycle_ballot_exit_and_residue_dictionary_core)
+export CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore
+  (l4_twin_parallelogram_and_single_slice_mellin_clearance_core)
+export CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore
+  (aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core)
+export CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore
+  (multirun_adelic_subspace_ceiling_and_mitm_core)
+export CollatzAnalytic.SubspaceNonDegeneracyAndSuperlogZeroRunCore
+  (two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core)
+export CollatzAnalytic.ActualOrbitSchlickeweiAndKrasikovBarrierCore
+  (actual_orbit_schlickewei_superlog_zero_runs_and_krasikov_barrier_core)
+export CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore
+  (pascal_ray_greens_function_and_weighted_mellin_barrier_core)
+export CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore
+  (pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core)
+export CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore
+  (actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core)
+export CollatzAnalytic.SubexponentialAndLinearDeltaBallotTreeGapCore
+  (actual_ballot_tree_subexponential_uniform_vanishing_and_linear_delta_spectral_gap_core)
+export CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore
+  (actual_ballot_tree_half_bandwidth_uniform_vanishing_and_interval_peeling_core)
+export CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore
+  (unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core)
+export CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore
+  (unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core)
+export CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore
+  (unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core)
+export CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore
+  (unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core)
+export CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore
+  (unconditional_universal_gap_and_exponential_density_one_core)
+export CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore
+  (unconditional_zero_dim_spectrum_and_ballot_excursion_core)
+export CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore
+  (unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core)
+export CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore
+  (unconditional_real_mellin_wrap_and_cross_adelic_equidist_core)
+export CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore
+  (unconditional_odd_profinite_and_future_parity_equidist_core)
+export CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore
+  (unconditional_z3_profinite_output_and_reflection_barrier_core)
+export CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore
+  (unconditional_tree_excision_laplace_malliavin_and_subshift_core)
 export CollatzSynthesis (tao_remark_1_16_unconditional_natural_density_one)
 
 /-- For every nonperiodic shortcut orbit starting at `x₀ ≥ 1`, the reciprocal power series
@@ -337,6 +419,22 @@ end UnconditionalFlagships
 #print axioms UnconditionalFlagships.coset_cyclotomic_complex_diamond_and_abs_cos_barrier_core
 #print axioms UnconditionalFlagships.transfer_operator_coset_amgm_and_spike_barrier_core
 #print axioms UnconditionalFlagships.mellin_conductor_shell_and_top_shell_barrier_core
+#print axioms UnconditionalFlagships.aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core
 #print axioms UnconditionalFlagships.positive_offset_cycle_ballot_exit_and_residue_dictionary_core
+#print axioms UnconditionalFlagships.l4_twin_parallelogram_and_single_slice_mellin_clearance_core
+#print axioms UnconditionalFlagships.pascal_ray_greens_function_and_weighted_mellin_barrier_core
+#print axioms UnconditionalFlagships.pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core
+#print axioms UnconditionalFlagships.actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core
+#print axioms UnconditionalFlagships.unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core
+#print axioms UnconditionalFlagships.unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core
+#print axioms UnconditionalFlagships.unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core
+#print axioms UnconditionalFlagships.unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core
+#print axioms UnconditionalFlagships.unconditional_universal_gap_and_exponential_density_one_core
+#print axioms UnconditionalFlagships.unconditional_zero_dim_spectrum_and_ballot_excursion_core
+#print axioms UnconditionalFlagships.unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core
+#print axioms UnconditionalFlagships.unconditional_real_mellin_wrap_and_cross_adelic_equidist_core
+#print axioms UnconditionalFlagships.unconditional_odd_profinite_and_future_parity_equidist_core
+#print axioms UnconditionalFlagships.unconditional_z3_profinite_output_and_reflection_barrier_core
+#print axioms UnconditionalFlagships.unconditional_tree_excision_laplace_malliavin_and_subshift_core
 
--- APAF Bioinformatics | UnconditionalFlagships.lean | Approved | 2026-12-19
+-- APAF Bioinformatics | UnconditionalFlagships.lean | Approved | 2026-12-20

@@ -11,6 +11,7 @@ import math
 from typing import Callable, Dict, Optional, Sequence, Tuple
 
 from ..core import binary_entropy, signed_mod
+from .domain_base import BaseDomainAnalyzer
 from .models import ParityWord
 
 LOG2_3 = math.log2(3.0)
@@ -287,13 +288,17 @@ class FrequencyRegime:
         return (self.regime, self.xi, self.tilde_xi)
 
 @dataclass(frozen=True)
-class BohrSlabAnalyzer:
+class BohrSlabAnalyzer(BaseDomainAnalyzer):
     """Exact O(B * m1) Bohr DP and quiet-slab extractor for a 3-adic frequency."""
 
     bits: int
     m1: int
     k_ext: int
     thresh: float = 1.0 / 26.0
+
+    @property
+    def domain_name(self) -> str:
+        return "bohr_slab"
 
     def dp_bohr_xi(self, xi: int) -> Dict[str, float]:
         """Evaluate swap-cosine UB, min sum(theta^2), and min loud steps for `xi`."""

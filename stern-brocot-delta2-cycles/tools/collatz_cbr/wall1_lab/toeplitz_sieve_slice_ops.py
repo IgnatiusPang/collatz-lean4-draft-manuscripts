@@ -857,6 +857,7 @@ __all__ = [
     "large_sieve_prime_survivor_profile",
     "selberg_toeplitz_and_fejerq_profile",
     "two_horizon_vslice_bilinear_profile",
+    "vaaler_and_fejerq_majorant_scan",
 ]
 
 # APAF Bioinformatics | toeplitz_sieve_slice_ops.py | Approved | 2026-12-19

@@ -23007,6 +23007,2188 @@ CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_
 'CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore.l4_twin_parallelogram_and_single_slice_mellin_clearance_core : (∀
+    (a b : ℂ), ‖a + b‖ ^ 4 + ‖a - b‖ ^ 4 ≤ 2 * ‖a‖ ^ 4 + 2 * ‖b‖ ^ 4 + 12 * ‖a‖ ^ 2 * ‖b‖ ^ 2) ∧
+  (∀ (p : ℝ),
+      0 ≤ p →
+        p ≤ 1 →
+          ∀ (θ : ℝ) (B : ℕ),
+            1 ≤ B →
+              ∑ u ∈ Finset.range (2 ^ (B - 1)),
+                  ‖CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p B θ ↑(2 * u + 1)‖ ^ 4 ≤
+                (1 + (2 * p - 1) ^ 4) ^ (B - 1) *
+                  ‖CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p 1 θ 1‖ ^ 4) ∧
+    (∀ (p : ℝ),
+        0 ≤ p →
+          p ≤ 1 →
+            ∀ (B : ℕ),
+              1 ≤ B →
+                ∑ u ∈ Finset.range (2 ^ (B - 1)),
+                    ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ↑(2 * u + 1)‖ ^ 4 ≤
+                  (2 * p - 1) ^ 4 * (1 + (2 * p - 1) ^ 4) ^ (B - 1)) ∧
+      (∀ (p : ℝ),
+          0 ≤ p →
+            p ≤ 1 →
+              ∀ (B : ℕ),
+                4 ≤ B →
+                  CollatzAnalytic.LowConductorAnnihilationAndCosetWindowBase.s4DiffOdd p B ≤
+                    8 * p ^ 2 * (1 - p) ^ 2 * (2 * p - 1) ^ 4 * (1 + (2 * p - 1) ^ 4) ^ (B - 2)) ∧
+        (∀ (p : ℝ) (B m : ℕ),
+            m ≤ B →
+              ∀ (r : ZMod (2 ^ B)),
+                ↑(p ^ m * (1 - p) ^ (B - m)) *
+                    CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu B m r =
+                  1 / ↑(B + 1) *
+                    ∑ a ∈ Finset.range (B + 1),
+                      Complex.exp (-(2 * ↑Real.pi * Complex.I * ↑(m * a) / ↑(B + 1))) *
+                        CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p B
+                          (2 * Real.pi * ↑a / ↑(B + 1)) r) ∧
+          (∀ (p : ℝ),
+              0 ≤ p →
+                p ≤ 1 →
+                  ∀ (B m : ℕ),
+                    1 ≤ B →
+                      m ≤ B →
+                        (p ^ m * (1 - p) ^ (B - m)) ^ 4 *
+                            ∑ u ∈ Finset.range (2 ^ (B - 1)),
+                              ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu B m ↑(2 * u + 1)‖ ^
+                                4 ≤
+                          (1 + (2 * p - 1) ^ 4) ^ (B - 1)) ∧
+            (∀ (B m L u : ℕ),
+                1 ≤ L →
+                  L + 2 ≤ B →
+                    CollatzAnalytic.SingleSliceBinomialMellinBase.dirichletEnergyEH B m L u =
+                      ↑(2 ^ (B - L - 2)) *
+                        ∑ j ∈ Finset.range (min m (L + 2) + 1),
+                          ↑↑((B - L - 2).choose (m - j)) *
+                              CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.e2Pow L (u * (m - j)) *
+                            CollatzAnalytic.SingleSliceBinomialMellinBase.dirichletEnergyEH (L + 2) j L u) ∧
+              (∀ (B : ℕ),
+                  CollatzAnalytic.SingleSliceBinomialMellinBase.s4DiffOddH B 0 = 0 ∧
+                    CollatzAnalytic.SingleSliceBinomialMellinBase.s4DiffOddH B B = 0) ∧
+                (∀ (p : ℝ),
+                    0 ≤ p →
+                      p ≤ 1 →
+                        ∀ (B L_star k : ℕ),
+                          2 ≤ k →
+                            k ≤ L_star →
+                              L_star + 2 ≤ B →
+                                ∑ j ∈ Finset.range (2 ^ (k - 1)),
+                                    CollatzAnalytic.LowConductorAnnihilationAndCosetWindowBase.additiveCosetAvg p B
+                                      L_star (2 * j + 1) ≤
+                                  2 ^ (k - 1) * (2 * p - 1) ^ 2 * (p ^ 2 + (1 - p) ^ 2) ^ (B - 1) +
+                                    ∑ l ∈ Finset.Icc k L_star,
+                                      1 / 2 * (p ^ 2 + (1 - p) ^ 2) ^ (B - l - 2) * √(2 ^ (k - 1)) *
+                                        √(8 * p ^ 2 * (1 - p) ^ 2 * (2 * p - 1) ^ 4 * (1 + (2 * p - 1) ^ 4) ^ l)) ∧
+                  ∀ (B L_star k m : ℕ),
+                    2 ≤ k →
+                      k ≤ L_star →
+                        L_star + 2 ≤ B →
+                          m ≤ B →
+                            ∑ i ∈ Finset.range (2 ^ (k - 1)),
+                                CollatzAnalytic.SingleSliceBinomialMellinBase.sliceCosetAvg B L_star m (2 * i + 1) ≤
+                              2 ^ (k - 1) * ↑(B.choose m) +
+                                ∑ l ∈ Finset.Icc k L_star,
+                                  1 / 2 * √(2 ^ (k - 1)) *
+                                    ∑ j ∈ Finset.Icc 1 (min m (l + 1)),
+                                      ↑((B - l - 2).choose (m - j)) *
+                                        √(1 / 2 * (1 + (2 * (↑j / ↑(l + 2)) - 1) ^ 4) ^ (l + 1) /
+                                            ((↑j / ↑(l + 2)) ^ j * (1 - ↑j / ↑(l + 2)) ^ (l + 2 - j)) ^ 4)
+'CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore.l4_twin_parallelogram_and_single_slice_mellin_clearance_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore.aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core : (∃
+    C₉,
+    0 < C₉ ∧
+      ∀ (L₀ : ℕ),
+        (∀ (L : ℕ),
+            L₀ ≤ L →
+              ∀ (x₀ : ℕ),
+                3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                  (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) →
+                    (∀ (s t : ℕ),
+                        s < t →
+                          t ≤ L →
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut s x₀ ≠
+                              CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) →
+                      False) →
+          ∃ X₀,
+            (∀ (n : ℕ),
+                1 ≤ n →
+                  ¬Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t n) Filter.atTop
+                      Filter.atTop) ∧
+              (∀ (S x_min : ℕ),
+                  1 ≤ S →
+                    max 3 X₀ ≤ x_min →
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min →
+                        (∀ (t : ℕ), x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min) → False) ∧
+                ((∀ (x : ℕ), 2 ≤ x → x < X₀ → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t x < x) →
+                  ∀ (n : ℕ), 1 ≤ n → ∃ t, CollatzAnalytic.CycleWordFoundations.iterShortcut t n = 1)) ∧
+  (∀ {k : ℕ} {c : ℤ} {u r : ℕ → ℕ} {q : ℕ → ℤ},
+      (∀ j ≤ k, 1 ≤ q j) →
+        (∀ j < k, 1 ≤ r j) →
+          (∀ j < k, 2 ^ (r j + u (j + 1)) * q (j + 1) - 3 ^ u j * q j = c * (2 ^ r j - 1)) →
+            have R := ∑ j ∈ Finset.range k, (r j + u (j + 1));
+            have U := ∑ j ∈ Finset.range k, u j;
+            have Λ := ↑R * Real.log 2 - ↑U * Real.log 3 + Real.log (↑(q k) / ↑(q 0));
+            2 ^ R * ↑(q k) / (3 ^ U * ↑(q 0)) = ∏ j ∈ Finset.range k, (1 + ↑c * (2 ^ r j - 1) / (3 ^ u j * ↑(q j))) ∧
+              (1 ≤ k →
+                  0 < c →
+                    0 < Λ ∧
+                      Λ ≤ ∑ j ∈ Finset.range k, ↑c * (2 ^ r j - 1) / (3 ^ u j * ↑(q j)) ∧
+                        ((∀ j < k, 2 * c ≤ 2 ^ u (j + 1) * q (j + 1)) →
+                          Λ < ∑ j ∈ Finset.range k, 2 * ↑c / (2 ^ u (j + 1) * ↑(q (j + 1))))) ∧
+                (1 ≤ k → c < 0 → Λ < 0)) ∧
+    (∀ {c x₀ B L : ℕ},
+        1 ≤ c →
+          c % 2 = 1 →
+            1 ≤ x₀ →
+              x₀ + c ≤ B →
+                1 ≤ L →
+                  CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                      (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord ↑c ↑x₀) →
+                    ∑ t ∈ Finset.range L with
+                        CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord (↑c)
+                            (↑x₀) t =
+                          false,
+                        ↑c /
+                          (↑(CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                                (↑c) t ↑x₀) +
+                            2 * ↑c) <
+                      Real.log (↑B * (↑L + 3) / (3 * (↑x₀ + ↑c)))) ∧
+      ∀ {k H : ℕ} {c : ℤ} {u r : ℕ → ℕ} {q : ℕ → ℤ} {E : ℝ},
+        1 ≤ k →
+          0 < c →
+            (∀ j ≤ k, 1 ≤ q j) →
+              (∀ j < k, 1 ≤ r j) →
+                (∀ j < k, 2 ^ (r j + u (j + 1)) * q (j + 1) - 3 ^ u j * q j = c * (2 ^ r j - 1)) →
+                  (∀ j < k, 2 ^ H ≤ 2 ^ u (j + 1) * ↑(q (j + 1))) →
+                    2 * ↑c ≤ 2 ^ H →
+                      Real.exp (-E) ≤
+                          |↑(∑ j ∈ Finset.range k, (r j + u (j + 1))) * Real.log 2 -
+                                ↑(∑ j ∈ Finset.range k, u j) * Real.log 3 +
+                              Real.log (↑(q k) / ↑(q 0))| →
+                        ↑H * Real.log 2 < E + Real.log (2 * ↑c * ↑k)
+'CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore.aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore.multirun_adelic_subspace_ceiling_and_mitm_core : (∀
+    {u r u₁ : ℕ} {q₁ : ℤ},
+    Odd u → 1 ≤ r → 1 ≤ u₁ → 2 ^ r ∣ 3 ^ u - 1 → 2 ^ (r + u₁) * q₁ - 3 ^ u = 2 ^ r - 1 → r = 1 ∧ u₁ = 1) ∧
+  (∀ {d : ℕ} {c : ℤ} {u r : ℕ → ℕ} {q : ℕ → ℤ},
+      (∀ i < d, 2 ^ (r i + u (i + 1)) * q (i + 1) - 3 ^ u i * q i = c * (2 ^ r i - 1)) →
+        have U := fun m => ∑ i ∈ Finset.range m, u i;
+        have T := fun m => ∑ i ∈ Finset.range m, (r i + u (i + 1));
+        2 ^ T d * q d - 3 ^ U d * q 0 = c * ∑ i ∈ Finset.range d, 3 ^ (U d - U (i + 1)) * 2 ^ T i * (2 ^ r i - 1) ∧
+          (2 ^ T d)⁻¹ * (|3 ^ U d * ↑(q 0)| * 3 ^ (-↑(U d))) *
+              ∏ i ∈ Finset.range d,
+                |↑c * 3 ^ (U d - U (i + 1)) * 2 ^ (T i + r i)| * 2 ^ (-↑(T i + r i)) * 3 ^ (-↑(U d - U (i + 1))) *
+                  (|-↑c * 3 ^ (U d - U (i + 1)) * 2 ^ T i| * 2 ^ (-↑(T i)) * 3 ^ (-↑(U d - U (i + 1)))) =
+            |↑c| ^ (2 * d) * |↑(q 0)| / 2 ^ T d) ∧
+    (∀ {A u r δ : ℕ → ℝ} {ε C₀ : ℝ},
+        0 ≤ ε →
+          ε ≤ 1 / 100 →
+            0 ≤ C₀ →
+              (∀ (j : ℕ), 0 ≤ A j) →
+                (∀ (j : ℕ), 0 ≤ r j) →
+                  (∀ (j : ℕ), δ j ≤ 1) →
+                    (∀ (j : ℕ), A (j + 1) = A j + (Real.log 3 / Real.log 2 - 1) * u j - r j + δ j) →
+                      (∀ (j : ℕ), r j + u (j + 1) ≤ A j - u j + ε * A (j + 1) + C₀) →
+                        ∃ γ K₀,
+                          1 < γ ∧
+                            γ < 134 / 100 ∧
+                              γ < Real.log 3 / Real.log 2 ∧ 0 ≤ K₀ ∧ ∀ (n : ℕ), A n + K₀ ≤ (A 0 + A 1 + K₀) * γ ^ n) ∧
+      (∀ (A S : ℕ → ℝ),
+          0 ≤ A 0 →
+            0 ≤ S 0 →
+              (∀ (d : ℕ),
+                  1 ≤ d →
+                    ∃ C_d,
+                      0 ≤ C_d ∧
+                        (∀ (m : ℕ), A ((m + 1) * d) ≤ 2 * A (m * d) + C_d) ∧
+                          ∀ (m : ℕ), S ((m + 1) * d) ≤ S (m * d) + 2 * A (m * d) + C_d) →
+                ∀ (K : ℝ),
+                  ∃ L₀,
+                    1 ≤ L₀ ∧
+                      ∀ (L : ℝ) (M d : ℕ),
+                        L₀ ≤ L → d = ⌈max 0 K⌉₊ + 1 → L ≤ S (M * d) → K * (Real.log L / Real.log 2) ≤ ↑(M * d)) ∧
+        (∀ {c x₀ B L t : ℕ},
+            1 ≤ c →
+              c % 2 = 1 →
+                1 ≤ x₀ →
+                  1 ≤ t →
+                    t < L →
+                      have w :=
+                        CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord ↑c ↑x₀;
+                      have x_t :=
+                        CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.iterOffsetShortcut
+                          (↑c) t ↑x₀;
+                      have m₁ := CollatzAnalytic.TwoSwapCutRotation.onesTotal t w;
+                      have m₂ :=
+                        CollatzAnalytic.TwoSwapCutRotation.onesTotal (L - t)
+                          (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord (↑c)
+                            x_t);
+                      2 ^ t * x_t ≡ ↑c * ↑(CollatzAnalytic.TwoSwapCutRotation.wordC t w) [ZMOD 3 ^ m₁] ∧
+                        3 ^ m₂ * x_t +
+                              ↑c *
+                                ↑(CollatzAnalytic.TwoSwapCutRotation.wordC (L - t)
+                                    (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                      (↑c) x_t)) ≡
+                            0 [ZMOD 2 ^ (L - t)] ∧
+                          (∀ (r₃ r₂ : ℤ),
+                              0 ≤ r₃ →
+                                r₃ < 3 ^ m₁ →
+                                  2 ^ t * r₃ ≡ ↑c * ↑(CollatzAnalytic.TwoSwapCutRotation.wordC t w) [ZMOD 3 ^ m₁] →
+                                    0 ≤ r₂ →
+                                      r₂ < 2 ^ (L - t) →
+                                        3 ^ m₂ * r₂ +
+                                              ↑c *
+                                                ↑(CollatzAnalytic.TwoSwapCutRotation.wordC (L - t)
+                                                    (CollatzAnalytic.SupercriticalSubhorizonGhostEvacuationAndOffsetDominanceCore.offsetWord
+                                                      (↑c) x_t)) ≡
+                                            0 [ZMOD 2 ^ (L - t)] →
+                                          x_t < 3 ^ m₁ → x_t < 2 ^ (L - t) → r₃ = x_t ∧ r₂ = x_t ∧ r₃ = r₂) ∧
+                            (x₀ + c ≤ B →
+                              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L w →
+                                (↑B * (↑t + 3) ≤ 3 * 2 ^ t → x_t < 3 ^ m₁) ∧
+                                  (↑B * (↑t + 3) * 3 ^ m₁ ≤ 3 * 2 ^ L → x_t < 2 ^ (L - t)))) ∧
+          ∀ {x₀ L : ℕ},
+            (∀ (s t : ℕ),
+                s < t →
+                  t ≤ L →
+                    CollatzAnalytic.CycleWordFoundations.iterShortcut s x₀ ≠
+                      CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) →
+              have oddSet := {t ∈ Finset.range L | CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 = 1};
+              have evenSet := {t ∈ Finset.range L | CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 = 0};
+              Disjoint (Finset.image (fun t => 3 * CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ + 1) oddSet)
+                  (Finset.image (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) evenSet) ∧
+                Finset.image (fun t => 3 * CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ + 1) oddSet ∪
+                      Finset.image (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) evenSet =
+                    Finset.image (fun t => 2 * CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀)
+                      (Finset.Icc 1 L) ∧
+                  ∑ t ∈ oddSet, ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) -
+                        ∑ t ∈ evenSet, ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) =
+                      2 * ↑(CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀) - 2 * ↑x₀ -
+                        ↑(CollatzAnalytic.TwoSwapCutRotation.onesTotal L fun k =>
+                            CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) ∧
+                    ∀ (M : ℕ),
+                      ↑{t ∈ Finset.range L |
+                                CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 = 1 ∧
+                                  CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ ≤ M ∧
+                                    M < (3 * CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ + 1) / 2}.card -
+                          ↑{t ∈ Finset.range L |
+                                CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ % 2 = 0 ∧
+                                  M < CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ ∧
+                                    CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀ / 2 ≤ M}.card =
+                        (if M < CollatzAnalytic.CycleWordFoundations.iterShortcut L x₀ then 1 else 0) -
+                          if M < x₀ then 1 else 0
+'CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore.multirun_adelic_subspace_ceiling_and_mitm_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SubspaceNonDegeneracyAndSuperlogZeroRunCore.two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core : (∀
+    (cs : List ℤ) (K : ℕ),
+    cs ≠ [] →
+      (∀ c ∈ cs, c ≠ 0) →
+        ∃ M,
+          ∀ (T : ℕ) (rhs : ℤ) (ts : List CollatzAnalytic.TwoAdicValuationPeelingBase.OrderedUnitTerm),
+            List.map (fun x => x.coeff) ts = cs →
+              CollatzAnalytic.TwoAdicValuationPeelingBase.IsOrderedSlack K T ts →
+                rhs ≠ 0 →
+                  CollatzAnalytic.TwoAdicValuationPeelingBase.unitSum ts = 2 ^ T * rhs →
+                    ∃ (hl : ts.length - 1 < ts.length), 2 ^ (T - ts[ts.length - 1].E) * |rhs| ≤ ↑M) ∧
+  (∀ (cs : List ℤ) (K : ℕ),
+      cs ≠ [] →
+        (∀ c ∈ cs, c ≠ 0) →
+          ∃ M,
+            ∀ (T : ℕ) (ts : List CollatzAnalytic.TwoAdicValuationPeelingBase.OrderedUnitTerm),
+              List.map (fun x => x.coeff) ts = cs →
+                CollatzAnalytic.TwoAdicValuationPeelingBase.IsOrderedSlack K T ts →
+                  CollatzAnalytic.TwoAdicValuationPeelingBase.unitSum ts = 0 →
+                    ∃ m,
+                      2 ≤ m ∧
+                        m ≤ ts.length ∧
+                          CollatzAnalytic.TwoAdicValuationPeelingBase.unitSum (List.take m ts) = 0 ∧
+                            ∃ (h0 : 0 < ts.length) (hm : m - 1 < ts.length),
+                              ts[m - 1].E - ts[0].E ≤ M ∧ ts[0].e - ts[m - 1].e ≤ M) ∧
+    (CollatzAnalytic.SchlickeweiOrderedSlackBase.SchlickeweiSAdicSubspaceProp →
+        ∀ (cs : List ℤ) (K : ℕ) (B_ht ε : ℝ),
+          cs ≠ [] →
+            (∀ c ∈ cs, c ≠ 0) →
+              1 ≤ B_ht →
+                0 < ε →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ (T : ℕ) (X₀ q_d q₀ : ℤ) (ts : List CollatzAnalytic.TwoAdicValuationPeelingBase.OrderedUnitTerm),
+                        1 ≤ T →
+                          X₀ % 2 = 1 →
+                            1 ≤ |q₀| →
+                              1 ≤ |q_d| →
+                                (∃ e₀, X₀ = 3 ^ e₀ * q₀) →
+                                  List.map (fun x => x.coeff) ts = cs →
+                                    CollatzAnalytic.TwoAdicValuationPeelingBase.IsOrderedSlack K T ts →
+                                      (∀ (h : 0 < ts.length), ts[0].E = 0) →
+                                        X₀ + CollatzAnalytic.TwoAdicValuationPeelingBase.unitSum ts = 2 ^ T * q_d →
+                                          (∀ t ∈ ts, |↑t.eval| ≤ B_ht * 2 ^ T * |↑q_d|) →
+                                            (∃ (hl : ts.length - 1 < ts.length),
+                                                2 ^ (T - ts[ts.length - 1].E) * |↑q_d| ≤ C) ∨
+                                              2 ^ T ≤ C * |↑q₀| * (2 ^ T * |↑q_d|) ^ ε) ∧
+      ∀ (A S u r δ : ℕ → ℝ),
+        0 ≤ A 0 →
+          0 ≤ S 0 →
+            (∀ (j : ℕ), 0 ≤ A j) →
+              (∀ (j : ℕ), 0 ≤ u j) →
+                (∀ (j : ℕ), u j ≤ A j) →
+                  (∀ (j : ℕ), 0 ≤ r j) →
+                    (∀ (j : ℕ), δ j ≤ 1) →
+                      (∀ (j : ℕ), A (j + 1) = A j + (Real.log 3 / Real.log 2 - 1) * u j - r j + δ j) →
+                        (∀ (j : ℕ), S (j + 1) = S j + r j + u (j + 1)) →
+                          (∀ (d : ℕ),
+                              1 ≤ d →
+                                ∃ C_d,
+                                  0 ≤ C_d ∧
+                                    ∀ (m : ℕ),
+                                      19 / 20 *
+                                          (u (m * d) + ∑ i ∈ Finset.range d, (r (m * d + i) + u (m * d + i + 1))) ≤
+                                        A (m * d) + 1 / 20 * A ((m + 1) * d) + C_d) →
+                            (∀ (γ : ℝ), 1 < γ → ∃ C_γ, 0 ≤ C_γ ∧ ∀ (n : ℕ), A n ≤ C_γ * γ ^ n) ∧
+                              ∀ (K : ℝ),
+                                ∃ L₀,
+                                  1 ≤ L₀ ∧
+                                    ∀ (L : ℝ) (M d : ℕ),
+                                      L₀ ≤ L →
+                                        d = ⌈max 0 K⌉₊ + 1 → L ≤ S (M * d) → K * (Real.log L / Real.log 2) ≤ ↑(M * d)
+'CollatzAnalytic.SubspaceNonDegeneracyAndSuperlogZeroRunCore.two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ActualOrbitSchlickeweiAndKrasikovBarrierCore.actual_orbit_schlickewei_superlog_zero_runs_and_krasikov_barrier_core : (∀
+    {x : ℕ},
+    1 ≤ x →
+      x % 2 = 1 →
+        have u := CollatzAnalytic.IterShortcutRunPairExtractionBase.runPairU x;
+        have q := CollatzAnalytic.IterShortcutRunPairExtractionBase.runPairQ x;
+        have r := CollatzAnalytic.IterShortcutRunPairExtractionBase.runPairR x;
+        have x' := CollatzAnalytic.IterShortcutRunPairExtractionBase.runPairNext x;
+        1 ≤ u ∧
+          1 ≤ q ∧
+            q % 2 = 1 ∧
+              x + 1 = 2 ^ u * q ∧
+                1 ≤ r ∧
+                  1 ≤ x' ∧
+                    x' % 2 = 1 ∧
+                      3 ^ u * q - 1 = 2 ^ r * x' ∧
+                        CollatzAnalytic.CycleWordFoundations.iterShortcut (u + r) x = x' ∧
+                          2 ^ (r + CollatzAnalytic.IterShortcutRunPairExtractionBase.runPairU x') *
+                                ↑(CollatzAnalytic.IterShortcutRunPairExtractionBase.runPairQ x') -
+                              3 ^ u * ↑q =
+                            2 ^ r - 1) ∧
+  (∀ (c : ℤ) (u r : ℕ → ℕ) (d : ℕ),
+      c ≠ 0 →
+        1 ≤ d →
+          (∀ i < d, 1 ≤ r i) →
+            (∀ i ≤ d, 1 ≤ u i) →
+              have U := fun m => ∑ i ∈ Finset.range m, u i;
+              have T := fun m => ∑ i ∈ Finset.range m, (r i + u (i + 1));
+              (CollatzAnalytic.UnitCompressedSUnitAndKrasikovBarrierBase.compressRunPairTerms c u r d).length =
+                  d + {i ∈ Finset.range d | 3 ≤ r i}.card ∧
+                CollatzAnalytic.TwoAdicValuationPeelingBase.unitSum
+                      (CollatzAnalytic.UnitCompressedSUnitAndKrasikovBarrierBase.compressRunPairTerms c u r d) =
+                    c * ∑ i ∈ Finset.range d, 3 ^ (U d - U (i + 1)) * 2 ^ T i * (2 ^ r i - 1) ∧
+                  CollatzAnalytic.TwoAdicValuationPeelingBase.IsOrderedSlack 0 (T d)
+                    (CollatzAnalytic.UnitCompressedSUnitAndKrasikovBarrierBase.compressRunPairTerms c u r d)) ∧
+    (∀ (S : ℕ) (w : ℕ → Bool),
+        1 ≤ S →
+          2 ^ S < 3 ^ CollatzAnalytic.TwoSwapCutRotation.onesTotal S w →
+            ∀ (J K : ℕ) (α : ℝ),
+              0 < α →
+                have m := CollatzAnalytic.TwoSwapCutRotation.onesTotal S w;
+                have D := 3 ^ m - 2 ^ S;
+                D.Coprime (2 ^ J) ∧
+                  D.Coprime (3 ^ K) ∧
+                    (∃ x₂, ↑D * x₂ + ↑(CollatzAnalytic.TwoSwapCutRotation.wordC S w) = 0) ∧
+                      (∃ x₃, ↑D * x₃ + ↑(CollatzAnalytic.TwoSwapCutRotation.wordC S w) = 0) ∧
+                        1 < (3 ^ m / 2 ^ S) ^ (α / ↑S)) ∧
+      (∀ (α lam : ℝ),
+          0 < α → 0 < lam → ∃ S₀, 2 ≤ S₀ ∧ ∀ (S : ℕ), S₀ ≤ S → 1 < 2 ^ (-α) * ((3 / 2) ^ α) ^ (S - 1) * lam) ∧
+        (CollatzAnalytic.SchlickeweiOrderedSlackBase.SchlickeweiSAdicSubspaceProp →
+          (∀ {x₀ : ℕ},
+              1 ≤ x₀ →
+                x₀ % 2 = 1 →
+                  Filter.Tendsto (fun t => CollatzAnalytic.CycleWordFoundations.iterShortcut t x₀) Filter.atTop
+                      Filter.atTop →
+                    (∀ (γ : ℝ),
+                        1 < γ →
+                          ∃ C_γ,
+                            0 ≤ C_γ ∧
+                              ∀ (n : ℕ),
+                                CollatzAnalytic.IterShortcutRunPairExtractionBase.orbitLogAlt x₀ n ≤ C_γ * γ ^ n) ∧
+                      ∀ (K : ℝ),
+                        ∃ L₀,
+                          1 ≤ L₀ ∧
+                            ∀ (L : ℝ) (M d : ℕ),
+                              L₀ ≤ L →
+                                d = ⌈max 0 K⌉₊ + 1 →
+                                  L ≤
+                                      ↑(CollatzAnalytic.IterShortcutRunPairExtractionBase.valleyTime x₀ (M * d)) +
+                                        ↑(CollatzAnalytic.IterShortcutRunPairExtractionBase.orbitRunU x₀ (M * d)) →
+                                    K * (Real.log L / Real.log 2) ≤ ↑(M * d)) ∧
+            ∀ {C₉ : ℝ},
+              0 < C₉ →
+                ∀ (K : ℝ),
+                  ∃ L₀,
+                    1 ≤ L₀ ∧
+                      ∀ (x₀ L M d : ℕ),
+                        L₀ ≤ L →
+                          C₉ * ↑L ^ 10 < 3 * ↑x₀ →
+                            3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                              d = ⌈max 0 (4 * K)⌉₊ + 1 →
+                                (CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L fun k =>
+                                    CollatzAnalytic.CycleWordFoundations.iterShortcut k x₀ % 2 == 1) →
+                                  CollatzAnalytic.IterShortcutRunPairExtractionBase.valleyTime x₀ (M * d) ≤ L →
+                                    ↑L ≤
+                                        ↑(CollatzAnalytic.IterShortcutRunPairExtractionBase.valleyTime x₀ (M * d)) +
+                                          ↑(CollatzAnalytic.IterShortcutRunPairExtractionBase.orbitRunU x₀ (M * d)) →
+                                      K * (Real.log ↑L / Real.log 2) ≤ ↑(M * d))
+'CollatzAnalytic.ActualOrbitSchlickeweiAndKrasikovBarrierCore.actual_orbit_schlickewei_superlog_zero_runs_and_krasikov_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore.pascal_ray_greens_function_and_weighted_mellin_barrier_core : (∀
+    (p : ℝ) (a B v : ℕ),
+    1 ≤ v →
+      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ↑(a * 3 ^ v) =
+        ∑ t ∈ Finset.Icc v B,
+            CollatzAnalytic.PascalRayGreensFunctionBase.rayKernel p a B v t *
+              CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p (B - t) ↑a +
+          CollatzAnalytic.PascalRayGreensFunctionBase.rayTail p a B v) ∧
+  (∀ (a B m v : ℕ),
+      1 ≤ v →
+        v ≤ m →
+          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu B m ↑(a * 3 ^ v) =
+            ∑ t ∈ Finset.Icc v B,
+              CollatzAnalytic.PascalRayGreensFunctionBase.sliceRayKernel a B v t *
+                CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.hammingSliceMu (B - t) (m - v) ↑a) ∧
+    (∀ (p : ℝ),
+        0 ≤ p →
+          p ≤ 1 →
+            ∀ (a B v t : ℕ),
+              1 ≤ v →
+                v ≤ t →
+                  t ≤ B →
+                    ‖CollatzAnalytic.PascalRayGreensFunctionBase.rayKernel p a B v t‖ ≤
+                        CollatzAnalytic.PascalRayGreensFunctionBase.negBinWt p v t ∧
+                      ‖CollatzAnalytic.PascalRayGreensFunctionBase.rayKernel p a B v t -
+                            ↑(CollatzAnalytic.PascalRayGreensFunctionBase.negBinWt p v t)‖ ≤
+                        CollatzAnalytic.PascalRayGreensFunctionBase.negBinWt p v t *
+                          (Real.pi * ↑a * ↑(3 ^ v - 1) / 2 ^ (B - t + 1))) ∧
+      (∀ (p : ℝ) (B v : ℕ),
+          1 ≤ v →
+            ∑ t ∈ Finset.Icc v B, CollatzAnalytic.PascalRayGreensFunctionBase.negBinWt p v t +
+                CollatzAnalytic.PascalRayGreensFunctionBase.binomTailWt p B v =
+              1) ∧
+        (∀ (p : ℝ),
+            1 / 2 < p →
+              p ≤ 1 →
+                ∀ (B v : ℕ),
+                  1 ≤ v →
+                    have ρ := p ^ 2 + (1 - p) ^ 2;
+                    ∑ t ∈ Finset.Icc v B, CollatzAnalytic.PascalRayGreensFunctionBase.negBinWt p v t * ρ⁻¹ ^ t ≤
+                      (2 * p - 1)⁻¹ ^ v) ∧
+          (∀ (p : ℝ) (B : ℕ) (r : ZMod (2 ^ (B + 1))),
+              ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p (B + 1) r‖ ^ 2 -
+                  ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p (B + 1) (r + ↑(2 ^ B))‖ ^ 2 =
+                4 * p * (1 - p) *
+                  (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (3⁻¹ * r) *
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B
+                          ((ZMod.castHom ⋯ (ZMod (2 ^ B))) r) *
+                      (starRingEnd ℂ)
+                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B
+                          ((ZMod.castHom ⋯ (ZMod (2 ^ B))) (3⁻¹ * r)))).re) ∧
+            (∀ (B m : ℕ),
+                CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (3⁻¹ * ↑(3 * m)) =
+                    CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.e2Pow (B + 1) m ∧
+                  CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (3⁻¹ * ↑(3 * m + 1)) =
+                      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) 3⁻¹ *
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.e2Pow (B + 1) m ∧
+                    CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (3⁻¹ * ↑(3 * m + 2)) =
+                      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB (B + 1) (2 * 3⁻¹) *
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.e2Pow (B + 1) m) ∧
+              (∀ (p : ℝ) (l k D : ℕ),
+                  1 ≤ l →
+                    2 ≤ k →
+                      3 ^ D * 2 ^ k < 2 ^ (l + 1) →
+                        have ρ := p ^ 2 + (1 - p) ^ 2;
+                        1 / 2 ^ l *
+                            ∑ u ∈ Finset.range (2 ^ l),
+                              ‖CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.mellinLambda p l u /
+                                      ↑(2 * ρ)‖ ^
+                                  (2 * D) *
+                                ‖CollatzAnalytic.DiscreteLogAndShortCharSumBase.shortCharSum k l u‖ ^ 2 =
+                          2 ^ (k - 1) * CollatzAnalytic.ZeroWrapWeightedMellinParsevalBase.binomDiffCoeff p D 0 +
+                            2 *
+                              ∑ h ∈ Finset.Icc 1 D,
+                                CollatzAnalytic.ZeroWrapWeightedMellinParsevalBase.binomDiffCoeff p D h *
+                                  ↑{j ∈ Finset.range (2 ^ (k - 1)) | 3 ^ h * (2 * j + 1) < 2 ^ k}.card) ∧
+                (∀ (p : ℝ) (D : ℕ),
+                    1 / ↑(D + 1) ≤ CollatzAnalytic.ZeroWrapWeightedMellinParsevalBase.binomDiffCoeff p D 0) ∧
+                  ∀ (p : ℝ) (l k D : ℕ),
+                    1 ≤ l →
+                      2 ≤ k →
+                        3 ^ D * 2 ^ k < 2 ^ (l + 1) →
+                          have ρ := p ^ 2 + (1 - p) ^ 2;
+                          2 ^ (k - 1) / ↑(D + 1) ≤
+                            1 / 2 ^ l *
+                              ∑ u ∈ Finset.range (2 ^ l),
+                                ‖CollatzAnalytic.MultiplicativeCosetAndMellinEigenvalueBase.mellinLambda p l u /
+                                        ↑(2 * ρ)‖ ^
+                                    (2 * D) *
+                                  ‖CollatzAnalytic.DiscreteLogAndShortCharSumBase.shortCharSum k l u‖ ^ 2
+'CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore.pascal_ray_greens_function_and_weighted_mellin_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore.pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core : (∀
+    (p : ℝ),
+    0 ≤ p →
+      p ≤ 1 →
+        ∀ (n j r : ℕ) (θ : ℝ),
+          0 ≤ CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.pascalU2 p n j r ∧
+            CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.pascalU2 p n j r ≤ 1 ∧
+              ‖CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p n θ (3⁻¹ ^ j * ↑r)‖ ≤
+                CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.pascalU2 p n j r) ∧
+  (∀ (p : ℝ),
+      0 ≤ p →
+        p ≤ 1 →
+          ∀ (B v : ℕ) (θ : ℝ) (r : ℕ),
+            ‖CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p (B + v) θ ↑(2 ^ v * r)‖ ≤
+              ‖CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p B θ ↑r‖) ∧
+    (∀ (n j m r : ℕ),
+        6 ≤ n →
+          m ≤ 2 →
+            CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.isQuiet4 (n + 2) j r = true →
+              CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.isQuiet4 n (j + m) r = true →
+                CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes (n + 2) j r =
+                  3 ^ m * CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes n (j + m) r) ∧
+      (∀ (n j r : ℕ),
+          6 ≤ n →
+            CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.isQuiet4 (n + 2) j r = true →
+              ¬3 ∣ CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes (n + 2) j r →
+                CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.isQuiet4 n (j + 1) r = false ∧
+                  CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.isQuiet4 n (j + 2) r = false) ∧
+        (CollatzAnalytic.SchlickeweiOrderedSlackBase.SchlickeweiSAdicSubspaceProp →
+          (∀ (p : ℝ),
+              0 < p →
+                p < 1 →
+                  ∀ (r : ℤ),
+                    r ≠ 0 →
+                      ∀ (η : ℝ),
+                        0 < η →
+                          ∃ B₀,
+                            ∀ (B : ℕ),
+                              B₀ ≤ B →
+                                ∀ (θ : ℝ),
+                                  ‖CollatzAnalytic.TwistedL4ParallelogramAndSliceMomentBase.muTwisted p B θ ↑r‖ < η) ∧
+            (∀ (p : ℝ),
+                0 < p →
+                  p < 1 →
+                    ∀ (c : ℤ),
+                      c ≠ 0 →
+                        ∀ (S : Finset ℤ) (a : ℤ → ℂ),
+                          Filter.Tendsto
+                            (fun B =>
+                              ∑ w,
+                                ↑(p ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes B w *
+                                      (1 - p) ^
+                                        (B - CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes B w)) *
+                                  ∑ r ∈ S,
+                                    a r *
+                                      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB B
+                                        (↑(r * c) *
+                                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage B w))
+                            Filter.atTop (nhds (if 0 ∈ S then a 0 else 0))) ∧
+              ∀ (p : ℝ),
+                0 < p →
+                  p < 1 →
+                    ∀ (K : ℕ),
+                      1 ≤ K →
+                        Filter.Tendsto
+                          (fun B =>
+                            ∑ j ∈ Finset.range (2 ^ (K - 1)),
+                              ‖CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.muTwoAdic p B ↑(2 * j + 1)‖ ^ 2)
+                          Filter.atTop (nhds 0))
+'CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore.pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore.actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core : (∀
+    (t m n : ℕ),
+    2 ^ t ≤ 3 ^ m →
+      CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount t (m + 1) n ≤
+        8 * CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount t m n) ∧
+  (∀ (t m n : ℕ),
+      2 ^ (t + 1) < 3 ^ m →
+        CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount t m (n + 2) ≤
+          11 * CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount (t + 2) (m + 1) n) ∧
+    (∀ (n : ℕ),
+        1 ≤ n →
+          (∀ (m : ℕ), 2 ^ n < 3 ^ m → 2 ^ (n + 1) < 3 ^ m) →
+            ∀ (r : ZMod (2 ^ (n + 1))),
+              IsUnit r →
+                CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFourierSum 0 0 (n + 1) r = 0 ∧
+                  CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 (n + 1) r = 0) ∧
+      (∀ (n_chi dn dj j r : ℕ),
+          9 ≤ n_chi →
+            dn ≤ 4 →
+              dj ≤ 4 →
+                CollatzAnalytic.AdaptiveBallotSupermartingaleBase.isQuiet7 (n_chi + dn) j r = true →
+                  CollatzAnalytic.AdaptiveBallotSupermartingaleBase.isQuiet7 n_chi (j + dj) r = true →
+                    CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes (n_chi + dn) j r =
+                      3 ^ dj *
+                        CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes n_chi (j + dj) r) ∧
+        (∀ (L L_eff v r : ℕ),
+            L = L_eff + v →
+              ∀ (t m : ℕ),
+                2 ^ t ≤ 3 ^ m →
+                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu t m (L - t)
+                        (↑(2 ^ v) * (3⁻¹ ^ m * ↑r))‖ ≤
+                    CollatzAnalytic.AdaptiveBallotSupermartingaleBase.ballotAdaptU2 L L_eff t m r) ∧
+          (CollatzAnalytic.SchlickeweiOrderedSlackBase.SchlickeweiSAdicSubspaceProp →
+            (∀ (r : ℤ),
+                r ≠ 0 →
+                  Filter.Tendsto
+                    (fun L => CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r)
+                    Filter.atTop (nhds 0)) ∧
+              (∀ (c : ℤ),
+                  c ≠ 0 →
+                    ∀ (S : Finset ℤ) (a : ℤ → ℂ),
+                      Filter.Tendsto
+                        (fun L =>
+                          (∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                              ∑ r ∈ S,
+                                a r *
+                                  CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                                    (↑(r * c) * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w)) /
+                            ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                        Filter.atTop (nhds (if 0 ∈ S then a 0 else 0))) ∧
+                ∀ (K : ℕ),
+                  1 ≤ K →
+                    Filter.Tendsto
+                      (fun L =>
+                        ∑ j ∈ Finset.range (2 ^ (K - 1)),
+                          ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                ↑(2 * j + 1)‖ ^
+                            2)
+                      Filter.atTop (nhds 0))
+'CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore.actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SubexponentialAndLinearDeltaBallotTreeGapCore.actual_ballot_tree_subexponential_uniform_vanishing_and_linear_delta_spectral_gap_core : (∀
+    (L L_eff t_stop v r : ℕ),
+    L = L_eff + v →
+      ∀ (t m : ℕ),
+        2 ^ t ≤ 3 ^ m →
+          ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu t m (L - t)
+                (↑(2 ^ v) * (3⁻¹ ^ m * ↑r))‖ ≤
+            CollatzAnalytic.TruncatedBallotSupermartingaleBase.ballotAdaptU2Stop L L_eff t_stop t m r) ∧
+  (∀ (L L_eff t_stop r d_max : ℕ),
+      t_stop ≤ L_eff →
+        L_eff ≤ L →
+          ∀ (t m : ℕ),
+            2 ^ t ≤ 3 ^ m →
+              m ≤ t →
+                (∀ (t' m' : ℕ),
+                    t ≤ t' →
+                      2 ^ t' ≤ 3 ^ m' →
+                        m' ≤ t' →
+                          CollatzAnalytic.VariableRSchlickeweiAndTruncatedBallotU2Base.qAh7Stop L_eff t_stop r t' m' ≤
+                            d_max) →
+                  CollatzAnalytic.TruncatedBallotSupermartingaleBase.ballotAdaptU2Stop L L_eff t_stop t m r ≤
+                    (CollatzAnalytic.AdaptiveBallotSupermartingaleBase.lamBal ^ (1 / ↑(d_max + 1))) ^
+                      (↑(t_stop - t) / 4 - 4 -
+                        ↑(CollatzAnalytic.VariableRSchlickeweiAndTruncatedBallotU2Base.qAh7Stop L_eff t_stop r t m))) ∧
+    (CollatzAnalytic.VariableRSchlickeweiAndTruncatedBallotU2Base.VariableRSchlickeweiProp →
+      (∀ (K : ℕ → ℕ),
+          Filter.Tendsto (fun L => ↑(K L) / ↑L) Filter.atTop (nhds 0) →
+            ∀ (η : ℝ),
+              0 < η →
+                ∃ L₀,
+                  ∀ (L : ℕ),
+                    L₀ ≤ L →
+                      ∀ (r : ℤ),
+                        1 ≤ r.natAbs →
+                          r.natAbs < 2 ^ K L →
+                            ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ < η) ∧
+        (∀ (D : ℕ) (C : ℝ),
+            0 < C →
+              ∀ (η : ℝ),
+                0 < η →
+                  ∃ L₀,
+                    ∀ (L : ℕ),
+                      L₀ ≤ L →
+                        ∀ (r : ℤ),
+                          1 ≤ r.natAbs →
+                            ↑r.natAbs ≤ C * ↑(L + 1) ^ D →
+                              ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ < η) ∧
+          (∀ (δ : ℝ),
+              0 < δ →
+                δ < 1 / 5 →
+                  ∃ c L₀,
+                    0 < c ∧
+                      c < 1 ∧
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (r : ℤ),
+                              Odd r.natAbs →
+                                r.natAbs < 2 ^ ⌊δ * ↑L⌋₊ →
+                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ ≤
+                                    c) ∧
+            ∀ (δ : ℝ),
+              0 < δ →
+                δ < 1 / 6 →
+                  ∃ c L₀,
+                    0 < c ∧
+                      c < 1 ∧
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (r : ℤ),
+                              1 ≤ r.natAbs →
+                                r.natAbs < 2 ^ ⌊δ * ↑L⌋₊ →
+                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ ≤
+                                    c)
+'CollatzAnalytic.SubexponentialAndLinearDeltaBallotTreeGapCore.actual_ballot_tree_subexponential_uniform_vanishing_and_linear_delta_spectral_gap_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore.actual_ballot_tree_half_bandwidth_uniform_vanishing_and_interval_peeling_core : (∀
+    (L L_eff t_stop r : ℕ),
+    t_stop ≤ L_eff →
+      L_eff ≤ L →
+        ∀ (t m : ℕ),
+          2 ^ t ≤ 3 ^ m →
+            CollatzAnalytic.TruncatedBallotSupermartingaleBase.ballotAdaptU2Stop L L_eff t_stop t m r ≤
+              CollatzAnalytic.AdaptiveBallotSupermartingaleBase.lamBal ^
+                CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.minLoud L_eff t_stop r t m) ∧
+  (∀ (L_eff t_stop C_lo K_eff r : ℕ),
+      t_stop + C_lo ≤ L_eff →
+        14 ≤ C_lo →
+          Odd r →
+            ∀ (t m : ℕ),
+              K_eff ≤ t →
+                2 ^ t ≤ 3 ^ m →
+                  m ≤ t →
+                    ∃ streaks,
+                      CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.IsValidDisjointStreaks L_eff C_lo K_eff r
+                          streaks ∧
+                        streaks.length ≤
+                            CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.minLoud L_eff t_stop r t m + 1 ∧
+                          t_stop - t ≤
+                            8 * CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.minLoud L_eff t_stop r t m +
+                                23 +
+                              CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.spanSum streaks) ∧
+    (∀ (L_eff C_lo K_eff r C_tot : ℕ)
+        (l : List CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.QuietStreakRec),
+        CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.IsValidDisjointStreaks L_eff C_lo K_eff r l →
+          1 ≤ r →
+            r < 2 ^ K_eff →
+              ∀ (α : Fin l.length → ℤ),
+                ∑ i, α i * (3 ^ (1 + l[i].m_bot) * l[i].b_val - ↑r) = 0 →
+                  (∀ (i : Fin l.length), (α i).natAbs < 2 ^ C_tot) →
+                    (∃ i, α i ≠ 0) →
+                      ∃ l',
+                        1 ≤ l'.length ∧
+                          l'.length < l.length ∧
+                            CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.IsValidDisjointStreaks L_eff C_lo
+                                K_eff r l' ∧
+                              CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.spanSum l ≤
+                                CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.spanSum l' + C_tot) ∧
+      (CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore.MultiVariableRSchlickeweiProp →
+        (∀ (δ : ℝ),
+            0 < δ →
+              δ < 1 / 2 →
+                ∀ (η : ℝ),
+                  0 < η →
+                    ∃ L₀,
+                      ∀ (L : ℕ),
+                        L₀ ≤ L →
+                          ∀ (r : ℤ),
+                            1 ≤ r.natAbs →
+                              r.natAbs < 2 ^ ⌊δ * ↑L⌋₊ →
+                                ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ <
+                                  η) ∧
+          ∀ (c : ℤ),
+            c % 2 ≠ 0 →
+              ∀ (δ : ℝ),
+                0 < δ →
+                  δ < 1 / 2 →
+                    ∀ (η : ℝ),
+                      0 < η →
+                        ∃ L₀,
+                          ∀ (L : ℕ),
+                            L₀ ≤ L →
+                              ∀ (r : ℤ),
+                                1 ≤ r.natAbs →
+                                  r.natAbs < 2 ^ ⌊δ * ↑L⌋₊ →
+                                    ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                          ↑(c * r)‖ <
+                                      η)
+'CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore.actual_ballot_tree_half_bandwidth_uniform_vanishing_and_interval_peeling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core : (∀
+    (e H r : ℕ) (b : ℤ),
+    Odd b →
+      Odd r →
+        1 ≤ H →
+          b.natAbs < 2 ^ H →
+            r < 2 ^ H →
+              3 ^ e * b ≠ ↑r →
+                ↑(padicValNat 2 (3 ^ e * b - ↑r).natAbs) ≤
+                  ↑CollatzAnalytic.TwoAdicTwoLogTheoremBase.C_2log * ↑H * Real.log (max (↑e) 4) ^ 2) ∧
+  (∀ (u r H q : ℕ),
+      Odd q →
+        1 ≤ H →
+          q < 2 ^ H →
+            r ≤ H →
+              ↑(padicValNat 2 (3 ^ u * q + (2 ^ r - 1))) ≤
+                ↑CollatzAnalytic.TwoAdicTwoLogTheoremBase.C_2log * ↑H * Real.log (max (↑u) 4) ^ 2) ∧
+    (∀ (L_eff K_eff r t m : ℕ),
+        16 ≤ L_eff →
+          Odd r →
+            r < 2 ^ K_eff →
+              K_eff ≤ t →
+                t < L_eff →
+                  2 ^ t ≤ 3 ^ m →
+                    m ≤ t →
+                      Real.log (↑(L_eff - t) / (↑K_eff + 37)) ≤
+                        (↑(CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.minLoud L_eff (L_eff - 14) r t m) +
+                            2) *
+                          (Real.log (6 * ↑CollatzAnalytic.TwoAdicTwoLogTheoremBase.C_2log) +
+                            2 * Real.log (Real.log ↑L_eff))) ∧
+      (∀ (ε : ℝ),
+          0 < ε →
+            ε < 1 →
+              ∃ c_ε L₀,
+                0 < c_ε ∧
+                  ∀ (L : ℕ),
+                    L₀ ≤ L →
+                      ∀ (r : ℤ),
+                        1 ≤ r.natAbs →
+                          r.natAbs < 2 ^ ⌊↑L ^ (1 - ε)⌋₊ →
+                            ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ ≤
+                              Real.exp (-c_ε * Real.log ↑L / Real.log (Real.log ↑L))) ∧
+        (∀ (K : ℕ → ℕ),
+            (∀ (L : ℕ), 1 ≤ K L) →
+              (∀ᶠ (L : ℕ) in Filter.atTop, 2 * K L ≤ L) →
+                Filter.Tendsto (fun L => Real.log (↑L / (↑(K L) + 1)) / Real.log (Real.log ↑L)) Filter.atTop
+                    Filter.atTop →
+                  ∀ (η : ℝ),
+                    0 < η →
+                      ∃ L₀,
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (r : ℤ),
+                              1 ≤ r.natAbs →
+                                r.natAbs < 2 ^ K L →
+                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ <
+                                    η) ∧
+          (∀ (r : ℤ),
+              r ≠ 0 →
+                Filter.Tendsto
+                  (fun L => CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r)
+                  Filter.atTop (nhds 0)) ∧
+            (∀ (c : ℤ),
+                c ≠ 0 →
+                  ∀ (S : Finset ℤ) (a : ℤ → ℂ),
+                    Filter.Tendsto
+                      (fun L =>
+                        (∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                            ∑ r ∈ S,
+                              a r *
+                                CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                                  (↑(r * c) * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w)) /
+                          ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                      Filter.atTop (nhds (if 0 ∈ S then a 0 else 0))) ∧
+              (∀ (K : ℕ),
+                  1 ≤ K →
+                    Filter.Tendsto
+                      (fun L =>
+                        ∑ j ∈ Finset.range (2 ^ (K - 1)),
+                          ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                ↑(2 * j + 1)‖ ^
+                            2)
+                      Filter.atTop (nhds 0)) ∧
+                ∀ (c : ℤ),
+                  c ≠ 0 →
+                    ∃ c_disc L₀,
+                      0 < c_disc ∧
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (A : ZMod (2 ^ L)),
+                              ∀ W ≤ 2 ^ L,
+                                |↑{w ∈
+                                                CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset
+                                                  0 0 L |
+                                              (↑c *
+                                                      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L
+                                                        w -
+                                                    A).val <
+                                                W}.card /
+                                        ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0
+                                            0 L) -
+                                      ↑W / 2 ^ L| ≤
+                                  Real.exp (-c_disc * Real.log ↑L / Real.log (Real.log ↑L))
+'CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore.unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core : (∀
+    (e H r : ℕ) (b : ℤ),
+    Odd b →
+      Odd r →
+        1 ≤ H →
+          b.natAbs < 2 ^ H →
+            r < 2 ^ H →
+              3 ^ e * b ≠ ↑r →
+                ↑(padicValNat 2 (3 ^ e * b - ↑r).natAbs) ≤
+                  ↑CollatzAnalytic.BugeaudLaurentTwoAdicRatioBase.C_BL * ↑H * Real.log (max (↑e / ↑H) 4) ^ 2) ∧
+  (∀ (u r H q : ℕ),
+      Odd q →
+        1 ≤ H →
+          q < 2 ^ H →
+            r ≤ H →
+              ↑(padicValNat 2 (3 ^ u * q + (2 ^ r - 1))) ≤
+                ↑CollatzAnalytic.BugeaudLaurentTwoAdicRatioBase.C_BL * ↑H * Real.log (max (↑u / ↑H) 4) ^ 2) ∧
+    (∀ (L_eff K_eff r t m : ℕ),
+        16 ≤ L_eff →
+          Odd r →
+            r < 2 ^ K_eff →
+              K_eff ≤ t →
+                t < L_eff →
+                  L_eff ≤ 2 * (L_eff - t) →
+                    2 ^ t ≤ 3 ^ m →
+                      m ≤ t →
+                        have Q := ↑(L_eff - t) / (↑K_eff + 37);
+                        Real.log Q ≤
+                          (↑(CollatzAnalytic.MultiStreakIntervalPeelingAndMinLoudBase.minLoud L_eff (L_eff - 14) r t
+                                  m) +
+                              2) *
+                            (Real.log (6 * ↑CollatzAnalytic.BugeaudLaurentTwoAdicRatioBase.C_BL) +
+                              2 * Real.log (Real.log (max (16 * Q) 4)))) ∧
+      (∀ (K : ℕ → ℕ),
+          (∀ (L : ℕ), 1 ≤ K L) →
+            Filter.Tendsto (fun L => ↑(K L) / ↑L) Filter.atTop (nhds 0) →
+              (∃ L₀,
+                  ∀ (L : ℕ),
+                    L₀ ≤ L →
+                      ∀ (r : ℤ),
+                        1 ≤ r.natAbs →
+                          r.natAbs < 2 ^ K L →
+                            ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ ≤
+                              Real.exp
+                                (-CollatzAnalytic.UnconditionalMinLoudRatioBase.cRatioBL *
+                                  (Real.log (↑L / (↑(K L) + 1)) / Real.log (Real.log (↑L / (↑(K L) + 1)))))) ∧
+                ∀ (η : ℝ),
+                  0 < η →
+                    ∃ L₀,
+                      ∀ (L : ℕ),
+                        L₀ ≤ L →
+                          ∀ (r : ℤ),
+                            1 ≤ r.natAbs →
+                              r.natAbs < 2 ^ K L →
+                                ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ <
+                                  η) ∧
+        (∀ (δ : ℝ),
+            0 < δ →
+              δ ≤ CollatzAnalytic.UnconditionalMinLoudRatioBase.deltaBL →
+                ∃ L₀,
+                  ∀ (L : ℕ),
+                    L₀ ≤ L →
+                      ∀ (r : ℤ),
+                        1 ≤ r.natAbs →
+                          r.natAbs < 2 ^ ⌊δ * ↑L⌋₊ →
+                            ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ ≤
+                              Real.exp
+                                (-CollatzAnalytic.UnconditionalMinLoudRatioBase.cRatioBL *
+                                  (Real.log (1 / δ) / Real.log (Real.log (1 / δ))))) ∧
+          (∀ (c : ℤ),
+              c ≠ 0 →
+                ∀ (δ : ℝ),
+                  0 < δ →
+                    δ ≤ CollatzAnalytic.UnconditionalMinLoudRatioBase.deltaBL / 2 →
+                      ∃ L₀,
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (r : ℤ),
+                              1 ≤ r.natAbs →
+                                r.natAbs < 2 ^ ⌊δ * ↑L⌋₊ →
+                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                        ↑(c * r)‖ ≤
+                                    Real.exp
+                                      (-CollatzAnalytic.UnconditionalMinLoudRatioBase.cRatioBL *
+                                        (Real.log (1 / (2 * δ)) / Real.log (Real.log (1 / (2 * δ)))))) ∧
+            (∀ (u₀ u₁ u₂ r₀ r₁ q₀ q₁ q₂ : ℕ),
+                1 ≤ u₀ →
+                  1 ≤ u₁ →
+                    1 ≤ u₂ →
+                      1 ≤ r₀ →
+                        1 ≤ r₁ →
+                          Odd q₀ →
+                            Odd q₁ →
+                              Odd q₂ →
+                                2 ^ (r₀ + u₁) * q₁ = 3 ^ u₀ * q₀ + (2 ^ r₀ - 1) →
+                                  2 ^ (r₁ + u₂) * q₂ = 3 ^ u₁ * q₁ + (2 ^ r₁ - 1) →
+                                    have A₀ := Real.log ↑(2 ^ u₀ * q₀) / Real.log 2;
+                                    have A₂ := Real.log ↑(2 ^ u₂ * q₂) / Real.log 2;
+                                    A₂ ≤
+                                      CollatzAnalytic.UnconditionalSubLog23RunPairAltitudeBase.gammaBL ^ 2 * A₀ + 6) ∧
+              ∀ (u r q : ℕ → ℕ),
+                (∀ (j : ℕ), 1 ≤ u j) →
+                  (∀ (j : ℕ), 1 ≤ r j) →
+                    (∀ (j : ℕ), Odd (q j)) →
+                      (∀ (j : ℕ), 2 ^ (r j + u (j + 1)) * q (j + 1) = 3 ^ u j * q j + (2 ^ r j - 1)) →
+                        have A := fun j => Real.log ↑(2 ^ u j * q j) / Real.log 2;
+                        (∀ (m : ℕ),
+                            A (2 * m) ≤
+                              CollatzAnalytic.UnconditionalSubLog23RunPairAltitudeBase.gammaBL ^ (2 * m) * (A 0 + 12)) ∧
+                          (∀ (m : ℕ),
+                              ∑ j ∈ Finset.range (2 * m), ↑(r j + u (j + 1)) ≤
+                                12 * CollatzAnalytic.UnconditionalSubLog23RunPairAltitudeBase.gammaBL ^ (2 * m) *
+                                  (A 0 + 12)) ∧
+                            ∀ (L m : ℕ),
+                              1 ≤ L →
+                                A 0 ≤ 11 * (Real.log ↑(L + 2) / Real.log 2) →
+                                  ↑L ≤ ∑ j ∈ Finset.range (2 * m), ↑(r j + u (j + 1)) →
+                                    Real.log ↑L - Real.log (12 * (11 * (Real.log ↑(L + 2) / Real.log 2) + 12)) ≤
+                                      ↑(2 * m) *
+                                        Real.log CollatzAnalytic.UnconditionalSubLog23RunPairAltitudeBase.gammaBL
+'CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore.unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore.unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core : (∀
+    (L : ℕ),
+    1 ≤ L →
+      ∀ (r : ℤ),
+        (∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+            2 ^ L * CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w =
+                3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w *
+                    (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val +
+                  CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC L w ∧
+              1 ≤ CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w ∧
+                CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w <
+                  3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w) ∧
+          ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r -
+                CollatzAnalytic.AdelicTwoThreeBallotDualityBase.ballotNu3Raw L r‖ ≤
+            2 * Real.pi * ↑r.natAbs * ↑L / (3 * 2 ^ L)) ∧
+  ((∀ (c : ℤ),
+        c ≠ 0 →
+          ∀ (S : Finset ℤ) (a : ℤ → ℂ),
+            Filter.Tendsto
+              (fun L =>
+                (∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                    ∑ r ∈ S,
+                      a r *
+                        CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                          (↑(r * c) * ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) /
+                            3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w)) /
+                  ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+              Filter.atTop (nhds (if 0 ∈ S then a 0 else 0))) ∧
+      ∃ c_disc L₀,
+        0 < c_disc ∧
+          ∀ (L : ℕ),
+            L₀ ≤ L →
+              ∀ (α β : ℝ),
+                0 ≤ α →
+                  α ≤ β →
+                    β ≤ 1 →
+                      |↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                                    α ≤
+                                        ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) /
+                                          3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w ∧
+                                      ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) /
+                                          3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w <
+                                        β}.card /
+                              ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) -
+                            (β - α)| ≤
+                        Real.exp (-c_disc * Real.log ↑L / Real.log (Real.log ↑L))) ∧
+    ((∀ {e H : ℕ} {b a : ℤ},
+          ¬3 ∣ b →
+            ¬3 ∣ a →
+              1 ≤ H →
+                b.natAbs < 3 ^ H →
+                  a.natAbs < 3 ^ H →
+                    2 ^ e * b ≠ a →
+                      ↑(padicValNat 3 (2 ^ e * b - a).natAbs) ≤
+                        ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H * Real.log (max (↑e / ↑H) 4) ^ 2) ∧
+        ∀ {u r H q : ℕ},
+          ¬3 ∣ q →
+            1 ≤ H →
+              q < 3 ^ H →
+                2 ^ r < 3 ^ H →
+                  1 ≤ r →
+                    2 ^ (r + u) * q ≠ 2 ^ r - 1 →
+                      ↑(padicValNat 3 (2 ^ (r + u) * ↑q - ↑(2 ^ r - 1)).natAbs) ≤
+                        ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H *
+                          Real.log (max (↑(r + u) / ↑H) 4) ^ 2) ∧
+      (∀ (L u v a K_a D_3 : ℕ) (M_ratio : ℝ),
+          u ≤ L →
+            Odd a →
+              ¬3 ∣ a →
+                a < 3 ^ K_a →
+                  1 ≤ D_3 →
+                    3 ^ (v + D_3 + 11) ≤ 2 ^ (L - u) →
+                      1 ≤ M_ratio →
+                        ↑(L - u) ≤ M_ratio * ↑D_3 →
+                          have Q := ↑D_3 / (↑K_a + 37);
+                          Real.log Q ≤
+                            (↑(CollatzAnalytic.ThreeAdicBallotSupermartingaleAndStreaksBase.minLoud3 (L - u) v a 0 0) +
+                                2) *
+                              (Real.log (6 * ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3) +
+                                2 * Real.log (Real.log (max (8 * M_ratio * Q) 4)))) ∧
+        (∀ (ε : ℝ),
+            0 < ε →
+              ε ≤ 1 / 2 →
+                ∀ (K : ℕ → ℕ),
+                  (∀ (L : ℕ), 1 ≤ K L) →
+                    Filter.Tendsto (fun L => ↑(K L) / ↑L) Filter.atTop (nhds 0) →
+                      ∀ (η : ℝ),
+                        0 < η →
+                          ∃ L₀,
+                            ∀ (L : ℕ),
+                              L₀ ≤ L →
+                                ∀ (u v a : ℕ) (r : ℤ),
+                                  r.natAbs = 2 ^ u * a * 3 ^ v →
+                                    ↑r.natAbs ≤ 2 ^ ((1 - ε) * ↑L) →
+                                      Odd a →
+                                        ¬3 ∣ a →
+                                          a < 3 ^ K L →
+                                            ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0
+                                                  0 L ↑r‖ <
+                                              η) ∧
+          (∀ (ε δ₃ : ℝ),
+              0 < ε →
+                ε ≤ 1 / 2 →
+                  0 < δ₃ →
+                    δ₃ ≤ ε ^ 2 * CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3 →
+                      ∃ L₀,
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (u v a : ℕ) (r : ℤ),
+                              r.natAbs = 2 ^ u * a * 3 ^ v →
+                                ↑r.natAbs ≤ 2 ^ ((1 - ε) * ↑L) →
+                                  Odd a →
+                                    ¬3 ∣ a →
+                                      a < 3 ^ ⌊δ₃ * ↑L⌋₊ →
+                                        ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                              ↑r‖ ≤
+                                          (1 +
+                                              Real.exp
+                                                (-CollatzAnalytic.UnconditionalMinLoud3RatioBase.cRatioBL3 *
+                                                  (Real.log
+                                                      (1 /
+                                                        (ε * CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3)) /
+                                                    Real.log
+                                                      (Real.log
+                                                        (1 /
+                                                          (ε *
+                                                            CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3)))))) /
+                                            2) ∧
+            ∀ (c : ℤ),
+              c ≠ 0 →
+                ∀ (ε : ℝ),
+                  0 < ε →
+                    ε ≤ 1 / 2 →
+                      (∀ (K : ℕ → ℕ),
+                          (∀ (L : ℕ), 1 ≤ K L) →
+                            Filter.Tendsto (fun L => ↑(K L) / ↑L) Filter.atTop (nhds 0) →
+                              ∀ (η : ℝ),
+                                0 < η →
+                                  ∃ L₀,
+                                    ∀ (L : ℕ),
+                                      L₀ ≤ L →
+                                        ∀ (u v a : ℕ) (r : ℤ),
+                                          r.natAbs = 2 ^ u * a * 3 ^ v →
+                                            ↑r.natAbs ≤ 2 ^ ((1 - ε) * ↑L) →
+                                              Odd a →
+                                                ¬3 ∣ a →
+                                                  a < 3 ^ K L →
+                                                    ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu
+                                                          0 0 L ↑(c * r)‖ <
+                                                      η) ∧
+                        ∀ (δ₃ : ℝ),
+                          0 < δ₃ →
+                            δ₃ ≤ ε ^ 2 * CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3 / 8 →
+                              ∃ γ L₀,
+                                γ < 1 ∧
+                                  ∀ (L : ℕ),
+                                    L₀ ≤ L →
+                                      ∀ (u v a : ℕ) (r : ℤ),
+                                        r.natAbs = 2 ^ u * a * 3 ^ v →
+                                          ↑r.natAbs ≤ 2 ^ ((1 - ε) * ↑L) →
+                                            Odd a →
+                                              ¬3 ∣ a →
+                                                a < 3 ^ ⌊δ₃ * ↑L⌋₊ →
+                                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu
+                                                        0 0 L ↑(c * r)‖ ≤
+                                                    γ
+'CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore.unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore.unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core : ((∀
+      {L l : ℕ},
+      1 ≤ L →
+        1 ≤ l →
+          l ≤ L →
+            ∑ r₀ ∈ Finset.range (2 ^ l) with Odd r₀,
+                ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑(2 ^ (L - l) * r₀)‖ ^
+                  2 =
+              ↑(2 ^ (l - 1)) /
+                  ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ^ 2 *
+                ∑ w' ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 (l - 1),
+                  ↑(CollatzAnalytic.BallotShellParsevalBase.shellCountDiff L l
+                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (l - 1) w')) ^
+                    2) ∧
+    ∀ {L : ℕ},
+      2 ≤ L →
+        2 ^ L < 3 ^ CollatzAnalytic.BallotShellParsevalBase.ballotMinM (L - 1) →
+          ∑ r₀ ∈ Finset.range (2 ^ L) with Odd r₀,
+              ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r₀‖ ^ 2 =
+            0) ∧
+  ((∀ {L m : ℕ},
+        1 ≤ L →
+          m ≤ L →
+            2 ^ L < 3 ^ m →
+              L.choose m ≤ L * CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ∧
+      ∀ {L t₀ G : ℕ} {η : ℝ},
+        1 ≤ L →
+          t₀ ≤ L →
+            4 ≤ G →
+              0 ≤ η →
+                η ≤ 1 →
+                  ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                            CollatzAnalytic.BallotShellParsevalBase.ballotMinM t₀ + G ≤
+                              CollatzAnalytic.TwoSwapCutRotation.onesTotal t₀
+                                (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.extWord L w)}.card /
+                      ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ≤
+                    ↑L * (↑L + 1) * (3 / 5) ^ (G / 2) +
+                      ↑L * (↑L + 1) ^ 3 * Real.exp (-η * (↑G / 2 - 1) + η ^ 2 * ↑t₀ / 4)) ∧
+    (∀ {L t₀ u v a : ℕ} {r_base : ℤ},
+        1 ≤ L →
+          t₀ ≤ L →
+            u ≤ L →
+              3 ^ v ≤ 2 ^ L →
+                r_base.natAbs = 2 ^ u * a * 3 ^ v →
+                  ∀ (b : ℤ),
+                    ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                          ↑(r_base + 2 ^ (L - t₀) * b)‖ ≤
+                      2 * Real.pi * ↑r_base.natAbs * ↑L / (3 * 2 ^ L) +
+                        (∑ w_top ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 t₀,
+                            ‖CollatzAnalytic.ThreeAdicBallotTransferAndForcingBase.ballotFourierSum3 (L - u) v a t₀
+                                (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes t₀ w_top) (L - t₀)‖) /
+                          ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)) ∧
+      (∀ (L u v a K_a G D_3 t₀ m₀ : ℕ) (M_ratio : ℝ),
+          u ≤ L →
+            t₀ ≤ L - u →
+              2 ^ t₀ ≤ 3 ^ m₀ →
+                Odd a →
+                  ¬3 ∣ a →
+                    a < 3 ^ K_a →
+                      8 ≤ G →
+                        m₀ ≤ v + G →
+                          1 ≤ D_3 →
+                            3 ^ (v + D_3 + 11) ≤ 2 ^ (L - u) →
+                              1 ≤ M_ratio →
+                                ↑(L - u) ≤ M_ratio * ↑D_3 →
+                                  have Q := ↑D_3 / (↑K_a + 2 * ↑G + 37);
+                                  Real.log Q ≤
+                                    (↑(CollatzAnalytic.ThreeAdicBallotSupermartingaleAndStreaksBase.minLoud3 (L - u) v a
+                                            t₀ m₀) +
+                                        2) *
+                                      (Real.log (6 * ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3) +
+                                        2 * Real.log (Real.log (max (8 * M_ratio * Q) 4)))) ∧
+        (∀ (ε : ℝ),
+            0 < ε →
+              ε ≤ 1 / 2 →
+                ∀ (K : ℕ → ℕ),
+                  (∀ (L : ℕ), 1 ≤ K L) →
+                    Filter.Tendsto (fun L => ↑(K L) / ↑L) Filter.atTop (nhds 0) →
+                      ∀ (η : ℝ),
+                        0 < η →
+                          ∃ L₀,
+                            ∀ (L : ℕ),
+                              L₀ ≤ L →
+                                ∀ (t₀ u v a : ℕ) (r_base b : ℤ),
+                                  t₀ ≤ ⌊(1 - ε) * ↑L⌋₊ →
+                                    u ≤ ⌊ε * ↑L / 4⌋₊ →
+                                      r_base.natAbs = 2 ^ u * a * 3 ^ v →
+                                        ↑r_base.natAbs ≤ 2 ^ ((1 - ε / 2) * ↑L) →
+                                          Odd a →
+                                            ¬3 ∣ a →
+                                              a < 3 ^ K L →
+                                                CollatzAnalytic.BallotShellParsevalBase.ballotMinM t₀ ≤ v + K L →
+                                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu
+                                                        0 0 L ↑(r_base + 2 ^ (L - t₀) * b)‖ <
+                                                    η) ∧
+          (∀ (ε δ₃ : ℝ),
+              0 < ε →
+                ε ≤ 1 / 2 →
+                  0 < δ₃ →
+                    δ₃ ≤ ε ^ 2 * CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3 / 32 →
+                      ∃ L₀,
+                        ∀ (L : ℕ),
+                          L₀ ≤ L →
+                            ∀ (t₀ u v a : ℕ) (r_base b : ℤ),
+                              t₀ ≤ ⌊(1 - ε) * ↑L⌋₊ →
+                                u ≤ ⌊ε * ↑L / 4⌋₊ →
+                                  r_base.natAbs = 2 ^ u * a * 3 ^ v →
+                                    ↑r_base.natAbs ≤ 2 ^ ((1 - ε / 2) * ↑L) →
+                                      Odd a →
+                                        ¬3 ∣ a →
+                                          a < 3 ^ ⌊δ₃ * ↑L⌋₊ →
+                                            CollatzAnalytic.BallotShellParsevalBase.ballotMinM t₀ ≤ v + ⌊δ₃ * ↑L⌋₊ →
+                                              ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu
+                                                    0 0 L ↑(r_base + 2 ^ (L - t₀) * b)‖ ≤
+                                                (1 +
+                                                    Real.exp
+                                                      (-CollatzAnalytic.UnconditionalMinLoud3RatioBase.cRatioBL3 *
+                                                        (Real.log
+                                                            (1 /
+                                                              (ε *
+                                                                CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3)) /
+                                                          Real.log
+                                                            (Real.log
+                                                              (1 /
+                                                                (ε *
+                                                                  CollatzAnalytic.UnconditionalMinLoud3RatioBase.deltaBL3)))))) /
+                                                  2) ∧
+            ∀ (ε : ℝ),
+              0 < ε →
+                ε ≤ 1 / 2 →
+                  ∀ (η : ℝ),
+                    0 < η →
+                      (∃ L₀,
+                          ∀ (L : ℕ),
+                            L₀ ≤ L →
+                              ∃ F,
+                                F.card = 2 ^ ⌊(1 - ε) * ↑L⌋₊ ∧
+                                  ∀ r ∈ F,
+                                    ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ <
+                                      η) ∧
+                        ∀ (c : ℤ),
+                          c ≠ 0 →
+                            ∃ L₀,
+                              ∀ (L : ℕ),
+                                L₀ ≤ L →
+                                  ∃ F,
+                                    F.card = 2 ^ ⌊(1 - ε) * ↑L⌋₊ ∧
+                                      ∀ r ∈ F,
+                                        ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                              (↑c * r)‖ <
+                                          η
+'CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore.unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore.unconditional_universal_gap_and_exponential_density_one_core : (∀
+    {L l r₀ : ℕ},
+    1 ≤ l →
+      l ≤ L →
+        Odd r₀ →
+          ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑(2 ^ (L - l) * r₀)‖ ≤
+            (↑(CollatzAnalytic.UniversalAllFrequencySpectralGapAndMellinBase.shellN1 L l) -
+                ↑(CollatzAnalytic.UniversalAllFrequencySpectralGapAndMellinBase.shellN0 L l)) /
+              ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)) ∧
+  ((∀ {L l : ℕ},
+        3 ≤ l →
+          CollatzAnalytic.UniversalAllFrequencySpectralGapAndMellinBase.shellN1 L l ≤
+            15 * CollatzAnalytic.UniversalAllFrequencySpectralGapAndMellinBase.shellN0 L l) ∧
+      ∀ {L : ℕ},
+        3 ≤ L →
+          ∀ (r : ZMod (2 ^ L)),
+            ¬2 ^ (L - 2) ∣ r.val →
+              ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ ≤ 7 / 8) ∧
+    ((∀ {L : ℕ} (hL : 2 ≤ L) {w : Fin L → Bool},
+          w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L →
+            (ZMod.castHom ⋯ (ZMod 4)) (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w) = 3) ∧
+        (∀ {L : ℕ},
+            2 ≤ L →
+              ∀ (r : ZMod (2 ^ L)),
+                ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L (r + ↑(2 ^ (L - 2)))‖ =
+                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖) ∧
+          ∀ {L : ℕ},
+            3 ≤ L →
+              ∀ (χ : (ZMod (2 ^ L))ˣ →* ℂ),
+                (∃ g, (↑g = 1 + ↑(2 ^ (L - 2)) ∨ ↑g = 1 + ↑(2 ^ (L - 1))) ∧ χ g ≠ 1) →
+                  ∑ u,
+                      χ u * ↑(‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑u‖ ^ 2) =
+                    0) ∧
+      ((∀ (t : ℕ),
+            CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth t = true →
+              CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (t + 1) = false) ∧
+          (∀ (t : ℕ),
+              CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth t = true ∨
+                CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (t + 1) = true ∨
+                  CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (t + 2) = true) ∧
+            ∀ {L : ℕ},
+              8 ≤ L →
+                8 * (CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.freeDepthList L).length ≤ 3 * L) ∧
+        (∀ (L r : ℕ),
+            ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r‖ ≤
+                CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.freeDiamondU2 r 0 0 L /
+                  ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ∧
+              CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.freeDiamondU2 r 0 0 L /
+                  ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ≤
+                CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.lambdaFree6 ^
+                  CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.minLoudFree6 r 0 0 L) ∧
+          (∀ {n₁ n₂ j₁ j₂ r : ℕ},
+              6 ≤ n₂ →
+                n₂ ≤ n₁ →
+                  n₁ - n₂ ≤ 3 →
+                    j₁ ≤ j₂ →
+                      j₂ - j₁ ≤ 3 →
+                        CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isQuiet6 n₁ j₁ r = true →
+                          CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isQuiet6 n₂ j₂ r = true →
+                            CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes n₁ j₁ r =
+                                3 ^ (j₂ - j₁) *
+                                  CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes n₂ j₂ r ∧
+                              2 ^ n₁ ∣
+                                  3 ^ (1 + j₂) *
+                                      CollatzAnalytic.PascalPhysicalSupermartingaleAndQuietForcingBase.signedRes n₂ j₂
+                                        r -
+                                    ↑r ∧
+                                CollatzAnalytic.FreeDepthBridgeForcingAndWitnessBase.liftQuiet n₁ n₂ j₂ (r % 2 ^ n₂) =
+                                  r % 2 ^ n₁) ∧
+            (∀ {L K : ℕ},
+                8 ≤ L →
+                  (CollatzAnalytic.FreeDepthUniqueLiftCardBase.freeExceptionalSet L K).card ≤
+                    2 ^ 10 *
+                      ∑ j ∈ Finset.range (K + 1),
+                        (CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.freeDepthList L).length.choose j *
+                            2 ^ (6 * j) *
+                          (L + j + 1).choose (j + 1)) ∧
+              ((∀ {L : ℕ},
+                    25 ≤ L →
+                      ↑(CollatzAnalytic.FreeDepthUniqueLiftCardBase.freeExceptionalSet L (L / 25)).card ≤
+                        CollatzAnalytic.UnconditionalExponentialDensityOneDecayBase.cExcBase * (↑L + 1) *
+                          2 ^ (7 * L / 10 + 1)) ∧
+                  ∃ L₀,
+                    25 ≤ L₀ ∧
+                      ∀ (L : ℕ),
+                        L₀ ≤ L →
+                          (CollatzAnalytic.FreeDepthUniqueLiftCardBase.freeExceptionalSet L (L / 25)).card ≤
+                            2 ^ (3 * L / 4)) ∧
+                ∃ L₀,
+                  25 ≤ L₀ ∧
+                    ∀ (L : ℕ),
+                      L₀ ≤ L →
+                        (∃ F,
+                            2 ^ (L - 1) - 2 ^ (3 * L / 4) ≤ F.card ∧
+                              ∀ r ∈ F,
+                                Odd r.val ∧
+                                  ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ ≤
+                                    CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.lambdaFree6 ^
+                                      (L / 25)) ∧
+                          ∀ (c : ℤ),
+                            Odd c →
+                              ∃ F,
+                                2 ^ (L - 1) - 2 ^ (3 * L / 4) ≤ F.card ∧
+                                  ∀ r ∈ F,
+                                    Odd r.val ∧
+                                      ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                            (↑c * r)‖ ≤
+                                        CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.lambdaFree6 ^
+                                          (L / 25)
+'CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore.unconditional_universal_gap_and_exponential_density_one_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore.unconditional_zero_dim_spectrum_and_ballot_excursion_core : (∀
+    (η : ℝ),
+    0 < η →
+      ∃ c_dec,
+        0 < c_dec ∧
+          ∃ L₀,
+            8 ≤ L₀ ∧
+              ∀ (L : ℕ),
+                L₀ ≤ L →
+                  (∃ F,
+                      2 ^ L - 2 ^ ⌊η * ↑L⌋₊ ≤ F.card ∧
+                        ∀ r ∈ F,
+                          ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ ≤
+                            CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.lambdaFree6 ^ ⌊c_dec * ↑L⌋₊) ∧
+                    ∀ (c : ℤ),
+                      Odd c →
+                        ∃ F,
+                          2 ^ L - 2 ^ ⌊η * ↑L⌋₊ ≤ F.card ∧
+                            ∀ r ∈ F,
+                              ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                                    (↑c * r)‖ ≤
+                                CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.lambdaFree6 ^
+                                  ⌊c_dec * ↑L⌋₊) ∧
+  (∀ (η : ℝ),
+      0 < η →
+        ∀ (D : ℕ),
+          ∃ L₀,
+            8 ≤ L₀ ∧
+              ∀ (L : ℕ),
+                L₀ ≤ L →
+                  ∃ F,
+                    2 ^ L - 2 ^ ⌊η * ↑L⌋₊ ≤ F.card ∧
+                      ∀ r ∈ F,
+                        ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ ≤
+                          (↑L + 1) ^ (-↑D)) ∧
+    (∀ (η : ℝ),
+        0 < η →
+          ∃ p₀ L₀,
+            ∀ (L : ℕ),
+              L₀ ≤ L →
+                ∀ (p : ℕ),
+                  p₀ ≤ p →
+                    ∑ r₀ ∈ Finset.range (2 ^ L) with Odd r₀,
+                        ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L ↑r₀‖ ^ p ≤
+                      2 ^ (η * ↑L)) ∧
+      (∀ (p : ℝ),
+          1 / 4 ≤ p →
+            p ≤ 3 / 4 →
+              ∀ (N : ℕ) (x : ℝ),
+                0 ≤ x →
+                  CollatzAnalytic.DiscreteMartingaleBallotStoppingBase.walkSurviveProb p N x ≤
+                    200 * (x + 1) / √(↑N + 1)) ∧
+        (∃ cBallotHi,
+            0 < cBallotHi ∧
+              ∀ (L : ℕ),
+                2 ≤ L →
+                  ↑(L.choose (CollatzAnalytic.BallotShellParsevalBase.ballotMinM L)) / ↑L ≤
+                      ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ∧
+                    ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ≤
+                      cBallotHi * ↑(L.choose (CollatzAnalytic.BallotShellParsevalBase.ballotMinM L)) / ↑L) ∧
+          (∃ C_exc,
+              0 < C_exc ∧
+                ∀ (L : ℕ),
+                  1 ≤ L →
+                    (∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                            ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC L w) /
+                              3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w) /
+                          ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ≤
+                        C_exc ∧
+                      ∀ (ε : ℝ),
+                        0 < ε →
+                          ε < 1 →
+                            (1 - ε) *
+                                ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ≤
+                              ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                                    0 <
+                                        ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) /
+                                            3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w -
+                                          ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val /
+                                            2 ^ L ∧
+                                      ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) /
+                                            3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w -
+                                          ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val /
+                                            2 ^ L ≤
+                                        C_exc / (ε * 2 ^ L)}.card) ∧
+            ∀ (L : ℕ),
+              2 ≤ L →
+                CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) = false →
+                  0 < (CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L).card ∧
+                    (∀ w ∈ CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L,
+                        CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % 3 = 2 ∧
+                          (L ≥ 3 →
+                            CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % 9 = 2 ∨
+                              CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % 9 = 8)) ∧
+                      (L ≥ 3 →
+                          1 / 2 ≤
+                            ‖(∑ w ∈ CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L,
+                                  CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                                    (↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) / 9)) /
+                                ↑(CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L).card‖) ∧
+                        ∀ d ≤ CollatzAnalytic.BallotShellParsevalBase.ballotMinM L,
+                          CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L
+                              ↑(3 ^ (CollatzAnalytic.BallotShellParsevalBase.ballotMinM L - d)) =
+                            (∑ w ∈ CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L,
+                                CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                                  (↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) / 3 ^ d -
+                                    ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC L w) /
+                                      (3 ^ d * 2 ^ L))) /
+                              ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)
+'CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore.unconditional_zero_dim_spectrum_and_ballot_excursion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core : (∀
+    (L d B : ℕ) (θ : ℝ),
+    0 < θ →
+      (CollatzAnalytic.TiltedBallotMeasureZeroExceptionBase.tiltedBallotWindowMass L d θ B = 0 ↔
+        ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+          ¬(1 ≤ (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val ∧
+              (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val < 2 ^ B))) ∧
+  (∀ (L d : ℕ) (θ : ℝ),
+      d ≤ L →
+        0 < θ →
+          ∀ (r : ZMod (2 ^ L)),
+            ¬2 ^ d ∣ r.val →
+              ‖CollatzAnalytic.TiltedBallotMeasureZeroExceptionBase.tiltedBallotNu L d θ r‖ ≤
+                CollatzAnalytic.TiltedBallotMeasureZeroExceptionBase.tiltedBadPrefixWeight L d θ /
+                  CollatzAnalytic.TiltedBallotMeasureZeroExceptionBase.tiltedTotalWeight L d θ) ∧
+    (∃ C_crit,
+        0 < C_crit ∧
+          ∀ (L : ℕ),
+            2 ≤ L →
+              ∀ (r : ZMod (2 ^ L)),
+                Odd r.val →
+                  ‖CollatzAnalytic.TiltedBallotMeasureZeroExceptionBase.tiltedBallotNu L 1
+                        CollatzAnalytic.TiltedBallotCriticalOddBase.thetaCrit r‖ ≤
+                    C_crit / ↑L) ∧
+      (∀ (α₀ : ℝ),
+          0 < α₀ →
+            α₀ < 1 - CollatzAnalytic.CentralBinomialAndAlphaBase.alphaCollatz →
+              ∃ θ,
+                1 < θ ∧
+                  ∃ c,
+                    0 < c ∧
+                      ∃ L₀,
+                        4 ≤ L₀ ∧
+                          ∀ (L : ℕ),
+                            L₀ ≤ L →
+                              ∀ (r : ZMod (2 ^ L)),
+                                ¬2 ^ ⌊α₀ * ↑L⌋₊ ∣ r.val →
+                                  ‖CollatzAnalytic.TiltedBallotMeasureZeroExceptionBase.tiltedBallotNu L ⌊α₀ * ↑L⌋₊ θ
+                                        r‖ ≤
+                                    Real.exp (-c * ↑L)) ∧
+        (∀ (L K : ℕ),
+            1 ≤ K →
+              K ≤ L →
+                CollatzAnalytic.ActualBallotShortIntervalVarianceBase.ballotWindowRelVar L K =
+                    ∑ r ∈ Finset.univ.erase 0,
+                      ‖CollatzAnalytic.ActualBallotShortIntervalVarianceBase.normWindowHat L (2 ^ (L - K)) r‖ ^ 2 *
+                        ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ ^ 2 ∧
+                  ∀ (r : ZMod (2 ^ L)),
+                    r ≠ 0 →
+                      2 ^ K ∣ r.val →
+                        CollatzAnalytic.ActualBallotShortIntervalVarianceBase.normWindowHat L (2 ^ (L - K)) r = 0) ∧
+          (∀ (K : ℕ),
+              1 ≤ K →
+                Filter.Tendsto (fun L => CollatzAnalytic.ActualBallotShortIntervalVarianceBase.ballotWindowRelVar L K)
+                    Filter.atTop (nhds 0) ∧
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ∀ᶠ (L : ℕ) in Filter.atTop,
+                        (1 - ε) * 2 ^ L ≤
+                          ↑{a |
+                                |↑(CollatzAnalytic.ActualBallotShortIntervalVarianceBase.ballotWindowCount L
+                                            (2 ^ (L - K)) a) /
+                                        ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0
+                                            0 L) -
+                                      2 ^ (-↑K)| ≤
+                                  ε * 2 ^ (-↑K)}.card) ∧
+            (∀ (u r u' q q' : ℕ),
+                1 ≤ u →
+                  1 ≤ r →
+                    Odd q →
+                      Odd q' →
+                        2 ^ (r + u') * q' = 3 ^ u * q + (2 ^ r - 1) →
+                          (2 ∣ r → 3 ∣ q') ∧
+                            (Odd r →
+                              ¬3 ∣ q' ∧
+                                ∀ (H : ℕ),
+                                  1 ≤ H →
+                                    q' < 3 ^ H →
+                                      2 ^ r < 3 ^ H →
+                                        ↑u ≤
+                                          ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H *
+                                            Real.log (max (↑(r + u') / ↑H) 4) ^ 2)) ∧
+              (∀ (u r u' q q' H₂ H₃ : ℕ),
+                  1 ≤ u →
+                    1 ≤ r →
+                      Odd q →
+                        Odd q' →
+                          Odd r →
+                            2 ^ (r + u') * q' = 3 ^ u * q + (2 ^ r - 1) →
+                              1 ≤ H₂ →
+                                q < 2 ^ H₂ →
+                                  r ≤ H₂ →
+                                    1 ≤ H₃ →
+                                      q' < 3 ^ H₃ →
+                                        2 ^ r < 3 ^ H₃ →
+                                          ↑(r + u') ≤
+                                              ↑CollatzAnalytic.BugeaudLaurentTwoAdicRatioBase.C_BL * ↑H₂ *
+                                                Real.log (max (↑u / ↑H₂) 4) ^ 2 ∧
+                                            ↑u ≤
+                                                ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H₃ *
+                                                  Real.log (max (↑(r + u') / ↑H₃) 4) ^ 2 ∧
+                                              ¬3 ∣ q') ∧
+                ∃ u r u' q q',
+                  1 ≤ u ∧ 1 ≤ r ∧ Odd q ∧ Odd q' ∧ Odd r ∧ ¬3 ∣ q' ∧ 2 ^ (r + u') * q' = 3 ^ u * q + (2 ^ r - 1) ∧ 1 < q
+'CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.unconditional_real_mellin_wrap_and_cross_adelic_equidist_core : (∀
+    (n y : ℕ),
+    1 ≤ n →
+      y < 2 ^ (n - 1) →
+        3 ∣ 2 * y + CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.wrapKappa n y * 2 ^ n - 1 ∧
+          CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.oddWrapPreimage n y < 2 ^ n ∧
+            (3 * CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.oddWrapPreimage n y + 1) % 2 ^ n =
+                2 * y % 2 ^ n ∧
+              (CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.wrapKappa n y = 0 ↔ y % 3 = 2) ∧
+                (CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.wrapKappa n y ≠ 0 →
+                  2 ^ n ≤ 3 * CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.oddWrapPreimage n y + 1)) ∧
+  (∀ (L : ℕ) (R σ : ℝ),
+      2 ≤ L →
+        1 < R →
+          0 < σ →
+            CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.realMellinSum L R σ =
+                (3 / 2) ^ σ / 3 *
+                    (CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.realMellinStepOneSum L R σ +
+                      2 *
+                        (CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal (-2 / 3) *
+                            CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.realMellinStepOneChar L R σ).re) +
+                  CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.realMellinWrapTail L R σ ∧
+              0 ≤ CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.realMellinWrapTail L R σ ∧
+                CollatzAnalytic.ExactIntegerWrapAndRealMellinTransferBase.realMellinWrapTail L R σ ≤
+                  3 ^ σ * 2 ^ (-σ * ↑L) *
+                    ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)) ∧
+    (∀ (K : ℕ),
+        1 ≤ K →
+          (∀ (z : ℕ),
+              1 ≤ z →
+                3 ^ K ∣ z + 1 →
+                  3 ^ K - 1 ≤ z ∧ ∀ (R σ : ℝ), 0 < R → 0 < σ → (↑z + R) ^ (-σ) ≤ (↑(3 ^ K - 1) + R) ^ (-σ)) ∧
+            ∃ z, 1 ≤ z ∧ z = 1 ∧ 3 ^ K ∣ z - 1) ∧
+      (∀ (L W : ℕ),
+          W ≤ 2 ^ L →
+            ∀ (S : Finset (ZMod (2 ^ L))),
+              CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winMean L W S *
+                    (1 - CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winMean L W S) ≤
+                  CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winVar L W S ∧
+                (CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winVar L W S =
+                    CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winMean L W S *
+                      (1 - CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winMean L W S) ↔
+                  ∀ (a : ZMod (2 ^ L)),
+                    CollatzAnalytic.TranslationVarianceExtinctionBarrierBase.winCount L W S a ≤ 1)) ∧
+        (∀ (k : ℕ) (b : ℤ),
+            b ≠ 0 →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∀ᶠ (L : ℕ) in Filter.atTop,
+                    ∀ (r : ZMod (2 ^ L)),
+                      3 ^ k * r = ↑b →
+                        ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ < ε) ∧
+          (∀ (k a : ℕ),
+              1 ≤ k →
+                ¬3 ∣ a →
+                  ∀ (s : ℤ),
+                    Filter.Tendsto
+                      (fun L =>
+                        ‖(∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                              CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                                (↑s * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val /
+                                    2 ^ L +
+                                  ↑a * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val /
+                                    ↑(3 ^ k))) /
+                            ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)‖)
+                      Filter.atTop (nhds 0)) ∧
+            (∀ (k c : ℕ),
+                1 ≤ k →
+                  c < 3 ^ k →
+                    Filter.Tendsto
+                      (fun L =>
+                        ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                                (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val % 3 ^ k =
+                                  c}.card /
+                          ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                      Filter.atTop (nhds (3 ^ (-↑k)))) ∧
+              Filter.Tendsto
+                (fun L =>
+                  ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                          (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val % 3 = 2}.card /
+                    ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                Filter.atTop (nhds (1 / 3))
+'CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.unconditional_real_mellin_wrap_and_cross_adelic_equidist_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore.unconditional_odd_profinite_and_future_parity_equidist_core : (∀
+    (L q₀ v m : ℕ) (b : ℤ) (r : ZMod (2 ^ L)),
+    2 ≤ L →
+      2 ≤ q₀ →
+        ¬2 ∣ q₀ →
+          ¬3 ∣ q₀ →
+            v ≤ m →
+              b.natAbs.Coprime q₀ →
+                ↑(3 ^ v * q₀) * r = ↑b →
+                  b.natAbs * 3 ^ (m - v) < 2 ^ (L - 1) →
+                    2 ^ L ≤ 2 * q₀ * min (3 ^ m * r).val (2 ^ L - (3 ^ m * r).val)) ∧
+  (∀ (K : ℕ → ℕ),
+      (∀ (L : ℕ), 1 ≤ K L) →
+        Filter.Tendsto (fun L => Real.log (↑L / (↑(K L) + 1)) / Real.log (Real.log ↑L)) Filter.atTop Filter.atTop →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (L : ℕ) in Filter.atTop,
+                ∀ (q : ℕ),
+                  Odd q →
+                    q < 2 ^ K L →
+                      ∀ (b : ℤ),
+                        b ≠ 0 →
+                          b.natAbs < 2 ^ K L →
+                            ∀ (r : ZMod (2 ^ L)),
+                              ↑q * r = ↑b →
+                                ‖CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r‖ <
+                                  ε) ∧
+    (∀ (q a : ℕ),
+        Odd q →
+          3 ≤ q →
+            ¬q ∣ a →
+              ∀ (s : ℤ),
+                Filter.Tendsto
+                  (fun L =>
+                    ‖(∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                          CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                            (↑s * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val / 2 ^ L +
+                              ↑a * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val / ↑q)) /
+                        ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)‖)
+                  Filter.atTop (nhds 0)) ∧
+      (∀ (q c : ℕ),
+          Odd q →
+            c < q →
+              Filter.Tendsto
+                (fun L =>
+                  ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                          (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val % q = c}.card /
+                    ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                Filter.atTop (nhds (↑q)⁻¹)) ∧
+        (∀ (L : ℕ),
+            1 ≤ L →
+              ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC L w <
+                    3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w *
+                      CollatzAnalytic.LiftedTailSupermartingaleAndFutureParityBase.zNegSeed L w ∧
+                  2 ^ L ∣
+                      3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w *
+                          CollatzAnalytic.LiftedTailSupermartingaleAndFutureParityBase.zNegSeed L w -
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finWordC L w ∧
+                    CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w +
+                        CollatzAnalytic.LiftedTailSupermartingaleAndFutureParityBase.xNegEnd L w =
+                      3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w) ∧
+          (∀ (L k : ℕ),
+              1 ≤ L →
+                1 ≤ k →
+                  ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                    ∀ (u : Fin k → Bool),
+                      CollatzAnalytic.LiftedTailSupermartingaleAndFutureParityBase.parityWordOfNat k
+                            (CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) =
+                          u ↔
+                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (L + k)
+                              (CollatzAnalytic.LiftedTailSupermartingaleAndFutureParityBase.appendBits L k w u)).val <
+                          2 ^ L) ∧
+            (∀ (k : ℕ),
+                1 ≤ k →
+                  ∀ (u : Fin k → Bool) (r : ℤ),
+                    r ≠ 0 →
+                      Filter.Tendsto (fun L => ‖CollatzAnalytic.LiftedTailSupermartingaleBase.liftedTailNu L k u ↑r‖)
+                        Filter.atTop (nhds 0)) ∧
+              (∀ (k c : ℕ),
+                  1 ≤ k →
+                    c < 2 ^ k →
+                      Filter.Tendsto
+                        (fun L =>
+                          ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                                  CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % 2 ^ k = c}.card /
+                            ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                        Filter.atTop (nhds (2 ^ (-↑k)))) ∧
+                ∀ (u r u' q q' : ℕ),
+                  1 ≤ u →
+                    Odd q →
+                      Odd q' →
+                        2 ^ (r + u') * q' = 3 ^ u * q + (2 ^ r - 1) →
+                          (r = 1 → q.Coprime q') ∧ (r = 2 → 3 ∣ q' ∧ q.Coprime (q' / 3))
+'CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore.unconditional_odd_profinite_and_future_parity_equidist_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.unconditional_z3_profinite_output_and_reflection_barrier_core : (∃
+    c₁,
+    0 < c₁ ∧
+      have K := fun L => ⌊c₁ * (Real.log ↑L / Real.log (Real.log ↑L))⌋₊;
+      Filter.Tendsto K Filter.atTop Filter.atTop ∧
+        Filter.Tendsto (fun L => CollatzAnalytic.ActualBallotShortIntervalVarianceBase.ballotWindowRelVar L (K L))
+            Filter.atTop (nhds 0) ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (L : ℕ) in Filter.atTop,
+                (1 - ε) * 2 ^ L ≤
+                  ↑{a |
+                        |↑(CollatzAnalytic.ActualBallotShortIntervalVarianceBase.ballotWindowCount L (2 ^ (L - K L))
+                                    a) /
+                                ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) -
+                              2 ^ (-↑(K L))| ≤
+                          ε * 2 ^ (-↑(K L))}.card) ∧
+  (∃ c₂,
+      0 < c₂ ∧
+        have Q := fun L => ⌊Real.exp (c₂ * (Real.log ↑L / Real.log (Real.log ↑L)))⌋₊;
+        Filter.Tendsto Q Filter.atTop Filter.atTop ∧
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ᶠ (L : ℕ) in Filter.atTop,
+                ∀ (q : ℕ),
+                  1 ≤ q →
+                    q ≤ Q L →
+                      Odd q →
+                        ∀ c < q,
+                          ↑q *
+                              |↑{w ∈
+                                            CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset
+                                              0 0 L |
+                                          (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val %
+                                              q =
+                                            c}.card /
+                                    ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0
+                                        L) -
+                                  (↑q)⁻¹| <
+                            ε) ∧
+    (∀ (q₀ : ℕ),
+        1 ≤ q₀ →
+          ¬3 ∣ q₀ →
+            ∀ (ζ : ℂ),
+              ‖ζ‖ = 1 →
+                ∀ (Δ : ℤ),
+                  ¬↑q₀ ∣ Δ →
+                    Filter.Tendsto
+                      (fun L => ‖CollatzAnalytic.TwistedModQBallotSupermartingaleBase.twistedQNu q₀ ζ 0 0 L ↑Δ‖)
+                      Filter.atTop (nhds 0)) ∧
+      (∀ (q₀ a : ℕ),
+          Odd q₀ →
+            3 ≤ q₀ →
+              ¬3 ∣ q₀ →
+                ¬q₀ ∣ a →
+                  ∀ (s : ℤ),
+                    Filter.Tendsto
+                      (fun L =>
+                        ‖(∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                              CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                                (↑s * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val /
+                                    2 ^ L +
+                                  ↑a * ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) / ↑q₀)) /
+                            ↑↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)‖)
+                      Filter.atTop (nhds 0)) ∧
+        (∀ (q₀ c : ℕ),
+            Odd q₀ →
+              ¬3 ∣ q₀ →
+                c < q₀ →
+                  Filter.Tendsto
+                    (fun L =>
+                      ↑{w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L |
+                              CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % q₀ = c}.card /
+                        ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))
+                    Filter.atTop (nhds (↑q₀)⁻¹)) ∧
+          (∀ (L : ℕ),
+              1 ≤ L →
+                ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                  ¬3 ∣ CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w ∧
+                    (L ≥ 3 →
+                      CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) = false →
+                        w ∈ CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L →
+                          Odd (CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) →
+                            CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % 18 = 11 ∨
+                              CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w % 18 = 17)) ∧
+            (∀ (L : ℕ),
+                2 ≤ L →
+                  (∀ w₁ ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                      ∀ w₂ ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w₁ ≠
+                          -CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w₂) ∧
+                    ∑ r, (CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r).re ^ 2 =
+                        2 ^ L /
+                          (2 * ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L)) ∧
+                      ∑ r, (CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotNu 0 0 L r).im ^ 2 =
+                        2 ^ L /
+                          (2 * ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L))) ∧
+              (∀ (L W : ℕ),
+                  1 ≤ L →
+                    2 ≤ W →
+                      W ≤ 2 ^ L →
+                        ∀ (μ : (Fin L → Bool) → ℝ),
+                          (∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                              0 < μ w) →
+                            ∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                                  μ w =
+                                1 →
+                              ↑(W - 1) / 2 ^ L +
+                                    ∑ r ∈ Finset.univ.erase 0,
+                                      (CollatzAnalytic.ReflectionFourierBarrierBase.winPosHat L W r).re *
+                                        (CollatzAnalytic.ReflectionFourierBarrierBase.muHat L μ r).re =
+                                  (CollatzAnalytic.ReflectionFourierBarrierBase.muWindowPos L W μ +
+                                      CollatzAnalytic.ReflectionFourierBarrierBase.muWindowNeg L W μ) /
+                                    2 ∧
+                                (μ fun x => true) / 2 ≤
+                                    (CollatzAnalytic.ReflectionFourierBarrierBase.muWindowPos L W μ +
+                                        CollatzAnalytic.ReflectionFourierBarrierBase.muWindowNeg L W μ) /
+                                      2 ∧
+                                  0 < (μ fun x => true) / 2 ∧
+                                    (CollatzAnalytic.ReflectionFourierBarrierBase.muWindowPos L W μ = 0 →
+                                      (μ fun x => true) / 2 ≤
+                                        ∑ r ∈ Finset.univ.erase 0,
+                                          (CollatzAnalytic.ReflectionFourierBarrierBase.winPosHat L W r).im *
+                                            (CollatzAnalytic.ReflectionFourierBarrierBase.muHat L μ r).im)) ∧
+                ∀ (L : ℕ),
+                  2 ≤ L →
+                    CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) = false →
+                      ∀ (r : ZMod (2 ^ L)),
+                        Odd r.val →
+                          CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFourierSum 0 0 L r =
+                            ∑
+                              w ∈
+                                CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0
+                                  (L - 1) with
+                              CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (L - 1) w =
+                                CollatzAnalytic.BallotShellParsevalBase.ballotMinM (L - 1),
+                              (if Odd (CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output (L - 1) w) then 1
+                                else -1) *
+                                CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                                  (r * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (L - 1) w).val)
+'CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.unconditional_z3_profinite_output_and_reflection_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core : (∀
+    (L : ℕ),
+    2 ≤ L →
+      ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+        (w = fun x => true) ∧ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w = -1 ∨
+          ∃ j,
+            ∃ (hj : j < L),
+              2 ≤ j ∧
+                (∀ (i : Fin L), ↑i < j → w i = true) ∧
+                  w ⟨j, hj⟩ = false ∧
+                    (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val % 2 ^ (j + 1) =
+                        2 ^ j - 1 ∧
+                      have u := fun i => w ⟨j + 1 + ↑i, ⋯⟩;
+                      have k := (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val / 2 ^ (j + 1);
+                      2 ^ (L - j) ∣
+                        (3 ^ j * (2 * ↑k + 1) -
+                            (2 * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (L - j - 1) u).val +
+                              1)).natAbs) ∧
+  (∀ (L K W : ℕ),
+      K ≤ L →
+        W ≤ 2 ^ K - 1 →
+          (fun x => true) ∉ CollatzAnalytic.PrefixSubtreeExcisionAndSignedParsevalBase.excised1KFinset L K ∧
+            ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+              (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val < W →
+                w ∈ CollatzAnalytic.PrefixSubtreeExcisionAndSignedParsevalBase.excised1KFinset L K) ∧
+    (∀ (L : ℕ),
+        2 ≤ L →
+          ∀ (f : (Fin L → Bool) → ℝ),
+            ∑ r, (CollatzAnalytic.PrefixSubtreeExcisionAndSignedParsevalBase.signedHat L f r).re ^ 2 =
+                2 ^ L / 2 *
+                  ∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L, f w ^ 2 ∧
+              ∑ r, (CollatzAnalytic.PrefixSubtreeExcisionAndSignedParsevalBase.signedHat L f r).im ^ 2 =
+                2 ^ L / 2 *
+                  ∑ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L, f w ^ 2) ∧
+      (∀ (L : ℕ),
+          2 ≤ L →
+            CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) = true →
+              ∀ (lam : ℝ),
+                CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.treeLaplace L lam =
+                  (1 + Real.exp (-lam * 2 ^ (L - 1))) *
+                    CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.treeLaplace (L - 1) lam) ∧
+        (∀ (L : ℕ),
+            2 ≤ L →
+              CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) = false →
+                ∀ (lam : ℝ),
+                  CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.treeLaplace L lam =
+                    (1 + Real.exp (-lam * 2 ^ (L - 1))) *
+                        CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.treeLaplace (L - 1) lam -
+                      ∑
+                        w ∈
+                          CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 (L - 1) with
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (L - 1) w =
+                          CollatzAnalytic.BallotShellParsevalBase.ballotMinM (L - 1),
+                        Real.exp
+                            (-lam * ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (L - 1) w).val) *
+                          if Odd (CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output (L - 1) w) then
+                            Real.exp (-lam * 2 ^ (L - 1))
+                          else 1) ∧
+          (∀ (L W : ℕ),
+              1 ≤ W →
+                ∀ (lam : ℝ),
+                  0 < lam →
+                    Real.exp (-1) * ↑(CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.posWindowCount L W) ≤
+                        CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.treeLaplace L (1 / ↑W) ∧
+                      Real.exp (-lam) ≤ CollatzAnalytic.TreeLaplaceRecursionAndBilinearSplitBase.treeLaplaceNeg L lam) ∧
+            (∀ (B L : ℕ),
+                1 ≤ B →
+                  ∀ (hBL : B < L),
+                    ∀ w ∈ CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0 L,
+                      have u := fun i => w ⟨↑i, ⋯⟩;
+                      have v := fun i => w ⟨B + ↑i, ⋯⟩;
+                      ((CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val < 2 ^ B ↔
+                          ↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output B u) =
+                            CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (L - B) v) ∧
+                        ((CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w).val < 2 ^ B →
+                          3 ^ CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes B u < 2 ^ (L - B) →
+                            CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output B u =
+                              (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (L - B) v).val)) ∧
+              (∀ (L v : ℕ),
+                  2 ≤ L →
+                    v ≤ L - 2 →
+                      ∀ (s : ZMod (2 ^ (L - v))),
+                        Odd s.val →
+                          let t := L - v;
+                          CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFourierSum 0 0 L
+                              ↑(s.val * 2 ^ v) =
+                            ∑
+                              p ∈
+                                CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0
+                                  (t - 1),
+                              (↑(CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.ballotCompletion L t
+                                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (t - 1) p + 1) -
+                                      CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.ballotCompletion L t
+                                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (t - 1) p)) *
+                                  if Odd (CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output (t - 1) p) then 1
+                                  else -1) *
+                                CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB t
+                                  (s *
+                                    ↑(CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage (t - 1) p).val)) ∧
+                (∀ (L : ℕ),
+                    2 ≤ L →
+                      (∀ v ≤ L - 2,
+                          have t := L - v;
+                          CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.dyadicShellL2 L v =
+                            2 ^ (t - 1) /
+                                ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) ^
+                                  2 *
+                              ∑
+                                p ∈
+                                  CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotFinset 0 0
+                                    (t - 1),
+                                ↑(CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.ballotCompletion L t
+                                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (t - 1) p + 1) -
+                                      CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.ballotCompletion L t
+                                        (CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes (t - 1) p)) ^
+                                  2) ∧
+                        CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.dyadicShellL2 L (L - 1) = 1 ∧
+                          ∑ v ∈ Finset.range L,
+                              CollatzAnalytic.AllShellMalliavinCompletionDerivativeBase.dyadicShellL2 L v =
+                            2 ^ L /
+                                ↑(CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase.ballotCount 0 0 L) -
+                              1) ∧
+                  (∀ (u₀ u₁ q₀ q₁ : ℕ),
+                      Odd q₁ →
+                        2 ^ (1 + u₁) * q₁ = 3 ^ u₀ * q₀ + 1 →
+                          1 ≤ u₀ →
+                            1 ≤ u₁ →
+                              ¬4 ∣ 3 ^ u₁ * q₁ - 1 → (Odd u₁ → q₁ % 12 = 1) ∧ (Even u₁ → q₁ % 12 = 11) ∧ ¬3 ∣ q₁) ∧
+                    (∃ C,
+                        0 < C ∧
+                          ∀ (L : ℕ),
+                            2 ≤ L →
+                              ↑{w ∈ CollatzAnalytic.ZeroZeroFreeSupercriticalSubshiftBase.no00BallotFinset L |
+                                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w ≤
+                                          CollatzAnalytic.BallotShellParsevalBase.ballotMinM L + L / 100}.card /
+                                  ↑(CollatzAnalytic.ZeroZeroFreeSupercriticalSubshiftBase.no00BallotFinset L).card ≤
+                                C * (39 / 40) ^ L) ∧
+                      ∃ C,
+                        0 < C ∧
+                          ∀ (L : ℕ),
+                            2 ≤ L →
+                              ∀ (r : ZMod (2 ^ L)),
+                                ‖(∑ w ∈ CollatzAnalytic.ZeroZeroFreeSupercriticalSubshiftBase.no00BoundaryFinset L,
+                                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                                          (r * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w)) /
+                                      ↑(CollatzAnalytic.ZeroZeroFreeSupercriticalSubshiftBase.no00BallotFinset
+                                            L).card‖ ≤
+                                  C * (39 / 40) ^ L
+'CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -23145,6 +25327,54 @@ CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_
 'CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore.mellin_conductor_shell_and_top_shell_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore.aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore.l4_twin_parallelogram_and_single_slice_mellin_clearance_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore.pascal_ray_greens_function_and_weighted_mellin_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore.pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore.actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore.unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore.unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore.unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore.unconditional_universal_gap_and_exponential_density_one_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore.unconditional_zero_dim_spectrum_and_ballot_excursion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.unconditional_real_mellin_wrap_and_cross_adelic_equidist_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore.unconditional_odd_profinite_and_future_parity_equidist_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.unconditional_z3_profinite_output_and_reflection_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

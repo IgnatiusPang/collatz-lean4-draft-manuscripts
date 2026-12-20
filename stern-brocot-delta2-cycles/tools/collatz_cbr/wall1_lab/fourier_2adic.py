@@ -10,6 +10,7 @@ from itertools import accumulate, chain, combinations, repeat
 import math
 from typing import Dict, Optional, Sequence, Tuple
 
+from .domain_base import BaseDomainAnalyzer
 from .grid2d import (
     CRAMER_TILT,
     LOG2_DIV_LOG3,
@@ -802,8 +803,12 @@ def binomial_markov_conductor_shell_decomp(
     }
 
 @dataclass(frozen=True)
-class TwoAdicFourierAnalyzer:
+class TwoAdicFourierAnalyzer(BaseDomainAnalyzer):
     """Immutable OOP facade over 2-adic Fourier transfer, Gauss-sum, and Mellin operators."""
+
+    @property
+    def domain_name(self) -> str:
+        return "two_adic_fourier"
 
     odd_shell_l2_closed_form = staticmethod(odd_shell_l2_closed_form)
     exact_mu_transfer_step = staticmethod(exact_mu_transfer_step)

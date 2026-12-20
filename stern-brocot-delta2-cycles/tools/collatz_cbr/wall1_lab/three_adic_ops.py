@@ -10,6 +10,7 @@ from itertools import accumulate, groupby, product, repeat, takewhile
 import math
 from typing import Callable, Dict, Optional, Sequence, Tuple
 
+from .domain_base import BaseDomainAnalyzer
 from .grid2d import (
     CRAMER_TILT,
     LOG2_3,
@@ -845,8 +846,12 @@ def krasikov_mod3_backward_and_return_profile(
     }
 
 @dataclass(frozen=True)
-class ThreeAdicAnalyzer:
+class ThreeAdicAnalyzer(BaseDomainAnalyzer):
     """Immutable OOP facade over 3-adic FFT, hybrid 2/3-adic, carry-automaton, and Krasikov operators."""
+
+    @property
+    def domain_name(self) -> str:
+        return "three_adic"
 
     radix3_fft = staticmethod(radix3_fft)
     three_adic_unit_dft = staticmethod(three_adic_unit_dft)

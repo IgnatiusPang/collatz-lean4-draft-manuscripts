@@ -26,14 +26,9 @@ from .math_primitives import (
 )
 
 
+from .domain_base import mark_complex_slot as _mark_complex_slot
+
 _P_TILT = CRAMER_TILT.p
-
-
-
-
-def _mark_complex_slot(buf: list, idx: int) -> list:
-    buf[idx] += 1.0 + 0.0j
-    return buf
 
 
 

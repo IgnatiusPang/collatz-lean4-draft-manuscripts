@@ -35,6 +35,19 @@ class AsciiTable:
         body_lines = tuple(map(_render_row, str_rows))
         return "\n".join((header_line, sep_line) + body_lines)
 
+    def format_dicts(
+        self,
+        headers: Sequence[str],
+        keys: Sequence[str],
+        rows: Sequence[Dict[str, object]],
+        default: str = "",
+    ) -> str:
+        """Render aligned right-justified ASCII table from dictionary rows loop-free."""
+        return self.format_table(
+            tuple(headers),
+            tuple(map(lambda r: tuple(map(lambda k: str(r.get(k, default)), keys)), rows)),
+        )
+
     @staticmethod
     def parse_int_csv(raw: str) -> List[int]:
         """Parse comma-separated integers cleanly without imperative loops."""
@@ -143,6 +156,16 @@ def format_table(headers: Sequence[str], rows: Sequence[Sequence[object]]) -> st
     return _DEFAULT_TABLE.format_table(headers, rows)
 
 
+def format_dict_table(
+    headers: Sequence[str],
+    keys: Sequence[str],
+    rows: Sequence[Dict[str, object]],
+    default: str = "",
+) -> str:
+    """Format dictionary rows into an aligned ASCII table loop-free."""
+    return _DEFAULT_TABLE.format_dicts(headers, keys, rows, default=default)
+
+
 def parse_int_csv(raw: str) -> List[int]:
     """Parse a comma-separated list of integers loop-free."""
     return _DEFAULT_TABLE.parse_int_csv(raw)
@@ -165,6 +188,7 @@ __all__ = [
     "ProbeSubcommandSpec",
     "SubcommandSpec",
     "emit_output",
+    "format_dict_table",
     "format_table",
     "parse_int_csv",
 ]

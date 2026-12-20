@@ -81,11 +81,6 @@ class PositiveStoppingBallotAnchorHypothesis(Hypothesis):
 
 
 
-def _k_for_mode(b_len: int, mode_k: str) -> int:
-    """Map target-window mode (`half`, `q3`, `bsub2`) to window bit-width `k < b_len`."""
-    return mode_k_selector(b_len, mode_k, clamp=False)
-
-
 def v3_renorm_peeling_and_shifted_phys_audit(
     max_bits: int = 14,
     max_ballot_bits: int = 12,
@@ -97,7 +92,7 @@ def v3_renorm_peeling_and_shifted_phys_audit(
 
     def _run_pair(item: Tuple[int, str]) -> Dict[str, object]:
         b_len, mode_k = item
-        k_bits = _k_for_mode(b_len, mode_k)
+        k_bits = mode_k_selector(b_len, mode_k, clamp=False)
         inc_bal = (b_len == bal_b) and (mode_k == "bsub2")
         prof = v3_renorm_peeling_and_shifted_phys_profile(
             b_len=b_len, k_bits=k_bits, a_val=3, c_val=1, include_ballot=inc_bal

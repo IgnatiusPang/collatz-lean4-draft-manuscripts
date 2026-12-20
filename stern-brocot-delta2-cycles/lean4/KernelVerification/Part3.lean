@@ -43,6 +43,7 @@ import CollatzAnalytic.Campaign80ConditionalTier3AMasterTheoremAndSeamNormalForm
 import CollatzAnalytic.Campaign82Seam1Sub87AndSeam2Decomposition
 import CollatzAnalytic.Campaign84UnconditionalTier3CStage1AndSupercriticalPromotion
 import CollatzAnalytic.Campaign85ZeroPremiseSubUnitPowerSummabilityAndBallotHorizon
+import CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore
 import CollatzAnalytic.Campaign86ExponentialBallotHorizonAndCycleMedianFloor
 import CollatzAnalytic.Campaign87ParametricCheckpointSeamCollapse
 import CollatzAnalytic.UnifiedBallotConeCollatzReductionCore
@@ -79,6 +80,20 @@ import CollatzAnalytic.TwinGeometricMeanAndJensenDiagonalBarrierCore
 import CollatzAnalytic.CosetGeometricMeanComplexDiamondAndAbsCosBarrierCore
 import CollatzAnalytic.TransferOperatorCosetAMGMAndSpikeBarrierCore
 import CollatzAnalytic.MellinConductorShellAndTopShellBarrierCore
+import CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore
+import CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore
+import CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore
+import CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore
+import CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore
+import CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore
+import CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore
+import CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore
+import CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore
+import CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore
+import CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore
+import CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore
+import CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore
+import CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore
 import UnconditionalFlagships
 import MainTheorem
 
@@ -86,7 +101,7 @@ import MainTheorem
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
 Continuation of `KernelVerification.Part2` explicitly resolving, type-checking, and printing the
-kernel axiom footprint of declarations `392-462`:
+kernel axiom footprint of declarations `392-614` (`223` declarations in `Part3`):
 - `392-415`: Standalone unconditional Tao (2019) + Tao (2022) Remark 1.16 natural-density-one
   and critical-`L^p` / critical `p = 2` sub-polynomial shell bounds (`74` integrated modules).
 - `416-432`: Campaigns 58–60 OpenAI composite `abc` & period adapters, exact tree-martingale
@@ -685,4 +700,87 @@ kernel axiom footprint of declarations `392-462`:
 #check @CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core
 #print axioms CollatzAnalytic.PositiveOffsetCycleExitAndResidueDictionaryCore.positive_offset_cycle_ballot_exit_and_residue_dictionary_core
 
-/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-19 -/
+-- 595. Phase-Twisted L^4 Twin-Parallelogram, Discrete-DFT Single-Hamming-Slice L^4, Exact Binomial Mellin Convolution, & Unconditional 96.32%/96.37% Bit-Clearance (#595, Baby Problem B Side A)
+#check @CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore.l4_twin_parallelogram_and_single_slice_mellin_clearance_core
+#print axioms CollatzAnalytic.L4TwinParallelogramAndSingleSliceMellinCore.l4_twin_parallelogram_and_single_slice_mellin_clearance_core
+
+-- 596. Wu-Horizon Aperiodic Strict-Ballot Collatz Reduction, Arbitrary-k Multiplicative Run-Pair Telescoping, Reciprocal Even-State Sum Bound, & High-Plateau 3-Log Height Ceiling (#596, Side A Framing / Non-Closure)
+#check @CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore.aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core
+#print axioms CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore.aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core
+
+-- 597. Multi-Run Adelic Product, Super-Logarithmic Subspace Ceiling, Past-Future MITM Lock, & Aperiodic Local-Time (#597, Side A Framing / Subspace Bridges)
+#check @CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore.multirun_adelic_subspace_ceiling_and_mitm_core
+#print axioms CollatzAnalytic.MultiRunAdelicProductSubspaceCeilingAndMitmCore.multirun_adelic_subspace_ceiling_and_mitm_core
+
+-- 598. Elementary 2-Adic Valuation-Peeling Subspace Non-Degeneracy & Super-Logarithmic Zero-Run Discharge (#598, Side A Diophantine Non-Degeneracy / Non-Closure of Regime B)
+#check @CollatzAnalytic.SubspaceNonDegeneracyAndSuperlogZeroRunCore.two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core
+#print axioms CollatzAnalytic.SubspaceNonDegeneracyAndSuperlogZeroRunCore.two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core
+
+-- 599. Actual-Orbit Schlickewei Super-Logarithmic Zero-Run Discharge, Atomic r_i in {1, 2} Unit Compression, & Universal Bi-Radix Krasikov-Lagarias Barrier (#599, Side A + Side B / Non-Closure of Regime B)
+#check @CollatzAnalytic.ActualOrbitSchlickeweiAndKrasikovBarrierCore.actual_orbit_schlickewei_superlog_zero_runs_and_krasikov_barrier_core
+#print axioms CollatzAnalytic.ActualOrbitSchlickeweiAndKrasikovBarrierCore.actual_orbit_schlickewei_superlog_zero_runs_and_krasikov_barrier_core
+
+-- 600. Pascal-Triangle Negative-Binomial Ray Green's Function, Mod-3 Sibling Diff, & Zero-Wrap Weighted Mellin Eigenvalue Barrier (#600, Side A + Side B / Non-Closure of Regime B)
+#check @CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore.pascal_ray_greens_function_and_weighted_mellin_barrier_core
+#print axioms CollatzAnalytic.PascalRayGreensAndWeightedMellinBarrierCore.pascal_ray_greens_function_and_weighted_mellin_barrier_core
+
+-- 601. Coherent D = 2 Pascal Physical Supermartingale, h = 4 Quiet-Chain Forcing & 86.4% Sibling Ejection, Ridout 100% delta = 0 Clearance, & Weyl Equidistribution (#601, Side A delta = 0 Breakthrough / Non-Closure of Linear delta = 0.06 & Collatz)
+#check @CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore.pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core
+#print axioms CollatzAnalytic.RidoutWeylEquidistributionAndDeltaZeroClearanceCore.pascal_supermartingale_ridout_delta_zero_clearance_and_weyl_equidistribution_core
+
+-- 602. Actual Strict-Ballot Tree Weyl Equidistribution, Adaptive h = 7 Forcing, & Pure-Free Fork Annihilation (#602, Side A delta = 0 Conditional Ridout / 0-Axiom Tree Branching; Non-Closure of Linear delta = 0.06 & Collatz)
+#check @CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore.actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core
+#print axioms CollatzAnalytic.ActualBallotTreeWeylEquidistributionCore.actual_strict_ballot_tree_weyl_equidistribution_and_fork_annihilation_core
+
+-- 603. Actual Ballot-Tree Subexponential 2^{o(L)} Uniform L^infty Vanishing & Linear-Delta (0 < delta < 1/6) Uniform Spectral Gap < 1 (#603, Side A Conditional N = 2 Variable-r Schlickewei / 0-Axiom Truncated Supermartingale; Non-Closure of Linear delta = 0.06 L^2 Ceiling & Collatz)
+#check @CollatzAnalytic.SubexponentialAndLinearDeltaBallotTreeGapCore.actual_ballot_tree_subexponential_uniform_vanishing_and_linear_delta_spectral_gap_core
+#print axioms CollatzAnalytic.SubexponentialAndLinearDeltaBallotTreeGapCore.actual_ballot_tree_subexponential_uniform_vanishing_and_linear_delta_spectral_gap_core
+
+-- 604. Actual Ballot-Tree Half-Bandwidth (0 < delta < 1/2) Uniform L^infty Vanishing via minLoud & 2-Adic Interval-Merging Peeling (#604, Side A Conditional (M+1)-Variable S-Adic Schlickewei / 0-Axiom minLoud & Peeling; Non-Closure of Linear delta = 0.06 L^2 Ceiling & Collatz)
+#check @CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore.actual_ballot_tree_half_bandwidth_uniform_vanishing_and_interval_peeling_core
+#print axioms CollatzAnalytic.HalfBandwidthLinearDeltaBallotVanishingCore.actual_ballot_tree_half_bandwidth_uniform_vanishing_and_interval_peeling_core
+
+-- 605. Unconditional Effective 2-Adic Two-Logarithm Theorem (C_2log = 94080000), minLoud = Omega(log L / log log L), Subexponential & Quasi-Linear Fourier Decay, Full Weyl Equidistribution, & Quantitative Arc Discrepancy Directly on C_L (#605, Side A 100% Unconditional 0-Axiom; Non-Closure of Linear Bandwidth delta = 0.06 & Collatz)
+#check @CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core
+#print axioms CollatzAnalytic.UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core
+
+#check @CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore.unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core
+#print axioms CollatzAnalytic.UnconditionalLinearDeltaBallotAndRunPairCore.unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core
+
+-- 607. Unconditional Adelic 2/3-Adic Duality, 3-Adic Weyl Equidistribution & Discrepancy, 3-Adic Bugeaud-Laurent (C_BL3 = 345,600), minLoud3 Ratio Bound, & High-Ray Smooth-Ray Vanishing / Spectral Gap up to (1 - eps) L on Actual C_L (#607, Side A 100% Unconditional 0-Axiom; Non-Closure of Generic Large-Cofactor High Frequencies, #595's 96.693% L^2 Ceiling, & Collatz)
+#check @CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore.unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core
+#print axioms CollatzAnalytic.UnconditionalAdelicDualityAndHighRayBallotCore.unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core
+
+-- 608. Unconditional Exact Conductor-Shell L^2 Parseval, Raney + Exponential-Tilt Slack Concentration, Bridge-Free 2/3-Adic Prefix-Suffix Splitting, Arbitrary-Node minLoud3 Bound, & Full-Dimension 2^{floor((1 - eps) L)} Perturbed-Ray Vanishing / Linear-Cofactor Spectral Gap on Actual C_L (#608, Side A 100% Unconditional 0-Axiom; Non-Closure of Generic Unstructured Frequencies, #595's 96.693% L^2 Ceiling, & Collatz)
+#check @CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore.unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core
+#print axioms CollatzAnalytic.UnconditionalFullDimensionAdelicPerturbedRayCore.unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core
+
+-- 609. Unconditional Universal 7/8 Spectral Gap (all 2^L - 4 non-trivial r), Top-Two-Conductor Dirichlet-Mellin Vanishing, Sturmian Free-Depth {2, 3}-Gap Diamond Supermartingale (lambdaFree6 = 11999/12000), h = 6 Three-Step Bridge Forcing & Bottom-Up Unique-Lift Bound, & Exponential Decay on Full Density 1 - 2^{-L/4+1} of Odd Frequencies Directly on Actual C_L (#609, Side A 100% Unconditional 0-Axiom; Non-Closure of E_L^{free}, #595's 96.693% L^2 Ceiling, & Collatz)
+#check @CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore.unconditional_universal_gap_and_exponential_density_one_core
+#print axioms CollatzAnalytic.UnconditionalUniversalGapAndExponentialDensityOneCore.unconditional_universal_gap_and_exponential_density_one_core
+
+-- 610. Unconditional Zero-Dimension Full-Dual-Group Exponential & Super-Polynomial Decay, High-p Odd-Shell Moment Collapse, Discrete Optional-Stopping Martingale Ballot Barrier, Exact Two-Sided |C_L| Order, Uniform Excursion Carry-Ratio Tightness & Sharp Adelic Coupling, & Pruned Boundary-Slice mod-3/mod-9 Rigidity & Exact Spike Identity Directly on Actual C_L (#610, Side A 100% Unconditional 0-Axiom; Non-Closure of Permanent Boundary Spikes 3^{m_0 - O(1)}, #595's 96.693% L^2 Ceiling, & Collatz)
+#check @CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore.unconditional_zero_dim_spectrum_and_ballot_excursion_core
+#print axioms CollatzAnalytic.UnconditionalZeroDimSpectrumAndBallotExcursionCore.unconditional_zero_dim_spectrum_and_ballot_excursion_core
+
+-- 611. Unconditional Zero-Exception Tilted Ballot Measures (Exact Equivalence, 2^d-Coset Vanishing, Critical O(1/L) All-Odd Vanishing, Supercritical Exponential All-Top-d-Shell Vanishing), Exact Dyadic-Shell Parseval Short-Interval Variance & Almost-All Translate Equidistribution on C_L, & Symmetric Bi-Directional 2-Adic / 3-Adic Bugeaud-Laurent Run-Pair Locking (#611, Side A 100% Unconditional 0-Axiom; Non-Closure of #595's 96.693% L^2 Ceiling, Regime-B h_min=2 Linear-Arity Chains, & Collatz)
+#check @CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core
+#print axioms CollatzAnalytic.UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core
+
+-- 612. Unconditional Exact Integer Odd-Wrap Formula, 1-Step R_{>0} x Z_3 x Z_2 Smoothed Real-Mellin Cubic-Character Transfer & 1^K Dirac Suppression, Universal Translation-Variance Poisson-Floor Barrier (Side B), Rational 3-Adic Frequency Vanishing, & Joint R/Z x Z/3^k Z Equidistribution (Including Unconditional 1/3 Unwrapped mod-3 Density) Directly on Actual Unweighted C_L (#612, Side A/Side B Unconditional 0-Axiom; Non-Closure of #595's 96.693% L^2 Ceiling, Regime-B h_min=2 Linear-Arity Chains, & Collatz)
+#check @CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.unconditional_real_mellin_wrap_and_cross_adelic_equidist_core
+#print axioms CollatzAnalytic.UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.unconditional_real_mellin_wrap_and_cross_adelic_equidist_core
+
+-- 613. Unconditional Elementary Odd-Divisor Phase Floor, Subexponential Odd Rational-Ray Vanishing, Full Joint R/Z x Z/qZ Odd-Profinite Equidistribution, Exact 3-Adic Reflection Duality, Future-Parity Lift Bijection, Lifted-Tail Fourier Vanishing, 2^{-k} Post-Horizon Equidistribution, & Small-r Bezout Coprimality Directly on Actual Unweighted C_L (#613, Side A Unconditional 0-Axiom; Non-Closure of #595's 96.693% L^2 Ceiling, DE-0272, Regime-B h_min=2 Linear-Arity Chains, & Collatz)
+#check @CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore.unconditional_odd_profinite_and_future_parity_equidist_core
+#print axioms CollatzAnalytic.UnconditionalOddProfiniteAndFutureParityEquidistCore.unconditional_odd_profinite_and_future_parity_equidist_core
+
+-- 614. Unconditional Growing-Codimension Short-Interval Equidistribution, Growing Odd-Modulus Uniform Equidistribution, Full z3Output Coprime-to-3 Profinite Equidistribution via ZMod (q0 * 2^L) Twisted Supermartingale Vanishing, Bounce mod 18 Lock, Exact 50/50 Re/Im Parseval Equipartition, Universal Origin-Anchored Re/Im Reflection Barrier (Side B), & Exact Odd-Frequency Parity-Wave Collapse Directly on Actual Unweighted C_L (#614, Side A/Side B Unconditional 0-Axiom; Non-Closure of #595's 96.693% L^2 Ceiling, DE-0273, Regime-B h_min=2 Linear-Arity Chains, & Collatz)
+#check @CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.unconditional_z3_profinite_output_and_reflection_barrier_core
+#print axioms CollatzAnalytic.UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.unconditional_z3_profinite_output_and_reflection_barrier_core
+
+-- 615. Unconditional Prefix-Subtree Partition & 1^K Excision, Arbitrary-Signed-Real 50/50 Re/Im Parseval Equipartition (Side B), One-Sided Tree Laplace Recursion & Exact t = B Bilinear Tree Split, All-Shell Malliavin Completion-Derivative Parity-Wave Identity & Complete Dyadic-Shell Parseval Partition, Double-r=1 mod 12 Syracuse Lock, & 00-Free Supercritical Exponential Boundary-Band/Fourier-Spike Decay Directly on Actual Unweighted C_L (#615, Side A/Side B Unconditional 0-Axiom; Non-Closure of #595's 96.693% L^2 Ceiling, #612's Poisson Variance Floor, DE-0274, Regime-B h_min=2 on 000-Free/General C_L^{aper}, & Collatz)
+#check @CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core
+#print axioms CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core
+
+/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-20 -/

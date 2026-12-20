@@ -117,11 +117,6 @@ class ShadowLeadingZeroFloorHypothesis(Hypothesis):
 
 
 
-def _k_for_mode(b_len: int, mode_k: str) -> int:
-    """Map target-window mode (`half`, `q3`, `bsub2`) to window bit-width `k < b_len`."""
-    return mode_k_selector(b_len, mode_k, clamp=True)
-
-
 def top_conductor_peeling_audit(
     max_bits: int = 14,
     max_d: int = 6,
@@ -139,7 +134,7 @@ def top_conductor_peeling_audit(
     def _eval_combo(triple: Tuple[int, int, str]) -> Tuple[Tuple[int, int, str], Dict[str, object]]:
         b_len, d_val, k_mode = triple
         d_use = min(d_val, b_len - 2)
-        prof = top_conductor_peeling_profile(b_len, d_use, _k_for_mode(b_len, k_mode), a_val=3, c_val=1)
+        prof = top_conductor_peeling_profile(b_len, d_use, mode_k_selector(b_len, k_mode, clamp=True), a_val=3, c_val=1)
         return triple, prof
 
     rows = dict(map(_eval_combo, combos))
@@ -148,7 +143,7 @@ def top_conductor_peeling_audit(
     mod_aj_cap_viols = sum(int(row["mod_aj_cap_viol"]) for row in rows.values())
 
     f2_b = b_vals[0]
-    f2_prof = top_conductor_peeling_profile(f2_b, min(d_lim, 3), _k_for_mode(f2_b, "bsub2"), a_val=5, c_val=1)
+    f2_prof = top_conductor_peeling_profile(f2_b, min(d_lim, 3), mode_k_selector(f2_b, "bsub2", clamp=True), a_val=5, c_val=1)
     f5_id_viol = 1 if (float(f2_prof["peel_id_err"]) > 1e-10 or int(f2_prof["mod_aj_cap_viol"]) != 0) else 0
 
     last_b = b_vals[-1]
@@ -210,7 +205,7 @@ def mellin_top_holder_burgess_audit(
         b_len, k_mode = pair
         inc_bal = (k_mode == "bsub2") and (b_len <= bal_cap)
         prof = mellin_top_holder_burgess_profile(
-            b_len, _k_for_mode(b_len, k_mode), a_val=3, c_val=1, include_ballot=inc_bal
+            b_len, mode_k_selector(b_len, k_mode, clamp=True), a_val=3, c_val=1, include_ballot=inc_bal
         )
         return pair, prof
 
@@ -223,7 +218,7 @@ def mellin_top_holder_burgess_audit(
     bal_viols = sum(int(row["bal_viols"]) for row in rows.values())
 
     f2_prof = mellin_top_holder_burgess_profile(
-        10, _k_for_mode(10, "bsub2"), a_val=5, c_val=1, include_ballot=False
+        10, mode_k_selector(10, "bsub2", clamp=True), a_val=5, c_val=1, include_ballot=False
     )
     f5_mellin_viol = 1 if (
         float(f2_prof["mellin_top_parseval_err"]) > 1e-10

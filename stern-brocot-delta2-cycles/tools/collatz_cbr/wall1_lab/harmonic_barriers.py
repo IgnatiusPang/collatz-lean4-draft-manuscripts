@@ -10,6 +10,7 @@ from itertools import accumulate, product
 import math
 from typing import Dict, Optional, Sequence, Tuple
 
+from .domain_base import BaseDomainAnalyzer
 from .fourier_2adic import (
     dlog_g5_shell,
     dlog_shell_reps,
@@ -924,8 +925,12 @@ def vanderput_kl_transport_profile(
     }
 
 @dataclass(frozen=True)
-class HarmonicBarrierAnalyzer:
+class HarmonicBarrierAnalyzer(BaseDomainAnalyzer):
     """Immutable OOP facade over unwrapping halo, Postnikov, van der Corput, & van der Put barriers."""
+
+    @property
+    def domain_name(self) -> str:
+        return "harmonic_barriers"
 
     is_exact_cramer_hit = staticmethod(is_exact_cramer_hit)
     build_rational_unwrapping_halo = staticmethod(build_rational_unwrapping_halo)

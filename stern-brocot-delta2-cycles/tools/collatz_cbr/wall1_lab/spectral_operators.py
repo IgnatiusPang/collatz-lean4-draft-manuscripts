@@ -10,6 +10,7 @@ from itertools import accumulate, chain, repeat
 import math
 from typing import Dict, Sequence, Tuple
 
+from .domain_base import BaseDomainAnalyzer
 from .fourier_2adic import exact_mu_table_ac, radix2_fft
 from .grid2d import CRAMER_TILT, shortcut_prefix_step
 
@@ -915,8 +916,12 @@ def sum_product_energy_and_physical_lp_profile(
     }
 
 @dataclass(frozen=True)
-class SpectralOperatorAnalyzer:
+class SpectralOperatorAnalyzer(BaseDomainAnalyzer):
     """Immutable OOP facade over affine transfer, Rényi/Shmerkin L^q, Sobolev, & sum-product operators."""
+
+    @property
+    def domain_name(self) -> str:
+        return "spectral_operators"
 
     power_iteration_sigma = staticmethod(power_iteration_sigma)
     mat_mul_square = staticmethod(mat_mul_square)

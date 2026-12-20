@@ -9,6 +9,7 @@ from itertools import accumulate, islice, repeat, takewhile
 import math
 from typing import Dict, Optional, Sequence, Tuple
 
+from .domain_base import BaseDomainAnalyzer
 from .grid2d import (
     LOG2_3,
     strict_ballot_word_counts,
@@ -898,8 +899,12 @@ def branching_percolation_and_resultant_profile(
     }
 
 @dataclass(frozen=True)
-class OrbitCensusAnalyzer:
+class OrbitCensusAnalyzer(BaseDomainAnalyzer):
     """Immutable OOP facade over orbit censuses, convergent chords, Bernstein, & percolation profiles."""
+
+    @property
+    def domain_name(self) -> str:
+        return "orbit_census"
 
     orbit_cycle_period_and_carry = staticmethod(orbit_cycle_period_and_carry)
     horizon_b_state_pair = staticmethod(horizon_b_state_pair)
