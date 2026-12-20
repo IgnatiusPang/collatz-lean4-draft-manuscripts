@@ -199,6 +199,102 @@ def rank_q_and_f101(
     return (int(rk_q_fb), int(rk_f101), "stdlib_fraction_rref")
 
 
+def _dot_frac(u_vec: Tuple[Fraction, ...], v_vec: Tuple[Fraction, ...]) -> Fraction:
+    """Exact inner product over `Q` without imperative loops."""
+    return sum(map(operator.mul, u_vec, v_vec), Fraction(0, 1))
+
+
+def _round_nearest_int_frac(val: Fraction) -> int:
+    """Exact round-half-away-from-zero integer rounding for a `Fraction`."""
+    num, den = val.numerator, val.denominator
+    if num >= 0:
+        return int((2 * num + den) // (2 * den))
+    return -int((2 * (-num) + den) // (2 * den))
+
+
+def gram_schmidt_exact_frac(
+    basis: Sequence[Sequence[int]],
+) -> Tuple[Tuple[Tuple[Fraction, ...], ...], Tuple[Tuple[Fraction, ...], ...], Tuple[Fraction, ...]]:
+    """Exact loop-free `Fraction` Gram-Schmidt orthogonalisation returning `(b_star, mu, norm_sq)`."""
+    if not basis:
+        return ((), (), ())
+    b_rows = tuple(map(lambda row: tuple(map(Fraction, row)), basis))
+    cols = len(b_rows[0])
+    n_rows = len(b_rows)
+    zero_f = Fraction(0, 1)
+
+    def _step(
+        state: Tuple[Tuple[Tuple[Fraction, ...], ...], Tuple[Tuple[Fraction, ...], ...], Tuple[Fraction, ...]],
+        idx: int,
+    ) -> Tuple[Tuple[Tuple[Fraction, ...], ...], Tuple[Tuple[Fraction, ...], ...], Tuple[Fraction, ...]]:
+        b_stars, mus, nsqs = state
+        cur_b = b_rows[idx]
+        mu_prev = tuple(
+            map(
+                lambda j: (_dot_frac(cur_b, b_stars[j]) / nsqs[j]) if nsqs[j] != zero_f else zero_f,
+                range(idx),
+            )
+        )
+
+        def _subtract(vec: Tuple[Fraction, ...], j: int) -> Tuple[Fraction, ...]:
+            c_mu = mu_prev[j]
+            if c_mu == zero_f:
+                return vec
+            bs_j = b_stars[j]
+            return tuple(map(lambda k: vec[k] - c_mu * bs_j[k], range(cols)))
+
+        orth = reduce(_subtract, range(idx), cur_b)
+        nsq = _dot_frac(orth, orth)
+        mu_full = mu_prev + tuple(map(lambda _k: zero_f, range(n_rows - idx)))
+        return (b_stars + (orth,), mus + (mu_full,), nsqs + (nsq,))
+
+    return reduce(_step, range(n_rows), ((), (), ()))
+
+
+def babai_nearest_plane_exact(
+    reduced_basis: Sequence[Sequence[int]],
+    target: Sequence[int],
+) -> Tuple[Tuple[int, ...], Tuple[int, ...], int, Tuple[int, ...]]:
+    """Exact loop-free Babai nearest-plane CVP returning `(nearest, residual, res_norm_sq, coeffs)`."""
+    if not reduced_basis:
+        tgt = tuple(map(int, target))
+        zeros = tuple(map(lambda _x: 0, tgt))
+        return (zeros, tgt, sum(map(lambda x: x * x, tgt)), ())
+    b_int = tuple(map(lambda row: tuple(map(int, row)), reduced_basis))
+    tgt_int = tuple(map(int, target))
+    cols = len(tgt_int)
+    n_rows = len(b_int)
+    b_stars, _mus, nsqs = gram_schmidt_exact_frac(b_int)
+    zero_f = Fraction(0, 1)
+
+    def _bwd(
+        state: Tuple[Tuple[Fraction, ...], Tuple[int, ...]],
+        idx: int,
+    ) -> Tuple[Tuple[Fraction, ...], Tuple[int, ...]]:
+        rem_vec, coeffs_rev = state
+        nsq = nsqs[idx]
+        coeff = _round_nearest_int_frac(_dot_frac(rem_vec, b_stars[idx]) / nsq) if nsq != zero_f else 0
+        row_i = b_int[idx]
+        nxt_rem = (
+            rem_vec
+            if coeff == 0
+            else tuple(map(lambda k: rem_vec[k] - Fraction(coeff * row_i[k], 1), range(cols)))
+        )
+        return (nxt_rem, (coeff,) + coeffs_rev)
+
+    init_rem = tuple(map(Fraction, tgt_int))
+    _final_rem, coeffs = reduce(_bwd, range(n_rows - 1, -1, -1), (init_rem, ()))
+    nearest = tuple(
+        map(
+            lambda k: sum(map(lambda i: coeffs[i] * b_int[i][k], range(n_rows))),
+            range(cols),
+        )
+    )
+    residual = tuple(map(lambda k: tgt_int[k] - nearest[k], range(cols)))
+    res_norm_sq = sum(map(lambda v: v * v, residual))
+    return (nearest, residual, int(res_norm_sq), coeffs)
+
+
 @dataclass(frozen=True)
 class ExactLinearAlgebraEngine(BaseDomainAnalyzer):
     """Unified immutable OOP engine for exact `Q`/`F_p` linear algebra and `wordC` evaluation."""
@@ -245,6 +341,19 @@ class ExactLinearAlgebraEngine(BaseDomainAnalyzer):
     def mark_complex_slot(buf: list, slot: int, weight: complex = 1.0 + 0.0j) -> list:
         return mark_complex_slot(buf, slot, weight)
 
+    @staticmethod
+    def gram_schmidt_exact(
+        basis: Sequence[Sequence[int]],
+    ) -> Tuple[Tuple[Tuple[Fraction, ...], ...], Tuple[Tuple[Fraction, ...], ...], Tuple[Fraction, ...]]:
+        return gram_schmidt_exact_frac(basis)
+
+    @staticmethod
+    def babai_nearest_plane(
+        reduced_basis: Sequence[Sequence[int]],
+        target: Sequence[int],
+    ) -> Tuple[Tuple[int, ...], Tuple[int, ...], int, Tuple[int, ...]]:
+        return babai_nearest_plane_exact(reduced_basis, target)
+
 
 @dataclass(frozen=True)
 class OrderedUnitTerm:
@@ -262,8 +371,10 @@ __all__ = [
     "BaseDomainAnalyzer",
     "ExactLinearAlgebraEngine",
     "OrderedUnitTerm",
+    "babai_nearest_plane_exact",
     "eval_monomial",
     "exact_det_int_fallback",
+    "gram_schmidt_exact_frac",
     "mark_complex_slot",
     "monomial_exponents",
     "rank_q_and_f101",
@@ -272,4 +383,4 @@ __all__ = [
     "word_c_step",
 ]
 
-# APAF Bioinformatics | domain_base.py | Approved | 2026-12-20
+# APAF Bioinformatics | domain_base.py | Approved | 2026-12-21

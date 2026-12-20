@@ -1,9 +1,9 @@
 # Collatz Non-Trivial Cycles (`Tier 3A`), Ballot-Cone Reductions, & `93.18%` Mellin Bit-Clearance
 
-**Status:** Release **`v1.33.0`** + local `#595`--`#615` (`690` `.lean` files, `325,325` lines, **`615/615`** `#print axioms`-verified declarations under `leanprover/lean4:v4.36.0`, zero `sorryAx`, zero `Lean.ofReduceBool`; combined with `post-tao-density-bridge/lean4/` for **`838`** declarations across `791` files)  
-**Consolidated Preprint & Guides:** [`docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf`](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf) ([TeX](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.tex)), [`docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf`](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf) ([TeX](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.tex)), and [`docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md`](docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md)  
+**Status:** Release **`v1.34.1`** (`#595`--`#615` + Post-`#615` Barrier Atlas `DE-0248`--`DE-0289`; `690` `.lean` files, `325,325` lines, **`615/615`** `#print axioms`-verified declarations under `leanprover/lean4:v4.36.0`, zero `sorryAx`, zero `Lean.ofReduceBool`; combined with `post-tao-density-bridge/lean4/` for **`838`** declarations across `791` files)  
+**Consolidated Preprint & Guides:** [`docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf`](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf) ([TeX](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.tex)), [`docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf`](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf) ([TeX](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.tex)), [`docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md`](docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md), and companion [`docs/WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md`](docs/WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md)  
 **Historical `v1.9.0` Tier-3A Snapshot (`86` files, `259` decls, `DE-0001`--`DE-0043`):** [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md)  
-**Manifest, Audit Logs, & Workbench:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt), [`tools/README.md`](tools/README.md) (`wall1_lab`: `30` domain/workbench libs, `37` `*Analyzer` facades, `28` sprint probes + Baby A/B/C & Round-2/3/4/5/6 probes, `65` lab commands, `99/99` tests)  
+**Manifest, Audit Logs, & Workbench:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt), [`tools/README.md`](tools/README.md) (`wall1_lab`: `70` `*Analyzer` classes, `1,133` `wall1_lab.__all__` / `1,214` `collatz_cbr.__all__` exports, `28` sprint probes + Baby A/B/C, Round 1--12 rapid-triage, external-mines, & adelic-tree probes, `78` lab commands, `156/156` tests)  
 **External Citations:** Keys (`bohm-sontacchi1978`, `rhin1987`, `brox2000`, `barina2025`, `birman-williams1983`, `lagarias1985`, `tao2019`) refer to [`../references.md`](../references.md).
 
 > **Scope note:** This suite formalises unconditional partial cycle-exclusion theorems, `#550`--`#551` unified ballot-cone reductions, `#552`--`#561` carry-ripple phase transitions, `#580`--`#584` run-pair / Bohr chains, `#592`--`#593` `2`-adic Fourier transfer and `91.82%` / `93.18%` Mellin conductor-shell bit-clearance, and the `247`-entry Barrier Atlas (`DE-0001`--`DE-0247`). It does **not** claim a proof of the full Collatz conjecture.
@@ -66,4 +66,4 @@ python3 simulations/verify_poly_box_linear_defect_pinch.py
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-19 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-21 -->

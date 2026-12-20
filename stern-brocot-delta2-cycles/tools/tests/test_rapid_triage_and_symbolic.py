@@ -248,5 +248,327 @@ class TestRapidTriageAndSymbolic(unittest.TestCase):
         self.assertEqual(parsed["metrics"]["exact_viols"], 0)
         self.assertFalse(parsed["metrics"]["collatz_conjecture_closed"])
 
+    def test_round01_babai_cvp_and_positive_cone(self) -> None:
+        from collatz_cbr.wall1_lab.domain_base import (
+            babai_nearest_plane_exact,
+            gram_schmidt_exact_frac,
+        )
+        from collatz_cbr.wall1_lab.round01_inhomog_cvp_cone import (
+            InhomogCvpConeAnalyzer,
+            PositiveConeCVPConfig,
+        )
+
+        basis = ((16, 0, 0), (5, 1, 0), (7, 0, 4))
+        b_stars, _mus, nsqs = gram_schmidt_exact_frac(basis)
+        self.assertEqual(len(b_stars), 3)
+        self.assertTrue(all(ns > 0 for ns in nsqs))
+        tgt = (11, 2, 5)
+        nearest, residual, res_sq, coeffs = babai_nearest_plane_exact(basis, tgt)
+        self.assertEqual(len(coeffs), 3)
+        self.assertEqual(tuple(nearest[i] + residual[i] for i in range(3)), tgt)
+        self.assertEqual(res_sq, sum(r * r for r in residual))
+
+        cfg = PositiveConeCVPConfig(
+            b_horizons=(4, 6),
+            tree_horizons=(8, 10),
+            max_prefix_l=48,
+            max_tree_samples=12,
+            max_sib_pairs=10,
+        )
+        rep = InhomogCvpConeAnalyzer(cfg).run_all()
+        self.assertEqual(rep["exact_viols"], 0)
+        self.assertFalse(rep["collatz_conjecture_closed"])
+        self.assertTrue(rep["reflection_symmetry_broken"])
+        self.assertIn("InhomogCvpConeAnalyzer", cbr.__all__)
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = cli_main(
+                ["lab", "rapid-triage", "--batch", "round01", "--horizons", "8,10", "--json"]
+            )
+        self.assertEqual(rc, 0)
+        parsed = json.loads(buf.getvalue())
+        self.assertEqual(parsed["metrics"]["batch"], "round01")
+        self.assertEqual(parsed["metrics"]["total_tested"], 2)
+        self.assertEqual(parsed["metrics"]["exact_viols"], 0)
+        self.assertFalse(parsed["metrics"]["collatz_conjecture_closed"])
+
+    def test_round02_affine_mealy_and_carry_automaton(self) -> None:
+        from collatz_cbr.wall1_lab.round02_carry_automaton_hmin2 import (
+            CarryAutomatonConfig,
+            CarryAutomatonHMin2Analyzer,
+            mealy_compose_int,
+            mealy_midpoint_crt,
+        )
+        from collatz_cbr.wall1_lab.symbolic_triage import AffineMealyComposer
+
+        blks = ((2, 1), (1, 1), (2, 2), (1, 1))
+        m_pos = AffineMealyComposer.compose(blks, c_val=1)
+        m_neg = AffineMealyComposer.compose(blks, c_val=-1)
+        m_p5 = AffineMealyComposer.compose(blks, c_val=5)
+        self.assertEqual(m_pos.exact_viols, 0)
+        self.assertEqual(m_neg.exact_viols, 0)
+        self.assertEqual(m_p5.exact_viols, 0)
+        self.assertTrue(m_pos.positivity_floor_ok)
+        self.assertEqual(m_pos.z_min_pos + m_neg.z_min_c, 1 << (m_pos.horizon_l + 1))
+        self.assertEqual(m_p5.z_min_c, (5 * m_pos.z_min_pos) % (1 << (m_pos.horizon_l + 1)))
+
+        _u, _r, _bw, z_c, _z3, viols = mealy_compose_int(blks, -23)
+        self.assertEqual(viols, 0)
+        self.assertEqual(z_c, ((-23) * m_pos.z_min_pos) % (1 << (m_pos.horizon_l + 1)))
+
+        crt_pos = mealy_midpoint_crt(blks[:2], blks[2:], c_val=1)
+        crt_neg = mealy_midpoint_crt(blks[:2], blks[2:], c_val=-1)
+        self.assertEqual(crt_pos["exact_viols"], 0)
+        self.assertEqual(crt_neg["exact_viols"], 0)
+        self.assertEqual(int(crt_pos["x_crt"]) + int(crt_neg["x_crt"]), int(crt_pos["modulus"]))
+
+        cfg = CarryAutomatonConfig(
+            k_values_atom=(4, 5),
+            k_values_short=(4,),
+            b_horizons=(8, 10),
+            stress_horizons=(10, 12),
+            corridor_horizon=40,
+            corridor_beam=12,
+            max_prefix_l=72,
+            max_tree_samples=10,
+        )
+        rep = CarryAutomatonHMin2Analyzer(cfg).run_all()
+        self.assertEqual(rep["exact_viols"], 0)
+        self.assertFalse(rep["collatz_conjecture_closed"])
+        self.assertIn("CarryAutomatonHMin2Analyzer", cbr.__all__)
+        self.assertIn("AffineMealyComposer", cbr.__all__)
+
+        buf_m = io.StringIO()
+        with contextlib.redirect_stdout(buf_m):
+            rc_m = cli_main(["lab", "symbolic-triage", "--mode", "mealy", "--json"])
+        self.assertEqual(rc_m, 0)
+        jm = json.loads(buf_m.getvalue())
+        self.assertEqual(jm["metrics"]["exact_viols"], 0)
+        self.assertEqual(jm["metrics"]["mealy_result"]["exact_viols"], 0)
+        self.assertFalse(jm["metrics"]["collatz_conjecture_closed"])
+
+        buf_r = io.StringIO()
+        with contextlib.redirect_stdout(buf_r):
+            rc_r = cli_main(["lab", "rapid-triage", "--batch", "round02", "--horizons", "8,10", "--json"])
+        self.assertEqual(rc_r, 0)
+        jr = json.loads(buf_r.getvalue())
+        self.assertEqual(jr["metrics"]["batch"], "round02")
+        self.assertEqual(jr["metrics"]["total_tested"], 2)
+        self.assertEqual(jr["metrics"]["exact_viols"], 0)
+        self.assertFalse(jr["metrics"]["collatz_conjecture_closed"])
+
+    def test_round03_mahler_vanderput_2adic(self) -> None:
+        from collatz_cbr.wall1_lab import round03_mahler_vanderput_2adic as r03_mod
+        from collatz_cbr.wall1_lab.round03_mahler_vanderput_2adic import (
+            MahlerVanDerPut2AdicAnalyzer,
+            MahlerVanDerPutConfig,
+            TwoAdicBasisSymbolicEngine,
+            aperiodic_excised_z_sets,
+            newton_polygon_lower_hull,
+            vanderput_coeffs_exact,
+        )
+
+        # Free-depth L = 6, 9 unexcised sets are periodic mod 2^(L-1), whereas excised strip 1^L and {1,5,17}.
+        p_raw, p_ap = aperiodic_excised_z_sets(6, 3, 1)
+        n_raw, n_ap = aperiodic_excised_z_sets(6, 3, -1)
+        self.assertEqual(len(p_raw) - len(p_ap), 1)
+        self.assertEqual(len(n_raw) - len(n_ap), 3)
+        self.assertNotIn((1 << 6) - 1, p_ap)
+        self.assertTrue({1, 5, 17}.isdisjoint(n_ap))
+        f_raw6 = tuple((1 if z in p_raw else 0) - (1 if z in n_raw else 0) for z in range(64))
+        self.assertEqual(vanderput_coeffs_exact(f_raw6)[32:], (0,) * 32)
+
+        hull = newton_polygon_lower_hull(((0, 2), (1, 0), (2, 1), (3, 0), (4, 3)))
+        self.assertEqual(hull, ((0, 2), (1, 0), (3, 0), (4, 3)))
+
+        sym_r = TwoAdicBasisSymbolicEngine.analyse(8)
+        self.assertEqual(sym_r.exact_viols, 0)
+        self.assertEqual(sym_r.kronecker_parity_viols, 0)
+        self.assertEqual(sym_r.antipalindromic_raw_viols, 0)
+        self.assertTrue(sym_r.mu_norm_a0_is_zero)
+        self.assertEqual(sym_r.fourier_bridge_max_err, 0.0)
+
+        with patch.object(r03_mod, "HAS_SYMPY", False):
+            fb_r = TwoAdicBasisSymbolicEngine.analyse(6)
+            self.assertFalse(fb_r.has_sympy)
+            self.assertEqual(fb_r.exact_viols, 0)
+
+        rep = MahlerVanDerPut2AdicAnalyzer(
+            MahlerVanDerPutConfig(sym_horizons=(6, 8), scale_horizons=(6, 8, 9), vdp_stress_horizons=())
+        ).run_all()
+        self.assertEqual(rep["exact_viols"], 0)
+        self.assertFalse(rep["collatz_conjecture_closed"])
+        self.assertIn("MahlerVanDerPut2AdicAnalyzer", cbr.__all__)
+
+        buf_s = io.StringIO()
+        with contextlib.redirect_stdout(buf_s):
+            rc_s = cli_main(["lab", "symbolic-triage", "--mode", "mahler-vdp", "--horizon-l", "8", "--json"])
+        self.assertEqual(rc_s, 0)
+        js = json.loads(buf_s.getvalue())
+        self.assertEqual(js["metrics"]["exact_viols"], 0)
+        self.assertEqual(js["metrics"]["two_adic_result"]["exact_viols"], 0)
+
+        buf_t = io.StringIO()
+        with contextlib.redirect_stdout(buf_t):
+            rc_t = cli_main(["lab", "rapid-triage", "--batch", "round03", "--horizons", "6,8,9", "--json"])
+        self.assertEqual(rc_t, 0)
+        jt = json.loads(buf_t.getvalue())
+        self.assertEqual(jt["metrics"]["batch"], "round03")
+        self.assertEqual(jt["metrics"]["total_tested"], 3)
+        self.assertEqual(jt["metrics"]["exact_viols"], 0)
+        self.assertFalse(jt["metrics"]["collatz_conjecture_closed"])
+
+    def test_round04_nonlinear_gauss_and_bilinear(self) -> None:
+        from collatz_cbr.wall1_lab import round04_nonlinear_gauss_bilinear as r04_mod
+        from collatz_cbr.wall1_lab.round04_nonlinear_gauss_bilinear import (
+            NonlinearCyclotomicEngine,
+            NonlinearGaussBilinearAnalyzer,
+            NonlinearGaussBilinearConfig,
+        )
+
+        cyc = NonlinearCyclotomicEngine.analyse(7)
+        self.assertEqual(cyc.exact_viols, 0)
+        self.assertEqual(cyc.pure_q_raw_refl_viols, 0)
+        self.assertEqual(cyc.pure_q_pole_diff_viols, 0)
+        self.assertEqual(cyc.pure_q_mod8_support_viols, 0)
+        self.assertEqual(cyc.mixed_g_raw_refl_viols, 0)
+        self.assertEqual(cyc.mixed_g_odd_c_scale_viols, 0)
+        self.assertEqual(cyc.cross_adelic_refl_viols, 0)
+        self.assertGreater(cyc.mixed_g_norm_asym_count, 0)
+        self.assertLess(cyc.fft_vs_cyclo_max_err, 1e-10)
+
+        with patch.object(r04_mod, "HAS_SYMPY", False):
+            cyc_fb = NonlinearCyclotomicEngine.analyse(7)
+            self.assertFalse(cyc_fb.has_sympy)
+            self.assertEqual(cyc_fb.exact_viols, 0)
+
+        rep = NonlinearGaussBilinearAnalyzer(
+            NonlinearGaussBilinearConfig(sym_horizons=(7,), scale_horizons=(7, 8, 9))
+        ).run_all()
+        self.assertEqual(rep["exact_viols"], 0)
+        self.assertFalse(rep["collatz_conjecture_closed"])
+        self.assertIn("NonlinearGaussBilinearAnalyzer", cbr.__all__)
+
+        buf_s = io.StringIO()
+        with contextlib.redirect_stdout(buf_s):
+            rc_s = cli_main(["lab", "symbolic-triage", "--mode", "nonlinear-gauss", "--horizon-l", "7", "--json"])
+        self.assertEqual(rc_s, 0)
+        js = json.loads(buf_s.getvalue())
+        self.assertEqual(js["metrics"]["exact_viols"], 0)
+        self.assertEqual(js["metrics"]["nonlinear_gauss_result"]["exact_viols"], 0)
+
+        buf_t = io.StringIO()
+        with contextlib.redirect_stdout(buf_t):
+            rc_t = cli_main(["lab", "rapid-triage", "--batch", "round04", "--horizons", "7,8,9", "--json"])
+        self.assertEqual(rc_t, 0)
+        jt = json.loads(buf_t.getvalue())
+        self.assertEqual(jt["metrics"]["batch"], "round04")
+        self.assertEqual(jt["metrics"]["total_tested"], 3)
+        self.assertEqual(jt["metrics"]["exact_viols"], 0)
+        self.assertFalse(jt["metrics"]["collatz_conjecture_closed"])
+
+    def test_round05_ostrowski_carry_lock(self) -> None:
+        from collatz_cbr.wall1_lab import round05_ostrowski_carry_lock as r05_mod
+        from collatz_cbr.wall1_lab.round05_ostrowski_carry_lock import (
+            OstrowskiCarryLockAnalyzer,
+            OstrowskiCarryLockConfig,
+            OstrowskiSymbolicEngine,
+        )
+
+        sym = OstrowskiSymbolicEngine.analyse(8)
+        self.assertEqual(sym.exact_viols, 0)
+        self.assertEqual(sym.ostrowski_admiss_viols, 0)
+        self.assertEqual(sym.christoffel_telescope_viols, 0)
+        self.assertEqual(sym.word_c_recon_viols, 0)
+        self.assertEqual(sym.centred_refl_viols, 0)
+        self.assertEqual(sym.sympy_matrix_viols, 0)
+
+        with patch.object(r05_mod, "HAS_SYMPY", False):
+            sym_fb = OstrowskiSymbolicEngine.analyse(8)
+            self.assertFalse(sym_fb.has_sympy)
+            self.assertEqual(sym_fb.exact_viols, 0)
+
+        rep = OstrowskiCarryLockAnalyzer(
+            OstrowskiCarryLockConfig(sym_horizon_l=8, scale_horizons=(7, 8, 9), include_deep_foils=True)
+        ).run_all()
+        self.assertEqual(rep["exact_viols"], 0)
+        self.assertFalse(rep["collatz_conjecture_closed"])
+        self.assertIn("OstrowskiCarryLockAnalyzer", cbr.__all__)
+
+        buf_s = io.StringIO()
+        with contextlib.redirect_stdout(buf_s):
+            rc_s = cli_main(["lab", "symbolic-triage", "--mode", "ostrowski", "--horizon-l", "8", "--json"])
+        self.assertEqual(rc_s, 0)
+        js = json.loads(buf_s.getvalue())
+        self.assertEqual(js["metrics"]["exact_viols"], 0)
+        self.assertEqual(js["metrics"]["ostrowski_result"]["exact_viols"], 0)
+
+        buf_t = io.StringIO()
+        with contextlib.redirect_stdout(buf_t):
+            rc_t = cli_main(["lab", "rapid-triage", "--batch", "round05", "--horizons", "7,8,9", "--json"])
+        self.assertEqual(rc_t, 0)
+        jt = json.loads(buf_t.getvalue())
+        self.assertEqual(jt["metrics"]["batch"], "round05")
+        self.assertEqual(jt["metrics"]["total_tested"], 3)
+        self.assertEqual(jt["metrics"]["exact_viols"], 0)
+        self.assertFalse(jt["metrics"]["collatz_conjecture_closed"])
+
+    def test_round06_mitm_groebner_snf(self) -> None:
+        from collatz_cbr.wall1_lab import round06_mitm_groebner_snf as r06_mod
+        from collatz_cbr.wall1_lab.round06_mitm_groebner_snf import (
+            MitmGroebnerSnfAnalyzer,
+            MitmGroebnerSnfConfig,
+            MitmGroebnerSymbolicEngine,
+            exact_sylvester_resultant_int,
+        )
+
+        self.assertEqual(exact_sylvester_resultant_int((3, 2, 1), (5, 1, 2)), 22)
+        sym = MitmGroebnerSymbolicEngine.analyse(8)
+        self.assertEqual(sym.exact_viols, 0)
+        self.assertEqual(sym.universal_lin_snf_viols, 0)
+        self.assertEqual(sym.exact_lock_snf_viols, 0)
+        self.assertEqual(sym.plucker_refl_viols, 0)
+        self.assertEqual(sym.groebner_elim_viols, 0)
+        self.assertEqual(sym.resultant_parity_viols, 0)
+
+        with patch.object(r06_mod, "HAS_SYMPY", False):
+            sym_fb = MitmGroebnerSymbolicEngine.analyse(8)
+            self.assertFalse(sym_fb.has_sympy)
+            self.assertEqual(sym_fb.exact_viols, 0)
+
+        rep = MitmGroebnerSnfAnalyzer(
+            MitmGroebnerSnfConfig(
+                sym_horizon_l=8,
+                tree_horizons=(7, 8),
+                veronese_horizons=(7, 8),
+                sample_cap=24,
+                veronese_cap=12,
+                max_orbit_l=160,
+                include_deep_foils=True,
+            )
+        ).run_all()
+        self.assertEqual(rep["exact_viols"], 0)
+        self.assertFalse(rep["collatz_conjecture_closed"])
+        self.assertIn("MitmGroebnerSnfAnalyzer", cbr.__all__)
+
+        buf_s = io.StringIO()
+        with contextlib.redirect_stdout(buf_s):
+            rc_s = cli_main(["lab", "symbolic-triage", "--mode", "mitm-groebner", "--horizon-l", "8", "--json"])
+        self.assertEqual(rc_s, 0)
+        js = json.loads(buf_s.getvalue())
+        self.assertEqual(js["metrics"]["exact_viols"], 0)
+        self.assertEqual(js["metrics"]["mitm_groebner_result"]["exact_viols"], 0)
+
+        buf_t = io.StringIO()
+        with contextlib.redirect_stdout(buf_t):
+            rc_t = cli_main(["lab", "rapid-triage", "--batch", "round06", "--horizons", "8,10", "--json"])
+        self.assertEqual(rc_t, 0)
+        jt = json.loads(buf_t.getvalue())
+        self.assertEqual(jt["metrics"]["batch"], "round06")
+        self.assertEqual(jt["metrics"]["total_tested"], 3)
+        self.assertEqual(jt["metrics"]["exact_viols"], 0)
+        self.assertFalse(jt["metrics"]["collatz_conjecture_closed"])
+
 
 # APAF Bioinformatics | test_rapid_triage_and_symbolic.py | Approved | 2026-12-21

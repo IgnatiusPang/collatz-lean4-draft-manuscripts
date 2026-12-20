@@ -14,6 +14,8 @@ from __future__ import annotations
 import cmath
 from dataclasses import dataclass
 from enum import Enum
+import importlib
+from itertools import chain
 import math
 import random
 from typing import Callable, Dict, Sequence, Tuple
@@ -28,8 +30,17 @@ from .adelic_tree_subwall_adapters import (
 from .domain_base import BaseDomainAnalyzer
 from .models import Verdict
 from .probes import Probe, ProbeResult
+from .round_triage_common import POST615_ROUND_REGISTRY, RoundMetaRecord
 
 CHAMPION_SEEDS: Tuple[int, ...] = (27, 703, 10087, 35655)
+_REGISTRY_BY_BATCH: Dict[str, RoundMetaRecord] = dict(
+    map(lambda r: (r.batch_name, r), POST615_ROUND_REGISTRY)
+)
+RAPID_TRIAGE_BATCH_CHOICES: Tuple[str, ...] = (
+    ("default",)
+    + tuple(map(lambda r: r.batch_name, POST615_ROUND_REGISTRY))
+    + ("all",)
+)
 
 
 class TriageVerdict(Enum):
@@ -100,6 +111,7 @@ class TriageScoreRow:
     champion_false_kills: int
     horizon_metrics: Tuple[TriageMetric, ...]
     dead_end_skeleton: str
+    foil1a_margin_last: float = 0.0
 
     def to_dict(self) -> Dict[str, object]:
         return {
@@ -109,6 +121,7 @@ class TriageScoreRow:
             "verdict": self.verdict.value,
             "stage_killed": self.stage_killed,
             "foil1a_gap_max": round(self.foil1a_gap_max, 8),
+            "foil1a_margin_last": round(self.foil1a_margin_last, 8),
             "null_margin_first": round(self.null_margin_first, 8),
             "null_margin_last": round(self.null_margin_last, 8),
             "slope_trend": self.slope_trend,
@@ -243,6 +256,11 @@ class RapidTriageRunner:
         rest = tuple(map(lambda lv: spec.eval_fn(lv, *contexts[lv]), horizons[1:]))
         all_m = (m0,) + rest
         max_gap = max(map(lambda m: abs(m.pos_val - m.neg_val), all_m))
+        f1a_margin_last = (
+            (all_m[-1].pos_val - all_m[-1].neg_val)
+            if spec.target_direction == "larger"
+            else (all_m[-1].neg_val - all_m[-1].pos_val)
+        )
         margins = tuple(
             map(
                 lambda m: (m.pos_val - m.null_val)
@@ -290,6 +308,7 @@ class RapidTriageRunner:
             champion_false_kills=champ_fk,
             horizon_metrics=all_m,
             dead_end_skeleton=skel,
+            foil1a_margin_last=f1a_margin_last,
         )
 
     @classmethod
@@ -561,6 +580,24 @@ class RapidTriageConfig:
     batch: str = "default"
 
 
+def _load_specs_for_record(rec: RoundMetaRecord) -> Tuple[TriageHypothesisSpec, ...]:
+    """Lazily resolve `triage_specs_fn()` from one `RoundMetaRecord`."""
+    mod = importlib.import_module(f".{rec.module_name}", __package__)
+    return tuple(getattr(mod, rec.triage_specs_fn)())
+
+
+def _load_batch_specs(batch: str) -> Tuple[TriageHypothesisSpec, ...]:
+    """Resolve declarative triage specs for `default`, any registered round, or `all`."""
+    if batch == "all":
+        return default_subwall_triage_specs() + tuple(
+            chain.from_iterable(map(_load_specs_for_record, POST615_ROUND_REGISTRY))
+        )
+    rec = _REGISTRY_BY_BATCH.get(batch)
+    if rec is not None:
+        return _load_specs_for_record(rec)
+    return default_subwall_triage_specs()
+
+
 class RapidTriageProbe(Probe):
     """Layer 7 probe running the 3-stage rapid-triage batch over Sub-walls A, B, and C."""
 
@@ -570,16 +607,7 @@ class RapidTriageProbe(Probe):
 
     def run(self, config: RapidTriageConfig | None = None) -> ProbeResult:
         cfg = config if config is not None else RapidTriageConfig()
-        if cfg.batch == "post615":
-            from .post615_rapid_triage_tracks import post615_triage_specs
-
-            chosen_specs = post615_triage_specs()
-        elif cfg.batch == "all":
-            from .post615_rapid_triage_tracks import post615_triage_specs
-
-            chosen_specs = default_subwall_triage_specs() + post615_triage_specs()
-        else:
-            chosen_specs = default_subwall_triage_specs()
+        chosen_specs = _load_batch_specs(cfg.batch)
         report = RapidTriageRunner.run(
             chosen_specs,
             horizons=cfg.horizons,
@@ -619,6 +647,7 @@ class RapidTriageAnalyzer(BaseDomainAnalyzer):
 
 __all__ = [
     "CHAMPION_SEEDS",
+    "RAPID_TRIAGE_BATCH_CHOICES",
     "RapidTriageAnalyzer",
     "RapidTriageConfig",
     "RapidTriageProbe",
