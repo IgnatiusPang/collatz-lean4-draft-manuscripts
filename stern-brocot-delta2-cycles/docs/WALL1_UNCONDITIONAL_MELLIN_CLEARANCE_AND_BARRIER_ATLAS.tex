@@ -1,7 +1,14 @@
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[margin=2.15cm,headheight=14pt]{geometry}
-\usepackage{fontspec}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs,longtable,array}
 \usepackage{graphicx}
@@ -38,8 +45,8 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\textcolor{BorderSlate}{Mellin Clearance \& 289-Entry Barrier Atlas}}
-\rhead{\small\textcolor{BorderSlate}{\texttt{v1.34.1} (\texttt{838} Lean \texttt{v4.36.0} Decls)}}
+\lhead{\small\textcolor{BorderSlate}{Mellin Clearance \& 297-Entry Barrier Atlas}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{v1.34.2} (\texttt{838} Lean \texttt{v4.36.0} Decls)}}
 \cfoot{\small\thepage}
 
 \newtcolorbox{intuitionbox}[1][Plain-English Intuition]{
@@ -89,13 +96,13 @@
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2.5em}
 
-\title{\vspace{-0.8cm}\textbf{\Large Unconditional Mellin Conductor-Shell Bit-Clearance, Ballot-Cone Reductions, and a 289-Entry Formal Barrier Atlas for the Collatz Map in Lean 4}\\
+\title{\vspace{-0.8cm}\textbf{\Large Unconditional Mellin Conductor-Shell Bit-Clearance, Ballot-Cone Reductions, and a 297-Entry Formal Barrier Atlas for the Collatz Map in Lean 4}\\
 \vspace{0.35em}
-\large Release \texttt{v1.34.1}: \texttt{838} Kernel-Audited Declarations Across \texttt{791} Files}
+\large Release \texttt{v1.34.2}: \texttt{838} Kernel-Audited Declarations Across \texttt{791} Files}
 \author{Ignatius Pang\\
 \small Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia\\
 \small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
-\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enspace|\enspace \texttt{v1.34.1} DOI: \texttt{10.5281/zenodo.25463282}\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enspace|\enspace \texttt{v1.34.2} DOI: \texttt{10.5281/zenodo.25468362}\\
 \small \textit{MSC 2020:} 11B83, 11J86, 11K36, 68V20}
 \date{December 21, 2026}
 
@@ -106,9 +113,10 @@
 \begin{abstract}
 The Collatz conjecture takes two sentences to state, yet remains open after nearly a century of effort. Rather than offering a premature proof claim, this consolidated release asks a disciplined question: how far can modern analytic, $p$-adic, and Diophantine methods be pushed \emph{unconditionally} inside a machine-checked theorem prover, and exactly where do they stop? Across \texttt{791} Lean \texttt{v4.36.0} \cite{moura-ullrich2021} source files (\texttt{380{,}752} lines), we audit \texttt{838} theorems (\texttt{615} in \texttt{stern-brocot-delta2-cycles} and \texttt{223} in \texttt{post-tao-density-bridge}) with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Five unconditional pillars emerge: (i) a unified ballot-cone reduction tying both non-trivial cycles and divergent orbits to a single aperiodic strict-growth inequality $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$ on $\mathcal{C}_L^{\mathrm{aper}}$ (\texttt{\#550}, \texttt{\#594}, \texttt{\#596}), paired with finite exit for all positive-offset cycles and a $3x + c$ modular multiplication dictionary; (ii) a sharp phase transition at carry-ripple depth $r^* = 2$, together with odd-quotient run-pair chains and three-block Bohr buffers; (iii) exact $2$-adic Fourier transfer diagonalisation and $L^4$ single-slice Mellin bounds clearing $91.82\%/93.18\%$ (\texttt{\#593}) and $96.32\%/96.37\%$ (\texttt{\#595}) of conductor bits at window rate $\delta = 0.06$; (iv) unconditional effective $2$-adic and $3$-adic Bugeaud--Laurent two-logarithm equidistribution \cite{bugeaud-laurent1996} directly on the actual strict-ballot tree $\mathcal{C}_L$ (\texttt{\#605}--\texttt{\#615}), reaching growing codimension $K(L) \asymp \log L / \log\log L$, growing odd modulus $Q(L) \asymp \exp(c_2 \log L / \log\log L)$, and exponential $(39/40)^L$ boundary-spike extinction on the \texttt{00}-free subshift; and (v) a complementary suite upgrading Tao's almost-all theorem \cite{tao2019} to full natural density $1$ and establishing unconditional harmonic convergence $\sum 1/y(n) < \infty$ for every non-periodic orbit.
 
-We also map formally and computationally why standard machinery falls short of $100\%$. Machine-checked impossibility theorems pin down the universal Poisson translation-variance floor $\mu(1 - \mu) \le \mathrm{winVar}$ (\texttt{\#612}) and arbitrary-signed-real $50/50$ Re/Im Parseval equipartition (\texttt{\#614}, \texttt{\#615}), while unsigned Cauchy--Schwarz hits a hard $g_4 = 0$ ceiling at $96.693\%$ (\texttt{\#595}). Across a \texttt{289}-entry Barrier Atlas (\texttt{DE-0001}--\texttt{DE-0289}, including \texttt{11} post-\texttt{\#615} rapid-triage rounds totalling \texttt{45} probes with \texttt{0/45} full-scale survivors) plus \texttt{7} Rust-sieve certified refutations, six universal anti-mirage laws explain how odd-$c$ multiplicative covariance, real-axis main-lobe positivity, small-$L$ periodicity/divisibility mirages, and capacity-diluted linear-programming phantoms eliminate all tested local and unsigned attacks. Closing the remaining aperiodic core still requires a genuinely outside global algebraic cancellation mechanism across linearly many (\textasciitilde$0.24 L$) short carry-coupled steps or signed composite $a \cdot 3^v$ rays. \emph{This paper does not claim a proof of the full Collatz conjecture.}
+We also map formally and computationally why standard machinery falls short of $100\%$. Machine-checked impossibility theorems pin down the universal Poisson translation-variance floor $\mu(1 - \mu) \le \mathrm{winVar}$ (\texttt{\#612}) and arbitrary-signed-real $50/50$ Re/Im Parseval equipartition (\texttt{\#614}, \texttt{\#615}), while unsigned Cauchy--Schwarz hits a hard $g_4 = 0$ ceiling at $96.693\%$ (\texttt{\#595}). Across a \texttt{297}-entry Barrier Atlas (\texttt{DE-0001}--\texttt{DE-0297}: \texttt{289} code and rapid-triage entries including \texttt{11} post-\texttt{\#615} rounds totalling \texttt{45} probes with \texttt{0/45} full-scale survivors, plus \texttt{8} post-release paper-first external-machinery audits \texttt{DE-0290}--\texttt{DE-0297} with \texttt{0/9} passes) plus \texttt{7} Rust-sieve certified refutations, six universal anti-mirage laws and a unifying Four-Wall Obstruction Map explain how odd-$c$ Adams covariance, reciprocal symmetry, real-axis main-lobe positivity, linear-arity \texttt{h\_min = 2} slack, and sub-entropy limits eliminate every tested local, unsigned, and adjacent outside attack. Closing the remaining aperiodic core still requires a genuinely outside global algebraic cancellation mechanism across linearly many (\textasciitilde$0.24 L$) short carry-coupled steps or signed composite $a \cdot 3^v$ rays. \emph{This paper does not claim a proof of the full Collatz conjecture.}
 \end{abstract}
 
+\newpage
 \tableofcontents
 \newpage
 
@@ -131,7 +139,7 @@ Every theorem labelled ``unconditional'' in this paper is machine-checked inside
   \item \textbf{What single fact would prove Collatz?} Show that no large starting integer $x_0$ can stay above the exponential ``ballot line'' $2^t < 3^{m_t}$ for as long as $L \asymp x_0^{1/10}$ steps (Section~\ref{sec:ballot}). That alone rules out \emph{both} divergent orbits and all large cycles, without needing the \texttt{abc} conjecture.
   \item \textbf{What is unconditionally proved here?} Besides sharp cycle exclusions and natural-density-$1$ convergence for almost all integers, we prove that carries must ripple at least $r^* = 2$ bits deep to sustain Collatz complexity (Section~\ref{sec:carry}), and that rewriting odd residues modulo $2^B$ as powers of $3$ lets a discrete Mellin transform unconditionally clear \textbf{93.18\%} of conductor bits (Section~\ref{sec:mellin}).
   \item \textbf{Why do we stop at 93.18\% instead of 100\%?} Evaluating the transform at powers of $3$ cancels the $3$-adic denominator in the trajectory equation and creates a genuine real spike on the top $6.82\%$ of bits. Smart peeling shrinks the bound by $8.66\times$, yet genuine window fluctuations stay above $1.0$.
-  \item \textbf{What does the 289-entry Barrier Atlas add?} It records every dead end tested so far (including \texttt{11} post-\texttt{\#615} rapid-triage rounds totalling \texttt{45} probes with \texttt{0/45} full-scale survivors), verifies candidates against an adversarial \texttt{5}-Foil sieve, and documents six universal anti-mirage laws (Sections~\ref{sec:post594}--\ref{sec:atlas}).
+  \item \textbf{What does the 297-entry Barrier Atlas add?} It records every dead end tested so far (\texttt{289} code/triage entries including \texttt{11} post-\texttt{\#615} rapid-triage rounds totalling \texttt{45} probes with \texttt{0/45} full-scale survivors, plus \texttt{8} post-release paper-first external audits \texttt{DE-0290}--\texttt{DE-0297}), verifies candidates against a Two-Route adversarial foil sieve, and distils a unifying Four-Wall Obstruction Map (Sections~\ref{sec:post594}--\ref{sec:atlas}).
 \end{enumerate}
 \end{intuitionbox}
 
@@ -160,17 +168,17 @@ $p,\; H_2(p)$ & Critical odd-step density $p = 1/\log_2 3 \approx 0.63093$ and b
 $\mu_B,\; V_B$ & Additive $2$-adic Fourier distribution ($\mu_B$) and fixed-popcount Hamming-slice weight ($V_B$) on odd residues modulo $2^B$. \\
 Conductor $2^{L+2}$ & Finest $2$-adic resolution visible to an even Dirichlet character $\chi$ on $(\mathbb{Z}/2^B\mathbb{Z})^\times$. \\
 \texttt{Foil 1a--3} & Adversarial comparison maps ($3x - 1$, scaled $3x \pm k$, $3x + 5/13$, large-$c$, $5x + 1$, and rational ghosts) that must be separated before trusting any Collatz claim. \\
-\texttt{DE-XXXX},\; \texttt{AF-XXXX} & Numbered entries in the \texttt{289}-entry Barrier Atlas and \texttt{7} Rust-sieve certified refutations. \\
+\texttt{DE-XXXX},\; \texttt{AF-XXXX} & Numbered entries in the \texttt{297}-entry Barrier Atlas (\texttt{DE-0001}--\texttt{DE-0297}) and \texttt{7} Rust-sieve certified refutations. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Release \texttt{v1.34.1} of \nolinkurl{collatz-lean4-draft-manuscripts} \cite{collatz-lean4-draft-manuscripts} (Concept DOI \nolinkurl{10.5281/zenodo.24750297}; Version DOI \nolinkurl{10.5281/zenodo.25463282}) pairs two audited Lean \texttt{v4.36.0} suites with a strictly loop-free Python/SymPy/NumPy verification workbench \cite{meurer2017-sympy,harris2020-numpy} (\texttt{wall1\_lab}: \texttt{70} \texttt{*Analyzer} classes, \texttt{78} \texttt{cbr.py lab} subcommands, \texttt{1{,}133} \texttt{wall1\_lab.\_\_all\_\_} / \texttt{1{,}214} \texttt{collatz\_cbr.\_\_all\_\_} exports, and \texttt{156/156} passing dual-interpreter unit tests). Table~\ref{tab:architecture} summarises the exact verified file counts, declaration counts, and transitive dependency cones.
+Release \texttt{v1.34.2} of \nolinkurl{collatz-lean4-draft-manuscripts} \cite{collatz-lean4-draft-manuscripts} (Concept DOI \nolinkurl{10.5281/zenodo.24750297}; Version DOI \nolinkurl{10.5281/zenodo.25468362}) pairs two audited Lean \texttt{v4.36.0} suites with a strictly loop-free Python/SymPy/NumPy verification workbench \cite{meurer2017-sympy,harris2020-numpy} (\texttt{wall1\_lab}: \texttt{70} \texttt{*Analyzer} classes, \texttt{78} \texttt{cbr.py lab} subcommands, \texttt{1{,}133} \texttt{wall1\_lab.\_\_all\_\_} / \texttt{1{,}214} \texttt{collatz\_cbr.\_\_all\_\_} exports, and \texttt{156/156} passing dual-interpreter unit tests). Table~\ref{tab:architecture} summarises the exact verified file counts, declaration counts, and transitive dependency cones.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{\textbf{Machine-Checked Lean \texttt{v4.36.0} Verification Architecture (Release \texttt{v1.34.1}).} Exact on-disk file counts, line totals, and \texttt{\#print axioms}-audited declaration counts across both suites and selected transitive cones inside \texttt{stern-brocot-delta2-cycles/lean4/}. The separate \texttt{5}-file (\texttt{613}-line) Lean \texttt{v4.34.1} \texttt{oai-bridge-lean4/} bridge is excluded from the \texttt{838}-declaration total.}
+\caption{\textbf{Machine-Checked Lean \texttt{v4.36.0} Verification Architecture (Release \texttt{v1.34.2}).} Exact on-disk file counts, line totals, and \texttt{\#print axioms}-audited declaration counts across both suites and selected transitive cones inside \texttt{stern-brocot-delta2-cycles/lean4/}. The separate \texttt{5}-file (\texttt{613}-line) Lean \texttt{v4.34.1} \texttt{oai-bridge-lean4/} bridge is excluded from the \texttt{838}-declaration total.}
 \label{tab:architecture}
 \begin{tabular}{@{} l r r r >{\raggedright\arraybackslash}p{4.6cm} @{}}
 \toprule
@@ -193,7 +201,7 @@ Release \texttt{v1.34.1} of \nolinkurl{collatz-lean4-draft-manuscripts} \cite{co
 \end{tabular}
 \end{table}
 
-Inside Table~\ref{tab:architecture}, the \texttt{615} audited declarations of \texttt{stern-brocot-delta2-cycles/lean4/} are split across \texttt{KernelVerification/Part1.lean} (\texttt{121}), \texttt{Part2.lean} (\texttt{270}), and \texttt{Part3.lean} (\texttt{224}), while the \texttt{223} audited declarations of \texttt{post-tao-density-bridge/lean4/} reside in \texttt{KernelVerification.lean}. The remainder of this paper walks through each pillar (Sections~\ref{sec:ballot}--\ref{sec:post594}), maps the \texttt{289}-entry Barrier Atlas and six anti-mirage laws (Section~\ref{sec:atlas}), and provides a full reproducibility index (Section~\ref{sec:repro}).
+Inside Table~\ref{tab:architecture}, the \texttt{615} audited declarations of \texttt{stern-brocot-delta2-cycles/lean4/} are split across \texttt{KernelVerification/Part1.lean} (\texttt{121}), \texttt{Part2.lean} (\texttt{270}), and \texttt{Part3.lean} (\texttt{224}), while the \texttt{223} audited declarations of \texttt{post-tao-density-bridge/lean4/} reside in \texttt{KernelVerification.lean}. The remainder of this paper walks through each pillar (Sections~\ref{sec:ballot}--\ref{sec:post594}), maps the \texttt{297}-entry Barrier Atlas, six anti-mirage laws, and Four-Wall Obstruction Map (Section~\ref{sec:atlas}), and provides a full reproducibility index (Section~\ref{sec:repro}).
 
 \section{Unified Ballot-Cone, Linear-Horizon, and Natural-Density Foundations}\label{sec:ballot}
 
@@ -520,9 +528,9 @@ Figure~\ref{fig:post615}C previews the empirical outcome of testing \texttt{11} 
 \end{itemize}
 \end{leanbox}
 
-\section{The 289-Entry Formal and Computational Barrier Atlas}\label{sec:atlas}
+\section{The 297-Entry Formal and Computational Barrier Atlas}\label{sec:atlas}
 
-Every dead end discovered across this project is logged permanently so future researchers never repeat falsified turns. In total, the Barrier Atlas combines \texttt{15} foundational traps (\texttt{Trap \#1}--\texttt{Trap \#15}, representing \texttt{DE-0001}--\texttt{DE-0015}), \texttt{274} numbered dead-end entries (\texttt{DE-0016}--\texttt{DE-0289}), and \texttt{7} Rust-sieve certified refutations (\texttt{AF-0001}--\texttt{AF-0007}). Detailed post-\texttt{\#594} / post-\texttt{\#615} syntheses are maintained in \nolinkurl{WALL1_BARRIER_ATLAS_DE0001_DE0247.md} (preserved untouched at \texttt{v1.33.0}) and its companion \nolinkurl{WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md}.
+Every dead end discovered across this project is logged permanently so future researchers never repeat falsified turns. As of this \texttt{v1.34.2} dissemination update, the Barrier Atlas totals \texttt{297} entries (\texttt{DE-0001}--\texttt{DE-0297}): the \texttt{289} code and rapid-triage snapshot plotted in Figure~\ref{fig:atlas}A (\texttt{15} foundational traps \texttt{Trap \#1}--\texttt{Trap \#15} representing \texttt{DE-0001}--\texttt{DE-0015}, plus \texttt{274} numbered entries \texttt{DE-0016}--\texttt{DE-0289}), followed by \texttt{8} post-release paper-first external-machinery audits (\texttt{DE-0290}--\texttt{DE-0297}, synthesised in Table~\ref{tab:four_walls}), alongside \texttt{7} Rust-sieve certified refutations (\texttt{AF-0001}--\texttt{AF-0007}). Detailed post-\texttt{\#594} / post-\texttt{\#615} syntheses are maintained in \nolinkurl{WALL1_BARRIER_ATLAS_DE0001_DE0247.md} (preserved untouched at \texttt{v1.33.0}) and its companion \nolinkurl{WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md}.
 
 \begin{examplebox}[Worked Example 5: Why the \texttt{5}-Foil Gate Catches False Proofs Early]
 Before writing any Lean proof for a new Collatz hypothesis, we test it against a suite of ``foil'' maps that mimic $3x + 1$ closely but genuinely admit cycles or ghosts:
@@ -627,11 +635,40 @@ Together with \texttt{\#612}--\texttt{\#615}, Table~\ref{tab:post615_triage} cry
   \item \textbf{What remains genuinely open:} closing the post-\texttt{\#615} core demands a globally non-convex exact algebraic cancellation acting either across linearly many (\textasciitilde$0.24 L$) short carry-coupled steps ($h_{\min} = 2$) simultaneously, or across signed composite $a \cdot 3^v$ rays breaking both odd-$c$ covariance and real-axis main-lobe positivity without unsigned norms.
 \end{enumerate}
 
+\subsection{Four-Wall Unifying Obstruction Map, Two-Route Foils, and 2025--2026 Literature Positioning}
+
+Following \texttt{\#596}'s narrowing from all of $\mathcal{C}_L$ to the aperiodic strict-ballot tree $\mathcal{C}_L^{\mathrm{aper}}$, we separate candidate arguments into two honest foil domains:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Route~I (Full-Tree, all of $\mathcal{C}_L$):} Does not invoke vertex-disjointness. Must kill periodic $3x - 1$ cycles (\texttt{1, 5, 17}), break \texttt{\#614}/\texttt{\#615}'s $50/50$ Re/Im Parseval wall, and defeat odd-$c$ scaling covariance.
+  \item \textbf{Route~II (Aperiodic, $\mathcal{C}_L^{\mathrm{aper}}$):} Explicitly invokes pairwise distinctness of $x_0, \dots, x_L \in \mathbb{Z}_{>0}$. Must kill periodic $3x - 1$ cycles (\texttt{5, 17}), \texttt{Foil~2} ($5x + 1$), large-$c$ \texttt{Foil~1d} ($c_L = 2^L - 1$), and rational $\mathbb{Z}_{(6)}$ ghosts (\texttt{Foil~3}, including $c = 9 = 3^2$). Crucially, simultaneous emptiness of $Z_L^{(+1),\mathrm{aper}} \cap (0, W)$ and $Z_L^{(-1),\mathrm{aper}} \cap (0, W)$ is compatible with reciprocal symmetry $F_L^{(-1)}(q) = q^{2^L} F_L^{(+1)}(q^{-1})$, so Route~II need not separate aperiodic $3x + 1$ from aperiodic $3x - 1$ (e.g.\ at $x_0 = 11{,}025$).
+\end{itemize}
+
+Across all \texttt{297} catalogued barriers (\texttt{DE-0001}--\texttt{DE-0297}), every internal probe (\texttt{0/45} post-\texttt{\#615} survivors) and every paper-first external-machinery screening (\texttt{0/9} passes across \texttt{DE-0290}--\texttt{DE-0297}) collides with one of four unifying walls summarised in Table~\ref{tab:four_walls}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{\textbf{Four-Wall Unifying Obstruction Map (\texttt{DE-0001}--\texttt{DE-0297}).} Consolidates the \texttt{289} code/triage snapshot (Table~\ref{tab:atlas_families}) with the \texttt{8} post-release paper-first external-machinery audits (\texttt{DE-0290}--\texttt{DE-0297}).}
+\label{tab:four_walls}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{8.2cm} @{}}
+\toprule
+\textbf{Structural Wall} & \textbf{Representative Barriers} & \textbf{Exact Mathematical Obstruction} \\
+\midrule
+1.\ Quotient-ring \& scaling covariance & \texttt{DE-0280--0286}, \texttt{DE-0291}, \texttt{DE-0294}, \texttt{DE-0296} & On $F_L^{(c)}(q) = \sum_{w \in \mathcal{C}_L} q^{z_L^{(c)}(w)} \in \mathbb{Z}[q]$, $z_L^{(c)} \equiv c z_L^{(+1)} \pmod{2^L}$ forces exact Adams covariance $F_L^{(c)}(q) \equiv F_L^{(+1)}(q^c) \pmod{q^{2^L}-1}$ for every odd $c$; $c = 9$ is a $\{2, 3\}$-unit; $|-1|_v = 1$ at all places. \\
+2.\ Reciprocal / $50/50$ / averaging floor & \texttt{\#595}, \texttt{\#612}, \texttt{\#614}, \texttt{\#615}, \texttt{DE-0275}, \texttt{DE-0289}, \texttt{DE-0292}, \texttt{DE-0294}, \texttt{DE-0297} & Reciprocity $F_L^{(-1)}(q) = q^{2^L} F_L^{(+1)}(q^{-1})$ enforces $50/50$ Parseval equipartition; $\mu(1 - \mu) \le \mathrm{winVar}$ blocks $0$ vs.\ $1$; Frostman dimension $\alpha = H_2(\log_3 2) \approx 0.94996$ pushes Berkovich capacity to $\gamma \asymp L^{10} \to \infty$ and leaves $2^{sL} \gg (L+1)^{10}$ points in dual Furstenberg bounds. \\
+3.\ Linear-arity \texttt{h\_min = 2} slack \& \texttt{Foil~2} & \texttt{DE-0168}, \texttt{DE-0247}, \texttt{DE-0287}, \texttt{DE-0290}, \texttt{DE-0291}, \texttt{DE-0295}, \texttt{DE-0296} & Champions sustain $\sim 0.241 L$ short carry steps ($h_{\min} = 2$); Szpiro retains a $4$-power squarefree slack; degree-$1$ local-time identity \texttt{\#597} Pillar~4 holds verbatim for $5x + 1$; over $\mathbb{R}$, sparse Positivstellensatz sets contain open convex polytopes of exponentially growing volume. \\
+4.\ Undecidability \& sub-entropy limits & \texttt{DE-0043}, \texttt{DE-0293} & Chaitin incompleteness blocks proving individual Kolmogorov bounds $K(w) > c_T$ for explicit $w \in \mathcal{C}_L^{\mathrm{aper}}$ in ZFC/Lean~4; computable proxies revert below $H_2(\log_3 2)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Positioning against 2025--2026 literature.} Our Lean~4 baseline and Four-Wall Map align independently with recent Collatz preprints on paradigm exhaustion and the distributional-to-pointwise gap \cite{chang2026-paradigm}, reduction to one-bit sparse orbit mixing \cite{chang2026-onebit}, $2$-adic ghost-cycle obstructions to Presburger and B{\"u}chi definability \cite{dhiman-pandey2026-presburger,dhiman-pandey2026-buchi}, finite $2$-adic/$3$-adic exponent-code diagnostics \cite{kramer2026-expcode}, and natural-density extensions of Tao's almost-all theorem \cite{tao2019,petojevic-tamura2026}. On the adjacent non-Collatz side, paper-first screening of correlative-sparse matrix Positivstellens{\"a}tze \cite{guo-wang2025-sparse} (\texttt{DE-0295}), module $S$-unit equations with Derksen--Masser $p$-normalisation \cite{dong-shafrir2025-modules} (\texttt{DE-0296}), and sticky spread-out discretised dual Furstenberg estimates \cite{orponen-shmerkin2026-furstenberg} (\texttt{DE-0297}) shows each encounters Walls~1--3 identically when applied to~\eqref{eq:aper_target}: $\mathbb{R}$-relaxation polytopes remain non-empty, characteristic-$0$ linear-exponential systems retain linear arity $k \approx 0.241 L$, and dimension bounds still leave $2^{sL} \gg C_9 (L + 1)^{10}$ exceptional residues.
+
 \begin{barrierbox}[The Single Clean Remaining Open Residual]
 Every unconditional reduction in this repository narrows the remaining Wall~1 gap to one concrete aperiodic strict-ballot bound (Theorem \texttt{\#596}, equation~\eqref{eq:aper_target}):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{Target on $\mathcal{C}_L^{\mathrm{aper}}$:} Prove $\exists L_0 \in \mathbb{N}$ such that $\forall L \ge L_0$ and $\forall w \in \mathcal{C}_L^{\mathrm{aper}}$, $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$. Unconditional profinite equidistribution reaches $K(L) \asymp \log L / \log\log L$ (\texttt{\#614}), whereas exact emptiness at~\eqref{eq:aper_target} requires $L - O(\log L)$ without falling into \texttt{\#612}'s translation-variance floor, \texttt{\#615}'s $50/50$ Parseval wall, odd-$c$ covariance, or \texttt{h\_min = 2} short-chain degeneracy (\texttt{DE-0248}--\texttt{DE-0289}).
-  \item \textbf{Current discipline:} Further Lean 4 campaigns and new \texttt{wall1\_lab} probe code are paused (\texttt{NO-GO}) until a genuinely outside paper-first algebraic mechanism clears all six anti-mirage gates above.
+  \item \textbf{Target on $\mathcal{C}_L^{\mathrm{aper}}$:} Prove $\exists L_0 \in \mathbb{N}$ such that $\forall L \ge L_0$ and $\forall w \in \mathcal{C}_L^{\mathrm{aper}}$, $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$. Unconditional profinite equidistribution reaches $K(L) \asymp \log L / \log\log L$ (\texttt{\#614}), whereas exact emptiness at~\eqref{eq:aper_target} requires $L - O(\log L)$ without falling into \texttt{\#612}'s translation-variance floor, \texttt{\#615}'s $50/50$ Parseval wall, odd-$c$ covariance, or \texttt{h\_min = 2} short-chain degeneracy (\texttt{DE-0248}--\texttt{DE-0297}).
+  \item \textbf{Current discipline:} Further Lean~4 campaigns and new \texttt{wall1\_lab} probe code are paused (\texttt{NO-GO}, passive shelf) until a genuinely outside paper-first algebraic mechanism clears all six anti-mirage gates and escapes Walls~1--4.
 \end{itemize}
 \end{barrierbox}
 
