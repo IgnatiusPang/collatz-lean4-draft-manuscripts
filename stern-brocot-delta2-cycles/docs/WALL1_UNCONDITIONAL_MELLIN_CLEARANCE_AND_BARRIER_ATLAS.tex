@@ -38,8 +38,8 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small\textcolor{BorderSlate}{Unconditional Mellin Clearance \& 247-Entry Collatz Barrier Atlas}}
-\rhead{\small\textcolor{BorderSlate}{Release \texttt{v1.33.0} (\texttt{817} Lean \texttt{v4.36.0} Decls)}}
+\lhead{\small\textcolor{BorderSlate}{Mellin Clearance \& 289-Entry Barrier Atlas}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{v1.34.1} (\texttt{838} Lean \texttt{v4.36.0} Decls)}}
 \cfoot{\small\thepage}
 
 \newtcolorbox{intuitionbox}[1][Plain-English Intuition]{
@@ -89,22 +89,24 @@
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2.5em}
 
-\title{\vspace{-0.8cm}\textbf{\Large Unconditional Mellin Conductor-Shell Bit-Clearance, Ballot-Cone Reductions, and a 247-Entry Formal Barrier Atlas for the Collatz Map in Lean 4}\\
+\title{\vspace{-0.8cm}\textbf{\Large Unconditional Mellin Conductor-Shell Bit-Clearance, Ballot-Cone Reductions, and a 289-Entry Formal Barrier Atlas for the Collatz Map in Lean 4}\\
 \vspace{0.35em}
-\large Release \texttt{v1.33.0}: \texttt{817} Kernel-Audited Declarations Across \texttt{686} Files}
+\large Release \texttt{v1.34.1}: \texttt{838} Kernel-Audited Declarations Across \texttt{791} Files}
 \author{Ignatius Pang\\
 \small Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia\\
-\small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (Zenodo Concept DOI \texttt{10.5281/zenodo.24750297})}
-\date{December 19, 2026}
+\small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enspace|\enspace \texttt{v1.34.1} DOI: \texttt{10.5281/zenodo.25463282}\\
+\small \textit{MSC 2020:} 11B83, 11J86, 11K36, 68V20}
+\date{December 21, 2026}
 
 \begin{document}
 \maketitle
 \thispagestyle{empty}
 
 \begin{abstract}
-The Collatz conjecture takes two sentences to state, yet remains open after nearly a century of effort. Rather than offering a premature proof claim, this consolidated release asks a disciplined question: how far can modern analytic, $p$-adic, and Diophantine methods be pushed \emph{unconditionally} inside a machine-checked theorem prover, and exactly where do they stop? Across \texttt{686} Lean \texttt{v4.36.0} \cite{moura-ullrich2021} source files (\texttt{327{,}363} lines), we audit \texttt{817} theorems with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Four unconditional pillars emerge: (i) a unified ballot-cone reduction tying both non-trivial cycles and divergent orbits to a single strict-growth inequality up to Wu's $\kappa = 9$ polynomial-in-seed horizon, paired with a structural theorem proving that every positive-offset cycle exits strict ballot in finite time and linking all $3x + c$ shifts via a modular multiplication dictionary and exact $0^+ \leftrightarrow 0^-$ mirror reflection; (ii) a sharp phase transition at carry-ripple depth $r^* = 2$, together with odd-quotient run-pair chains and three-block Bohr buffers; (iii) an exact $2$-adic Fourier transfer operator and discrete Mellin diagonalisation that unconditionally clear $91.82\%$ of conductor bits on the additive measure $\mu_B$ and $93.18\%$ on fixed-popcount Hamming slices $V_B$ at window rate $\delta = 0.06$; and (iv) a complementary suite upgrading Tao's almost-all theorem \cite{tao2019} to full natural density $1$, proving critical $L^p$ transfer bounds for $p \in (1, 2]$, and establishing unconditional harmonic convergence $\sum 1/y(n) < \infty$ for every non-periodic shortcut and Syracuse orbit.
+The Collatz conjecture takes two sentences to state, yet remains open after nearly a century of effort. Rather than offering a premature proof claim, this consolidated release asks a disciplined question: how far can modern analytic, $p$-adic, and Diophantine methods be pushed \emph{unconditionally} inside a machine-checked theorem prover, and exactly where do they stop? Across \texttt{791} Lean \texttt{v4.36.0} \cite{moura-ullrich2021} source files (\texttt{380{,}752} lines), we audit \texttt{838} theorems (\texttt{615} in \texttt{stern-brocot-delta2-cycles} and \texttt{223} in \texttt{post-tao-density-bridge}) with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). Five unconditional pillars emerge: (i) a unified ballot-cone reduction tying both non-trivial cycles and divergent orbits to a single aperiodic strict-growth inequality $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$ on $\mathcal{C}_L^{\mathrm{aper}}$ (\texttt{\#550}, \texttt{\#594}, \texttt{\#596}), paired with finite exit for all positive-offset cycles and a $3x + c$ modular multiplication dictionary; (ii) a sharp phase transition at carry-ripple depth $r^* = 2$, together with odd-quotient run-pair chains and three-block Bohr buffers; (iii) exact $2$-adic Fourier transfer diagonalisation and $L^4$ single-slice Mellin bounds clearing $91.82\%/93.18\%$ (\texttt{\#593}) and $96.32\%/96.37\%$ (\texttt{\#595}) of conductor bits at window rate $\delta = 0.06$; (iv) unconditional effective $2$-adic and $3$-adic Bugeaud--Laurent two-logarithm equidistribution \cite{bugeaud-laurent1996} directly on the actual strict-ballot tree $\mathcal{C}_L$ (\texttt{\#605}--\texttt{\#615}), reaching growing codimension $K(L) \asymp \log L / \log\log L$, growing odd modulus $Q(L) \asymp \exp(c_2 \log L / \log\log L)$, and exponential $(39/40)^L$ boundary-spike extinction on the \texttt{00}-free subshift; and (v) a complementary suite upgrading Tao's almost-all theorem \cite{tao2019} to full natural density $1$ and establishing unconditional harmonic convergence $\sum 1/y(n) < \infty$ for every non-periodic orbit.
 
-We also map honestly why standard analytic machinery falls short of $100\%$. On the final $6.82\%$ of top-conductor bits, an exact $3$-adic unwrapping spike forces every shell-wise Cauchy--Schwarz bound to diverge above the closure threshold $1.0$, even though adaptive $v_3(r)$-renormalised peeling cuts the ratio by $8.66\times$ (from $11.131$ down to $1.285$ at $B = 14$). At the linear horizon $L = 21B$, surviving non-periodic $3x + 1$ prefixes match uniform Poisson predictions to four digits ($\mathrm{obs}/\mathrm{exp} = 0.99943$). We organise every killed approach into a \texttt{247}-entry formal and computational Barrier Atlas (\texttt{15} foundational traps plus \texttt{232} numbered dead ends) alongside \texttt{7} Rust-sieve certified refutations, and show that switching from the $21B$ horizon to Wu's longer horizon automatically extinguishes all fixed positive-shift foils ($3x + 5$, $3x + 13$) and reduces full convergence to a degree-$10$ super-polynomial lower bound $C_9(L + 1)^{10} < 3z$ on canonical $3x + 1$ strict-ballot residues $z \in Z_L^{(+1)}$. This new framing cleanly separates periodic foils from the non-periodic Cram\'er bulk, which remains open. \emph{This paper does not claim a proof of the full Collatz conjecture.}
+We also map formally and computationally why standard machinery falls short of $100\%$. Machine-checked impossibility theorems pin down the universal Poisson translation-variance floor $\mu(1 - \mu) \le \mathrm{winVar}$ (\texttt{\#612}) and arbitrary-signed-real $50/50$ Re/Im Parseval equipartition (\texttt{\#614}, \texttt{\#615}), while unsigned Cauchy--Schwarz hits a hard $g_4 = 0$ ceiling at $96.693\%$ (\texttt{\#595}). Across a \texttt{289}-entry Barrier Atlas (\texttt{DE-0001}--\texttt{DE-0289}, including \texttt{11} post-\texttt{\#615} rapid-triage rounds totalling \texttt{45} probes with \texttt{0/45} full-scale survivors) plus \texttt{7} Rust-sieve certified refutations, six universal anti-mirage laws explain how odd-$c$ multiplicative covariance, real-axis main-lobe positivity, small-$L$ periodicity/divisibility mirages, and capacity-diluted linear-programming phantoms eliminate all tested local and unsigned attacks. Closing the remaining aperiodic core still requires a genuinely outside global algebraic cancellation mechanism across linearly many (\textasciitilde$0.24 L$) short carry-coupled steps or signed composite $a \cdot 3^v$ rays. \emph{This paper does not claim a proof of the full Collatz conjecture.}
 \end{abstract}
 
 \tableofcontents
@@ -129,7 +131,7 @@ Every theorem labelled ``unconditional'' in this paper is machine-checked inside
   \item \textbf{What single fact would prove Collatz?} Show that no large starting integer $x_0$ can stay above the exponential ``ballot line'' $2^t < 3^{m_t}$ for as long as $L \asymp x_0^{1/10}$ steps (Section~\ref{sec:ballot}). That alone rules out \emph{both} divergent orbits and all large cycles, without needing the \texttt{abc} conjecture.
   \item \textbf{What is unconditionally proved here?} Besides sharp cycle exclusions and natural-density-$1$ convergence for almost all integers, we prove that carries must ripple at least $r^* = 2$ bits deep to sustain Collatz complexity (Section~\ref{sec:carry}), and that rewriting odd residues modulo $2^B$ as powers of $3$ lets a discrete Mellin transform unconditionally clear \textbf{93.18\%} of conductor bits (Section~\ref{sec:mellin}).
   \item \textbf{Why do we stop at 93.18\% instead of 100\%?} Evaluating the transform at powers of $3$ cancels the $3$-adic denominator in the trajectory equation and creates a genuine real spike on the top $6.82\%$ of bits. Smart peeling shrinks the bound by $8.66\times$, yet genuine window fluctuations stay above $1.0$.
-  \item \textbf{What does the 247-entry Barrier Atlas add?} It records every dead end tested so far (Fourier, optimal transport, lattices, $S$-units, LP/SDP relaxations, and pseudorandomness tests), verifies each candidate against an adversarial \texttt{5}-Foil sieve, and explains why Wu's longer horizon beats the $21B$ linear horizon (Section~\ref{sec:atlas}).
+  \item \textbf{What does the 289-entry Barrier Atlas add?} It records every dead end tested so far (including \texttt{11} post-\texttt{\#615} rapid-triage rounds totalling \texttt{45} probes with \texttt{0/45} full-scale survivors), verifies candidates against an adversarial \texttt{5}-Foil sieve, and documents six universal anti-mirage laws (Sections~\ref{sec:post594}--\ref{sec:atlas}).
 \end{enumerate}
 \end{intuitionbox}
 
@@ -158,37 +160,40 @@ $p,\; H_2(p)$ & Critical odd-step density $p = 1/\log_2 3 \approx 0.63093$ and b
 $\mu_B,\; V_B$ & Additive $2$-adic Fourier distribution ($\mu_B$) and fixed-popcount Hamming-slice weight ($V_B$) on odd residues modulo $2^B$. \\
 Conductor $2^{L+2}$ & Finest $2$-adic resolution visible to an even Dirichlet character $\chi$ on $(\mathbb{Z}/2^B\mathbb{Z})^\times$. \\
 \texttt{Foil 1a--3} & Adversarial comparison maps ($3x - 1$, scaled $3x \pm k$, $3x + 5/13$, large-$c$, $5x + 1$, and rational ghosts) that must be separated before trusting any Collatz claim. \\
-\texttt{DE-XXXX},\; \texttt{AF-XXXX} & Numbered entries in the \texttt{247}-entry Barrier Atlas and \texttt{7} Rust-sieve certified refutations. \\
+\texttt{DE-XXXX},\; \texttt{AF-XXXX} & Numbered entries in the \texttt{289}-entry Barrier Atlas and \texttt{7} Rust-sieve certified refutations. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Release \texttt{v1.33.0} of \nolinkurl{collatz-lean4-draft-manuscripts} \cite{collatz-lean4-draft-manuscripts} (Zenodo Concept DOI \nolinkurl{10.5281/zenodo.24750297}) pairs two audited Lean \texttt{v4.36.0} suites with a strictly loop-free Python/SymPy/NumPy verification workbench \cite{meurer2017-sympy,harris2020-numpy} (\texttt{223} Python files, \texttt{96{,}504} lines, \texttt{21} modular libraries, \texttt{24} frozen analyser facades, \texttt{27} falsification sprints, and \texttt{66/66} passing tests in \texttt{.venv}). Table~\ref{tab:architecture} summarises the exact verified file counts, declaration counts, and transitive dependency cones.
+Release \texttt{v1.34.1} of \nolinkurl{collatz-lean4-draft-manuscripts} \cite{collatz-lean4-draft-manuscripts} (Concept DOI \nolinkurl{10.5281/zenodo.24750297}; Version DOI \nolinkurl{10.5281/zenodo.25463282}) pairs two audited Lean \texttt{v4.36.0} suites with a strictly loop-free Python/SymPy/NumPy verification workbench \cite{meurer2017-sympy,harris2020-numpy} (\texttt{wall1\_lab}: \texttt{70} \texttt{*Analyzer} classes, \texttt{78} \texttt{cbr.py lab} subcommands, \texttt{1{,}133} \texttt{wall1\_lab.\_\_all\_\_} / \texttt{1{,}214} \texttt{collatz\_cbr.\_\_all\_\_} exports, and \texttt{156/156} passing dual-interpreter unit tests). Table~\ref{tab:architecture} summarises the exact verified file counts, declaration counts, and transitive dependency cones.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{\textbf{Machine-Checked Lean \texttt{v4.36.0} Verification Architecture (Release \texttt{v1.33.0}).} Exact on-disk file counts, line totals, and \texttt{\#print axioms}-audited declaration counts across both suites and selected transitive cones inside \texttt{stern-brocot-delta2-cycles/lean4/}. The separate \texttt{5}-file (\texttt{613}-line) Lean \texttt{v4.34.1} \texttt{oai-bridge-lean4/} bridge is excluded from the \texttt{817}-declaration total.}
+\caption{\textbf{Machine-Checked Lean \texttt{v4.36.0} Verification Architecture (Release \texttt{v1.34.1}).} Exact on-disk file counts, line totals, and \texttt{\#print axioms}-audited declaration counts across both suites and selected transitive cones inside \texttt{stern-brocot-delta2-cycles/lean4/}. The separate \texttt{5}-file (\texttt{613}-line) Lean \texttt{v4.34.1} \texttt{oai-bridge-lean4/} bridge is excluded from the \texttt{838}-declaration total.}
 \label{tab:architecture}
 \begin{tabular}{@{} l r r r >{\raggedright\arraybackslash}p{4.6cm} @{}}
 \toprule
 \textbf{Suite / Transitive Cone} & \textbf{Files} & \textbf{Lines} & \textbf{Audited Decls} & \textbf{Primary Scope} \\
 \midrule
-\texttt{stern-brocot-delta2-cycles/lean4/} & 585 & 271{,}936 & 594 & Cycles, ballot cones, Mellin (\texttt{Part1--3}) \\
-\quad Cone: \texttt{\#550} unified reduction & 62 & 28{,}127 & 1 & Zero-\texttt{abc} ballot-cone Collatz reduction \\
+\texttt{stern-brocot-delta2-cycles/lean4/} & 690 & 325{,}325 & 615 & Cycles, ballot cones, \texttt{\#595--\#615} (\texttt{Part1--3}) \\
+\quad Cone: \texttt{\#550} unified reduction & 62 & 28{,}163 & 1 & Zero-\texttt{abc} ballot-cone Collatz reduction \\
 \quad Cone: \texttt{\#594} cycle exit \& dictionary & 76 & 35{,}397 & 1 & Positive-offset exit \& $3x+c$ dictionary \\
-\quad Cone: \texttt{\#583} run-pair chain & 77 & n/a & 1 & Odd-quotient run-pair exponential exit \\
-\quad Cone: \texttt{\#593} Mellin clearance & 106 & 54{,}589 & 1 & $91.82\%/93.18\%$ clearance \& top-shell wall \\
-\quad Cone: \texttt{UnconditionalFlagships} & 203 & 108{,}491 & 40+ & Curated reviewer unconditional tier \\
-\quad Cone: \texttt{MainTheorem} & 359 & 174{,}540 & 5+ & Textbook Collatz reduction entrypoints \\
+\quad Cone: \texttt{\#596} aperiodic reduction & 80 & 38{,}172 & 1 & Aperiodic $\mathcal{C}_L^{\mathrm{aper}}$ target \& telescoping \\
+\quad Cone: \texttt{\#593} Mellin clearance & 106 & 54{,}486 & 1 & $91.82\%/93.18\%$ clearance \& top-shell wall \\
+\quad Cone: \texttt{\#595} $L^4$ single-slice Mellin & 108 & 55{,}958 & 1 & $96.32\%/96.37\%$ clearance \& $g_4 = 0$ ceiling \\
+\quad Cone: \texttt{\#614} $z_3$ profinite \& reflection & 146 & 77{,}426 & 1 & Growing $K(L), Q(L)$ \& reflection barrier \\
+\quad Cone: \texttt{\#615} excision, Laplace, \texttt{00}-free & 139 & 73{,}490 & 1 & $50/50$ signed Parseval \& $(39/40)^L$ decay \\
+\quad Cone: \texttt{UnconditionalFlagships} & 308 & 161{,}782 & 58 & Curated reviewer unconditional tier \\
+\quad Cone: \texttt{MainTheorem} & 359 & 174{,}208 & 5+ & Textbook Collatz reduction entrypoints \\
 \texttt{post-tao-density-bridge/lean4/} & 101 & 55{,}427 & 223 & Tao Remark 1.16, $L^p$, Track 84A \\
 \midrule
-\textbf{Combined Lean \texttt{v4.36.0} Total} & \textbf{686} & \textbf{327{,}363} & \textbf{817} & \textbf{Zero \texttt{sorryAx}, zero \texttt{native\_decide}} \\
+\textbf{Combined Lean \texttt{v4.36.0} Total} & \textbf{791} & \textbf{380{,}752} & \textbf{838} & \textbf{Zero \texttt{sorryAx}, zero \texttt{native\_decide}} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Inside Table~\ref{tab:architecture}, the \texttt{594} audited declarations of \texttt{stern-brocot-delta2-cycles/lean4/} are split across \texttt{KernelVerification/Part1.lean} (\texttt{121}), \texttt{Part2.lean} (\texttt{270}), and \texttt{Part3.lean} (\texttt{203}), while the \texttt{223} audited declarations of \texttt{post-tao-density-bridge/lean4/} reside in \texttt{KernelVerification.lean}. The remainder of this paper walks cleanly through each pillar (Sections~\ref{sec:ballot}--\ref{sec:mellin}), maps the \texttt{247}-entry Barrier Atlas (Section~\ref{sec:atlas}), and provides a full reproducibility index (Section~\ref{sec:repro}).
+Inside Table~\ref{tab:architecture}, the \texttt{615} audited declarations of \texttt{stern-brocot-delta2-cycles/lean4/} are split across \texttt{KernelVerification/Part1.lean} (\texttt{121}), \texttt{Part2.lean} (\texttt{270}), and \texttt{Part3.lean} (\texttt{224}), while the \texttt{223} audited declarations of \texttt{post-tao-density-bridge/lean4/} reside in \texttt{KernelVerification.lean}. The remainder of this paper walks through each pillar (Sections~\ref{sec:ballot}--\ref{sec:post594}), maps the \texttt{289}-entry Barrier Atlas and six anti-mirage laws (Section~\ref{sec:atlas}), and provides a full reproducibility index (Section~\ref{sec:repro}).
 
 \section{Unified Ballot-Cone, Linear-Horizon, and Natural-Density Foundations}\label{sec:ballot}
 
@@ -465,9 +470,59 @@ Physical atom peak (strict ballot, $B=12$) & 2.265 & (true peak $> 1$) & \texttt
 \end{itemize}
 \end{leanbox}
 
-\section{The 247-Entry Formal and Computational Barrier Atlas}\label{sec:atlas}
+\section{The Post-\texttt{\#594} Unconditional Frontier on the Actual Strict-Ballot Tree (\texttt{\#595}--\texttt{\#615})}\label{sec:post594}
 
-Every dead end discovered across this project is logged permanently so future researchers never repeat falsified turns. In total, the Barrier Atlas combines \texttt{15} foundational traps (\texttt{Trap \#1}--\texttt{Trap \#15}, representing \texttt{DE-0001}--\texttt{DE-0015}), \texttt{232} numbered dead-end entries (\texttt{DE-0016}--\texttt{DE-0247}), and \texttt{7} Rust-sieve certified refutations (\texttt{AF-0001}--\texttt{AF-0007}).
+Between releases \texttt{v1.33.0} and \texttt{v1.34.1}, \texttt{21} additional kernel-audited theorem packages (\texttt{\#595}--\texttt{\#615}) shifted the formalisation from idealised Cram\'er product measures directly onto the \emph{actual unweighted strict-ballot tree} $\mathcal{C}_L$, removed all external Diophantine hypotheses (\texttt{0} extra axioms), and proved sharp formal impossibility theorems showing why standard averaging and Fourier-reflection strategies stop short of closing Collatz.
+
+\subsection{Aperiodic Strict-Ballot Reduction (\texttt{\#596}) and \texttt{96.37\%} Mellin Clearance (\texttt{\#595})}
+
+Combining phase-twisted $L^4$ twin-parallelogram odd-shell bounds with a discrete $(B + 1)$-point DFT onto fixed-popcount Hamming slices $H_{B,m}$ (\texttt{\#595}) lifts unconditional Mellin conductor-shell bit-clearance at $\delta = 0.06$ from $91.825\%$ / $93.179\%$ (\texttt{\#593}) to $\mathbf{96.322\%}$ ($\mu_B$) and $\mathbf{96.374\%}$ ($H_{B,m}$). As visualised in Figure~\ref{fig:post615}A, however, this exhausts $90.92\%$ of all unsigned headroom below the hard $g_4 = 0$ Cauchy--Schwarz ceiling at $\mathbf{96.693\%}$, leaving a top-$3.31\%$ off-backbone composite $a \cdot 3^v$ halo wall.
+
+Simultaneously, \texttt{\#596} tightens \texttt{\#594}'s unified target so that ruling out divergence and all large cycles reduces unconditionally (paired with \texttt{\#550} and finite checks below $X_0$) to one \textbf{aperiodic strict-ballot record-floor bound} on $\mathcal{C}_L^{\mathrm{aper}}$ (words with pairwise distinct states):
+\begin{equation}\label{eq:aper_target}
+  \exists L_0 \in \mathbb{N},\quad \forall L \ge L_0,\quad \forall w \in \mathcal{C}_L^{\mathrm{aper}},\qquad 3 z_L^{+1}(w) > C_9 (L + 1)^{10}.
+\end{equation}
+Theorem \texttt{\#598} supplies $0$-axiom $2$-adic valuation-peeling non-degeneracy discharging super-logarithmic zero-run bounds $k(L)/\log L \to \infty$ under Schlickewei's $p$-adic Subspace Theorem \cite{schlickewei1976,schlickewei1977}, isolating the linear Regime-B short carry-chain bulk ($k \approx 0.241 L$, $h_{\min} = 2$) as the decisive combinatorial bottleneck.
+
+\subsection{Unconditional Effective \texorpdfstring{$2$}{2}-Adic and \texorpdfstring{$3$}{3}-Adic Bugeaud--Laurent Equidistribution (\texttt{\#605}--\texttt{\#614})}
+
+Formalising effective $2$-adic and $3$-adic two-logarithm linear forms directly inside Lean 4 (following Bugeaud--Laurent \cite{bugeaud-laurent1996} with zero external conjectures) eliminated every conditional Schlickewei hypothesis from \texttt{\#598}--\texttt{\#604}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Effective $2$-adic \& $3$-adic two-log bounds (\texttt{\#605}--\texttt{\#607}):} Unconditional $v_2(|3^e b - r|) \le 345{,}600\,H (\log \max(e/H, 4))^2$ (\texttt{\#606}, $272\times$ tighter than \texttt{\#605}) and its $3$-adic dual (\texttt{\#607}) yield uniform $o(1)$ Fourier decay across every sublinear bandwidth $K(L) = o(L)$, an explicit linear-$\delta$ spectral gap $< 1$ on $\mathcal{C}_L$, and break the $0.50 L$ half-bandwidth ceiling up to $(1 - \varepsilon) L$ on $\{2, 3\}$-smooth composite rays.
+  \item \textbf{Perturbed rays, zero-dim spectra, \& tilted ballot measures (\texttt{\#608}--\texttt{\#611}):} Bridge-free prefix-suffix splitting extends $(1 - \varepsilon) L$ vanishing to arbitrary $2^{L - t_0} b$ perturbations (\texttt{\#608}); free-depth $h = 6$ diamond supermartingales shrink the exceptional set to $2^{o(L)}$ (\texttt{\#609}--\texttt{\#610}), prove exact two-sided ballot order $\Theta(\binom{L}{m_{\min}}/L)$, and establish excursion tightness; tilted ballot measures eliminate all odd-frequency exceptions at $d = 1$ and top $d = \lfloor \alpha_0 L \rfloor$ shells (\texttt{\#611}).
+  \item \textbf{Growing-modulus profinite equidistribution (\texttt{\#612}--\texttt{\#614}):} Unweighted $\mathcal{C}_L$ achieves joint $\mathbb{R}/\mathbb{Z} \times \mathbb{Z}/q\mathbb{Z}$ equidistribution and post-horizon future-parity equidistribution (\texttt{\#612}--\texttt{\#613}), escalating in \texttt{\#614} to growing codimension $K(L) = \lfloor c_1 \log L / \log\log L \rfloor$, growing odd modulus $Q(L) = \lfloor \exp(c_2 \log L / \log\log L) \rfloor$, coprime-to-$3$ \texttt{z3Output} equidistribution, and the exact $\bmod\,18 \in \{11, 17\}$ boundary bounce lock.
+\end{itemize}
+
+\subsection{Formal Impossibility Barriers and the \texttt{00}-Free vs.\ \texttt{000}-Free Cliff (\texttt{\#612}, \texttt{\#614}, \texttt{\#615})}
+
+The same formal machinery pins down \emph{why} current unconditional equidistribution ($K(L) \asymp \log L / \log\log L$) cannot cross to the record-floor target ($L - O(\log L)$ in~\eqref{eq:aper_target}):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Universal Poisson translation-variance floor (\texttt{\#612}):} Every window count satisfies $\mu(1 - \mu) \le \mathrm{winVar}$ (with equality iff every window holds $\le 1$ survivor), proving that no $L^2$ averaging or typical-translate theorem can distinguish $0$ survivors from $1$.
+  \item \textbf{Arbitrary-signed-real $50/50$ Re/Im Parseval equipartition (\texttt{\#614}, \texttt{\#615}):} Because $1^L \in \mathcal{C}_L$ sits at $-1 \equiv 3 \pmod 4$, every real-valued weight $f : \mathcal{C}_L \to \mathbb{R}$ splits Fourier $L^2$ energy \emph{exactly} $50/50$ between real and imaginary parts, locking $-\sum_{r \neq 0} \operatorname{Im}\widehat{W}(r)\operatorname{Im}\widehat{\mu}(r) \ge \mu(1^L)/2 > 0$ even after $1^K$-excision (which kills $1^L$ while preserving $100\%$ of $[0, 2^K - 1)$ leaves).
+  \item \textbf{Tree Laplace recursion, exact $t = B$ split, \& \texttt{00}-free extinction (\texttt{\#615}):} One-sided Tree Laplace transforms satisfy $\exp(-1) N_L(W) \le L_L(1/W)$ and break $+1$ vs.\ $-1$ symmetry on $1^L$; the exact $t = B$ bilinear split upgrades congruence to integer equality $z_3(u) = z_{L-B}(v)$ when $3^m < 2^{L - B}$; and the \texttt{00}-free subshift ($r_i = 1$) enjoys exponential boundary-spike extinction $\le C(39/40)^L$ (Figure~\ref{fig:post615}B). By contrast, general and \texttt{000}-free $\mathcal{C}_L$ ($r_i \le 2$) keep persistent boundary spikes ($\ge 1/2$ on $S_2$ from \texttt{\#610}; \texttt{DE-0267}, \texttt{DE-0274}, \texttt{DE-0285}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_post615_frontier_and_rapid_triage.png}
+\caption{\textbf{Post-\texttt{\#594} Frontier (\texttt{\#595}--\texttt{\#615}): Mellin $g_4 = 0$ Ceiling, \texttt{00}-Free vs.\ \texttt{000}-Free Subshift Cliff, and \texttt{45}-Probe Rapid-Triage Audit.} Generated by \texttt{generate\_wall1\_manuscript\_figures.py}. \textbf{(A)} Unconditional Mellin bit-clearance at window rate $\delta = 0.06$ (vertical axis, $89.0\%$ to $100.8\%$) rising from \texttt{\#593} $\mu_B$ ($91.825\%$) and $V_B$ ($93.179\%$) to \texttt{\#595} $L^4$ bounds $\mu_B$ ($96.322\%$) and $H_{B,m}$ ($96.374\%$), exhausting $90.92\%$ of unsigned headroom beneath the hard $g_4 = 0$ Cauchy--Schwarz ceiling at $96.693\%$ (dashed orange) and leaving the $3.31\%$ off-backbone halo wall (shaded orange). \textbf{(B)} Normalised boundary-spike scale (log vertical axis, $2 \times 10^{-4}$ to $1.6$) versus tree depth $L$ ($0$ to $320$ steps), contrasting \texttt{\#615}'s exponential $(39/40)^L$ extinction on \texttt{00}-free words ($k_{00} = 0$, solid teal) with the persistent $\ge 1/2$ boundary-spike floor on general and \texttt{000}-free $\mathcal{C}_L$ (\texttt{\#610}, \texttt{DE-0267}, \texttt{DE-0274}, dashed orange); inset compares \texttt{\#614}'s unconditional $K(L) \asymp \log L / \log\log L$ against \texttt{\#596}'s $L - O(\log L)$ target. \textbf{(C)} Stacked audit of all \texttt{45} post-\texttt{\#615} rapid-triage probes (\texttt{DE-0275}--\texttt{DE-0289}) across Sub-walls A ($n = 8$), B ($n = 14$), and C ($n = 23$) by kill class: \texttt{KILLED\_FOIL1A} ($10$, orange), \texttt{UNSIGNED\_PHASE} ($1$, purple), \texttt{KILLED\_NULL} ($13$, slate), \texttt{KILLED\_SLOPE} ($7$, sky blue), and $L \le 12$ mirages overturned at $L = 15$--$18$ ($14$, hatched gold, incl.\ $5$ with \texttt{neg >= pos}); full-scale survivors $= 0 / 45$ ($0 / 11$ rounds).}
+\label{fig:post615}
+\end{figure}
+
+Figure~\ref{fig:post615}C previews the empirical outcome of testing \texttt{11} new rapid-triage hypotheses (plus the post-\texttt{\#615} four-track batch and three external-mine clean-room evaluations) strictly inside Python/SymPy before writing any Lean code: zero mechanisms survived full-scale multi-horizon auditing, detailed in Section~\ref{sec:atlas}.
+
+\begin{leanbox}[Lean 4 Formal Anchors: Section 5 (\texttt{\#595}--\texttt{\#615}, \texttt{0} Extra Axioms)]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item $L^4$ single-slice Mellin (\texttt{\#595}), aperiodic target (\texttt{\#596}), \& peeling non-degeneracy (\texttt{\#598}): \leandeclline{CollatzAnalytic/L4TwinParallelogramAndSingleSliceMellinCore.lean}{49}{l4_twin_parallelogram_and_single_slice_mellin_clearance_core}, \leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{93}{wu_horizon_aperiodic_strict_ballot_collatz_reduction}, \leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{585}{aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core}, \leandeclline{CollatzAnalytic/SubspaceNonDegeneracyAndSuperlogZeroRunCore.lean}{284}{two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core}.
+  \item Unconditional $2$-adic / $3$-adic Bugeaud--Laurent \& high-ray vanishing (\texttt{\#605}--\texttt{\#608}): \leandeclline{CollatzAnalytic/UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.lean}{388}{unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core}, \leandeclline{CollatzAnalytic/UnconditionalLinearDeltaBallotAndRunPairCore.lean}{60}{unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core}, \leandeclline{CollatzAnalytic/UnconditionalAdelicDualityAndHighRayBallotCore.lean}{57}{unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core}, \leandeclline{CollatzAnalytic/UnconditionalFullDimensionAdelicPerturbedRayCore.lean}{61}{unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core}.
+  \item Zero-dim spectra, tilted ballot, cross-adelic, \& profinite equidistribution (\texttt{\#609}--\texttt{\#614}): \leandeclline{CollatzAnalytic/UnconditionalUniversalGapAndExponentialDensityOneCore.lean}{60}{unconditional_universal_gap_and_exponential_density_one_core}, \leandeclline{CollatzAnalytic/UnconditionalZeroDimSpectrumAndBallotExcursionCore.lean}{66}{unconditional_zero_dim_spectrum_and_ballot_excursion_core}, \leandeclline{CollatzAnalytic/UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.lean}{63}{unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core}, \leandeclline{CollatzAnalytic/UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.lean}{56}{unconditional_real_mellin_wrap_and_cross_adelic_equidist_core}, \leandeclline{CollatzAnalytic/UnconditionalOddProfiniteAndFutureParityEquidistCore.lean}{70}{unconditional_odd_profinite_and_future_parity_equidist_core}, \leandeclline{CollatzAnalytic/UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.lean}{72}{unconditional_z3_profinite_output_and_reflection_barrier_core}.
+  \item Prefix excision, arbitrary-signed $50/50$ Parseval, Tree Laplace, Malliavin, \& \texttt{00}-free extinction (\texttt{\#615}): \leandeclline{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean}{66}{unconditional_tree_excision_laplace_malliavin_and_subshift_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{The 289-Entry Formal and Computational Barrier Atlas}\label{sec:atlas}
+
+Every dead end discovered across this project is logged permanently so future researchers never repeat falsified turns. In total, the Barrier Atlas combines \texttt{15} foundational traps (\texttt{Trap \#1}--\texttt{Trap \#15}, representing \texttt{DE-0001}--\texttt{DE-0015}), \texttt{274} numbered dead-end entries (\texttt{DE-0016}--\texttt{DE-0289}), and \texttt{7} Rust-sieve certified refutations (\texttt{AF-0001}--\texttt{AF-0007}). Detailed post-\texttt{\#594} / post-\texttt{\#615} syntheses are maintained in \nolinkurl{WALL1_BARRIER_ATLAS_DE0001_DE0247.md} (preserved untouched at \texttt{v1.33.0}) and its companion \nolinkurl{WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md}.
 
 \begin{examplebox}[Worked Example 5: Why the \texttt{5}-Foil Gate Catches False Proofs Early]
 Before writing any Lean proof for a new Collatz hypothesis, we test it against a suite of ``foil'' maps that mimic $3x + 1$ closely but genuinely admit cycles or ghosts:
@@ -479,28 +534,28 @@ Before writing any Lean proof for a new Collatz hypothesis, we test it against a
 \end{itemize}
 \end{examplebox}
 
-Table~\ref{tab:atlas_families} and Figure~\ref{fig:atlas}A classify all \texttt{247} Barrier Atlas entries across nine structural families. Classical Fourier, Mellin, spectral, $p$-adic, and two-logarithm tools account for over $60\%$ of all entries ($84 + 39 + 25 = 148$ of $247$), reflecting the breadth of the literature tested \cite{rudolph1990,host1995,flatto-lagarias-pollington1995,holte1997,diaconis-fulman2009,bourgain-lindenstrauss-michel-venkatesh2009,mauduit-rivat2010,kari2012,spiegelhofer2020,byszewski-konieczny-mullner2023,evertse1984,evertse-schlickewei-schmidt2002,bugeaud-corvaja-zannier2003,corvaja-zannier2004,stewart-yu2001,yu2007,pasten2024,bilu-hanrot-voutier2001,stewart2013}.
+Table~\ref{tab:atlas_families} and Figure~\ref{fig:atlas}A classify all \texttt{289} Barrier Atlas entries across nine structural families. Classical Fourier, Mellin, spectral, $p$-adic, and two-logarithm tools account for nearly $60\%$ of all entries ($103 + 41 + 29 = 173$ of $289$), reflecting the breadth of the literature tested \cite{rudolph1990,host1995,flatto-lagarias-pollington1995,holte1997,diaconis-fulman2009,bourgain-lindenstrauss-michel-venkatesh2009,mauduit-rivat2010,kari2012,spiegelhofer2020,byszewski-konieczny-mullner2023,evertse1984,evertse-schlickewei-schmidt2002,bugeaud-corvaja-zannier2003,corvaja-zannier2004,stewart-yu2001,yu2007,pasten2024,bilu-hanrot-voutier2001,stewart2013,bugeaud-laurent1996,schlickewei1976,schlickewei1977}.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{\textbf{Taxonomic Distribution of All \texttt{247} Barrier Atlas Entries (\texttt{DE-0001}--\texttt{DE-0247}) Plus \texttt{7} Rust-Sieve Refutations (\texttt{AF-0001}--\texttt{AF-0007}).} Counts match the programmatic parse of \nolinkurl{DEAD_ENDS_AND_TREADMILL_CATALOGUE.md} shown in Figure~\ref{fig:atlas}A.}
+\caption{\textbf{Taxonomic Distribution of All \texttt{289} Barrier Atlas Entries (\texttt{DE-0001}--\texttt{DE-0289}) Plus \texttt{7} Rust-Sieve Refutations (\texttt{AF-0001}--\texttt{AF-0007}).} Counts match the programmatic parse of \nolinkurl{DEAD_ENDS_AND_TREADMILL_CATALOGUE.md} shown in Figure~\ref{fig:atlas}A.}
 \label{tab:atlas_families}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.9cm} r >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{5.6cm} @{}}
 \toprule
 \textbf{Barrier Family} & \textbf{Count} & \textbf{Representative IDs} & \textbf{Primary Structural Kill Mechanism} \\
 \midrule
-Fourier, Mellin \& Spectral & 84 & \texttt{DE-0024}, \texttt{DE-0217--0219}, \texttt{DE-0237--0245} & Parseval $\sqrt{N}$ floor ($0.475L$), $3^m$ spikes, top-shell CS \\
-Horizon \& Meta-Treadmill & 45 & \texttt{DE-0042--0043}, \texttt{DE-0220}, \texttt{DE-0246--0247} & Pattern~\texttt{\#8} tautologies, finite-$m$ / $L/B$ regime limits \\
-$p$-Adic, Carry \& CRT & 39 & \texttt{Trap \#2/5}, \texttt{DE-0241--0242}, \texttt{AF-0002--0004} & Shift collapse mod $q \mid D$, mod-$2^k$ unit flatness \\
-Two-Log, \texttt{abc} \& $S$-Units & 25 & \texttt{Trap \#1}, \texttt{DE-0168}, \texttt{DE-0243}, \texttt{DE-0247} & Squarefree $D_{65}$, variable arity $m \asymp S$, $\theta_2 + \theta_3 \to 2$ \\
-Lattices, Pad\'e \& Mahler & 15 & \texttt{DE-0022}, \texttt{DE-0240}, \texttt{DE-0244--0246} & Minkowski saturation, $2^{B-2} + 1/4$ Howgrave-Graham \\
-Convex LP/SDP \& Moments & 14 & \texttt{Trap \#10/14}, \texttt{AF-0005--0006} & Interior $\mathbb{Z}_{(6)}$ phantoms, degree leak (\texttt{wEvader65}) \\
-Pseudorandomness \& Entropy & 10 & \texttt{DE-0238--0241}, \texttt{DE-0245} & Poisson match ($\mathrm{obs}/\mathrm{exp} = 0.99943$), \texttt{LZ76}/KKL flat \\
-Ballot, Peeling \& Transport & 9 & \texttt{DE-0235--0236}, \texttt{DE-0243} & Window atom peak $> 1$, $W_1$ growth ($6.41$) \\
+Fourier, Mellin \& Spectral & 103 & \texttt{DE-0024}, \texttt{DE-0217--0219}, \texttt{DE-0282}, \texttt{DE-0289} & Parseval $\sqrt{N}$ floor ($0.475L$), $50/50$ Re/Im, complex-Laplace lock \\
+Horizon \& Meta-Treadmill & 51 & \texttt{DE-0042--0043}, \texttt{DE-0220}, \texttt{DE-0247}, \texttt{DE-0275--0278} & Pattern~\texttt{\#8/\#16} mirages, finite-$m$ / $L/B$ regime limits \\
+$p$-Adic, Carry \& CRT & 41 & \texttt{Trap \#2/5}, \texttt{DE-0241--0242}, \texttt{DE-0280}, \texttt{DE-0286} & Odd-$c$ scaling covariance, mod-$2^k$ / Haar-$\mathbb{Z}_p$ flatness \\
+Two-Log, \texttt{abc} \& $S$-Units & 29 & \texttt{Trap \#1}, \texttt{DE-0168}, \texttt{DE-0247}, \texttt{DE-0279} & Squarefree $D_{65}$, variable arity $m \asymp S$, $h_{\min}=2$ bulk \\
+Lattices, Pad\'e \& Mahler & 18 & \texttt{DE-0022}, \texttt{DE-0244--0246}, \texttt{DE-0281}, \texttt{DE-0284} & Minkowski saturation, random $M_{\mathrm{top}} \to 2$, SNF triviality \\
+Convex LP/SDP \& Moments & 16 & \texttt{Trap \#10/14}, \texttt{DE-0248--0249}, \texttt{DE-0287} & Interior $\mathbb{Z}_{(6)}$ / tube LP phantoms, degree leak \\
+Ballot, Peeling \& Transport & 13 & \texttt{DE-0235--0236}, \texttt{DE-0257}, \texttt{DE-0285} & Window atom peak $> 1$, subcritical pile-up relocation \\
+Pseudorandomness \& Entropy & 12 & \texttt{DE-0238--0241}, \texttt{DE-0283}, \texttt{DE-0288} & Poisson match ($0.99943$), height-matched MSB null \\
 Sturmian \& Word Combinatorics & 6 & \texttt{Trap \#7}, \texttt{DE-0043} & Full $2^L$ subword realisation, $1/d < H_2(p)$ \\
 \midrule
-\textbf{Total Barrier Atlas (\texttt{DE})} & \textbf{247} & \texttt{Trap \#1--\#15} + \texttt{DE-0016--0247} & \textbf{Plus \texttt{7} Rust \texttt{AF-0001--AF-0007} refutations} \\
+\textbf{Total Barrier Atlas (\texttt{DE})} & \textbf{289} & \texttt{Trap \#1--\#15} + \texttt{DE-0016--0289} & \textbf{Plus \texttt{7} Rust \texttt{AF-0001--AF-0007} refutations} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -508,7 +563,7 @@ Sturmian \& Word Combinatorics & 6 & \texttt{Trap \#7}, \texttt{DE-0043} & Full 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_barrier_atlas_and_foil_matrix.png}
-\caption{\textbf{Taxonomic Breakdown of the \texttt{247}-Entry Barrier Atlas, \texttt{5}-Foil Separation Matrix, and \texttt{686}-File Lean \texttt{v4.36.0} Architecture.} Generated programmatically by \texttt{generate\_wall1\_manuscript\_figures.py} from the synchronised master catalogues and live disk trees. \textbf{(A)} Horizontal bar chart counting all \texttt{247} Barrier Atlas entries (\texttt{15} foundational traps \texttt{Trap \#1}--\texttt{\#15} plus \texttt{232} numbered \texttt{DE-0016}--\texttt{DE-0247}, alongside \texttt{7} Rust-sieve \texttt{AF} refutations) across nine structural families (exact counts shown beside each bar). \textbf{(B)} Heatmap matrix encoding separation outcomes across six adversarial foil classes (horizontal axis: \texttt{Foil 1a} $3x-1$, \texttt{Foil 1b} scaled, \texttt{Foil 1c} $3x+5/13$, \texttt{Foil 1d} $x_0=1$, \texttt{Foil 2} $5x+1$, \texttt{Foil 3} ghosts) versus six invariant families (vertical axis): teal \texttt{SEP} indicates clean separation, gold \texttt{PART} indicates partial or conditional separation, and orange \texttt{PASS} indicates the foil passes unseparated. \textbf{(C)} Number of Lean \texttt{v4.36.0} \texttt{.lean} source files (vertical axis, $0$ to $801$) across selected transitive cones and suite totals: \texttt{\#550} ($62$), \texttt{\#594} ($76$), \texttt{\#583} ($77$), \texttt{\#593} ($106$), \texttt{post-tao-density-bridge} ($101$ files, $223$ decls), \texttt{UnconditionalFlagships} ($203$), \texttt{MainTheorem} ($359$), \texttt{stern-brocot-delta2-cycles} ($585$ files, $594$ decls), and combined total ($686$ files, $817$ decls).}
+\caption{\textbf{Taxonomic Breakdown of the \texttt{289}-Entry Barrier Atlas, \texttt{5}-Foil Separation Matrix, and \texttt{791}-File Lean \texttt{v4.36.0} Architecture (\texttt{v1.34.1}).} Generated programmatically by \texttt{generate\_wall1\_manuscript\_figures.py} from the synchronised master catalogues and live disk trees. \textbf{(A)} Horizontal bar chart counting all \texttt{289} Barrier Atlas entries (\texttt{15} foundational traps \texttt{Trap \#1}--\texttt{\#15} plus \texttt{274} numbered \texttt{DE-0016}--\texttt{DE-0289}, alongside \texttt{7} Rust-sieve \texttt{AF} refutations) across nine structural families (exact counts shown beside each bar). \textbf{(B)} Heatmap matrix encoding separation outcomes across six adversarial foil classes (horizontal axis: \texttt{Foil 1a} $3x-1$, \texttt{Foil 1b} scaled, \texttt{Foil 1c} $3x+5/13$, \texttt{Foil 1d} $x_0=1$, \texttt{Foil 2} $5x+1$, \texttt{Foil 3} ghosts) versus six invariant families (vertical axis): teal \texttt{SEP} indicates clean separation, gold \texttt{PART} indicates partial or conditional separation, and orange \texttt{PASS} indicates the foil passes unseparated. \textbf{(C)} Number of Lean \texttt{v4.36.0} \texttt{.lean} source files (vertical axis, $0$ to $916$) across selected transitive cones and suite totals: \texttt{\#550} ($62$), \texttt{\#596} ($80$), \texttt{\#593} ($106$), \texttt{\#615} ($139$), \texttt{post-tao-density-bridge} ($101$ files, $223$ decls), \texttt{UnconditionalFlagships} ($308$ files, $58$ curated flagships), \texttt{MainTheorem} ($359$), \texttt{stern-brocot-delta2-cycles} ($690$ files, $615$ decls), and combined total ($791$ files, $838$ decls).}
 \label{fig:atlas}
 \end{figure}
 
@@ -532,17 +587,57 @@ Poisson survivor count ($B=14$) & \texttt{DE-0236} & $215$ obs vs.\ $215.13$ exp
 \end{tabular}
 \end{table}
 
+\subsection{Post-\texttt{\#615} Rapid-Triage Audit (\texttt{DE-0275}--\texttt{DE-0289}) and Six Anti-Mirage Laws}
+
+To avoid spending thousands of lines of Lean 4 on doomed directions, \texttt{11} rapid-triage rounds (plus the post-\texttt{\#615} four-track batch and three external-mine clean-room evaluations) were screened exclusively inside the zero-loop Python/SymPy workbench (\texttt{cbr.py lab rapid-triage} and \texttt{cbr.py lab symbolic-triage}) with \texttt{exact\_viols = 0} on every algebraic identity. Table~\ref{tab:post615_triage} records all \texttt{15} entries; \textbf{\texttt{0/11} rounds} survived full-scale multi-horizon and adversarial foil auditing (Figure~\ref{fig:post615}C).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{\textbf{Post-\texttt{\#615} Rapid-Triage Audit (\texttt{DE-0275}--\texttt{DE-0289}).} All \texttt{15} batches certified \texttt{exact\_viols = 0} on exact algebraic identities; \texttt{0/11} rounds survived full-scale auditing (\texttt{collatz\_conjecture\_closed = False}). Full details appear in \nolinkurl{WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md}.}
+\label{tab:post615_triage}
+\begin{tabular}{@{} l l l >{\raggedright\arraybackslash}p{7.7cm} @{}}
+\toprule
+\textbf{DE ID} & \textbf{Batch / Round} & \textbf{Wall} & \textbf{Full-Scale Kill Mechanism} \\
+\midrule
+\texttt{DE-0275} & Post-\texttt{\#615} 4-track & A/B/C & Real Laplace lacks $+1$ drift; $k_{00}$ pinch overlaps; excised rays full rank; $J = -0.45$ is $c \bmod 8 = 1$ artefact \\
+\texttt{DE-0276--0278} & External mines E1--E3 & A/B/C & $(1+i)$-adic ratios collapse; \texttt{385d} ratio drops $0.249 \to 0.105$; dual LLL $\cos$ symmetric; $L^3$ tracks Kesten--Stigum \\
+\texttt{DE-0279} & Round 1 (Babai CVP) & C & Reflection broken, yet champions ($0.48$--$1.33$) span foils ($0.58$--$1.03$); cone sibling flips at $L = 13$--$16$ \\
+\texttt{DE-0280} & Round 2 (Mealy $\mathbb{Z}_2\times\mathbb{Z}_3$) & C/A & $k = 4$--$8$ Rauzy graphs overlap across $c$; CRT eject $= 0/256$; \texttt{k2\_excess} tracks $\mathrm{pop}_2(|c|)$ \\
+\texttt{DE-0281} & Round 3 (Mahler/vdP) & B & $M_{\mathrm{top}} \to 2.000$ random; gap collapses under $c^{-1} Z_L^{(c)}$; free-depth periodicity mirage \\
+\texttt{DE-0282} & Round 4 (Gauss/bilinear) & B & Pure $z^2, z_1 z_2$ Foil-1a identical; chirped $50/50$ holds; $10\times$ $|B|$ collapses under $c = -1$ rescaling \\
+\texttt{DE-0283} & Round 5 (Ostrowski) & C/A & \texttt{uniform\_q1} scales as $\mathrm{par}/c$; $q_{41}, q_{53}$ match at $B = 81$--$87$; $+1.00 L$ carry is $2^L y_L \equiv 0$ triviality \\
+\texttt{DE-0284} & Round 6 (Gr\"obner/SNF) & C & Linear SNF universally $\mathrm{diag}(1, 2^L, \dots)$; exact-lock random; Veronese drop is $w_0 = w_1 = 1$ \\
+\texttt{DE-0285} & Round 7 (4-state tilt) & A & $p_{\mathrm{typ}}(\text{no000}) = 0.6184 < \log_3 2$; adaptive tilts move pile-up to $h = H_0 + 2$ \\
+\texttt{DE-0286} & Round 8 (LTE $p \le 19$) & C/A & $\tilde{q}_j = q_j/c$ invariance; \texttt{Foil 3} $c = 9$ clones Legendre; deep $B = 81$--$86$ foils overlap $100\%$ \\
+\texttt{DE-0287} & Round 9 (Local-time LP) & C/A & Hybrid tube LPs stay \texttt{PhantomFeasible} ($\approx 0.71$, $|{\text{pos}}-{\text{neg}}| \le 0.0053$, $\mathrm{cap}_r: 0.28 \to 6.04$) \\
+\texttt{DE-0288} & Round 10 (Bi-radix GF) & C & \texttt{sheet2}=\texttt{sheet3}=$1.0$; \texttt{Foil 3} shifts by $v_3(c)$; \texttt{g3blk}=$0$ on $7/9$ champs; \texttt{msb\_mi} matches nulls \\
+\texttt{DE-0289} & Round 11 (Complex Laplace) & B & \texttt{deform\_over\_lap} saves $< 0.001$; pruned steps anti-contract ($q_c > 1$); $n_{\mathrm{surv}}=1$ locks \texttt{mc}=$1.000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Together with \texttt{\#612}--\texttt{\#615}, Table~\ref{tab:post615_triage} crystallises \textbf{six universal post-\texttt{\#615} structural obstructions and anti-mirage laws} that must be cleared \emph{on paper} before coding any future probe:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Odd-$c$ multiplicative scaling covariance} (\texttt{DE-0280}--\texttt{DE-0282}, \texttt{DE-0286}): every purely mod-$2^L$ or $\mathbb{Z}_p$ ($p \nmid c$) invariant transforms covariantly under odd $c$ (e.g.\ $z_{\min}^{(c)} \equiv c z_{\min}^{(+1)} \pmod{2^{L+1}}$, $\tilde{q}_j = q_j/c$); always rescale by $c^{-1}$ and check \texttt{Foil 3} ($c = 9, 27$, stripping $v_3(c)$).
+  \item \textbf{Generalised $50/50$ equipartition \& complex-Laplace phase lock} (\texttt{\#615}, \texttt{DE-0282}, \texttt{DE-0289}): real/complex weights on $3 + 4\mathbb{Z}$ obey exact $50/50$ Re/Im Parseval equipartition, and off-axis complex Tree Laplace contours suffer pruned-step anti-contraction ($q_c > 1$) and single-survivor modulus lock ($1.000$).
+  \item \textbf{Free-depth periodicity \& small-$L$ / \texttt{neg >= pos} mirages} (\texttt{DE-0279}, \texttt{DE-0281}, \texttt{DE-0284}, \texttt{DE-0286}, \texttt{DE-0288}): apparent gaps at $L \le 14$ repeatedly reverse at $L = 15$--$18$ or under \texttt{foil1a\_margin\_last}.
+  \item \textbf{Trivial structural offsets} (\texttt{DE-0283}, \texttt{DE-0284}, \texttt{DE-0288}): always subtract centred Ostrowski scaling, $+1.00 L$ bottom-bit carries, $\sim 3.00 L$ resultant volume, forced $w_0 = w_1 = 1$ Veronese prefix drops, and height-parity-matched nulls.
+  \item \textbf{Subcritical pile-up relocation \& \texttt{F8} capacity dilution} (\texttt{DE-0285}, \texttt{DE-0287}): $r \ge 3$ penalties cannot stabilise \texttt{0000}-free ($p_{\mathrm{typ}} < \log_3 2$), and time-free compressed tube LPs remain \texttt{PhantomFeasible} under exact \texttt{Fraction} duals.
+  \item \textbf{What remains genuinely open:} closing the post-\texttt{\#615} core demands a globally non-convex exact algebraic cancellation acting either across linearly many (\textasciitilde$0.24 L$) short carry-coupled steps ($h_{\min} = 2$) simultaneously, or across signed composite $a \cdot 3^v$ rays breaking both odd-$c$ covariance and real-axis main-lobe positivity without unsigned norms.
+\end{enumerate}
+
 \begin{barrierbox}[The Single Clean Remaining Open Residual]
-Every unconditional reduction in this repository narrows the remaining Wall~1 gap to one concrete choice:
+Every unconditional reduction in this repository narrows the remaining Wall~1 gap to one concrete aperiodic strict-ballot bound (Theorem \texttt{\#596}, equation~\eqref{eq:aper_target}):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \textbf{Linear horizon ($L = 21B$):} Turn the Poisson expectation $2^{-0.0509 B} \ll 1$ into a deterministic count of \emph{zero} integer survivors in $[2^B, 2^{B+1})$, breaking past the $0.475 L$ square-root Parseval floor (\texttt{DE-0219}).
-  \item \textbf{Wu horizon ($L_{\mathrm{Wu}}(x_0) \asymp x_0^{1/10}$, \texttt{\#594} target~\eqref{eq:wu_z_target}):} Prove the single modular floor $C_9(L + 1)^{10} < 3z$ for all $L \ge L_0$ and all canonical $3x + 1$ strict-ballot residues $z \in Z_L^{(+1)}$ (equivalently $\mu_{+1}(L) > \frac{C_9}{3}(L + 1)^{10}$). Theorem \texttt{\#594} already removes every periodic positive-offset foil (\texttt{Foil 1c}) and separates \texttt{Foil 1d}; what remains open is solely the non-periodic Cram\'er-bulk lower bound on $Z_L^{(+1)}$ (\texttt{DE-0247}).
+  \item \textbf{Target on $\mathcal{C}_L^{\mathrm{aper}}$:} Prove $\exists L_0 \in \mathbb{N}$ such that $\forall L \ge L_0$ and $\forall w \in \mathcal{C}_L^{\mathrm{aper}}$, $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$. Unconditional profinite equidistribution reaches $K(L) \asymp \log L / \log\log L$ (\texttt{\#614}), whereas exact emptiness at~\eqref{eq:aper_target} requires $L - O(\log L)$ without falling into \texttt{\#612}'s translation-variance floor, \texttt{\#615}'s $50/50$ Parseval wall, odd-$c$ covariance, or \texttt{h\_min = 2} short-chain degeneracy (\texttt{DE-0248}--\texttt{DE-0289}).
+  \item \textbf{Current discipline:} Further Lean 4 campaigns and new \texttt{wall1\_lab} probe code are paused (\texttt{NO-GO}) until a genuinely outside paper-first algebraic mechanism clears all six anti-mirage gates above.
 \end{itemize}
 \end{barrierbox}
 
 \section{Reproducibility and Master Lean 4 Traceability Index}\label{sec:repro}
 
-Table~\ref{tab:traceability} connects every major claim in this manuscript directly to its exact Lean \texttt{v4.36.0} file, verified declaration line number, and companion Python probe inside \nolinkurl{stern-brocot-delta2-cycles/tools/cbr.py}. Figure~\ref{fig:atlas}C compares these dependency cones against the full \texttt{686}-file codebase.
+Table~\ref{tab:traceability} connects every major claim in this manuscript directly to its exact Lean \texttt{v4.36.0} file, verified declaration line number, and companion Python probe inside \nolinkurl{stern-brocot-delta2-cycles/tools/cbr.py}. Figure~\ref{fig:atlas}C compares these dependency cones against the full \texttt{791}-file codebase.
 
 \renewcommand{\arraystretch}{1.18}
 \footnotesize
@@ -577,6 +672,20 @@ Table~\ref{tab:traceability} connects every major claim in this manuscript direc
 \leanfile{CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean} & \leandeclline{CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean}{104}{mellin_conductor_shell_and_top_shell_barrier_core} & \texttt{\#593} (\texttt{DE-0218}) \\
 \leanfile{CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean} & \leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean}{231}{eventually_periodic_positive_offset_exits_strict_ballot}; \leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean}{353}{foil1d_all_ones_x0_one_strict_ballot} & \texttt{\#594} base (\texttt{Side A}) \\
 \leanfile{CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean} & \leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean}{409}{positive_offset_cycle_ballot_exit_and_residue_dictionary_core} & \texttt{\#594} (\texttt{76}-file cone) \\
+\leanfile{CollatzAnalytic/L4TwinParallelogramAndSingleSliceMellinCore.lean} & \leandeclline{CollatzAnalytic/L4TwinParallelogramAndSingleSliceMellinCore.lean}{49}{l4_twin_parallelogram_and_single_slice_mellin_clearance_core} & \texttt{\#595} ($96.37\%$, \texttt{cbr.py lab baby-b-mellin}) \\
+\leanfile{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean} & \leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{93}{wu_horizon_aperiodic_strict_ballot_collatz_reduction}; \leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{585}{aperiodic_ballot_reduction_and_arbitrary_k_telescoping_core} & \texttt{\#596} (\texttt{80}-file cone) \\
+\leanfile{CollatzAnalytic/SubspaceNonDegeneracyAndSuperlogZeroRunCore.lean} & \leandeclline{CollatzAnalytic/SubspaceNonDegeneracyAndSuperlogZeroRunCore.lean}{284}{two_adic_peeling_subspace_nondegeneracy_and_superlog_zero_run_core} & \texttt{\#598} (\texttt{cbr.py lab peeling-subspace-backbone}) \\
+\leanfile{CollatzAnalytic/UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.lean}{388}{unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core} & \texttt{\#605} ($0$-axiom $2$-adic) \\
+\leanfile{CollatzAnalytic/UnconditionalLinearDeltaBallotAndRunPairCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalLinearDeltaBallotAndRunPairCore.lean}{60}{unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core} & \texttt{\#606} (BL $2$-adic ratio) \\
+\leanfile{CollatzAnalytic/UnconditionalAdelicDualityAndHighRayBallotCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalAdelicDualityAndHighRayBallotCore.lean}{57}{unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core} & \texttt{\#607} ($3$-adic BL rays) \\
+\leanfile{CollatzAnalytic/UnconditionalFullDimensionAdelicPerturbedRayCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalFullDimensionAdelicPerturbedRayCore.lean}{61}{unconditional_full_dimension_adelic_perturbed_ray_and_shell_l2_core} & \texttt{\#608} (perturbed rays) \\
+\leanfile{CollatzAnalytic/UnconditionalUniversalGapAndExponentialDensityOneCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalUniversalGapAndExponentialDensityOneCore.lean}{60}{unconditional_universal_gap_and_exponential_density_one_core} & \texttt{\#609} (exp density-$1$) \\
+\leanfile{CollatzAnalytic/UnconditionalZeroDimSpectrumAndBallotExcursionCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalZeroDimSpectrumAndBallotExcursionCore.lean}{66}{unconditional_zero_dim_spectrum_and_ballot_excursion_core} & \texttt{\#610} (\texttt{DE-0267}) \\
+\leanfile{CollatzAnalytic/UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalTiltedBallotZeroExceptionAndBiDirRunPairCore.lean}{63}{unconditional_tilted_ballot_zero_exception_and_bidir_run_pair_core} & \texttt{\#611} (\texttt{cbr.py lab adelic-tree-frontier}) \\
+\leanfile{CollatzAnalytic/UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.lean}{56}{unconditional_real_mellin_wrap_and_cross_adelic_equidist_core} & \texttt{\#612} (\texttt{cbr.py lab adelic-tree-real-mellin}) \\
+\leanfile{CollatzAnalytic/UnconditionalOddProfiniteAndFutureParityEquidistCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalOddProfiniteAndFutureParityEquidistCore.lean}{70}{unconditional_odd_profinite_and_future_parity_equidist_core} & \texttt{\#613} (\texttt{cbr.py lab adelic-tree-profinite}) \\
+\leanfile{CollatzAnalytic/UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.lean}{72}{unconditional_z3_profinite_output_and_reflection_barrier_core} & \texttt{\#614} (\texttt{cbr.py lab adelic-tree-z3-profinite}) \\
+\leanfile{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean}{66}{unconditional_tree_excision_laplace_malliavin_and_subshift_core} & \texttt{\#615} (\nolinkurl{cbr.py lab adelic-tree-excision-laplace}) \\
 \texttt{post-tao-density-bridge} & \ptdeclline{PostTaoBridge/Tier3BTwistedTaoClosure.lean}{246}{tao_remark_1_16_natural_density_upgrade} & Tao Remark 1.16 \\
 \texttt{post-tao-density-bridge} & \ptdeclline{PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean}{796}{unconditional_nonperiodic_shortcut_orbit_harmonic_convergence} & Track 84A (\texttt{\#220--\#223}) \\
 \bottomrule
@@ -584,9 +693,11 @@ Table~\ref{tab:traceability} connects every major claim in this manuscript direc
 
 \textbf{Independent Verification Commands.} Run from the repository root:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py} (\texttt{594/594} pass).
+  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py} (\texttt{615/615} pass).
   \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py} (\texttt{223/223} pass).
-  \item \nolinkurl{stern-brocot-delta2-cycles/tools/.venv/bin/python -m unittest discover -s stern-brocot-delta2-cycles/tools -p "test_collatz_cbr.py"} (\texttt{66/66} pass).
+  \item \nolinkurl{PYTHONPATH=stern-brocot-delta2-cycles/tools stern-brocot-delta2-cycles/tools/.venv/bin/python -m unittest discover -s stern-brocot-delta2-cycles/tools/tests -t stern-brocot-delta2-cycles/tools -p "test_*.py"} (\texttt{156/156} pass).
+  \item \nolinkurl{stern-brocot-delta2-cycles/tools/.venv/bin/python stern-brocot-delta2-cycles/tools/cbr.py lab rapid-triage --batch all --horizons 8,10,12 --json} (\texttt{45} probes, \texttt{exact\_viols = 0}, \texttt{collatz\_conjecture\_closed = False}).
+  \item \nolinkurl{stern-brocot-delta2-cycles/tools/.venv/bin/python stern-brocot-delta2-cycles/tools/cbr.py lab symbolic-triage --mode all --horizon-l 6 --json} (exact SymPy verification).
   \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/generate_wall1_manuscript_figures.py} (requires Matplotlib \cite{hunter2007-matplotlib} and NumPy \cite{harris2020-numpy}).
   \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_manuscript_claims.py} (audits line numbers, IDs, DPI, spelling, and em dashes).
 \end{itemize}

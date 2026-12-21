@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\small\textcolor{BorderSlate}{Undergraduate Guide to the Collatz Lean 4 Formalisation}}
-\rhead{\small\textcolor{BorderSlate}{\texttt{594/594} Audited (\texttt{817} Combined)}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{615/615} Audited (\texttt{838} Combined)}}
 \cfoot{\small\thepage}
 
 \newtcolorbox{intuitionbox}[1][Intuition]{
@@ -69,11 +69,12 @@
 
 \title{\vspace{-1.0cm}\textbf{\Large A Human Guide to the Collatz Lean 4 Proof So Far}\\
 \vspace{0.3em}
-\large From Coin-Flip Entropy and Pad\'e Approximants to the Unified Ballot-Cone Reduction and \texttt{93.18\%} Mellin Bit-Clearance\\
-(\texttt{594/594} Kernel-Audited Declarations; \texttt{817} Combined Across \texttt{686} Files, Zero \texttt{sorryAx})}
+\large From Coin-Flip Entropy and Pad\'e Approximants to the Aperiodic Ballot-Cone Target and \texttt{96.37\%} Mellin Bit-Clearance\\
+(\texttt{615/615} Kernel-Audited Declarations; \texttt{838} Combined Across \texttt{791} Files, Zero \texttt{sorryAx})}
 \author{Ignatius Pang \\
-\small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (\texttt{v1.33.0}, Zenodo \texttt{10.5281/zenodo.24750297})}
-\date{December 19, 2026}
+\small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (\texttt{v1.34.1})\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enspace|\enspace \texttt{v1.34.1} DOI: \texttt{10.5281/zenodo.25463282}}
+\date{December 21, 2026}
 
 \begin{document}
 \setlength{\emergencystretch}{2.5em}
@@ -83,7 +84,7 @@
 \begin{abstract}
 The Collatz conjecture has a notoriously deceptive reputation: its statement needs only primary-school arithmetic, yet a complete proof has resisted modern mathematics for nearly a century. Rather than claiming a premature solution, this project asks a disciplined question: \emph{how far can we push machine-checked mathematics unconditionally in Lean 4, and can we isolate the exact remaining walls in their cleanest possible form?}
 
-Across \texttt{585} Lean 4 files and \texttt{594/594} kernel-audited declarations in \nolinkurl{stern-brocot-delta2-cycles/lean4/} (combined with \texttt{101} files and \texttt{223/223} declarations in \nolinkurl{post-tao-density-bridge/lean4/}, for \texttt{817} total declarations across \texttt{686} Lean \texttt{v4.36.0} files; verified with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), we prove strong unconditional theorems about cycles, divergent orbits, $p$-adic prime growth, $91.82\%/93.18\%$ Mellin conductor-shell bit-clearance, positive-offset cycle ballot exit with a $3x + c$ residue multiplication dictionary, and Tao-style natural-density convergence, and we compress the remaining open conjecture into crystal-clear reductions. Written for a reader comfortable with undergraduate calculus, elementary modular arithmetic, and basic probability, this guide explains the big ideas in plain English and links every mathematical claim directly to its exact Lean 4 file and declaration line.
+Across \texttt{690} Lean 4 files and \texttt{615/615} kernel-audited declarations in \nolinkurl{stern-brocot-delta2-cycles/lean4/} (combined with \texttt{101} files and \texttt{223/223} declarations in \nolinkurl{post-tao-density-bridge/lean4/}, for \texttt{838} total declarations across \texttt{791} Lean \texttt{v4.36.0} files; verified with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), we prove strong unconditional theorems about cycles, divergent orbits, $p$-adic prime growth, $91.82\%/93.18\%$ (\texttt{\#593}) and $96.32\%/96.37\%$ (\texttt{\#595}) Mellin conductor-shell bit-clearance, positive-offset cycle ballot exit with a $3x + c$ residue multiplication dictionary (\texttt{\#594}), effective $2$-adic/$3$-adic Bugeaud--Laurent equidistribution directly on the actual strict-ballot tree (\texttt{\#605}--\texttt{\#615}), and Tao-style natural-density convergence, and we document every falsified turn in a \texttt{289}-entry Barrier Atlas (\texttt{DE-0001}--\texttt{DE-0289}). Written for a reader comfortable with undergraduate calculus, elementary modular arithmetic, and basic probability, this guide explains the big ideas in plain English and links every mathematical claim directly to its exact Lean 4 file and declaration line.
 \end{abstract}
 
 \tableofcontents
@@ -152,7 +153,7 @@ Historically, cycle exclusions and divergence exclusions were attacked with sepa
 \draw[arr,dashed,BorderRose] (twowall) -- (w1);
 \draw[arr,dashed,BorderRose] (twowall) -- (w2);
 \end{tikzpicture}
-\caption{Proof architecture at \texttt{594/594} kernel-audited declarations (\texttt{817} combined with \texttt{post-tao-density-bridge}). Green boxes are complete unconditional pillars; blue boxes are our exact reductions; red dashed boxes show the remaining mathematical walls.}
+\caption{Proof architecture at \texttt{615/615} kernel-audited declarations (\texttt{838} combined with \texttt{post-tao-density-bridge}, \texttt{v1.34.1}). Green boxes are complete unconditional pillars; blue boxes are our exact reductions; red dashed boxes show the remaining mathematical walls.}
 \label{fig:roadmap}
 \end{figure}
 
@@ -364,7 +365,7 @@ Theorem \texttt{\#594} (\leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAnd
   \item \textbf{Clean Wu-horizon target:} Proving $C_9 (L + 1)^{10} < 3 z$ for all $L \ge L_0$ and $z \in Z_L^{(+1)}$ eliminates both divergence and large cycles (\leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean}{312}{wu_horizon_record_floor_collatz_reduction}).
 \end{itemize}
 
-\subsection{Unconditional Cycle and \texorpdfstring{$p$}{p}-Adic Flagships (\texorpdfstring{\texttt{203}}{203}-File Reviewers' Cone)}
+\subsection{Unconditional Cycle and \texorpdfstring{$p$}{p}-Adic Flagships (\texorpdfstring{\texttt{308}}{308}-File Reviewers' Cone, \texorpdfstring{\texttt{58}}{58} Curated Theorems)}
 Inside the clean \leanfile{UnconditionalFlagships.lean} target, we prove:
 \begin{itemize}[leftmargin=1.8em]
   \item \textbf{Closed-Form Christoffel Congruence Modulo $D$:} For perfectly balanced (Sturmian/Christoffel) parity words, $(3^{A_r} - 2^r) C(w) \equiv \text{single monomial} \pmod{2^S - 3^A}$\\ (\leandeclline{CollatzAnalytic/ChristoffelClosedFormModD.lean}{341}{christoffelC_closed_form_monomial_mod_cycleDen}).
@@ -384,7 +385,7 @@ Campaign~87 eliminated \texttt{Seam2A} cleanly as a separate obstacle (\leandecl
 
 \section{Honest Map of What Still Blocks a Full Proof}
 
-Why could we not close Wall~1, Wall~2, or full ballot-cone extinction, even after cross-checking against the \texttt{380}-family OpenAI mathematics corpus and running \texttt{27} targeted Python falsification sprints (\texttt{DE-0219}--\texttt{DE-0247})? Because we have mapped \textbf{genuine foundational barriers of modern number theory}, catalogued rigorously across \texttt{247} Barrier Atlas entries (\texttt{15} foundational traps plus \texttt{DE-0016} to \texttt{DE-0247}) and \texttt{7} Rust-sieve refutations (\texttt{AF-0001} to \texttt{AF-0007}):
+Why could we not close Wall~1, Wall~2, or full ballot-cone extinction, even after cross-checking against the \texttt{380}-family OpenAI mathematics corpus and running \texttt{27} targeted Python falsification sprints (\texttt{DE-0219}--\texttt{DE-0247})? Because we have mapped \textbf{genuine foundational barriers of modern number theory}, catalogued rigorously across \texttt{289} Barrier Atlas entries (\texttt{15} foundational traps plus \texttt{DE-0016} to \texttt{DE-0289}) and \texttt{7} Rust-sieve refutations (\texttt{AF-0001} to \texttt{AF-0007}):
 
 \begin{barrierbox}[Wall A (\texttt{DE-0183}): The Shift-Invariance and $\sqrt{N}$ Parseval Barrier]
 Divide the $L$-bit integers $[0, 2^L)$ into $2^{L - B}$ shifted boxes $t \cdot 2^B + [0, 2^B)$ ($t = 0, 1, \dots$). Our genuine Collatz ballot-cone integers sit inside the \textbf{first box $t = 0$} ($x_0 < 2^B$). Because there are roughly $2^{0.95 L}$ strict ballot words, almost every shifted box $t \ne 0$ genuinely contains ballot solutions!
@@ -404,7 +405,22 @@ On Wall~2 (\texttt{Seam2B}), a hypothetical high-altitude cycle satisfies $(2^S 
 Because those theorems bound \textbf{fixed-dimension equations} (a fixed number of terms, such as $a + b = c$), whereas $C(w) = \sum_{j=0}^{m-1} 3^{m-1-j} 2^{A_j}$ has $m \asymp S \to \infty$ summands! In \texttt{DE-0168}, rational pseudo-cycles $C(w)/(2^S - 3^m) \in \mathbb{Z}[1/D]_+$ replicate every local congruence, smooth-$2$-adic, and Archimedean profile of an integer cycle while failing only global divisibility $(2^S - 3^m) \mid C(w)$. Separating an $m$-term exponential sum that merely \emph{is} divisible by $2^S - 3^m$ from one that has a small integer quotient remains completely open.
 \end{barrierbox}
 
-\subsection{Updated Honest Map of the Remaining Wall (\texorpdfstring{\texttt{DE-0187}--\texttt{DE-0247}}{DE-0187--DE-0247})}
+\subsection{What Changed in \texttt{\#595}--\texttt{\#615} and the \texttt{289}-Entry Barrier Atlas (\texttt{v1.34.1})}
+
+After \texttt{\#594}, \texttt{21} further audited theorem packages (\texttt{\#595}--\texttt{\#615}) moved our unconditional results off idealised coin-flip models directly onto the \emph{actual} strict-ballot tree $\mathcal{C}_L$:
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Higher Mellin clearance, but a hard ceiling (\texttt{\#595}):} Adding $L^4$ twin-parallelogram bounds boosts bit-clearance at $\delta = 0.06$ to $96.322\%$ ($\mu_B$) and $96.374\%$ ($H_{B,m}$), exhausting $90.92\%$ of all unsigned headroom below the hard $96.693\%$ Cauchy--Schwarz ceiling (\leandeclline{CollatzAnalytic/L4TwinParallelogramAndSingleSliceMellinCore.lean}{49}{l4_twin_parallelogram_and_single_slice_mellin_clearance_core}).
+  \item \textbf{One clean aperiodic target (\texttt{\#596}):} Paired with \texttt{\#550} and finite checks, the full Collatz conjecture reduces unconditionally to proving $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$ for all sufficiently large $L$ and all \emph{aperiodic} (non-repeating) strict-ballot words $w \in \mathcal{C}_L^{\mathrm{aper}}$ (\leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{93}{wu_horizon_aperiodic_strict_ballot_collatz_reduction}).
+  \item \textbf{Zero-assumption $2$-adic and $3$-adic equidistribution (\texttt{\#605}--\texttt{\#614}):} By formalising effective $2$-adic and $3$-adic Bugeaud--Laurent two-logarithm bounds directly in Lean 4, we proved uniform equidistribution across growing codimension $K(L) \asymp \log L / \log\log L$ and growing odd moduli $Q(L) \asymp \exp(c_2 \log L / \log\log L)$, plus future-parity and coprime-to-$3$ \texttt{z3Output} equidistribution (\leandeclline{CollatzAnalytic/UnconditionalLinearDeltaBallotAndRunPairCore.lean}{60}{unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core}, \leandeclline{CollatzAnalytic/UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.lean}{72}{unconditional_z3_profinite_output_and_reflection_barrier_core}).
+  \item \textbf{Exact impossibility walls and \texttt{00}-free vs.\ \texttt{000}-free (\texttt{\#612}, \texttt{\#614}, \texttt{\#615}):} Theorem \texttt{\#612} proves the universal Poisson translation-variance floor $\mu(1 - \mu) \le \mathrm{winVar}$ (so averaging cannot distinguish $0$ survivors from $1$); \texttt{\#615} proves exact $50/50$ Re/Im Parseval equipartition for \emph{every} real-valued weight, introduces one-sided Tree Laplace recursion, and proves exponential $(39/40)^L$ boundary-spike decay on \texttt{00}-free words (\leandeclline{CollatzAnalytic/UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.lean}{56}{unconditional_real_mellin_wrap_and_cross_adelic_equidist_core}, \leandeclline{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean}{66}{unconditional_tree_excision_laplace_malliavin_and_subshift_core}). Yet \texttt{000}-free words already drop back to persistent spikes (\texttt{DE-0274}, \texttt{DE-0285}).
+  \item \textbf{Why new probe code is currently paused (\texttt{DE-0275}--\texttt{DE-0289}):} Eleven rapid-triage rounds (\texttt{45} probes across lattices, Mealy transducers, Mahler/van der Put bases, Gauss/bilinear phases, Ostrowski carries, Gr\"obner/SNF ideals, tilted subshifts, multi-prime LTE chains, local-time tube LPs, bi-radix Hankel matrices, and complex Laplace contours) achieved \texttt{0/45} full-scale survivors. Every mod-$2^L$ or $\mathbb{Z}_p$ gap collapsed under odd-$c$ rescaling or \texttt{Foil 3} ($c = 9, 27$), and small-$L$ apparent gaps reversed by $L = 15$--$18$. See the companion syntheses in the same folder:
+\begin{flushleft}
+\footnotesize
+\texttt{WALL1\_POST615\_BARRIER\_ATLAS\_DE0248\_DE0289.md} and \texttt{WALL1\_UNCONDITIONAL\_MELLIN\_CLEARANCE\_AND\_BARRIER\_ATLAS.pdf}
+\end{flushleft}
+\end{itemize}
+
+\subsection{Updated Honest Map of the Remaining Wall (\texorpdfstring{\texttt{DE-0187}--\texttt{DE-0289}}{DE-0187--DE-0289})}
 
 Our post-\texttt{\#593} sprints screen every new idea against a \textbf{\texttt{5}-Foil adversarial gate} (\texttt{Foil 1a} $3x-1$, \texttt{Foil 1b} scaled/primitive negative shifts, \texttt{Foil 1c} $3x+5$ and $3x+13$, \texttt{Foil 1d} large-$c$ $x_0 = 1$ ghosts, \texttt{Foil 2} $5x+1$, and \texttt{Foil 3} translated/rational ghosts). Three exact macroscopic laws cleanly separate $3x + 1$ from modified maps: ternary zero-carry Kummer conservation (\texttt{DE-0241}), Syracuse quadratic reciprocity $\left(\frac{x_t}{x_{t+1}}\right) = (-1)^{v_t}$ (\texttt{DE-0242}), and $2$-adic Pad\'e / weighted $(x_0, c)$ lattice reduction (\texttt{DE-0244}--\texttt{DE-0245}). Yet at the linear horizon $L = 21B$, surviving non-periodic $3x + 1$ prefixes match uniform Poisson statistics to four digits ($\mathrm{obs}/\mathrm{exp} = 0.99943$, $215$ vs.\ $215.13$ at $B = 14, L = 2B$).
 
@@ -413,7 +429,7 @@ A key strategic insight from \texttt{DE-0247} is that using \texttt{\#550}'s \te
 \[
   \mu_{+1}(L) \;>\; \frac{C_9}{3}\,(L + 1)^{10} + 1 \qquad (\text{for all } L \ge L_0).
 \]
-For the complete technical preprint with three $300$-DPI figures and bibliography, see the companion PDF \texttt{WALL1\_UNCONDITIONAL\_MELLIN\_CLEARANCE\_AND\_BARRIER\_ATLAS.pdf} and Markdown synthesis \texttt{WALL1\_BARRIER\_ATLAS\_DE0001\_DE0247.md} in the same directory.
+For the complete technical preprint with four $300$-DPI figures and bibliography, see the companion PDF \texttt{WALL1\_UNCONDITIONAL\_MELLIN\_CLEARANCE\_AND\_BARRIER\_ATLAS.pdf} and Markdown syntheses \texttt{WALL1\_BARRIER\_ATLAS\_DE0001\_DE0247.md} and \texttt{WALL1\_POST615\_BARRIER\_ATLAS\_DE0248\_DE0289.md} in the same directory.
 
 \subsection{Master Index of Key Lean 4 Files and Functions}
 
@@ -456,6 +472,15 @@ For the complete technical preprint with three $300$-DPI figures and bibliograph
 \leanfile{CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean} & \leandeclline{CollatzAnalytic/MellinConductorShellAndTopShellBarrierCore.lean}{104}{mellin_conductor_shell_and_top_shell_barrier_core} & Mellin diagonalisation \& top-shell spike barrier (\texttt{\#593}, \texttt{106}-file cone). \\
 \leanfile{CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean} & \leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean}{231}{eventually_periodic_positive_offset_exits_strict_ballot}, \leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndFoil1dBase.lean}{353}{foil1d_all_ones_x0_one_strict_ballot} & Constructive finite $c > 0$ cycle exit \& \texttt{Foil 1d} (\texttt{\#594} base). \\
 \leanfile{CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean} & \leandeclline{CollatzAnalytic/PositiveOffsetCycleExitAndResidueDictionaryCore.lean}{409}{positive_offset_cycle_ballot_exit_and_residue_dictionary_core} & $3x + c$ multiplication dictionary \& Wu-horizon framing (\texttt{\#594}, \texttt{76}-file cone). \\
+\leanfile{CollatzAnalytic/L4TwinParallelogramAndSingleSliceMellinCore.lean} & \leandeclline{CollatzAnalytic/L4TwinParallelogramAndSingleSliceMellinCore.lean}{49}{l4_twin_parallelogram_and_single_slice_mellin_clearance_core} & $L^4$ single-slice Mellin $96.37\%$ clearance (\texttt{\#595}). \\
+\leanfile{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean} & \leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{93}{wu_horizon_aperiodic_strict_ballot_collatz_reduction} & Aperiodic strict-ballot Collatz reduction (\texttt{\#596}). \\
+\leanfile{CollatzAnalytic/UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalTwoAdicTwoLogAndBallotEquidistributionCore.lean}{388}{unconditional_two_adic_two_log_and_actual_ballot_tree_equidistribution_core} & First $0$-axiom $2$-adic two-log tree equidistribution (\texttt{\#605}). \\
+\leanfile{CollatzAnalytic/UnconditionalLinearDeltaBallotAndRunPairCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalLinearDeltaBallotAndRunPairCore.lean}{60}{unconditional_bugeaud_laurent_linear_delta_spectral_gap_and_run_pair_core} & Bugeaud--Laurent linear-$\delta$ spectral gap (\texttt{\#606}). \\
+\leanfile{CollatzAnalytic/UnconditionalAdelicDualityAndHighRayBallotCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalAdelicDualityAndHighRayBallotCore.lean}{57}{unconditional_adelic_duality_three_adic_bugeaud_laurent_and_high_ray_core} & $3$-adic BL \& $(1-\varepsilon)L$ smooth rays (\texttt{\#607}). \\
+\leanfile{CollatzAnalytic/UnconditionalZeroDimSpectrumAndBallotExcursionCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalZeroDimSpectrumAndBallotExcursionCore.lean}{66}{unconditional_zero_dim_spectrum_and_ballot_excursion_core} & Zero-dim spectrum \& excursion tightness (\texttt{\#610}). \\
+\leanfile{CollatzAnalytic/UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalRealMellinWrapAndCrossAdelicEquidistCore.lean}{56}{unconditional_real_mellin_wrap_and_cross_adelic_equidist_core} & Translation-variance Poisson floor \& $\mathbb{Z}/3^k\mathbb{Z}$ (\texttt{\#612}). \\
+\leanfile{CollatzAnalytic/UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalZ3ProfiniteOutputAndReflectionBarrierCore.lean}{72}{unconditional_z3_profinite_output_and_reflection_barrier_core} & Growing $K(L), Q(L)$ \& reflection barrier (\texttt{\#614}). \\
+\leanfile{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean} & \leandeclline{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean}{66}{unconditional_tree_excision_laplace_malliavin_and_subshift_core} & $50/50$ signed Parseval, Laplace, \texttt{00}-free decay (\texttt{\#615}). \\
 \midrule
 \leanfile{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean} & \leandeclline{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean}{296}{unconditional_wu_exponential_ballot_horizon_and_repulsion}, \leandeclline{CollatzAnalytic/ExponentialBallotHorizonAndSuffixRepulsionCore.lean}{418}{unconditional_exponential_ballot_horizon_and_suffix_minimum_repulsion} & Suffix-minimum ballot horizon \& repulsion (\texttt{\#541}). \\
 \leanfile{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean} & \leandeclline{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean}{49}{frontier_cycle_half_elements_super_power_floor}, \leandeclline{CollatzAnalytic/UniversalCycleMedianFloorAndTwoSidedBallotCore.lean}{305}{universal_frontier_cycle_median_floor_and_two_sided_ballot_repulsion} & $S^{20/19}$ half-cycle floor \& two-sided ballot cone (\texttt{\#542}). \\

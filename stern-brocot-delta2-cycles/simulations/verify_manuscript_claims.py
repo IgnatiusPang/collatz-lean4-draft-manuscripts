@@ -37,6 +37,7 @@ AUDITED_FILES: Tuple[pathlib.Path, ...] = (
     DOCS_DIR / "WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.tex",
     DOCS_DIR / "COLLATZ_PROOF_GUIDE_FOR_HUMANS.tex",
     DOCS_DIR / "WALL1_BARRIER_ATLAS_DE0001_DE0247.md",
+    DOCS_DIR / "WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md",
     REPO_ROOT / "README.md",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "README.md",
     REPO_ROOT / "post-tao-density-bridge" / "README.md",
@@ -267,4 +268,4 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# APAF Bioinformatics | verify_manuscript_claims.py | Approved | 2026-12-20
+# APAF Bioinformatics | verify_manuscript_claims.py | Approved | 2026-12-21

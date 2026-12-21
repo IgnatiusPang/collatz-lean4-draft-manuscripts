@@ -5,7 +5,7 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | Key | Source | URL |
 | :--- | :--- | :--- |
 | `collatz-lean4-verified` | I. Pang, "collatz-lean4-verified: Machine-Checked Partial Results, Reusable (2, 3) Diophantine Theorems, and Formal Barrier Atlas", Apache-2.0 (Concept DOI `10.5281/zenodo.24649154`, `v1.0.0` DOI `10.5281/zenodo.24649155`) | https://github.com/IgnatiusPang/collatz-lean4-verified |
-| `collatz-lean4-draft-manuscripts` | I. Pang, "collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites" (Concept DOI `10.5281/zenodo.24750297`, `v1.0.0` Version DOI `10.5281/zenodo.24750298`) | https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts |
+| `collatz-lean4-draft-manuscripts` | I. Pang, "collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites" (Concept DOI `10.5281/zenodo.24750297`, `v1.0.0` Version DOI `10.5281/zenodo.24750298`, `v1.34.1` Version DOI `10.5281/zenodo.25463282`) | https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts |
 | `collatz-ccchallenge` | I. Pang, "collatz-ccchallenge: Standalone Lean 4 Formalisations of Nine Collatz Conjecture Literature Papers", Apache-2.0 (Concept DOI `10.5281/zenodo.24682230`, `v1.0.0` Version DOI `10.5281/zenodo.24682231`) | https://github.com/IgnatiusPang/collatz-ccchallenge |
 | `tao2022-remark116-natural-density` | I. Pang, "Unconditional Natural-Density-One Upgrade of Tao (2022) Remark 1.16 via Twisted 3-Adic Fourier Decay and Orlicz-Tauberian Shell Uniform Integrability: A Self-Contained Lean 4 Formalisation", Apache-2.0 (Concept DOI `10.5281/zenodo.24926983`, `v1.0.0` Version DOI `10.5281/zenodo.24926984`) | https://github.com/IgnatiusPang/tao2022-remark116-natural-density |
 | `steiner1977` | R. P. Steiner, "A theorem on the syracuse problem", *Proceedings of the 7th Manitoba Conference on Numerical Mathematics and Computing* (1977), 553–559 | https://zbmath.org/?q=an:0393.10007 |
@@ -87,6 +87,9 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `belaga-mignotte2006` | E. G. Belaga and M. Mignotte, "Walking Cautiously Into the Collatz Wilderness: Algorithmically, Number Theoretically, Randomly", *DMTCS Proceedings* **AG** (2006), 249–260 | https://doi.org/10.46298/dmtcs.3512 |
 | `simons2008` | J. L. Simons, "On the (non-)existence of $m$-cycles for generalized Syracuse sequences", *Acta Arithmetica* **131**(3) (2008), 217–254 | https://doi.org/10.4064/aa131-3-2 |
 | `applegate-lagarias2003` | D. Applegate and J. C. Lagarias, "Lower bounds for the total stopping time of $3x + 1$ iterates", *Mathematics of Computation* **72**(242) (2003), 1035–1049 | https://doi.org/10.1090/S0025-5718-02-01425-4 |
+| `bugeaud-laurent1996` | Y. Bugeaud and M. Laurent, "Minoration effective de la distance $p$-adique entre puissances de nombres algébriques", *Journal of Number Theory* **61**(2) (1996), 311–342 | https://doi.org/10.1006/jnth.1996.0152 |
+| `schlickewei1976` | H. P. Schlickewei, "Die $p$-adische Verallgemeinerung des Satzes von Thue-Siegel-Roth-Schmidt", *Journal für die reine und angewandte Mathematik* **288** (1976), 86–105 | https://doi.org/10.1515/crll.1976.288.86 |
+| `schlickewei1977` | H. P. Schlickewei, "The $p$-adic Thue-Siegel-Roth-Schmidt theorem", *Archiv der Mathematik* **29**(3) (1977), 267–270 | https://doi.org/10.1007/BF01220404 |
 | `terras1976` | R. Terras, "A stopping time problem on the positive integers", *Acta Arithmetica* **30**(3) (1976), 241–252 | https://doi.org/10.4064/aa-30-3-241-252 |
 
-<!-- APAF Bioinformatics | references.md | Approved | 2026-12-18 -->
+<!-- APAF Bioinformatics | references.md | Approved | 2026-12-21 -->

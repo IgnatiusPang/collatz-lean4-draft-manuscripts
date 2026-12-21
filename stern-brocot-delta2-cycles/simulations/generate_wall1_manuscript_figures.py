@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Loop-free 300 DPI publication figure generator for the Wall 1 unconditional
-Mellin conductor-shell clearance, Wu-horizon phase diagram, and 247-entry
-Barrier Atlas manuscript.
+Mellin conductor-shell clearance, Wu-horizon phase diagram, 289-entry
+Barrier Atlas, and post-#615 rapid-triage synthesis manuscript.
 
 All plotted curves and diagnostics are imported live from `collatz_cbr.wall1_lab`
 and parsed directly from the synchronised `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`,
@@ -471,7 +471,7 @@ def _build_fig3(
     fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.55))
     fig.subplots_adjust(wspace=0.36, bottom=0.19, top=0.84)
 
-    # Panel (A): 247-Entry Barrier Atlas distribution across 9 families
+    # Panel (A): 289-Entry Barrier Atlas distribution across 9 families
     ax = axes[0]
     cats = tuple(map(lambda p: p[0], fam_counts))
     vals = tuple(map(lambda p: p[1], fam_counts))
@@ -483,8 +483,8 @@ def _build_fig3(
     ax.set_yticklabels(cats, fontsize=7.5)
     ax.invert_yaxis()
     ax.set_xlabel(f"Barrier entries (total DE = {total_de}, plus {af_count} AF)")
-    ax.set_title(r"247-Entry Barrier Atlas Taxonomy")
-    ax.set_xlim(0, max(vals) + 14)
+    ax.set_title(f"{total_de}-Entry Barrier Atlas Taxonomy")
+    ax.set_xlim(0, max(vals) + 20)
     _panel_tag(ax, "(A)")
 
     # Panel (B): 5-Foil Separation Matrix (Side A exact vs 21B Poisson wall)
@@ -558,31 +558,31 @@ def _build_fig3(
     )
     _panel_tag(ax, "(B)")
 
-    # Panel (C): Lean v4.36.0 file counts & verified declarations
+    # Panel (C): Lean v4.36.0 file counts & verified declarations (v1.34.1)
     ax = axes[2]
     sb_files = _count_lean_files("stern-brocot-delta2-cycles")
     pt_files = _count_lean_files("post-tao-density-bridge")
     cone_labels = (
         "#550",
-        "#594",
-        "#583",
+        "#596",
         "#593",
-        "post-tao\n(223)",
+        "#615",
+        "post-tao",
         "Flagships",
         "MainThm",
         "stern-\nbrocot",
-        "Total\n(817)",
+        "Total\n(838)",
     )
-    cone_files = (62, 76, 77, 106, pt_files, 203, 359, sb_files, sb_files + pt_files)
-    cone_cols = (OI_SKY, "#2B7A5B", OI_SKY, OI_BLUE, OI_TEAL, OI_GOLD, OI_PURPLE, OI_ORANGE, OI_BLACK)
+    cone_files = (62, 80, 106, 139, pt_files, 308, 359, sb_files, sb_files + pt_files)
+    cone_cols = (OI_SKY, "#2B7A5B", OI_BLUE, "#005F73", OI_TEAL, OI_GOLD, OI_PURPLE, OI_ORANGE, OI_BLACK)
     cxs = np.arange(len(cone_labels))
     cbars = ax.bar(cxs, cone_files, color=cone_cols, width=0.68, edgecolor=OI_BLACK, linewidth=0.55)
-    ax.bar_label(cbars, fmt="%d", padding=3, fontsize=6.9, fontweight="bold")
+    ax.bar_label(cbars, fmt="%d", padding=3, fontsize=6.8, fontweight="bold")
     ax.set_xticks(cxs)
-    ax.set_xticklabels(cone_labels, fontsize=6.5, rotation=32, ha="right")
+    ax.set_xticklabels(cone_labels, fontsize=6.6, rotation=32, ha="right")
     ax.set_ylabel("Lean v4.36.0 files")
-    ax.set_title("Audited Lean 4 Architecture")
-    ax.set_ylim(0, sb_files + pt_files + 115)
+    ax.set_title("Audited Lean 4 Architecture (v1.34.1)")
+    ax.set_ylim(0, sb_files + pt_files + 125)
     _panel_tag(ax, "(C)")
 
     fig.suptitle(
@@ -592,6 +592,166 @@ def _build_fig3(
         y=0.97,
     )
     out = FIG_DIR / "fig3_barrier_atlas_and_foil_matrix.png"
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.14)
+    plt.close(fig)
+    return out
+
+
+def _build_fig4() -> pathlib.Path:
+    fig, axes = plt.subplots(1, 3, figsize=(14.4, 4.55))
+    fig.subplots_adjust(wspace=0.33, bottom=0.20, top=0.84)
+
+    # Panel (A): Mellin bit-clearance progression (#593 -> #595) vs g_4 = 0 CS ceiling
+    ax = axes[0]
+    m_labels = (
+        "#593\n$\\mu_B$",
+        "#593\n$V_B$",
+        "#595\n$\\mu_B$ ($L^4$)",
+        "#595\n$H_{B,m}$ ($L^4$)",
+    )
+    m_vals = (91.825, 93.179, 96.322, 96.374)
+    m_cols = (OI_SKY, OI_BLUE, OI_TEAL, "#2B7A5B")
+    mxs = np.arange(len(m_vals))
+    ax.bar(mxs, m_vals, color=m_cols, width=0.62, edgecolor=OI_BLACK, linewidth=0.6)
+    ax.axhline(96.693, color=OI_ORANGE, ls="--", lw=1.7, label=r"$g_4 = 0$ CS ceiling (96.693%)")
+    ax.axhspan(96.693, 100.0, color=OI_ORANGE, alpha=0.14, label="Off-backbone halo wall (3.31%)")
+    ax.axhline(100.0, color=OI_BLACK, ls=":", lw=1.1)
+    tuple(
+        map(
+            lambda idx: ax.text(
+                idx,
+                m_vals[idx] - 0.35 if idx >= 2 else m_vals[idx] + 0.22,
+                f"{m_vals[idx]:.3f}%",
+                ha="center",
+                va="top" if idx >= 2 else "bottom",
+                fontsize=7.0,
+                fontweight="bold",
+                color="white" if idx >= 2 else OI_BLACK,
+            ),
+            range(len(m_vals)),
+        )
+    )
+    ax.set_xticks(mxs)
+    ax.set_xticklabels(m_labels, fontsize=7.6)
+    ax.set_ylabel("Cleared conductor bits at $\\delta = 0.06$ (%)")
+    ax.set_title("Mellin Clearance vs. Hard Ceiling")
+    ax.set_ylim(89.0, 100.8)
+    ax.text(
+        0.04,
+        0.86,
+        "90.92% of unsigned\nheadroom exhausted",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=6.9,
+        color=OI_BLACK,
+        bbox={"boxstyle": "round,pad=0.3", "facecolor": "white", "edgecolor": OI_ORANGE, "alpha": 0.94},
+    )
+    ax.legend(loc="upper center", bbox_to_anchor=(0.50, -0.17), ncol=1, fontsize=6.8, frameon=True)
+    _panel_tag(ax, "(A)")
+
+    # Panel (B): #615 00-free exponential spike decay vs 000-free/general persistent spikes
+    ax = axes[1]
+    l_grid = np.linspace(0.0, 320.0, 161)
+    no00_decay = np.power(39.0 / 40.0, l_grid)
+    spike_floor = np.full_like(l_grid, 0.5)
+    ax.plot(l_grid, no00_decay, color=OI_TEAL, lw=2.3, label=r"00-free ($k_{00}=0$): $(39/40)^L$ (#615)")
+    ax.plot(l_grid, spike_floor, color=OI_ORANGE, lw=2.1, ls="--", label=r"General / 000-free $\mathcal{C}_L$: $\geq 1/2$ (#610)")
+    ax.fill_between(l_grid, spike_floor, 1.0, color=OI_ORANGE, alpha=0.11, label="Persistent boundary spike band")
+    ax.set_yscale("log")
+    ax.set_xlabel(r"Tree depth $L$ (steps)")
+    ax.set_ylabel("Normalised boundary-spike scale (log)")
+    ax.set_title("Subshift Cliff: 00-Free vs. 000-Free")
+    ax.set_xlim(0.0, 320.0)
+    ax.set_ylim(2.0e-4, 1.6)
+    ax.text(
+        0.04,
+        0.08,
+        "Unconditional $\\mathcal{C}_L$ frontier:\n"
+        "$K(L) \\asymp \\log L / \\log\\log L$ (#614)\n"
+        "Target: $L - O(\\log L)$ (#596)\n"
+        "Barriers: #612 var floor, #615 50/50",
+        transform=ax.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=6.7,
+        bbox={"boxstyle": "round,pad=0.3", "facecolor": "white", "edgecolor": OI_SLATE, "alpha": 0.93},
+    )
+    ax.legend(loc="upper center", bbox_to_anchor=(0.50, -0.17), ncol=1, fontsize=6.6, frameon=True)
+    _panel_tag(ax, "(B)")
+
+    # Panel (C): Post-#615 rapid-triage 45-probe audit (DE-0275..DE-0289)
+    ax = axes[2]
+    sw_labels = ("Sub-wall A\n(n = 8)", "Sub-wall B\n(n = 14)", "Sub-wall C\n(n = 23)")
+    s_foil1a = np.array([1, 0, 9])
+    s_phase = np.array([0, 1, 0])
+    s_null = np.array([2, 9, 2])
+    s_slope = np.array([3, 1, 3])
+    s_mirage = np.array([2, 3, 9])
+    sxs = np.arange(len(sw_labels))
+    w = 0.56
+    b1 = s_foil1a
+    b2 = b1 + s_phase
+    b3 = b2 + s_null
+    b4 = b3 + s_slope
+    ax.bar(sxs, s_foil1a, width=w, color=OI_ORANGE, edgecolor=OI_BLACK, linewidth=0.5, label="KILLED_FOIL1A (10)")
+    ax.bar(sxs, s_phase, width=w, bottom=b1, color=OI_PURPLE, edgecolor=OI_BLACK, linewidth=0.5, label="UNSIGNED_PHASE (1)")
+    ax.bar(sxs, s_null, width=w, bottom=b2, color=OI_SLATE, edgecolor=OI_BLACK, linewidth=0.5, label="KILLED_NULL (13)")
+    ax.bar(sxs, s_slope, width=w, bottom=b3, color=OI_SKY, edgecolor=OI_BLACK, linewidth=0.5, label="KILLED_SLOPE (7)")
+    ax.bar(
+        sxs,
+        s_mirage,
+        width=w,
+        bottom=b4,
+        color=OI_GOLD,
+        edgecolor=OI_BLACK,
+        linewidth=0.5,
+        hatch="//",
+        label="L<=12 mirage, killed L=15..18 (14)",
+    )
+    totals = b4 + s_mirage
+    tuple(
+        map(
+            lambda idx: ax.text(
+                idx,
+                int(totals[idx]) + 0.5,
+                f"{int(totals[idx])}",
+                ha="center",
+                va="bottom",
+                fontsize=7.6,
+                fontweight="bold",
+                color=OI_BLACK,
+            ),
+            range(len(totals)),
+        )
+    )
+    ax.set_xticks(sxs)
+    ax.set_xticklabels(sw_labels, fontsize=7.8)
+    ax.set_ylabel("Number of rapid-triage probes (total = 45)")
+    ax.set_title("Post-#615 Audit (DE-0275..0289)")
+    ax.set_ylim(0.0, 29.0)
+    ax.text(
+        0.04,
+        0.95,
+        "Full-scale survivors:\n0 / 45 (0 / 11 rounds)\ncollatz_closed = False",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=7.0,
+        fontweight="bold",
+        color="#9E3A3A",
+        bbox={"boxstyle": "round,pad=0.3", "facecolor": "#FDF2F2", "edgecolor": "#9E3A3A", "alpha": 0.94},
+    )
+    ax.legend(loc="upper center", bbox_to_anchor=(0.48, -0.17), ncol=2, fontsize=6.4, frameon=True)
+    _panel_tag(ax, "(C)")
+
+    fig.suptitle(
+        "Post-#594 Frontier (#595-#615): Mellin Ceiling, Subshift Spike Cliff, and 45-Probe Rapid-Triage Audit",
+        fontsize=11.8,
+        fontweight="bold",
+        y=0.97,
+    )
+    out = FIG_DIR / "fig4_post615_frontier_and_rapid_triage.png"
     fig.savefig(out, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
     return out
@@ -610,6 +770,7 @@ def main() -> int:
         _build_fig1(peel_m, renorm_m, haar_m),
         _build_fig2(wu_m),
         _build_fig3(fam_counts, total_de, af_count),
+        _build_fig4(),
     )
     print(f"Generated {len(outputs)} figures (DE={total_de}, AF={af_count}):")
     tuple(map(lambda p: print(f"  - {p.relative_to(REPO_ROOT)} ({p.stat().st_size:,} bytes)"), outputs))
@@ -620,4 +781,4 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# APAF Bioinformatics | generate_wall1_manuscript_figures.py | Approved | 2026-12-19
+# APAF Bioinformatics | generate_wall1_manuscript_figures.py | Approved | 2026-12-21
