@@ -25189,6 +25189,222 @@ CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.uncondi
 'CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.BoundedAndLinearZeroZeroDecayCore.bounded_and_linear_zero_zero_subshift_exponential_decay : (∀
+    (L m k : ℕ),
+    m < L →
+      (CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00Slice L m k).card =
+        (m + 1).choose (L - m - k) * (L - m - 1).choose k) ∧
+  (∀ (K : ℕ),
+      ∃ C,
+        0 < C ∧
+          ∀ (L : ℕ),
+            2 ≤ L →
+              ↑{w ∈ CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L K |
+                        CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w ≤
+                          CollatzAnalytic.BallotShellParsevalBase.ballotMinM L + L / 100}.card /
+                  ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L K).card ≤
+                C * (39 / 40) ^ L) ∧
+    (∀ (K : ℕ),
+        ∃ C,
+          0 < C ∧
+            ∀ (L : ℕ),
+              2 ≤ L →
+                ∀ (r : ZMod (2 ^ L)),
+                  ‖(∑ w ∈ CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BoundaryFinset L K,
+                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                            (r * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w)) /
+                        ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L K).card‖ ≤
+                    C * (39 / 40) ^ L) ∧
+      ∃ C,
+        0 < C ∧
+          ∀ (L : ℕ),
+            2 ≤ L →
+              ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BoundaryFinset L (L / 100)).card /
+                    ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L (L / 100)).card ≤
+                  C * (999 / 1000) ^ L ∧
+                ∀ (r : ZMod (2 ^ L)),
+                  ‖(∑ w ∈ CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BoundaryFinset L (L / 100),
+                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                            (r * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w)) /
+                        ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L (L / 100)).card‖ ≤
+                    C * (999 / 1000) ^ L
+'CollatzAnalytic.BoundedAndLinearZeroZeroDecayCore.bounded_and_linear_zero_zero_subshift_exponential_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TwoThirdsBitPolytopePhantomCore.two_thirds_bit_polytope_phantom_and_mod3_lifting_impossibility : (∀
+    (B L x₀ : ℕ),
+    4 ≤ B →
+      Odd x₀ →
+        x₀ < 2 ^ B →
+          (∀ t < L, 2 ^ (t + 1) < 3 ^ CollatzAnalytic.BitAdderPolytopeFormalModelBase.oddCount x₀ (t + 1)) →
+            ∃ P,
+              (∀ (t i : ℕ), P.x t i = 0 ∨ P.x t i = 1) ∧
+                ∀ t < L, P.x t 0 = ↑(CollatzAnalytic.BitAdderPolytopeFormalModelBase.collatzOrbit x₀ t % 2)) ∧
+  (∀ (B L : ℕ),
+      4 ≤ B →
+        1 ≤ L →
+          ∃ P,
+            (2 ≤ L → ∑ j ∈ Finset.range L, P.x j 0 = (2 * ↑L + 2) / 3) ∧
+              ∀ (t : ℕ), 4 ≤ t → P.x t 0 = 2 / 3 ∧ P.x t 1 = 2 / 3 ∧ ∀ (i : ℕ), 2 ≤ i → P.x t i = 0) ∧
+    ((¬∃ P, ∀ (t i : ℕ), P.x t i = 0 ∨ P.x t i = 1) ∧
+        Nonempty (CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint 4 7)) ∧
+      ∀ (B L : ℕ),
+        4 ≤ B →
+          ∀ (J : Finset ℕ) (f : ℕ → CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint B L → ℝ)
+            (b μ : ℕ → ℝ),
+            (∀ j ∈ J, 0 ≤ μ j) →
+              (∀ j ∈ J,
+                  ∀ (P : CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint B L), f j P ≤ b j) →
+                (∀ (P : CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint B L),
+                    ∑ j ∈ J, μ j * f j P = 0) →
+                  0 ≤ ∑ j ∈ J, μ j * b j
+'CollatzAnalytic.TwoThirdsBitPolytopePhantomCore.two_thirds_bit_polytope_phantom_and_mod3_lifting_impossibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.modq_collatz_hashimoto_isomorphism_and_pgl2_conjugacy_barrier : (∀
+    (Q : ℕ) [inst : NeZero Q] (a c : ℤ),
+    c.natAbs.Coprime Q →
+      Nonempty
+          (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.DigraphIso
+            (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a 1 Q)
+            (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a c Q)) ∧
+        (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a c Q)).charpoly =
+            (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a 1 Q)).charpoly ∧
+          (1 -
+                  Polynomial.X •
+                    (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                          (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a c Q)).map
+                      ⇑(Int.castRingHom (Polynomial ℤ))).det =
+              (1 -
+                  Polynomial.X •
+                    (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                          (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a 1 Q)).map
+                      ⇑(Int.castRingHom (Polynomial ℤ))).det ∧
+            ∀ (k : ℕ),
+              (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a c Q) ^
+                    k).trace =
+                (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a 1 Q) ^
+                    k).trace) ∧
+  (∀ (n : ℕ) (a₁ c₁ a₂ c₂ : ℤ),
+      1 ≤ n →
+        Odd a₁ →
+          Odd c₁ →
+            Odd a₂ →
+              Odd c₂ →
+                Nonempty
+                    (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.DigraphIso
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a₁ c₁ (2 ^ n))
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.deBruijnDigraph n)) ∧
+                  Nonempty
+                    (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.DigraphIso
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a₁ c₁ (2 ^ n))
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph a₂ c₂ (2 ^ n)))) ∧
+    (∀ (a c : ℚ) (vs : List ℕ),
+        c ≠ 0 →
+          CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.diagCInv c *
+                  CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseWordMat a c vs *
+                CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.diagC c =
+              CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseWordMat a 1 vs ∧
+            (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseWordMat a c vs).trace =
+                a ^ vs.length + 2 ^ vs.sum ∧
+              (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseWordMat a c vs).det =
+                  a ^ vs.length * 2 ^ vs.sum ∧
+                (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseWordMat a c vs).charpoly =
+                  (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseWordMat a 1 vs).charpoly) ∧
+      (∀ (a c : ℚ) (v₁ v₂ : ℕ),
+          a ≠ 0 →
+            (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseCommutator a c v₁ v₂).trace = 2 ∧
+              (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseCommutator a c v₁ v₂).det = 1 ∧
+                (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseCommutator a c v₁ v₂ - 1) *
+                      (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseCommutator a c v₁ v₂ - 1) =
+                    0 ∧
+                  (CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.syracuseCommutator a c v₁ v₂ = 1 ↔
+                    c = 0 ∨ v₁ = v₂)) ∧
+        ∀ (Q : ℕ) [inst : NeZero Q],
+          Odd Q →
+            3 ≤ Q →
+              (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                        (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph 3 (↑Q) Q) ^
+                      2).trace =
+                  4 ∧
+                (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.hashimotoMatrix
+                          (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph 3 1 Q) ^
+                        2).trace =
+                    2 ∧
+                  ¬Nonempty
+                      (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.DigraphIso
+                        (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph 3 1 Q)
+                        (CollatzAnalytic.ModQCollatzQuotientIsomorphismBase.modQCollatzDigraph 3 (↑Q) Q))
+'CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.modq_collatz_hashimoto_isomorphism_and_pgl2_conjugacy_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.oriented_matroid_bland_minty_and_full_adder_sign_collapse_barrier : (∀
+    (B L : ℕ) (hB : 4 ≤ B),
+    1 ≤ L →
+      ∀ (J : Finset ℕ) (f : ℕ → CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint B L → ℝ)
+        (b : ℕ → ℝ),
+        (∀ j ∈ J, ∀ (P : CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint B L), f j P ≤ b j) →
+          (∀ (Y : Option ℕ → ℤ),
+              (∀ j ∈ J, 0 ≤ Y (some j)) →
+                0 < Y none →
+                  ¬CollatzAnalytic.OrientedMatroidFullAdderSignBase.SignOrthogonal
+                      (CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.homIndexSet J)
+                      (CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.phantomSignVector hB f b) Y) ∧
+            ∀ (y : Option ℕ → ℝ),
+              (∀ j ∈ J, 0 ≤ y (some j)) →
+                ∑ k ∈ CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.homIndexSet J,
+                      y k *
+                        CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.homSlack f b
+                          (CollatzAnalytic.TwoThirdsBitPolytopePhantomCore.twoThirdsPhantomPoint B L hB) k =
+                    0 →
+                  y none ≤ 0 ∧ CollatzAnalytic.OrientedMatroidFullAdderSignBase.realSign (y none) ≤ 0) ∧
+  ((¬∃ P, ∀ (t i : ℕ), P.x t i = 0 ∨ P.x t i = 1) ∧
+      ∀ (J : Finset ℕ) (f : ℕ → CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint 4 7 → ℝ)
+        (b : ℕ → ℝ),
+        (∀ j ∈ J, ∀ (P : CollatzAnalytic.BitAdderPolytopeFormalModelBase.CollatzMod3PolytopePoint 4 7), f j P ≤ b j) →
+          ∀ (Y : Option ℕ → ℤ),
+            (∀ j ∈ J, 0 ≤ Y (some j)) →
+              0 < Y none →
+                ¬CollatzAnalytic.OrientedMatroidFullAdderSignBase.SignOrthogonal
+                    (CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.homIndexSet J)
+                    (CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.phantomSignVector ⋯ f b) Y) ∧
+    ((∀ (a b k : ℕ),
+          a ≤ 1 →
+            b ≤ 1 →
+              k ≤ 1 →
+                CollatzAnalytic.BitAdderPolytopeFormalModelBase.FullAdderHull ↑a ↑b ↑k ↑((a + b + k) % 2)
+                    ↑((a + b + k) / 2) ∧
+                  CollatzAnalytic.OrientedMatroidFullAdderSignBase.FullAdderSignAbstraction ↑a ↑b ↑k ↑((a + b + k) % 2)
+                    ↑((a + b + k) / 2)) ∧
+        (CollatzAnalytic.OrientedMatroidFullAdderSignBase.FullAdderSignAbstraction 1 1 1 0 1 ∧
+            ¬CollatzAnalytic.BitAdderPolytopeFormalModelBase.FullAdderHull 1 1 1 0 1) ∧
+          CollatzAnalytic.OrientedMatroidFullAdderSignBase.FullAdderSignAbstraction 1 1 0 1 1 ∧
+            ¬CollatzAnalytic.BitAdderPolytopeFormalModelBase.FullAdderHull 1 1 0 1 1) ∧
+      (∀ (n r : ℕ) (A : Finset (Fin n)) (χ : (Fin (r + 2) → Fin n) → ℤ),
+          CollatzAnalytic.OrientedMatroidFullAdderSignBase.ThreeTermGP
+              (CollatzAnalytic.OrientedMatroidFullAdderSignBase.reorientChiro A χ) ↔
+            CollatzAnalytic.OrientedMatroidFullAdderSignBase.ThreeTermGP χ) ∧
+        (∀ (n : ℕ) (A S : Finset (Fin n)) (X Y : Fin n → ℤ),
+            CollatzAnalytic.OrientedMatroidFullAdderSignBase.SignOrthogonal S
+                (CollatzAnalytic.OrientedMatroidFullAdderSignBase.reorientVec A X)
+                (CollatzAnalytic.OrientedMatroidFullAdderSignBase.reorientVec A Y) ↔
+              CollatzAnalytic.OrientedMatroidFullAdderSignBase.SignOrthogonal S X Y) ∧
+          ∀ (c : ℤ),
+            c % 8 = 1 →
+              ∀ (dyadicShell : Bool) (mMinParity : ℤ),
+                CollatzAnalytic.OrientedMatroidFullAdderSignBase.config1ACol 3 c dyadicShell mMinParity =
+                    CollatzAnalytic.OrientedMatroidFullAdderSignBase.config1ACol 3 1 dyadicShell mMinParity ∧
+                  CollatzAnalytic.OrientedMatroidFullAdderSignBase.config1ACol 5 1 dyadicShell mMinParity =
+                      CollatzAnalytic.OrientedMatroidFullAdderSignBase.config1ACol 3 1 dyadicShell mMinParity ∧
+                    CollatzAnalytic.OrientedMatroidFullAdderSignBase.localCIn 3 (-1) ≠
+                      CollatzAnalytic.OrientedMatroidFullAdderSignBase.localCIn 3 1
+'CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.oriented_matroid_bland_minty_and_full_adder_sign_collapse_barrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

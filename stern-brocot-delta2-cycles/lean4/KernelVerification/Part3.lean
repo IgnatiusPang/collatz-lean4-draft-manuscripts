@@ -73,6 +73,10 @@ import CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore
 import CollatzAnalytic.OddQuotientRunPairAndExponentialHorizonUpwardExitCore
 import CollatzAnalytic.ThreeBlockBohrZeroWrapLiftingAndLinearZeroRunCore
 import CollatzAnalytic.CarryQuotientUnwrapAndEffectiveTwoLogCore
+import CollatzAnalytic.BoundedAndLinearZeroZeroDecayCore
+import CollatzAnalytic.TwoThirdsBitPolytopePhantomCore
+import CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore
+import CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore
 import CollatzAnalytic.VertexLoudSupermartingaleAndAllFreqThinningCore
 import CollatzAnalytic.TwoStepVerticalSupermartingaleAndLeftModeCore
 import CollatzAnalytic.AllFrequencyThreeRegimeSupermartingaleCore
@@ -783,4 +787,20 @@ kernel axiom footprint of declarations `392-614` (`223` declarations in `Part3`)
 #check @CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core
 #print axioms CollatzAnalytic.UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.unconditional_tree_excision_laplace_malliavin_and_subshift_core
 
-/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-20 -/
+-- 616. Unconditional Bounded-k (forall K, Linear Boundary Band m <= ballotMinM L + L/100) and Linear-k (k <= L/100, Boundary Slice) 00-Pair Stars-and-Bars Bijection and Exponential Boundary-Band / All-Frequency Fourier-Spike Decay Directly on Actual Unweighted C_L (#616, Side A Unconditional 0-Axiom; Non-Closure of Unconstrained 000-Free/General C_L^{aper} & Collatz)
+#check @CollatzAnalytic.BoundedAndLinearZeroZeroDecayCore.bounded_and_linear_zero_zero_subshift_exponential_decay
+#print axioms CollatzAnalytic.BoundedAndLinearZeroZeroDecayCore.bounded_and_linear_zero_zero_subshift_exponential_decay
+
+-- 617. Unconditional Exact 2/3-Stationary Full-Adder Polytope Phantom & mod-3 Alternating-Bit Quotient Lifting Impossibility (forall B >= 4, forall L >= 1), Integer Strict-Ballot Orbit Soundness, Certified Empty Binary Hull at (4, 7), & Farkas Impossibility (#617, Side B Unconditional 0-Axiom; Non-Closure of Higher-Rank Cutting Planes & Collatz)
+#check @CollatzAnalytic.TwoThirdsBitPolytopePhantomCore.two_thirds_bit_polytope_phantom_and_mod3_lifting_impossibility
+#print axioms CollatzAnalytic.TwoThirdsBitPolytopePhantomCore.two_thirds_bit_polytope_phantom_and_mod3_lifting_impossibility
+
+-- 618. Unconditional Universal Mod-Q Collatz 2-Lift Quotient Digraph Isomorphism (phi_c), Hashimoto/Bass-Ihara Spectral & Trace Invariance, Q = 2^n De Bruijn dB(2, n) Conjugacy, Global GL_2(Q) Diagonal Conjugacy with Parabolic Commutators, & Odd-Q >= 3 Sharpness (#618, Side B Unconditional 0-Axiom; DE-0316; Non-Closure of Collatz)
+#check @CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.modq_collatz_hashimoto_isomorphism_and_pgl2_conjugacy_barrier
+#print axioms CollatzAnalytic.BruhatTitsPgl2AndHashimotoBarrierCore.modq_collatz_hashimoto_isomorphism_and_pgl2_conjugacy_barrier
+
+-- 619. Unconditional Oriented-Matroid Bland-Minty Positive-Cocircuit Impossibility (forall B >= 4, forall L >= 1), Certified (4, 7) Empty Binary Hull vs. Phantom Covector Gap, K2 Full-Adder Pure-Sign Collapse, K4a Reorientation Invariance (ThreeTermGP), & K4b mod-8/5x+1 Config 1A Identity (#619, Side B Unconditional 0-Axiom; DE-0312; Non-Closure of Collatz)
+#check @CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.oriented_matroid_bland_minty_and_full_adder_sign_collapse_barrier
+#print axioms CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.oriented_matroid_bland_minty_and_full_adder_sign_collapse_barrier
+
+/- APAF Bioinformatics | KernelVerification/Part3.lean | Approved | 2026-12-22 -/

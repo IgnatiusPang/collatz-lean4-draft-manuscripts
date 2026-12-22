@@ -222,16 +222,44 @@ POST615_ROUND_REGISTRY: Tuple[RoundMetaRecord, ...] = (
     RoundMetaRecord("round11", "round11_complex_laplace_saddle", "round11_triage_specs", "complex-laplace", "complex_laplace_result", "ComplexLaplaceSymbolicEngine", "ComplexLaplaceSaddleAnalyzer", "B", "B", ("DE-0289",), False),
 )
 
+OVERNIGHT_ROUND_REGISTRY: Tuple[RoundMetaRecord, ...] = (
+    RoundMetaRecord("evolve-tree-codes", "tree_code_evolution_engines", "", None, None, None, "TreeCodeEvolutionAnalyzer", "A/B/C", "A/B/C", ("DE-0298",), False),
+    RoundMetaRecord("unwrapped-poly-intgap", "unwrapped_poly_and_intgap", "", None, None, None, "UnwrappedPolyAndIntGapAnalyzer", "A/C", "A/C", ("DE-0299",), False),
+    RoundMetaRecord("base6-ca-srs", "base6_ca_srs", "", None, None, None, "Base6CaSrsAnalyzer", "A/C", "A", ("DE-0300",), False),
+    RoundMetaRecord("bit-circuit-proof", "bit_circuit_proof", "", None, None, None, "BitCircuitProofAnalyzer", "C", "A", ("DE-0301",), False),
+    RoundMetaRecord("proof-complexity-cuts", "proof_complexity_cuts", "", None, None, None, "ProofComplexityCutsAnalyzer", "C", "A", ("DE-0302",), False),
+    RoundMetaRecord("algebraic-sos-pb-proof", "algebraic_sos_pb_proof", "", None, None, None, "AlgebraicSosPbProofAnalyzer", "C", "A", ("DE-0303",), False),
+    RoundMetaRecord("bit-polytope-cuts", "bit_polytope_cutting_planes", "", None, None, None, "BitPolytopeCuttingPlanesAnalyzer", "C", "A", ("DE-0304",), False),
+    RoundMetaRecord("sat-proof-anatomy", "sat_proof_anatomy", "", None, None, None, "SatProofAnatomyAnalyzer", "C", "A", ("DE-0305",), False),
+    RoundMetaRecord("signed-digit-bt", "signed_digit_bt_numeration", "", "signed-digit-bt", None, "SignedDigitSymbolicEngine", "SignedDigitBtAnalyzer", "C", "A", ("DE-0307",), False),
+    RoundMetaRecord("padic-cf", "padic_cf_analysis", "", "padic-cf", None, "PadicCFSymbolicEngine", "PadicCFAnalyzer", "B/C", "A/B", ("DE-0308",), False),
+    RoundMetaRecord("coding-delsarte", "coding_delsarte_analysis", "", "coding-delsarte", None, "CodingDelsarteSymbolicEngine", "CodingDelsarteAnalyzer", "B/C", "B", ("DE-0309",), False),
+    RoundMetaRecord("termination-theory", "termination_theory_analysis", "", "termination-theory", None, "TerminationTheorySymbolicEngine", "TerminationTheoryAnalyzer", "A/C", "A", ("DE-0310",), False),
+    RoundMetaRecord("tensor-bp", "tensor_bp_analysis", "", "tensor-bp", None, "TensorNetworkBPSymbolicEngine", "TensorNetworkBPAnalyzer", "C", "A/B", ("DE-0311",), False),
+    RoundMetaRecord("oriented-matroid", "oriented_matroid_analysis", "", "oriented-matroid", None, "OrientedMatroidSymbolicEngine", "OrientedMatroidAnalyzer", "C", "A", ("DE-0312",), False),
+    RoundMetaRecord("covering-system", "covering_system_analysis", "", "covering-system", None, "CoveringSystemSymbolicEngine", "CoveringSystemAnalyzer", "A/C", "A", ("DE-0313",), False),
+    RoundMetaRecord("kloosterman-hyperbolic", "kloosterman_hyperbolic_analysis", "", "kloosterman-hyperbolic", None, "KloostermanSymbolicEngine", "KloostermanHyperbolicAnalyzer", "B", "B", ("DE-0314",), False),
+    RoundMetaRecord("chevalley-stickelberger", "chevalley_stickelberger_analysis", "", "chevalley-stickelberger", None, "ChevalleyStickelbergerSymbolicEngine", "ChevalleyStickelbergerAnalyzer", "B/C", "B/C", ("DE-0315",), False),
+    RoundMetaRecord("bruhat-tits-ihara", "bruhat_tits_ihara_analysis", "", "bruhat-tits-ihara", None, "BruhatTitsIharaSymbolicEngine", "BruhatTitsIharaAnalyzer", "A/C", "A/C", ("DE-0316",), False),
+    RoundMetaRecord("witt-dwork-formal-group", "witt_dwork_formal_group_analysis", "", "witt-dwork-formal-group", None, "WittDworkFormalGroupSymbolicEngine", "WittDworkFormalGroupAnalyzer", "B/C", "B/C", ("DE-0317",), False),
+    RoundMetaRecord("abstract-interp-hybrid", "abstract_interp_hybrid_analysis", "", "abstract-interp-hybrid", None, "AbstractInterpSymbolicEngine", "AbstractInterpHybridAnalyzer", "C", "A", ("DE-0318",), False),
+)
+
 _META_BY_ANALYZER: Dict[str, RoundMetaRecord] = dict(
-    map(lambda r: (r.analyzer_cls_name, r), POST615_ROUND_REGISTRY)
+    map(lambda r: (r.analyzer_cls_name, r), POST615_ROUND_REGISTRY + OVERNIGHT_ROUND_REGISTRY)
 )
 
 
 class BaseRoundTriageAnalyzer(BaseDomainAnalyzer):
-    """Template Method base class shared by all Round 1--11 domain analyser facades."""
+    """Template Method base class shared by all Round 1--11 and overnight domain analyser facades."""
 
     def __init__(self, config: Optional[object] = None) -> None:
         self._config = config if config is not None else self._default_config()
+
+    @property
+    def domain_name(self) -> str:
+        """Return canonical domain identifier (overridable by subclasses)."""
+        return type(self).__name__
 
     @property
     def config(self) -> object:
@@ -251,13 +279,18 @@ class BaseRoundTriageAnalyzer(BaseDomainAnalyzer):
     def _run_engine(self, config: object) -> object:
         """Execute the round engine and return a report dataclass or dict."""
 
-    def run_all(self) -> Dict[str, object]:
-        """Run the underlying round engine and return a JSON-serialisable dictionary."""
-        res = self._run_engine(self._config)
+    def run(self, config: Optional[object] = None) -> Dict[str, object]:
+        """Execute the round engine for `config` (or default) and return a JSON-serialisable dict."""
+        eff_cfg = config if config is not None else self._config
+        res = self._run_engine(eff_cfg)
         to_dict = getattr(res, "to_dict", None)
         if callable(to_dict):
             return dict(to_dict())
         return dict(res)  # type: ignore[arg-type]
+
+    def run_all(self) -> Dict[str, object]:
+        """Run the underlying round engine and return a JSON-serialisable dictionary."""
+        return self.run(self._config)
 
     def as_probe(self) -> object:
         """Return a minimal `Probe`-compatible adapter for facade uniformity."""
@@ -293,6 +326,7 @@ __all__ = [
     "FOIL3_SCALED_CONTROLS",
     "FREE_BALLOT_DEPTHS",
     "NEG1_CYCLE_POLES",
+    "OVERNIGHT_ROUND_REGISTRY",
     "POST615_ROUND_REGISTRY",
     "RoundMetaRecord",
     "excised_aperiodic_leaves",

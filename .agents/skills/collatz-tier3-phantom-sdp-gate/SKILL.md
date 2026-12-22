@@ -7,7 +7,7 @@ description: >-
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-04 -->
+<!-- last_verified_date: 2026-12-22 -->
 <!-- apaf_approved: true -->
 <!-- apaf_version: "1.0.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
@@ -64,6 +64,14 @@ Prepare a candidate specification JSON matching `../collatz-lean4-draft-hidden/i
    ```
    - Only on `DualUnsatCertified` cleanly across `scaling-audit`: emit exact `\mathbb{Q}` Lean 4 dual bindings compatible with `InvariantFilterSoundness.farkas_positivstellensatz_dual_exclusion_soundness`.
    - Benchmark across the Rung 3A-3C ladder (`Rung 3A` sub-Golden slice $S/m \in (2 - \varepsilon_0, 2)$, `Rung 3B` bi-radix quadratic `UNSAT` on `wEvader37` with binary-encoded trits, `Rung 3C` exponential exception decay $O(2^{-\eta S})$).
+
+### 2.1 HiGHS Status-15, Exact `Fraction` Cutting-Plane, & Dual-Amplification Safeguards (Post-`DE-0303`--`DE-0304`)
+
+When running large unwrapped bit-polytope or integer-weighted LPs via SciPy/HiGHS (`wall1_lab/bit_polytope_cuts_ops.py`, `wall1_lab/bit_polytope_lift_ops.py`, `wall1_lab/algebraic_sos_pb_proof_ops.py`):
+
+- **HiGHS Status-15 / numerical-unknown guard:** Treat **only** `res.status == 2` as `INFEASIBLE`, always retry non-`(0, 2)` statuses with `method="highs-ipm"`, and scale `2^{W_t}` step/positivity rows by `2^{-W_t}` on integer-weighted models (preventing spurious `UNSAT` flags observed in `DE-0303`).
+- **Exact `Fraction` cut & branch-dual certification:** Account for fixed bounds (`lb[i] == ub[i]`) explicitly in Farkas checks; use optimal per-coordinate UP/DOWN box-bound rounding (`ceil(a_i)` iff `x*_i > 1/2`) in CG cuts; and certify every Balas disjunctive split cut via exact `Fraction` dual upper bounds across **both** full branches before appending.
+- **Ripple-carry Farkas dual-amplification ceiling (`~2^{1.4 L}`):** On long unwrapped ripple-carry LPs (`L = 59`, fixed `x_0 = 31` in `DE-0304`), uniform-slack Phase-I heals to `obj = 1.39e-7` while ballot-only Phase-I hits `obj = 1.0` with `max |lam| = 2.89e24 ~ 2^{81}`, exceeding IEEE-754 53-bit float precision by `~10^8`. Never mark a `FARKAS_FAIL` row as exact-certified (report `dual_unverified` separately from orbit `exact_viols`).
 
 ## 3. Hard Coding & Hygiene Rules
 

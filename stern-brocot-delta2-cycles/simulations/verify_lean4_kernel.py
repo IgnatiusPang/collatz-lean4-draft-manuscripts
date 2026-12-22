@@ -707,6 +707,15 @@ PAPER_TARGETS = (
     "CollatzAnalytic/ZeroZeroFreeSupercriticalSubshiftBase.lean",
     "CollatzAnalytic/ZeroZeroFreeBoundarySpikeDecayBase.lean",
     "CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean",
+    "CollatzAnalytic/BoundedZeroZeroStarsAndBarsBase.lean",
+    "CollatzAnalytic/BoundedAndLinearZeroZeroDecayCore.lean",
+    "CollatzAnalytic/BitAdderPolytopeFormalModelBase.lean",
+    "CollatzAnalytic/BitAdderPolytopeSoundnessBase.lean",
+    "CollatzAnalytic/TwoThirdsBitPolytopePhantomCore.lean",
+    "CollatzAnalytic/ModQCollatzQuotientIsomorphismBase.lean",
+    "CollatzAnalytic/BruhatTitsPgl2AndHashimotoBarrierCore.lean",
+    "CollatzAnalytic/OrientedMatroidFullAdderSignBase.lean",
+    "CollatzAnalytic/OrientedMatroidBlandMintyBarrierCore.lean",
     "KernelVerification/Part1.lean",
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
@@ -941,10 +950,10 @@ def main() -> None:
         log_txt = compile_incremental(lean4_dir)
     else:
         log_txt = log_path.read_text()
-    audit_axiom_log(log_txt, expected_count=615)
+    audit_axiom_log(log_txt, expected_count=619)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-20
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-22
