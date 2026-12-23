@@ -1,10 +1,10 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 100 `.lean` targets (99 library modules +
+1. Checks exact disk parity across all 106 `.lean` targets (105 library modules +
    `KernelVerification.lean`) and compiles them fresh when `--rebuild` is passed
    (or verifies `lean4/AXIOM_AUDIT_LOG.txt`).
-2. Asserts that all 219 principal declarations are kernel-verified and depend strictly on
+2. Asserts that all 231 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`; zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -29,6 +29,9 @@ PAPER_TARGETS = (
     "CollatzAnalytic/TwoLogMeasure.lean",
     "CollatzAnalytic/TwoLogMeasureSharp.lean",
     "CollatzAnalytic/TwoLogPadeBeukersSharp.lean",
+    "CollatzAnalytic/TwoLogWuKernelCert.lean",
+    "CollatzAnalytic/TwoLogWuKernelCore.lean",
+    "CollatzAnalytic/TwoLogWuPadeKappa9.lean",
     "PostTaoBridge/DyadicShellNaturalDensity.lean",
     "PostTaoBridge/GeomCycleParameterExplosion.lean",
     "PostTaoBridge/CondEntropyCarryFlattening.lean",
@@ -118,6 +121,9 @@ PAPER_TARGETS = (
     "PostTaoBridge/StrictValleyPairwiseABCRepulsion.lean",
     "PostTaoBridge/KappaOnePlusEpsCycleCompression.lean",
     "PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean",
+    "PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean",
+    "PostTaoBridge/OddCModularTwistedTransferCore.lean",
+    "PostTaoBridge/OddCHalvingTupleTransferBase.lean",
     "KernelVerification.lean",
 )
 
@@ -176,7 +182,7 @@ def compile_fresh(lean4_dir: pathlib.Path) -> str:
     return verif_stdout
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 219) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 231) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -219,7 +225,7 @@ def main() -> None:
         log_path.write_text(log_txt, encoding="utf-8")
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-    audit_axiom_log(log_txt, expected_count=223)
+    audit_axiom_log(log_txt, expected_count=231)
 
 
 if __name__ == "__main__":

@@ -23,8 +23,11 @@ import collatz_cbr.wall1_lab as wl
 from collatz_cbr.wall1_lab.overnight_common import (
     HAS_SCIPY,
     MAP_SPECS_9,
+    bisect_predicate,
+    bit_positions,
     bit_widths_schedule,
     cap_foil_horizon,
+    enum_strict_ballot_words_wc,
     exact_strict_surv_count,
     float_row_to_frac,
     gcd_seq,
@@ -33,12 +36,15 @@ from collatz_cbr.wall1_lab.overnight_common import (
     pearson_corr,
     pop2,
     rows_to_csc,
+    scatter_bits,
     sign_int,
     to_frac_exact,
+    trace_shortcut_word,
     v2_mod,
     var_step_index,
     vp_frac,
     vp_int,
+    z_addr_from_wc,
 )
 from collatz_cbr.wall1_lab.round_triage_common import (
     BaseRoundTriageAnalyzer,
@@ -76,6 +82,8 @@ _OVERNIGHT_MODULES: tuple = (
     "hybrid_cut_sat_ops",
     "hyperbolic_modp_ops",
     "ihara_hashimoto_ops",
+    "k00_k000_phase_frontier",
+    "k00_k000_phase_frontier_ops",
     "karr_mod2k_ops",
     "kloosterman_2adic_ops",
     "kloosterman_hyperbolic_analysis",
@@ -93,6 +101,8 @@ _OVERNIGHT_MODULES: tuple = (
     "sign_elim_ops",
     "signed_digit_bt_numeration",
     "signed_digit_bt_ops",
+    "sliding_window_int_hull",
+    "sliding_window_int_hull_ops",
     "stickelberger_padic_ops",
     "tensor_bp_analysis",
     "tensor_mps_ops",
@@ -101,6 +111,8 @@ _OVERNIGHT_MODULES: tuple = (
     "tree_code_evolution",
     "tree_code_evolution_engines",
     "tree_code_features_ops",
+    "unconditional_blockcount_598",
+    "unconditional_blockcount_598_ops",
     "unwrapped_poly_and_intgap",
     "unwrapped_poly_and_intgap_ops",
     "witt_dwork_formal_group_analysis",
@@ -113,7 +125,7 @@ class TestOvernightMetaSynthesis(unittest.TestCase):
     """Meta-synthesis guardrails for consolidated Rounds 1--14 & `DE-0298`--`DE-0318`."""
 
     def test_module_size_ast_and_hygiene(self) -> None:
-        self.assertEqual(len(_OVERNIGHT_MODULES), 55)
+        self.assertEqual(len(_OVERNIGHT_MODULES), 61)
         loop_types = (ast.For, ast.AsyncFor, ast.While)
         comp_types = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 
@@ -155,7 +167,7 @@ class TestOvernightMetaSynthesis(unittest.TestCase):
         wl_all = set(wl.__all__)
         cbr_all = set(cbr.__all__)
         self.assertEqual(wl_all - cbr_all, set())
-        self.assertEqual(len(tuple(filter(lambda s: s.endswith("Analyzer"), cbr_all))), 90)
+        self.assertEqual(len(tuple(filter(lambda s: s.endswith("Analyzer"), cbr_all))), 96)
         ov_set = set(_OVERNIGHT_MODULES)
 
         def _missing_for_mod(mod_name: str) -> tuple:
@@ -255,9 +267,17 @@ class TestOvernightMetaSynthesis(unittest.TestCase):
         self.assertEqual((cap_foil_horizon(3, 5, 59, True), cap_foil_horizon(5, 1, 59, True)), (24, 16))
         self.assertEqual(exact_strict_surv_count(3, 1, 3, 7, False, ()), 0)
         self.assertGreaterEqual(exact_strict_surv_count(3, -1, 3, 7, False, ()), 1)
+        self.assertEqual(bit_positions(0b10110), (1, 2, 4))
+        self.assertEqual(bit_positions(0), ())
+        self.assertEqual(scatter_bits(0b101, (1, 3, 5)), (1 << 1) | (1 << 5))
+        self.assertAlmostEqual(bisect_predicate(0.0, 2.0, lambda x: x * x >= 2.0, 60), 2.0 ** 0.5, places=12)
+        self.assertEqual(trace_shortcut_word(27, 4, 3, 1), (1, 1, 0, 1))
+        self.assertEqual(len(enum_strict_ballot_words_wc(6)), 8)
+        self.assertEqual(z_addr_from_wc(1, 1, 1, 16), 5)
+        self.assertEqual(z_addr_from_wc(1, 1, -1, 16), 11)
         if HAS_SCIPY:
             mat = rows_to_csc((([(0, 1.0), (2, -2.0)], 0.0),), 4)
             self.assertEqual(mat.shape, (1, 4))  # type: ignore[attr-defined]
 
 
-# APAF Bioinformatics | test_overnight_meta_synthesis.py | Approved | 2026-12-22
+# APAF Bioinformatics | test_overnight_meta_synthesis.py | Approved | 2026-12-23

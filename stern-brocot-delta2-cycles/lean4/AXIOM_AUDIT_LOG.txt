@@ -25405,6 +25405,866 @@ CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.oriented_matroid_bland_mint
 'CollatzAnalytic.OrientedMatroidBlandMintyBarrierCore.oriented_matroid_bland_minty_and_full_adder_sign_collapse_barrier' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.SharpK00PhaseTransitionCore.sharp_k00_phase_transition_subcritical_and_converse : (95642 / 1000000 <
+      CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 ∧
+    CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 < 95643 / 1000000) ∧
+  (∀ (r : ℝ),
+      0 ≤ r →
+        r < 1 - CollatzAnalytic.SharpK00PhaseTransitionBase.alphaBallot →
+          (r < CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 ↔
+            (1 - CollatzAnalytic.SharpK00PhaseTransitionBase.alphaBallot) *
+                (2 * CollatzAnalytic.SharpK00PhaseTransitionBase.alphaBallot - 1 + r) ^ 2 <
+              CollatzAnalytic.SharpK00PhaseTransitionBase.alphaBallot *
+                (1 - CollatzAnalytic.SharpK00PhaseTransitionBase.alphaBallot - r) ^ 2)) ∧
+    (∀ (α : ℝ),
+        0 ≤ α →
+          α < CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 →
+            ∃ ε,
+              0 < ε ∧
+                ∃ η,
+                  0 < η ∧
+                    η < 1 ∧
+                      ∃ C,
+                        0 < C ∧
+                          ∀ (L : ℕ),
+                            2 ≤ L →
+                              ↑{w ∈ CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L ⌊α * ↑L⌋₊ |
+                                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w ≤
+                                            CollatzAnalytic.BallotShellParsevalBase.ballotMinM L + ⌊ε * ↑L⌋₊}.card /
+                                    ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L
+                                          ⌊α * ↑L⌋₊).card ≤
+                                  C * (1 - η) ^ L ∧
+                                ∀ (r : ZMod (2 ^ L)),
+                                  ‖(∑ w ∈ CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BoundaryFinset L ⌊α * ↑L⌋₊,
+                                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                                            (r * CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L w)) /
+                                        ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L
+                                              ⌊α * ↑L⌋₊).card‖ ≤
+                                    C * (1 - η) ^ L) ∧
+      (∀ (α : ℝ),
+          CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 ≤ α →
+            α ≤ 1 →
+              ∃ c,
+                0 < c ∧
+                  ∃ L₀,
+                    3 ≤ L₀ ∧
+                      ∀ (L : ℕ),
+                        L₀ ≤ L →
+                          c / (↑L + 1) ^ 6 ≤
+                              ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BoundaryFinset L ⌊α * ↑L⌋₊).card /
+                                ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L ⌊α * ↑L⌋₊).card ∧
+                            (CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) = false →
+                              c / (2 * (↑L + 1) ^ 6) ≤
+                                ‖(∑ w ∈ CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L with
+                                      CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.countZeroZero L w ≤ ⌊α * ↑L⌋₊,
+                                      CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                                        (↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) / 9)) /
+                                    ↑(CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.k00BallotFinset L
+                                          ⌊α * ↑L⌋₊).card‖)) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.SharpK00PhaseTransitionCore.sharp_k00_phase_transition_subcritical_and_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.Sharp2DK00K000PhaseTransitionCore.sharp_2d_k00_k000_phase_transition_subcritical_and_converse : (∀
+    (L m k₂ k₃ : ℕ),
+    1 ≤ L →
+      m < L →
+        (CollatzAnalytic.K00K000StarsAndBarsBase.k00k000Slice L m k₂ k₃).card =
+          if k₂ = 0 then if k₃ = 0 then (m + 1).choose (L - m) else 0
+          else (m + 1).choose (L - m - k₂) * (L - m - k₂).choose (k₂ - k₃) * (k₂ - 1).choose k₃) ∧
+  (∀ (L m k₂ : ℕ),
+      1 ≤ L →
+        m < L →
+          (CollatzAnalytic.K00K000StarsAndBarsBase.k00k000Slice L m k₂ 0).card =
+            (m + 1).choose (L - m - k₂) * (L - m - k₂).choose k₂) ∧
+    (87700 / 1000000 < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritNo000 ∧
+        CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritNo000 < 87701 / 1000000) ∧
+      (128076 / 1000000 < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritClumpMax ∧
+          CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritClumpMax < 128077 / 1000000 ∧
+            133 / 100 * CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 <
+                CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritClumpMax ∧
+              CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.gammaStar2D
+                  CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritClumpMax
+                  CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritClumpMax =
+                0) ∧
+        (∀ (r₂ r₃ : ℝ),
+            0 < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.gammaStar2D r₂ r₃ ↔
+              CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rho3CritCurve r₂ < r₃) ∧
+          (∀ (r₂ : ℝ),
+              0 ≤ r₂ →
+                (0 < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.gammaStar2D r₂ 0 ↔
+                  r₂ < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritNo000)) ∧
+            (∀ (α : ℝ),
+                0 ≤ α →
+                  α < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritNo000 →
+                    ∃ ε,
+                      0 < ε ∧
+                        ∃ η,
+                          0 < η ∧
+                            η < 1 ∧
+                              ∃ C,
+                                0 < C ∧
+                                  ∀ (L : ℕ),
+                                    2 ≤ L →
+                                      ↑{w ∈ CollatzAnalytic.K00K000StarsAndBarsBase.no000BallotFinset L ⌊α * ↑L⌋₊ |
+                                                  CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes L w ≤
+                                                    CollatzAnalytic.BallotShellParsevalBase.ballotMinM L +
+                                                      ⌊ε * ↑L⌋₊}.card /
+                                            ↑(CollatzAnalytic.K00K000StarsAndBarsBase.no000BallotFinset L
+                                                  ⌊α * ↑L⌋₊).card ≤
+                                          C * (1 - η) ^ L ∧
+                                        ∀ (r : ZMod (2 ^ L)),
+                                          ‖(∑
+                                                  w ∈
+                                                    CollatzAnalytic.K00K000StarsAndBarsBase.no000BoundaryFinset L
+                                                      ⌊α * ↑L⌋₊,
+                                                  CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB L
+                                                    (r *
+                                                      CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage L
+                                                        w)) /
+                                                ↑(CollatzAnalytic.K00K000StarsAndBarsBase.no000BallotFinset L
+                                                      ⌊α * ↑L⌋₊).card‖ ≤
+                                            C * (1 - η) ^ L) ∧
+              (∀ (α : ℝ),
+                  CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.rhoCritNo000 ≤ α →
+                    α ≤ 1 →
+                      ∃ c,
+                        0 < c ∧
+                          ∃ L₀,
+                            3 ≤ L₀ ∧
+                              ∀ (L : ℕ),
+                                L₀ ≤ L →
+                                  c / (↑L + 1) ^ 5 ≤
+                                      ↑(CollatzAnalytic.K00K000StarsAndBarsBase.no000BoundaryFinset L ⌊α * ↑L⌋₊).card /
+                                        ↑(CollatzAnalytic.K00K000StarsAndBarsBase.no000BallotFinset L ⌊α * ↑L⌋₊).card ∧
+                                    (CollatzAnalytic.SturmianFreeDepthDiamondSupermartingaleBase.isFreeDepth (L - 1) =
+                                        false →
+                                      c / (2 * (↑L + 1) ^ 5) ≤
+                                        ‖(∑ w ∈ CollatzAnalytic.PrunedBoundaryRigidityBase.prunedBoundaryFinset L with
+                                              CollatzAnalytic.K00K000StarsAndBarsBase.countZeroZeroZero L w = 0 ∧
+                                                CollatzAnalytic.BoundedZeroZeroStarsAndBarsBase.countZeroZero L w ≤
+                                                  ⌊α * ↑L⌋₊,
+                                              CollatzAnalytic.AdelicTwoThreeBallotDualityBase.eReal
+                                                (↑(CollatzAnalytic.AdelicTwoThreeBallotDualityBase.z3Output L w) / 9)) /
+                                            ↑(CollatzAnalytic.K00K000StarsAndBarsBase.no000BallotFinset L
+                                                  ⌊α * ↑L⌋₊).card‖)) ∧
+                (CollatzAnalytic.SharpK00PhaseTransitionBase.rhoCritK00 < 11 / 100 ∧
+                    0 < CollatzAnalytic.Sharp2DK00K000PhaseTransitionBase.gammaStar2D (11 / 100) (9 / 100) ∧
+                      ∃ ε,
+                        0 < ε ∧
+                          ∃ η,
+                            0 < η ∧
+                              η < 1 ∧
+                                ∃ C,
+                                  0 < C ∧
+                                    ∃ L₀,
+                                      2 ≤ L₀ ∧
+                                        ∀ (L : ℕ),
+                                          L₀ ≤ L →
+                                            0 <
+                                                (CollatzAnalytic.K00K000StarsAndBarsBase.k00k000WedgeBallotFinset L
+                                                    ⌊11 / 100 * ↑L⌋₊ ⌈9 / 100 * ↑L⌉₊).card ∧
+                                              ↑{w ∈
+                                                            CollatzAnalytic.K00K000StarsAndBarsBase.k00k000WedgeBallotFinset
+                                                              L ⌊11 / 100 * ↑L⌋₊ ⌈9 / 100 * ↑L⌉₊ |
+                                                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.finOnes
+                                                              L w ≤
+                                                            CollatzAnalytic.BallotShellParsevalBase.ballotMinM L +
+                                                              ⌊ε * ↑L⌋₊}.card /
+                                                    ↑(CollatzAnalytic.K00K000StarsAndBarsBase.k00k000WedgeBallotFinset L
+                                                          ⌊11 / 100 * ↑L⌋₊ ⌈9 / 100 * ↑L⌉₊).card ≤
+                                                  C * (1 - η) ^ L ∧
+                                                ∀ (r : ZMod (2 ^ L)),
+                                                  ‖(∑
+                                                          w ∈
+                                                            CollatzAnalytic.K00K000StarsAndBarsBase.k00k000WedgeBoundaryFinset
+                                                              L ⌊11 / 100 * ↑L⌋₊ ⌈9 / 100 * ↑L⌉₊,
+                                                          CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.addCharB
+                                                            L
+                                                            (r *
+                                                              CollatzAnalytic.TwoAdicFourierTransferAndOddShellBase.zPreimage
+                                                                L w)) /
+                                                        ↑(CollatzAnalytic.K00K000StarsAndBarsBase.k00k000WedgeBallotFinset
+                                                              L ⌊11 / 100 * ↑L⌋₊ ⌈9 / 100 * ↑L⌉₊).card‖ ≤
+                                                    C * (1 - η) ^ L) ∧
+                  ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.Sharp2DK00K000PhaseTransitionCore.sharp_2d_k00_k000_phase_transition_subcritical_and_converse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.UnconditionalBlockCountWuFloorCore.unconditional_blockcount_wu_floor_and_sublog_598_upgrade_core : (∀
+    (r : ℕ), 2 ≤ r → 2 ∣ r → padicValNat 3 (2 ^ r - 1) = 1 + padicValNat 3 r) ∧
+  (3 / 2 < CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ∧
+      CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi <
+          CollatzAnalytic.UnconditionalSubLog23RunPairAltitudeBase.gammaBL ∧
+        CollatzAnalytic.UnconditionalSubLog23RunPairAltitudeBase.gammaBL < Real.log 3 / Real.log 2 ∧
+          2 / Real.log (Real.log 3 / Real.log 2) <
+            2 / Real.log CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi) ∧
+    (∃ C₉,
+        0 < C₉ ∧
+          (∀ c < 2 / Real.log CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi,
+              ∃ L₀,
+                4 ≤ L₀ ∧
+                  ∀ (L : ℕ),
+                    L₀ ≤ L →
+                      ∀ (x₀ : ℕ),
+                        3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                          CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                              (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) →
+                            ¬↑(CollatzAnalytic.UnconditionalBlockCountWuFloorCore.altRunCount L
+                                    (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀)) ≤
+                                c * Real.log ↑L) ∧
+            (∀ (c₀ : ℝ),
+                0 < c₀ →
+                  ∃ L₀,
+                    4 ≤ L₀ ∧
+                      ∀ (L : ℕ),
+                        L₀ ≤ L →
+                          ∀ (x₀ : ℕ),
+                            3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                                  (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) →
+                                ¬↑(CollatzAnalytic.UnconditionalBlockCountWuFloorCore.altRunCount L
+                                        (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀)) ≤
+                                    c₀ * Real.log ↑L / Real.log (Real.log ↑L) ^ 2) ∧
+              ∀ (K : ℕ),
+                ∃ L₀,
+                  4 ≤ L₀ ∧
+                    ∀ (L : ℕ),
+                      L₀ ≤ L →
+                        ∀ (x₀ : ℕ),
+                          3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                            CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                                (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) →
+                              ¬CollatzAnalytic.UnconditionalBlockCountWuFloorCore.altRunCount L
+                                    (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) ≤
+                                  K) ∧
+      (have α := Real.log 3 / Real.log 2;
+        have η_ss := 16 / 1000000000;
+        have γ_ss := α - (α - 1) * η_ss;
+        3 / 2 < γ_ss ∧
+          γ_ss < α ∧
+            ∀ (A₀ : ℝ),
+              0 < A₀ →
+                ∀ (j : ℕ),
+                  have A_j := γ_ss ^ j * A₀;
+                  have A_n := γ_ss ^ (j + 1) * A₀;
+                  have u_j := (1 - η_ss) * A_j;
+                  have u_n := (1 - η_ss) * A_n;
+                  have H₂ := η_ss * A_j;
+                  have H₃ := η_ss / α * A_n;
+                  u_n ≤ ↑CollatzAnalytic.BugeaudLaurentTwoAdicRatioBase.C_BL * H₂ * Real.log (max (u_j / H₂) 4) ^ 2 ∧
+                    u_j ≤
+                      H₃ +
+                        ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * H₃ *
+                          Real.log (max (u_n / H₃) 4) ^ 2) ∧
+        (∀ (L : ℕ), 1 ≤ L → (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.altRunCount L fun x => true) = 1) ∧
+          (∃ u r u' q q',
+              1 ≤ u ∧ 1 ≤ r ∧ Odd q ∧ Odd q' ∧ Odd r ∧ 9 ∣ q' ∧ 2 ^ (r + u') * q' = 3 ^ u * q + 9 * (2 ^ r - 1)) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.UnconditionalBlockCountWuFloorCore.unconditional_blockcount_wu_floor_and_sublog_598_upgrade_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoff_operator_universal_nilpotency_conjugacy_and_tower_bridge_core : (∀
+    (c : ℤ) (r : ℕ),
+    2 ≤ r →
+      ∀ (f : ℕ → ℝ) (y : ℕ),
+        CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r f y =
+          CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r
+            (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.fibreAvg r f) y) ∧
+  (∀ (c : ℤ) (r : ℕ),
+      2 ≤ r →
+        ∀ (f : ℕ → ℝ) (y : ℕ),
+          CollatzAnalytic.KirchhoffOperatorNilpotencyBase.fibreAvg r
+              (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r f) y =
+            CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c (r - 1)
+              (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.fibreAvg r f) y) ∧
+    (∀ (c : ℤ) (r : ℕ),
+        1 ≤ r →
+          c % 3 ≠ 0 →
+            ∀ (f : ℕ → ℝ) (y : ℕ),
+              (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r)^[r] f y =
+                  CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y *
+                    CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r f ∧
+                (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r)^[r + 1] f y =
+                  (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r)^[r] f y) ∧
+      (∀ (c : ℤ) (r : ℕ),
+          1 ≤ r →
+            c % 3 ≠ 0 →
+              CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r
+                    (CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r) =
+                  1 ∧
+                ∀ (f : ℕ → ℝ) (lam : ℝ),
+                  (∃ y ∈ CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses r, f y ≠ 0) →
+                    (∀ y ∈ CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses r,
+                        CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r f y = lam * f y) →
+                      (lam = 1 ∧
+                          ∀ y ∈ CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses r,
+                            f y =
+                              CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r f *
+                                CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y) ∨
+                        lam = 0 ∧
+                          CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r f = 0) ∧
+        (∀ (c : ℤ) (r : ℕ),
+            1 ≤ r →
+              c % 3 ≠ 0 →
+                ∀ (f : ℕ → ℝ) (y : ℕ),
+                  CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp c r f
+                        (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.mulModThreePow c r y) =
+                      CollatzAnalytic.KirchhoffOperatorNilpotencyBase.kirchhoffOp 1 r
+                        (fun x => f (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.mulModThreePow c r x)) y ∧
+                    CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r
+                        (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.mulModThreePow c r y) =
+                      CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight 1 r y) ∧
+          (∀ (r : ℕ),
+              1 ≤ r →
+                ∀ (y : ℕ),
+                  CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight 1 r y =
+                    2 / 21 * CollatzAnalytic.ModThreePowMartingaleTowerResolventBase.towerEigVec r y) ∧
+            (∀ (c : ℤ) (r : ℕ) (hr : 2 ≤ r),
+                c % 3 ≠ 0 →
+                  44 / 21 * (3 / 2) ^ (r - 2) ≤
+                    (CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses r).sup' ⋯
+                      (CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r)) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoff_operator_universal_nilpotency_conjugacy_and_tower_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.parametric_kirchhoff_nilpotency_lp_odd_c_transfer_and_kakutani_threshold_core : (∀
+    (c : ℤ) (s : ℝ) (r : ℕ),
+    0 < s →
+      2 ≤ r →
+        ∀ (f : ℕ → ℝ) (y : ℕ),
+          CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s r f y =
+              CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s r
+                (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.fibreAvg r f) y ∧
+            CollatzAnalytic.KirchhoffOperatorNilpotencyBase.fibreAvg r
+                (CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s r f) y =
+              CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s (r - 1)
+                (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.fibreAvg r f) y) ∧
+  (∀ (c : ℤ) (s : ℝ) (r : ℕ),
+      0 < s →
+        1 ≤ r →
+          c % 3 ≠ 0 →
+            ∀ (f : ℕ → ℝ) (y : ℕ),
+              (CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s r)^[r] f y =
+                  CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffEigenval s ^ r *
+                      CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r y *
+                    CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r f ∧
+                CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s r
+                      (CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r) y =
+                    CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffEigenval s *
+                      CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r y ∧
+                  CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r
+                        (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.mulModThreePow c r y) =
+                      CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam 1 s r y ∧
+                    CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c 1 r y =
+                      CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y) ∧
+    (∀ (c : ℤ) (s : ℝ) (r : ℕ),
+        0 < s →
+          1 ≤ r →
+            c % 3 ≠ 0 →
+              CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r
+                    (CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r) =
+                  1 ∧
+                (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r fun y =>
+                    CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r y ^ 2) =
+                  (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean 1 fun y =>
+                      CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s 1 y ^ 2) +
+                    ∑ j ∈ Finset.Icc 2 r,
+                      CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean j fun y =>
+                        CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.paramTopTritFluc c s j y ^ 2) ∧
+      ((∃ C_L2,
+            0 < C_L2 ∧
+              ∀ {c : ℤ} {r : ℕ},
+                1 ≤ r →
+                  c % 3 ≠ 0 →
+                    (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r fun y =>
+                        CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y ^ 2) ≤
+                      C_L2 * ↑(r + 1) ^ 5) ∧
+          (∀ {p : ℝ},
+              1 < p →
+                p < 2 →
+                  ∃ C_p,
+                    0 < C_p ∧
+                      ∀ {c : ℤ} {r : ℕ},
+                        1 ≤ r →
+                          c % 3 ≠ 0 →
+                            (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r fun y =>
+                                CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y ^ p) ≤
+                              C_p) ∧
+            ∃ C_orl,
+              0 < C_orl ∧
+                ∀ {c : ℤ} {r : ℕ},
+                  1 ≤ r →
+                    c % 3 ≠ 0 →
+                      (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r fun y =>
+                          CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y *
+                            Real.log (max (CollatzAnalytic.KirchhoffOperatorNilpotencyCore.kirchhoffWeight c r y) 1)) ≤
+                        C_orl) ∧
+        ((∀ {s : ℝ},
+              1 < 3 * (1 - 2 ^ (-s)) ↔ CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.sSingThreeHalves < s) ∧
+            3 * (1 - 2 ^ (-CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.sSingThreeHalves)) = 1 ∧
+              (∀ (c : ℤ) (s : ℝ) (r : ℕ),
+                  0 < s →
+                    1 ≤ r →
+                      c % 3 ≠ 0 →
+                        2 * 2 ^ s / (1 + 2 ^ s) * (3 * (1 - 2 ^ (-s))) ^ (r - 1) ≤
+                          CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r
+                            (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.mulModThreePow c r (3 ^ r - 1))) ∧
+                ∀ (c : ℤ) (s : ℝ),
+                  CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.sSingThreeHalves < s →
+                    c % 3 ≠ 0 →
+                      ∀ (M : ℝ),
+                        ∃ r,
+                          1 ≤ r ∧
+                            ∃ y ∈ CollatzAnalytic.SeedInvariantBackwardTree.coprimeClasses r,
+                              M ≤ CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffWeightParam c s r y) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.parametric_kirchhoff_nilpotency_lp_odd_c_transfer_and_kakutani_threshold_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
+    (p : ℕ),
+    Nat.Prime p →
+      p ≠ 2 →
+        ∀ (c : ℤ) (s : ℝ) (r : ℕ),
+          0 < s →
+            2 ≤ r →
+              ∀ (f : ℕ → ℝ) (y : ℕ),
+                CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffOp p c s r f y =
+                    CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffOp p c s r
+                      (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeFibreAvg p r f) y ∧
+                  CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeFibreAvg p r
+                      (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffOp p c s r f) y =
+                    CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffOp p c s (r - 1)
+                      (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeFibreAvg p r f) y) ∧
+  (∀ (p : ℕ),
+      Nat.Prime p →
+        p ≠ 2 →
+          ∀ (c : ℤ) (s : ℝ) (r : ℕ),
+            0 < s →
+              1 ≤ r →
+                c % ↑p ≠ 0 →
+                  ∀ (f : ℕ → ℝ) (y : ℕ),
+                    (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffOp p c s r)^[r] f y =
+                        CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p s ^ r *
+                            CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight p c s r y *
+                          CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p r f ∧
+                      CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight p c s r
+                          (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.mulModPrimePow p c r y) =
+                        CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight p 1 s r y) ∧
+    (∀ (s : ℝ),
+        0 < s →
+          (∀ y ∈ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses 3 1,
+              0 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight 3 1 s 1 y) ∧
+            (∀ y ∈ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses 5 1,
+                0 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight 5 1 s 1 y) ∧
+              (∀ y ∈ {1, 2, 4}, 0 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight 7 1 s 1 y) ∧
+                ∀ y ∈ {3, 5, 6}, CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight 7 1 s 1 y = 0) ∧
+      ((CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval 3 1 = 1 ∧
+            (∀ (s : ℝ),
+                0 < s → s < 1 → 1 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval 3 s) ∧
+              (∀ (s : ℝ),
+                  1 < s → s < 2 → CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval 3 s < 1) ∧
+                ∀ (s : ℝ), 2 < s → 1 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval 3 s) ∧
+          (∀ (p : ℕ),
+              5 ≤ p →
+                CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p 1 = 1 ∧
+                  ∃ sStar,
+                    0 < sStar ∧
+                      sStar < 1 ∧
+                        CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p sStar = 1 ∧
+                          (∀ (s : ℝ),
+                              0 < s →
+                                s < sStar →
+                                  1 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p s) ∧
+                            ∀ (s : ℝ),
+                              sStar < s →
+                                s < 1 →
+                                  CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p s < 1) ∧
+            1 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval 5 (1 / 2) ∧
+              CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval 5 (2 / 3) < 1) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.TruncatedSubshiftKirchhoffCore.truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction_core : (∀
+    (A : ℕ) (s : ℝ),
+    0 < s →
+      CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s =
+          1 / 3 * ∑ a ∈ Finset.Icc 1 A, CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncStepWeight s a ∧
+        CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A 1 = 1 - 2 ^ (-↑A) ∧
+          CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s <
+            CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffEigenval s) ∧
+  (∀ (s : ℝ),
+      0 < s →
+        Filter.Tendsto (fun A => CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s) Filter.atTop
+          (nhds (CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffEigenval s))) ∧
+    (∀ (c : ℤ) (s : ℝ) (A r : ℕ),
+        1 ≤ A →
+          0 < s →
+            1 ≤ r →
+              c % 3 ≠ 0 →
+                ∀ (f : ℕ → ℝ) (y : ℕ),
+                  (CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffOp c s A r)^[r] f y =
+                      CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s ^ r *
+                          CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A r y *
+                        CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r f ∧
+                    CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffOp c s A r
+                          (CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A r) y =
+                        CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s *
+                          CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A r y ∧
+                      CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A r
+                          (CollatzAnalytic.KirchhoffOperatorNilpotencyBase.mulModThreePow c r y) =
+                        CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight 1 s A r y) ∧
+      (∀ (c : ℤ) (s : ℝ) (A r : ℕ),
+          1 ≤ A →
+            0 < s →
+              1 ≤ r →
+                c % 3 ≠ 0 →
+                  CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r
+                        (CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A r) =
+                      1 ∧
+                    (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean r fun y =>
+                        CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A r y ^ 2) =
+                      (CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean 1 fun y =>
+                          CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffWeight c s A 1 y ^ 2) +
+                        ∑ j ∈ Finset.Icc 2 r,
+                          CollatzAnalytic.ModThreePowMartingaleOrthogonalityAndSingularityCore.coprimeMean j fun y =>
+                            CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncTopTritFluc c s A j y ^ 2) ∧
+        (∀ (c : ℤ) (s : ℝ) (A r : ℕ),
+            0 < s →
+              ∀ (f : ℕ → ℝ),
+                (∀ (x : ℕ), 0 ≤ f x) →
+                  ∀ (y : ℕ),
+                    CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffOp c s A r f y ≤
+                      CollatzAnalytic.ParametricKirchhoffOperatorBase.kirchhoffOpParam c s r f y) ∧
+          ((∀ A ∈ {1, 2, 3},
+                ∀ (s : ℝ),
+                  0 < s → s ≤ 1 → CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s < 1) ∧
+              (∀ (A : ℕ),
+                  4 ≤ A →
+                    ∃! sStar,
+                      sStar ∈ Set.Ioo 0 1 ∧
+                        CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A sStar = 1 ∧
+                          (∀ s ∈ Set.Ioo 0 sStar,
+                              1 < CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s) ∧
+                            ∀ s ∈ Set.Ioc sStar 1,
+                              CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A s < 1) ∧
+                (1 < CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval 4 (3 / 5) ∧
+                    CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval 4 (2 / 3) < 1) ∧
+                  ∀ (ε : ℝ),
+                    0 < ε →
+                      ε < 1 →
+                        ∃ A₀,
+                          4 ≤ A₀ ∧
+                            ∀ (A : ℕ),
+                              A₀ ≤ A →
+                                ∀ sStar ∈ Set.Ioo 0 1,
+                                  CollatzAnalytic.TruncatedSubshiftKirchhoffBase.truncKirchhoffEigenval A sStar = 1 →
+                                    1 - ε < sStar) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.TruncatedSubshiftKirchhoffCore.truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core : (∀
+    (p : ℕ),
+    Nat.Prime p →
+      p ≠ 2 →
+        ∀ (A : ℕ) (s : ℝ),
+          0 < s →
+            CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A s =
+                1 / ↑p *
+                  ∑ a ∈ Finset.Icc 1 A,
+                    CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncStepWeight p s a ∧
+              CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A 1 =
+                  1 - 2 ^ (-↑A) ∧
+                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A s <
+                  CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p s) ∧
+  (∀ (p : ℕ) (s : ℝ),
+      0 < s →
+        Filter.Tendsto
+          (fun A => CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A s)
+          Filter.atTop (nhds (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p s))) ∧
+    (∀ (p : ℕ),
+        Nat.Prime p →
+          p ≠ 2 →
+            ∀ (c : ℤ) (s : ℝ) (A r : ℕ),
+              1 ≤ A →
+                0 < s →
+                  1 ≤ r →
+                    c % ↑p ≠ 0 →
+                      ∀ (f : ℕ → ℝ) (y : ℕ),
+                        (CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffOp p c s A r)^[r]
+                              f y =
+                            CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A
+                                    s ^
+                                  r *
+                                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p c
+                                  s A r y *
+                              CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p r f ∧
+                          CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffOp p c s A r
+                                (CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p
+                                  c s A r)
+                                y =
+                              CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A
+                                  s *
+                                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p c
+                                  s A r y ∧
+                            CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p c s A
+                                r (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.mulModPrimePow p c r y) =
+                              CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p 1 s
+                                A r y) ∧
+      (∀ (p : ℕ),
+          Nat.Prime p →
+            p ≠ 2 →
+              ∀ (c : ℤ) (s : ℝ) (A r : ℕ),
+                1 ≤ A →
+                  0 < s →
+                    1 ≤ r →
+                      c % ↑p ≠ 0 →
+                        CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p r
+                              (CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p c
+                                s A r) =
+                            1 ∧
+                          (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p r fun y =>
+                              CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p c s
+                                  A r y ^
+                                2) =
+                            (CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p 1 fun y =>
+                                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p c
+                                    s A 1 y ^
+                                  2) +
+                              ∑ j ∈ Finset.Icc 2 r,
+                                CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p j fun y =>
+                                  CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncTopDigitFluc p c
+                                      s A j y ^
+                                    2) ∧
+        (∀ (p : ℕ),
+            Nat.Prime p →
+              p ≠ 2 →
+                ∀ (c : ℤ) (s : ℝ) (A r : ℕ),
+                  0 < s →
+                    ∀ (f : ℕ → ℝ),
+                      (∀ (x : ℕ), 0 ≤ f x) →
+                        ∀ (y : ℕ),
+                          CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffOp p c s A r f
+                              y ≤
+                            CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffOp p c s r f y) ∧
+          (∀ (p : ℕ) (hp : Nat.Prime p) (hp2 : p ≠ 2) (A : ℕ) (s : ℝ),
+              1 ≤ A →
+                0 < s →
+                  (CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.primeTruncLiveSupport p A).card =
+                      min A (CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.twoPowOrder p hp hp2) ∧
+                    ((∀ y ∈ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses p 1,
+                          0 <
+                            CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p 1 s A
+                              1 y) ↔
+                        CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.twoPowOrder p hp hp2 = p - 1 ∧ p - 1 ≤ A) ∧
+                      ((∀ y ∈ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses p 1,
+                          CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p 1 s A 1
+                              y =
+                            CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight p 1 s 1 y) ↔
+                        CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.twoPowOrder p hp hp2 ∣ A)) ∧
+            ((∀ (p : ℕ),
+                  Nat.Prime p →
+                    p ≠ 2 →
+                      ∀ (A : ℕ),
+                        1 ≤ A →
+                          A ≤ p →
+                            ∀ (s : ℝ),
+                              0 < s →
+                                s ≤ 1 →
+                                  CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval
+                                      p A s <
+                                    1) ∧
+                (∀ (p : ℕ),
+                    Nat.Prime p →
+                      p ≠ 2 →
+                        ∀ (A : ℕ),
+                          p + 1 ≤ A →
+                            ∃! sStar,
+                              sStar ∈ Set.Ioo 0 1 ∧
+                                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p
+                                      A sStar =
+                                    1 ∧
+                                  (∀ s ∈ Set.Ioo 0 sStar,
+                                      1 <
+                                        CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval
+                                          p A s) ∧
+                                    ∀ s ∈ Set.Ioc sStar 1,
+                                      CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval
+                                          p A s <
+                                        1) ∧
+                  1 <
+                      CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval 5 6
+                        (1 / 4) ∧
+                    CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval 5 6 (1 / 3) <
+                      1) ∧
+              (∀ (s : ℝ),
+                  0 < s →
+                    (0 <
+                          CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight 3 1 s 1 1
+                            2 ∧
+                        CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight 3 1 s 1 1
+                            1 =
+                          0) ∧
+                      ((∀ y ∈ {3, 4},
+                            0 <
+                              CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight 5 1 s
+                                2 1 y) ∧
+                          ∀ y ∈ {1, 2},
+                            CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight 5 1 s 2
+                                1 y =
+                              0) ∧
+                        ∀ (A : ℕ),
+                          1 ≤ A →
+                            ∀ y ∈ {3, 5, 6},
+                              CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight 7 1 s
+                                  A 1 y =
+                                0) ∧
+                ((∀ (ε : ℝ),
+                      0 < ε →
+                        ε < 1 →
+                          ∃ A₀,
+                            4 ≤ A₀ ∧
+                              ∀ (A : ℕ),
+                                A₀ ≤ A →
+                                  ∀ sStar ∈ Set.Ioo 0 1,
+                                    CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval
+                                          3 A sStar =
+                                        1 →
+                                      1 - ε < sStar) ∧
+                    ∀ (p : ℕ),
+                      Nat.Prime p →
+                        5 ≤ p →
+                          ∃ sInf ∈ Set.Ioo 0 1,
+                            CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p sInf = 1 ∧
+                              (∀ (A : ℕ),
+                                  p + 1 ≤ A →
+                                    ∀ sStar ∈ Set.Ioo 0 1,
+                                      CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval
+                                            p A sStar =
+                                          1 →
+                                        sStar < sInf) ∧
+                                ∀ (ε : ℝ),
+                                  0 < ε →
+                                    ε < sInf →
+                                      ∃ A₀,
+                                        p + 1 ≤ A₀ ∧
+                                          ∀ (A : ℕ),
+                                            A₀ ≤ A →
+                                              ∀ sStar ∈ Set.Ioo 0 1,
+                                                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval
+                                                      p A sStar =
+                                                    1 →
+                                                  sInf - ε < sStar ∧ sStar < sInf) ∧
+                  ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.GeneralPrimeKakutaniCornerCore.general_prime_kakutani_corner_dichotomy_and_moment_phase_core : (∀
+    (p : ℕ),
+    Nat.Prime p →
+      p ≠ 2 →
+        ∀ (r : ℕ),
+          1 ≤ r →
+            CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeCornerFixedPoint p r ∈
+                CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses p r ∧
+              2 * ↑(CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeCornerFixedPoint p r) = 1) ∧
+  (∀ (p : ℕ),
+      Nat.Prime p →
+        p ≠ 2 →
+          0 < CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p ∧
+            (∀ (s : ℝ),
+                1 < CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeCornerFactor p s ↔
+                  CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p < s) ∧
+              CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeCornerFactor p
+                    (CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p) =
+                  1 ∧
+                ∀ (c : ℤ) (s : ℝ),
+                  CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p < s →
+                    c % ↑p ≠ 0 →
+                      ∀ (M : ℝ),
+                        ∃ r,
+                          1 ≤ r ∧
+                            ∃ y ∈ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses p r,
+                              M ≤ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffWeight p c s r y) ∧
+    (∀ (p : ℕ),
+        Nat.Prime p →
+          p ≠ 2 →
+            (∀ (A : ℕ),
+                1 ≤ A →
+                  A ≤ p →
+                    ∀ (c : ℤ) (s : ℝ),
+                      0 < s →
+                        c % ↑p ≠ 0 →
+                          1 < CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeTruncCornerFactor p A s ∧
+                            ∀ (M : ℝ),
+                              ∃ r,
+                                1 ≤ r ∧
+                                  ∃ y ∈ CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses p r,
+                                    M ≤
+                                      CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight
+                                        p c s A r y) ∧
+              (∀ (A : ℕ),
+                  p + 1 ≤ A →
+                    ∃! sSing,
+                      sSing ∈ Set.Ioo 0 (CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p) ∧
+                        CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeTruncCornerFactor p A sSing = 1 ∧
+                          (∀ (s : ℝ),
+                              0 < s →
+                                s < sSing →
+                                  CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeTruncCornerFactor p A s < 1) ∧
+                            ∀ (s : ℝ),
+                              sSing < s →
+                                1 < CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeTruncCornerFactor p A s ∧
+                                  ∀ (c : ℤ),
+                                    c % ↑p ≠ 0 →
+                                      ∀ (M : ℝ),
+                                        ∃ r,
+                                          1 ≤ r ∧
+                                            ∃
+                                              y ∈
+                                                CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeClasses p
+                                                  r,
+                                              M ≤
+                                                CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight
+                                                  p c s A r y) ∧
+                (∀ (ε : ℝ),
+                    0 < ε →
+                      ε < CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p →
+                        ∃ A₀,
+                          p + 1 ≤ A₀ ∧
+                            ∀ (A : ℕ),
+                              A₀ ≤ A →
+                                ∀ sSing ∈ Set.Ioo 0 (CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p),
+                                  CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeTruncCornerFactor p A sSing = 1 →
+                                    CollatzAnalytic.GeneralPrimeKakutaniCornerCore.sSingPrime p - ε < sSing) ∧
+                  ∀ (s : ℝ) (r : ℕ),
+                    0 < s →
+                      1 ≤ r →
+                        (↑p - 1) * ↑p ^ (r - 1) ≤
+                          CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffWeight p 1 s 1 r
+                            (CollatzAnalytic.GeneralPrimeKakutaniCornerBase.primeCornerFixedPoint p r)) ∧
+      ((∀ (p A : ℕ),
+            Nat.Prime p →
+              1 ≤ A →
+                ∀ (s q : ℝ),
+                  0 < s →
+                    0 < q →
+                      CollatzAnalytic.GeneralPrimeKakutaniCornerCore.primeTruncMomentFactor p A s q =
+                        CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A
+                            (s * q) /
+                          CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase.primeTruncKirchhoffEigenval p A s ^
+                            q) ∧
+          ∀ (p : ℕ),
+            5 ≤ p →
+              ∀ (s : ℝ), 1 < s → 1 < CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeKirchhoffEigenval p s) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.GeneralPrimeKakutaniCornerCore.general_prime_kakutani_corner_dichotomy_and_moment_phase_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

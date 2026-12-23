@@ -14,7 +14,7 @@ from fractions import Fraction
 from functools import reduce
 from itertools import chain
 import math
-from typing import Dict, List, Sequence, Tuple
+from typing import Callable, Dict, List, Sequence, Tuple
 
 from .models import ShortcutMap
 from .round_triage_common import mean_float
@@ -226,6 +226,81 @@ def exact_strict_surv_count(
     return sum(map(_surv, filter(lambda x: x not in poles, range(lo, 1 << bits_b, 2))))
 
 
+def bit_positions(mask: int) -> Tuple[int, ...]:
+    """Return ascending set bit indices of nonnegative integer `mask` (Python 3.9.6-safe)."""
+    if mask <= 0:
+        return ()
+    return tuple(filter(lambda i: (mask >> i) & 1, range(mask.bit_length())))
+
+
+def scatter_bits(idx: int, positions: Sequence[int]) -> int:
+    """Scatter bits of `idx` into the bit positions listed in `positions`."""
+    return reduce(lambda acc, ip: acc | (((idx >> ip[0]) & 1) << ip[1]), enumerate(positions), 0)
+
+
+def bisect_predicate(
+    lo: float,
+    hi: float,
+    pred: Callable[[float], bool],
+    iters: int = 80,
+) -> float:
+    """Functional bisection returning midpoint; keeps `(lo, mid)` when `pred(mid)` else `(mid, hi)`."""
+    def _step(bounds: Tuple[float, float], _i: int) -> Tuple[float, float]:
+        a_v, b_v = bounds
+        mid = 0.5 * (a_v + b_v)
+        return (a_v, mid) if pred(mid) else (mid, b_v)
+
+    final_lo, final_hi = reduce(_step, range(iters), (lo, hi))
+    return 0.5 * (final_lo + final_hi)
+
+
+def trace_shortcut_word(
+    x0: int,
+    horizon_l: int,
+    a_val: int = 3,
+    c_val: int = 1,
+) -> Tuple[int, ...]:
+    """Trace up to `horizon_l` parity bits of `ShortcutMap(a_val, c_val)` starting at positive `x0`."""
+    smap = ShortcutMap(a_val, c_val)
+
+    def _step(state: Tuple[int, Tuple[int, ...], bool], _i: int) -> Tuple[int, Tuple[int, ...], bool]:
+        x_cur, bits, alive = state
+        if not alive or x_cur <= 0:
+            return (x_cur, bits, False)
+        bit = x_cur & 1
+        x_nxt = smap.step(x_cur)
+        return (x_nxt, bits + (bit,), x_nxt > 0)
+
+    return reduce(_step, range(horizon_l), (int(x0), (), True))[1]
+
+
+def enum_strict_ballot_words_wc(
+    horizon_l: int,
+) -> Tuple[Tuple[Tuple[int, ...], int, int], ...]:
+    """Exact strict-ballot `C_L` enumeration returning `(bits, m_ones, word_c)` triples."""
+    def _expand_step(
+        cur: Tuple[Tuple[Tuple[int, ...], int, int], ...],
+        t_idx: int,
+    ) -> Tuple[Tuple[Tuple[int, ...], int, int], ...]:
+        p2_next = 1 << (t_idx + 1)
+        p2_step = 1 << t_idx
+
+        def _kids(item: Tuple[Tuple[int, ...], int, int]) -> Tuple[Tuple[Tuple[int, ...], int, int], ...]:
+            bs, m_v, wc = item
+            out0 = ((bs + (0,), m_v, wc),) if (3 ** m_v) > p2_next else ()
+            out1 = ((bs + (1,), m_v + 1, 3 * wc + p2_step),) if (3 ** (m_v + 1)) > p2_next else ()
+            return out0 + out1
+
+        return reduce(lambda acc, it: acc + _kids(it), cur, ())
+
+    return reduce(_expand_step, range(horizon_l), (((), 0, 0),))
+
+
+def z_addr_from_wc(word_c: int, m_cnt: int, c_val: int, mod2: int) -> int:
+    """Return `2`-adic endpoint address `(-c_val * word_c * 3^{-m_cnt}) mod mod2`."""
+    return (-c_val * word_c * pow(pow(3, m_cnt, mod2), -1, mod2)) % mod2
+
+
 __all__ = (
     "Clause",
     "FloatRow",
@@ -234,8 +309,11 @@ __all__ = (
     "IntIneq",
     "MAP_SPECS_9",
     "SparseIntRow",
+    "bisect_predicate",
+    "bit_positions",
     "bit_widths_schedule",
     "cap_foil_horizon",
+    "enum_strict_ballot_words_wc",
     "exact_strict_surv_count",
     "float_row_to_frac",
     "gcd_seq",
@@ -244,12 +322,15 @@ __all__ = (
     "pearson_corr",
     "pop2",
     "rows_to_csc",
+    "scatter_bits",
     "sign_int",
     "to_frac_exact",
+    "trace_shortcut_word",
     "v2_mod",
     "var_step_index",
     "vp_frac",
     "vp_int",
+    "z_addr_from_wc",
 )
 
-# APAF Bioinformatics | overnight_common.py | Approved | 2026-12-22
+# APAF Bioinformatics | overnight_common.py | Approved | 2026-12-23

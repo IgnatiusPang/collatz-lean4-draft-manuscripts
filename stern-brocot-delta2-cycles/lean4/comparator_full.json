@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollatzChallenge.christoffel_closed_form_monomial_mod_cycle_den",
+    "CollatzChallenge.nonperiodic_shortcut_orbit_nineteen_twentieths_summable",
+    "CollatzChallenge.adjacent_swap_christoffel_effective_finiteness",
+    "CollatzChallenge.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop",
+    "CollatzChallenge.tao_remark_1_16_unconditional_natural_density_one",
+    "CollatzChallenge.shortcut_cycle_kappa9_polynomial_min_bound",
+    "CollatzChallenge.shortcut_no_cycles_implies_textbook_collatz_no_nontrivial_cycles",
+    "CollatzChallenge.sharp_k00_phase_transition_subcritical_and_converse",
+    "CollatzChallenge.sharp_2d_k00_k000_phase_transition_and_clumped_wedge",
+    "CollatzChallenge.unconditional_zero_axiom_blockcount_wu_floor_exclusion",
+    "CollatzChallenge.parametric_three_adic_kirchhoff_nilpotency_and_kakutani_threshold",
+    "CollatzChallenge.general_prime_kirchhoff_nilpotency_dead_cosets_and_slope_dichotomy",
+    "CollatzChallenge.truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction",
+    "CollatzChallenge.general_prime_truncated_subshift_kirchhoff_dichotomy",
+    "CollatzChallenge.general_prime_kakutani_corner_dichotomy_and_moment_phase"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

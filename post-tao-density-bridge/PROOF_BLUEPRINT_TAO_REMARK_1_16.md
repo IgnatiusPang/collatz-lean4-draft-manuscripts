@@ -2,7 +2,7 @@
 
 **Status:** Self-contained, Mathlib-only (`v4.36.0`), zero `sorryAx`, zero `Lean.ofReduceBool`  
 **Standalone Companion Suite:** `tao2022-remark116-natural-density` (`75` `.lean` files, `24` audited milestone declarations in [lean4/MANIFEST.md](../../tao2022-remark116-natural-density/lean4/MANIFEST.md), Concept DOI in [`../references.md`](../references.md))  
-**Derivation & Dead-End Archive:** [`post-tao-density-bridge/`](README.md) (`101` `.lean` files, `55,427` lines, **`223`** audited declarations in [`lean4/MANIFEST.md`](lean4/MANIFEST.md), including Track 84A `#220`--`#223` unconditional harmonic convergence, and `7` falsified routes in [`DEAD_ENDS_TIER3B.md`](DEAD_ENDS_TIER3B.md))  
+**Derivation & Dead-End Archive:** [`post-tao-density-bridge/`](README.md) (`106` `.lean` files, `57,391` lines, **`230`** audited declarations in [`lean4/MANIFEST.md`](lean4/MANIFEST.md), including Track 84A `#220`--`#223` unconditional harmonic convergence and post-`#623` `S2`/`S3a`/`S3b` `#224`--`#230`, and `7` falsified routes in [`DEAD_ENDS_TIER3B.md`](DEAD_ENDS_TIER3B.md))  
 **Upstream Citation:** `tao2019` (Terence Tao, *Forum of Mathematics, Pi*, 2022, Remark 1.16) in [`../references.md`](../references.md)
 
 ---
@@ -100,4 +100,4 @@ For mathematicians and Lean/Mathlib contributors reviewing the standalone packag
 2. **Audit the Top-Level Spec (`5` mins):** Inspect `SyracuseCore.lean`, `DensityAndOrbitMin.lean`, `KernelVerification.lean` (`24` audited declarations), and `AXIOM_AUDIT_LOG.txt`.
 3. **Audit the Novel Twisted, Orlicz, & Critical-$L^p$ Bridge (`20` mins):** Inspect the core closure modules in `lean4/CollatzAnalytic/` and `lean4/CollatzSynthesis/`: `TwistedProposition117.lean`, `TwistedSection6StepDecay.lean`, `TwistedZModKLCore.lean`, `TwistedMultiscaleDFT.lean`, `ModularSliceOrliczBound.lean`, `PreExhaustionDriftWeight.lean`, `PreExhaustionOrliczBridge.lean`, `UnconditionalNaturalDensityOne.lean`, `SharpCriticalLpTransfer.lean`, and `CriticalL2SubpolyEndpoint.lean`.
 
-<!-- APAF Bioinformatics | PROOF_BLUEPRINT_TAO_REMARK_1_16.md | Approved | 2026-12-19 -->
+<!-- APAF Bioinformatics | PROOF_BLUEPRINT_TAO_REMARK_1_16.md | Approved | 2026-12-23 -->

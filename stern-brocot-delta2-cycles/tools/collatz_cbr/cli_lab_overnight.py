@@ -12,10 +12,14 @@ from .wall1_lab import (
     CHEVALLEY_MODE_CHOICES,
     COVERING_SYSTEM_MODE_CHOICES,
     KLOOSTERMAN_MODE_CHOICES,
+    K00K000PhaseFrontierAnalyzer,
+    K00K000PhaseFrontierConfig,
     ORIENTED_MATROID_MODE_CHOICES,
     TENSOR_BP_MODE_CHOICES,
     TERMINATION_THEORY_MODE_CHOICES,
     WITT_DWORK_FG_MODE_CHOICES,
+    UnconditionalBlockCount598Analyzer,
+    UnconditionalBlockCount598Config,
     AbstractInterpHybridAnalyzer,
     AbstractInterpHybridConfig,
     BruhatTitsIharaAnalyzer,
@@ -301,6 +305,64 @@ def _handle_abstract_interp_hybrid(args: argparse.Namespace) -> None:
     _EMITTER.emit(payload, bool(args.json), _print_abstract_interp_hybrid)
 
 
+def _print_k00_k000_phase_frontier(payload: Dict[str, object]) -> None:
+    metrics = payload["metrics"]
+    assert isinstance(metrics, dict)
+    corners = metrics.get("corners", {})
+    print(f"Overnight W06 2D (k_00, k_000) Frontier Verdict: {metrics['verdict']}")
+    rows = [
+        ("exact_viols", metrics["exact_viols"]),
+        ("sympy_viols", metrics["sympy_viols"]),
+        ("max_cov_err", metrics["max_cov_err"]),
+        ("max_critical_entropy_bits", corners.get("max_critical_entropy_bits") if isinstance(corners, dict) else None),
+        ("clumped_gain_over_620_pct", corners.get("clumped_gain_over_620_pct") if isinstance(corners, dict) else None),
+        ("collatz_conjecture_closed", metrics["collatz_conjecture_closed"]),
+    ]
+    print(_TABLE.format_table(("Metric", "Value"), rows))
+
+
+def _handle_k00_k000_phase_frontier(args: argparse.Namespace) -> None:
+    cfg = K00K000PhaseFrontierConfig(
+        max_l=int(args.max_l),
+        fourier_max_l=int(args.fourier_max_l),
+    )
+    payload: Dict[str, object] = {
+        "probe": "k00-k000-phase-frontier",
+        "metrics": K00K000PhaseFrontierAnalyzer(cfg).run_all(),
+    }
+    _EMITTER.emit(payload, bool(args.json), _print_k00_k000_phase_frontier)
+
+
+def _print_unconditional_blockcount_598(payload: Dict[str, object]) -> None:
+    metrics = payload["metrics"]
+    assert isinstance(metrics, dict)
+    sym = metrics.get("sympy_contraction", {})
+    orb = metrics.get("orbit_run_pair_audit", {})
+    print(f"Overnight W08 Unconditional Block-Count #598 Verdict: {metrics['verdict']}")
+    rows = [
+        ("exact_viols", metrics["exact_viols"]),
+        ("sympy_viols", metrics["sympy_viols"]),
+        ("lte_viols", metrics["lte_viols"]),
+        ("sandwich_viols", metrics["sandwich_viols"]),
+        ("two_over_log_gamma_bi", sym.get("two_over_log_gamma_bi") if isinstance(sym, dict) else None),
+        ("lte_viols_foil3", orb.get("lte_viols_foil3") if isinstance(orb, dict) else None),
+        ("collatz_conjecture_closed", metrics["collatz_conjecture_closed"]),
+    ]
+    print(_TABLE.format_table(("Metric", "Value"), rows))
+
+
+def _handle_unconditional_blockcount_598(args: argparse.Namespace) -> None:
+    cfg = UnconditionalBlockCount598Config(
+        max_l_tree=int(args.max_l_tree),
+        max_r_lte=int(args.max_r_lte),
+    )
+    payload: Dict[str, object] = {
+        "probe": "unconditional-blockcount-598",
+        "metrics": UnconditionalBlockCount598Analyzer(cfg).run_all(),
+    }
+    _EMITTER.emit(payload, bool(args.json), _print_unconditional_blockcount_598)
+
+
 _REGISTRY = CliCommandRegistry(
     specs=(
         SubcommandSpec(
@@ -422,6 +484,26 @@ _REGISTRY = CliCommandRegistry(
                 ArgSpec(("--json",), {"action": "store_true"}),
             ),
             handler=_handle_abstract_interp_hybrid,
+        ),
+        SubcommandSpec(
+            name="k00-k000-phase-frontier",
+            help_text="Run Overnight W06 exact 2D (k_00, k_000) phase-transition frontier audit past #620",
+            args=(
+                ArgSpec(("--max-l",), {"type": int, "default": 120}),
+                ArgSpec(("--fourier-max-l",), {"type": int, "default": 14}),
+                ArgSpec(("--json",), {"action": "store_true"}),
+            ),
+            handler=_handle_k00_k000_phase_frontier,
+        ),
+        SubcommandSpec(
+            name="unconditional-blockcount-598",
+            help_text="Run Overnight W08 unconditional 0-axiom block-count #598 upgrade audit (#622 spec)",
+            args=(
+                ArgSpec(("--max-l-tree",), {"type": int, "default": 16}),
+                ArgSpec(("--max-r-lte",), {"type": int, "default": 500}),
+                ArgSpec(("--json",), {"action": "store_true"}),
+            ),
+            handler=_handle_unconditional_blockcount_598,
         ),
     ),
     dest_attr="lab_command",

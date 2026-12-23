@@ -74,12 +74,16 @@ import PostTaoBridge.StrictValleyDriftBase
 import PostTaoBridge.StrictValleyPairwiseABCRepulsion
 import PostTaoBridge.KappaOnePlusEpsCycleCompression
 import PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore
+import CollatzAnalytic.TwoLogWuPadeKappa9
+import PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore
+import PostTaoBridge.OddCModularTwistedTransferCore
+import PostTaoBridge.OddCHalvingTupleTransferBase
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`post-tao-density-bridge/KernelVerification`)
 
-Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 219
-principal declarations across `PostTaoBridge` and its Padé `κ = 14` and `κ = 13`
+Explicitly resolves, type-checks, and prints the kernel axiom footprint of all 231
+principal declarations across `PostTaoBridge` and its Padé `κ = 14`, `κ = 13`, and `κ = 9`
 linear-form interfaces.
 -/
 
@@ -722,3 +726,25 @@ linear-form interfaces.
 #print axioms PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.unconditional_nonperiodic_syracuse_orbit_log_power_harmonic_convergence
 #check @PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.periodic_cycle_superpoly_shell_forced_into_ergodic_exceptional_set
 #print axioms PostTaoBridge.UnconditionalNonperiodicOrbitHarmonicConvergenceCore.periodic_cycle_superpoly_shell_forced_into_ergodic_exceptional_set
+
+-- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
+#check @CollatzAnalytic.TwoLogWuPadeKappa9.wu_transfinite_kernel_bound_and_arithmetic
+#print axioms CollatzAnalytic.TwoLogWuPadeKappa9.wu_transfinite_kernel_bound_and_arithmetic
+#check @CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+#print axioms CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+#check @PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa9_unification_and_cycle_compression_core
+#print axioms PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa9_unification_and_cycle_compression_core
+#check @PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.quantitative_dyadic_shell_to_finite_natDensity_bound
+#print axioms PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.quantitative_dyadic_shell_to_finite_natDensity_bound
+#check @PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.unconditional_ergodic_stopping_explicit_finite_N_natural_density_rates_core
+#print axioms PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.unconditional_ergodic_stopping_explicit_finite_N_natural_density_rates_core
+#check @PostTaoBridge.OddCModularTwistedTransferCore.odd_c_twisted_fourier_and_modular_slice_transfer_core
+#print axioms PostTaoBridge.OddCModularTwistedTransferCore.odd_c_twisted_fourier_and_modular_slice_transfer_core
+#check @PostTaoBridge.OddCModularTwistedTransferCore.odd_c_conditional_nat_density_one_closure_core
+#print axioms PostTaoBridge.OddCModularTwistedTransferCore.odd_c_conditional_nat_density_one_closure_core
+
+-- Odd-c Halving-Tuple, Chernoff Tail, & Pointwise L^∞ Fiber Transfer (#231)
+#check @PostTaoBridge.OddCHalvingTupleTransferBase.odd_c_halving_tuple_chernoff_and_pointwise_fiber_transfer_core
+#print axioms PostTaoBridge.OddCHalvingTupleTransferBase.odd_c_halving_tuple_chernoff_and_pointwise_fiber_transfer_core
+
+/- APAF Bioinformatics | KernelVerification.lean | Approved | 2026-12-24 -/

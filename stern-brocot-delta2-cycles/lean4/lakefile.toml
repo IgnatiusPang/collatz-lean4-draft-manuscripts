@@ -1,6 +1,6 @@
 name = "delta2_phase_transition"
 version = "0.1.0"
-defaultTargets = ["KernelVerification", "MainTheorem", "UnconditionalFlagships"]
+defaultTargets = ["KernelVerification", "MainTheorem", "UnconditionalFlagships", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -30,3 +30,11 @@ globs = ["MainTheorem"]
 [[lean_lib]]
 name = "UnconditionalFlagships"
 globs = ["UnconditionalFlagships"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]

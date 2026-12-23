@@ -4,9 +4,9 @@ description: Mandatory git-push to Zenodo automatic version-bump, committed-tree
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-07 -->
+<!-- last_verified_date: 2026-12-23 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: 1.1.0 -->
+<!-- apaf_version: 1.2.0 -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Mandatory Git-Push to Zenodo Sync (`collatz-lean4-draft-manuscripts`)
@@ -25,7 +25,7 @@ Whenever changes are pushed to GitHub (`git push`) in `collatz-lean4-draft-manus
 ## 2. Release Cadence & Scientific Title Standards
 
 1. **Cut Zenodo versions at meaningful campaign milestones rather than tiny tweaks:**
-   - Every Zenodo Version DOI is permanent. Do not run `git push` + `--sync-push` for minor formatting tweaks, typo fixes, or intermediate work-in-progress steps; batch small edits locally and release only at completed, fully kernel-audited campaign milestones so the permanent DOI version history stays clean and easy to follow.
+   - Every Zenodo Version DOI is permanent. Do not run `git push` + `--sync-push` for minor formatting tweaks, typo fixes, or intermediate work-in-progress steps; batch small edits locally and release only at completed, fully kernel-audited campaign milestones (including `python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier fast` for six-kernel `Challenge`/`Solution` confirmation) so the permanent DOI version history stays clean and easy to follow.
 2. **Lead with exact, sober theorem titles:**
    - Frame `.zenodo.json` titles/descriptions, `CITATION.cff` summaries, and GitHub/Zenodo release notes around the concrete unconditional results proved (for example, *closed-form Christoffel congruences and perturbed Sturmian `{2, 3}`-unit reductions*, `$p$-adic` two-logarithm prime growth, or *linear-stopping-time quasi-polylogarithmic natural density `1`*), never overclaiming toward unproved global conjectures. Leading with exact, sober theorem titles signals rigour immediately to both number theorists and the Lean Zulip community.
 
@@ -63,4 +63,4 @@ python3 scripts/zenodo_deposit.py --version vX.Y.Z --git-ref vX.Y.Z --new-versio
 
 If Zenodo rejects REST `actions/newversion` because a specific version is GitHub-release managed, create a GitHub Release on the already-pushed tag (`gh release create vX.Y.Z --generate-notes`) without creating a separate Concept DOI.
 
-<!-- APAF Bioinformatics | .agents/skills/zenodo-git-push-sync/SKILL.md | Approved | 2026-12-07 -->
+<!-- APAF Bioinformatics | .agents/skills/zenodo-git-push-sync/SKILL.md | Approved | 2026-12-23 -->

@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollatzChallenge.christoffel_closed_form_monomial_mod_cycle_den",
+    "CollatzChallenge.nonperiodic_shortcut_orbit_nineteen_twentieths_summable",
+    "CollatzChallenge.adjacent_swap_christoffel_effective_finiteness",
+    "CollatzChallenge.unconditional_gpf_two_pow_sub_three_pow_tendsto_atTop"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

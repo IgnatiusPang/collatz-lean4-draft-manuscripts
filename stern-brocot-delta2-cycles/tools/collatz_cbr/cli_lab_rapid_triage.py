@@ -72,6 +72,10 @@ from .wall1_lab.coding_delsarte_analysis import (
     CodingDelsarteAnalyzer,
     CodingDelsarteConfig,
 )
+from .wall1_lab.sliding_window_int_hull import (
+    SlidingWindowIntHullAnalyzer,
+    SlidingWindowIntHullConfig,
+)
 from .wall1_lab.unwrapped_poly_and_intgap import (
     MODE_CHOICES as UNWRAPPED_MODE_CHOICES,
     UnwrappedPolyAndIntGapAnalyzer,
@@ -493,8 +497,41 @@ def _handle_coding_delsarte(ns: argparse.Namespace) -> None:
     _EMITTER.emit(payload, bool(ns.json), _print_coding_delsarte)
 
 
+def _print_sliding_window_int_hull(payload: Dict[str, object]) -> None:
+    m: Dict[str, object] = payload["metrics"]  # type: ignore[assignment]
+    print(
+        f"=== Sliding-Window Integer Hull (verdict={m['verdict']}, max_b={m['max_b']}, "
+        f"finite_cliff={m['finite_cliff_3x1']}, false_refutes={m['false_refutes']}, "
+        f"sound_viols={m['sound_viols']}, closed={m['collatz_conjecture_closed']}) ==="
+    )
+    print(f"  3x+1 K_crit: {m['unsat_3x1_k_crit']}")
+
+
+def _handle_sliding_window_int_hull(ns: argparse.Namespace) -> None:
+    maps_raw = str(ns.maps).strip()
+    maps_t = tuple(filter(bool, map(str.strip, maps_raw.split(",")))) if maps_raw else ("3x+1", "3x-1_exc", "3x+5_exc", "5x+1")
+    cfg = SlidingWindowIntHullConfig(
+        max_b=int(ns.max_b),
+        time_limit=float(ns.time_limit),
+        maps=maps_t,
+    )
+    payload: Dict[str, object] = {"probe": "sliding-window-int-hull", "metrics": SlidingWindowIntHullAnalyzer(cfg).run_all()}
+    _EMITTER.emit(payload, bool(ns.json), _print_sliding_window_int_hull)
+
+
 _REGISTRY = CliCommandRegistry(
     specs=(
+        SubcommandSpec(
+            name="sliding-window-int-hull",
+            help_text="Run Overnight W02 critical sliding-window integer-hull horizon K >= B audit (B = 3..7)",
+            args=(
+                ArgSpec(("--max-b",), {"type": int, "default": 7}),
+                ArgSpec(("--time-limit",), {"type": float, "default": 8.0}),
+                ArgSpec(("--maps",), {"type": str, "default": ""}),
+                ArgSpec(("--json",), {"action": "store_true"}),
+            ),
+            handler=_handle_sliding_window_int_hull,
+        ),
         SubcommandSpec(
             name="coding-delsarte",
             help_text="Run 3-pillar Hamming/MacWilliams, exact Fraction Delsarte LP, and Reed-Muller RM(1)/RM(2) campaign",

@@ -123,7 +123,7 @@ private lemma cbl_etaRunBL_bound :
 
 /-! ## 2. Exact One-Step & Two-Step Run-Pair Altitude Contraction (`0` Axioms) -/
 
-private lemma one_step_altitude_bound {u₀ r₀ u₁ q₀ q₁ : ℕ}
+lemma one_step_altitude_bound {u₀ r₀ u₁ q₀ q₁ : ℕ}
     (hu₀ : 1 ≤ u₀) (hr₀ : 1 ≤ r₀) (hq₀ : Odd q₀) (hq₁ : Odd q₁)
     (hrec : 2 ^ (r₀ + u₁) * q₁ = 3 ^ u₀ * q₀ + (2 ^ r₀ - 1)) :
     let A₀ : ℝ := Real.log ((2 ^ u₀ * q₀ : ℕ) : ℝ) / Real.log 2

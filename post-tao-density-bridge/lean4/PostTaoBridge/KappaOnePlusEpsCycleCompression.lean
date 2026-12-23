@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import Mathlib.Tactic
 import CollatzAnalytic.TwoLogPadeBeukersSharp
+import CollatzAnalytic.TwoLogWuPadeKappa9
 
 /-!
 # Track A7 (Module 3, `#219`): Parametric `κ = 1 + ε` Cycle Compression & `O(P^2)` Zig-Zag Barrier
@@ -299,6 +300,54 @@ theorem kappa_one_plus_eps_cycle_compression_and_zigzag_barrier :
     unconditional_kappa13_valley_harmonic_xmin_cap,
     p2_zigzag_valley_harmonic_and_jump_feasibility.2⟩
 
+/-- **Unconditional `κ = 9` Valley-Harmonic Minimum Cap (`S3b`):**
+Upgrades `unconditional_kappa13_valley_harmonic_xmin_cap` from `κ = 13` to Wu's unconditional
+`κ = 9` measure (`CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional`). -/
+theorem unconditional_kappa9_valley_harmonic_xmin_cap :
+    ∃ C₉ : ℝ, 0 < C₉ ∧
+      ∀ P m V_cnt x_min : ℕ, 1 ≤ P → 1 ≤ x_min → m ≤ P → 3 ^ m < 2 ^ P →
+        (P : ℝ) * Real.log 2 - (m : ℝ) * Real.log 3 ≤ 2 * (V_cnt : ℝ) / (x_min : ℝ) →
+        (x_min : ℝ) ≤ 2 * C₉ * (V_cnt : ℝ) * (P : ℝ) ^ (9 : ℝ) := by
+  obtain ⟨C₉, hmeas9⟩ :=
+    CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+  refine ⟨C₉, hmeas9.2.1, fun P m V_cnt x_min hP hx hmP hpow hharm => ?_⟩
+  exact (valley_harmonic_parametric_xmin_cap 9 C₉ hmeas9 P m V_cnt x_min hP hx hmP hpow hharm).1
+
+/-- **Unconditional `κ = 9` Collatz Cycle Minimum Cap (`S3b`):**
+Upgrades `collatz_cycle_kappa13_and_parametric_min_cap` from `O(P^14)` to `O(P^10)` unconditionally
+inside `post-tao-density-bridge`. -/
+theorem unconditional_kappa9_cycle_min_cap :
+    ∃ C₉ : ℝ, 0 < C₉ ∧
+      ∀ n m P : ℕ, HasCollatzCycleWith n m P →
+        3 ^ m < 2 ^ P ∧ (n : ℝ) ≤ (C₉ / 3) * (P : ℝ) ^ (10 : ℝ) := by
+  obtain ⟨C₉, hmeas9⟩ :=
+    CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+  refine ⟨C₉, hmeas9.2.1, fun n m P hcyc => ?_⟩
+  have hres := collatz_cycle_kappa13_and_parametric_min_cap.1 9 C₉ hmeas9 n m P hcyc
+  refine ⟨hres.1, hres.2.trans_eq ?_⟩
+  norm_num
+
+/-- **Principal `S3b` Bundle (`kappa9_unification_and_cycle_compression_core`):**
+Unifies Wu's unconditional `κ = 9` measure into `post-tao-density-bridge` (`O(P^10)` cycle cap and
+`O(V_cnt * P^9)` valley-harmonic cap), with explicit `collatz_conjecture_closed = false`. -/
+theorem kappa9_unification_and_cycle_compression_core :
+    (∃ C₉ : ℝ, 0 < C₉ ∧
+      (∀ n m P : ℕ, HasCollatzCycleWith n m P →
+        3 ^ m < 2 ^ P ∧ (n : ℝ) ≤ (C₉ / 3) * (P : ℝ) ^ (10 : ℝ)) ∧
+      (∀ P m V_cnt x_min : ℕ, 1 ≤ P → 1 ≤ x_min → m ≤ P → 3 ^ m < 2 ^ P →
+        (P : ℝ) * Real.log 2 - (m : ℝ) * Real.log 3 ≤ 2 * (V_cnt : ℝ) / (x_min : ℝ) →
+        (x_min : ℝ) ≤ 2 * C₉ * (V_cnt : ℝ) * (P : ℝ) ^ (9 : ℝ))) ∧
+    (∃ collatz_conjecture_closed : Bool, collatz_conjecture_closed = false) := by
+  obtain ⟨C₉, hmeas9⟩ :=
+    CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+  refine ⟨⟨C₉, hmeas9.2.1, ?_, ?_⟩, ⟨false, rfl⟩⟩
+  · intro n m P hcyc
+    have hres := collatz_cycle_kappa13_and_parametric_min_cap.1 9 C₉ hmeas9 n m P hcyc
+    refine ⟨hres.1, hres.2.trans_eq ?_⟩
+    norm_num
+  · intro P m V_cnt x_min hP hx hmP hpow hharm
+    exact (valley_harmonic_parametric_xmin_cap 9 C₉ hmeas9 P m V_cnt x_min hP hx hmP hpow hharm).1
+
 end PostTaoBridge.KappaOnePlusEpsCycleCompression
 
--- APAF Bioinformatics | KappaOnePlusEpsCycleCompression.lean | Approved | 2026-12-13
+-- APAF Bioinformatics | KappaOnePlusEpsCycleCompression.lean | Approved | 2026-12-23

@@ -63,25 +63,25 @@ def k00BoundaryFinset (L K : ℕ) : Finset (Fin L → Bool) :=
   (k00BallotFinset L K).filter (fun w => finOnes L w = ballotMinM L)
 
 /-- Prefix of length `n` obtained by dropping the last bit. -/
-private def initWord {n : ℕ} (w : Fin (n + 1) → Bool) : Fin n → Bool :=
+def initWord {n : ℕ} (w : Fin (n + 1) → Bool) : Fin n → Bool :=
   fun i => w i.castSucc
 
 /-- Appending one bit at the right end of a length-`n` word. -/
-private def snocWord {n : ℕ} (u : Fin n → Bool) (b : Bool) : Fin (n + 1) → Bool :=
+def snocWord {n : ℕ} (u : Fin n → Bool) (b : Bool) : Fin (n + 1) → Bool :=
   Fin.snoc u b
 
 @[simp]
-private lemma initWord_snocWord {n : ℕ} (u : Fin n → Bool) (b : Bool) :
+lemma initWord_snocWord {n : ℕ} (u : Fin n → Bool) (b : Bool) :
     initWord (snocWord u b) = u := by
   funext i; simp [initWord, snocWord]
 
 @[simp]
-private lemma snocWord_last {n : ℕ} (u : Fin n → Bool) (b : Bool) :
+lemma snocWord_last {n : ℕ} (u : Fin n → Bool) (b : Bool) :
     snocWord u b ⟨n, by omega⟩ = b := by
   change Fin.snoc (α := fun _ => Bool) u b (Fin.last n) = b
   simp
 
-private lemma snocWord_initWord_last {n : ℕ} (w : Fin (n + 1) → Bool) :
+lemma snocWord_initWord_last {n : ℕ} (w : Fin (n + 1) → Bool) :
     snocWord (initWord w) (w ⟨n, by omega⟩) = w := by
   funext i
   refine Fin.lastCases ?_ ?_ i

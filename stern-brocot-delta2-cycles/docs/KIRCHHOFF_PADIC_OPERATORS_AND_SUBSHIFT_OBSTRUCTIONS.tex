@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=TealLink,citecolor=NavyBlue,bookmarksopen=true]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{12355B}
+\definecolor{TealLink}{HTML}{0E6E78}
+\definecolor{SoftIce}{HTML}{EEF5FA}
+\definecolor{SoftMint}{HTML}{EEF8F4}
+\definecolor{SoftRose}{HTML}{FDF2F2}
+\definecolor{BorderSlate}{HTML}{5C7388}
+\definecolor{BorderMint}{HTML}{2B7A5B}
+\definecolor{BorderRose}{HTML}{9E3A3A}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+
+\newcommand{\repoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/stern-brocot-delta2-cycles/lean4}
+\newcommand{\leanfile}[1]{\href{\repoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\leandeclline}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{BorderSlate}{$p$-Adic Collatz Kirchhoff Operators}}
+\rhead{\small\textcolor{BorderSlate}{Lean \texttt{v4.36.0} (\texttt{\#389, \#421, \#623--\#628})}}
+\cfoot{\small\thepage}
+
+\newtcolorbox{theorembox}[1][Unconditional Formalised Result]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\newtcolorbox{leanbox}[1][Lean 4 Formal Anchors]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries\small,title={#1},
+  fontupper=\footnotesize,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{barrierbox}[1][Scope of Obstruction]{
+  enhanced,breakable,
+  colback=SoftRose,colframe=BorderRose,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\newtcolorbox{scopebox}[1][Trust Boundary and Non-Claim]{
+  enhanced,breakable,
+  colback=SoftIce,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+
+\title{\vspace{-0.7cm}\textbf{\Large Exact Nilpotency, Martingale Orthogonality, Dead-Coset Dichotomies, and Truncated Subshift Obstructions for $p$-Adic Collatz Kirchhoff Operators in Lean 4}}
+\author{Ignatius Pang\\
+\small Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia\\
+\small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297}\\
+\small \textit{MSC 2020:} 11B83, 11S82, 47B38, 37B10, 68V20}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We present a unified, machine-checked theory of the backward $p$-adic Kirchhoff transfer operators associated with the generalised Syracuse maps $T_{p,c}(x) = (p x + c) / 2^{v_2(px + c)}$ on coprime residue classes $(\mathbb{Z} / p^r \mathbb{Z})^\times$, for every odd prime $p \ge 3$, precision level $r \ge 1$, real scaling exponent $s > 0$, coprime integer offset $c$ ($p \nmid c$), and optional step-valuation truncation cap $A \ge 1$ modelling $0^A$-free subshifts. All results are formalised unconditionally in Lean \texttt{v4.36.0} \cite{moura-ullrich2021} with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{maxHeartbeats} overrides, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} across milestones \texttt{\#389}, \texttt{\#421}, and \texttt{\#623}--\texttt{\#628}.
+
+Our main structural theorem establishes universal $r$-step rank-$1$ nilpotency: iterating the operator $K_{p,r}^{(c,A)}(s)$ exactly $r$ times collapses it onto a rank-$1$ projection spanned by its stationary weight vector $h_{p,r}^{(c,A,s)}$, so its entire finite-dimensional spectrum is $\{\lambda_p^{(A)}(s), 0, \dots, 0\}$ with exact eigenvalue $\lambda_p^{(A)}(s) = p^{s - 1}(1 - 2^{-sA})/(2^s - 1)$ (and $\lambda_p(s) = p^{s - 1}/(2^s - 1)$ in the untruncated limit $A \to \infty$). Exact multiplicative conjugacy equates all coprime offsets $c$ ($p \nmid c$), transferring the $3$-adic martingale $L^2$ orthogonality (\texttt{\#389}), exact equivalence to the forward Syracuse distribution, uniform $L^2$ polynomial growth $O((r+1)^5)$, uniform subcritical $L^p$ ($1 < p < 2$), and uniform Orlicz $L \log L$ bounds (\texttt{\#421}) verbatim to every $3x + c$ with $3 \nmid c$. Conversely, we prove four sharp structural results: (i) a Kakutani singularity corner threshold $s_{\mathrm{sing}} = \log_2(3/2)$ beyond which $\max_y h_r^{(c,s)}(y)$ grows exponentially (\texttt{DE-0136}, \texttt{DE-0337}); (ii) an exact dead-coset dichotomy controlled by the multiplicative order $\operatorname{ord}_p(2)$ (strict positivity on all coprime classes if and only if $\operatorname{ord}_p(2) = p - 1$ and $p - 1 \le A$, and exact stationary-weight fidelity to the untruncated operator if and only if $\operatorname{ord}_p(2) \mid A$); (iii) a universal critical-exponent dichotomy proving $\lambda_p^{(A)}(s) < 1$ on $(0, 1]$ whenever $1 \le A \le p$, while for $A \ge p + 1$ a unique subcritical root $s_*(p, A) \in (0, 1)$ emerges (specialising at $p = 3$ to close backward-volume attacks on \texttt{0}-free, \texttt{00}-free, and \texttt{000}-free subshifts); and (iv) the universal odd-prime Kakutani corner-factor dichotomy (\texttt{\#628}) at the fixed point $y_*(p, r) = -(p - 2)^{-1} \bmod p^r$ with untruncated threshold $s_{\mathrm{sing}}(p) = \log_2(p/(p-1))$, truncated $A \le p$ versus $A \ge p + 1$ dichotomy converging to $s_{\mathrm{sing}}(p)$, exact $A = 1$ Dirac concentration $(p - 1) p^{r - 1}$, and the moment-phase identity $\Phi_{p,A}(s, q) = \lambda_p^{(A)}(sq)/\lambda_p^{(A)}(s)^q$. \emph{This paper does not claim a proof of the full Collatz conjecture.}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction and Scope}
+
+Understanding backward preimage trees of the Collatz map $x \mapsto 3x + 1$ (and its odd-prime generalisations $x \mapsto px + c$) is a central theme in the study of stopping times, Krasikov--Lagarias density inequalities, and $p$-adic equidistribution \cite{lagarias1985,wirsching1998,tao2019,lagarias2010}. Under the accelerated Syracuse map $T_{p,c}(x) = (px + c) / 2^{v_2(px + c)}$ acting on positive integers coprime to $2p$, every node $y$ has backward children of the form
+\[
+  x_a = \frac{2^a y - c}{p} \qquad (a \ge 1,\quad 2^a y \equiv c \pmod{p}).
+\]
+Weighting each backward edge by $2^{-sa}$ for a real exponent $s > 0$ yields a finite-state linear operator $K_{p,r}^{(c)}(s)$ on the space of functions over $(\mathbb{Z} / p^r \mathbb{Z})^\times$, together with its truncated variant $K_{p,r}^{(c,A)}(s)$ obtained by restricting the step exponent to $1 \le a \le A$ (corresponding combinatorially to $0^A$-free parity subshifts).
+
+Historically, finite-level Krasikov-style linear programmes stall when the $p$-adic precision $p^r$ overtakes an Archimedean cutoff $X$ \cite{applegate-lagarias2003,lagarias1985}. At the exact critical scaling exponent $s = 1$, where the average branching factor of $3x + 1$ equals $1$, the operator $K_{3,r}^{(c)}(1)$ exhibits a remarkable algebraic degeneracy: despite having dimension $\varphi(3^r) = 2 \cdot 3^{r-1}$, its $r$th power collapses identically to a rank-$1$ matrix. This paper develops the complete, unified theory of these operators across all odd primes $p \ge 3$, exponents $s > 0$, coprime offsets $c$, and truncation caps $A \ge 1$, as machine-checked in Lean \texttt{v4.36.0} across milestones \texttt{\#389}, \texttt{\#421}, and \texttt{\#623}--\texttt{\#628}.
+
+\begin{scopebox}[Trust Boundary and Non-Claim]
+Every theorem stated as unconditional below is kernel-verified in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{maxHeartbeats} overrides, and exact axiom footprint \texttt{[propext, Classical.choice, Quot.sound]} (verified inside the \texttt{628/628} declaration audit of \texttt{stern-brocot-delta2-cycles/lean4/}). Notably, milestones \texttt{\#625}, \texttt{\#627}, and \texttt{\#628} live in standalone Mathlib-only dependency cones. We do \textbf{not} claim a proof of the full Collatz conjecture (\texttt{collatz\_conjecture\_closed = false}), nor do we claim a resolution of the open Stage~1 lower-density bound ($\beta = 1$) on finite-cutoff integer backward trees.
+\end{scopebox}
+
+\subsection{Organisation of the Paper}
+
+Section~\ref{sec:tower} reviews the $3$-adic martingale tower (\texttt{\#389}) and its exact equivalence to the forward Syracuse distribution together with uniform $L^2$, $L^p$, and Orlicz bounds (\texttt{\#421}). Section~\ref{sec:k623} formalises the universal $3$-adic Kirchhoff operator $K_r^{(c)}$ at $s = 1$ (\texttt{\#623}), establishing $r$-step rank-$1$ nilpotency and odd-$c$ conjugacy. Section~\ref{sec:k624} lifts the theory to arbitrary real exponents $s > 0$ (\texttt{\#624}), transferring \texttt{\#421}'s moment bounds to all $3 \nmid c$ and pinning down the Kakutani corner threshold $s_{\mathrm{sing}} = \log_2(3/2)$. Section~\ref{sec:k625} generalises to every odd prime $p \ge 3$ (\texttt{\#625}), uncovering the $\operatorname{ord}_p(2)$ dead-coset phenomenon and the critical-slope dichotomy between $p = 3$ and $p \ge 5$. Section~\ref{sec:k626} analyses the $3$-adic truncated $0^A$-free subshift operator (\texttt{\#626}), ruling out backward-volume closure on \texttt{0}-, \texttt{00}-, and \texttt{000}-free subshifts. Section~\ref{sec:k627} unifies \texttt{\#625} and \texttt{\#626} into the general-prime truncated operator $K_{p,r}^{(c,A)}(s)$ (\texttt{\#627}), proving exact double dead-coset and fidelity characterisations alongside the $A \le p$ versus $A \ge p + 1$ dichotomy. Section~\ref{sec:k628} completes the odd-prime corner and moment theory (\texttt{\#628}), establishing the universal fixed point $y_*(p, r) = -(p - 2)^{-1} \bmod p^r$, the truncated corner-factor dichotomy, exact $A = 1$ Dirac collapse, and the moment-phase identity. Section~\ref{sec:limits} records the exact computational checks and remaining open Stage~1 obstructions (\texttt{DE-0136}, \texttt{DE-0141}, \texttt{DE-0333}, \texttt{DE-0334}, \texttt{DE-0337}, \texttt{DE-0338}).
+
+\section{The \texorpdfstring{$3$}{3}-Adic Martingale Tower and Forward Syracuse Equivalence (\texorpdfstring{\texttt{\#389}, \texttt{\#421}}{\#389, \#421})}
+\label{sec:tower}
+
+Before introducing the full family of Kirchhoff operators, we recall the foundational $3$-adic martingale tower established in \texttt{\#389} and \texttt{\#421}. Let $\mathcal{U}_r = (\mathbb{Z} / 3^r \mathbb{Z})^\times$ denote the set of $2 \cdot 3^{r-1}$ residue classes modulo $3^r$ coprime to $3$. For a function $f : \mathbb{Z} / 3^r \mathbb{Z} \to \mathbb{R}$ and precision $r \ge 2$, the \emph{top-trit fibre average} operator $\mathcal{F}_r$ maps $f$ to a function on $\mathbb{Z} / 3^{r-1} \mathbb{Z}$ by averaging over the three lifts of each class modulo $3^{r-1}$:
+\[
+  (\mathcal{F}_r f)(y) = \frac{1}{3} \sum_{j = 0}^{2} f(y + j \cdot 3^{r-1}).
+\]
+At $r = 1$, $\mathcal{F}_1 f$ averages over the two coprime classes $\{1, 2\} \bmod 3$.
+
+In milestone \texttt{\#389}, the stationary eigenvector sequence $\tau_r$ (\nolinkurl{towerEigVec}) is constructed inductively via a $3$-adic resolvent tower and shown to satisfy exact martingale consistency across fibres, stationarity under the critical transfer matrix, Pythagoras $L^2$ orthogonality between precision levels, and exponential supremum growth driven by the corner residue class $3^r - 1$. In milestone \texttt{\#421}, $\tau_r$ is identified exactly (up to the global factor $7 \cdot 3^r$) with the forward Syracuse iteration distribution \nolinkurl{syracIterDist} used in Tao's $3$-adic analysis \cite{tao2019}.
+
+\begin{theorembox}[Theorem 2.1 (Martingale Tower and Syracuse Distribution Bridge, \texttt{\#389} and \texttt{\#421})]
+For every precision level $r \ge 1$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Martingale consistency and stationarity:} $\mathcal{F}_r \tau_r = \tau_{r-1}$ and $\tau_r$ is stationary under the critical $s = 1$ transfer operator.
+  \item \textbf{Exact $L^2$ Pythagoras orthogonality:} The increment energy across precision levels is strictly orthogonal, giving $\|\tau_r\|_{L^2}^2 = \|\tau_{r-1}\|_{L^2}^2 + \|\tau_r - \tau_{r-1} \circ \pi\|_{L^2}^2$.
+  \item \textbf{Forward Syracuse equivalence:} $\tau_r = 7 \cdot 3^r \, \mathrm{syracIterDist}_r$ identically on $\mathcal{U}_r$.
+  \item \textbf{Unconditional moment regularity:} $\tau_r$ obeys an unconditional polynomial $L^2$ upper bound $O((r + 1)^5)$, uniform subcritical $L^p$ bounds for every $1 < p < 2$, and a uniform $L \log L$ Orlicz bound independent of $r$.
+  \item \textbf{Exponential supremum lower bound (\texttt{DE-0136}):} Despite uniform subcritical $L^p$ integrability, the supremum norm grows at least geometrically at rate $(3/2)^r$ (\nolinkurl{towerSupMax_geom_lower}).
+\end{enumerate}
+\end{theorembox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#389} and \texttt{\#421}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/ModThreePowMartingaleTowerResolventBase.lean}: \leandeclline{CollatzAnalytic/ModThreePowMartingaleTowerResolventBase.lean}{48}{towerEigVec}, \leandeclline{CollatzAnalytic/ModThreePowMartingaleTowerResolventBase.lean}{529}{towerEigVec_martingale_fibre_avg}, \leandeclline{CollatzAnalytic/ModThreePowMartingaleTowerResolventBase.lean}{759}{critOneTransferMat_towerEigVec_stationary}.
+  \item \leanfile{CollatzAnalytic/ModThreePowMartingaleOrthogonalityAndSingularityCore.lean} (\texttt{\#389}): \leandeclline{CollatzAnalytic/ModThreePowMartingaleOrthogonalityAndSingularityCore.lean}{231}{towerSupMax_geom_lower}, \leandeclline{CollatzAnalytic/ModThreePowMartingaleOrthogonalityAndSingularityCore.lean}{356}{tower_martingale_l2_pythagoras}, \leandeclline{CollatzAnalytic/ModThreePowMartingaleOrthogonalityAndSingularityCore.lean}{405}{mod_three_pow_tower_martingale_resolvent_and_l2_orthogonality}.
+  \item \leanfile{CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean} (\texttt{\#421}): \leandeclline{CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean}{427}{towerEigVec_eq_seven_mul_three_pow_syracIterDist}, \leandeclline{CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean}{503}{unconditional_towerEigVec_l2_poly_bound}, \leandeclline{CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean}{527}{unconditional_towerEigVec_lp_uniform_bound}, \leandeclline{CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean}{553}{unconditional_towerEigVec_orlicz_llogl_uniform_bound}, \leandeclline{CollatzAnalytic/TowerSyracIterDistEquivalenceAndLpMomentCore.lean}{597}{tower_syracIterDist_exact_equivalence_and_unconditional_lp_orlicz_bounds}.
+\end{itemize}
+\end{leanbox}
+
+\section{The Universal \texorpdfstring{$3$}{3}-Adic Kirchhoff Operator at Criticality (\texorpdfstring{\texttt{\#623}}{\#623})}
+\label{sec:k623}
+
+For any integer offset $c$ with $3 \nmid c$, level $r \ge 1$, and function $f : \mathbb{Z} / 3^r \mathbb{Z} \to \mathbb{R}$, the backward $3$-adic Kirchhoff operator $K_r^{(c)}$ averages the geometric tail of all valid backward Syracuse predecessors modulo $3^r$ over the three lifts of $y$ modulo $3^{r+1}$. Since $2$ is a primitive root modulo $3^{r+1}$ with multiplicative order $\varphi(3^{r+1}) = 2 \cdot 3^r$ \cite{lagarias1985}, summing the infinite geometric series over $a \equiv a_0 \pmod{2 \cdot 3^r}$ yields exact rational weights:
+\[
+  \big(K_r^{(c)} f\big)(y) = \frac{1}{3} \sum_{j = 0}^{2} \sum_{\substack{1 \le a \le 2 \cdot 3^r \\ 3 \mid 2^a (y + j \cdot 3^r) - c}} \frac{3 \cdot 2^{2 \cdot 3^r - a}}{2^{2 \cdot 3^r} - 1} \, f\!\left(\frac{2^a (y + j \cdot 3^r) - c}{3} \bmod 3^r\right),
+\]
+restricted to coprime children (i.e.\ those with $3 \nmid x_a$, equivalently considering $f$ supported on $\mathcal{U}_r$). Note that the factor $3$ cancels the $1/3$ lift average, leaving strictly rational transition probabilities whose rows are non-negative and whose uniform average is preserved.
+
+\begin{remark}[Mechanism of $r$-Step Rank-$1$ Nilpotency]
+Why does a $2 \cdot 3^{r-1} \times 2 \cdot 3^{r-1}$ matrix become strictly rank-$1$ after exactly $r$ steps? The proof rests on a single \emph{top-trit fibre factorisation}: for every $r \ge 1$, the output $(K_r^{(c)} f)(y)$ depends on $f$ \emph{only} through its fibre average $\mathcal{F}_r f$ on $\mathbb{Z} / 3^{r-1} \mathbb{Z}$ (\nolinkurl{kirchhoffOp_eq_of_fibreAvg}), and $\mathcal{F}_r$ intertwines the tower identically:
+\[
+  \mathcal{F}_r \big(K_r^{(c)} f\big) = K_{r-1}^{(c)} (\mathcal{F}_r f).
+\]
+By induction on $r$, iterating $K_r^{(c)}$ a total of $r$ times strips away all $r$ base-$3$ digits of the argument, expressing $(K_r^{(c)})^r f$ purely as a scalar multiple of the constant coprime mean $\operatorname{coprimeMean}_r(f) = \frac{1}{2 \cdot 3^{r-1}} \sum_{u \in \mathcal{U}_r} f(u)$.
+\end{remark}
+
+\begin{theorembox}[Theorem 3.1 (Universal $3$-Adic Kirchhoff Theory, \texttt{\#623})]
+For every precision $r \ge 1$ and every integer $c$ with $3 \nmid c$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Top-trit commutation:} $K_r^{(c)} f$ factors through $\mathcal{F}_r f$ and satisfies $\mathcal{F}_r (K_r^{(c)} f) = K_{r-1}^{(c)} (\mathcal{F}_r f)$.
+  \item \textbf{Universal $r$-step rank-$1$ nilpotency:} $(K_r^{(c)})^r f (y) = h_r^{(c)}(y) \cdot \operatorname{coprimeMean}_r(f)$, where $h_r^{(c)} = (K_r^{(c)})^r \mathbf{1}$. In particular, $K_r^{(c)}$ is strictly idempotent after $r$ steps and its spectrum is $\{1, 0, \dots, 0\}$ (multiplicity $1$ at $\lambda = 1$, algebraic multiplicity $2 \cdot 3^{r-1} - 1$ at $\lambda = 0$).
+  \item \textbf{Exact odd-$c$ automorphism conjugacy:} $h_r^{(c)}(c y \bmod 3^r) = h_r^{(+1)}(y)$ identically for all $y \in \mathcal{U}_r$ and all $c$ with $3 \nmid c$. Thus the spectrum, norm profile, and corner singularities are invariant across $3x + 1$, $3x - 1$, $3x + 5$, $3x + 17$, and all coprime $3x + c$.
+  \item \textbf{Exact bridge to \texttt{\#389}:} $h_r^{(+1)}(y) = \frac{2}{21}\,\tau_r(y)$ identically for all $r \ge 1$ and $y \in \mathcal{U}_r$.
+  \item \textbf{Universal \texttt{DE-0136} exponential supremum lower bound:} For every $r \ge 2$ and every $3 \nmid c$,
+  \[
+    \max_{y \in \mathcal{U}_r} h_r^{(c)}(y) \ge \frac{44}{21} \left(\frac{3}{2}\right)^{r - 2}.
+  \]
+\end{enumerate}
+\end{theorembox}
+
+At $r = 1$ ($\mathcal{U}_1 = \{1, 2\}$), $h_1^{(+1)} = (2/3, 4/3)$. At $r = 2$ ($\mathcal{U}_2 = \{1, 2, 4, 5, 7, 8\}$), the exact rational weights are $(16/21, 32/21, 22/21, 8/21, 4/21, 44/21)$: the maximum $44/21 \approx 2.0952$ sits at $y = 8 \equiv -1 \pmod{9}$, while the minimum $4/21 \approx 0.1905$ sits at $y = 7 \bmod 9$. Their uniform mean is exactly $1$.
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#623}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/KirchhoffOperatorNilpotencyBase.lean} (\texttt{689} lines): \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyBase.lean}{44}{kirchhoffOp}, \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyBase.lean}{353}{kirchhoffOp_eq_of_fibreAvg}, \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyBase.lean}{528}{fibreAvg_kirchhoffOp_eq}, \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyBase.lean}{588}{kirchhoffOp_odd_c_conjugacy}.
+  \item \leanfile{CollatzAnalytic/KirchhoffOperatorNilpotencyCore.lean} (\texttt{712} lines): \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyCore.lean}{272}{kirchhoffOp_iterate_r_eq_rank_one}, \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyCore.lean}{377}{kirchhoffWeight_pos_one_eq_two_div_21_towerEigVec}, \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyCore.lean}{642}{kirchhoffWeight_geom_lower_all_c}, \leandeclline{CollatzAnalytic/KirchhoffOperatorNilpotencyCore.lean}{673}{kirchhoff_operator_universal_nilpotency_conjugacy_and_tower_bridge_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{Parametric All-\texorpdfstring{$s$}{s} Theory and the Kakutani Threshold (\texorpdfstring{\texttt{\#624}}{\#624})}
+\label{sec:k624}
+
+Replacing the edge weight $2^{-a}$ by $2^{-sa}$ for an arbitrary real exponent $s > 0$ defines the parametric $3$-adic Kirchhoff operator $K_r^{(c)}(s)$ (\nolinkurl{kirchhoffOpParam}) with scalar eigenvalue
+\[
+  \lambda_3(s) = \frac{3^{s - 1}}{2^s - 1}.
+\]
+Notice that $\lambda_3(1) = 1$, $\lambda_3(s) > 1$ for $0 < s < 1$, and $\lambda_3(s) < 1$ for $s > 1$. Because the top-trit fibre average depends only on congruence classes modulo $3^{r-1}$ and not on $s$, the exact same digit-stripping induction applies simultaneously for every $s > 0$.
+
+\begin{theorembox}[Theorem 4.1 (Parametric $3$-Adic Kirchhoff Operator and Kakutani Threshold, \texttt{\#624})]
+For every $r \ge 1$, every $s > 0$, and every $c \in \mathbb{Z}$ with $3 \nmid c$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Universal $r$-step rank-$1$ nilpotency:} $\big(K_r^{(c)}(s)\big)^r f(y) = h_r^{(c,s)}(y) \cdot \operatorname{coprimeMean}_r(f)$, with exact eigenvalue $\lambda_3(s) = 3^{s - 1}/(2^s - 1)$ (recovering \texttt{\#623} identically at $s = 1$).
+  \item \textbf{Odd-$c$ conjugacy and $L^2$ orthogonality:} $h_r^{(c,s)}(cy \bmod 3^r) = h_r^{(+1,s)}(y)$, and the normalised stationary weights satisfy martingale consistency and $L^2$ Pythagoras orthogonality across precision levels.
+  \item \textbf{Unconditional odd-$c$ transfer of \texttt{\#421}:} At $s = 1$, for \emph{every} $c \in \mathbb{Z}$ with $3 \nmid c$, the weights $h_r^{(c)}$ obey the uniform polynomial $L^2$ bound $O((r+1)^5)$, uniform subcritical $L^p$ bounds ($1 < p < 2$), and the uniform Orlicz $L \log L$ bound inherited from \texttt{\#421}.
+  \item \textbf{Sharp Kakutani singularity corner threshold:} At the corner class $y = c \cdot (3^r - 1) \bmod 3^r$, the stationary weight obeys the geometric lower bound
+  \[
+    h_r^{(c,s)}\!\big(c(3^r - 1) \bmod 3^r\big) \ge h_2^{(+1,s)}(8) \cdot \big(3(1 - 2^{-s})\big)^{r - 2}.
+  \]
+  The growth factor satisfies $3(1 - 2^{-s}) > 1$ if and only if $s > s_{\mathrm{sing}} := \log_2(3/2) \approx 0.58496$.
+\end{enumerate}
+\end{theorembox}
+
+The Kakutani threshold $s_{\mathrm{sing}} = \log_2(3/2)$ explains why Krasikov--Lagarias density exponents ($\alpha \approx 0.81$ to $0.84$) already live deep inside the corner-spike regime: $s = 0.84$ exceeds $\log_2(3/2)$ by more than $0.255$, so $3(1 - 2^{-0.84}) \approx 1.3245 > 1$, and at $s = 1$ the corner spike doubles by a factor of $3/2$ at every added trit (verified computationally in Section~\ref{sec:limits}).
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#624}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/ParametricKirchhoffOperatorBase.lean} (\texttt{660} lines): \leandeclline{CollatzAnalytic/ParametricKirchhoffOperatorBase.lean}{42}{kirchhoffOpParam}, \leandeclline{CollatzAnalytic/ParametricKirchhoffOperatorBase.lean}{54}{kirchhoffEigenval}, \leandeclline{CollatzAnalytic/ParametricKirchhoffOperatorBase.lean}{326}{kirchhoffOpParam_eq_of_fibreAvg}, \leandeclline{CollatzAnalytic/ParametricKirchhoffOperatorBase.lean}{503}{fibreAvg_kirchhoffOpParam_eq}, \leandeclline{CollatzAnalytic/ParametricKirchhoffOperatorBase.lean}{562}{kirchhoffOpParam_odd_c_conjugacy}.
+  \item \leanfile{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean} (\texttt{842} lines): \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{295}{kirchhoffOpParam_iterate_r_eq_rank_one}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{411}{kirchhoffWeightParam_l2_pythagoras}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{497}{kirchhoffWeight_all_c_l2_poly_bound}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{510}{kirchhoffWeight_all_c_lp_uniform_bound}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{527}{kirchhoffWeight_all_c_orlicz_llogl_uniform_bound}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{707}{kirchhoffWeightParam_corner_geom_lower_all_c}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{734}{corner_growth_factor_gt_one_iff}, \leandeclline{CollatzAnalytic/ParametricKirchhoffPhaseTransitionCore.lean}{793}{parametric_kirchhoff_nilpotency_lp_odd_c_transfer_and_kakutani_threshold_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{Generalisation to All Odd Primes \texorpdfstring{$p \ge 3$}{p >= 3} (\texorpdfstring{\texttt{\#625}}{\#625})}
+\label{sec:k625}
+
+It is natural to ask whether rank-$1$ nilpotency is a peculiarity of the primitive root $2$ modulo $3^r$ or holds universally for every odd prime $p \ge 3$ and generalised Syracuse map $T_{p,c}(x) = (px + c)/2^{v_2(px + c)}$ (including $5x + 1$, $7x + 1$, etc.). Milestone \texttt{\#625} builds a standalone Mathlib-only theory for $K_{p,r}^{(c)}(s)$ on $(\mathbb{Z} / p^r \mathbb{Z})^\times$ with eigenvalue
+\[
+  \lambda_p(s) = \frac{p^{s - 1}}{2^s - 1}.
+\]
+The top-digit fibre average $\mathcal{F}_{p,r}$ averages over the $p$ lifts $y + j p^{r-1}$ ($0 \le j < p$). Remarkably, $r$-step rank-$1$ nilpotency holds for \emph{every} odd prime $p \ge 3$ regardless of whether $2$ is a primitive root modulo $p$, but two genuinely new arithmetic phenomena appear at $p \ge 5$ and $p = 7$.
+
+\begin{theorembox}[Theorem 5.1 (All-Odd-Prime Kirchhoff Theory, Dead Cosets, and Slope Dichotomy, \texttt{\#625})]
+Let $p \ge 3$ be prime, $r \ge 1$, $s > 0$, and $c \in \mathbb{Z}$ with $p \nmid c$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Universal $r$-step rank-$1$ nilpotency and $p \nmid c$ conjugacy:} $K_{p,r}^{(c)}(s)$ commutes with $\mathcal{F}_{p,r}$, is conjugate across all $p \nmid c$, and satisfies $\big(K_{p,r}^{(c)}(s)\big)^r f(y) = h_{p,r}^{(c,s)}(y) \cdot \operatorname{coprimeMean}_{p,r}(f)$ with eigenvalue $\lambda_p(s) = p^{s - 1}/(2^s - 1)$.
+  \item \textbf{Exact $r = 1$ formula and dead-coset dichotomy:} At $r = 1$, $c = 1$, a class $y \in (\mathbb{Z} / p\mathbb{Z})^\times$ receives non-zero stationary weight if and only if $y$ lies in the cyclic subgroup $\langle 2 \rangle \le (\mathbb{Z} / p\mathbb{Z})^\times$ of order $d_p = \operatorname{ord}_p(2)$. Consequently, for $p = 3$ and $p = 5$ (where $d_p = p - 1$), $h_{p,1}^{(+1,s)}(y) > 0$ on all coprime classes; whereas for $p = 7$ (where $d_7 = 3 < 6$), the weight vanishes identically on the dead coset $\{3, 5, 6\} \bmod 7$ for every $s > 0$.
+  \item \textbf{Universal critical-slope dichotomy ($p = 3$ vs.\ $p \ge 5$):} Define $v_p(s) = \lambda_p(s)^{-1} - 1 = (2^s - 1) p^{1-s} - 1$, whose unique stationary point is $s_{\mathrm{peak}}(p)$. For $p = 3$, $\lambda_3(s) = 1$ has the unique positive root $s = 1$ (since $\lambda_3'(1) < 0$ and $\lambda_3(s) > 1$ for all $s \in (0, 1)$). For \emph{every} prime $p \ge 5$, $\lambda_p(1) = p^{0}/1 = 1$ has positive slope ($\lambda_p'(1) > 0$), creating a unique second subcritical root $s_*(p) \in (0, 1)$ with $\lambda_p(s) < 1$ on $(s_*(p), 1)$ and $\lambda_p(s) > 1$ on $(0, s_*(p))$. In particular, $s_*(5) \in (1/2, 2/3)$ (numerically $s_*(5) \approx 0.650919$).
+\end{enumerate}
+\end{theorembox}
+
+The dead-coset phenomenon has a direct dynamical interpretation: for $7x + 1$, the residue classes $\{3, 5, 6\} \bmod 7$ can never be reached as $2^a y \equiv 1 \pmod 7$, creating permanent $7$-adic blind spots in the backward tree that vanish completely for $3x + 1$ and $5x + 1$.
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#625} (Standalone Mathlib-Only Cone)]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/GeneralPrimeKirchhoffOperatorBase.lean} (\texttt{899} lines): \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorBase.lean}{57}{primeKirchhoffOp}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorBase.lean}{69}{primeKirchhoffEigenval}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorBase.lean}{585}{primeKirchhoffOp_eq_of_primeFibreAvg}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorBase.lean}{642}{primeFibreAvg_primeKirchhoffOp_eq}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorBase.lean}{782}{primeKirchhoffOp_odd_c_conjugacy}.
+  \item \leanfile{CollatzAnalytic/GeneralPrimeKirchhoffSlopeDichotomyBase.lean} (\texttt{299} lines): \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffSlopeDichotomyBase.lean}{31}{vSlope}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffSlopeDichotomyBase.lean}{35}{sPeak}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffSlopeDichotomyBase.lean}{123}{prime_critical_slope_dichotomy}.
+  \item \leanfile{CollatzAnalytic/GeneralPrimeKirchhoffOperatorCore.lean} (\texttt{757} lines): \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorCore.lean}{117}{primeKirchhoffOp_one_pos_one_formula}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorCore.lean}{515}{primeKirchhoffOp_iterate_r_eq_rank_one}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorCore.lean}{629}{primeKirchhoffWeight_positivity_vs_dead_cosets}, \leandeclline{CollatzAnalytic/GeneralPrimeKirchhoffOperatorCore.lean}{720}{general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{Truncated \texorpdfstring{$0^A$}{0\^A}-Free Subshift Kirchhoff Operators (\texorpdfstring{\texttt{\#626}}{\#626})}
+\label{sec:k626}
+
+To analyse the $0^A$-free parity subshifts that naturally isolate the Regime-B short-run barrier (where every odd step satisfies $v_2(3x + c) \le A$, so the backward step exponent is truncated to $1 \le a \le A$), milestone \texttt{\#626} introduces the truncated $3$-adic Kirchhoff operator $K_r^{(c,A)}(s)$ (\nolinkurl{truncKirchhoffOp}). Rather than summing the infinite geometric tail over $a \ge 1$, the operator sums strictly over $1 \le a \le A$:
+\[
+  \big(K_r^{(c,A)}(s) f\big)(y) = \frac{1}{3} \sum_{j = 0}^{2} \sum_{\substack{1 \le a \le A \\ 3 \mid 2^a (y + j \cdot 3^r) - c}} 2^{-sa} \, f\!\left(\frac{2^a (y + j \cdot 3^r) - c}{3} \bmod 3^r\right).
+\]
+This directly models the backward-volume scaling of \texttt{0}-free ($A = 1$), \texttt{00}-free ($A = 2$), and \texttt{000}-free ($A = 3$) subshifts. Crucially, truncation preserves exact top-trit fibre factorisation and $r$-step rank-$1$ nilpotency, replacing $\lambda_3(s)$ by the exact finite-sum eigenvalue
+\[
+  \lambda_3^{(A)}(s) = \frac{3^{s - 1}(1 - 2^{-sA})}{2^s - 1},
+\]
+which satisfies $\lambda_3^{(A)}(1) = 1 - 2^{-A} < 1$ for every finite $A \ge 1$.
+
+\begin{theorembox}[Theorem 6.1 ($3$-Adic Truncated Subshift Nilpotency and Volume Obstruction, \texttt{\#626})]
+For every $A \ge 1$, $r \ge 1$, $s > 0$, and $c \in \mathbb{Z}$ with $3 \nmid c$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Universal $r$-step rank-$1$ nilpotency and dominance:} $K_r^{(c,A)}(s)$ commutes with $\mathcal{F}_r$, satisfies $p \nmid c$ conjugacy, obeys pointwise dominance $K_r^{(c,A)}(s) \le K_r^{(c)}(s)$ for non-negative inputs, converges to $K_r^{(c)}(s)$ as $A \to \infty$, and satisfies $\big(K_r^{(c,A)}(s)\big)^r f(y) = h_r^{(c,A,s)}(y) \cdot \operatorname{coprimeMean}_r(f)$ with eigenvalue $\lambda_3^{(A)}(s)$.
+  \item \textbf{Sharp backward-volume obstruction dichotomy ($A \le 3$ vs.\ $A \ge 4$):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item For $A \in \{1, 2, 3\}$ (\texttt{0}-free, \texttt{00}-free, and \texttt{000}-free subshifts), $\lambda_3^{(A)}(s) < 1$ strictly on all of $(0, 1]$ (in fact, $\sup_{s > 0} \lambda_3^{(3)}(s) \approx 0.999425 < 1$). Consequently, backward-volume arguments based on $K_r^{(c,A)}(s)$ cannot achieve a critical exponent $s \ge 0$ on these subshifts.
+    \item For every $A \ge 4$, $\lambda_3^{(A)}(s) = 1$ admits a unique subcritical root $s_*(A) \in (0, 1)$ (with $\lambda_3^{(A)}(s) > 1$ on $(0, s_*(A))$ and $< 1$ on $(s_*(A), 1]$). Explicitly, $3/5 < s_*(4) < 2/3$ (numerically $s_*(4) \approx 0.645543$), and $s_*(A) \to 1$ as $A \to \infty$.
+  \end{itemize}
+\end{enumerate}
+\end{theorembox}
+
+\begin{barrierbox}[What \texttt{\#626} Rules Out on \texttt{00}-Free and \texttt{000}-Free Subshifts]
+Even though the \texttt{00}-free subshift ($A = 2$) eliminates boundary spikes with exponential decay (\texttt{\#615}, \texttt{\#620}) and offers $6\times$ more entropy slack than full $\mathcal{C}_L$, its truncated backward-volume eigenvalue never reaches $1$ for any $s > 0$: at $A = 2$, $\lambda_3^{(2)}(1) = 3/4$, and even at $A = 3$ (\texttt{000}-free), $\lambda_3^{(3)}(s) \le 0.999426 < 1$ globally. This proves that closing the Stage~1 backward-density problem ($\beta = 1$) inside \texttt{00}-free or \texttt{000}-free cannot succeed by naive $K_r^{(c,A)}$ volume counting.
+\end{barrierbox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#626}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean} (\texttt{549} lines): \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean}{39}{truncKirchhoffOp}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean}{50}{truncKirchhoffEigenval}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean}{142}{tendsto_truncKirchhoffEigenval}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean}{273}{truncKirchhoffOp_eq_of_fibreAvg}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean}{355}{fibreAvg_truncKirchhoffOp_eq}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffBase.lean}{458}{truncKirchhoffOp_odd_c_conjugacy}.
+  \item \leanfile{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean} (\texttt{775} lines): \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{169}{truncKirchhoffOp_iterate_r_eq_rank_one}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{355}{truncKirchhoffOp_le_full}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{566}{truncKirchhoffEigenval_subcritical_le_three}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{589}{truncKirchhoffEigenval_unique_root_ge_four}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{632}{truncKirchhoffEigenval_four_bracket}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{700}{truncKirchhoffEigenval_root_tendsto_one}, \leandeclline{CollatzAnalytic/TruncatedSubshiftKirchhoffCore.lean}{731}{truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{General-Prime Truncated Subshift Unification (\texorpdfstring{\texttt{\#627}}{\#627})}
+\label{sec:k627}
+
+Milestone \texttt{\#627} unifies \texttt{\#625} and \texttt{\#626} in a standalone Mathlib-only four-file Lean 4 cone covering \emph{every} odd prime $p \ge 3$, step cap $A \ge 1$, precision $r \ge 1$, exponent $s > 0$, and offset $c \in \mathbb{Z}$ with $p \nmid c$. The operator $K_{p,r}^{(c,A)}(s)$ (\nolinkurl{primeTruncKirchhoffOp}) restricts the prime-$p$ backward sum to $1 \le a \le A$ and has exact eigenvalue
+\[
+  \lambda_p^{(A)}(s) = \frac{p^{s - 1}(1 - 2^{-sA})}{2^s - 1}.
+\]
+Surprisingly, $r$-step rank-$1$ nilpotency requires \emph{no} divisibility condition between $\operatorname{ord}_p(2)$ and $A$: because the top-digit shift $j \mapsto j \cdot 2^a \bmod p$ is a bijection on $\mathbb{Z}/p\mathbb{Z}$ for every single $a \ge 1$ independently, the fibre-commutation proof goes through without any remainder term! Instead, $\operatorname{ord}_p(2)$ governs two exact structural characterisations of the stationary weight vector at $r = 1$.
+
+\begin{theorembox}[Theorem 7.1 (Unified General-Prime Truncated Kirchhoff Theory, \texttt{\#627})]
+Let $p \ge 3$ be prime, $d_p = \operatorname{ord}_p(2)$, $A \ge 1$, $r \ge 1$, $s > 0$, and $c \in \mathbb{Z}$ with $p \nmid c$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Unconditional $r$-step rank-$1$ nilpotency and $L^2$ orthogonality:} Without any divisibility assumption on $d_p$ and $A$, $K_{p,r}^{(c,A)}(s)$ commutes with $\mathcal{F}_{p,r}$, obeys $p \nmid c$ conjugacy, is pointwise dominated by and converges to $K_{p,r}^{(c)}(s)$ as $A \to \infty$, satisfies $L^2$ Pythagoras orthogonality, and collapses in $r$ steps to rank $1$ with eigenvalue $\lambda_p^{(A)}(s)$.
+  \item \textbf{Exact $r = 1$ live support cardinality:} At $r = 1, c = 1$, the number of residue classes $y \in (\mathbb{Z}/p\mathbb{Z})^\times$ with $h_{p,1}^{(+1,A,s)}(y) > 0$ is exactly $\min(A, d_p)$.
+  \item \textbf{Double dead-coset strict-positivity criterion:} Every coprime class modulo $p$ carries strictly positive weight at $r = 1$ if and only if
+  \[
+    d_p = p - 1 \quad \text{and} \quad p - 1 \le A.
+  \]
+  \item \textbf{Exact stationary-weight fidelity criterion:} Normalised to the same total mass, the truncated $r = 1$ weight vector $h_{p,1}^{(+1,A,s)}$ equals the untruncated weight vector $h_{p,1}^{(+1,s)}$ identically on $(\mathbb{Z}/p\mathbb{Z})^\times$ if and only if
+  \[
+    d_p \mid A.
+  \]
+  (Concrete witnesses certified in Lean: $(p = 3, A = 1)$, $(p = 5, A = 2)$, and $(p = 7, \forall A \ge 1)$.)
+  \item \textbf{Universal prime-subshift critical-exponent dichotomy ($A \le p$ vs.\ $A \ge p + 1$):}
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item Whenever $1 \le A \le p$, $\lambda_p^{(A)}(s) < 1$ strictly for every $s \in (0, 1]$ (in fact, even at the boundary $A = p$, the maximum over $s > 0$ stays strictly below $1$!).
+    \item Whenever $A \ge p + 1$, the equation $\lambda_p^{(A)}(s) = 1$ admits a unique root $s_*(p, A) \in (0, 1)$, satisfying $s_*(3, A) \to 1$ as $A \to \infty$ and, for every prime $p \ge 5$, $s_*(p, A) < s_*(p) < 1$ with $s_*(p, A) \uparrow s_*(p)$ as $A \to \infty$. Explicitly, $1/4 < s_*(5, 6) < 1/3$ (numerically $s_*(5, 6) \approx 0.298988$).
+  \end{itemize}
+\end{enumerate}
+\end{theorembox}
+
+The critical-threshold law $A_{\mathrm{crit}}(p) = p + 1$ is remarkably clean: for every odd prime $p$, the backward-volume eigenvalue crosses $1$ on $(0, 1]$ at precisely $A = p + 1$ ($A = 4$ for $p = 3$, $A = 6$ for $p = 5$, $A = 8$ for $p = 7$, $A = 12$ for $p = 11$).
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#627} (Standalone Mathlib-Only Cone)]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean} (\texttt{586} lines): \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{39}{primeTruncKirchhoffOp}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{50}{primeTruncKirchhoffEigenval}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{151}{tendsto_primeTruncKirchhoffEigenval}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{281}{primeTruncKirchhoffOp_eq_of_primeFibreAvg}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{291}{primeFibreAvg_primeTruncKirchhoffOp_eq}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{330}{primeTruncKirchhoffOp_odd_c_conjugacy}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffBase.lean}{447}{primeTruncKirchhoffOp_le_full}.
+  \item \leanfile{CollatzAnalytic/GeneralPrimeTruncatedNilpotencyBase.lean} (\texttt{498} lines): \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedNilpotencyBase.lean}{24}{primeTruncKirchhoffOp_one_pos_one_formula}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedNilpotencyBase.lean}{255}{primeTruncKirchhoffOp_iterate_r_eq_rank_one}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedNilpotencyBase.lean}{429}{primeTruncKirchhoffWeight_l2_pythagoras}.
+  \item \leanfile{CollatzAnalytic/GeneralPrimeTruncatedSlopeDichotomyBase.lean} (\texttt{292} lines): \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSlopeDichotomyBase.lean}{101}{primeTruncKirchhoffEigenval_subcritical_le_prime}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSlopeDichotomyBase.lean}{114}{primeTruncKirchhoffEigenval_unique_root_gt_prime}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSlopeDichotomyBase.lean}{161}{primeTruncKirchhoffEigenval_asymptotic_limit_dichotomy}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSlopeDichotomyBase.lean}{231}{primeTruncKirchhoffEigenval_five_six_bracket}.
+  \item \leanfile{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean} (\texttt{545} lines): \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean}{85}{primeTruncLiveSupport}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean}{91}{primeTruncKirchhoffWeight_one_support_card}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean}{169}{primeTruncKirchhoffWeight_one_all_pos_iff}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean}{313}{primeTruncKirchhoffWeight_one_eq_full_iff}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean}{409}{primeTruncKirchhoffWeight_concrete_dead_cosets}, \leandeclline{CollatzAnalytic/GeneralPrimeTruncatedSubshiftKirchhoffCore.lean}{466}{general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{Universal Odd-Prime Kakutani Corner Dichotomy and Moment Phase (\texorpdfstring{\texttt{\#628}}{\#628})}
+\label{sec:k628}
+
+Milestone \texttt{\#628} completes the standalone odd-prime Kirchhoff theory by lifting the Kakutani corner singularity analysis of \texttt{\#624} to every odd prime $p \ge 3$, truncation cap $A \ge 1$, level $r \ge 1$, exponent $s > 0$, and coprime offset $c$ ($p \nmid c$). Because $\gcd(p - 2, p) = 1$ for every odd prime $p$, the congruence $(p - 2) y \equiv -1 \pmod{p^r}$ defines a unique canonical residue class
+\[
+  y_*(p, r) = -(p - 2)^{-1} \bmod p^r \in (\mathbb{Z}/p^r\mathbb{Z})^\times.
+\]
+Modulo $p$, this reduces to $2 y_*(p, r) \equiv 1 \pmod{p}$, placing $y_*(p, r)$ inside the live cyclic subgroup $\langle 2 \rangle$ for every odd prime (including $p = 7$, where $y_*(7, 1) = 4 \in \{1, 2, 4\}$). Moreover, for every lift $0 \le j < p$, the $a = 1$ backward transition sends $y_*(p, r) + j p^r$ back to $y_*(p, r - 1) \bmod p^{r - 1}$, generating an exact geometric lower bound governed by the untruncated and truncated corner step factors
+\[
+  \alpha_p(s) = p\big(1 - 2^{-s}\big),
+  \qquad
+  \alpha_{p,A}(s) = \frac{p\big(1 - 2^{-s}\big)}{1 - 2^{-sA}} = \frac{p}{\sum_{k=0}^{A-1} 2^{-sk}}.
+\]
+
+\begin{theorembox}[Theorem 8.1 (General-Prime Kakutani Corner Dichotomy and Moment Phase, \texttt{\#628})]
+Let $p \ge 3$ be prime, $A \ge 1$, $r \ge 1$, $s > 0$, $q > 0$, and $c \in \mathbb{Z}$ with $p \nmid c$. Define $s_{\mathrm{sing}}(p) := \log_2(p / (p - 1)) > 0$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Untruncated corner threshold (sufficient divergence):} We have $\alpha_p(s) > 1$ if and only if $s > s_{\mathrm{sing}}(p)$, with $\alpha_p(s_{\mathrm{sing}}(p)) = 1$. Whenever $s > s_{\mathrm{sing}}(p)$, the stationary weight $h_{p,r}^{(c,s)}$ is unbounded above in $r$ (specifically along $c \cdot y_*(p, r) \bmod p^r$). This condition is sufficient for $L^\infty$ divergence; it does not assert boundedness for $s \le s_{\mathrm{sing}}(p)$.
+  \item \textbf{Truncated corner-factor dichotomy ($A \le p$ vs.\ $A \ge p + 1$):} Since $\alpha_{p,A}(s)$ increases strictly from $p/A$ to $p$ on $(0, \infty)$,
+  \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+    \item for $1 \le A \le p$, $\alpha_{p,A}(s) > 1$ and $h_{p,r}^{(c,A,s)}$ is unbounded in $r$ for \emph{every} $s > 0$;
+    \item for $A \ge p + 1$, there is a unique threshold $s_{\mathrm{sing}}(p, A) \in (0, s_{\mathrm{sing}}(p))$ solving $\alpha_{p,A}(s_{\mathrm{sing}}(p, A)) = 1$, with $h_{p,r}^{(c,A,s)}$ unbounded for every $s > s_{\mathrm{sing}}(p, A)$ and $s_{\mathrm{sing}}(p, A) \uparrow s_{\mathrm{sing}}(p)$ as $A \to \infty$.
+  \end{itemize}
+  \item \textbf{Exact $A = 1$ Dirac concentration:} At $A = 1$ and $c = 1$, $h_{p,r}^{(+1,1,s)}(y_*(p, r)) \ge (p - 1) p^{r - 1}$ for every $s > 0$ and $r \ge 1$.
+  \item \textbf{Exact moment-phase identity and $(1, \infty)$ extension:} For the normalised truncated branch weights $w_a(s) = 2^{-sa}/Z$ ($Z = (1 - 2^{-sA})/(2^s - 1)$), the moment factor $\Phi_{p,A}(s, q) := p^{q - 1} \sum_{a = 1}^{A} w_a(s)^q$ satisfies
+  \[
+    \Phi_{p,A}(s, q) = \frac{\lambda_p^{(A)}(sq)}{\lambda_p^{(A)}(s)^q}.
+  \]
+  Furthermore, for every $p \ge 5$ and every $s > 1$, $\lambda_p(s) > 1$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: \texttt{\#628} (Standalone Mathlib-Only Cone)]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/GeneralPrimeKakutaniCornerBase.lean} (\texttt{648} lines): \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerBase.lean}{35}{primeCornerFixedPoint}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerBase.lean}{39}{primeCornerFactor}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerBase.lean}{43}{primeTruncCornerFactor}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerBase.lean}{610}{primeTruncKirchhoffWeight_one_cap_dirac_lower}.
+  \item \leanfile{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean} (\texttt{490} lines): \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{43}{sSingPrime}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{47}{primeTruncMomentFactor}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{72}{primeCornerFactor_gt_one_iff}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{182}{primeTruncCornerFactor_subcritical_gt_one}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{194}{primeTruncCornerFactor_unique_root_gt_prime}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{238}{primeTruncCornerThreshold_tendsto_sSingPrime}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{323}{primeTruncMomentFactor_eq_eigenval_ratio}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{373}{primeKirchhoffEigenval_gt_one_of_gt_one}, \leandeclline{CollatzAnalytic/GeneralPrimeKakutaniCornerCore.lean}{427}{general_prime_kakutani_corner_dichotomy_and_moment_phase_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{Exact Numerical Tables, Verification, and Open Obstructions}
+\label{sec:limits}
+
+All theorems above are cross-checked against exact rational Python oracles (\nolinkurl{wall1_lab/disjoint_truncation_subshift_ops.py} and \nolinkurl{wall1_lab/disjoint_kakutani_corner_ops.py}, zero imperative loops, Python \texttt{3.9.6}-safe) with machine-precision parity across dual interpreters. Tables~\ref{tab:overview}--\ref{tab:corner628} summarise the Lean 4 cone sizes, exact $r = 2$ dead-coset support statistics, critical-exponent roots $s_*(p, A)$, and general-prime Kakutani corner thresholds.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the formalised $p$-adic Kirchhoff operator hierarchy in \texttt{stern-brocot-delta2-cycles/lean4/}.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllccc@{}}
+\toprule
+\# & Primary Core Module & Scope $(p, r, s, c, A)$ & Files & Lines & Standalone \\
+\midrule
+\texttt{\#389} & \nolinkurl{ModThreePow...Core.lean} & $(3, r \ge 1, s = 1, c = 1, \infty)$ & 2 & 1{,}210 & No \\
+\texttt{\#421} & \nolinkurl{TowerSyrac...Core.lean} & $(3, r \ge 1, s = 1, c = 1, \infty)$ & 3 & 1{,}823 & No \\
+\texttt{\#623} & \nolinkurl{KirchhoffOp...Core.lean} & $(3, r \ge 1, s = 1, 3 \nmid c, \infty)$ & 2 & 1{,}401 & No \\
+\texttt{\#624} & \nolinkurl{ParametricK...Core.lean} & $(3, r \ge 1, s > 0, 3 \nmid c, \infty)$ & 2 & 1{,}502 & No \\
+\texttt{\#625} & \nolinkurl{GeneralPrimeK...Core.lean} & $(p \ge 3, r \ge 1, s > 0, p \nmid c, \infty)$ & 3 & 1{,}955 & Yes \\
+\texttt{\#626} & \nolinkurl{TruncatedSub...Core.lean} & $(3, r \ge 1, s > 0, 3 \nmid c, A \ge 1)$ & 2 & 1{,}324 & No \\
+\texttt{\#627} & \nolinkurl{GeneralPrimeTr...Core.lean} & $(p \ge 3, r \ge 1, s > 0, p \nmid c, A \ge 1)$ & 7 & 3{,}876 & Yes \\
+\texttt{\#628} & \nolinkurl{GeneralPrimeKa...Core.lean} & $(p \ge 3, r \ge 1, s > 0, p \nmid c, A \ge 1)$ & 2 & 1{,}138 & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational $r = 2$ ($s = 1, c = 1$) live-support fractions and extremal normalised weights for $K_{p,2}^{(+1,A)}(1)$.}
+\label{tab:r2}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Prime $p$ & $(\operatorname{ord}_p(2), \operatorname{ord}_{p^2}(2), \varphi(p^2))$ & Cap $A$ & Live / $\varphi(p^2)$ & $\min_y h$ & $\max_y h$ \\
+\midrule
+3 & $(2, 6, 6)$ & 1 & $1/6$ & 0.0000 & 6.0000 \\
+3 & $(2, 6, 6)$ & 2 & $4/6$ & 0.0000 & 2.6667 \\
+3 & $(2, 6, 6)$ & 3 & $5/6$ & 0.0000 & 2.4490 \\
+3 & $(2, 6, 6)$ & 4 & $6/6$ & 0.1333 & 2.1333 \\
+3 & $(2, 6, 6)$ & 6 & $6/6$ & 0.1905 & 2.0952 \\
+\midrule
+5 & $(4, 20, 20)$ & 4 & $16/20$ & 0.0000 & 5.6889 \\
+5 & $(4, 20, 20)$ & 5 & $17/20$ & 0.0000 & 5.7024 \\
+5 & $(4, 20, 20)$ & 20 & $20/20$ & 0.0421 & 5.3857 \\
+\midrule
+7 & $(3, 21, 42)$ & 3 & $9/42$ & 0.0000 & 13.7143 \\
+7 & $(3, 21, 42)$ & 7 & $16/42$ & 0.0000 & 12.1659 \\
+7 & $(3, 21, 42)$ & 21 & $21/42$ & 0.0000 & 12.0009 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Critical-exponent dichotomy across odd primes $p \in \{3, 5, 7, 11\}$: subcritical ceiling at $A = p$, unique roots $s_*(p, A) \in (0, 1)$ for $A \ge p + 1$, and upper root $s^*(p, p + 1) > 1$.}
+\label{tab:roots}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Prime $p$ & $s_*(\infty)$ & $\max_{s > 0} \lambda_p^{(p)}(s)$ & $s_*(p, p + 1)$ & $s_*(p, 30)$ & $s^*(p, p + 1)$ \\
+\midrule
+3 & 1.00000000 & 0.99942544 & 0.64554318 & 1.00000000 & 2.02090835 \\
+5 & 0.65091864 & 0.99906235 & 0.29898762 & 0.65091422 & 1.05140827 \\
+7 & 0.37350103 & 0.99835185 & 0.13263889 & 0.37311073 & 1.00669999 \\
+11 & 0.19585244 & 0.99951172 & 0.04390016 & 0.18962820 & 1.00024086 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Kakutani corner weight $h_r^{(+1,s)}(3^r - 1)$ across truncation depths $r \in \{2, 4, 6, 8, 10\}$ (\texttt{DE-0337}), illustrating the phase transition at $s_{\mathrm{sing}} = \log_2(3/2) \approx 0.58496$.}
+\label{tab:kakutani}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Exponent $s$ & $r = 2$ & $r = 4$ & $r = 6$ & $r = 8$ & $r = 10$ \\
+\midrule
+$s = 0.50$ & 1.3845 & \textit{n.r.} & \textit{n.r.} & \textit{n.r.} & 2.0870 \\
+$s = \log_2(3/2)$ & 1.4887 & \textit{n.r.} & \textit{n.r.} & \textit{n.r.} & 3.3126 \\
+$s = 0.84$ & 1.8476 & \textit{n.r.} & \textit{n.r.} & \textit{n.r.} & 19.8446 \\
+$s = 1.00$ & 2.0952 & 4.8457 & 11.0180 & 24.8899 & 56.1180 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{General-prime Kakutani corner thresholds $s_{\mathrm{sing}}(p) = \log_2(p/(p-1))$, truncated thresholds $s_{\mathrm{sing}}(p, A)$, and observed $s = 1$ second-moment growth ratios $\mathbb{E}[h_{p,r}^2]/\mathbb{E}[h_{p,r-1}^2]$ approaching $\lambda_p(2) = p/3$ (\texttt{\#628}).}
+\label{tab:corner628}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Prime $p$ & $s_{\mathrm{sing}}(p)$ & $s_{\mathrm{sing}}(p, p+1)$ & $s_{\mathrm{sing}}(p, 2p)$ & $s_{\mathrm{sing}}(p, 30)$ & Last $L^2$ ratio & $\lambda_p(2) = p/3$ \\
+\midrule
+3 & 0.584963 & 0.303052 & 0.496120 & 0.584959 & 1.1517 ($r=5$) & 1.000000 \\
+5 & 0.321928 & 0.110107 & 0.265939 & 0.321477 & 1.6962 ($r=3$) & 1.666667 \\
+7 & 0.222392 & 0.056712 & 0.181759 & 0.219911 & 2.4187 ($r=2$) & 2.333333 \\
+11 & 0.137504 & 0.023229 & 0.111323 & 0.127322 & \textit{n.r.} & 3.666667 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why Exact Kirchhoff Theory Alone Does Not Close Stage~1]
+Four audited dead-end results recorded in the companion Barrier Atlas (\nolinkurl{WALL1_WALL3_BARRIER_ATLAS_DE0319_DE0337.md}) explain precisely where linear Kirchhoff transfer meets the finite-cutoff Archimedean boundary $3^r > 2^B$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Kakutani spike explosion (\texttt{DE-0136}, \texttt{DE-0337}):} At $s = 1$, $h_r(3^r - 1)$ climbs from $2.0952$ ($r = 2$) to $56.1180$ ($r = 10$), which is $38.03\times$ above the maximum observed top-shell mean ($1.4755$) across $B \in [10, 18]$.
+  \item \textbf{Doob $L^{3/2}$ H\"older loss (\texttt{DE-0141}, \texttt{DE-0337}):} Balancing $\delta T + M_{3/2} T^{-1/2}$ yields $13.9248\,\delta^{1/3}$, which loses to $\delta^{1/2}$ as $\delta \to 0$.
+  \item \textbf{Negative-moment Jensen \& Wiener $L^1$ blow-up (\texttt{DE-0333}):} Conditional negative moments are strictly submartingale for every $p > 0$, while the mod-$3^k$ Wiener $L^1$ norm grows $\approx 1.68\times$ per level ($23.722$ at $k = 2$ to $185.383$ at $k = 6$).
+  \item \textbf{Nonlinear min-envelope ceiling (\texttt{DE-0334}, \texttt{DE-0338}):} Finite-$m$ Perron rates of $T_{\min}^{(m)}$ stay strictly below $1$ ($0.5759$ at $m = 2$ to $0.8872$ at $m = 9$) with $m(1 - \rho_{\min})$ rising past $1.017$ ($m = 6$), eigenvector condition ratio $v_{\min}/v_{\max}$ collapsing from $0.1250$ to $0.0100$, and simple power/floored test vectors ($h_m^\theta$, $\max(h_m, \varepsilon)$) failing to approach $1$ (\texttt{DE-0338}).
+\end{enumerate}
+\end{remark}
+
+\section{Conclusion and Verification}
+
+The eight machine-checked milestones \texttt{\#389}, \texttt{\#421}, and \texttt{\#623}--\texttt{\#628} provide a complete, exact algebraic and spectral classification of the backward $p$-adic Kirchhoff operators for every odd prime $p \ge 3$, precision $r \ge 1$, exponent $s > 0$, coprime offset $c$, and truncation cap $A \ge 1$. Universal $r$-step rank-$1$ nilpotency, $p \nmid c$ conjugacy, the $\operatorname{ord}_p(2)$ dead-coset and fidelity criteria, the $A \le p$ versus $A \ge p + 1$ critical-exponent dichotomy, the universal Kakutani corner-factor dichotomy converging to $s_{\mathrm{sing}}(p) = \log_2(p/(p-1))$, and the exact moment-phase identity are all formalised with zero \texttt{sorryAx} and zero \texttt{native\_decide}. All six principal theorems \texttt{\#623}--\texttt{\#628} are independently audited in the $15$-theorem multi-kernel \texttt{lake comparator} contract (\texttt{COMPARATOR\_AUDIT\_LOG.json}: $5/5$ local kernels accepted, \texttt{con-ron} retained in CI), and the full suite passes incremental kernel verification (\texttt{628/628} pass).
+
+\textbf{Independent Verification Commands.} From the repository root:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{628/628} pass).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier both --five-kernel --badge-md} (\texttt{15}-theorem comparator, \texttt{\#623}--\texttt{\#628} included).
+  \item \nolinkurl{python3 -m unittest stern-brocot-delta2-cycles/tools/tests/test_lean627_general_prime_truncated_kirchhoff_oracle.py stern-brocot-delta2-cycles/tools/tests/test_lean628_general_prime_kakutani_oracle.py} (\texttt{6/6} exact oracle checks).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_manuscript_claims.py} (audits all Lean line anchors, \texttt{DE}/\texttt{AF} IDs, spelling, and em dashes).
+\end{itemize}
+
+\paragraph{AI-Assistance Disclosure.} This formalisation and manuscript were developed with AI assistance and machine-checked end-to-end by the Lean \texttt{v4.36.0} kernel with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}.
+
+\bibliographystyle{plain}
+\bibliography{wall1_unconditional_references}
+
+\end{document}
