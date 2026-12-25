@@ -26,8 +26,16 @@ import math
 from typing import Dict, List, Sequence, Tuple
 
 from .disjoint_branch_sampler_ops import DisjointBranchSetSampler
+from .disjoint_q1_primitives import q1_fwd_step_np, q1_trans_step_np
 from .domain_base import BaseDomainAnalyzer
 from .symbolic import HAS_SYMPY
+
+try:
+    import numpy as np
+
+    HAS_NUMPY = True
+except ImportError:  # pragma: no cover - pure stdlib fallback
+    HAS_NUMPY = False
 
 if HAS_SYMPY:  # pragma: no cover - optional algebraic guard
     from sympy import Rational as _SympyRational
@@ -540,6 +548,48 @@ class Stage1VbarProbeEngine(BaseDomainAnalyzer):
             "b3_starvation_self_correction": b3,
             "collatz_conjecture_closed": False,
         }
+
+    def run_pushforward_kernel_mixing_q1_audit(
+        self,
+        specs: Sequence[Tuple[str, int, float, Tuple[Tuple[int, int], ...]]] = (
+            ("p3_a1", 3, 1.0, ((4, 1), (4, 2), (6, 2), (8, 2), (6, 3), (8, 3))),
+            ("p3_a2", 3, 2.0, ((4, 1), (4, 2), (6, 2), (8, 2), (6, 3), (8, 3))),
+            ("p5_twin", 5, 0.65091864, ((3, 1), (4, 1), (5, 1), (4, 2), (5, 2))),
+            ("p5_a1", 5, 1.0, ((3, 1), (4, 1), (5, 1), (4, 2), (5, 2))),
+        ),
+    ) -> Dict[str, object]:
+        """Run Track M2 pushforward kernel TV-mixing, atom-share, and tau-split audit."""
+        if not HAS_NUMPY:
+            return {"numpy_available": False, "regimes": list(map(lambda sp: {"regime": sp[0], "p": sp[1], "alpha": sp[2], "rows": []}, specs)), "collatz_conjecture_closed": False}
+        return {"numpy_available": True, "regimes": list(map(lambda sp: _run_m2_regime_np(*sp), specs)), "collatz_conjecture_closed": False}
+
+
+def _run_m2_regime_np(name: str, p: int, alpha: float, pairs: Sequence[Tuple[int, int]]) -> Dict[str, object]:
+    lam = (float(p) ** (alpha - 1.0)) / (2.0 ** alpha - 1.0)
+    max_tot = max(map(lambda ab: ab[0] + ab[1], pairs))
+    h0 = np.zeros(p, dtype=np.float64); h0[1:] = 1.0
+    hs = reduce(lambda acc, m: acc + (q1_fwd_step_np(p, m + 1, acc[-1], alpha, lam),), range(1, max_tot + 1), (h0,))
+    def _eval_pair(ab: Tuple[int, int]) -> Dict[str, object]:
+        a_s, b_s = ab
+        tot_m, pb, pm = a_s + b_s, p ** (b_s + 1), p ** (a_s + b_s + 1)
+        pa = p ** (a_s + 1)
+        live_b = np.arange(pb, dtype=np.int64); live_b = live_b[(live_b % p) != 0]
+        live_t = np.arange(pm, dtype=np.int64); live_t = live_t[(live_t % p) != 0]
+        hb_v, ht_v, ha_at_t = hs[b_s][live_b], hs[tot_m][live_t], hs[a_s][live_t % pa]
+        min_a, haar_good = float(hs[a_s][(np.arange(pa) % p) != 0].min()), float(np.mean(hb_v >= 0.5))
+        low_mk = ha_at_t <= 2.0 * min_a
+        low_idx = np.where(low_mk)[0]
+        targs = (("r_star", int(live_t[int(np.argmin(ht_v))])), ("r_max", int(live_t[int(np.argmax(ht_v))])), ("r_low_med", int(live_t[int(low_idx[len(low_idx) // 2])])))
+        def _eval_t(lbl_r: Tuple[str, int]) -> Dict[str, object]:
+            d_init = np.zeros(pm, dtype=np.float64); d_init[lbl_r[1]] = 1.0
+            d_end, m_end = reduce(lambda st, lvl: q1_trans_step_np(p, lvl, st[0], st[1], alpha, lam), range(tot_m + 1, b_s + 1, -1), (d_init, d_init.copy()))
+            d_v, m_v = d_end[live_b], m_end[live_b]
+            mass = float(d_v.sum()); nu = d_v / max(mass, 1e-300); n_b = len(live_b)
+            ha_r = float(hs[a_s][lbl_r[1] % pa])
+            return {"kind": lbl_r[0], "r": lbl_r[1], "h_A": round(ha_r, 6), "h_AB": round(float(hs[tot_m][lbl_r[1]]), 6), "mass_err": abs(mass - ha_r), "dot_err": abs(float(np.dot(d_v, hb_v)) - float(hs[tot_m][lbl_r[1]])), "tv_haar": round(0.5 * float(np.abs(nu - 1.0 / n_b).sum()), 6), "nu_good_mass": round(float(nu[hb_v >= 0.5].sum()), 6), "haar_good_mass": round(haar_good, 6), "l2_collision": round(float((nu * nu).sum() * n_b), 4), "max_path_share": round(float(m_v.max()) / max(ha_r, 1e-300), 6)}
+        t_rows = list(map(_eval_t, targs))
+        return {"A": a_s, "B": b_s, "theta": round(float(a_s) / float(tot_m), 4), "haar_good_mass": round(haar_good, 6), "low_ratio": round(float(np.min(ht_v[low_mk] / ha_at_t[low_mk])), 6), "high_ratio_vs_min": (round(float(np.min(ht_v[~low_mk])) / min_a, 6) if bool(np.any(~low_mk)) else None), "global_min_ratio": round(float(ht_v.min()) / min_a, 6), "max_mass_err": max(map(lambda r: float(r["mass_err"]), t_rows)), "max_dot_err": max(map(lambda r: float(r["dot_err"]), t_rows)), "targets": t_rows}
+    return {"regime": name, "p": p, "alpha": alpha, "rows": list(map(_eval_pair, pairs))}
 
 
 __all__ = ["Stage1VbarProbeEngine"]

@@ -79,8 +79,28 @@ class TestLean632PillaiSuperBlockOracle(unittest.TestCase):
         self.assertTrue(payload["all_ok"])
         self.assertFalse(payload["collatz_conjecture_closed"])
 
+    def test_multiplicity_exclusion_and_l2_diagonal_q1_audit(self) -> None:
+        res = PillaiFinitenessAndSuperBlockEngine().run_multiplicity_exclusion_and_l2_diagonal_q1_audit(
+            fast_mode=True
+        )
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        alg = res["algebraic_autocorr_and_lte"]
+        self.assertTrue(bool(alg["autocorr_exact_ok"]))
+        self.assertTrue(bool(alg["chi_p_exact_int_ok"]))
+        self.assertTrue(bool(alg["lte_shift_val_ok"]))
+        self.assertLess(float(alg["max_autocorr_err"]), 1e-10)
+        if bool(res["numpy_available"]):
+            self.assertGreaterEqual(len(res["regimes"]), 2)
+            self.assertGreaterEqual(len(res["u_witnesses"]), 1)
+            p3_a6 = res["regimes"][0]["rows"][1]["by_eta"][0]
+            self.assertLess(float(p3_a6["ratio_blk"]), 1.0)
+            self.assertGreater(float(p3_a6["ratio_blk"]), 0.5)
+            p5_a3 = res["regimes"][1]["rows"][0]["by_eta"][0]
+            self.assertLess(float(p5_a3["ratio_blk"]), 1.2)
+            self.assertGreater(float(p5_a3["ratio_blk"]), 0.5)
+
 
 if __name__ == "__main__":
     unittest.main()
 
-# APAF Bioinformatics | test_lean632_pillai_superblock_oracle.py | Approved | 2026-12-24
+# APAF Bioinformatics | test_lean632_pillai_superblock_oracle.py | Approved | 2026-12-25

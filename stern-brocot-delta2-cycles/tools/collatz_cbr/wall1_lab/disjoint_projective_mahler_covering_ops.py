@@ -23,8 +23,18 @@ from __future__ import annotations
 from fractions import Fraction
 from functools import reduce
 import math
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
+from .disjoint_q1_primitives import (
+    cramer_kakutani_profile,
+    dirichlet_char_table_np,
+    enum_kesten_paths,
+    eval_swap_graph_shell_np,
+    kirchhoff_lam,
+    pow2_cycle_np,
+    syracuse_rs_dp_np,
+)
+from .disjoint_telescoping_min_h_ops import build_syracuse_h_tower_np
 from .disjoint_step_algebra_ops import (
     is_const_rows,
     mat_add_frac,
@@ -35,6 +45,13 @@ from .disjoint_step_algebra_ops import (
     mat_vec_frac,
 )
 from .domain_base import BaseDomainAnalyzer
+
+try:
+    import numpy as np
+
+    HAS_NUMPY = True
+except ImportError:  # pragma: no cover - pure stdlib fallback
+    HAS_NUMPY = False
 
 FracMat = Tuple[Tuple[Fraction, ...], ...]
 FracVec = Tuple[Fraction, ...]
@@ -491,7 +508,138 @@ class ProjectiveDigitErasureAndCoveringEngine(BaseDomainAnalyzer):
             "collatz_conjecture_closed": False,
         }
 
+    def run_bulk_truncated_spectral_and_swap_graph_q1_audit(self, fast_mode: bool = False) -> Dict[str, object]:
+        """Audit Track B1 (Cramer-Kakutani & chi_p-cancelled h_A^(eta)) and B2 (M2-A3 swap graph)."""
+        ck = {"p3_a1": cramer_kakutani_profile(3, 1.0, (0.0, 0.20, 0.40, 0.415, 0.48, 0.55, 0.665, 0.915)), "p5_twin": cramer_kakutani_profile(5, 0.65091864, (0.0, 0.20, 0.40, 0.432, 0.50, 0.682, 0.932))}
+        if not HAS_NUMPY:
+            return {"numpy_available": False, "cramer_kakutani": ck, "collatz_conjecture_closed": False}
+        if fast_mode:
+            return {"numpy_available": True, "fast_mode": True, "cramer_kakutani": ck, "b1_spectral": [_bk_b1_np("p3_a1", 3, 1.0, 1, (4, 5), (0.40, 0.48), 3.0, 14), _bk_b1_np("p5_twin", 5, 0.65091864, 1, (3,), (0.40, 0.432), 7.0, 20)], "b2a_shells": [_bk_b2a_np("p3_a1", 3, 1.0, 1, (5,), 3.0, 14)], "b2b_swap_graph": [_bk_b2b_np("p3_a1", 3, 1.0, 5, 1, (16, 20), (1, 2, 3))], "collatz_conjecture_closed": False}
+        e3, e5 = (0.40, 0.415, 0.48, 0.55), (0.40, 0.432, 0.50)
+        b1_specs = (("p3_a1", 3, 1.0, 0, (4, 5, 6, 7, 8, 9, 10), e3, 3.0, 14), ("p3_a2", 3, 2.0, 0, (4, 5, 6, 7, 8, 9, 10), e3, 3.0, 14), ("p3_a1", 3, 1.0, 1, (4, 5, 6, 7, 8), e3, 3.0, 14), ("p3_a2", 3, 2.0, 1, (4, 5, 6, 7, 8), e3, 3.0, 14), ("p3_a1", 3, 1.0, 2, (4, 5, 6, 7), e3, 3.0, 14), ("p3_a2", 3, 2.0, 2, (4, 5, 6, 7), e3, 3.0, 14), ("p5_twin", 5, 0.65091864, 1, (3, 4, 5), e5, 7.0, 20), ("p5_a1", 5, 1.0, 1, (3, 4, 5), e5, 5.0, 16))
+        b2a_specs = (("p3_a1", 3, 1.0, 1, (5, 6, 7, 8), 3.0, 14), ("p3_a1", 3, 1.0, 2, (5, 6, 7, 8), 3.0, 14), ("p3_a2", 3, 2.0, 1, (5, 6, 7), 3.0, 14), ("p3_a2", 3, 2.0, 2, (5, 6, 7), 3.0, 14), ("p5_twin", 5, 0.65091864, 1, (3, 4, 5), 7.0, 20), ("p5_a1", 5, 1.0, 1, (3, 4, 5), 5.0, 16))
+        b2b_specs = (("p3_a1", 3, 1.0, 5, 1, (16, 20, 23, 24, 25, 26), (1, 2, 3)), ("p3_a1", 3, 1.0, 5, 2, (16, 20, 23, 24, 25, 26), (1, 2, 3)), ("p3_a1", 3, 1.0, 6, 1, (20, 24, 25, 26, 27, 28), (1, 2, 3)), ("p3_a1", 3, 1.0, 6, 2, (20, 24, 25, 26, 27, 28), (1, 2, 3)), ("p5_twin", 5, 0.65091864, 4, 1, (28, 30, 32, 34, 36), (1, 2, 3)))
+        return {"numpy_available": True, "fast_mode": False, "cramer_kakutani": ck, "b1_spectral": list(map(lambda sp: _bk_b1_np(*sp), b1_specs)), "b2a_shells": list(map(lambda sp: _bk_b2a_np(*sp), b2a_specs)), "b2b_swap_graph": list(map(lambda sp: _bk_b2b_np(*sp), b2b_specs)), "collatz_conjecture_closed": False}
 
-__all__ = ("ProjectiveDigitErasureAndCoveringEngine",)
 
-# APAF Bioinformatics | disjoint_projective_mahler_covering_ops.py | Approved | 2026-12-24
+def _bk_b1_np(name: str, p: int, alpha: float, b_s: int, a_vals: Sequence[int], etas: Sequence[float], s_mult: float, s_pad: int) -> Dict[str, object]:
+    pb, live_b, em, ord_g = dirichlet_char_table_np(p, b_s); one_b = np.zeros(pb, dtype=np.float64); one_b[live_b] = 1.0
+    def _one_a(a_s: int) -> Dict[str, object]:
+        s_max, pk = int(math.ceil(a_s * s_mult)) + s_pad, p ** (a_s + b_s + 1); rs = np.arange(pk, dtype=np.int64); lt = rs[(rs % p) != 0]
+        m1 = syracuse_rs_dp_np(p, alpha, a_s, b_s, one_b, s_max)[lt, :]; hf = m1.sum(axis=1); i_s = int(np.argmin(hf)); rmx = int(np.searchsorted(lt, (-pow(p - 2, -1, pk)) % pk))
+        def _mk_c(k: int) -> "np.ndarray":
+            ck = np.zeros(pb, dtype=np.complex128); ck[live_b] = np.exp(2j * math.pi * k * em[live_b] / ord_g)
+            return syracuse_rs_dp_np(p, alpha, a_s, b_s, ck, s_max)[lt, :]
+        mats = dict(map(lambda k: (k, _mk_c(k)), range(1, ord_g // 2 + 1))); tail = float(m1[:, -1].max()) / max(float(hf.min()), 1e-300)
+        def _one_eta(eta: float) -> Dict[str, object]:
+            sc = int(math.ceil(a_s * (math.log2(float(p)) + eta))); hb = m1[:, sc:].sum(axis=1); mb = float(hb.mean())
+            vq = np.abs(mats[ord_g // 2][:, sc:].sum(axis=1)); oth = tuple(map(lambda k: np.abs(mats[k][:, sc:].sum(axis=1)), range(1, ord_g // 2)))
+            in_q = max(map(lambda v: float(v.max()), oth)) if oth else 0.0; rn_q = max(map(lambda v: float(v[i_s]) / max(float(hb[i_s]), 1e-300), oth)) if oth else 0.0
+            return {"eta": eta, "s_cut": sc, "mean_h_bulk": round(mb, 6), "min_h_bulk": round(float(hb.min()), 6), "haar_bulk_ge_half": round(float(np.mean(hb >= 0.5)), 6), "h_bulk_rmax": round(float(hb[rmx]), 6), "max_h_bulk": round(float(hb.max()), 6), "inf_chi_p": round(float(vq.max()), 6), "inf_non_chi_p": round(in_q, 6), "rho_eff_non_chi_p": round(in_q / max(mb, 1e-300), 6), "rstar_chi_p": round(float(vq[i_s]) / max(float(hb[i_s]), 1e-300), 6), "rstar_non_chi_p": round(rn_q, 6)}
+        return {"A": a_s, "s_max": s_max, "tail_share": round(tail, 6), "by_eta": list(map(_one_eta, etas))}
+    return {"regime": name, "p": p, "alpha": alpha, "B": b_s, "rows": list(map(_one_a, a_vals))}
+
+
+def _bk_b2a_np(name: str, p: int, alpha: float, b_s: int, a_vals: Sequence[int], s_mult: float, s_pad: int) -> Dict[str, object]:
+    pb, live_b, em, ord_g = dirichlet_char_table_np(p, b_s); one_b = np.zeros(pb, dtype=np.float64); one_b[live_b] = 1.0
+    def _one_a(a_s: int) -> Dict[str, object]:
+        s_max, pk = int(math.ceil(a_s * s_mult)) + s_pad, p ** (a_s + b_s + 1); rs = np.arange(pk, dtype=np.int64); lt = rs[(rs % p) != 0]
+        m1 = syracuse_rs_dp_np(p, alpha, a_s, b_s, one_b, s_max)[lt, :]; hf = m1.sum(axis=1); i_s = int(np.argmin(hf)); r_s, h_s = int(lt[i_s]), float(hf[i_s])
+        def _mk_r(k: int) -> "np.ndarray":
+            ck = np.zeros(pb, dtype=np.complex128); ck[live_b] = np.exp(2j * math.pi * k * em[live_b] / ord_g)
+            return syracuse_rs_dp_np(p, alpha, a_s, b_s, ck, s_max)[r_s, :]
+        cr = dict(map(lambda k: (k, _mk_r(k)), range(1, ord_g // 2 + 1))); hv = m1[i_s, :]; s_nz = tuple(filter(lambda s: hv[s] > 1e-18, range(s_max + 1)))
+        def _one_s(s: int) -> Dict[str, object]:
+            hs = float(hv[s]); n_as = max(1, int(round(hs * ((2.0 ** (alpha * s)) / (float(p) ** (alpha * a_s))))))
+            q_sq = float(abs(cr[ord_g // 2][s] / hs) ** 2); o_sq = sum(map(lambda k: 2.0 * float(abs(cr[k][s] / hs) ** 2), range(1, ord_g // 2))); l2r = 1.0 + float(ord_g - 1) / float(n_as)
+            return {"s": s, "s_mod": s % (p - 1), "N_AS": n_as, "gamma": round(hs / max(h_s, 1e-300), 6), "chi_p_sq": round(q_sq, 5), "other_chi_sq": round(o_sq, 5), "l2_coll": round(1.0 + q_sq + o_sq, 5), "l2_rand": round(l2r, 5), "sub_poisson_ratio": round((q_sq + o_sq) / max(l2r - 1.0, 1e-300), 5)}
+        sh = list(map(_one_s, s_nz))
+        return {"A": a_s, "r_star": r_s, "h_A_star": round(h_s, 6), "n_b": ord_g, "gamma_high": round(sum(map(lambda x: float(x["gamma"]), filter(lambda x: int(x["N_AS"]) >= ord_g, sh))), 6), "gamma_4x": round(sum(map(lambda x: float(x["gamma"]), filter(lambda x: int(x["N_AS"]) >= 4 * ord_g, sh))), 6), "shells": sh[:18]}
+    return {"regime": name, "p": p, "alpha": alpha, "B": b_s, "rows": list(map(_one_a, a_vals))}
+
+
+def _bk_b2b_np(name: str, p: int, alpha: float, a_s: int, b_s: int, s_vals: Sequence[int], radii: Sequence[int]) -> Dict[str, object]:
+    pb, ord_p, pk = p ** (b_s + 1), p - 1, p ** (a_s + b_s + 1)
+    one_b = np.zeros(pb, dtype=np.float64); rs = np.arange(pb, dtype=np.int64); one_b[(rs % p) != 0] = 1.0
+    m1 = syracuse_rs_dp_np(p, alpha, a_s, b_s, one_b, max(s_vals) + 2); lt = np.arange(pk, dtype=np.int64); lt = lt[(lt % p) != 0]
+    r_star = int(lt[int(np.argmin(m1[lt, :].sum(axis=1)))])
+    return {"regime": name, "p": p, "A": a_s, "B": b_s, "r_star": r_star, "shells": list(map(lambda sv: eval_swap_graph_shell_np(p, enum_kesten_paths(p, a_s, r_star, sv, pb, ord_p), radii, s_val=sv), s_vals))}
+
+
+def _k1_norm_h_np(hs: Tuple["np.ndarray", ...], m: int, p: int) -> "np.ndarray":
+    return hs[m] / float(np.mean(hs[m][(np.arange(p ** m, dtype=np.int64) % p) != 0]))
+
+
+def _k1_lse_neg(arr: "np.ndarray", lam: float) -> float:
+    x = -lam * arr; xm = float(x.max())
+    return xm + math.log(float(np.mean(np.exp(x - xm))))
+
+
+def eval_ultrametric_muckenhoupt_tower_np(p: int, alpha: float, q_rh: float, m_vals: Sequence[int], q_neg_vals: Sequence[float] = (0.5, 1.0, 2.0, 4.0, 8.0)) -> Dict[str, object]:
+    """Compute ultrametric `[A_inf]`, `[RH_q]`, `BMO(log h)`, `[A_{1+1/q}]`, and `q_*` across `m_vals`."""
+    hs, c_sh, exp_h = build_syracuse_h_tower_np(p, alpha, max(m_vals)), (p + 1) // 2, q_rh / (q_rh - 1.0)
+    def _one_m(m: int) -> Dict[str, object]:
+        pm, pm1 = p ** m, p ** (m - 1); u = np.arange(pm, dtype=np.int64); u = u[(u % p) != 0]
+        hv, h_raw = _k1_norm_h_np(hs, m, p)[u], hs[m][u]; bar = np.bincount(u % pm1, weights=h_raw, minlength=pm1) / float(p)
+        sib = h_raw / np.maximum(bar[u % pm1], 1e-300); m1, m_hi = float(sib.min()), float(sib.max())
+        lhv, hvq = np.log(np.maximum(hv, 1e-300)), np.power(hv, q_rh); sh_v = hv[(u % p) == c_sh]
+        rh_glob = float(np.mean(np.power(sh_v, q_rh)) ** (1.0 / q_rh) / float(np.mean(sh_v)))
+        def _at_k(k: int) -> Tuple[float, float, float, int]:
+            pk, cnt = p ** k, float(p ** (m - k)); keys = u % pk; lk = np.arange(pk, dtype=np.int64); lk = lk[(lk % p) != 0]
+            mh = np.bincount(keys, weights=hv, minlength=pk)[lk] / cnt; mlh = np.bincount(keys, weights=lhv, minlength=pk)[lk] / cnt
+            mhq = np.bincount(keys, weights=hvq, minlength=pk)[lk] / cnt; fmlh = np.zeros(pk, dtype=np.float64); fmlh[lk] = mlh
+            return (float((mh * np.exp(-mlh)).max()), float((np.power(mhq, 1.0 / q_rh) / np.maximum(mh, 1e-300)).max()), float((np.bincount(keys, weights=np.abs(lhv - fmlh[keys]), minlength=pk)[lk] / cnt).max()), k)
+        k_rows = tuple(map(_at_k, range(1, m))); a_inf_v, a_inf_k = max(map(lambda t: (t[0], t[3]), k_rows))
+        rh_max, bmo_max = max(map(lambda t: t[1], k_rows)), max(map(lambda t: t[2], k_rows))
+        def _a_neg(qn: float) -> Dict[str, object]:
+            hnq = np.power(hv, -qn)
+            bv, bk = max(map(lambda k: (float(((np.bincount(u % (p ** k), weights=hv, minlength=p ** k)[np.arange(p ** k) % p != 0] / float(p ** (m - k))) * np.power(np.bincount(u % (p ** k), weights=hnq, minlength=p ** k)[np.arange(p ** k) % p != 0] / float(p ** (m - k)), 1.0 / qn)).max()), k), range(1, m)))
+            return {"q": qn, "val": round(bv, 4), "k": bk}
+        cf_c = tuple(filter(lambda x: x > 0.0, map(lambda ti: (lambda th: (lambda a: (math.log(1.0 / (1.0 - a)) / math.log(1.0 / (th * m1))) if (0.0 < a < 1.0 and 0.0 < th * m1 < 1.0) else 0.0)(((1.0 - th) / rh_glob) ** exp_h))(ti / 100.0), range(1, 100))))
+        return {"M": m, "sib_min_rat": round(m1, 5), "sib_max_rat": round(m_hi, 5), "a_inf_max": round(a_inf_v, 4), "a_inf_at_k": a_inf_k, "rh_max": round(rh_max, 6), "rh_global_shell": round(rh_glob, 6), "rh_diff": float(rh_max - rh_glob), "bmo_max": round(bmo_max, 4), "a_neg": list(map(_a_neg, q_neg_vals)), "cf_q_star": round(max(cf_c, default=0.0), 6)}
+    return {"p": p, "alpha": alpha, "q_rh": q_rh, "rows": list(map(_one_m, m_vals))}
+
+
+def eval_odometer_harmonic_and_cv0_np(p: int, alpha: float, m_top: int, m_fourier: int, m_gap_max: int) -> Dict[str, object]:
+    """Compute odometer Fourier spectra, `G_M(tau)` gaps, `A_{r,M}` cumulants, `E-1`, and `E-3`."""
+    hs, d0, lam = build_syracuse_h_tower_np(p, alpha, max(m_top, m_fourier, m_gap_max)), p - 1, kirchhoff_lam(p, alpha)
+    pm_f = p ** m_fourier; hf = _k1_norm_h_np(hs, m_fourier, p); cyc_f = (pow2_cycle_np(p ** (m_fourier + 1), d0 * pm_f)[::d0] - 1) // p
+    arr_f = np.where((cyc_f % p) != 0, hf[cyc_f], 0.0); ft_f = np.abs(np.fft.fft(arr_f)) / float(np.sum(arr_f))
+    odom_shells = list(map(lambda k: (lambda idxs: {"k": k, "linf": round(float(ft_f[idxs].max()), 5), "l2": round(float(np.sqrt(np.sum(ft_f[idxs] ** 2))), 4)})(np.arange(p ** k, dtype=np.int64)[(np.arange(p ** k, dtype=np.int64) % p) != 0] * (p ** (m_fourier - k))), range(1, m_fourier + 1)))
+    def _gap_m(m: int) -> Dict[str, object]:
+        nc = d0 * (p ** (m - 1)); ho = _k1_norm_h_np(hs, m, p)[pow2_cycle_np(p ** m, nc)]
+        return {"M": m, "gaps": dict(map(lambda tau: (f"{tau:g}", (lambda gd: nc if gd.size == 0 else int(np.diff(np.concatenate((gd, np.array([int(gd[0]) + nc], dtype=np.int64)))).max()) - 1)(np.where(ho >= tau)[0])), (0.5, 0.25, 0.15, 0.10)))}
+    pm_t = p ** m_top; ht = _k1_norm_h_np(hs, m_top, p); cyc_t = (pow2_cycle_np(p ** (m_top + 1), d0 * pm_t)[::d0] - 1) // p; wt = np.where((cyc_t % p) != 0, ht[cyc_t], 0.0)
+    cs_t = np.concatenate((np.zeros(1, dtype=np.float64), np.cumsum(np.concatenate((wt, wt))))); ht_live = ht[(np.arange(pm_t, dtype=np.int64) % p) != 0]; lse_pt2 = _k1_lse_neg(ht_live, 2.0)
+    def _avg_r(r: int) -> Dict[str, object]:
+        lv, nl = p ** r, d0 * (p ** (r - 1)); av = (cs_t[lv : lv + pm_t] - cs_t[:pm_t]) / float(nl)
+        cums = dict(map(lambda lv_: (f"{lv_:g}", round(-_k1_lse_neg(av, lv_ * float(nl)) / float(nl), 4)), (1.0, 2.0, 5.0)))
+        return {"r": r, "nl": nl, "min_avg": round(float(av.min()), 4), "p05": round(float((av <= 0.5).mean()), 5), "std": round(float(av.std()), 4), "cum": cums, "maurer_excess_lam2": round(float(cums["2"]) - (-lse_pt2), 4)}
+    r0 = 7 if p == 3 else 11; br = tuple(filter(lambda a: ((1 << a) * r0 - 1) % p == 0 and (((1 << a) * r0 - 1) // p) % p != 0, range(1, 36)))[:2]
+    td, ad = 1 << (br[1] - br[0]), ((1 << (br[1] - br[0])) - 1) // p; c1, c2 = (((1 << br[0]) * r0 - 1) // p) % p, (((1 << br[1]) * r0 - 1) // p) % p
+    w1, w2 = ((float(p) / (2.0 ** br[0])) ** alpha) / lam, ((float(p) / (2.0 ** br[1])) ** alpha) / lam
+    ut = np.arange(pm_t, dtype=np.int64); ut = ut[(ut % p) == c1]; vt = (td * ut + ad) % pm_t; hu, hv = ht[ut], ht[vt]
+    sh_mn = float(ht[(np.arange(pm_t, dtype=np.int64) % p) == ((p + 1) // 2)].min()); sc = dict(map(lambda c: (c, float(ht[(np.arange(pm_t, dtype=np.int64) % p) == c].min()) / sh_mn), range(1, p)))
+    gu, gv = hu / sc[c1], hv / sc[c2]
+    def _e1_q(q: float) -> Dict[str, object]:
+        jnt, ind = float(np.mean(np.power(hu * hv, -q))), float(np.mean(np.power(hu, -q))) * float(np.mean(np.power(hv, -q)))
+        cs = math.sqrt(float(np.mean(np.power(hu, -2.0 * q))) * float(np.mean(np.power(hv, -2.0 * q))))
+        return {"q": q, "jnt_over_ind": round(jnt / max(ind, 1e-300), 4), "jnt_over_cs": round(jnt / max(cs, 1e-300), 5), "sum_over_m2q": round(float(np.mean(np.power(w1 * hu + w2 * hv, -2.0 * q))) / max(float(np.mean(np.power(ht_live, -2.0 * q))), 1e-300), 5)}
+    def _stop_n(n: int) -> Dict[str, object]:
+        t0, t1 = 0.5 ** n, 0.5 ** (n + 1); s0, s1 = gu <= t0, gu <= t1; p0, p1 = s0 & (gv <= t0), s1 & (gv <= t1)
+        return {"n": n, "r1": round(float(s1.sum()) / max(int(s0.sum()), 1), 4), "r2": round(float(p1.sum()) / max(int(p0.sum()), 1), 4) if int(p0.sum()) > 0 else 0.0, "n_p0": int(p0.sum())}
+    e3_q = dict(map(lambda q: (f"{q:g}", (lambda thr: round(float(((gu <= thr) & (gv <= thr)).sum()) / max(int((gu <= thr).sum()), 1), 4))(float(np.quantile(gu, q)))), (0.05, 0.01, 0.002)))
+    e3_d = dict(map(lambda d: (f"{d:g}", round(float(((gu <= d) & (gv <= d)).sum()) / max(int((gu <= d).sum()), 1), 4) if int((gu <= d).sum()) > 0 else 0.0), (0.25, 0.15, 0.10, 0.06)))
+    cyls = ((9, 1), (9, 7), (27, 25), (81, 79)) if p == 3 else ((25, 13), (25, 11), (125, 88))
+    def _cyl(mc: Tuple[int, int]) -> Optional[Dict[str, object]]:
+        uc = np.arange(pm_t, dtype=np.int64); uc = uc[(uc % mc[0]) == mc[1]]
+        if uc.size < 25:
+            return None
+        vc = (td * uc + ad) % pm_t; g1, g2 = ht[uc] / float(np.mean(ht[uc])), ht[vc] / float(np.mean(ht[vc]))
+        return {"mod": mc[0], "res": mc[1], "n": int(uc.size), "corr_log": round(float(np.corrcoef(np.log(np.maximum(g1, 1e-300)), np.log(np.maximum(g2, 1e-300)))[0, 1]), 4), "c_norm_over_q": dict(map(lambda q: (f"{q:g}", round(float(((g1 <= float(np.quantile(g1, q))) & (g2 <= float(np.quantile(g2, q)))).sum()) / max(int((g1 <= float(np.quantile(g1, q))).sum()), 1) / q, 3)), (0.05, 0.01)))}
+    return {"p": p, "alpha": alpha, "m_top": m_top, "odom_shells": odom_shells, "gap_rows": list(map(_gap_m, range(2, m_gap_max + 1))), "odom_avgs": list(map(_avg_r, range(1, min(m_top, 6 if p == 3 else 4) + 1))), "e1_neg_moment": list(map(_e1_q, (0.5, 1.0, 2.0, 4.0))), "e1_coupled_stopping": list(map(_stop_n, range(5))), "e3_global_q": e3_q, "e3_global_delta": e3_d, "e3_cylinders": list(filter(None, map(_cyl, cyls)))}
+
+
+__all__ = ("ProjectiveDigitErasureAndCoveringEngine", "eval_odometer_harmonic_and_cv0_np", "eval_ultrametric_muckenhoupt_tower_np")
+
+# APAF Bioinformatics | disjoint_projective_mahler_covering_ops.py | Approved | 2026-12-25

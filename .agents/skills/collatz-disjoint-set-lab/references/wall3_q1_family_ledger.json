@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "updated": "2026-12-25",
+  "collatz_conjecture_closed": false,
+  "lean_668_status": "VERIFIED_NON_CLOSING",
+  "lean_669_status": "DEFERRED",
+  "sunset_policy": {
+    "max_consecutive_kills_per_family": 2,
+    "max_total_kills_per_family": 3,
+    "max_consecutive_zero_lean_rounds": 3,
+    "current_consecutive_zero_lean_rounds": 3
+  },
+  "four_regimes": {
+    "p3_a1": {
+      "p": 3,
+      "alpha": 1.0,
+      "phase": "unfrozen",
+      "role": "Q1 target (left root)"
+    },
+    "p5_twin": {
+      "p": 5,
+      "alpha": 0.65091864,
+      "phase": "unfrozen",
+      "role": "Positive control twin (left root)"
+    },
+    "p3_a2": {
+      "p": 3,
+      "alpha": 2.0,
+      "phase": "frozen",
+      "role": "Same-prime negative control (proven rho_* < 1 in #650)"
+    },
+    "p5_a1": {
+      "p": 5,
+      "alpha": 1.0,
+      "phase": "frozen",
+      "role": "Foil-2 negative control (proven mu < 39/40 in #666)"
+    }
+  },
+  "families": {
+    "W3-Q1-Sinkhorn-BottomLifting-FixedHorizon": {
+      "status": "RETIRED",
+      "consecutive_kills": 6,
+      "de_ids": [
+        "DE-0386",
+        "DE-0387",
+        "DE-0388",
+        "DE-0389",
+        "DE-0390",
+        "DE-0391"
+      ],
+      "kill_summary": "Sinkhorn collapse, bottom-digit lifting drop, m = B horizon saturation, q_spread circularity (#660 Thm 6), fixed-constant rho_B vacuity, and Kakutani sibling geometric limit overclaim."
+    },
+    "W3-Q1-ParentRatio-SiblingDecoupling": {
+      "status": "RETIRED",
+      "consecutive_kills": 4,
+      "de_ids": [
+        "DE-0392",
+        "DE-0393",
+        "DE-0394",
+        "DE-0395"
+      ],
+      "kill_summary": "W(r_star) * avg_parent_ratio(r_star) -> 1 Pattern #8 tautology, 2-sibling and stride/cousin Laplace decoupling failures, and unrestricted sup_r TV -> 0 corner hijack."
+    },
+    "W3-Q1-TrackM2-TruncatedLinf": {
+      "status": "RETIRED",
+      "consecutive_kills": 7,
+      "de_ids": [
+        "DE-0396",
+        "DE-0397",
+        "DE-0398",
+        "DE-0399",
+        "DE-0400",
+        "DE-0401",
+        "DE-0403"
+      ],
+      "kill_summary": "Sub-Kakutani single-path dominance, eta = 0.20 chi_3 non-decay, two-scale bad-set avoidance, fixed-B TV rebound, exact Cramer-Kakutani obstruction on h_A^(eta), chi_p-cancelled global L^infty failure, and N = 1 boundary-s_cut pinning on D_A(eta, tau_*)."
+    },
+    "W3-Q1-SwapGraph-ParityBias": {
+      "status": "RETIRED",
+      "consecutive_kills": 3,
+      "de_ids": [
+        "DE-0402",
+        "DE-0404",
+        "DE-0405"
+      ],
+      "kill_summary": "Bounded L_0 <= 3 swap-graph fragmentation, fixed-radius 3 * ord_p(2) spectral decay with alpha-blindness vs frozen p3_a2, and (A + s) mod ord_p(2) parity bias wash-out by A = 8."
+    },
+    "W3-Q1-KC1b-L2-BadSet-Covering": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "de_ids": [
+        "DE-0406",
+        "DE-0407"
+      ],
+      "kill_summary": "Fixed-K multiplicity domains U_A(1/K) admit y_*-funnel/half-plane bad witnesses (DE-0406) and L^2(Haar) Chebyshev cannot exclude measure-p^{-A} residue r_star (DE-0407)."
+    },
+    "W3-Q1-Primal-Thermodynamic-PolicyDV": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "de_ids": [
+        "DE-0408",
+        "DE-0409"
+      ],
+      "kill_summary": "Fixed-k/scalar-tilt raw DV bounds widen below rho_B (DE-0408), and pi_{B-1}-invariant Sinkhorn circulations on G_{sigma_B^*} explode linearly to 22.44-26.76 KL with dead ends on p5_twin (DE-0409). Retained non-closing results: exact k <= B - 1 policy-independence, #665 h_{B-1}-tilted DV (99.82%), and 0^N-free sub-IFS stability."
+    },
+    "W3-Q1-MolchanLiu-LaplaceCascade": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "de_ids": [
+        "DE-0410",
+        "DE-0411"
+      ],
+      "kill_summary": "Single-step Zech high-conductor dispersion fails >= 2x on p3_a1 with O(1) coarse mod-p^2 leakage (DE-0410), and all three internal (WD_eps) transfer routes (M-1 coupled 1-step kernel s_2 -> 0.925/0.970, M-2 F_t Fourier blow-up l2_growth = 5.45/12.06, M-3 pointwise min_max decay 0.241->0.140 / 0.136->0.043) hit quantitative barriers (DE-0411). Triggers Pattern #18 retirement and 3-way strategy fork.",
+      "note": "Outside Mandelbrot cascade / Molchan-Liu stretched-exponential Laplace domination framework (Tracks F1, G1, H1, I1, & J1). Passed K-G1a (exact q-cusp barrier max <= 4.44e-16 on p3_a1 and p5_twin over [1e-24, 1e6], frozen fail t0_sign > 0), K-G1b (p3_a1 B=11 min_th >= 1.0128, p5_twin B=7 min_th >= 0.9072, anchor <= 0.567 vs frozen 0.895/0.802, p5_twin t=300 mt ratio 1.2865->1.0755 no rebound), and K-G1d (0^N-free power-law R^2 >= 0.982, exact parity 0.0). Single-step Zech high-conductor dispersion K-G1c logged DE-0410. Track H1 passed K-H1a..K-H1d (4/4 pass, Q1_AUDIT_CANDIDATE, backing non-closing #668). Track I1 passed K-I1a/K-I1d with K-I1b scoped pass and K-I1c diagnostic split (max_dft_err = 5.551e-16). Track J1 (j1_subquadratic_decoupling_audit.json, 38.24 s, peak RSS 491.44 MB, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE): K-J1a PASS (p3_a1 B=12 min_gamma_Lap = 2.3599..2.3914, umag(1e-5) = 0.0367 non-increasing; p5_twin B=7 min_gamma_Lap = 1.8615..1.8868, umag(1e-5) = 0.1943, mild B=6 bump 0.2158->0.2252->0.1943, tgt=1e-6 strictly falling 0.4438->0.1563; frozen t_q = 126636.86 / 30576.36 and Theta_4(200) -> 0.9677 / 0.8272); K-J1b KILLED -> DE-0411 (M-1 s_2 climbs 0.78615->0.92506 / 0.91695->0.97041; M-2 linf_growth = 2.9809 / 5.6932, l2_growth = 5.4531 / 12.0648; M-3 min_max decays 0.24105->0.13953 / 0.13628->0.04313 despite ~4.0x / ~7.5x ratio); K-J1c PASS (Tao Linf_shell 0.38490->0.02552 / 0.38777->0.03764, Kahane 0.946535/0.977860 < 1 vs frozen 1.062832/1.044221 > 1, eq_err <= 2.13e-14 unfrozen); K-J1d PASS (exact Fraction residuals 0, min_2br = 65393/932064, hellinger_cs_p3_ok = true). Family RETIRED at 2 kills; Lean #668 verified non-closing; Lean #669 remains DEFERRED pending 3-way strategy fork."
+    },
+    "W3-Q1-UltrametricMuckenhoupt-OdometerCondVanishing": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "de_ids": [
+        "DE-0412"
+      ],
+      "kill_summary": "Track K1 (k1_ultrametric_muckenhoupt_cv0_audit.json, 4.591 s, peak RSS 810.61 MB, stdlib_all_ok = true, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE): K-K1a PASS (exact Fraction fib_err/parity_err/shell_scale_err/odom_ann_err/layer_cake_err = 0, [2/7, 11/7] monotone, RH_q cylinder vs shell diff <= 7.77e-15, A_inf 1.4964->1.7908 / 1.3447->1.7690 vs exploding frozen 32.4116 / 4.6914); K-K1c PASS (p3_a1 odom Linf = 0.01232, L2 = 0.6837, flat G_M(0.5) = 9 across M=8..13; p5_twin odom Linf = 0.02371, L2 = 0.8350, G_8(0.5) = 33 vs frozen L2 = 8.1709 / 2.5051, G = 89 / 48); K-K1b KILLED -> DE-0412 (E-1 sum_over_m2q = 2.79021..10.99559 / 5.03325..1048.498 > 1; E-2 maurer_excess_lam2 positive on frozen controls too; E-3 deep-cylinder c_norm/q hits 2.03x..3.10x matching frozen p3_a2). Family remains ACTIVE (1 kill left before Pattern #18 retirement); Stage-2 Lean #669 cleared rust_sieve treadmill-audit (ApprovedForLean) and remains DEFERRED pending user approval."
+    }
+  }
+}

@@ -90,6 +90,34 @@ class TestLean640ProjectiveMahlerCoveringOracle(unittest.TestCase):
         self.assertEqual(loops, ())
         self.assertNotIn("\u2014", src)
 
+    def test_bulk_truncated_spectral_and_swap_graph_q1_audit(self) -> None:
+        res = ProjectiveDigitErasureAndCoveringEngine().run_bulk_truncated_spectral_and_swap_graph_q1_audit(
+            fast_mode=True
+        )
+        self.assertFalse(res["collatz_conjecture_closed"])
+        ck3 = dict(map(lambda r: (r["eta"], r), res["cramer_kakutani"]["p3_a1"]))
+        ck5 = dict(map(lambda r: (r["eta"], r), res["cramer_kakutani"]["p5_twin"]))
+        self.assertGreater(ck3[0.415]["corner_exp"], 0.11)
+        self.assertAlmostEqual(ck3[0.415]["corner_base"], 1.125, delta=0.002)
+        self.assertGreater(ck5[0.432]["corner_exp"], 0.19)
+        if res["numpy_available"]:
+            self.assertEqual(len(res["b1_spectral"]), 2)
+            self.assertEqual(len(res["b2a_shells"]), 1)
+            self.assertEqual(len(res["b2b_swap_graph"]), 1)
+            self.assertTrue(
+                all(
+                    map(
+                        lambda blk: all(map(lambda r: r["tail_share"] < 0.05, blk["rows"])),
+                        res["b1_spectral"],
+                    )
+                )
+            )
+            sh20 = dict(map(lambda s: (s["s"], s), res["b2a_shells"][0]["rows"][0]["shells"]))
+            sg = dict(map(lambda s: (s["s"], s), res["b2b_swap_graph"][0]["shells"]))
+            self.assertTrue(all(map(lambda s: sg[s]["det_mod_p2_lift_zero_collisions"], (16, 20))))
+            self.assertEqual(sg[16]["N"], sh20[16]["N_AS"])
+            self.assertEqual(sg[20]["N"], sh20[20]["N_AS"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -62,6 +62,24 @@ class TestTelescopingMinH(unittest.TestCase):
         self.assertTrue(bool(payload["odd_c_min_h_invariance_ok"]))
         self.assertFalse(bool(payload["collatz_conjecture_closed"]))
 
+    def test_laplace_negative_moment_q1_audit(self) -> None:
+        eng = TelescopingSyracuseMinHEngine()
+        res = eng.run_laplace_negative_moment_q1_audit(
+            regimes=(
+                ("p3_a1", 3, 1.0, 5),
+                ("p5_twin", 5, 0.65091864, 3),
+                ("p3_a2", 3, 2.0, 5),
+                ("p5_a1", 5, 1.0, 3),
+            )
+        )
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        regs = res["regimes"]
+        self.assertEqual(len(regs), 4)  # type: ignore[arg-type]
+        if HAS_NUMPY:
+            p3_r = regs[0]  # type: ignore[index]
+            self.assertGreater(float(p3_r["beta_lap"]), 0.2)
+            self.assertGreater(len(p3_r["m1b_deep_cylinders"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

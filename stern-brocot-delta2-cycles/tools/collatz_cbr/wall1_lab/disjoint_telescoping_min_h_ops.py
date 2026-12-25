@@ -22,6 +22,14 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from .domain_base import BaseDomainAnalyzer
 from .disjoint_krasikov_lp_ops import rational_pow_lower
+from .disjoint_q1_primitives import (
+    coprime_mod_p as _coprime_mod_p,
+    exact_cycle_sum_step_frac as _exact_cycle_sum_step,
+    kirchhoff_lam as _kirchhoff_lam,
+    laplace_ultrametric_decomp_np as _laplace_decomp_np,
+    pow2_cycle_np as _build_pow2_cycle_np,
+    q1_fwd_step_np as _q1_fwd_step_np,
+)
 
 try:
     import numpy as np
@@ -29,51 +37,6 @@ try:
     HAS_NUMPY = True
 except ImportError:
     HAS_NUMPY = False
-
-
-def _kirchhoff_lam(prime_p: int, s_exp: float) -> float:
-    return (float(prime_p) ** (s_exp - 1.0)) / (2.0 ** s_exp - 1.0)
-
-
-def _coprime_mod_p(prime_p: int, level_k: int) -> Tuple[int, ...]:
-    return tuple(filter(lambda r: r % prime_p != 0, range(prime_p ** level_k)))
-
-
-def _exact_cycle_sum_step(
-    prime_p: int,
-    c_offset: int,
-    level_k: int,
-    g_prev: Dict[int, Fraction],
-    w_even: Fraction,
-    w_odd: Fraction,
-) -> Dict[int, Fraction]:
-    """Compute exact `Fraction` `klCycleSum(g_prev)` on `R_k` (zero loops)."""
-    pk = prime_p ** level_k
-    pm = prime_p ** (level_k - 1)
-    d_cyc = (prime_p - 1) * pm
-    denom = Fraction(1) - (w_even ** d_cyc)
-    w_pows = reduce(
-        lambda acc, _j: acc + (acc[-1] * w_even,),
-        range(d_cyc - 1),
-        (Fraction(1),),
-    )
-
-    def _imm_reward(r: int) -> Fraction:
-        rem = (2 * r - c_offset) % pk
-        if rem % prime_p != 0:
-            return Fraction(0)
-        u = (rem // prime_p) % pm
-        return w_odd * g_prev[u] if u % prime_p != 0 else Fraction(0)
-
-    def _eval_r(r_start: int) -> Tuple[int, Fraction]:
-        def _step(acc: Tuple[int, Fraction], j: int) -> Tuple[int, Fraction]:
-            cur, tot = acc
-            return ((2 * cur) % pk, tot + w_pows[j] * _imm_reward(cur))
-
-        _, total = reduce(_step, range(d_cyc), (r_start, Fraction(0)))
-        return (r_start, total / denom)
-
-    return dict(map(_eval_r, _coprime_mod_p(prime_p, level_k)))
 
 
 def _exact_telescoping_check(
@@ -148,20 +111,6 @@ def _to_base_p_lsb(val: int, base_p: int, n_digits: int) -> str:
         return (cur // base_p, txt + str(cur % base_p))
 
     return reduce(_step, range(n_digits), (val, ""))[1]
-
-
-def _build_pow2_cycle_np(pk: int, length: int) -> "np.ndarray":
-    """Build `[1, 2, 4, ..., 2^(length-1)] mod pk` via vectorised doubling (zero loops)."""
-
-    def _double(arr: "np.ndarray", _i: int) -> "np.ndarray":
-        cur_len = int(arr.shape[0])
-        if cur_len >= length:
-            return arr
-        mult = pow(2, cur_len, pk)
-        return np.concatenate((arr, (arr * mult) % pk))[:length]
-
-    n_steps = max(0, (length - 1).bit_length())
-    return reduce(_double, range(n_steps), np.array([1], dtype=np.int64))
 
 
 def _solve_cycle_sum_doubling_np(
@@ -563,7 +512,125 @@ class TelescopingSyracuseMinHEngine(BaseDomainAnalyzer):
             "collatz_conjecture_closed": False,
         }
 
+    def run_laplace_negative_moment_q1_audit(
+        self,
+        regimes: Optional[Sequence[Tuple[str, int, float, int]]] = None,
+    ) -> Dict[str, object]:
+        """Run Track M1 (Laplace/negative moments, deep-cylinder decoupling) and M3 calibration."""
+        specs = tuple(regimes) if regimes is not None else (("p3_a1", 3, 1.0, 14), ("p5_twin", 5, 0.65091864, 9), ("p3_a2", 3, 2.0, 11), ("p5_a1", 5, 1.0, 9))
+        if not HAS_NUMPY:
+            return {"numpy_available": False, "regimes": list(map(lambda sp: {"regime": sp[0], "p": sp[1], "alpha": sp[2], "max_m": 1, "km1a_triggered": False}, specs)), "collatz_conjecture_closed": False}
+        return {"numpy_available": True, "regimes": list(map(lambda sp: _run_m1_m3_regime_np(*sp), specs)), "collatz_conjecture_closed": False}
 
-__all__ = ["HAS_NUMPY", "TelescopingSyracuseMinHEngine"]
 
-# APAF Bioinformatics | disjoint_telescoping_min_h_ops.py | Approved | 2026-12-24
+def _m1_pair_stats_np(v0: "np.ndarray", v1: "np.ndarray", ts: Sequence[float]) -> Dict[str, object]:
+    m0, m1 = float(np.mean(v0)), float(np.mean(v1))
+    l0, l1 = np.log(np.maximum(v0, 1e-300)), np.log(np.maximum(v1, 1e-300))
+    corr = float(np.corrcoef(l0, l1)[0, 1]) if (len(v0) > 2 and np.std(l0) > 1e-15 and np.std(l1) > 1e-15) else 0.0
+    n0, n1 = v0 / max(m0, 1e-300), v1 / max(m1, 1e-300)
+    r_lap = dict(map(lambda t: (f"t_{t:g}", round(float(np.mean(np.exp(-t * (n0 + n1)))) / max(float(np.mean(np.exp(-t * n0))) * float(np.mean(np.exp(-t * n1))), 1e-300), 6)), ts))
+    return {"n": int(len(v0)), "corr_log": round(corr, 6), "r_lap_norm": r_lap}
+
+
+def _first_live_parent_exp(p: int, u_mod_p2: int) -> int:
+    return next(filter(lambda a: ((1 << a) * u_mod_p2 - 1) % p == 0 and ((((1 << a) * u_mod_p2 - 1) // p) % p) != 0, range(1, p * (p - 1) + 1)))
+
+
+def _run_m1_m3_regime_np(name: str, p: int, alpha: float, max_m: int) -> Dict[str, object]:
+    lam, m_diag, thetas = _kirchhoff_lam(p, alpha), min(max_m, 12 if p == 3 else 7), (1.0, 2.0, 4.0, 8.0, 16.0)
+    t_grid, c1 = (1.0, 5.0, 10.0, 20.0, 50.0, 100.0, 200.0, 500.0), (float(p) / (16.0 if p == 3 else 256.0)) ** alpha
+    g0 = np.zeros(p, dtype=np.float64); g0[1:] = 1.0
+    _lneg = lambda hv, th: (lambda x: (lambda xm: xm + math.log(float(np.mean(np.exp(x - xm)))))(float(x.max())))(-th * np.log(np.maximum(hv, 1e-300)))
+    _nlp = lambda hv, t: round(-math.log(max(float(np.mean(np.exp(-t * hv))), 1e-300)), 6)
+
+    def _adv(st, m: int):
+        g_prev, kept, rows, prev_ln = st
+        g_cur = _np_lift_step(p, 1, m + 1, g_prev, alpha)
+        idx = np.arange(p ** (m + 1), dtype=np.int64)
+        live = idx[(idx % p) != 0]
+        hv = g_cur[live] / (lam ** m)
+        lns = tuple(map(lambda th: _lneg(hv, th), thetas))
+        dln = tuple(map(lambda i: round(lns[i] - prev_ln[i], 6), range(5))) if prev_ln is not None else (0.0,) * 5
+        min_h = float(hv.min())
+        row = {"M": m, "min_h": min_h, "min_h_root": round(min_h ** (1.0 / m), 6), "norm_inv_th": dict(map(lambda i: (f"th_{thetas[i]:g}", round(math.exp(lns[i] / thetas[i]), 5)), range(5))), "d_log_e": dict(map(lambda i: (f"th_{thetas[i]:g}", dln[i]), range(5))), "neg_log_phi": dict(map(lambda t: (f"t_{t:g}", _nlp(hv, t)), t_grid)), "neg_log_phi_res": dict(map(lambda kt: (kt[0], _nlp(hv, kt[1])), (("c1_20", c1 * 20.0), ("c1_100", c1 * 100.0), ("c1_200", c1 * 200.0), ("h_20", 10.0), ("h_100", 50.0), ("h_200", 100.0)))), "r_star": int(live[int(np.argmin(hv))])}
+        nk = dict(kept)
+        if m in (m_diag - 2, m_diag - 1, m_diag):
+            nk[m] = g_cur / (lam ** m)
+        return (g_cur, nk, rows + (row,), lns)
+
+    _, kept, raw_rows, _ = reduce(_adv, range(1, max_m + 1), (g0, {0: g0.copy()}, (), None))
+    c_vals = tuple(map(lambda i: (i + 1, (i + 2) * (1.0 - float(raw_rows[i + 1]["min_h"]) / max(float(raw_rows[i]["min_h"]), 1e-300))), range(len(raw_rows) - 1)))
+    rows_out = list(map(lambda i: dict(raw_rows[i], C_M=round(c_vals[i][1], 6) if i < len(c_vals) else None), range(len(raw_rows))))
+    win = tuple(filter(lambda mc: mc[0] >= 6, c_vals))
+    slp6 = float(np.polyfit(tuple(map(lambda mc: float(mc[0]), win)), tuple(map(lambda mc: mc[1], win)), 1)[0]) if len(win) >= 2 else None
+    t_fit = np.array((5.0, 10.0, 20.0, 50.0, 100.0, 200.0))
+    beta_lap = float(np.polyfit(np.log(t_fit), np.log(np.array(tuple(map(lambda t: max(float(rows_out[-1]["neg_log_phi"][f"t_{t:g}"]), 1e-12), t_fit)))), 1)[0])
+    gamma_k = dict(map(lambda k: (f"k_{k}", dict(map(lambda t: (f"t_{t}", round(float(rows_out[-1]["neg_log_phi"][f"t_{t}"]) / max(float(rows_out[-1 - k]["neg_log_phi_res"][f"c1_{t}"]), 1e-12), 5)), (20, 100, 200)))) if max_m > k else (f"k_{k}", {}), (1, 2, 3)))
+    _th_stall = lambda th: (max_m >= 8) and (lambda ds: all(map(lambda i: ds[i + 1] > 0.02 and ds[i] > 1e-12 and (ds[i + 1] / ds[i]) > 0.95, range(3))))(tuple(map(lambda r: float(r["d_log_e"][f"th_{th:g}"]), rows_out[-4:])))
+    cyl_specs = ((9, 7), (27, 25), (81, 79), (243, 79), (729, 565)) if p == 3 else ((25, 13), (125, 13), (625, 13))
+    pm_d, pm_d2, h_d, h_p1, h_p2 = p ** m_diag, p ** max(1, m_diag - 1), kept[m_diag], kept[max(0, m_diag - 1)], kept[max(0, m_diag - 2)]
+    x_all = np.arange(1, pm_d, dtype=np.int64)
+    def _eval_cyl(spec: Tuple[int, int]) -> Optional[Dict[str, object]]:
+        xc = x_all[(x_all % spec[0]) == spec[1]]
+        if len(xc) < 25 or m_diag < 2:
+            return None
+        v0, a_base = h_p1[xc], (2 if p == 3 else 4)
+        strides = dict(map(lambda a_s: (f"a_{a_s}", _m1_pair_stats_np(v0, h_p1[((1 << a_s) * xc + ((1 << a_s) - 1) // p) % pm_d], (1.0, 5.0, 20.0))), (2, 6, 8, 12) if p == 3 else (4, 8, 12)))
+        u1 = ((1 << a_base) * xc + ((1 << a_base) - 1) // p) % pm_d
+        a0, a1 = _first_live_parent_exp(p, spec[1] % (p * p)), _first_live_parent_exp(p, int(u1[0]) % (p * p))
+        y0, y1 = (((1 << a0) * xc - 1) // p) % pm_d2, (((1 << a1) * u1 - 1) // p) % pm_d2
+        mk = ((y0 % p) != 0) & ((y1 % p) != 0)
+        return {"mod": spec[0], "res": spec[1], "n": int(len(xc)), "strides": strides, "cousin_2step": (_m1_pair_stats_np(h_p2[y0[mk]], h_p2[y1[mk]], (1.0, 5.0, 20.0)) if int(mk.sum()) >= 10 else None), "cousin_exps": [a0, a1]}
+    live_d = np.arange(p ** (m_diag + 1), dtype=np.int64); live_d = live_d[(live_d % p) != 0]
+    hd_v, hp_v = h_d[live_d], h_p1[live_d % pm_d]
+    _cond = lambda q: (lambda thr: (lambda mk: (lambda rat: {"q": q, "thr": round(thr, 6), "n": int(mk.sum()), "mean_ratio": round(float(rat.mean()), 6), "min_ratio": round(float(rat.min()), 6), "lap_10": round(float(np.mean(np.exp(-10.0 * hd_v[mk]))) / max(float(np.mean(np.exp(-10.0 * hp_v[mk]))), 1e-300), 6), "lap_50": round(float(np.mean(np.exp(-50.0 * hd_v[mk]))) / max(float(np.mean(np.exp(-50.0 * hp_v[mk]))), 1e-300), 6)})(hd_v[mk] / np.maximum(hp_v[mk], 1e-300)))(hp_v <= thr))(float(np.quantile(hp_v, q)))
+    return {"regime": name, "p": p, "alpha": alpha, "lam": round(lam, 8), "max_m": max_m, "m_diag": m_diag, "beta_lap": round(beta_lap, 6), "gamma_k_c1": gamma_k, "qa_summary": {"c_max": round(max(map(lambda mc: mc[1], c_vals), default=0.0), 6), "slope_6_max": round(slp6, 6) if slp6 is not None else None}, "km1a_triggered": bool((beta_lap < 0.15) or any(map(_th_stall, thetas))), "m1b_deep_cylinders": list(filter(None, map(_eval_cyl, cyl_specs))), "m1c_cond_tail": [_cond(0.05), _cond(0.01)], "rows": rows_out}
+
+
+def build_syracuse_h_tower_np(p: int, alpha: float, max_b: int) -> Tuple["np.ndarray", ...]:
+    """Build Syracuse density tower `(h_0, ..., h_{max_b + 1})` where `len(h_lvl) == p**lvl`."""
+    lam = _kirchhoff_lam(p, alpha)
+    return reduce(lambda ac, lv: ac + (_q1_fwd_step_np(p, lv, ac[-1], alpha, lam),), range(1, max_b + 2), (np.ones(1, dtype=np.float64),))
+
+
+def eval_subquadratic_laplace_slice_np(p: int, b_lvl: int, alpha: float, hb_full: "np.ndarray", targets: Sequence[float], fixed_ts: Sequence[float], k0s: Sequence[int]) -> Dict[str, object]:
+    """Evaluate `(WD_eps)`, coarse-cylinder `Theta_{k0}`, and `M-3` repulsion at level `b_lvl`."""
+    lam, pm, r0s = _kirchhoff_lam(p, alpha), p ** b_lvl, _coprime_mod_p(p, 2)
+    ai = dict(map(lambda r0: (r0, tuple(map(lambda a: (a, ((float(p) / (2.0 ** a)) ** alpha) / lam, (((1 << a) * r0 - 1) // p) % p), tuple(filter(lambda a: (((1 << a) * r0 - 1) % p == 0) and ((((1 << a) * r0 - 1) // p) % p != 0), range(1, 37)))[:2]))), r0s))
+    ul = np.arange(pm, dtype=np.int64); ul = ul[(ul % p) != 0]; hb = hb_full[ul]; hb = hb / float(np.mean(hb))
+    rtu = np.full(pm, -1, dtype=np.int64); rtu[ul] = np.arange(ul.shape[0], dtype=np.int64)
+    pdata = tuple(map(lambda r0: (lambda b0, b1: (lambda td, ad, u1: (b0[1], b1[1], u1, hb[rtu[u1]], hb[rtu[(td * u1 + ad) % pm]], td, ad, b0[2]))(1 << (b1[0] - b0[0]), ((1 << (b1[0] - b0[0])) - 1) // p, ul[(ul % p) == b0[2]]))(ai[r0][0], ai[r0][1]), r0s))
+    _lse = lambda x: (lambda mx: mx + math.log(float(np.mean(np.exp(x - mx)))))(float(x.max()))
+    _phi = lambda tv: float(np.mean(np.exp(np.maximum(-tv * hb, -700.0))))
+    _solve = lambda tgt: (1e6, _phi(1e6)) if _phi(1e6) > tgt else (lambda bd: (0.5 * (bd[0] + bd[1]), _phi(0.5 * (bd[0] + bd[1]))))(reduce(lambda bd, _i: (lambda m: (m, bd[1]) if _phi(m) > tgt else (bd[0], m))(0.5 * (bd[0] + bd[1])), range(36), (0.0, 1e6)))
+    _theta = lambda tv, k0: max(map(lambda pd: (lambda pk0, x1, x2, ky: (lambda ct, ms, e1, e2: (lambda p1, p2: float(np.mean(np.sqrt(p1 * p2))) / max(math.sqrt(float(np.mean(p1)) * float(np.mean(p2))), 1e-300))((np.bincount(ky, weights=e1, minlength=pk0) / ct)[ms], (np.bincount(ky, weights=e2, minlength=pk0) / ct)[ms]))(np.maximum(np.bincount(ky, minlength=pk0), 1), (np.arange(pk0, dtype=np.int64) % p) == pd[7], np.exp(x1 - float(x1.max())), np.exp(x2 - float(x2.max()))))(p ** k0, -2.0 * tv * pd[0] * pd[3], -2.0 * tv * pd[1] * pd[4], pd[2] % (p ** k0)), pdata))
+    _eval_tgt = lambda tgt: (lambda tq, ach: (lambda prs, um: {"target_phi": tgt, "t_q": round(tq, 4), "achieved_phi": round(ach, 7), "min_gamma_Lap": round(min(map(lambda z: z[0], prs)), 4), "max_r_ind": round(max(map(lambda z: z[1], prs)), 4), "max_ae": round(max(map(lambda z: z[2], prs)), 4), "max_umag_last": round(um, 4), "theta_by_k0": dict(map(lambda k: (str(k), round(_theta(tq, k), 4)), filter(lambda k: k <= b_lvl, k0s)))})(tuple(map(lambda pd: (lambda l1, l2, l12, l1_2, l2_2: (2.0 * l12 / (l1 + l2), math.exp(l12 - l1 - l2), math.exp(l12 - 0.5 * (l1_2 + l2_2))))(_lse(-tq * pd[0] * pd[3]), _lse(-tq * pd[1] * pd[4]), _lse(-tq * (pd[0] * pd[3] + pd[1] * pd[4])), _lse(-2.0 * tq * pd[0] * pd[3]), _lse(-2.0 * tq * pd[1] * pd[4])), pdata)), max(map(lambda pd: _laplace_decomp_np(p, b_lvl, pd[5], pd[6], pd[7], pd[2], np.exp(np.maximum(-tq * pd[0] * (pd[3] - float(pd[3].min())), -700.0)), np.exp(np.maximum(-tq * pd[1] * (pd[4] - float(pd[4].min())), -700.0)), (b_lvl,))[0]["unsigned_mag"], pdata))))(*_solve(tgt))
+    f_rows = list(map(lambda tv: {"t": tv, "max_r_ind": round(max(map(lambda pd: math.exp(_lse(-tv * (pd[0] * pd[3] + pd[1] * pd[4])) - _lse(-tv * pd[0] * pd[3]) - _lse(-tv * pd[1] * pd[4])), pdata)), 4), "fixed_theta_by_k0": dict(map(lambda k: (str(k), round(_theta(tv, k), 4)), filter(lambda k: k <= b_lvl, k0s)))}, fixed_ts))
+    mh = float(hb.min()); mm = min(map(lambda pd: float(np.maximum(pd[3], pd[4]).min()), pdata)); m2 = min(map(lambda pd: float((pd[0] * pd[3] + pd[1] * pd[4]).min()), pdata))
+    return {"B": b_lvl, "min_h": round(mh, 6), "min_max": round(mm, 5), "min_2br": round(m2, 5), "min_max_ratio": round(mm / max(mh, 1e-300), 4), "quantile_rows": list(map(_eval_tgt, targets)), "fixed_rows": f_rows}
+
+
+def eval_tao_fourier_and_kahane_np(p: int, alpha: float, q: float, bs_kahane: Sequence[int], b_fourier: int) -> Dict[str, object]:
+    """Compute generalised Tao Prop 1.17 shell decay and exact 2-map Kahane `L^q` diagnostics."""
+    hs = build_syracuse_h_tower_np(p, alpha, max(max(bs_kahane), b_fourier)); pmf = p ** b_fourier
+    arr = hs[b_fourier].copy(); arr = arr / float(np.mean(arr[(np.arange(pmf) % p) != 0])); ft = np.abs(np.fft.fft(arr)) / float(pmf)
+    shells = list(map(lambda k: (lambda idxs: {"k": k, "linf_shell": round(float(np.max(ft[idxs])), 5), "l2_shell": round(float(np.sqrt(np.sum(ft[idxs] ** 2))), 4)})(np.arange(p ** k, dtype=np.int64)[(np.arange(p ** k, dtype=np.int64) % p) != 0] * (p ** (b_fourier - k))), range(1, b_fourier + 1)))
+    kap = (float(p) ** (q - 1.0)) * ((1.0 - 2.0 ** (-alpha)) ** q) / (1.0 - 2.0 ** (-alpha * q))
+    def _one_b(b: int) -> Dict[str, object]:
+        pk, pm, pm1 = p ** (b + 1), p ** b, p ** (b - 1)
+        r = np.arange(pk, dtype=np.int64); r = r[(r % p) != 0]; hb = hs[b + 1][r]; hb = hb / float(np.mean(hb))
+        u = np.arange(pm, dtype=np.int64); u = u[(u % p) != 0]; hp = np.zeros(pm, dtype=np.float64); hp[u] = hs[b][u] / float(np.mean(hs[b][u]))
+        db = hb - (np.bincount(r % pm, weights=hb, minlength=pm) / float(p))[r % pm]
+        dp = np.zeros(pm, dtype=np.float64); dp[u] = hp[u] - (np.bincount(u % pm1, weights=hp[u], minlength=pm1) / float(p))[u % pm1]
+        ri = np.full(pk, -1, dtype=np.int64); ri[r] = np.arange(r.shape[0], dtype=np.int64); sh = ((2 * r - 1) % p) == 0; u1 = ((2 * r - 1) // p) % pm
+        ah, bh = (2.0 ** (-alpha)) * hb[ri[(2 * r) % pk]], (float(p) * (1.0 - 2.0 ** (-alpha))) * np.where(sh, hp[u1], 0.0)
+        ad, bd = (2.0 ** (-alpha)) * db[ri[(2 * r) % pk]], (float(p) * (1.0 - 2.0 ** (-alpha))) * np.where(sh, dp[u1], 0.0)
+        hf = np.zeros(pk, dtype=np.float64); hf[r] = hb; hpu = hf[(p * u + 1) % pk]
+        jnt, ind = float(np.mean(np.power(hpu, q - 1.0) * hp[u])), float(np.mean(np.power(hpu, q - 1.0))) * float(np.mean(hp[u]))
+        return {"B": b, "eq_err_h": float(np.max(np.abs(hb - (ah + bh)))), "eq_err_d": float(np.max(np.abs(db - (ad + bd)))), "dLq_ratio": round(float(np.mean(np.power(np.abs(db), q))) / max(float(np.mean(np.power(np.abs(dp[u]), q))), 1e-300), 4), "cross_d_over_bdq": round(float(np.mean(np.power(np.abs(db), q) - np.power(np.abs(ad), q) - np.power(np.abs(bd), q))) / max(float(np.mean(np.power(np.abs(bd), q))), 1e-300), 4), "joint_over_indep": round(jnt / max(ind, 1e-300), 4)}
+    return {"p": p, "alpha": alpha, "q": q, "kahane_ratio": round(kap, 6), "b_fourier": b_fourier, "tao_shells": shells, "kahane_rows": list(map(_one_b, bs_kahane))}
+
+
+__all__ = ["HAS_NUMPY", "TelescopingSyracuseMinHEngine", "build_syracuse_h_tower_np", "eval_subquadratic_laplace_slice_np", "eval_tao_fourier_and_kahane_np"]
+
+# APAF Bioinformatics | disjoint_telescoping_min_h_ops.py | Approved | 2026-12-25

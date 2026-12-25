@@ -12,6 +12,11 @@ import math
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from .disjoint_krasikov_lp_ops import rational_pow_lower
+from .disjoint_q1_primitives import (
+    coprime_mod_p as _coprime_mod_p,
+    exact_cycle_sum_step_frac as _exact_cycle_sum_step,
+    kirchhoff_lam as _kirchhoff_lam,
+)
 from .domain_base import BaseDomainAnalyzer
 
 try:
@@ -20,51 +25,6 @@ try:
     HAS_NUMPY = True
 except ImportError:
     HAS_NUMPY = False
-
-
-def _kirchhoff_lam(prime_p: int, s_exp: float) -> float:
-    return (float(prime_p) ** (s_exp - 1.0)) / (2.0 ** s_exp - 1.0)
-
-
-def _coprime_mod_p(prime_p: int, level_k: int) -> Tuple[int, ...]:
-    return tuple(filter(lambda r: r % prime_p != 0, range(prime_p ** level_k)))
-
-
-def _exact_cycle_sum_step(
-    prime_p: int,
-    c_offset: int,
-    level_k: int,
-    g_prev: Dict[int, Fraction],
-    w_even: Fraction,
-    w_odd: Fraction,
-) -> Dict[int, Fraction]:
-    """Compute exact `Fraction` `klCycleSum(g_prev)` on `R_k` (zero loops)."""
-    pk = prime_p ** level_k
-    pm = prime_p ** (level_k - 1)
-    d_cyc = (prime_p - 1) * pm
-    denom = Fraction(1) - (w_even ** d_cyc)
-    w_pows = reduce(
-        lambda acc, _j: acc + (acc[-1] * w_even,),
-        range(d_cyc - 1),
-        (Fraction(1),),
-    )
-
-    def _imm_reward(r: int) -> Fraction:
-        rem = (2 * r - c_offset) % pk
-        if rem % prime_p != 0:
-            return Fraction(0)
-        u = (rem // prime_p) % pm
-        return w_odd * g_prev[u] if u % prime_p != 0 else Fraction(0)
-
-    def _eval_r(r_start: int) -> Tuple[int, Fraction]:
-        def _step(acc: Tuple[int, Fraction], j: int) -> Tuple[int, Fraction]:
-            cur, tot = acc
-            return ((2 * cur) % pk, tot + w_pows[j] * _imm_reward(cur))
-
-        _, total = reduce(_step, range(d_cyc), (r_start, Fraction(0)))
-        return (r_start, total / denom)
-
-    return dict(map(_eval_r, _coprime_mod_p(prime_p, level_k)))
 
 
 def _cycle_order_and_table_np(level_k: int) -> Tuple[object, int, int]:

@@ -43,6 +43,7 @@ import CollatzAnalytic.KrasikovDoobRankOneMixingAndDirichletEnergyCore
 import CollatzAnalytic.KrasikovDoobTowerNilpotencyAndPolicyKLCore
 import CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore
 import CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore
+import CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -88,7 +89,10 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#662` (`KrasikovBellmanMartingaleQuotientAndL2EnergyCore`), and
 - `#663` (`KrasikovOperatorL2SandwichAndDoobKLConvergenceCore`), and
 - `#664` (`KrasikovDoobRankOneMixingAndDirichletEnergyCore`), and
-- `#665` (`KrasikovDoobTowerNilpotencyAndPolicyKLCore`).
+- `#665` (`KrasikovDoobTowerNilpotencyAndPolicyKLCore`), and
+- `#666` (`KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore`), and
+- `#667` (`KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore`), and
+- `#668` (`KrasikovNegativeMomentElevationAndBootstrapCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -254,5 +258,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Truncated-Geometric Kernel Laws & Thermodynamic Free-Energy Core (#667)
 #check @CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore.krasikov_doob_geometric_kernel_and_thermodynamic_free_energy_core
 #print axioms CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore.krasikov_doob_geometric_kernel_and_thermodynamic_free_energy_core
+
+-- Full-Wrap Policy Independence, Odometer Isometry, Martingale Orthogonality & Negative-Moment Elevation (#668)
+#check @CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core
+#print axioms CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-25 -/

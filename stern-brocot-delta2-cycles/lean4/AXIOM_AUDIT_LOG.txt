@@ -28839,6 +28839,154 @@ CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore.krasik
 'CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore.krasikov_doob_geometric_kernel_and_thermodynamic_free_energy_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core : (∀
+    {p B k : ℕ} {c : ℤ} {α : ℝ} {σ₁ σ₂ : ℕ → ℕ} {u : ℕ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          2 ≤ B →
+            0 < α →
+              CollatzAnalytic.KrasikovDoobPolicyReversedKLBase.IsLiftPolicy p B σ₁ →
+                CollatzAnalytic.KrasikovDoobPolicyReversedKLBase.IsLiftPolicy p B σ₂ →
+                  k ≤ B - 1 →
+                    u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B →
+                      CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.klPolicyIter p c B α σ₁
+                          k (fun x => 1) u =
+                        CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.klPolicyIter p c B α
+                          σ₂ k (fun x => 1) u) ∧
+  (∀ {p Δ : ℕ} {u : ℤ},
+      Nat.Prime p →
+        1 ≤ Δ →
+          p ∣ 2 ^ Δ - 1 →
+            CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.odometerShiftInt p Δ u ≠ u ∧
+              padicValInt p
+                    (CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.odometerShiftInt p Δ u -
+                      u) +
+                  1 =
+                padicValNat p (2 ^ Δ - 1)) ∧
+    (∀ {p B c₁ c₂ k₀ : ℕ} {ψ : ℕ → ℕ} {ρ_tail : ℝ} (F G : ℕ → ℝ),
+        Nat.Prime p →
+          1 ≤ k₀ →
+            k₀ ≤ B →
+              CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.IsFiltrationPreservingBij p B
+                  c₁ c₂ ψ →
+                (∀ u ∈ CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.classModP p B c₁,
+                    0 ≤ F u) →
+                  (∀ v ∈ CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.classModP p B c₂,
+                      0 ≤ G v) →
+                    0 ≤ ρ_tail →
+                      (∀ k ∈ Finset.Icc (k₀ + 1) B,
+                          (CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP p B
+                              c₁ fun u =>
+                              CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.martDiffClassModP
+                                  p B c₁ k F u *
+                                CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.martDiffClassModP
+                                  p B c₁ k (fun x => G (ψ x)) u) ≤
+                            ρ_tail *
+                              √((CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP
+                                    p B c₁ fun u =>
+                                    CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.martDiffClassModP
+                                        p B c₁ k F u ^
+                                      2) *
+                                  CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP
+                                    p B c₁ fun u =>
+                                    CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.martDiffClassModP
+                                        p B c₁ k (fun x => G (ψ x)) u ^
+                                      2)) →
+                        (CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP p B c₁
+                            fun u => F u * G (ψ u)) ≤
+                          ↑p ^ (k₀ - 1) *
+                                CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP
+                                  p B c₁ F *
+                              CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP p
+                                B c₂ G +
+                            ρ_tail *
+                              √((CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP
+                                    p B c₁ fun u => F u ^ 2) *
+                                  CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.meanClassModP
+                                    p B c₂ fun v => G v ^ 2)) ∧
+      (∀ {p : ℕ} {α : ℝ},
+          Nat.Prime p →
+            p % 2 = 1 →
+              0 < α →
+                (∀ (τ : ℝ),
+                    0 < τ →
+                      τ < 1 →
+                        ∀ (ε : ℝ),
+                          0 < ε →
+                            ∃ M₀,
+                              1 ≤ M₀ ∧
+                                ∀ M ≥ M₀,
+                                  ∃ G,
+                                    ↑G ≤ ε * ↑M ∧
+                                      ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                                        ∃ j ≤ G,
+                                          τ ≤
+                                            CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α
+                                              M (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M) j r)) →
+                  CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+        (∀ {p : ℕ} {α q₀ : ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                0 < α →
+                  0 < q₀ →
+                    (∀ (M : ℕ),
+                        1 ≤ M →
+                          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                            0 < CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α M r) →
+                      (∃ C₀,
+                          0 < C₀ ∧
+                            ∀ (M : ℕ),
+                              1 ≤ M →
+                                CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α
+                                    M q₀ ≤
+                                  C₀) →
+                        (∀ (q : ℝ),
+                            0 < q →
+                              ∃ A θ,
+                                0 ≤ A ∧
+                                  0 ≤ θ ∧
+                                    θ < 1 ∧
+                                      ∀ (M : ℕ),
+                                        1 ≤ M →
+                                          CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse
+                                              p 1 α (M + 1) q ≤
+                                            A *
+                                                CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse
+                                                    p 1 α M (q / 2) ^
+                                                  2 +
+                                              θ *
+                                                CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse
+                                                  p 1 α M q) →
+                          CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+          (∀ {p : ℕ} {α C κ δ : ℝ},
+              Nat.Prime p →
+                p % 2 = 1 →
+                  0 < α →
+                    0 < C →
+                      0 < κ →
+                        0 < δ →
+                          (∀ (M : ℕ),
+                              1 ≤ M →
+                                ∀ (t : ℝ),
+                                  0 ≤ t →
+                                    CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.laplaceSyracuse p 1
+                                        α M t ≤
+                                      C * Real.exp (-κ * t ^ δ)) →
+                            CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+            ∀ {C_corr κ δ θ S_δ : ℝ},
+              1 ≤ C_corr →
+                0 < κ →
+                  0 < δ →
+                    0 < θ →
+                      0 < S_δ →
+                        1 < θ * S_δ →
+                          ∃ T₀,
+                            0 < T₀ ∧
+                              ∀ (t : ℝ), T₀ ≤ t → C_corr * Real.exp (-κ * θ * S_δ * t ^ δ) ≤ Real.exp (-κ * t ^ δ)
+'CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

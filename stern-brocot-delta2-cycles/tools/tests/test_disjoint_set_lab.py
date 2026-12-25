@@ -10,6 +10,7 @@ import unittest
 
 import collatz_cbr as cbr
 from collatz_cbr import cli as cbr_cli
+from collatz_cbr.wall1_lab.disjoint_pillai_superblock_ops import PillaiFinitenessAndSuperBlockEngine
 from collatz_cbr.wall1_lab import (
     BoundaryAntichainBuilder,
     CordobaKakeyaTubeAnalyzer,
@@ -217,8 +218,155 @@ class TestDisjointSetLab(unittest.TestCase):
         self.assertAlmostEqual(float(p3_b2["rho"]), 0.57589, places=4)
         self.assertLess(float(p3_b2["free_energy_residual"]), 1e-12)
 
+    def test_random_affine_exact_and_pushforward_mixing_q1_audit(self) -> None:
+        aff = SymbolicKirchhoffOperatorEngine().run_random_affine_and_parent_ratio_exact_audit()
+        self.assertFalse(bool(aff["collatz_conjecture_closed"]))
+        self.assertTrue(bool(aff["all_parent_ratio_exact"]))
+        self.assertTrue(bool(aff["all_affine_exact"]))
+        self.assertTrue(bool(aff["all_stat_exact"]))
+        self.assertTrue(bool(aff["all_ok"]))
+
+        m2 = Stage1VbarProbeEngine().run_pushforward_kernel_mixing_q1_audit(
+            specs=(("p3_a1", 3, 1.0, ((3, 1), (4, 2))), ("p3_a2", 3, 2.0, ((3, 1),)))
+        )
+        self.assertFalse(bool(m2["collatz_conjecture_closed"]))
+        if bool(m2["numpy_available"]):
+            from functools import reduce
+            rows = reduce(
+                lambda acc, reg: acc + tuple(reg["rows"]),
+                m2["regimes"],  # type: ignore[arg-type]
+                (),
+            )
+            self.assertEqual(len(rows), 3)
+            self.assertTrue(all(map(lambda r: float(r["max_mass_err"]) < 1e-10, rows)))
+            self.assertTrue(all(map(lambda r: float(r["max_dot_err"]) < 1e-10, rows)))
+
+    def test_primal_thermodynamic_phase_and_policy_dv_q1_audit(self) -> None:
+        sampler = DisjointBranchSetSampler(a_mult=3, c_offset=1)
+        res = sampler.run_primal_thermodynamic_phase_and_policy_dv_q1_audit(fast_mode=True)
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        b2 = res["pure_stdlib_b2_check"]
+        self.assertAlmostEqual(float(b2["rho"]), 0.57589, places=4)
+        self.assertLess(float(b2["free_energy_residual"]), 1e-10)
+        self.assertLessEqual(float(b2["exp_lb1"]), float(b2["rho"]) + 1e-8)
+        if bool(res["numpy_available"]):
+            p3_reg = res["regimes"][0]
+            p3_b2 = p3_reg["rows"][0]
+            self.assertAlmostEqual(float(p3_b2["rho"]), float(b2["rho"]), places=5)
+            self.assertLess(float(p3_b2["free_energy_residual"]), 1e-9)
+            self.assertLess(float(p3_b2["bellman_res"]), 1e-7)
+            self.assertLessEqual(float(p3_b2["exp_lb_B"]), float(p3_b2["rho"]) + 1e-8)
+            self.assertLessEqual(float(p3_b2["exp_lb_beta"]), float(p3_b2["rho"]) + 1e-8)
+            self.assertGreaterEqual(float(p3_b2["rho_greedy"]), float(p3_b2["rho"]) - 1e-8)
+            self.assertLessEqual(float(p3_b2["q_max_over_pi"]), float(p3_b2["rho_pow_neg_b"]) + 1e-6)
+
+    def test_qcusp_bootstrap_and_zech_gauss_q1_audit(self) -> None:
+        res = CordobaKakeyaTubeAnalyzer().run_qcusp_bootstrap_and_zech_gauss_q1_audit(fast_mode=True)
+        self.assertEqual(res["track"], "G1")
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        self.assertTrue(bool(res["stdlib_odo_isometry"]["all_ok"]))
+        self.assertTrue(bool(res["stdlib_gauss_exact"]["all_ok"]))
+        moms = dict(map(lambda r: (r["regime"], r), res["stdlib_moments_and_nb"]["moments"]))
+        self.assertLess(float(moms["p3_a1"]["e_cq"]), 1.0)
+        self.assertLess(float(moms["p5_twin"]["e_cq"]), 1.0)
+        self.assertGreater(float(moms["p3_a2"]["e_cq"]), 1.0)
+        self.assertGreater(float(moms["p5_a1"]["e_cq"]), 1.0)
+        if bool(res["numpy_available"]):
+            bar_rows = res["g1a_qcusp_barrier"]["barrier_rows"]
+            self.assertTrue(all(map(lambda r: bool(r["clears_1e12"]), filter(lambda r: r["regime"] in ("p3_a1", "p5_twin"), bar_rows))))
+            self.assertTrue(all(map(lambda r: float(r["t0_sign"]) > 0.0, filter(lambda r: r["regime"] in ("p3_a2", "p5_a1"), bar_rows))))
+            self.assertTrue(all(map(lambda g: float(g["max_err"]) < 1e-12, res["g1c_zech_gauss_dispersion"]["gauss_matrix_checks"])))
+            self.assertLess(float(res["g1d_truncated_subifs"]["full_wrap_parity_err"]), 1e-12)
+            p3_boot = next(filter(lambda r: r["regime"] == "p3_a1", res["g1b_deep_bootstrap"]["regimes"]))
+            self.assertGreater(float(p3_boot["min_theta_all"]), 0.5)
+
+    def test_ultrametric_martingale_and_neg_moment_q1_audit(self) -> None:
+        res = DisjointSetViewAnalyzer().run_ultrametric_martingale_and_neg_moment_q1_audit(fast_mode=True)
+        self.assertEqual(res["track"], "H1")
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        std_regs = dict(map(lambda r: (r["regime"], r), res["stdlib_exact_checks"]["regimes"]))
+        self.assertLess(float(std_regs["p3_a1"]["rho_q"]), 1.0)
+        self.assertLess(float(std_regs["p5_twin"]["rho_q"]), 1.0)
+        self.assertGreater(float(std_regs["p3_a2"]["rho_q"]), 1.0)
+        self.assertGreater(float(std_regs["p5_a1"]["rho_q"]), 1.0)
+        self.assertTrue(bool(res["stdlib_exact_checks"]["p3_a1_b2_orth_ok"]))
+        if bool(res["numpy_available"]):
+            mt_rows = res["h1a_multitype_qcusp"]["rows"]
+            self.assertTrue(all(map(lambda r: bool(r["clears_1e12"]), filter(lambda r: r["regime"] in ("p3_a1", "p5_twin"), mt_rows))))
+            self.assertTrue(all(map(lambda r: float(r["rho_q"]) > 1.0, filter(lambda r: r["regime"] in ("p3_a2", "p5_a1"), mt_rows))))
+            p3_el = next(filter(lambda r: r["regime"] == "p3_a1", res["h1b_ultrametric_elevation"]["regimes"]))
+            self.assertTrue(all(map(lambda qr: float(qr["max_orth_err"]) < 1e-10, p3_el["rows"][0]["q_rows"])))
+            p3_gp = next(filter(lambda r: r["regime"] == "p3_a1", res["h1d_doubling_cycle_gaps"]["regimes"]))
+            self.assertLessEqual(float(p3_gp["rows"][0]["gaps"][0]["lb"]), float(p3_gp["rows"][0]["min_h"]) + 1e-6)
+
+    def test_laplace_powerlaw_bootstrap_and_decorrelation_q1_audit(self) -> None:
+        res = DisjointSetViewAnalyzer().run_laplace_powerlaw_bootstrap_and_decorrelation_q1_audit(fast_mode=True)
+        self.assertEqual(res["track"], "I1")
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        st = res["stdlib_exact_checks"]
+        self.assertTrue(bool(st["exact_2branch_ok"]))
+        self.assertTrue(bool(st["carry4_row_stochastic_ok"]))
+        self.assertAlmostEqual(float(st["carry4_quarter_sum_abs"]), 1.0, places=9)
+        kah = dict(map(lambda r: (r["regime"], float(r["kahane_ratio"])), st["kahane_rows"]))
+        self.assertLess(kah["p3_a1"], 1.0)
+        self.assertLess(kah["p5_twin"], 1.0)
+        self.assertGreater(kah["p3_a2"], 1.0)
+        self.assertGreater(kah["p5_a1"], 1.0)
+        if bool(res["numpy_available"]):
+            self.assertLess(float(res["i1b_h2_prime_bootstrap"]["max_dft_err"]), 1e-11)
+            i1a = dict(map(lambda r: (r["regime"], r), res["i1a_h1_and_lq_martingale"]["regimes"]))
+            self.assertLess(
+                float(i1a["p3_a1"]["rows"][-1]["max_c_phi"]["200"]),
+                float(i1a["p3_a2"]["rows"][-1]["max_c_phi"]["200"]),
+            )
+            self.assertTrue(bool(res["i1b_h2_prime_bootstrap"]["regimes"][0]["rows"][-1]["bootstrap_by_k0"]))
+            p3_d = next(filter(lambda r: r["regime"] == "p3_a1", res["i1d_b12_doubling_gaps"]["regimes"]))
+            self.assertLessEqual(float(p3_d["rows"][0]["gaps"][0]["lb"]), float(p3_d["rows"][0]["min_h"]) + 1e-6)
+
+    def test_subquadratic_decoupling_and_general_h1_q1_audit(self) -> None:
+        res = SymbolicKirchhoffOperatorEngine().run_subquadratic_decoupling_and_general_h1_q1_audit(fast_mode=True)
+        self.assertEqual(res["track"], "J1")
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        st = res["stdlib_exact_checks"]
+        self.assertTrue(bool(st["all_ok"]))
+        self.assertEqual(st["eq_err_h_p3"], "0")
+        self.assertEqual(st["eq_err_d_p3"], "0")
+        self.assertEqual(st["eq_err_h_p5"], "0")
+        self.assertTrue(bool(st["hellinger_cs_p3_ok"]))
+        if bool(res["numpy_available"]):
+            j1a = dict(map(lambda r: (r["regime"], r), res["j1a_wd_eps_and_m3"]["regimes"]))
+            self.assertGreater(float(j1a["p3_a1"]["rows"][-1]["quantile_rows"][-1]["min_gamma_Lap"]), 1.5)
+            self.assertGreater(float(j1a["p5_twin"]["rows"][-1]["quantile_rows"][-1]["min_gamma_Lap"]), 1.5)
+            m1 = dict(map(lambda r: (r["regime"], r), res["j1b_m1_coupled_kernel"]["regimes"]))
+            self.assertLess(float(m1["p3_a1"]["rows"][-1]["s2"]), 1.0)
+            j1c = dict(map(lambda r: (r["regime"], r), res["j1c_general_h1_tao_kahane"]["regimes"]))
+            self.assertLess(float(j1c["p3_a1"]["kahane_ratio"]), 1.0)
+            self.assertLess(float(j1c["p5_twin"]["kahane_ratio"]), 1.0)
+            self.assertGreater(float(j1c["p3_a2"]["kahane_ratio"]), 1.0)
+            self.assertGreater(float(j1c["p5_a1"]["kahane_ratio"]), 1.0)
+            self.assertLess(float(j1c["p3_a1"]["kahane_rows"][0]["eq_err_h"]), 1e-12)
+            self.assertLess(float(j1c["p3_a1"]["kahane_rows"][0]["eq_err_d"]), 1e-12)
+
+    def test_ultrametric_muckenhoupt_and_odometer_cv0_q1_audit(self) -> None:
+        res = PillaiFinitenessAndSuperBlockEngine().run_ultrametric_muckenhoupt_and_odometer_cv0_q1_audit(fast_mode=True)
+        self.assertEqual(res["track"], "K1")
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        st = res["stdlib_exact_checks"]
+        self.assertTrue(bool(st["all_ok"]))
+        self.assertEqual(st["p5_l2_fib_err"], "0")
+        self.assertEqual(st["shell_scale_err"], "0")
+        self.assertEqual(st["odom_ann_err"], "0")
+        self.assertEqual(st["layer_cake_err"], "0")
+        if bool(res["numpy_available"]):
+            mk = dict(map(lambda r: (r["regime"], r), res["k1a_muckenhoupt"]["regimes"]))
+            self.assertTrue(all(map(lambda r: abs(float(r["rh_diff"])) < 1e-12, mk["p3_a1"]["rows"])))
+            self.assertTrue(all(map(lambda r: abs(float(r["rh_diff"])) < 1e-12, mk["p5_twin"]["rows"])))
+            self.assertLess(float(mk["p3_a1"]["rows"][-1]["a_inf_max"]), float(mk["p3_a2"]["rows"][-1]["a_inf_max"]))
+            self.assertLess(float(mk["p5_twin"]["rows"][-1]["a_inf_max"]), float(mk["p5_a1"]["rows"][-1]["a_inf_max"]))
+            self.assertGreater(float(mk["p3_a1"]["rows"][-1]["cf_q_star"]), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
 
-# APAF Bioinformatics | test_disjoint_set_lab.py | Approved | 2026-12-23
+# APAF Bioinformatics | test_disjoint_set_lab.py | Approved | 2026-12-25

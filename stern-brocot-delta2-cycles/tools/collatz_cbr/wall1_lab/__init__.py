@@ -366,6 +366,7 @@ _EXPORT_SPECS: Tuple[Tuple[str, Optional[Tuple[str, ...]]], ...] = (
     ("disjoint_strict_subadditivity_defect_ops", None),
     ("disjoint_general_period_block_ops", None),
     ("disjoint_projective_mahler_covering_ops", None),
+    ("disjoint_q1_primitives", None),
     ("disjoint_set_workbench", None),
     ("vertical_base3_corridor", (
         "VerticalBase3CorridorConfig",
