@@ -44,6 +44,7 @@ import CollatzAnalytic.KrasikovDoobTowerNilpotencyAndPolicyKLCore
 import CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore
 import CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore
 import CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore
+import CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -92,7 +93,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#665` (`KrasikovDoobTowerNilpotencyAndPolicyKLCore`), and
 - `#666` (`KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore`), and
 - `#667` (`KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore`), and
-- `#668` (`KrasikovNegativeMomentElevationAndBootstrapCore`).
+- `#668` (`KrasikovNegativeMomentElevationAndBootstrapCore`), and
+- `#669` (`KrasikovUltrametricMuckenhouptAndOdometerCv0Core`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -262,5 +264,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Full-Wrap Policy Independence, Odometer Isometry, Martingale Orthogonality & Negative-Moment Elevation (#668)
 #check @CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core
 #print axioms CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core
+
+-- Ultrametric Tree-Doubling, Convex Domination, Coifman-Fefferman, (CV_0), (WD_eps) & Odometer Annihilation (#669)
+#check @CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core
+#print axioms CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-25 -/

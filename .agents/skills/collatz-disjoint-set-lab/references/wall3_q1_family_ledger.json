@@ -3,12 +3,13 @@
   "updated": "2026-12-25",
   "collatz_conjecture_closed": false,
   "lean_668_status": "VERIFIED_NON_CLOSING",
-  "lean_669_status": "DEFERRED",
+  "lean_669_status": "VERIFIED_NON_CLOSING",
+  "lean_670_status": "DEFERRED",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
     "max_consecutive_zero_lean_rounds": 3,
-    "current_consecutive_zero_lean_rounds": 3
+    "current_consecutive_zero_lean_rounds": 0
   },
   "four_regimes": {
     "p3_a1": {
@@ -114,12 +115,13 @@
       "note": "Outside Mandelbrot cascade / Molchan-Liu stretched-exponential Laplace domination framework (Tracks F1, G1, H1, I1, & J1). Passed K-G1a (exact q-cusp barrier max <= 4.44e-16 on p3_a1 and p5_twin over [1e-24, 1e6], frozen fail t0_sign > 0), K-G1b (p3_a1 B=11 min_th >= 1.0128, p5_twin B=7 min_th >= 0.9072, anchor <= 0.567 vs frozen 0.895/0.802, p5_twin t=300 mt ratio 1.2865->1.0755 no rebound), and K-G1d (0^N-free power-law R^2 >= 0.982, exact parity 0.0). Single-step Zech high-conductor dispersion K-G1c logged DE-0410. Track H1 passed K-H1a..K-H1d (4/4 pass, Q1_AUDIT_CANDIDATE, backing non-closing #668). Track I1 passed K-I1a/K-I1d with K-I1b scoped pass and K-I1c diagnostic split (max_dft_err = 5.551e-16). Track J1 (j1_subquadratic_decoupling_audit.json, 38.24 s, peak RSS 491.44 MB, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE): K-J1a PASS (p3_a1 B=12 min_gamma_Lap = 2.3599..2.3914, umag(1e-5) = 0.0367 non-increasing; p5_twin B=7 min_gamma_Lap = 1.8615..1.8868, umag(1e-5) = 0.1943, mild B=6 bump 0.2158->0.2252->0.1943, tgt=1e-6 strictly falling 0.4438->0.1563; frozen t_q = 126636.86 / 30576.36 and Theta_4(200) -> 0.9677 / 0.8272); K-J1b KILLED -> DE-0411 (M-1 s_2 climbs 0.78615->0.92506 / 0.91695->0.97041; M-2 linf_growth = 2.9809 / 5.6932, l2_growth = 5.4531 / 12.0648; M-3 min_max decays 0.24105->0.13953 / 0.13628->0.04313 despite ~4.0x / ~7.5x ratio); K-J1c PASS (Tao Linf_shell 0.38490->0.02552 / 0.38777->0.03764, Kahane 0.946535/0.977860 < 1 vs frozen 1.062832/1.044221 > 1, eq_err <= 2.13e-14 unfrozen); K-J1d PASS (exact Fraction residuals 0, min_2br = 65393/932064, hellinger_cs_p3_ok = true). Family RETIRED at 2 kills; Lean #668 verified non-closing; Lean #669 remains DEFERRED pending 3-way strategy fork."
     },
     "W3-Q1-UltrametricMuckenhoupt-OdometerCondVanishing": {
-      "status": "ACTIVE",
-      "consecutive_kills": 1,
+      "status": "RETIRED",
+      "consecutive_kills": 2,
       "de_ids": [
-        "DE-0412"
+        "DE-0412",
+        "DE-0413"
       ],
-      "kill_summary": "Track K1 (k1_ultrametric_muckenhoupt_cv0_audit.json, 4.591 s, peak RSS 810.61 MB, stdlib_all_ok = true, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE): K-K1a PASS (exact Fraction fib_err/parity_err/shell_scale_err/odom_ann_err/layer_cake_err = 0, [2/7, 11/7] monotone, RH_q cylinder vs shell diff <= 7.77e-15, A_inf 1.4964->1.7908 / 1.3447->1.7690 vs exploding frozen 32.4116 / 4.6914); K-K1c PASS (p3_a1 odom Linf = 0.01232, L2 = 0.6837, flat G_M(0.5) = 9 across M=8..13; p5_twin odom Linf = 0.02371, L2 = 0.8350, G_8(0.5) = 33 vs frozen L2 = 8.1709 / 2.5051, G = 89 / 48); K-K1b KILLED -> DE-0412 (E-1 sum_over_m2q = 2.79021..10.99559 / 5.03325..1048.498 > 1; E-2 maurer_excess_lam2 positive on frozen controls too; E-3 deep-cylinder c_norm/q hits 2.03x..3.10x matching frozen p3_a2). Family remains ACTIVE (1 kill left before Pattern #18 retirement); Stage-2 Lean #669 cleared rust_sieve treadmill-audit (ApprovedForLean) and remains DEFERRED pending user approval."
+      "kill_summary": "Track K1 (k1_ultrametric_muckenhoupt_cv0_audit.json, 4.591 s, peak RSS 810.61 MB, stdlib_all_ok = true, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE) banked unconditional Lean #669 (K-R1..K-R5 + J-R2, discharging hbase of #668 Theorem 4c), while K-K1b killed E-1/E-2/E-3 (DE-0412). Final outside-machinery shot (run_w3_outside_falsifier.py, 330.967 s, peak 560.86 MB, plus run_c3_exact_check.py) killed C1-S1 (Q1_AUDIT_KILLED; p3_a1 q=2 k0 drifts 7->10, s2k7=46.22x/17.78x thr; q=4 k0 drifts to M+1, 13,098x; p5_twin q=2 645.90x; phase-inverted rho_k), C2-H1 (paper-gate BLOCKED; p3_a1 H2 falls 0.4703->0.4185 at rho=1.00 and 0.6807->0.5434 at rho=1.40..1.60; typical-vs-everywhere gap), and C3-P1 (paper-gate BLOCKED; N(r_min, star_win)=0 through p3_a1 M=12 and p5_twin M=8; Pattern #8 Laplace reformulation) (DE-0413). Triggers mandatory Pattern #18 retirement at 2 kills; all 8 Wall 3 Q1 families are now RETIRED. Lean #669 verified non-closing; Lean #670 remains DEFERRED; collatz_conjecture_closed = false."
     }
   }
 }

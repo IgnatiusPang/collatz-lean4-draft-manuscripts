@@ -28987,6 +28987,140 @@ CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odomete
 'CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.krasikov_odometer_martingale_orthogonality_and_negative_moment_elevation_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core : (∀
+    {c : ℤ},
+    ¬3 ∣ c →
+      ∀ (M r : ℕ),
+        r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M + 1) →
+          2 / 7 * CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M (r % 3 ^ (1 + M)) ≤
+              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 (M + 1) r ∧
+            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 (M + 1) r ≤
+              11 / 7 *
+                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M (r % 3 ^ (1 + M))) ∧
+  (∃ C_RH,
+      1 ≤ C_RH ∧
+        ∀ {c : ℤ} {M k r₀ : ℕ},
+          ¬3 ∣ c →
+            k ≤ M →
+              r₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) →
+                (CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP 3 M k r₀ fun r =>
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M r ^ (3 / 2)) ≤
+                  C_RH *
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 k
+                        (r₀ % 3 ^ (1 + k)) ^
+                      (3 / 2)) ∧
+    (∃ α₀ qStar q₀ C_A C₀ C_Lap C_BMO,
+        0 < α₀ ∧
+          α₀ < 1 ∧
+            0 < qStar ∧
+              0 < q₀ ∧
+                q₀ < qStar ∧
+                  0 < C_A ∧
+                    0 < C₀ ∧
+                      0 < C_Lap ∧
+                        0 < C_BMO ∧
+                          (∀ (M : ℕ),
+                              1 ≤ M →
+                                CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse 3 1 1
+                                    M q₀ ≤
+                                  C₀) ∧
+                            (∀ (M : ℕ),
+                                1 ≤ M →
+                                  ∀ (t : ℝ),
+                                    0 < t →
+                                      CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.laplaceSyracuse 3
+                                          1 1 M t ≤
+                                        C_Lap * t ^ (-q₀)) ∧
+                              (∀ {c : ℤ} {M k r₀ : ℕ},
+                                  ¬3 ∣ c →
+                                    k ≤ M →
+                                      r₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) →
+                                        CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                              3 M k r₀
+                                              (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                3 c 1 M) *
+                                            (CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                                3 M k r₀ fun r =>
+                                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                    3 c 1 M r ^
+                                                  (-q₀)) ^
+                                              (1 / q₀) ≤
+                                          C_A) ∧
+                                ∀ {c : ℤ} {M k r₀ : ℕ},
+                                  ¬3 ∣ c →
+                                    k ≤ M →
+                                      r₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) →
+                                        (CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                            3 M k r₀ fun r =>
+                                            |Real.log
+                                                  (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                    3 c 1 M r) -
+                                                Real.log
+                                                  (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                    3 c 1 k (r₀ % 3 ^ (1 + k)))|) ≤
+                                          C_BMO) ∧
+      (∀ {M r : ℕ},
+          r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (2 + M) →
+            ∃ w₁ w₂,
+              w₁ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) ∧
+                w₂ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) ∧
+                  w₁ % 3 = 1 ∧
+                    w₂ % 3 = 2 ∧
+                      3 / 64 *
+                          (CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 1 M w₁ +
+                            CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 1 M w₂) ≤
+                        CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 1 (M + 1) r) ∧
+        ((∀ (q : ℝ),
+              0 < q →
+                ∃ A θ,
+                  0 ≤ A ∧
+                    0 ≤ θ ∧
+                      θ < 1 ∧
+                        ∀ (M : ℕ),
+                          1 ≤ M →
+                            CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse 3 1 1
+                                (M + 1) q ≤
+                              A *
+                                  CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse 3 1
+                                      1 M (q / 2) ^
+                                    2 +
+                                θ *
+                                  CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse 3 1
+                                    1 M q) →
+            CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 = 1) ∧
+          (∀ {c_min ε C_corr : ℝ},
+              0 < c_min →
+                c_min < 1 →
+                  0 < ε →
+                    1 ≤ C_corr →
+                      (∀ (M : ℕ),
+                          1 ≤ M →
+                            ∀ (t : ℝ),
+                              0 < t →
+                                CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.laplaceSyracuse 3 1 1
+                                    (M + 1) t ≤
+                                  C_corr *
+                                    CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.laplaceSyracuse 3 1
+                                        1 M (c_min * t) ^
+                                      (1 + ε)) →
+                        CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 = 1) ∧
+            ∀ {k u : ℕ},
+              1 ≤ k →
+                ∀ (f : ℕ → ℝ),
+                  (∀ (x : ℕ), f (x % 3 ^ k) = f x) →
+                    f (u % 3 ^ (k - 1)) + f (u % 3 ^ (k - 1) + 3 ^ (k - 1)) + f (u % 3 ^ (k - 1) + 2 * 3 ^ (k - 1)) =
+                        0 →
+                      padicValNat 3 (2 ^ (2 * 3 ^ (k - 1)) - 1) = k ∧
+                        1 / 3 *
+                            ∑ j ∈ Finset.range 3,
+                              f
+                                ((CollatzAnalytic.KrasikovDoobOdometerIsometryAndMartingaleOrthogonalityBase.odometerShiftModP
+                                      3 k (2 * 3 ^ (k - 1)))^[j]
+                                  u) =
+                          0
+'CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →
