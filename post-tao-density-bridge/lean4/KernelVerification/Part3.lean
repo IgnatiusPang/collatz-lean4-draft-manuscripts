@@ -25,11 +25,13 @@ import PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore
 import PostTaoBridge.OddCHarmonicPotentialAndValuationRunCore
 import PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore
 import PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore
+import PostTaoBridge.OddCLogAveragingPassOptBase
+import PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#249`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#250`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -111,5 +113,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c Global Korec Excursion Density, M_alpha(c) Summability, & Harmonic Hazard-Entropy (#249)
 #check @PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.odd_c_korec_excursion_density_global_min_and_hazard_entropy_core
 #print axioms PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.odd_c_korec_excursion_density_global_min_and_hazard_entropy_core
+
+-- Odd-c 1A-ii Phase 1: Log-Averaging Outer Reduction & Syracuse Bijection (#250)
+#check @PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore.odd_c_log_averaging_first_passage_and_bijection_phase1_core
+#print axioms PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore.odd_c_log_averaging_first_passage_and_bijection_phase1_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

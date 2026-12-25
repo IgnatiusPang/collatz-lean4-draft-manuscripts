@@ -5207,3 +5207,76 @@ PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.odd_c_korec_excursio
 'PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.odd_c_korec_excursion_density_global_min_and_hazard_entropy_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore.odd_c_log_averaging_first_passage_and_bijection_phase1_core : (∀
+    (c n : ℕ),
+    PostTaoBridge.OddCModularTwistedTransferCore.collatzOrbitAbsMinC (↑c) n =
+      PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n) ∧
+  (∀ (c : ℕ),
+      c % 2 = 1 →
+        PostTaoBridge.OddCLogAveragingPassOptBase.SyracuseFirstPassageStabilizationC c →
+          PostTaoBridge.OddCModularTwistedTransferCore.TaoTheorem13HarmonicC ↑c) ∧
+    (∀ (c B₀ B₁ : ℕ),
+        B₀ ≤ B₁ →
+          ∀ (n : ℕ),
+            PostTaoBridge.OddCLogAveragingPassOptBase.passOptC c B₀ n =
+              (PostTaoBridge.OddCLogAveragingPassOptBase.passOptC c B₁ n).bind
+                (PostTaoBridge.OddCLogAveragingPassOptBase.passOptC c B₀)) ∧
+      (∀ (c B₀ B₁ : ℕ) (P Q : Option ℕ → ℝ),
+          PostTaoBridge.OddCLogAveragingPassOptBase.optTvDist B₀
+              (PostTaoBridge.OddCLogAveragingPassOptBase.bindPassC c B₀ B₁ P)
+              (PostTaoBridge.OddCLogAveragingPassOptBase.bindPassC c B₀ B₁ Q) ≤
+            PostTaoBridge.OddCLogAveragingPassOptBase.optTvDist B₁ P Q) ∧
+        (∀ (c m n : ℕ),
+            1 ≤ n →
+              2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c m n).sum *
+                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[m] n =
+                3 ^ m * n +
+                  PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c
+                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c m n)) ∧
+          (∀ (c m z : ℕ),
+              c % 2 = 1 →
+                ∀ (hc3 : c % 3 ≠ 0),
+                  1 ≤ m →
+                    1 ≤ z →
+                      z % 2 = 1 →
+                        ∀ (l : List ℕ),
+                          l.length = m →
+                            (∀ a ∈ l, 1 ≤ a) →
+                              ((∃ n,
+                                    1 ≤ n ∧
+                                      n % 2 = 1 ∧
+                                        PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c m n = l ∧
+                                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[m] n = z) ↔
+                                  (PostTaoBridge.OddCModularTwistedTransferCore.mulOddCEquiv (↑c) m ⋯).symm ↑z =
+                                      PostTaoBridge.TwistedPrefixGoodInjectivity.syracIterOffset
+                                        (PostTaoBridge.TwistedPrefixGoodInjectivity.halfMod3Pow m) l.reverse ∧
+                                    PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c l < 2 ^ l.sum * z) ∧
+                                ∀ (n : ℕ),
+                                  1 ≤ n →
+                                    n % 2 = 1 →
+                                      PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c m n = l →
+                                        (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[m] n = z →
+                                          n =
+                                            (2 ^ l.sum * z -
+                                                PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c l) /
+                                              3 ^ m) ∧
+            (∀ (Y α : ℝ),
+                2 ≤ Y →
+                  1 < α →
+                    ⌈Y⌉₊ + 4 ≤ ⌈Y ^ α⌉₊ →
+                      (α - 1) * Real.log Y / 2 - 4 / Y ≤ PostTaoBridge.OddCLogAveragingPassOptBase.oddShellWeight Y α ∧
+                        PostTaoBridge.OddCLogAveragingPassOptBase.oddShellWeight Y α ≤
+                          (α - 1) * Real.log Y / 2 + 4 / Y) ∧
+              (∀ (a b Q r : ℕ),
+                  1 ≤ a →
+                    a ≤ b →
+                      1 ≤ Q →
+                        ∑ n ∈ Finset.Ico a b with n % Q = r % Q, (↑n)⁻¹ ≤ 1 / ↑Q * (Real.log (↑b / ↑a) + 2 * ↑Q / ↑a)) ∧
+                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 1 = 1 ∧
+                    PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+                      PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23 ∧
+                        PostTaoBridge.OddCLogAveragingPassOptBase.passOptC 5 19 23 = none) ∧
+                  ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore.odd_c_log_averaging_first_passage_and_bijection_phase1_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
