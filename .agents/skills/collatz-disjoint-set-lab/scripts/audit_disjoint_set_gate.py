@@ -135,6 +135,16 @@ def evaluate_q1_paper_gate(
     if claims_linf and not controls_rmax:
         errors.append("Global L^infty decay claim lacks explicit r_max corner control (DE-0394 / DE-0401).")
 
+    fam_values = (
+        tuple(filter(lambda v: isinstance(v, dict), families.values()))
+        if isinstance(families, dict)
+        else ()
+    )
+    active_families_count = len(
+        tuple(filter(lambda info: str(info.get("status", "UNKNOWN")) != "RETIRED", fam_values))
+    )
+    all_registered_families_retired = bool(fam_values) and (active_families_count == 0)
+
     checks = {
         "family_sunset_ok": family_sunset_ok,
         "four_regime_ok": four_regime_ok,
@@ -146,7 +156,7 @@ def evaluate_q1_paper_gate(
     fork_req = cur_zero_lean >= max_zero_lean
     advisory = (
         f"Strategy fork required ({cur_zero_lean} consecutive zero-Lean rounds >= {max_zero_lean}): "
-        "import an outside mathematical framework, pivot to Wall 1/2, or bank the Lean #667 milestone."
+        "import an outside mathematical framework, pivot to Wall 1/2, or bank the latest verified Lean milestone."
         if fork_req
         else "Within consecutive zero-Lean round budget."
     )
@@ -156,6 +166,8 @@ def evaluate_q1_paper_gate(
         "ansatz_family": fam_name,
         "checks": checks,
         "errors": errors,
+        "active_families_count": active_families_count,
+        "all_registered_families_retired": all_registered_families_retired,
         "strategy_fork_required": fork_req,
         "advisory": advisory,
         "collatz_conjecture_closed": False,
@@ -252,7 +264,27 @@ def _run_self_test() -> int:
     sp_ck = dict(sp_ok, survives_cramer_kakutani_corner=False)
     sp_dom = dict(sp_ok, closed_operator_transfer_proved=False)
 
+    live_policy = ledger.get("sunset_policy") or {}
+    expected_live_fork = int(live_policy.get("current_consecutive_zero_lean_rounds", 0)) >= int(  # type: ignore[union-attr]
+        live_policy.get("max_consecutive_zero_lean_rounds", 3)  # type: ignore[union-attr]
+    )
+    live_families = ledger.get("families") or {}
+    live_fam_vals = (
+        tuple(filter(lambda v: isinstance(v, dict), live_families.values()))
+        if isinstance(live_families, dict)
+        else ()
+    )
+    expected_active = len(
+        tuple(filter(lambda info: str(info.get("status", "UNKNOWN")) != "RETIRED", live_fam_vals))
+    )
+    expected_all_retired = bool(live_fam_vals) and (expected_active == 0)
+    synth_ledger = dict(
+        ledger,
+        sunset_policy=dict(live_policy, current_consecutive_zero_lean_rounds=3),  # type: ignore[arg-type]
+    )
+
     q_ok = evaluate_q1_paper_gate(sp_ok, ledger)
+    q_synth_fork = evaluate_q1_paper_gate(sp_ok, synth_ledger)
     q_ret = evaluate_q1_paper_gate(sp_ret, ledger)
     q_alpha = evaluate_q1_paper_gate(sp_alpha, ledger)
     q_ck = evaluate_q1_paper_gate(sp_ck, ledger)
@@ -277,7 +309,10 @@ def _run_self_test() -> int:
         and evaluate_disjoint_set_gate(killed_stage3)["verdict"] == "STAGE1_ONLY_NO_STAGE3_SEP"
         and evaluate_disjoint_set_gate(bad_defect)["verdict"] == "GATE_FAILED"
         and q_ok["verdict"] == "Q1_PAPER_GATE_PASSED"
-        and bool(q_ok["strategy_fork_required"])
+        and (bool(q_ok["strategy_fork_required"]) == expected_live_fork)
+        and (q_synth_fork["strategy_fork_required"] is True)
+        and (int(q_ok["active_families_count"]) == expected_active)  # type: ignore[arg-type]
+        and (bool(q_ok["all_registered_families_retired"]) == expected_all_retired)
         and q_ret["verdict"] == "Q1_PAPER_GATE_BLOCKED"
         and q_alpha["verdict"] == "Q1_PAPER_GATE_BLOCKED"
         and q_ck["verdict"] == "Q1_PAPER_GATE_BLOCKED"
@@ -289,6 +324,10 @@ def _run_self_test() -> int:
     print(json.dumps({
         "self_test_passed": ok,
         "q1_paper_gate_ok": q_ok["verdict"],
+        "live_strategy_fork_required": bool(q_ok["strategy_fork_required"]),
+        "synthetic_fork_triggered": bool(q_synth_fork["strategy_fork_required"]),
+        "active_families_count": int(q_ok["active_families_count"]),  # type: ignore[arg-type]
+        "all_registered_families_retired": bool(q_ok["all_registered_families_retired"]),
         "q1_retired_blocked": q_ret["verdict"],
         "q1_alpha_blocked": q_alpha["verdict"],
         "q1_ck_blocked": q_ck["verdict"],
@@ -333,4 +372,4 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 if __name__ == "__main__":
     sys.exit(main())
 
-# APAF Bioinformatics | audit_disjoint_set_gate.py | Approved | 2026-12-25
+# APAF Bioinformatics | audit_disjoint_set_gate.py | Approved | 2026-12-26

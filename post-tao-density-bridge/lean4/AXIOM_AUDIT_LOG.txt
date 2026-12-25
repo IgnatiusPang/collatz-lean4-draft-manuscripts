@@ -5112,3 +5112,98 @@ PostTaoBridge.OddCSuffixMinAscRunAndRemainderOscillationCore.odd_c_suffix_min_as
 'PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore.odd_c_harmonic_moments_excursion_and_congruence_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.odd_c_korec_excursion_density_global_min_and_hazard_entropy_core : (∀
+    {c : ℕ},
+    c % 2 = 1 →
+      ∀ {γ β : ℝ},
+        Real.log 3 / Real.log 4 < γ →
+          γ ≤ 1 →
+            PostTaoBridge.OddCSubUnitEntropyBootstrapBase.binaryEntropyC (γ * (Real.log 2 / Real.log 3)) < β →
+              β < 1 →
+                ∃ C,
+                  0 < C ∧
+                    (∀ (N : ℕ),
+                        1 ≤ N →
+                          PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                              (PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCKorecExcursionSet c γ) N ≤
+                            C * ↑N ^ (-(1 - β))) ∧
+                      PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+                          (PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCKorecExcursionSet c γ) ∧
+                        PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+                            (PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCKorecExcursionSet c γ) ∧
+                          ∀ (N : ℕ),
+                            1 ≤ N →
+                              PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                  {n | PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.OddCMinBound c ⌊↑n ^ γ⌋₊ n}
+                                  N ≤
+                                C * ↑N ^ (-(1 - β))) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        ∀ {α : ℝ},
+          0 < α →
+            ∃ C,
+              0 < C ∧
+                (∀ (X : ℕ),
+                    1 ≤ X →
+                      ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount
+                            (PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCGlobalMinSet c α) X) ≤
+                        C * ↑X ^ (19 / 20)) ∧
+                  Summable fun n =>
+                    if n ∈ PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCGlobalMinSet c α then
+                      1 / ↑n ^ (19 / 20)
+                    else 0) ∧
+    (1 ∈ PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCGlobalMinSet 5 1 ∧
+        19 ∈ PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCGlobalMinSet 5 1 ∧
+          23 ∈ PostTaoBridge.OddCKorecPowerDensityAndGlobalMinBase.oddCGlobalMinSet 5 1) ∧
+      (Real.log 3 / Real.log 4 < 1 ∧
+          1 < Real.log 5 / Real.log 4 ∧ Real.log 2 / Real.log 5 < 1 / 2 ∧ 1 / 2 < Real.log 2 / Real.log 3) ∧
+        (PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.shannonBinNat (1 / 3) / (1 / 3) =
+              Real.log (27 / 4) ∧
+            PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.shannonBinNat (1 / 5) / (1 / 5) =
+              Real.log (3125 / 256)) ∧
+          (∀ {c : ℕ},
+              1 ≤ c →
+                c % 2 = 1 →
+                  c % 3 ≠ 0 →
+                    ∀ {u : ℕ → ℕ},
+                      (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+                        Function.Injective u →
+                          ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c) (N : ℕ),
+                            have p :=
+                              PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.oddCHarmonicProb c hstep N;
+                            have Q :=
+                              PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.oddCHarmonicTail c hstep N;
+                            have h :=
+                              PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.oddCHarmonicHazard c hstep N;
+                            have H :=
+                              PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.oddCHarmonicTruncEnt c hstep
+                                N;
+                            have Δ₀ :=
+                              p 0 *
+                                (PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.shannonBinNat (h 0) / h 0 -
+                                  Real.log (27 / 4));
+                            (∀ (k : ℕ),
+                                0 < p k ∧
+                                  0 < Q k ∧
+                                    0 < h k ∧
+                                      h k < 1 / 3 ∧
+                                        p k / Q k = h k ∧ Q k - Q (k + 1) = p k ∧ Q (k + 1) = (1 - h k) * Q k) ∧
+                              ∑' (k : ℕ), p k = 1 ∧
+                                Filter.Tendsto Q Filter.atTop (nhds 0) ∧
+                                  (∀ (k : ℕ), 1 ≤ k → (2 / 3) ^ k < Q k) ∧
+                                    (∀ (K : ℕ), 1 ≤ K → 2 * (1 - (2 / 3) ^ K) < ∑ m ∈ Finset.Icc 1 K, Q m) ∧
+                                      (∀ (K : ℕ),
+                                          H K - Q K * Real.log (Q K) =
+                                            ∑ k ∈ Finset.range K,
+                                              p k *
+                                                (PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.shannonBinNat
+                                                    (h k) /
+                                                  h k)) ∧
+                                        0 < Δ₀ ∧
+                                          (∀ (K : ℕ),
+                                              1 ≤ K → Real.log (27 / 4) * (1 - Q K) + Δ₀ ≤ H K - Q K * Real.log (Q K)) ∧
+                                            ∃ K₀, ∀ (K : ℕ), K₀ ≤ K → Real.log (27 / 4) < H K) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore.odd_c_korec_excursion_density_global_min_and_hazard_entropy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

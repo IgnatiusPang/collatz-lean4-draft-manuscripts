@@ -1,10 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "collatz_conjecture_closed": false,
   "lean_668_status": "VERIFIED_NON_CLOSING",
   "lean_669_status": "VERIFIED_NON_CLOSING",
-  "lean_670_status": "DEFERRED",
+  "lean_670_status": "VERIFIED_NON_CLOSING",
+  "lean_671_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -121,7 +122,25 @@
         "DE-0412",
         "DE-0413"
       ],
-      "kill_summary": "Track K1 (k1_ultrametric_muckenhoupt_cv0_audit.json, 4.591 s, peak RSS 810.61 MB, stdlib_all_ok = true, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE) banked unconditional Lean #669 (K-R1..K-R5 + J-R2, discharging hbase of #668 Theorem 4c), while K-K1b killed E-1/E-2/E-3 (DE-0412). Final outside-machinery shot (run_w3_outside_falsifier.py, 330.967 s, peak 560.86 MB, plus run_c3_exact_check.py) killed C1-S1 (Q1_AUDIT_KILLED; p3_a1 q=2 k0 drifts 7->10, s2k7=46.22x/17.78x thr; q=4 k0 drifts to M+1, 13,098x; p5_twin q=2 645.90x; phase-inverted rho_k), C2-H1 (paper-gate BLOCKED; p3_a1 H2 falls 0.4703->0.4185 at rho=1.00 and 0.6807->0.5434 at rho=1.40..1.60; typical-vs-everywhere gap), and C3-P1 (paper-gate BLOCKED; N(r_min, star_win)=0 through p3_a1 M=12 and p5_twin M=8; Pattern #8 Laplace reformulation) (DE-0413). Triggers mandatory Pattern #18 retirement at 2 kills; all 8 Wall 3 Q1 families are now RETIRED. Lean #669 verified non-closing; Lean #670 remains DEFERRED; collatz_conjecture_closed = false."
+      "kill_summary": "Track K1 (k1_ultrametric_muckenhoupt_cv0_audit.json, 4.591 s, peak RSS 810.61 MB, stdlib_all_ok = true, Q1_PAPER_GATE_PASSED, Q1_AUDIT_CANDIDATE) banked unconditional Lean #669 (K-R1..K-R5 + J-R2, discharging hbase of #668 Theorem 4c), while K-K1b killed E-1/E-2/E-3 (DE-0412). Final outside-machinery shot (run_w3_outside_falsifier.py, 330.967 s, peak 560.86 MB, plus run_c3_exact_check.py) killed C1-S1 (Q1_AUDIT_KILLED; p3_a1 q=2 k0 drifts 7->10, s2k7=46.22x/17.78x thr; q=4 k0 drifts to M+1, 13,098x; p5_twin q=2 645.90x; phase-inverted rho_k), C2-H1 (paper-gate BLOCKED; p3_a1 H2 falls 0.4703->0.4185 at rho=1.00 and 0.6807->0.5434 at rho=1.40..1.60; typical-vs-everywhere gap), and C3-P1 (paper-gate BLOCKED; N(r_min, star_win)=0 through p3_a1 M=12 and p5_twin M=8; Pattern #8 Laplace reformulation) (DE-0413). Triggers mandatory Pattern #18 retirement at 2 kills; Lean #669 verified non-closing; collatz_conjecture_closed = false."
+    },
+    "W3-Q1-SymbolicPullbackElevation-JohnNirenberg": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "de_ids": [
+        "DE-0414",
+        "DE-0415"
+      ],
+      "kill_summary": "Overnight B2 Attack I (run_b2_symbolic_elevation.py, run_b2_stage1_addendum.py, independent audit_b2_stage1_independent.py, 1.647 s, RAM <= 256 MiB, p=3 M<=7, p=5 M<=5): both Q1 elevation routes failed K-B2b (Q1_AUDIT_KILLED). W3-A2 (DE-0414): even with exact sharp AM-GM prefactor eta^q (1-eta)^delta, p3_a1 block max_theta_emp=1.9839 (holder=2.0488), parity 10.7860 (holder=24.4248), p5_twin block 6.7158, parity 229.0961; Gram L^T L is PD on both p3_a1 (gap 0.6273) and frozen p3_a2 (gap 0.9413); K-packet worsens with K. W3-B2/W3-B3 (DE-0415): deep-cylinder BMO^- grows monotonically in M (p3_a1 25 mod 27: 0.226825->0.382267; 79 mod 81: 0.068660->0.169558; p5_twin 11 mod 25: 0.212404->0.327995), reproducing DE-0412 E-3; alpha_eff(n)=1.0 is a finite-M empty-set artefact. Triggers mandatory Pattern #18 retirement at 2 kills; all 9/9 Wall 3 Q1 families are now RETIRED. Unconditional structural bundle W3-C1 + W3-C2a + W3-B1 + W3-A3 cleared K-B2a, q1-paper-gate, and rust_sieve treadmill-audit (ApprovedForLean) and is kernel-verified as non-closing Lean #670 (918 = 670 + 248); collatz_conjecture_closed = false."
+    },
+    "W3-Strictness-AllAlphaCF-ShellLogDefect": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "de_ids": [
+        "DE-0416",
+        "DE-0417"
+      ],
+      "kill_summary": "Overnight B3 Attack II (b3_s1_all_alpha_sympy.py, b3_s2_strictness_sympy.py, independent audit_b3_independent.py / audit_b3_independent_part2.py, peak RSS 147.66 MiB <= 512 MiB, p=3 M<=7 B<=6, p=5 M<=5 B<=4): both closure routes failed K-B3b. S1-B1 (DE-0416): op_norm2_VM0 > 1 on p=3 alpha >= 0.50; unfrozen p5_twin c_F = 1.1092 > 1 and X_4 = +0.0001244 (ratio 1.10939 > c_F); CS rho_CS in [1.3538, 1.9250] > 1; mod-p #651 Parseval aliases by +2q^2/(q+1)^2; naive ExactPrefixGood loses 2^{(1-alpha)S}. S2-B cap + S2-C1/S2-C2 (DE-0417): max_log_shell_shift grows linearly (2.475->5.107 / 4.345->9.498); TV_hatSig_Haar, TV_wB_Haar, and TV_nuB_Haar -> 1 (DE-0385); naive w_B ratio spans [0.0738, 12.9325] / [0.0122, 76.7324]; KL(w_B || Haar) = 1.000->2.367 > B log(1/rho_2) = 1.014..1.115; E_{w_B}[log(1+R_B^{-1})] stays flat across both unfrozen and frozen (DE-0383). Triggers mandatory Pattern #18 retirement at 2 kills (10/10 Wall 3 Q1 families now RETIRED). Unconditional structural bundle S1-A + S1-B2 + S2-A + S2-B cleared K-B3a, q1-paper-gate, q1-audit (phase separator only), and rust_sieve treadmill-audit (ApprovedForLean) and is kernel-verified as non-closing Lean #671 (919 = 671 + 248); collatz_conjecture_closed = false."
     }
   }
 }

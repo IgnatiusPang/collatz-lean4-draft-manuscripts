@@ -29121,6 +29121,392 @@ CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultram
 'CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.krasikov_rank1_odometer_pullback_jensen_nogo_and_kp_duality : orderOf
+      2 =
+    3 * (3 - 1) ∧
+  orderOf 2 = 5 * (5 - 1) ∧
+    (∀ {p : ℕ} {α : ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            orderOf 2 = p * (p - 1) →
+              0 < α →
+                (∀ (M : ℕ),
+                    1 ≤ M →
+                      ∀ r₀ ∈ Finset.Icc 1 (p - 1),
+                        ∀ u < p ^ M,
+                          CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α M
+                              (CollatzAnalytic.KrasikovRank1OdometerPullbackBase.rank1Coord p M r₀ u) =
+                            CollatzAnalytic.KrasikovRank1OdometerPullbackBase.rank1Weight p α r₀ *
+                              CollatzAnalytic.KrasikovRank1OdometerPullbackBase.odoF p α M u) ∧
+                  (∀ (M : ℕ),
+                      1 ≤ M →
+                        ∀ (q : ℝ),
+                          CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α M q =
+                            (1 / ↑(p - 1) *
+                                ∑ r₀ ∈ Finset.Icc 1 (p - 1),
+                                  CollatzAnalytic.KrasikovRank1OdometerPullbackBase.rank1Weight p α r₀ ^ (-q)) *
+                              (1 / ↑(p ^ M) *
+                                ∑ u ∈ Finset.range (p ^ M),
+                                  CollatzAnalytic.KrasikovRank1OdometerPullbackBase.odoF p α M u ^ (-q))) ∧
+                    (∀ (M : ℕ),
+                        1 ≤ M →
+                          ∀ w < p ^ (M - 1),
+                            {v ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M |
+                                  CollatzAnalytic.KrasikovRank1OdometerPullbackBase.odoGMap p M v = w}.card =
+                              p - 1) ∧
+                      ∀ (M : ℕ),
+                        2 ≤ M →
+                          ∀ (v t s : ℕ),
+                            v % p ≠ 0 →
+                              CollatzAnalytic.KrasikovRank1OdometerPullbackBase.odoKap p * v * s % p = t % p →
+                                CollatzAnalytic.KrasikovRank1OdometerPullbackBase.odoGMap p M (v + t * p ^ (M - 1)) ≡
+                                  CollatzAnalytic.KrasikovRank1OdometerPullbackBase.odoGMap p M v + s * p ^ (M - 2) [MOD
+                                  p ^ (M - 1)]) ∧
+      (∀ {p m_in r : ℕ} {α q : ℝ},
+          Nat.Prime p →
+            p % 2 = 1 →
+              orderOf 2 = p * (p - 1) →
+                0 < α →
+                  1 ≤ r →
+                    0 < q →
+                      (∀ s ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + r),
+                          0 < CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α r s) →
+                        1 / ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + m_in)).card *
+                              ∑ w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + m_in),
+                                CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.pureJensenWeight p α
+                                  m_in r q w =
+                            CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α r
+                              q ∧
+                          1 <
+                            CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α r
+                              q) ∧
+        (∀ {p : ℕ} {α : ℝ},
+            Nat.Prime p →
+              0 < α →
+                CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α 1 = 0 ∧
+                  deriv (CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α) 1 =
+                      Real.log ↑p * (1 - CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.sSimP p α) ∧
+                    StrictConvexOn ℝ (Set.Ioi 0)
+                        (CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α) ∧
+                      CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α (1 / α) +
+                          1 / α * CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p 1 α =
+                        0) ∧
+          CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy 3 1 2 = 0 ∧
+            CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy 3 2 (1 / 2) = 0 ∧
+              (∀ (s : ℝ),
+                  0 < s →
+                    (CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy 5 1 s = 0 ↔
+                      CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP 5 s = 1)) ∧
+                ∀ {p : ℕ} {ρ_star q δ : ℝ},
+                  Nat.Prime p →
+                    0 < q →
+                      0 < δ →
+                        CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.tauLinear p ρ_star q +
+                                CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.tauLinear p ρ_star δ -
+                              CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.tauLinear p ρ_star
+                                (q + δ) =
+                            -Real.log ↑p ∧
+                          -Real.log ↑p < 0 ∧
+                            (q + δ) / q *
+                                    CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.tauLinear p ρ_star
+                                      q -
+                                  CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.tauLinear p ρ_star
+                                    (q + δ) =
+                                -(δ / q) * Real.log ↑p ∧
+                              -(δ / q) * Real.log ↑p < 0
+'CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.krasikov_rank1_odometer_pullback_jensen_nogo_and_kp_duality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect : (∀
+    {c : ℤ} {α : ℝ},
+    ¬3 ∣ c →
+      0 < α →
+        α ≤ 1 →
+          ∀ (M r : ℕ),
+            r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M + 1) →
+              2 / 7 *
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α M
+                      (r % 3 ^ (1 + M)) ≤
+                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α (M + 1) r ∧
+                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α (M + 1) r ≤
+                  11 / 7 *
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α M
+                      (r % 3 ^ (1 + M))) ∧
+  (∀ {c : ℤ} {α : ℝ},
+      ¬3 ∣ c →
+        0 < α →
+          ∀ (M r : ℕ),
+            r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M + 1) →
+              CollatzAnalytic.KrasikovAllAlphaTreeDoublingBase.rLo3 (2 ^ α) *
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α M
+                      (r % 3 ^ (1 + M)) ≤
+                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α (M + 1) r ∧
+                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α (M + 1) r ≤
+                  max (CollatzAnalytic.KrasikovAllAlphaTreeDoublingBase.rMid3 (2 ^ α))
+                      (CollatzAnalytic.KrasikovAllAlphaTreeDoublingBase.rHi3 (2 ^ α)) *
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α M
+                      (r % 3 ^ (1 + M))) ∧
+    (∀ {α : ℝ},
+        0 < α →
+          ∀ {M r : ℕ},
+            r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (2 + M) →
+              ∃ w₁ w₂,
+                w₁ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) ∧
+                  w₂ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) ∧
+                    w₁ % 3 = 1 ∧
+                      w₂ % 3 = 2 ∧
+                        3 * (2 ^ α - 1) * 2 ^ (-(6 * α)) *
+                            (CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α M w₁ +
+                              CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α M w₂) ≤
+                          CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α (M + 1) r) ∧
+      (∀ {C_RH : ℝ},
+          0 < C_RH →
+            CollatzAnalytic.KrasikovParametricCoifmanFeffermanBase.cfAlphaSharp (3 / 2) C_RH = 1 / (8 * C_RH ^ 2) ∧
+              CollatzAnalytic.KrasikovParametricCoifmanFeffermanBase.cfAlphaSharp 2 C_RH = 1 / (4 * C_RH) ∧
+                CollatzAnalytic.KrasikovParametricCoifmanFeffermanBase.cfAlphaSharp (3 / 2) C_RH =
+                  C_RH * (2 * C_RH) ^ (-3)) ∧
+        (∀ {p : ℕ} {c : ℤ} {α q c_lo C_RH c_seed : ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                ¬↑p ∣ c →
+                  0 < α →
+                    1 < q →
+                      0 < c_lo →
+                        c_lo < 1 →
+                          1 ≤ C_RH →
+                            0 < c_seed →
+                              (∀ (M r : ℕ),
+                                  r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M) →
+                                    0 <
+                                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                        r) →
+                                (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 1,
+                                    c_seed ≤
+                                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α 0
+                                        u) →
+                                  (∀ (m r : ℕ),
+                                      r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + m + 1) →
+                                        c_lo *
+                                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p
+                                              c α m (r % p ^ (1 + m)) ≤
+                                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c
+                                            α (m + 1) r) →
+                                    (∀ {M k r₀ : ℕ},
+                                        k ≤ M →
+                                          r₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M) →
+                                            (CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                                p M k r₀ fun r =>
+                                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                    p c α M r ^
+                                                  q) ≤
+                                              C_RH *
+                                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                    p c α k (r₀ % p ^ (1 + k)) ^
+                                                  q) →
+                                      have α₀ :=
+                                        CollatzAnalytic.KrasikovParametricCoifmanFeffermanBase.cfAlphaSharp q C_RH;
+                                      have qStar := -Real.log (1 - α₀) / Real.log (2 / c_lo);
+                                      0 < α₀ ∧
+                                        α₀ < 1 ∧
+                                          0 < qStar ∧
+                                            (∀ {M k r₀ : ℕ} {δ : ℝ},
+                                                k ≤ M →
+                                                  r₀ ∈
+                                                      CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M) →
+                                                    0 < δ →
+                                                      ↑{r ∈
+                                                                CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.padicBallModP
+                                                                  p M k r₀ |
+                                                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                  p c α M r ≤
+                                                                δ *
+                                                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                    p c α k (r₀ % p ^ (1 + k))}.card ≤
+                                                        (1 - α₀)⁻¹ * δ ^ qStar *
+                                                          ↑(CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.padicBallModP
+                                                                p M k r₀).card) ∧
+                                              ∀ {q₀ : ℝ},
+                                                0 < q₀ →
+                                                  q₀ < qStar →
+                                                    have M_neg :=
+                                                      1 + (2 / c_lo) ^ q₀ / (1 - (2 / c_lo) ^ q₀ * (1 - α₀));
+                                                    0 < M_neg ∧
+                                                      (∀ {M k r₀ : ℕ},
+                                                          k ≤ M →
+                                                            r₀ ∈
+                                                                CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p
+                                                                  (1 + M) →
+                                                              CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                                                    p M k r₀
+                                                                    (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                      p c α M) *
+                                                                  (CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                                                      p M k r₀ fun r =>
+                                                                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                          p c α M r ^
+                                                                        (-q₀)) ^
+                                                                    (1 / q₀) ≤
+                                                                M_neg ^ (1 / q₀)) ∧
+                                                        (∀ {M k r₀ : ℕ},
+                                                            k ≤ M →
+                                                              r₀ ∈
+                                                                  CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP
+                                                                    p (1 + M) →
+                                                                (CollatzAnalytic.KrasikovUltrametricTreeDoublingAndConvexDominationBase.ballMeanModP
+                                                                    p M k r₀ fun r =>
+                                                                    |Real.log
+                                                                          (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                            p c α M r) -
+                                                                        Real.log
+                                                                          (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                            p c α k (r₀ % p ^ (1 + k)))|) ≤
+                                                                  1 + q₀⁻¹ * M_neg) ∧
+                                                          ∀ (M : ℕ),
+                                                            (↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p
+                                                                        (1 + M)).card)⁻¹ *
+                                                                ∑
+                                                                  r ∈
+                                                                    CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP
+                                                                      p (1 + M),
+                                                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+                                                                      p c α M r ^
+                                                                    (-q₀) ≤
+                                                              c_seed ^ (-q₀) * M_neg) ∧
+          (∀ {t : ℝ},
+              0 < t →
+                t < 1 →
+                  StrictConvexOn ℝ (Set.Ioi 0)
+                    (CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.rpowDefectLogMap t)) ∧
+            (∀ {p B : ℕ} {c : ℤ} {α t : ℝ} {v : ℕ → ℝ},
+                Nat.Prime p →
+                  p % 2 = 1 →
+                    ¬↑p ∣ c →
+                      orderOf 2 = p * (p - 1) →
+                        1 ≤ B →
+                          0 < α →
+                            0 < t →
+                              t < 1 →
+                                (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B, 0 < v u) →
+                                  CollatzAnalytic.KrasikovStrictSubadditivityDefectBase.rpowDefectPhi t
+                                      (2 ^ (↑p * α) - 1)⁻¹ ≤
+                                    (↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B).card)⁻¹ *
+                                      ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                                        CollatzAnalytic.KrasikovStrictSubadditivityDefectBase.rpowDefectPhi t
+                                          (CollatzAnalytic.KrasikovHaarLogRatioConservationBase.klChildRatio p c B α v
+                                            u)) ∧
+              (∀ {p B : ℕ} {c : ℤ} {α₁ α₂ t μ₁ M : ℝ} {ν : ℕ → ℕ → ℝ} {v : ℕ → ℝ},
+                  Nat.Prime p →
+                    p % 2 = 1 →
+                      ¬↑p ∣ c →
+                        orderOf 2 = p * (p - 1) →
+                          1 ≤ B →
+                            0 < α₁ →
+                              0 < α₂ →
+                                0 < t →
+                                  t < 1 →
+                                    0 < μ₁ →
+                                      (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B, 0 < v u) →
+                                        (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B, 0 ≤ ν B u) →
+                                          ∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (B + 1),
+                                                ν (B + 1) r =
+                                              1 →
+                                            (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                                                ∑
+                                                    r ∈
+                                                      CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p
+                                                        (B + 1) with
+                                                    r % p ^ B = u, ν (B + 1) r =
+                                                  ν B u) →
+                                              (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                                                  μ₁ * ν B u ≤
+                                                    ∑
+                                                      r ∈
+                                                        CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p
+                                                          (B + 1),
+                                                      ν (B + 1) r *
+                                                        CollatzAnalytic.KrasikovProfiniteFarkasBase.klMatrixCoeff p c
+                                                          (B + 1) α₁ r u) →
+                                                CollatzAnalytic.KrasikovGeneralWeightLogRatioBase.nuLogShiftDefect p B c
+                                                      α₁ α₂ ν v ≤
+                                                    M →
+                                                  0 <
+                                                      (↑p *
+                                                              CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP
+                                                                p α₁ *
+                                                            (α₂ * Real.log 2) +
+                                                          (↑p / 2) ^ α₁ * M) /
+                                                        μ₁ →
+                                                    have C :=
+                                                      (↑p *
+                                                              CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP
+                                                                p α₁ *
+                                                            (α₂ * Real.log 2) +
+                                                          (↑p / 2) ^ α₁ * M) /
+                                                        μ₁;
+                                                    CollatzAnalytic.KrasikovStrictSubadditivityDefectBase.rpowDefectPhi
+                                                        t (Real.exp C - 1)⁻¹ ≤
+                                                      ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                                                        ν B u *
+                                                          CollatzAnalytic.KrasikovStrictSubadditivityDefectBase.rpowDefectPhi
+                                                            t
+                                                            (CollatzAnalytic.KrasikovHaarLogRatioConservationBase.klChildRatio
+                                                              p c B α₂ v u)) ∧
+                (∀ {p B : ℕ} {c : ℤ} {α₁ α₂ μ₂ : ℝ} {ν : ℕ → ℕ → ℝ} {v : ℕ → ℝ},
+                    Nat.Prime p →
+                      p % 2 = 1 →
+                        ¬↑p ∣ c →
+                          2 ≤ B →
+                            0 < α₁ →
+                              0 < α₂ →
+                                0 < μ₂ →
+                                  CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapBase.IsExactBellmanEigenpair p c B α₂
+                                      μ₂ v →
+                                    (∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (B + 1),
+                                        0 < CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum p c (B + 1) α₂ v r) →
+                                      ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                                          (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (B + 1),
+                                              ν (B + 1) r *
+                                                CollatzAnalytic.KrasikovProfiniteFarkasBase.klMatrixCoeff p c (B + 1) α₁
+                                                  r u) *
+                                            Real.log
+                                              (1 +
+                                                (CollatzAnalytic.KrasikovHaarLogRatioConservationBase.klChildRatio p c B
+                                                    α₂ v u)⁻¹) =
+                                        ↑p * CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p α₁ *
+                                            ∑
+                                              u ∈
+                                                CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell
+                                                  p c (B - 1),
+                                              CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.shellWeightSum
+                                                  p B α₁ ν u *
+                                                Real.log
+                                                  (2 ^ α₂ * v u /
+                                                    v (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p B 1 u)) +
+                                          (↑p / 2) ^ α₁ *
+                                            (CollatzAnalytic.KrasikovGeneralWeightLogRatioBase.bellmanNuSlack p B c α₂
+                                                μ₂ ν v -
+                                              CollatzAnalytic.KrasikovGeneralWeightLogRatioBase.bellmanSigSlack p B c α₁
+                                                α₂ μ₂ ν v)) ∧
+                  ∀ {p B : ℕ} {c : ℤ} {α₁ : ℝ} {ν : ℕ → ℕ → ℝ},
+                    Nat.Prime p →
+                      p % 2 = 1 →
+                        ¬↑p ∣ c →
+                          2 ≤ B →
+                            0 < α₁ →
+                              ↑p * CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p α₁ *
+                                  ∑
+                                    u ∈
+                                      CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell p
+                                        c (B - 1),
+                                    CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.shellWeightSum p B
+                                      α₁ ν u =
+                                ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                                  ∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (B + 1),
+                                    ν (B + 1) r *
+                                      CollatzAnalytic.KrasikovProfiniteFarkasBase.klMatrixCoeff p c (B + 1) α₁ r u
+'CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

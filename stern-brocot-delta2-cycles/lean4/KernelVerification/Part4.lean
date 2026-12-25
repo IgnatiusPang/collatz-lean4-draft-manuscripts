@@ -45,6 +45,8 @@ import CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore
 import CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore
 import CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore
 import CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core
+import CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore
+import CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -94,7 +96,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#666` (`KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore`), and
 - `#667` (`KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore`), and
 - `#668` (`KrasikovNegativeMomentElevationAndBootstrapCore`), and
-- `#669` (`KrasikovUltrametricMuckenhouptAndOdometerCv0Core`).
+- `#669` (`KrasikovUltrametricMuckenhouptAndOdometerCv0Core`), and
+- `#670` (`KrasikovRank1PullbackJensenNoGoAndKPDualityCore`), and
+- `#671` (`KrasikovSharpJensenDefectAndShellConservationCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -269,4 +273,12 @@ MDP lift duality / `mod 2^b` collapse declarations:
 #check @CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core
 #print axioms CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core.krasikov_ultrametric_muckenhoupt_coifman_fefferman_and_cv0_core
 
-/- APAF Bioinformatics | Part4.lean | Approved | 2026-12-25 -/
+-- Rank-1 Odometer Pullback, Pure-Jensen No-Go, Kahane-Peyrière Duality & Frozen Separator (#670)
+#check @CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.krasikov_rank1_odometer_pullback_jensen_nogo_and_kp_duality
+#print axioms CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.krasikov_rank1_odometer_pullback_jensen_nogo_and_kp_duality
+
+-- All-α Tree-Doubling, Parametric Coifman-Fefferman, Sharp Jensen Defect & Shell Conservation (#671)
+#check @CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect
+#print axioms CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect
+
+/- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

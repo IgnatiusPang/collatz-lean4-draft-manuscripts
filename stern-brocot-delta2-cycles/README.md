@@ -1,9 +1,9 @@
 # Collatz Non-Trivial Cycles (`Tier 3A`), Ballot-Cone Reductions, & `93.18%` Mellin Bit-Clearance
 
-**Status:** Post-`#669` verified baseline (`#1`--`#669` + Barrier Atlases `DE-0001`--`DE-0413`; `837` `.lean` files: `836` zero-`sorry` targets + isolated Mathlib-only `Challenge.lean`, `403,978` lines, **`669/669`** `#print axioms`-verified declarations under `leanprover/lean4:v4.36.0`, zero `sorryAx`, zero `Lean.ofReduceBool`, zero `maxHeartbeats` overrides; `20`-theorem multi-kernel `lake comparator` harness)  
+**Status:** Post-`#671` verified baseline (`#1`--`#671` + Barrier Atlases `DE-0001`--`DE-0423`; `842` `.lean` files: `841` zero-`sorry` targets + isolated Mathlib-only `Challenge.lean`, `407,074` lines, **`671/671`** `#print axioms`-verified declarations under `leanprover/lean4:v4.36.0`, zero `sorryAx`, zero `Lean.ofReduceBool`, zero `maxHeartbeats` overrides; `20`-theorem multi-kernel `lake comparator` harness)  
 **Consolidated Preprint & Guides:** [`docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf`](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf) ([TeX](docs/WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.tex)), [`docs/KIRCHHOFF_PADIC_OPERATORS_AND_SUBSHIFT_OBSTRUCTIONS.pdf`](docs/KIRCHHOFF_PADIC_OPERATORS_AND_SUBSHIFT_OBSTRUCTIONS.pdf) ([TeX](docs/KIRCHHOFF_PADIC_OPERATORS_AND_SUBSHIFT_OBSTRUCTIONS.tex)), [`docs/STRICT_BALLOT_PHASE_TRANSITIONS_AND_ZERO_AXIOM_BLOCKCOUNT_EXCLUSION.pdf`](docs/STRICT_BALLOT_PHASE_TRANSITIONS_AND_ZERO_AXIOM_BLOCKCOUNT_EXCLUSION.pdf) ([TeX](docs/STRICT_BALLOT_PHASE_TRANSITIONS_AND_ZERO_AXIOM_BLOCKCOUNT_EXCLUSION.tex)), [`docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf`](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf) ([TeX](docs/COLLATZ_PROOF_GUIDE_FOR_HUMANS.tex)), [`docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md`](docs/WALL1_BARRIER_ATLAS_DE0001_DE0247.md), [`docs/WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md`](docs/WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md), [`docs/WALL1_OUTSIDE_PARADIGMS_BARRIER_ATLAS_DE0290_DE0318.md`](docs/WALL1_OUTSIDE_PARADIGMS_BARRIER_ATLAS_DE0290_DE0318.md), and [`docs/WALL1_WALL3_BARRIER_ATLAS_DE0319_DE0337.md`](docs/WALL1_WALL3_BARRIER_ATLAS_DE0319_DE0337.md)  
 **Historical `v1.9.0` Tier-3A Snapshot (`86` files, `259` decls, `DE-0001`--`DE-0043`):** [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md)  
-**Manifest, Audit Logs, & Workbench:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt), [`lean4/COMPARATOR_AUDIT_LOG.json`](lean4/COMPARATOR_AUDIT_LOG.json), [`tools/README.md`](tools/README.md) (`wall1_lab`: `97` `wall1_lab` / `100` `collatz_cbr` `*Analyzer` classes, `1,879` `wall1_lab.__all__` / `1,960` `collatz_cbr.__all__` exports, `130` lab commands)  
+**Manifest, Audit Logs, & Workbench:** [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt), [`lean4/COMPARATOR_AUDIT_LOG.json`](lean4/COMPARATOR_AUDIT_LOG.json), [`tools/README.md`](tools/README.md) (`wall1_lab`: `97` `wall1_lab` / `100` `collatz_cbr` `*Analyzer` classes, `1,920` `wall1_lab.__all__` / `2,001` `collatz_cbr.__all__` exports, `131` lab commands)  
 **External Citations:** Keys (`bohm-sontacchi1978`, `rhin1987`, `brox2000`, `barina2025`, `birman-williams1983`, `lagarias1985`, `tao2019`) refer to [`../references.md`](../references.md).
 
 > **Scope note:** This suite formalises unconditional partial cycle-exclusion theorems, `#550`--`#551` unified ballot-cone reductions, `#552`--`#561` carry-ripple phase transitions, `#580`--`#584` run-pair / Bohr chains, `#592`--`#593` `2`-adic Fourier transfer and `91.82%` / `93.18%` Mellin conductor-shell bit-clearance, and the `247`-entry Barrier Atlas (`DE-0001`--`DE-0247`). It does **not** claim a proof of the full Collatz conjecture.
@@ -54,19 +54,19 @@ Several foundational modules in `lean4/CollatzAnalytic/` are independent of open
 
 ## 4. Directory Layout & Verification
 
-- [`lean4/`](lean4/): Self-contained Lean 4 (`v4.36.0`) Lake workspace containing all `837` `.lean` files (`836` zero-`sorry` `PAPER_TARGETS` across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), and [`lean4/Solution.lean`](lean4/Solution.lean), plus isolated Mathlib-only [`lean4/Challenge.lean`](lean4/Challenge.lean); `403,978` lines), [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt) (`669/669` audited declarations), and [`lean4/COMPARATOR_AUDIT_LOG.json`](lean4/COMPARATOR_AUDIT_LOG.json) (`20`-theorem multi-kernel comparator harness).
+- [`lean4/`](lean4/): Self-contained Lean 4 (`v4.36.0`) Lake workspace containing all `842` `.lean` files (`841` zero-`sorry` `PAPER_TARGETS` across `CollatzLean/`, `CollatzAnalytic/`, `CollatzSynthesis/`, [`lean4/KernelVerification.lean`](lean4/KernelVerification.lean), and [`lean4/Solution.lean`](lean4/Solution.lean), plus isolated Mathlib-only [`lean4/Challenge.lean`](lean4/Challenge.lean); `407,074` lines), [`lean4/MANIFEST.md`](lean4/MANIFEST.md), [`lean4/AXIOM_AUDIT_LOG.txt`](lean4/AXIOM_AUDIT_LOG.txt) (`671/671` audited declarations), and [`lean4/COMPARATOR_AUDIT_LOG.json`](lean4/COMPARATOR_AUDIT_LOG.json) (`20`-theorem multi-kernel comparator harness).
 - [`ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md`](ENTROPY_BOUNDARY_AND_DEAD_ENDS_TIER3A.md): Historical `v1.9.0` snapshot (`DE-0043` entropy proof, six-toolkit obstruction matrix, and Hard Tier-3A Freeze specification).
 - [`simulations/`](simulations/): Exact SymPy, integer, transfer-matrix, Lorenz braid, Beatty strip, and polynomial-box verifiers alongside the automated kernel auditor [`simulations/verify_lean4_kernel.py`](simulations/verify_lean4_kernel.py), comparator runner [`simulations/verify_lean4_comparator.py`](simulations/verify_lean4_comparator.py), and manuscript auditor [`simulations/verify_manuscript_claims.py`](simulations/verify_manuscript_claims.py) (all AST loop-free).
 
 ```bash
-# Incrementally verify all 642 declarations and check disk parity across 765 .lean files:
+# Incrementally verify all 671 declarations and check disk parity across 842 .lean files:
 python3 simulations/verify_lean4_kernel.py --incremental
 
-# Verify the 18-theorem multi-kernel comparator contract (5/5 local kernels; full 6-kernel retained in CI):
+# Verify the 20-theorem multi-kernel comparator contract (5/5 local kernels; full 6-kernel retained in CI):
 python3 simulations/verify_lean4_comparator.py --tier both --five-kernel --badge-md
 
 # Standard Lake build (builds defaultTargets = ["CollatzFrontier"]):
 cd lean4 && lake exe cache get && lake build
 ```
 
-<!-- APAF Bioinformatics | README.md | Approved | 2026-12-24 -->
+<!-- APAF Bioinformatics | README.md | Approved | 2026-12-26 -->

@@ -28,6 +28,9 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 GATE_SCRIPT = (
     REPO_ROOT / ".agents" / "skills" / "collatz-disjoint-set-lab" / "scripts" / "audit_disjoint_set_gate.py"
 )
+LEDGER_PATH = (
+    REPO_ROOT / ".agents" / "skills" / "collatz-disjoint-set-lab" / "references" / "wall3_q1_family_ledger.json"
+)
 
 
 class TestDisjointQ1Primitives(unittest.TestCase):
@@ -121,7 +124,36 @@ class TestDisjointQ1Primitives(unittest.TestCase):
             )
             ok_obj = json.loads(r_ok.stdout)
             self.assertEqual(ok_obj["verdict"], "Q1_PAPER_GATE_PASSED")
-            self.assertTrue(bool(ok_obj["strategy_fork_required"]))
+            live_ledger = json.loads(LEDGER_PATH.read_text(encoding="utf-8"))
+            live_pol = live_ledger["sunset_policy"]
+            expected_fork = (
+                int(live_pol["current_consecutive_zero_lean_rounds"])
+                >= int(live_pol["max_consecutive_zero_lean_rounds"])
+            )
+            self.assertEqual(bool(ok_obj["strategy_fork_required"]), expected_fork)
+
+            synth_ledger = dict(live_ledger)
+            synth_ledger["sunset_policy"] = dict(live_pol, current_consecutive_zero_lean_rounds=3)
+            p_synth = Path(tmp_dir) / "synth_ledger.json"
+            p_synth.write_text(json.dumps(synth_ledger), encoding="utf-8")
+            r_synth = subprocess.run(
+                [
+                    sys.executable,
+                    str(GATE_SCRIPT),
+                    "--mode",
+                    "q1-paper-gate",
+                    "--spec",
+                    str(p_ok),
+                    "--ledger",
+                    str(p_synth),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            synth_obj = json.loads(r_synth.stdout)
+            self.assertEqual(synth_obj["verdict"], "Q1_PAPER_GATE_PASSED")
+            self.assertTrue(bool(synth_obj["strategy_fork_required"]))
 
 
-# APAF Bioinformatics | test_disjoint_q1_primitives.py | Approved | 2026-12-25
+# APAF Bioinformatics | test_disjoint_q1_primitives.py | Approved | 2026-12-26

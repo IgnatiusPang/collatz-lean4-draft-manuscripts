@@ -9,11 +9,18 @@ import argparse
 
 from .cli_framework import ArgSpec, CliCommandRegistry, CliOutputEmitter, SubcommandSpec
 from .wall1_lab import (
+    AllAlphaCoifmanFeffermanModel,
     BellmanRadiusLadderConfig, BellmanRadiusLadderEngine,
     ConvolutionConductorConfig, ConvolutionConductorEngine,
     CyclicKLHochmanConfig, CyclicKLHochmanEngine,
+    FourRegimeVerifier,
     KahanePeyriereRigidityConfig, KahanePeyriereRigidityEngine,
+    KestenSelfSimilarIFSModel,
     LinearKirchhoffFloorConfig, LinearKirchhoffFloorEngine,
+    OdometerPullbackSymbolicModel,
+    RamBudgetSpec,
+    Rank1OdometerElevationModel,
+    StrictnessDefectSymbolicModel,
     StrictSubadditivityDefectConfig, StrictSubadditivityDefectEngine,
     TwoMapEigenmeasureConfig, TwoMapEigenmeasureEngine,
     WordCycleEnergyConfig, WordCycleEnergyEngine,
@@ -79,6 +86,33 @@ def _handle_strict_subadditivity_defect(args: argparse.Namespace) -> None:
     _EMITTER.emit(StrictSubadditivityDefectEngine().run_full_audit(cfg), bool(args.json), lambda p: print(f"verdict={p.get('verdict')} max_rec_err={p.get('recurrence_max_err')} foil2_sep={p.get('foil2_sign_flip_ok')}"))
 
 
+def _handle_padic_symbolic_preflight(args: argparse.Namespace) -> None:
+    budget = RamBudgetSpec(max_ram_mb=float(args.max_ram_mb))
+    verifier = FourRegimeVerifier(default_ram_budget=budget)
+    models = (
+        OdometerPullbackSymbolicModel(),
+        KestenSelfSimilarIFSModel(),
+        StrictnessDefectSymbolicModel(),
+        Rank1OdometerElevationModel(),
+        AllAlphaCoifmanFeffermanModel(),
+    )
+    payload = verifier.verify_symbolic_preflight_suite(
+        models,
+        p3_level=int(args.p3_level),
+        p5_level=int(args.p5_level),
+        ram_budget=budget,
+    )
+    _EMITTER.emit(
+        payload,
+        bool(args.json),
+        lambda p: print(
+            f"suite_passed={p.get('suite_passed')} model_count={p.get('model_count')} "
+            f"has_sympy={p.get('has_sympy')} elapsed_s={p.get('elapsed_s')} "
+            f"closed={p.get('collatz_conjecture_closed')}"
+        ),
+    )
+
+
 _REGISTRY = CliCommandRegistry(
     specs=(
         SubcommandSpec(name="disjoint-cyclic-kl-hochman", help_text="Run #648 exact level-2 cylinder, div2-closed support, cyclic log-product oracle & certified primal diagnostics", args=(ArgSpec(("--p3-max-b",), {"type": int, "default": 6}), ArgSpec(("--p5-max-b",), {"type": int, "default": 4}), ArgSpec(("--iters",), {"type": int, "default": 200}), _JSON_ARG), handler=_handle_cyclic_kl_hochman),
@@ -89,6 +123,7 @@ _REGISTRY = CliCommandRegistry(
         SubcommandSpec(name="disjoint-linear-kirchhoff-floor", help_text="Run Track 1 linear-Kirchhoff / normalizedSyracuseDensity floor oracle (L0-L3)", args=(ArgSpec(("--p3-max-m",), {"type": int, "default": 13}), ArgSpec(("--p5-max-m",), {"type": int, "default": 7}), ArgSpec(("--alphas",), {"type": str, "default": "0.80,0.85,0.90,0.95,1.0"}), ArgSpec(("--j-max",), {"type": int, "default": 96}), _JSON_ARG), handler=_handle_linear_kirchhoff_floor),
         SubcommandSpec(name="disjoint-bellman-radius-ladder", help_text="Run Track 3 Bellman radius ladder & #653 power-scaling probes (B1-B5, optional N2 strictness)", args=(ArgSpec(("--p3-max-b",), {"type": int, "default": 10}), ArgSpec(("--p5-max-b",), {"type": int, "default": 6}), ArgSpec(("--iters",), {"type": int, "default": 700}), ArgSpec(("--strictness",), {"action": "store_true"}), _JSON_ARG), handler=_handle_bellman_radius_ladder),
         SubcommandSpec(name="disjoint-strict-subadditivity-defect", help_text="Run #654 exact two-map subadditivity defect oracle, two-root KP bracketing, N4 telescoping & E1-E3", args=(ArgSpec(("--p3-max-m",), {"type": int, "default": 9}), ArgSpec(("--p5-max-m",), {"type": int, "default": 5}), ArgSpec(("--n4-p3-max-m",), {"type": int, "default": 10}), ArgSpec(("--n4-p5-max-m",), {"type": int, "default": 6}), ArgSpec(("--p5-iters",), {"type": int, "default": 700}), ArgSpec(("--eigenmeasure",), {"action": "store_true"}), _JSON_ARG), handler=_handle_strict_subadditivity_defect),
+        SubcommandSpec(name="disjoint-padic-symbolic-preflight", help_text="Run symbolic-first four-regime preflight across all 5 p-adic transfer models", args=(ArgSpec(("--p3-level",), {"type": int, "default": 4}), ArgSpec(("--p5-level",), {"type": int, "default": 3}), ArgSpec(("--max-ram-mb",), {"type": float, "default": 1024.0}), _JSON_ARG), handler=_handle_padic_symbolic_preflight),
     ),
     dest_attr="lab_command",
 )

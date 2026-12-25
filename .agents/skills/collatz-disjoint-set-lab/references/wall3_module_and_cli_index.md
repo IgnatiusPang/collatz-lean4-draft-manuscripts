@@ -1,6 +1,6 @@
-# Wall 3 Disjoint-Set Module Table, `#389..#667` Summary, & CLI Workflows
+# Wall 3 Disjoint-Set Module Table, `#389..#671` Summary, & CLI Workflows
 
-Archived verbatim from `SKILL.md` during the 2026-12-25 Wall 3 `Q1` anti-stall refactor so active skill instructions load untruncated in a single read.
+Archived verbatim from `SKILL.md` during the 2026-12-25 Wall 3 `Q1` anti-stall refactor and synchronised on `2026-12-26` to the post-B6 (`#671` / `PT #249`, `920 = 671 + 249`) frontier so active skill instructions load untruncated in a single read.
 
 ## 1. Existing Lean `#389..#630` & `DE-0107..DE-0345` Deduplication Summary
 
@@ -41,11 +41,14 @@ All modules live under `stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/`
 | `disjoint_bellman_radius_ladder_ops.py` | Track 3 `klBellmanRadius` ladder, `#653` power-scaling microscope (`B1`--`B5`: Collatz-Wielandt gap `<= 1.78e-15`, `kappa_B` collapse `DE-0377`, policy locality `DE-0378`, `1,600/1,600` pointwise power checks, `1`-step telescoping saturation `DE-0379`, plus `N1`--`N3` extensions `DE-0380`--`DE-0381`), and `#658` exact two-map / policy-equivariance / Haar-shell-log-ratio / potential-reduction / fiber-oscillation sandwich oracle (`run_bellman_twomap_fiber_sandwich_658_audit`, `all_ok = true`; no `*Analyzer`, zero loops/comprehensions) |
 | `disjoint_strict_subadditivity_defect_ops.py` | `#654`--`#657` exact Euler-theorem two-map recurrence, zero-loss `rpow` subadditivity defect conservation & telescoping oracle, two-root `α_KP(p)` bracketing (`p = 3, 5, 11, 13`), Foil-2 sign-flip check, `p = 5` left-root ladder, `N4` multi-step telescoping, `E1`--`E3` eigenmeasure defect probes (`--eigenmeasure`, `max_id_res = 4.649e-16`), `#656` universal Haar log-ratio conservation / `DE-0384` concave kink / `log(4/p)` sign-flip / `α = 81/100` prime-cutoff audit, and `#657` general-weight log-ratio master identity / Bellman slack cancellation (`DE-0385`) / `π₁` log-Jensen audit (zero loops/comprehensions, no `*Analyzer`, `DE-0382`--`DE-0385`) |
 | `disjoint_set_workbench.py` | `DisjointSetConfig`, `DisjointSetAuditReport`, `DisjointSetViewProbe(Probe)`, `DisjointSetViewAnalyzer` |
-| `disjoint_q1_primitives.py` | Shared zero-loop Wall 3 `Q1` primitives (`WALL3_Q1_FOUR_REGIMES`, `kirchhoff_lam`, `coprime_mod_p`, `exact_cycle_sum_step_frac`, `pow2_cycle_np`, `solve_roll_cycle_np`, `q1_fwd_step_np`, `q1_trans_step_np`, `dirichlet_char_table_np`, `syracuse_rs_dp_np`, `enum_kesten_paths`, `path_l1_dist`, `p3_visit_parity_ok`, `eval_swap_graph_shell_np`, `cramer_kakutani_rate`, `cramer_kakutani_profile`, `estimate_q1_array_ram_mb`) and `< 2 s` Stage-0 instant falsifier `Wall3Q1FastScreener` (no `*Analyzer` suffix) |
+| `disjoint_q1_primitives.py` | Shared zero-loop Wall 3 `Q1` primitives (`WALL3_Q1_FOUR_REGIMES`, `kirchhoff_lam`, `coprime_mod_p`, `exact_cycle_sum_step_frac`, `pow2_cycle_np`, `solve_roll_cycle_np`, `q1_fwd_step_np`, `q1_trans_step_np`, `dirichlet_char_table_np`, `syracuse_rs_dp_np`, `enum_kesten_paths`, `path_l1_dist`, `p3_visit_parity_ok`, `eval_swap_graph_shell_np`, `cramer_kakutani_profile`, `estimate_q1_array_ram_mb`) and `< 2 s` Stage-0 instant falsifier `Wall3Q1FastScreener` (no `*Analyzer` suffix) |
+| `disjoint_padic_transfer_base.py` | Symbolic-first Wall 3 OOP base (`PadicRegimeSpec`, `RamBudgetSpec`, `SymbolicProbeResult`, `FourRegimeVerdict`, `CANONICAL_FOUR_REGIME_SPECS`, `PadicTransferModel` ABC, `FourRegimeVerifier`, and shared public helpers `ord_p_2` and `exact_h0_seed_frac`; zero `*Analyzer`, zero loops, Python `3.9.6`-safe) |
+| `disjoint_odometer_ifs_models.py` | `OdometerPullbackSymbolicModel` (cyclic resolvent, `p`-adic pullback derivatives, `rfft`/`irfft(..., n=N)` via `fft_cyclic_resolvent_np` & `odometer_g_map_np`, backing `#668`--`#669` & `DE-0413`) and `KestenSelfSimilarIFSModel` (`exact_kesten_similarity_dim`, `solve_kesten_alpha_crit`, `sp.expand_log(..., force=True)`); reuses `ord_p_2` from `disjoint_padic_transfer_base.py` |
+| `disjoint_strictness_defect_model.py` | `StrictnessDefectSymbolicModel` (`rpow_defect_phi_exact_frac`, `doob_bellman_step_np`, `compute_delta_b_strictness_np`, `#671` `S2-A` `sharp_jensen_defect_floor`, and `#671` `S2-B` `exact_shell_conservation_657_658_frac` using `exact_h0_seed_frac` and stdlib `math.log` with zero `mpmath` dependency; backing `#653`--`#661` & `#671`) |
+| `disjoint_symbolic_elevation_model.py` | `Rank1OdometerElevationModel(PadicTransferModel)` (backing `#670`: `W3-C1` exact rank-1 pullback/scalar/conjugacy/shear/moment oracles, `W3-C2a` pure-Jensen `K_r` oracle, `W3-B1` Kahane-Peyriere convexity/duality/`s_kp_exponent` 4-regime discriminator, `W3-A3` `tau` gaps, sharp AM-GM helper; reuses `ord_p_2` from `disjoint_padic_transfer_base.py`) |
+| `disjoint_all_alpha_cf_model.py` | `AllAlphaCoifmanFeffermanModel(PadicTransferModel)` (backing `#671`: `S1-A` `denom_d3`, `r_lo3`, `r_mid3`, `r_hi3`, `p3_two_branch_cmin`, `exact_level01_tree_doubling_frac`, SymPy all-$\alpha \in (0, 1]$ `[2/7, 11/7]` factorisations; `S1-B2` `cf_alpha_sharp`, `cf_layer_cake_q_star`, Holder identities, and RAM-guarded `empirical_rh_q_np` at `q = 1.5` with pure-stdlib fallback) |
 
-CLI routers: `stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_disjoint_sets.py` (`19` subcommands) and `cli_lab_disjoint_sets_b.py` (`disjoint-cyclic-kl-hochman`, `disjoint-two-map-eigenmeasure`, `disjoint-kahane-peyriere-rigidity`, `disjoint-convolution-conductor-rigidity`, `disjoint-word-cycle-energy-divergence`, `disjoint-linear-kirchhoff-floor`, `disjoint-bellman-radius-ladder`, `disjoint-strict-subadditivity-defect`, total `lab_cmds = 130`, `97` `wall1_lab` / `100` `collatz_cbr` `*Analyzer` classes, verified frontier `915 = 667 + 248` across `964 = 831 + 133` `.lean` files with `20`-theorem comparator, `#645`--`#667`, `#243`--`#248`, `DE-0001..DE-0407`).
-
----
+CLI routers: `stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_disjoint_sets.py` (`19` subcommands) and `cli_lab_disjoint_sets_b.py` (`disjoint-cyclic-kl-hochman`, `disjoint-two-map-eigenmeasure`, `disjoint-kahane-peyriere-rigidity`, `disjoint-convolution-conductor-rigidity`, `disjoint-word-cycle-energy-divergence`, `disjoint-linear-kirchhoff-floor`, `disjoint-bellman-radius-ladder`, `disjoint-strict-subadditivity-defect`, `disjoint-padic-symbolic-preflight`; total `lab_cmds = 131`, `97 / 100` `*Analyzer` classes hard-locked at `100`, verified post-B6 frontier `920 = 671 (SB) + 249 (PT)` across `977 = 842 (SB) + 135 (PT)` `.lean` files (`477,316` lines) with `20`-theorem comparator, `#645`--`#671` incl. `#668` non-compounding negative-moment/Laplace bridges, `#669` tree-doubling/ultrametric Coifman-Fefferman/`hbase` discharge, `#670` rank-1 pullback/pure-Jensen no-go/KP duality, and `#671` all-$\alpha$ Tree-Doubling/sharp Coifman-Fefferman/sharp $\theta = 1$ Jensen defect/zero-constant `#657 + #658` shell conservation; `PT #243`--`#249`, `DE-0001..DE-0423`, `AF-0001..AF-0007`, **`10 / 10`** Wall 3 `Q1` families **`RETIRED`** under `Pattern #18` pause rule, `2 / 2` Block 5 Wall 1C families (`W1C-B5A`/`W1C-B5B`, `DE-0418..DE-0421`) and `W2-B6A` (`DE-0422..DE-0423`) **`RETIRED`**, Lean `#668..#671` and `PostTaoBridge #249` verified non-closing / `#672` deferred, `collatz_conjecture_closed = false`).
 
 ## 3. Standard CLI Workflows
 
@@ -107,10 +110,15 @@ python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-profinite-thread-mi
 # 19. Run #647 two-map forward-Collatz transfer & primitive-root microscope (DE-0360)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-two-map-collatz-ifs --max-n 12 --p3-max-b 6 --p5-max-b 4 --iters 200 --char-p3-b 5 --char-p5-b 3 --json
 
-# 19. Run standalone 5-Foil gate self-test
+# 20. Run 5-model symbolic-first Wall 3 OOP preflight (< 6 s, model_count: 5, collatz_conjecture_closed: false)
+stern-brocot-delta2-cycles/tools/.venv/bin/python stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
+
+# 21. Run standalone 5-Foil gate self-test
 .venv/bin/python .agents/skills/collatz-disjoint-set-lab/scripts/audit_disjoint_set_gate.py --self-test
 ```
 
----
+## 4. Post-Block-6 `Pattern #18` Pause Rule
 
-<!-- APAF Bioinformatics | wall3_module_and_cli_index.md | Approved | 2026-12-25 -->
+All `10 / 10` registered Wall 3 `Q1` families are `RETIRED` (`DE-0386..DE-0417`, `active_families_count = 0`). Do **not** open an 11th incremental Wall 3 `Q1` or $\delta_B$ patch family unless a qualitatively external paper-first mechanism drops strictly below pointwise AM-GM, eliminates the $2^{(1 - \alpha) S}$ tail non-circularly, or controls singular $w_B$ without `TV` or `KL`. Subsequent overnight Blocks 5 and 6 completed cleanly (`W1C-B5A`/`W1C-B5B` retired at `DE-0418..DE-0421`, `W2-B6A` retired at `DE-0422..DE-0423`, and unconditional `PostTaoBridge #249` banked); future discovery requires genuinely external non-covariant Archimedean or global-integrality machinery (`DE-0424+`).
+
+<!-- APAF Bioinformatics | wall3_module_and_cli_index.md | Approved | 2026-12-26 -->
