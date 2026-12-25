@@ -1,0 +1,110 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import PostTaoBridge.KappaOnePlusEpsCycleCompression
+import CollatzAnalytic.TwoLogWuPadeKappa9
+import PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore
+import PostTaoBridge.OddCModularTwistedTransferCore
+import PostTaoBridge.OddCHalvingTupleTransferBase
+import PostTaoBridge.OddCMultiLegCoalescenceCore
+import PostTaoBridge.OddCRenewalAndClimbingCore
+import PostTaoBridge.OddCSuffixMomentAndWindowCore
+import PostTaoBridge.OddCWindowedSuffixCheckpointCore
+import PostTaoBridge.OddCFixedFloorCheckpointCore
+import PostTaoBridge.OddCQuasiPolylogAndLinearStoppingCore
+import PostTaoBridge.OddCErgodicStoppingLawCore
+import PostTaoBridge.OddCNonperiodicHarmonicConvergenceCore
+import PostTaoBridge.OddCUnifiedFiniteNRateFamilyCore
+import PostTaoBridge.OddCUnconditionalArchimedeanRemainderCore
+import PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore
+import PostTaoBridge.OddCSuffixMinAscRunAndRemainderOscillationCore
+import PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore
+import PostTaoBridge.OddCValleyExcessAndHighAltitudeExpulsionCore
+import PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore
+import PostTaoBridge.OddCHarmonicPotentialAndValuationRunCore
+import PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore
+
+/-!
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
+
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#248`).
+-/
+
+-- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
+#check @CollatzAnalytic.TwoLogWuPadeKappa9.wu_transfinite_kernel_bound_and_arithmetic
+#print axioms CollatzAnalytic.TwoLogWuPadeKappa9.wu_transfinite_kernel_bound_and_arithmetic
+#check @CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+#print axioms CollatzAnalytic.TwoLogWuPadeKappa9.linear_form_two_log_kappa9_unconditional
+#check @PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa9_unification_and_cycle_compression_core
+#print axioms PostTaoBridge.KappaOnePlusEpsCycleCompression.kappa9_unification_and_cycle_compression_core
+#check @PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.quantitative_dyadic_shell_to_finite_natDensity_bound
+#print axioms PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.quantitative_dyadic_shell_to_finite_natDensity_bound
+#check @PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.unconditional_ergodic_stopping_explicit_finite_N_natural_density_rates_core
+#print axioms PostTaoBridge.QuantitativeErgodicNaturalDensityRateCore.unconditional_ergodic_stopping_explicit_finite_N_natural_density_rates_core
+#check @PostTaoBridge.OddCModularTwistedTransferCore.odd_c_twisted_fourier_and_modular_slice_transfer_core
+#print axioms PostTaoBridge.OddCModularTwistedTransferCore.odd_c_twisted_fourier_and_modular_slice_transfer_core
+#check @PostTaoBridge.OddCModularTwistedTransferCore.odd_c_conditional_nat_density_one_closure_core
+#print axioms PostTaoBridge.OddCModularTwistedTransferCore.odd_c_conditional_nat_density_one_closure_core
+
+-- Odd-c Halving-Tuple, Chernoff Tail, & Pointwise L^∞ Fiber Transfer (#231)
+#check @PostTaoBridge.OddCHalvingTupleTransferBase.odd_c_halving_tuple_chernoff_and_pointwise_fiber_transfer_core
+#print axioms PostTaoBridge.OddCHalvingTupleTransferBase.odd_c_halving_tuple_chernoff_and_pointwise_fiber_transfer_core
+
+-- N02-B: Five residue_only Odd-c Modules (#232-#235)
+#check @PostTaoBridge.OddCRenewalAndClimbingCore.odd_c_renewal_l1_and_three_adic_climbing_cantor_core
+#print axioms PostTaoBridge.OddCRenewalAndClimbingCore.odd_c_renewal_l1_and_three_adic_climbing_cantor_core
+#check @PostTaoBridge.OddCMultiLegCoalescenceCore.odd_c_multileg_coalescence_and_sharp_fiber_core
+#print axioms PostTaoBridge.OddCMultiLegCoalescenceCore.odd_c_multileg_coalescence_and_sharp_fiber_core
+#check @PostTaoBridge.OddCSuffixMomentAndWindowCore.odd_c_suffix_moment_and_good_slice_drop_window_core
+#print axioms PostTaoBridge.OddCSuffixMomentAndWindowCore.odd_c_suffix_moment_and_good_slice_drop_window_core
+#check @PostTaoBridge.OddCWindowedSuffixCheckpointCore.odd_c_windowed_suffix_checkpoint_and_joint_fiber_core
+#print axioms PostTaoBridge.OddCWindowedSuffixCheckpointCore.odd_c_windowed_suffix_checkpoint_and_joint_fiber_core
+
+-- N02-C: Odd-c Archimedean Closure, Stopping-Time Laws, & Track 84A (#236-#239)
+#check @PostTaoBridge.OddCFixedFloorCheckpointCore.odd_c_fixed_floor_checkpoint_hierarchy_and_dyadic_lift_core
+#print axioms PostTaoBridge.OddCFixedFloorCheckpointCore.odd_c_fixed_floor_checkpoint_hierarchy_and_dyadic_lift_core
+#check @PostTaoBridge.OddCQuasiPolylogAndLinearStoppingCore.odd_c_quasi_polylog_linear_stopping_and_finite_N_rate_core
+#print axioms PostTaoBridge.OddCQuasiPolylogAndLinearStoppingCore.odd_c_quasi_polylog_linear_stopping_and_finite_N_rate_core
+#check @PostTaoBridge.OddCErgodicStoppingLawCore.odd_c_exact_ergodic_stopping_law_and_finite_N_rate_core
+#print axioms PostTaoBridge.OddCErgodicStoppingLawCore.odd_c_exact_ergodic_stopping_law_and_finite_N_rate_core
+#check @PostTaoBridge.OddCNonperiodicHarmonicConvergenceCore.odd_c_unconditional_nonperiodic_harmonic_convergence_core
+#print axioms PostTaoBridge.OddCNonperiodicHarmonicConvergenceCore.odd_c_unconditional_nonperiodic_harmonic_convergence_core
+
+-- Unified 3-Tier Odd-c Finite-N Natural-Density Rate Family (#240)
+#check @PostTaoBridge.OddCUnifiedFiniteNRateFamilyCore.odd_c_unified_finite_N_natural_density_rate_family_core
+#print axioms PostTaoBridge.OddCUnifiedFiniteNRateFamilyCore.odd_c_unified_finite_N_natural_density_rate_family_core
+
+-- Unconditional Odd-c Carry-Product Lock & 3R - c Remainder Cascade (#241)
+#check @PostTaoBridge.OddCUnconditionalArchimedeanRemainderCore.odd_c_unconditional_archimedean_remainder_core
+#print axioms PostTaoBridge.OddCUnconditionalArchimedeanRemainderCore.odd_c_unconditional_archimedean_remainder_core
+
+-- Unconditional Odd-c Wu kappa=9 Suffix-Min Repulsion & Quantitative OddCMinBound (#242)
+#check @PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.odd_c_suffix_min_repulsion_ballot_horizon_and_minbound_core
+#print axioms PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.odd_c_suffix_min_repulsion_ballot_horizon_and_minbound_core
+
+-- Odd-c Remainder Oscillation, Suffix-Min ascRunCount Floor, & 3-Tier OddCMinBound (#243)
+#check @PostTaoBridge.OddCSuffixMinAscRunAndRemainderOscillationCore.odd_c_suffix_min_ascRun_remainder_oscillation_and_minbound_core
+#print axioms PostTaoBridge.OddCSuffixMinAscRunAndRemainderOscillationCore.odd_c_suffix_min_ascRun_remainder_oscillation_and_minbound_core
+
+-- Odd-c Sub-Unit Power Summability, Mahler o(u_N^{-1/20}) Tail, & S^{20/19} Cycle Floor (#244)
+#check @PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.odd_c_sub_unit_summability_mahler_tail_and_cycle_floor_core
+#print axioms PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.odd_c_sub_unit_summability_mahler_tail_and_cycle_floor_core
+
+-- Odd-c Valley-to-Valley Excess, Sub-Unit Peak-Drop Ceiling, & (M, eta) Altitude Expulsion (#245)
+#check @PostTaoBridge.OddCValleyExcessAndHighAltitudeExpulsionCore.odd_c_valley_excess_sub_unit_peak_drop_and_altitude_expulsion_core
+#print axioms PostTaoBridge.OddCValleyExcessAndHighAltitudeExpulsionCore.odd_c_valley_excess_sub_unit_peak_drop_and_altitude_expulsion_core
+
+-- Odd-c Exact Relative-Excess Tail Series, Drop-Band Cap, & Infinite Strict-Ballot Rays (#246)
+#check @PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.odd_c_exact_tail_identity_infinite_ballot_ray_and_drop_band_core
+#print axioms PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.odd_c_exact_tail_identity_infinite_ballot_ray_and_drop_band_core
+
+-- Odd-c Harmonic Potential Tail Series, v_2 Ascending-Run Lock, & All-K Ascent-Density Floor (#247)
+#check @PostTaoBridge.OddCHarmonicPotentialAndValuationRunCore.odd_c_harmonic_potential_v2_run_lock_and_ray_ascent_density_core
+#print axioms PostTaoBridge.OddCHarmonicPotentialAndValuationRunCore.odd_c_harmonic_potential_v2_run_lock_and_ray_ascent_density_core
+
+-- Odd-c Second-Order Harmonic Moments, Excursion Locks, & Mod-4/8 Congruence Densities (#248)
+#check @PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore.odd_c_harmonic_moments_excursion_and_congruence_core
+#print axioms PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore.odd_c_harmonic_moments_excursion_and_congruence_core
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-24 -/

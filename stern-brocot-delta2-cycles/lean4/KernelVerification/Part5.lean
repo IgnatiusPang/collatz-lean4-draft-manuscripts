@@ -1,0 +1,54 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore
+import CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore
+import CollatzAnalytic.GeneralPrimeKakutaniCornerCore
+import CollatzAnalytic.MacroChainResolventKirchhoffCore
+import CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore
+import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
+import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
+
+/-!
+# End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
+
+Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~17`-file cone):
+- `#625` (`GeneralPrimeKirchhoffOperatorCore`),
+- `#627` (`GeneralPrimeTruncatedSubshiftKirchhoffCore`),
+- `#628` (`GeneralPrimeKakutaniCornerCore`),
+- `#629` (`MacroChainResolventKirchhoffCore`),
+- `#630` (`SyracuseStepAlgebraAndAltCentreChainCore`),
+- `#631` (`PeriodicCrossPrimeAndMultiPairPillaiCore`), and
+- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`).
+-/
+
+-- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
+#check @CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core
+#print axioms CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core
+
+-- General-Prime Truncated 0^A-Free Subshift Kirchhoff Operator & Dichotomy (#627)
+#check @CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core
+#print axioms CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core
+
+-- General-Prime Kakutani Corner-Factor Dichotomy & Moment-Phase Theorem (#628)
+#check @CollatzAnalytic.GeneralPrimeKakutaniCornerCore.general_prime_kakutani_corner_dichotomy_and_moment_phase_core
+#print axioms CollatzAnalytic.GeneralPrimeKakutaniCornerCore.general_prime_kakutani_corner_dichotomy_and_moment_phase_core
+
+-- Macro-Chain Resolvent, Sherman-Morrison Eigenvalue, & Endpoint Lock (#629)
+#check @CollatzAnalytic.MacroChainResolventKirchhoffCore.macro_chain_resolvent_kirchhoff_sherman_morrison_and_endpoint_lock_core
+#print axioms CollatzAnalytic.MacroChainResolventKirchhoffCore.macro_chain_resolvent_kirchhoff_sherman_morrison_and_endpoint_lock_core
+
+-- Syracuse Step Algebra, 0^A-Free Resolvent, & Alternating-Centre Chains (#630)
+#check @CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore.syracuse_step_algebra_subshift_resolvent_and_alt_centre_chain_core
+#print axioms CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore.syracuse_step_algebra_subshift_resolvent_and_alt_centre_chain_core
+
+-- Periodic-Multiplier Algebra, Cross-Prime Equilibrium, & 00-Free Pillai Core (#631)
+#check @CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore.periodic_cross_prime_kirchhoff_and_multi_pair_pillai_core
+#print axioms CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore.periodic_cross_prime_kirchhoff_and_multi_pair_pillai_core
+
+-- Standalone Pure-Mathlib Projective Digit-Erasure Algebra, General-Base Kirchhoff, Mahler-Cartier, & Disjoint Congruence Coverings (#642)
+#check @CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore.projective_digit_erasure_general_base_mahler_and_covering_core
+#print axioms CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore.projective_digit_erasure_general_base_mahler_and_covering_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-24 -/

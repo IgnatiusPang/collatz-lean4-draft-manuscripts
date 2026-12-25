@@ -98,6 +98,31 @@ class TestLean628GeneralPrimeKakutaniOracle(unittest.TestCase):
         self.assertGreater(float(r5["last_ratio"]), 1.0)
         self.assertAlmostEqual(float(r5["predicted_lambda_p_2"]), 5.0 / 3.0, places=12)
 
+    def test_operator_l2_sandwich_and_doob_kl_663_audit_exact(self) -> None:
+        eng = GeneralPrimeKakutaniOracleEngine()
+        audit = eng.run_operator_l2_sandwich_and_doob_kl_663_audit()
+        self.assertTrue(bool(audit["frac_ok"]))
+        self.assertTrue(bool(audit["float_ok"]))
+        self.assertTrue(bool(audit["all_ok"]))
+        self.assertFalse(bool(audit["collatz_conjecture_closed"]))
+        float_cases = {int(c["p"]): c for c in audit["float_cases"]}
+        self.assertTrue(bool(float_cases[3]["fmin_rising"]))
+        self.assertGreater(float(float_cases[3]["rows"][-1]["max_fmin"]), 0.95)
+        self.assertGreater(float(float_cases[5]["rows"][-1]["l95"]), float(float_cases[5]["rows"][-1]["l95_lb"]))
+        self.assertGreater(float(float_cases[7]["rows"][-1]["l95"]), float(float_cases[7]["rows"][-1]["l95_lb"]))
+
+    def test_doob_rank1_mixing_and_dirichlet_664_audit_exact(self) -> None:
+        eng = GeneralPrimeKakutaniOracleEngine()
+        audit = eng.run_doob_rank1_mixing_and_dirichlet_664_audit()
+        self.assertTrue(bool(audit["frac_ok"]))
+        self.assertTrue(bool(audit["float_ok"]))
+        self.assertTrue(bool(audit["all_ok"]))
+        self.assertFalse(bool(audit["collatz_conjecture_closed"]))
+        float_cases = dict(map(lambda c: (int(c["p"]), c), audit["float_cases"]))
+        self.assertLess(float(float_cases[3]["rows"][-1]["kl"]), float(float_cases[3]["rows"][-1]["b_log_inv_rho"]))
+        self.assertLessEqual(float(float_cases[3]["rows"][-1]["qmax"]), float(float_cases[3]["rows"][-1]["rho_inv_b"]))
+        self.assertLessEqual(float(float_cases[5]["rows"][-1]["rho"]), 39.0 / 40.0)
+
 
 if __name__ == "__main__":
     unittest.main()

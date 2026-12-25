@@ -16,7 +16,12 @@
     "CollatzChallenge.general_prime_kirchhoff_nilpotency_dead_cosets_and_slope_dichotomy",
     "CollatzChallenge.truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction",
     "CollatzChallenge.general_prime_truncated_subshift_kirchhoff_dichotomy",
-    "CollatzChallenge.general_prime_kakutani_corner_dichotomy_and_moment_phase"
+    "CollatzChallenge.general_prime_kakutani_corner_dichotomy_and_moment_phase",
+    "CollatzChallenge.macro_chain_resolvent_sherman_morrison_and_endpoint_lock",
+    "CollatzChallenge.syracuse_step_algebra_subshift_resolvent_and_alt_centre_chain",
+    "CollatzChallenge.periodic_cross_prime_kirchhoff_and_multi_pair_pillai",
+    "CollatzChallenge.odd_prime_subunit_collapse_and_above_sStar_krasikov_cutoff",
+    "CollatzChallenge.p3_kirchhoff_sandwich_and_haar_mutual_singularity_criterion"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

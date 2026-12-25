@@ -19,6 +19,9 @@ import CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore
 import CollatzAnalytic.TruncatedSubshiftKirchhoffCore
 import CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore
 import CollatzAnalytic.GeneralPrimeKakutaniCornerCore
+import CollatzAnalytic.MacroChainResolventKirchhoffCore
+import CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore
+import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
 
 /-!
 # Helper Bridges for `Solution.lean` (`CollatzAnalytic.SolutionBridgeHelpers`)
@@ -426,6 +429,275 @@ lemma sol_blockcount_bridge :
       sol_parityWord_eq x₀
     rw [hpw] at hbal hle
     exact hel L hL x₀ hwu hbal hle
+
+lemma sol_parametric_kirchhoff_bridge :
+    let intMod3 : ℕ → ℤ → ℕ := fun r n => (n % ((3 : ℤ) ^ r)).toNat
+    let mulMod3 : ℤ → ℕ → ℕ → ℕ := fun c r y => intMod3 r (c * (y : ℤ))
+    let coprimeClasses : ℕ → Finset ℕ := fun r => (Finset.range (3 ^ r)).filter (fun x => x % 3 ≠ 0)
+    let coprimeMean : ℕ → (ℕ → ℝ) → ℝ :=
+      fun r f => (∑ x ∈ coprimeClasses r, f x) / ((coprimeClasses r).card : ℝ)
+    let stepW : ℝ → ℕ → ℕ → ℝ :=
+      fun s P a => (3 : ℝ) ^ s * (2 : ℝ) ^ (s * ((P - a : ℕ) : ℝ)) / ((2 : ℝ) ^ (s * (P : ℝ)) - 1)
+    let K_param : ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun c s r f y =>
+        let Q : ℤ := (3 : ℤ) ^ r
+        let P : ℕ := 2 * 3 ^ r
+        let ym : ℤ := ((y % 3 ^ r : ℕ) : ℤ)
+        (1 / 3 : ℝ) * ∑ j ∈ Finset.range 3, ∑ a ∈ Finset.Icc 1 P,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % 3 = 0 ∧ (intMod3 r (num / 3)) % 3 ≠ 0 then
+            stepW s P a * f (intMod3 r (num / 3))
+          else 0
+    let lam3 : ℝ → ℝ := fun s => (3 : ℝ) ^ (s - 1) / ((2 : ℝ) ^ s - 1)
+    let h_param : ℤ → ℝ → ℕ → ℕ → ℝ :=
+      fun c s r y => (lam3 s)⁻¹ ^ r * ((K_param c s r)^[r] (fun _ => 1) y)
+    let sSing : ℝ := Real.log (3 / 2) / Real.log 2
+    (∀ (c : ℤ) (s : ℝ) (r : ℕ), 0 < s → 1 ≤ r → c % 3 ≠ 0 → ∀ (f : ℕ → ℝ) (y : ℕ),
+      ((K_param c s r)^[r] f) y = (lam3 s) ^ r * h_param c s r y * coprimeMean r f ∧
+      K_param c s r (h_param c s r) y = lam3 s * h_param c s r y ∧
+      h_param c s r (mulMod3 c r y) = h_param 1 s r y) ∧
+    ((∃ C_L2 : ℝ, 0 < C_L2 ∧ ∀ {c : ℤ} {r : ℕ}, 1 ≤ r → c % 3 ≠ 0 →
+        coprimeMean r (fun y => (h_param c 1 r y) ^ 2) ≤ C_L2 * ((r + 1 : ℕ) : ℝ) ^ 5) ∧
+     (∀ {p : ℝ}, 1 < p → p < 2 → ∃ C_p : ℝ, 0 < C_p ∧ ∀ {c : ℤ} {r : ℕ}, 1 ≤ r → c % 3 ≠ 0 →
+        coprimeMean r (fun y => (h_param c 1 r y) ^ p) ≤ C_p) ∧
+     (∃ C_orl : ℝ, 0 < C_orl ∧ ∀ {c : ℤ} {r : ℕ}, 1 ≤ r → c % 3 ≠ 0 →
+        coprimeMean r (fun y => h_param c 1 r y * Real.log (max (h_param c 1 r y) 1)) ≤ C_orl)) ∧
+    (3 * (1 - (2 : ℝ) ^ (-sSing)) = 1 ∧
+     ∀ (c : ℤ) (s : ℝ), sSing < s → c % 3 ≠ 0 → ∀ M : ℝ,
+       ∃ r : ℕ, 1 ≤ r ∧ ∃ y ∈ coprimeClasses r, M ≤ h_param c s r y) := by
+  intro intMod3 mulMod3 coprimeClasses coprimeMean stepW K_param lam3 h_param sSing
+  obtain ⟨_, hmain, _, ⟨hL2, hLp, hOrl⟩, ⟨_, hsing_eq, _, hunbdd⟩, _⟩ :=
+    CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.parametric_kirchhoff_nilpotency_lp_odd_c_transfer_and_kakutani_threshold_core
+  refine ⟨?_, ⟨?_, ?_, ?_⟩, ⟨hsing_eq, hunbdd⟩⟩
+  · intro c s r hs hr hc f y
+    obtain ⟨h1, h2, h3, _⟩ := hmain c s r hs hr hc f y
+    exact ⟨h1, h2, h3⟩
+  · obtain ⟨C_L2, hC, hbd⟩ := hL2
+    refine ⟨C_L2, hC, fun {c} {r} hr hc => ?_⟩
+    have := hbd hr hc
+    refine le_trans ?_ this
+    apply le_of_eq; congr 1; funext y
+    have h4 := (hmain c 1 r (by norm_num) hr hc (fun _ => 1) y).2.2.2
+    exact congrArg (· ^ 2) h4
+  · intro p hp1 hp2
+    obtain ⟨C_p, hC, hbd⟩ := hLp hp1 hp2
+    refine ⟨C_p, hC, fun {c} {r} hr hc => ?_⟩
+    have := hbd hr hc
+    refine le_trans ?_ this
+    apply le_of_eq; congr 1; funext y
+    have h4 := (hmain c 1 r (by norm_num) hr hc (fun _ => 1) y).2.2.2
+    exact congrArg (· ^ p) h4
+  · obtain ⟨C_orl, hC, hbd⟩ := hOrl
+    refine ⟨C_orl, hC, fun {c} {r} hr hc => ?_⟩
+    have := hbd hr hc
+    refine le_trans ?_ this
+    apply le_of_eq; congr 1; funext y
+    have h4 := (hmain c 1 r (by norm_num) hr hc (fun _ => 1) y).2.2.2
+    exact congrArg (fun x => x * Real.log (max x 1)) h4
+
+lemma sol_chainComp_eq (p : ℕ) (c : ℤ) (r : ℕ) (As : ℕ → ℕ) (W : ℕ → ℕ → ℝ) (k : ℕ) :
+    Nat.rec (motive := fun _ => (ℕ → ℝ) → ℕ → ℝ) (fun f => f)
+      (fun j ih f =>
+        CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedStepOp p c (As j) r (W j) (ih f)) k =
+      CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedChainComp p c r As W k := by
+  induction k with
+  | zero => rfl
+  | succ j ih =>
+      funext f y
+      change CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedStepOp p c (As j) r (W j)
+        (Nat.rec (motive := fun _ => (ℕ → ℝ) → ℕ → ℝ) (fun f => f) _ j f) y = _
+      rw [ih]; rfl
+
+lemma sol_halvingSum_eq (L M : ℕ → ℕ) (k : ℕ) :
+    (∑ i ∈ Finset.range k, (L i + 2 * M i)) =
+      CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore.multiPairHalvingSum L M k := by
+  induction k with
+  | zero => rfl
+  | succ j ih =>
+      rw [Finset.sum_range_succ, ih]; rfl
+
+lemma sol_stepSum_eq (L M : ℕ → ℕ) (k : ℕ) :
+    (∑ i ∈ Finset.range k, (L i + M i)) =
+      CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore.multiPairStepSum L M k := by
+  induction k with
+  | zero => rfl
+  | succ j ih =>
+      rw [Finset.sum_range_succ, ih]; rfl
+
+lemma sol_impulseAccum_eq (L M : ℕ → ℕ) (k : ℕ) :
+    Nat.rec (motive := fun _ => ℤ) 0
+      (fun j acc =>
+        (3 : ℤ) ^ (L j + M j) * acc +
+          (2 : ℤ) ^ ((∑ i ∈ Finset.range j, (L i + 2 * M i)) + L j) *
+            ((4 : ℤ) ^ (M j) - (3 : ℤ) ^ (M j))) k =
+      CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore.multiPairImpulseAccum L M k := by
+  induction k with
+  | zero => rfl
+  | succ j ih =>
+      dsimp only
+      rw [ih, sol_halvingSum_eq L M j]; rfl
+
+lemma sol_nonperiodic_summable_bridge :
+    let shortcut : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+    ∃ C : ℝ, 0 < C ∧
+      ∀ {x₀ : ℕ}, 1 ≤ x₀ → Function.Injective (fun n : ℕ => shortcut^[n] x₀) →
+        Summable (fun n : ℕ => (1 : ℝ) / (shortcut^[n] x₀ : ℝ) ^ (19 / 20 : ℝ)) ∧
+        ∀ N : ℕ, ∑ n ∈ Finset.range N, (1 : ℝ) / (shortcut^[n] x₀ : ℝ) ^ (19 / 20 : ℝ) ≤ C := by
+  intro shortcut
+  obtain ⟨C, hC_pos, hbound⟩ := UnconditionalFlagships.nonperiodic_shortcut_orbit_nineteen_twentieths_summable
+  refine ⟨C, hC_pos, ?_⟩
+  intro x₀ hx₀ hinj
+  have hfun : (fun n : ℕ => shortcut^[n] x₀) =
+      (fun n : ℕ => CollatzAnalytic.CycleWordFoundations.iterShortcut n x₀) := by
+    funext n
+    exact shortcutFn_iterate_eq_iterShortcut n x₀
+  rw [hfun] at hinj
+  have hres := hbound hx₀ hinj
+  have hfun_symm : ∀ n : ℕ, CollatzAnalytic.CycleWordFoundations.iterShortcut n x₀ = shortcut^[n] x₀ :=
+    fun n => (shortcutFn_iterate_eq_iterShortcut n x₀).symm
+  constructor
+  · simpa only [hfun_symm] using hres.1
+  · intro N
+    simpa only [hfun_symm] using hres.2 N
+
+lemma sol_adjacent_swap_bridge :
+    ∃ S₀ : ℕ, ∀ (A S c : ℕ), S₀ ≤ S → 2 ≤ A → A < S → c ≤ S - 2 →
+      Nat.Coprime A S → 3 ^ A < 2 ^ S →
+      let wc : ℕ → Bool := fun k => decide (S ≤ ((k % S) * A + (S - 1 - c)) % S + A)
+      let swap01 : ℕ → Bool :=
+        fun k => if k % S = 0 then wc 1 else if k % S = 1 then wc 0 else wc k
+      let onesAfter : ℕ → ℕ :=
+        fun k => ((Finset.Ioo k S).filter (fun i => swap01 i = true)).card
+      let wordSum : ℕ :=
+        ∑ k ∈ Finset.range S, if swap01 k = true then 3 ^ onesAfter k * 2 ^ k else 0
+      wc 0 ≠ wc 1 →
+      ¬ ((2 ^ S - 3 ^ A) ∣ wordSum) := by
+  obtain ⟨S₀, hS₀⟩ :=
+    CollatzAnalytic.AdjacentSwapEffectiveFiniteness.adjacent_swap_christoffel_effective_finiteness
+  refine ⟨S₀, fun A S c hS hA hAS hc hcop hlt => ?_⟩
+  intro wc swap01 onesAfter wordSum hne
+  have hwc_eq :
+      (fun k : ℕ => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) = wc := by
+    funext k
+    dsimp only [wc]
+    exact decide_eq_decide.mpr
+      (CollatzAnalytic.NoChristoffelCycles.isMechOne_iff_mod
+        (by omega) hAS.le (by omega) (Nat.mod_lt k (by omega)))
+  have hswap_eq :
+      CollatzAnalytic.AdjacentSwapChristoffelReduction.swapFront01 S
+        (fun k : ℕ => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) =
+      swap01 := by
+    rw [hwc_eq]
+    rfl
+  have hne_mech :
+      (fun k : ℕ => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) 0 ≠
+      (fun k : ℕ => decide (CollatzAnalytic.NoChristoffelCycles.isMechOne A S c (k % S))) 1 := by
+    rw [hwc_eq]
+    exact hne
+  have hspec := hS₀ A S c hS hA hAS hc hcop hlt hne_mech
+  rw [hswap_eq] at hspec
+  have hsum_eq :
+      CollatzAnalytic.TwoSwapCutRotation.wordC S swap01 = wordSum := by
+    unfold CollatzAnalytic.TwoSwapCutRotation.wordC
+    dsimp only [wordSum, onesAfter]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    cases swap01 k <;> simp [CollatzAnalytic.TwoSwapCutRotation.onesAfter]
+  rwa [hsum_eq] at hspec
+
+lemma sol_tao_remark_1_16_bridge (f : ℕ → ℝ)
+    (hf : Filter.Tendsto f Filter.atTop Filter.atTop) :
+    let collatz : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else 3 * n + 1
+    Filter.Tendsto
+      (fun N : ℕ =>
+        (({n : ℕ | 1 ≤ n ∧ n ≤ N ∧ ∃ k : ℕ, ((collatz^[k] n : ℕ) : ℝ) < f n}).ncard : ℝ) /
+          (N : ℝ))
+      Filter.atTop (nhds 1) := by
+  intro collatz
+  have hmain := (CollatzSynthesis.tao_remark_1_16_unconditional_natural_density_one f hf).1
+  unfold CollatzSynthesis.HasNatDensityOne at hmain
+  refine hmain.congr fun N => ?_
+  congr 1
+  congr 1
+  let : DecidablePred (fun n : ℕ => (CollatzSynthesis.collatzMin n : ℝ) < f n) :=
+    Classical.decPred _
+  have hset_eq :
+      {n : ℕ | 1 ≤ n ∧ n ≤ N ∧ ∃ k : ℕ, ((collatz^[k] n : ℕ) : ℝ) < f n} =
+        (((Finset.range N).image (· + 1)).filter
+          (fun n => (CollatzSynthesis.collatzMin n : ℝ) < f n) : Set ℕ) := by
+    ext n
+    simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_filter, Finset.mem_image,
+      Finset.mem_range]
+    constructor
+    · rintro ⟨hn1, hnN, k, hk⟩
+      refine ⟨⟨n - 1, by omega, by omega⟩, ?_⟩
+      refine (CollatzSynthesis.collatzMin_lt_real_iff n (f n)).mpr ⟨k, ?_⟩
+      simpa only [collatz, collatzFn_iterate_eq_iterCollatz] using hk
+    · rintro ⟨⟨i, hi, rfl⟩, hmin⟩
+      obtain ⟨k, hk⟩ := (CollatzSynthesis.collatzMin_lt_real_iff (i + 1) (f (i + 1))).mp hmin
+      refine ⟨by omega, by omega, k, ?_⟩
+      simpa only [collatz, collatzFn_iterate_eq_iterCollatz] using hk
+  rw [hset_eq, Set.ncard_coe_finset]
+  unfold CollatzSynthesis.natCount
+  rw [Finset.card_filter, Finset.sum_image (fun a _ b _ h => by omega)]
+
+lemma sol_kappa9_bridge :
+    let shortcut : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+    ∃ C₉ : ℝ, 0 < C₉ ∧
+      ∀ S x_min : ℕ, 1 ≤ S → 1 ≤ x_min →
+        shortcut^[S] x_min = x_min →
+        (∀ t : ℕ, x_min ≤ shortcut^[t] x_min) →
+        (x_min : ℝ) ≤ (C₉ / 3) * (S : ℝ) ^ (10 : ℝ) := by
+  intro shortcut
+  obtain ⟨C₉, hC9_pos, hbound⟩ := UnconditionalFlagships.shortcut_cycle_kappa9_polynomial_min_bound
+  refine ⟨C₉, hC9_pos, ?_⟩
+  intro S x_min hS hx hcyc hmin
+  have hcyc' : CollatzAnalytic.CycleWordFoundations.iterShortcut S x_min = x_min := by
+    simpa only [shortcut, shortcutFn_iterate_eq_iterShortcut] using hcyc
+  have hmin' : ∀ t : ℕ, x_min ≤ CollatzAnalytic.CycleWordFoundations.iterShortcut t x_min := by
+    intro t
+    simpa only [shortcut, shortcutFn_iterate_eq_iterShortcut] using hmin t
+  exact hbound S x_min hS hx hcyc' hmin'
+
+lemma sol_textbook_cycles_bridge :
+    let shortcut : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+    let collatz : ℕ → ℕ := fun n => if n % 2 = 0 then n / 2 else 3 * n + 1
+    (∀ S m : ℕ, 1 ≤ S → 1 ≤ m → shortcut^[S] m = m → m = 1 ∨ m = 2) →
+      ∀ n ≥ 1, ∀ k ≥ 1, collatz^[k] n = n → n = 1 ∨ n = 2 ∨ n = 4 := by
+  intro shortcut collatz hno n hn k hk hcyc
+  have h3a : CollatzAnalytic.Tier3AFrontierProblem.Tier3A_NoNontrivialPositiveCycles := by
+    intro S m hS hm hm_cyc
+    have hm_cyc' : shortcut^[S] m = m := by
+      simpa only [shortcut, shortcutFn_iterate_eq_iterShortcut] using hm_cyc
+    exact hno S m hS hm hm_cyc'
+  have hcyc' : MainTheorem.collatzStep^[k] n = n := by
+    simpa only [collatz, collatzFn_iterate_eq_mainCollatzStep] using hcyc
+  exact MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles h3a n hn k hk hcyc'
+
+lemma sol_step_algebra_first_part
+    (p : ℕ) (hp : Nat.Prime p) (hp2 : p ≠ 2) (c : ℤ) (hc : c % (p : ℤ) ≠ 0)
+    (r : ℕ) (hr : 1 ≤ r) (As : ℕ → ℕ) (W : ℕ → ℕ → ℝ) (A₀ : ℕ) (w₀ f : ℕ → ℝ) (y : ℕ) :
+    let chainComp := fun (k : ℕ) =>
+      Nat.rec (motive := fun _ => (ℕ → ℝ) → ℕ → ℝ) (fun g => g)
+        (fun j ih g =>
+          CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedStepOp p c (As j) r (W j) (ih g)) k
+    chainComp r f y =
+      chainComp r (fun _ => 1) y *
+        CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase.primeCoprimeMean p r f ∧
+    chainComp r (CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedStepOp p c A₀ r w₀ f) y =
+      CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightMean p A₀ w₀ * chainComp r f y ∧
+    (CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightMean p A₀ w₀ = 0 →
+      ((CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedStepOp p c A₀ r w₀)^[r + 1] f) y = 0) := by
+  intro chainComp
+  obtain ⟨h1, _, _, _, _⟩ :=
+    CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore.syracuse_step_algebra_subshift_resolvent_and_alt_centre_chain_core
+  have hres := h1 p hp hp2 c hc r hr As W A₀ w₀ f y
+  have hcc : ∀ g z,
+      CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedChainComp p c r As W r g z =
+        chainComp r g z :=
+    fun g z => congrFun (congrFun (sol_chainComp_eq p c r As W r).symm g) z
+  rw [hcc f y, hcc (fun _ => 1) y,
+    hcc (CollatzAnalytic.SyracuseStepAlgebraBase.primeWeightedStepOp p c A₀ r w₀ f) y] at hres
+  exact hres
 
 end CollatzAnalytic.SolutionBridgeHelpers
 

@@ -7,37 +7,88 @@ import CollatzAnalytic.Sharp2DK00K000PhaseTransitionCore
 import CollatzAnalytic.UnconditionalBlockCountWuFloorCore
 import CollatzAnalytic.KirchhoffOperatorNilpotencyCore
 import CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore
-import CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore
 import CollatzAnalytic.TruncatedSubshiftKirchhoffCore
-import CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore
-import CollatzAnalytic.GeneralPrimeKakutaniCornerCore
+import CollatzAnalytic.ConstantValSuperBlockWuFloorCore
+import CollatzAnalytic.PeriodicPairFinitenessAndWall2BridgeCore
+import CollatzAnalytic.KrasikovMod2bCollapseBase
+import CollatzAnalytic.AscRunAllGlideWuFloorAndWall2Core
+import CollatzAnalytic.KrasikovTelescopingAndSyracuseFloorBridgeCore
+import CollatzAnalytic.CycleAscRunWuFloorAndSuperBlockSchlickeweiCore
+import CollatzAnalytic.KrasikovFeketeSpectralCollapseCore
+import CollatzAnalytic.ZeroZeroFreeAllPairCycleAndSuperlogCore
+import CollatzAnalytic.CyclePeriodAscRunFloorAndOddCZeroZeroFreeCore
+import CollatzAnalytic.KrasikovPowerMeanCappedEscapeAndP3MartingaleCore
+import CollatzAnalytic.KrasikovBellmanStageOneReachesSeedCore
+import CollatzAnalytic.OddCAscRunBallotAndCycleMedianFloorCore
+import CollatzAnalytic.KrasikovProfiniteVariationalAndThreadCore
+import CollatzAnalytic.OddCBackwardTreeAndTwoPincerCore
+import CollatzAnalytic.KrasikovTwoMapWordBridgeAndPrimitiveRootCore
+import CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore
+import CollatzAnalytic.KrasikovPrimeDichotomyAndHaarSeparationCore
+import CollatzAnalytic.KrasikovHaarMutualSingularityCore
+import CollatzAnalytic.KrasikovConvolutionConductorRigidityCore
+import CollatzAnalytic.KrasikovWordConservationCycleDecayAndEnergyDivergenceCore
+import CollatzAnalytic.KrasikovBellmanPowerScalingCore
+import CollatzAnalytic.KrasikovStrictSubadditivityDefectCore
+import CollatzAnalytic.KrasikovFiniteLevelStrictGapCore
+import CollatzAnalytic.KrasikovHaarLogRatioConservationAndTvDefectCore
+import CollatzAnalytic.KrasikovGeneralWeightLogRatioAndSizeBiasedCore
+import CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapLawAndFiberSandwichCore
+import CollatzAnalytic.KrasikovBellmanMultiScaleTowerAndSpreadExponentCore
+import CollatzAnalytic.KrasikovBellmanKakutaniCornerExplosionAndSyracuseRatioCore
+import CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore
+import CollatzAnalytic.KrasikovBellmanMartingaleQuotientAndL2EnergyCore
+import CollatzAnalytic.KrasikovOperatorL2SandwichAndDoobKLConvergenceCore
+import CollatzAnalytic.KrasikovDoobRankOneMixingAndDirichletEnergyCore
+import CollatzAnalytic.KrasikovDoobTowerNilpotencyAndPolicyKLCore
+import CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore
+import CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
 
-Continuation of `KernelVerification.Part3` explicitly resolving, type-checking, and printing the
-kernel axiom footprint of declarations `620` (`SharpK00PhaseTransitionCore`, exact closed-form
-two-sided `k_00` phase transition at `ρ* ≈ 0.0956425305`), `621`
-(`Sharp2DK00K000PhaseTransitionCore`, exact 2D `(k_00, k_000)` phase-transition frontier), `622`
-(`UnconditionalBlockCountWuFloorCore`, unconditional `0`-axiom block-count subclass upgrade of
-`#598`), `623` (`KirchhoffOperatorNilpotencyCore`, universal `r`-step rank-`1` nilpotency,
-odd-`c` conjugacy, and `#389` `towerEigVec` bridge for `K_r^{(c)}`), `624`
-(`ParametricKirchhoffPhaseTransitionCore`, all-`s` parametric `3`-adic Kirchhoff operator
-`K_r^{(c)}(s)`, odd-`c` `#421` `L^p`/Orlicz transfer, and sharp Kakutani threshold
-`s_sing = log_2(3/2)`), `625` (`GeneralPrimeKirchhoffOperatorCore`, universal all-odd-prime
-`p ≥ 3` Kirchhoff operator `K_{p, r}^{(c)}(s)`, positivity vs. dead-coset dichotomy, and
-critical-slope dichotomy `p = 3` vs. `∀ p ≥ 5`), and `626` (`TruncatedSubshiftKirchhoffCore`,
-truncated `0^A`-free subshift Kirchhoff operator `K_r^{(c, A)}(s)`, universal `r`-step rank-`1`
-nilpotency, dominance by `#624`, and sharp W1-B subshift volume-obstruction dichotomy `A ≤ 3` vs.
-`A ≥ 4` with `3 / 5 < s_*(4) < 2 / 3` and `s_*(A) → 1`), and `627`
-(`GeneralPrimeTruncatedSubshiftKirchhoffCore`, universal all-odd-prime `p ≥ 3` truncated
-`0^A`-free Kirchhoff operator `K_{p, r}^{(c, A)}(s)`, exact `ord_p(2)` double dead-coset and
-divisibility fidelity dichotomies, and prime-subshift critical-exponent dichotomy `A ≤ p` vs.
-`A ≥ p + 1` with `s_*(3, A) → 1`, `s_*(p, A) ↑ s_*(p) < 1` for `∀ p ≥ 5`, and
-`1 / 4 < s_*(5, 6) < 1 / 3`), and `628`
-(`GeneralPrimeKakutaniCornerCore`, universal all-odd-prime `p ≥ 3`, all-`A ≥ 1`, all-`r ≥ 1`,
-all-`s > 0`, all-`p ∤ c` Kakutani corner-factor dichotomy `A ≤ p` vs. `A ≥ p + 1` and
-moment-phase identity `Φ_{p, A}(s, q) = λ_p^{(A)}(s q) / λ_p^{(A)}(s)^q`).
+Frozen strict-ballot phase-transition, zero-axiom block-count / super-block / `ascRunCount`
+Wu-floor exclusion, `1`-pair Pillai finiteness, `3`-adic Kirchhoff, and Krasikov-Lagarias
+MDP lift duality / `mod 2^b` collapse declarations:
+- `#620` (`SharpK00PhaseTransitionCore`),
+- `#621` (`Sharp2DK00K000PhaseTransitionCore`),
+- `#622` (`UnconditionalBlockCountWuFloorCore`),
+- `#623` (`KirchhoffOperatorNilpotencyCore`),
+- `#624` (`ParametricKirchhoffPhaseTransitionCore`),
+- `#626` (`TruncatedSubshiftKirchhoffCore`),
+- `#632` (`ConstantValSuperBlockWuFloorCore`),
+- `#633` (`PeriodicPairFinitenessAndWall2BridgeCore`),
+- `#634` (`KrasikovMod2bCollapseBase`),
+- `#635` (`AscRunAllGlideWuFloorAndWall2Core`),
+- `#636` (`KrasikovTelescopingAndSyracuseFloorBridgeCore`),
+- `#637` (`CycleAscRunWuFloorAndSuperBlockSchlickeweiCore`),
+- `#638` (`KrasikovFeketeSpectralCollapseCore`), and
+- `#639` (`ZeroZeroFreeAllPairCycleAndSuperlogCore`),
+- `#640` (`CyclePeriodAscRunFloorAndOddCZeroZeroFreeCore`),
+- `#641` (`KrasikovPowerMeanCappedEscapeAndP3MartingaleCore`), and
+- `#643` (`KrasikovBellmanStageOneReachesSeedCore`),
+- `#644` (`OddCAscRunBallotAndCycleMedianFloorCore`),
+- `#645` (`KrasikovProfiniteVariationalAndThreadCore`),
+- `#646` (`OddCBackwardTreeAndTwoPincerCore`), and
+- `#647` (`KrasikovTwoMapWordBridgeAndPrimitiveRootCore`),
+- `#648` (`KrasikovTwoMapCyclicPositivityAndEntropyCore`),
+- `#649` (`KrasikovPrimeDichotomyAndHaarSeparationCore`), and
+- `#650` (`KrasikovHaarMutualSingularityCore`),
+- `#651` (`KrasikovConvolutionConductorRigidityCore`), and
+- `#652` (`KrasikovWordConservationCycleDecayAndEnergyDivergenceCore`),
+- `#653` (`KrasikovBellmanPowerScalingCore`), and
+- `#654` (`KrasikovStrictSubadditivityDefectCore`), and
+- `#655` (`KrasikovFiniteLevelStrictGapCore`), and
+- `#656` (`KrasikovHaarLogRatioConservationAndTvDefectCore`), and
+- `#657` (`KrasikovGeneralWeightLogRatioAndSizeBiasedCore`), and
+- `#658` (`KrasikovBellmanEigenvectorTwoMapLawAndFiberSandwichCore`), and
+- `#659` (`KrasikovBellmanMultiScaleTowerAndSpreadExponentCore`), and
+- `#660` (`KrasikovBellmanKakutaniCornerExplosionAndSyracuseRatioCore`),
+- `#661` (`KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore`),
+- `#662` (`KrasikovBellmanMartingaleQuotientAndL2EnergyCore`), and
+- `#663` (`KrasikovOperatorL2SandwichAndDoobKLConvergenceCore`), and
+- `#664` (`KrasikovDoobRankOneMixingAndDirichletEnergyCore`), and
+- `#665` (`KrasikovDoobTowerNilpotencyAndPolicyKLCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -60,20 +111,148 @@ moment-phase identity `Φ_{p, A}(s, q) = λ_p^{(A)}(s q) / λ_p^{(A)}(s)^q`).
 #check @CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.parametric_kirchhoff_nilpotency_lp_odd_c_transfer_and_kakutani_threshold_core
 #print axioms CollatzAnalytic.ParametricKirchhoffPhaseTransitionCore.parametric_kirchhoff_nilpotency_lp_odd_c_transfer_and_kakutani_threshold_core
 
--- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
-#check @CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core
-#print axioms CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core
-
 -- Truncated 0^A-Free Subshift Kirchhoff Operator & Volume-Obstruction Dichotomy (#626)
 #check @CollatzAnalytic.TruncatedSubshiftKirchhoffCore.truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction_core
 #print axioms CollatzAnalytic.TruncatedSubshiftKirchhoffCore.truncated_subshift_kirchhoff_nilpotency_and_volume_obstruction_core
 
--- General-Prime Truncated 0^A-Free Subshift Kirchhoff Operator & Dichotomy (#627)
-#check @CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core
-#print axioms CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore.general_prime_truncated_subshift_kirchhoff_nilpotency_dead_cosets_and_dichotomy_core
+-- All-(L, M) 1-Pair 00-Free Cycle Finiteness & Constant-Valuation Super-Block Upgrade (#632)
+#check @CollatzAnalytic.ConstantValSuperBlockWuFloorCore.one_pair_pillai_finiteness_and_constant_val_superblock_wu_floor_core
+#print axioms CollatzAnalytic.ConstantValSuperBlockWuFloorCore.one_pair_pillai_finiteness_and_constant_val_superblock_wu_floor_core
 
--- General-Prime Kakutani Corner-Factor Dichotomy & Moment-Phase Theorem (#628)
-#check @CollatzAnalytic.GeneralPrimeKakutaniCornerCore.general_prime_kakutani_corner_dichotomy_and_moment_phase_core
-#print axioms CollatzAnalytic.GeneralPrimeKakutaniCornerCore.general_prime_kakutani_corner_dichotomy_and_moment_phase_core
+-- Arbitrary-Period Rational-Centre Cycle Finiteness, All-v Recurrence, & Wall-2 Bridge (#633)
+#check @CollatzAnalytic.PeriodicPairFinitenessAndWall2BridgeCore.general_periodic_pair_finiteness_and_wall2_suffix_min_blockcount_core
+#print axioms CollatzAnalytic.PeriodicPairFinitenessAndWall2BridgeCore.general_periodic_pair_finiteness_and_wall2_suffix_min_blockcount_core
 
-/- APAF Bioinformatics | Part4.lean | Approved | 2026-12-24 -/
+-- Krasikov-Lagarias MDP Lift Duality & Universal mod 2^b Collapse (#634)
+#check @CollatzAnalytic.KrasikovMod2bCollapseBase.krasikov_lagarias_mdp_lift_duality_and_mod2b_collapse_core
+#print axioms CollatzAnalytic.KrasikovMod2bCollapseBase.krasikov_lagarias_mdp_lift_duality_and_mod2b_collapse_core
+
+-- All-u=1-Glide ascRunCount Wu-Floor Upgrade & Wall-2 #541 Bridge (#635)
+#check @CollatzAnalytic.AscRunAllGlideWuFloorAndWall2Core.asc_run_all_glide_wu_floor_separation_and_wall2_bridge_core
+#print axioms CollatzAnalytic.AscRunAllGlideWuFloorAndWall2Core.asc_run_all_glide_wu_floor_separation_and_wall2_bridge_core
+
+-- Multi-Scale Telescoping T_lift, Syracuse Density Floor, & Real Dual Reach Bridge (#636)
+#check @CollatzAnalytic.KrasikovTelescopingAndSyracuseFloorBridgeCore.krasikov_telescoping_syracuse_floor_and_reach_bridge_core
+#print axioms CollatzAnalytic.KrasikovTelescopingAndSyracuseFloorBridgeCore.krasikov_telescoping_syracuse_floor_and_reach_bridge_core
+
+-- FrontierCycleWitness ascRunCount Wu Floor & 00-Free Super-Block Schlickewei Upgrade (#637)
+#check @CollatzAnalytic.CycleAscRunWuFloorAndSuperBlockSchlickeweiCore.frontier_cycle_asc_run_wu_floor_and_superblock_schlickewei_core
+#print axioms CollatzAnalytic.CycleAscRunWuFloorAndSuperBlockSchlickeweiCore.frontier_cycle_asc_run_wu_floor_and_superblock_schlickewei_core
+
+-- Fekete Krasikov Spectral Collapse & Non-Wiener Q_B Log-Jensen Escape Bridge (#638)
+#check @CollatzAnalytic.KrasikovFeketeSpectralCollapseCore.krasikov_fekete_spectral_collapse_and_jensen_escape_core
+#print axioms CollatzAnalytic.KrasikovFeketeSpectralCollapseCore.krasikov_fekete_spectral_collapse_and_jensen_escape_core
+
+-- All-d 00-Free Positive Cycle Wu kappa=9 Height Bound & Conditional #598 Finiteness (#639)
+#check @CollatzAnalytic.ZeroZeroFreeAllPairCycleAndSuperlogCore.zero_zero_free_all_pair_cycle_finiteness_and_superlog_core
+#print axioms CollatzAnalytic.ZeroZeroFreeAllPairCycleAndSuperlogCore.zero_zero_free_all_pair_cycle_finiteness_and_superlog_core
+
+-- Universal Cycle Period ascRunCount Floor & Odd-c All-d 00-Free Finiteness (#640)
+#check @CollatzAnalytic.CyclePeriodAscRunFloorAndOddCZeroZeroFreeCore.cycle_period_ascRun_floor_and_odd_c_zeroZeroFree_core
+#print axioms CollatzAnalytic.CyclePeriodAscRunFloorAndOddCZeroZeroFreeCore.cycle_period_ascRun_floor_and_odd_c_zeroZeroFree_core
+
+-- Power-Mean & Spike-Capped Fekete Escape, Concrete p=3 Martingale, & 3-Adic Anti-Starvation (#641)
+#check @CollatzAnalytic.KrasikovPowerMeanCappedEscapeAndP3MartingaleCore.krasikov_power_mean_capped_escape_and_p3_martingale_core
+#print axioms CollatzAnalytic.KrasikovPowerMeanCappedEscapeAndP3MartingaleCore.krasikov_power_mean_capped_escape_and_p3_martingale_core
+
+-- Krasikov-Bellman-Fekete Spectral Equivalence, Log-Convexity, Policy Upper Bound, & Stage-1 Bridge (#643)
+#check @CollatzAnalytic.KrasikovBellmanStageOneReachesSeedCore.krasikov_bellman_spectral_equiv_and_stage_one_bridge_core
+#print axioms CollatzAnalytic.KrasikovBellmanStageOneReachesSeedCore.krasikov_bellman_spectral_equiv_and_stage_one_bridge_core
+
+-- Universal Odd-c ascRunCount Strict-Ballot Exclusion & Cycle-Period Floor (#644)
+#check @CollatzAnalytic.OddCAscRunBallotAndCycleMedianFloorCore.odd_c_ascRun_ballot_exclusion_and_cycle_median_floor_core
+#print axioms CollatzAnalytic.OddCAscRunBallotAndCycleMedianFloorCore.odd_c_ascRun_ballot_exclusion_and_cycle_median_floor_core
+
+-- Profinite Variational Continuity & Realising p-Adic Unit Thread (#645)
+#check @CollatzAnalytic.KrasikovProfiniteVariationalAndThreadCore.krasikov_profinite_variational_continuity_and_thread_core
+#print axioms CollatzAnalytic.KrasikovProfiniteVariationalAndThreadCore.krasikov_profinite_variational_continuity_and_thread_core
+
+-- Universal Odd-c Backward-Tree Krasikov Growth, 3x+5 Basins, & Two-Pincer Closure (#646)
+#check @CollatzAnalytic.OddCBackwardTreeAndTwoPincerCore.odd_c_backward_tree_krasikov_and_two_pincer_core
+#print axioms CollatzAnalytic.OddCBackwardTreeAndTwoPincerCore.odd_c_backward_tree_krasikov_and_two_pincer_core
+
+-- Two-Map Forward-Collatz Profinite Transfer, Parity-Word Expansion, & Artin Primitive-Root Iff (#647)
+#check @CollatzAnalytic.KrasikovTwoMapWordBridgeAndPrimitiveRootCore.krasikov_two_map_collatz_transfer_word_bridge_and_primitive_root_core
+#print axioms CollatzAnalytic.KrasikovTwoMapWordBridgeAndPrimitiveRootCore.krasikov_two_map_collatz_transfer_word_bridge_and_primitive_root_core
+
+-- Two-Map Transfer Level-2 Cylinder Cap, div2-Closed Support, & Cyclic Log-Product (#648)
+#check @CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.krasikov_two_map_cyclic_support_level2_cap_and_log_prod_core
+#print axioms CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.krasikov_two_map_cyclic_support_level2_cap_and_log_prod_core
+
+-- Odd-Prime Sub-Unit Dichotomy, Exact Zero-Slack Eigenmeasure, & p = 3 Haar Separation (#649)
+#check @CollatzAnalytic.KrasikovPrimeDichotomyAndHaarSeparationCore.krasikov_prime_dichotomy_exact_eigenmeasure_and_haar_separation_core
+#print axioms CollatzAnalytic.KrasikovPrimeDichotomyAndHaarSeparationCore.krasikov_prime_dichotomy_exact_eigenmeasure_and_haar_separation_core
+
+-- Kahane-Peyriere Freezing, Exact KL/JS Rigidity, & Complete Haar Mutual Singularity (#650)
+#check @CollatzAnalytic.KrasikovHaarMutualSingularityCore.krasikov_kahane_peyriere_kl_rigidity_and_mutual_singularity_core
+#print axioms CollatzAnalytic.KrasikovHaarMutualSingularityCore.krasikov_kahane_peyriere_kl_rigidity_and_mutual_singularity_core
+
+-- Multiplicative Convolution, Dirichlet Envelope, Conductor-Shift Nilpotency, & Primitive Cascade (#651)
+#check @CollatzAnalytic.KrasikovConvolutionConductorRigidityCore.krasikov_convolution_dirichlet_envelope_and_conductor_shift_core
+#print axioms CollatzAnalytic.KrasikovConvolutionConductorRigidityCore.krasikov_convolution_dirichlet_envelope_and_conductor_shift_core
+
+-- Parity-Word Conservation, p-Adic Cycle Decay, Kakutani Suppression, & Energy Divergence (#652)
+#check @CollatzAnalytic.KrasikovWordConservationCycleDecayAndEnergyDivergenceCore.krasikov_word_conservation_cycle_decay_and_energy_divergence_core
+#print axioms CollatzAnalytic.KrasikovWordConservationCycleDecayAndEnergyDivergenceCore.krasikov_word_conservation_cycle_decay_and_energy_divergence_core
+
+-- Krasikov-Bellman-Fekete Power Scaling & Non-Strict Endpoint Transfer (#653)
+#check @CollatzAnalytic.KrasikovBellmanPowerScalingCore.krasikov_bellman_power_scaling_core
+#print axioms CollatzAnalytic.KrasikovBellmanPowerScalingCore.krasikov_bellman_power_scaling_core
+
+-- Strict Two-Map Subadditivity Defect & Two-Root Phase Core (#654)
+#check @CollatzAnalytic.KrasikovStrictSubadditivityDefectCore.krasikov_strict_subadditivity_defect_and_two_root_core
+#print axioms CollatzAnalytic.KrasikovStrictSubadditivityDefectCore.krasikov_strict_subadditivity_defect_and_two_root_core
+
+-- Finite-Level Policy + Defect Identity & Strict Bellman Power Scaling (#655)
+#check @CollatzAnalytic.KrasikovFiniteLevelStrictGapCore.krasikov_finite_level_strict_gap_and_policy_defect_core
+#print axioms CollatzAnalytic.KrasikovFiniteLevelStrictGapCore.krasikov_finite_level_strict_gap_and_policy_defect_core
+
+-- Universal Haar Log-Ratio Conservation, TV-to-Defect Floor & Prime Cutoff (#656)
+#check @CollatzAnalytic.KrasikovHaarLogRatioConservationAndTvDefectCore.krasikov_haar_log_ratio_conservation_and_tv_defect_core
+#print axioms CollatzAnalytic.KrasikovHaarLogRatioConservationAndTvDefectCore.krasikov_haar_log_ratio_conservation_and_tv_defect_core
+
+-- General-Weight Log-Ratio Master Identity, Zero-TV Defect Floor & Size-Biased π₁ Core (#657)
+#check @CollatzAnalytic.KrasikovGeneralWeightLogRatioAndSizeBiasedCore.krasikov_general_weight_log_ratio_and_size_biased_core
+#print axioms CollatzAnalytic.KrasikovGeneralWeightLogRatioAndSizeBiasedCore.krasikov_general_weight_log_ratio_and_size_biased_core
+
+-- Nonlinear Bellman Eigenvector Two-Map Law, Shell Reduction & Fiber Sandwich (#658)
+#check @CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapLawAndFiberSandwichCore.krasikov_bellman_eigenvector_two_map_law_and_fiber_sandwich_core
+#print axioms CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapLawAndFiberSandwichCore.krasikov_bellman_eigenvector_two_map_law_and_fiber_sandwich_core
+
+-- Multi-Scale Cylinder Tower, Green's Sandwich & Sub-Exponential Spread Criterion (#659)
+#check @CollatzAnalytic.KrasikovBellmanMultiScaleTowerAndSpreadExponentCore.krasikov_bellman_multiscale_tower_and_spread_exponent_core
+#print axioms CollatzAnalytic.KrasikovBellmanMultiScaleTowerAndSpreadExponentCore.krasikov_bellman_multiscale_tower_and_spread_exponent_core
+
+-- Kakutani Corner Spread Explosion (DE-0377) & Syracuse Quotient Sharpness (#660)
+#check @CollatzAnalytic.KrasikovBellmanKakutaniCornerExplosionAndSyracuseRatioCore.krasikov_bellman_kakutani_corner_explosion_and_syracuse_ratio_core
+#print axioms CollatzAnalytic.KrasikovBellmanKakutaniCornerExplosionAndSyracuseRatioCore.krasikov_bellman_kakutani_corner_explosion_and_syracuse_ratio_core
+
+-- Doob h-Transform Desingularised Bellman Quotient & Step-Ratio Monotonicity (#661)
+#check @CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.krasikov_bellman_doob_quotient_and_step_ratio_monotonicity_core
+#print axioms CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.krasikov_bellman_doob_quotient_and_step_ratio_monotonicity_core
+
+-- Universal Stationary Martingale Doob Quotient, Strict Sub-Unit Pinch & L² Dichotomy (#662)
+#check @CollatzAnalytic.KrasikovBellmanMartingaleQuotientAndL2EnergyCore.krasikov_bellman_martingale_quotient_and_l2_energy_core
+#print axioms CollatzAnalytic.KrasikovBellmanMartingaleQuotientAndL2EnergyCore.krasikov_bellman_martingale_quotient_and_l2_energy_core
+
+-- Two-Sided L² Operator Sandwich, Doob Markov Contraction & KL Convergence (#663)
+#check @CollatzAnalytic.KrasikovOperatorL2SandwichAndDoobKLConvergenceCore.krasikov_operator_l2_sandwich_and_doob_kl_convergence_core
+#print axioms CollatzAnalytic.KrasikovOperatorL2SandwichAndDoobKLConvergenceCore.krasikov_operator_l2_sandwich_and_doob_kl_convergence_core
+
+-- Rank-1 Fiber-Average Mixing, Quotient Ceiling, Dirichlet Energy & Pinsker KL (#664)
+#check @CollatzAnalytic.KrasikovDoobRankOneMixingAndDirichletEnergyCore.krasikov_doob_rank_one_mixing_and_dirichlet_energy_core
+#print axioms CollatzAnalytic.KrasikovDoobRankOneMixingAndDirichletEnergyCore.krasikov_doob_rank_one_mixing_and_dirichlet_energy_core
+
+-- Doob Tower Intertwining, Rank-1 Nilpotency, Reversed-Kernel Policy KL & Renyi Ceiling (#665)
+#check @CollatzAnalytic.KrasikovDoobTowerNilpotencyAndPolicyKLCore.krasikov_doob_tower_nilpotency_and_policy_kl_core
+#print axioms CollatzAnalytic.KrasikovDoobTowerNilpotencyAndPolicyKLCore.krasikov_doob_tower_nilpotency_and_policy_kl_core
+
+-- Doob Adjoint Reverse Projection, Zero-Gap Donsker-Varadhan & All-Policy Fiber Summability (#666)
+#check @CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore.krasikov_doob_adjoint_donsker_varadhan_and_fiber_summability_core
+#print axioms CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore.krasikov_doob_adjoint_donsker_varadhan_and_fiber_summability_core
+
+-- Truncated-Geometric Kernel Laws & Thermodynamic Free-Energy Core (#667)
+#check @CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore.krasikov_doob_geometric_kernel_and_thermodynamic_free_energy_core
+#print axioms CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore.krasikov_doob_geometric_kernel_and_thermodynamic_free_energy_core
+
+/- APAF Bioinformatics | Part4.lean | Approved | 2026-12-25 -/

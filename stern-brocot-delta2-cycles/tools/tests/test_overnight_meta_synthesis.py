@@ -167,7 +167,7 @@ class TestOvernightMetaSynthesis(unittest.TestCase):
         wl_all = set(wl.__all__)
         cbr_all = set(cbr.__all__)
         self.assertEqual(wl_all - cbr_all, set())
-        self.assertEqual(len(tuple(filter(lambda s: s.endswith("Analyzer"), cbr_all))), 96)
+        self.assertEqual(len(tuple(filter(lambda s: s.endswith("Analyzer"), cbr_all))), 100)
         ov_set = set(_OVERNIGHT_MODULES)
 
         def _missing_for_mod(mod_name: str) -> tuple:

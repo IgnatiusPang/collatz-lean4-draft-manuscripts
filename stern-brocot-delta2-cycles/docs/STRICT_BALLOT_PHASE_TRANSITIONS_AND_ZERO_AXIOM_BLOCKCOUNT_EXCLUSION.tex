@@ -1,0 +1,384 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=TealLink,citecolor=NavyBlue,bookmarksopen=true]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{12355B}
+\definecolor{TealLink}{HTML}{0E6E78}
+\definecolor{SoftIce}{HTML}{EEF5FA}
+\definecolor{SoftMint}{HTML}{EEF8F4}
+\definecolor{SoftRose}{HTML}{FDF2F2}
+\definecolor{BorderSlate}{HTML}{5C7388}
+\definecolor{BorderMint}{HTML}{2B7A5B}
+\definecolor{BorderRose}{HTML}{9E3A3A}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+
+\newcommand{\repoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/stern-brocot-delta2-cycles/lean4}
+\newcommand{\leanfile}[1]{\href{\repoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\leandeclline}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{BorderSlate}{Strict-Ballot Phase Transitions \& Zero-Axiom Exclusion}}
+\rhead{\small\textcolor{BorderSlate}{Lean \texttt{v4.36.0} (\texttt{\#615, \#616, \#620--\#622})}}
+\cfoot{\small\thepage}
+
+\newtcolorbox{theorembox}[1][Unconditional Formalised Result]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\newtcolorbox{leanbox}[1][Lean 4 Formal Anchors]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries\small,title={#1},
+  fontupper=\footnotesize,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{barrierbox}[1][Scope of Obstruction]{
+  enhanced,breakable,
+  colback=SoftRose,colframe=BorderRose,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\newtcolorbox{scopebox}[1][Trust Boundary and Non-Claim]{
+  enhanced,breakable,
+  colback=SoftIce,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+
+\title{\vspace{-0.7cm}\textbf{\Large Exact 1D and 2D $(k_{00}, k_{000})$ Strict-Ballot Phase Transitions and Zero-Axiom Alternating-Run Wu-Floor Exclusion in Lean 4}}
+\author{Ignatius Pang\\
+\small Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia\\
+\small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297}\\
+\small \textit{MSC 2020:} 11B83, 05A16, 11J86, 37B10, 68V20}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We present the machine-checked strict-ballot phase-transition and zero-axiom block-count exclusion pillar (\texttt{\#615}, \texttt{\#616}, \texttt{\#620}--\texttt{\#622}) in \nolinkurl{stern-brocot-delta2-cycles/lean4/}, formalised in Lean \texttt{v4.36.0} \cite{moura-ullrich2021} with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{maxHeartbeats} overrides, and exact axiom footprint \texttt{[propext, Classical.choice, Quot.sound]}. The twelve core modules for \texttt{\#620}--\texttt{\#622} span $6{,}001$ lines and anchor directly to Theorems~\texttt{\#8}, \texttt{\#9}, and \texttt{\#10} of the $15$-theorem multi-kernel \texttt{lake comparator} contract.
+
+Three main theorems are proved. First (\texttt{\#620}), on actual unweighted strict-ballot words $\mathcal{C}_L$ filtered by consecutive-zero pairs $k_{00} \le \lfloor \alpha L \rfloor$, we establish the exact closed-form two-sided phase transition at $\rho^* = (\sqrt{\alpha_0(1-\alpha_0)} - (2\alpha_0 - 1))/(1 + \sqrt{\alpha_0/(1-\alpha_0)}) \in (0.095642, 0.095643)$ ($\alpha_0 = \log 2 / \log 3$): exponential vanishing of both the $\varepsilon L$-boundary band and uniform all-frequency boundary Fourier sums for $0 \le \alpha < \rho^*$, versus a sharp polynomial boundary-density lower bound $c/(L+1)^6$ and persistent mod-$9$ pruned-boundary Fourier spike $c/(2(L+1)^6)$ for $\rho^* \le \alpha \le 1$. Second (\texttt{\#621}), we prove the exact 3-binomial stars-and-bars identity for $(k_{00}, k_{000})$ slices and determine the 2D saddle-point frontier $\Gamma^*(\rho_2, \rho_3) = \alpha_0(1 - \alpha_0 - 2\rho_2 + \rho_3) - (2\alpha_0 - 1 + \rho_2)^2 = 0$, giving a sharp two-sided transition on \texttt{000}-free words at $\rho_{\mathrm{no000}}^* \in (0.087700, 0.087701)$ (with converse $c/(L+1)^5$), a clumped diagonal ceiling $\rho_{\mathrm{clump}}^* \in (0.128076, 0.128077) > 1.33\,\rho^*$, and an explicit clumped 2D wedge witness $(\rho_2, \rho_3) = (11/100, 9/100)$ enjoying exponential decay strictly past \texttt{\#620}. Third (\texttt{\#622}), we eliminate the unformalised $p$-adic Subspace axiom \nolinkurl{SchlickeweiSAdicSubspaceProp} \cite{schlickewei1976,schlickewei1977} from the Wu-floor exclusion of \texttt{\#598} on alternating-run blocks, proving unconditionally with zero axioms that no strict-ballot word with $3 x_0 \le C_9 (L + 1)^{10}$ can have alternating parity-block count $R(w) \le c \log L$ for any $c < 2 / \log \gamma_{\mathrm{bi}}$ (including $c \le 2 / \log(\log_2 3) \approx 4.342532$), $R(w) \le c_0 \log L / (\log\log L)^2$, or $R(w) \le K$, paired with a matching Side-B steady-state adversary floor showing why pairwise two-logarithm contraction stops at $O(\log L)$. \emph{This paper does not claim a proof of the full Collatz conjecture.}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction and the Post-\texttt{\#615} Landscape}
+
+Under the unconditional Wu-horizon strict-ballot reduction (\texttt{\#596}, \nolinkurl{AperiodicReductionAndArbitraryKTelescopingCore.lean}), eliminating all non-trivial positive Collatz cycles reduces to proving $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$ for every aperiodic strict-ballot word $w \in \mathcal{C}_L^{\mathrm{aper}}$ \cite{bohm-sontacchi1978,lagarias1985,lagarias2010}. Two sharp obstructions govern progress on this remaining post-\texttt{\#615} core:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Permanent boundary spikes (\texttt{DE-0267}) versus sparse-\texttt{00} subshifts:} On unrestricted $\mathcal{C}_L$, polynomial-size boundary spikes persist in the mod-$9$ Fourier spectrum, whereas restricting to \texttt{00}-free words (\texttt{\#615}) or to $k_{00} \le \lfloor L / 100 \rfloor$ (\texttt{\#616}) forces exponential vanishing of both the boundary band and all-frequency boundary Fourier sums. Determining the exact critical threshold between these two regimes requires an analytic saddle-point analysis in $(k_{00}, k_{000})$.
+  \item \textbf{Eliminating the $p$-adic Subspace axiom:} Sub-logarithmic aperiodic Wu-floor exclusion in \texttt{\#598} relied on the unformalised external hypothesis \nolinkurl{SchlickeweiSAdicSubspaceProp} \cite{schlickewei1976,schlickewei1977}. Replacing that hypothesis with unconditional \texttt{2}-adic and \texttt{3}-adic Bugeaud--Laurent height-ratio inequalities \cite{bugeaud-laurent1996} (\texttt{\#606}, \texttt{\#607}) and bidirectional run-pair locking (\texttt{\#611}) yields the first zero-axiom block-count exclusion up to $c \log L$, alongside a sharp Side-B diagnosis of why pairwise two-logarithm arguments cannot proceed to linear block counts.
+\end{enumerate}
+
+\begin{scopebox}[Trust Boundary and Non-Claim]
+Every theorem stated as unconditional below is kernel-verified in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{maxHeartbeats} overrides, and exact axiom footprint \texttt{[propext, Classical.choice, Quot.sound]}. Milestones \texttt{\#620}, \texttt{\#621}, and \texttt{\#622} are independently verified as Theorems~\texttt{\#8}, \texttt{\#9}, and \texttt{\#10} inside the $15$-theorem multi-kernel \texttt{lake comparator} contract in \nolinkurl{stern-brocot-delta2-cycles/lean4/Challenge.lean} ($5/5$ local kernels accepted; \texttt{con-ron} retained in CI). We explicitly state \texttt{collatz\_conjecture\_closed = false}: neither the subshift phase transitions nor the $O(\log L)$ block-count exclusion closes the full aperiodic Collatz core.
+\end{scopebox}
+
+\subsection{Architecture and Companion Trilogy}
+
+This manuscript is \textbf{Paper~III} of the formalised trilogy accompanying \cite{collatz-lean4-draft-manuscripts}: Paper~I covers the \nolinkurl{post-tao-density-bridge} natural-density, finite-$N$ ergodic, $\kappa = 9$, and odd-$c$ transfer pillar, and Paper~II covers the $p$-adic Kirchhoff operator theory (\texttt{\#389}, \texttt{\#421}, \texttt{\#623}--\texttt{\#628}). Table~\ref{tab:p3roadmap} maps \texttt{\#615}--\texttt{\#622} to their Lean anchors.
+
+\begin{table}[htbp]
+\centering
+\caption{Roadmap of the strict-ballot phase-transition and zero-axiom block-count pillar (\texttt{\#615}, \texttt{\#616}, \texttt{\#620}--\texttt{\#622}).}
+\label{tab:p3roadmap}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Milestone & Primary Lean Module(s) & Comparator / Status \\
+\midrule
+\texttt{\#615} & \nolinkurl{UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore} & \texttt{00}-free exp.\ decay \\
+\texttt{\#616} & \nolinkurl{BoundedAndLinearZeroZeroDecayCore} & $k_{00} \le L/100$ exp.\ decay \\
+\texttt{\#620} & \nolinkurl{SharpK00PhaseTransition\{Base,Core\}}, \nolinkurl{SharpK00SubcriticalDecayBase} & Theorem~\texttt{\#8} (\nolinkurl{Challenge.lean}) \\
+\texttt{\#621} & \nolinkurl{K00K000*}, \nolinkurl{Sharp2DK00K000*}, \nolinkurl{No000*}, \nolinkurl{ClumpedWedge*} & Theorem~\texttt{\#9} (\nolinkurl{Challenge.lean}) \\
+\texttt{\#622} & \nolinkurl{ThreeAdicLte*}, \nolinkurl{BidirectionalTwoLog*}, \nolinkurl{UnconditionalBlockCount*} & Theorem~\texttt{\#10} (\nolinkurl{Challenge.lean}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Strict-Ballot Combinatorics, Stars-and-Bars, and Raney Slices}
+\label{sec:combo}
+
+Let $\alpha_0 = \log 2 / \log 3$ (\nolinkurl{alphaBallot}), bracketed formally via $2 \log 2 - \log 3 = \log(4/3)$ and Taylor bounds as $63092974 / 10^8 < \alpha_0 < 63092976 / 10^8$ ($\alpha_0 \approx 0.6309297536$). For a length-$L$ binary word $w \in \{0, 1\}^L$ (encoded as \nolinkurl{Fin L -> Bool}), write $m_k(w) = |\{0 \le i < k : w_i = 1\}|$ for its prefix ones count, $m(w) = m_L(w)$ for its total ones, and
+\[
+  k_{00}(w) = |\{0 \le i < L - 1 : w_i = w_{i+1} = 0\}|, \qquad
+  k_{000}(w) = |\{0 \le i < L - 2 : w_i = w_{i+1} = w_{i+2} = 0\}|
+\]
+for its counts of adjacent zero pairs (\nolinkurl{countZeroZero}) and zero triples (\nolinkurl{countZeroZeroZero}). A word $w$ is a \emph{strict-ballot word} ($w \in \mathcal{C}_L$) if $2^{s+1} < 3^{m_{s+1}(w)}$ for every $0 \le s < L$. Denote by $m_{\min}(L) = \min\{m : 2^L < 3^m\}$ (\nolinkurl{ballotMinM L}) the minimal ballot ones count, by $\mathcal{B}_L(K) = \{w \in \mathcal{C}_L : k_{00}(w) \le K\}$ (\nolinkurl{k00BallotFinset L K}) the filtered ballot set, and by $\partial\mathcal{B}_L(K) = \{w \in \mathcal{B}_L(K) : m(w) = m_{\min}(L)\}$ its lower boundary.
+
+Decomposing exact $(L, m, k_2, k_3)$-slices (\nolinkurl{k00k000Slice}) by the trailing state in $\{1, 01, 00\}$ (\nolinkurl{slice2DEnd1}, \nolinkurl{slice2DEnd01}, \nolinkurl{slice2DEnd00}) yields a Pascal recurrence solved in exact closed form by a 3-binomial stars-and-bars identity, coupled with cyclic-shift Raney bounds.
+
+\begin{theorembox}[Theorem 2.1 (Exact 3-Binomial Stars-and-Bars Identity and Raney Bounds)]
+For all $L \ge 1$, $m < L$, and $k_2, k_3 \in \mathbb{N}$:
+\begin{align*}
+  \big|\{w \in \{0, 1\}^L : m(w) = m,\; &k_{00}(w) = k_2,\; k_{000}(w) = k_3\}\big| \\
+  &=
+  \begin{cases}
+    \binom{m + 1}{L - m} & \text{if } k_2 = k_3 = 0, \\
+    0 & \text{if } k_2 = 0,\; k_3 \ge 1, \\
+    \binom{m + 1}{L - m - k_2}\binom{L - m - k_2}{k_2 - k_3}\binom{k_2 - 1}{k_3} & \text{if } k_2 \ge 1.
+  \end{cases}
+\end{align*}
+In particular, on the \texttt{000}-free slice ($k_3 = 0$), the cardinality equals $\binom{m + 1}{L - m - k_2}\binom{L - m - k_2}{k_2}$. Furthermore, cyclic rotation yields both the Raney upper slice bound (\nolinkurl{raney_k00k000_slice_ballot_card_le}) and the lower pruned-boundary bound (\nolinkurl{raney_no000PrunedBoundary_lower_bound}) needed for supercritical polynomial converses.
+\end{theorembox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Combinatorics, \texttt{\#615}, and \texttt{\#616}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean} (\texttt{\#615}): \leandeclline{CollatzAnalytic/UnconditionalTreeExcisionLaplaceMalliavinAndSubshiftCore.lean}{66}{unconditional_tree_excision_laplace_malliavin_and_subshift_core}.
+  \item \leanfile{CollatzAnalytic/BoundedAndLinearZeroZeroDecayCore.lean} (\texttt{\#616}): \leandeclline{CollatzAnalytic/BoundedAndLinearZeroZeroDecayCore.lean}{116}{k00_bounded_linear_band_exponential_vanishing}, \leandeclline{CollatzAnalytic/BoundedAndLinearZeroZeroDecayCore.lean}{232}{k00_linear_boundary_density_and_fourier_uniform_exponential_vanishing}, \leandeclline{CollatzAnalytic/BoundedAndLinearZeroZeroDecayCore.lean}{334}{bounded_and_linear_zero_zero_subshift_exponential_decay}.
+  \item \leanfile{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}: \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{42}{alphaBallot}, \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{79}{alphaBallot_bracket}.
+  \item \leanfile{CollatzAnalytic/K00K000StarsAndBarsBase.lean}: \leandeclline{CollatzAnalytic/K00K000StarsAndBarsBase.lean}{41}{countZeroZeroZero}, \leandeclline{CollatzAnalytic/K00K000StarsAndBarsBase.lean}{55}{k00k000Slice}, \leandeclline{CollatzAnalytic/K00K000StarsAndBarsBase.lean}{59}{no000BallotFinset}, \leandeclline{CollatzAnalytic/K00K000StarsAndBarsBase.lean}{67}{k00k000WedgeBallotFinset}, \leandeclline{CollatzAnalytic/K00K000StarsAndBarsBase.lean}{342}{slice2D_partition}.
+  \item \leanfile{CollatzAnalytic/K00K000RaneyAndGfBase.lean}: \leandeclline{CollatzAnalytic/K00K000RaneyAndGfBase.lean}{266}{exact_k00k000_slice_card}, \leandeclline{CollatzAnalytic/K00K000RaneyAndGfBase.lean}{274}{exact_no000_slice_card}, \leandeclline{CollatzAnalytic/K00K000RaneyAndGfBase.lean}{348}{raney_k00k000_slice_ballot_card_le}, \leandeclline{CollatzAnalytic/K00K000RaneyAndGfBase.lean}{401}{raney_no000PrunedBoundary_lower_bound}.
+\end{itemize}
+\end{leanbox}
+
+\section{Exact Two-Sided 1D \texorpdfstring{$k_{00}$}{k\_00} Phase Transition (\texorpdfstring{\texttt{\#620}}{\#620})}
+\label{sec:k620}
+
+Milestone \texttt{\#616} established exponential vanishing of boundary density and uniform boundary Fourier sums for $k_{00} \le \lfloor L / 100 \rfloor$ (at base $999/1000$). To locate the exact transition where \texttt{DE-0267} polynomial boundary spikes turn on, define the closed-form critical \texttt{00}-pair density
+\[
+  \rho^* = \frac{\sqrt{\alpha_0(1 - \alpha_0)} - (2\alpha_0 - 1)}{1 + \sqrt{\alpha_0 / (1 - \alpha_0)}} \approx 0.0956425305,
+\]
+rigorously bracketed as $95642 / 10^6 < \rho^* < 95643 / 10^6$. For every $r \in [0, 1 - \alpha_0)$, \nolinkurl{rho_lt_rhoCritK00_iff} gives the square-root-free quadratic equivalence
+\[
+  r < \rho^* \iff (1 - \alpha_0)(2\alpha_0 - 1 + r)^2 < \alpha_0(1 - \alpha_0 - r)^2.
+\]
+The proof evaluates exact slice entropy via the affine generating-function upper envelope \nolinkurl{gfVal}, controls finite-$L$ deviations via the $u \log u$ Mean-Value Lipschitz box bound \nolinkurl{sliceRate_lipschitz_box}, and matches the lower side with cyclic-shift Raney boxes.
+
+\begin{theorembox}[Theorem 3.1 (Sharp Two-Sided 1D $k_{00}$ Phase Transition, \texttt{\#620})]
+Let $\mathcal{B}_L(\alpha) = \mathcal{B}_L(\lfloor \alpha L \rfloor)$.
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Subcritical regime ($0 \le \alpha < \rho^*$):} There exist $\varepsilon > 0$, $\eta \in (0, 1)$, and $C > 0$ such that for all $L \ge 2$,
+  \[
+    \frac{|\{w \in \mathcal{B}_L(\alpha) : m(w) \le m_{\min}(L) + \lfloor \varepsilon L \rfloor\}|}{|\mathcal{B}_L(\alpha)|} \le C (1 - \eta)^L,
+  \]
+  and uniformly over every frequency $r \in \mathbb{Z}/2^L\mathbb{Z}$,
+  \[
+    \left\Vert \frac{1}{|\mathcal{B}_L(\alpha)|} \sum_{w \in \partial\mathcal{B}_L(\alpha)} e_L\!\left(r \cdot z_{\mathrm{pre}}(w)\right) \right\Vert \le C (1 - \eta)^L.
+  \]
+  \item \textbf{Supercritical converse ($\rho^* \le \alpha \le 1$):} There exist $c > 0$ and $L_0 \ge 3$ such that for all $L \ge L_0$,
+  \[
+    \frac{|\partial\mathcal{B}_L(\alpha)|}{|\mathcal{B}_L(\alpha)|} \ge \frac{c}{(L + 1)^6},
+  \]
+  and whenever \nolinkurl{isFreeDepth (L - 1) = false}, the mod-$9$ pruned-boundary Fourier spike persists at polynomial size $\ge c / (2(L + 1)^6)$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Milestone \texttt{\#620}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}: \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{45}{rhoCritK00}, \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{112}{rho_lt_rhoCritK00_iff}, \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{162}{rhoCritK00_decimal_bracket}, \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{229}{k00Slice_card_le_exp_gfVal}, \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionBase.lean}{296}{sliceRate_lipschitz_box}.
+  \item \leanfile{CollatzAnalytic/SharpK00SubcriticalDecayBase.lean}: \leandeclline{CollatzAnalytic/SharpK00SubcriticalDecayBase.lean}{329}{k00_subcritical_sharp_band_and_fourier_exp_decay}.
+  \item \leanfile{CollatzAnalytic/SharpK00PhaseTransitionCore.lean}: \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionCore.lean}{347}{k00_supercritical_boundary_density_and_pruned_spike_converse}, \leandeclline{CollatzAnalytic/SharpK00PhaseTransitionCore.lean}{553}{sharp_k00_phase_transition_subcritical_and_converse}.
+  \item \leanfile{Challenge.lean}: \leandeclline{Challenge.lean}{123}{sharp_k00_phase_transition_subcritical_and_converse} (Theorem~\texttt{\#8}).
+\end{itemize}
+\end{leanbox}
+
+\section{Exact 2D \texorpdfstring{$(k_{00}, k_{000})$}{(k\_00, k\_000)} Saddle-Point Frontier (\texorpdfstring{\texttt{\#621}}{\#621})}
+\label{sec:k621}
+
+Controlling only $k_{00}$ leaves open whether polynomial boundary spikes are caused by a high density of \emph{isolated} \texttt{00} pairs or by \emph{clumped} runs containing \texttt{000} triples. Introducing the 2D saddle-point functional
+\[
+  \Gamma^*(r_2, r_3) = \alpha_0(1 - \alpha_0 - 2 r_2 + r_3) - (2\alpha_0 - 1 + r_2)^2
+\]
+(\nolinkurl{gammaStar2D}) resolves this question completely. Two distinguished slices emerge immediately:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{The \texttt{000}-free slice ($r_3 = 0$):} $\Gamma^*(r_2, 0) = 0$ yields $\rho_{\mathrm{no000}}^* = \sqrt{\alpha_0(4\alpha_0 - 1)} - (3\alpha_0 - 1) \approx 0.0877002406$, bracketed as $87700/10^6 < \rho_{\mathrm{no000}}^* < 87701/10^6$, slightly \emph{below} $\rho^*$.
+  \item \textbf{The clumped diagonal ($r_3 = r_2$):} $\Gamma^*(r, r) = 0$ yields $\rho_{\mathrm{clump}}^* = ((\sqrt{5} - 5)\alpha_0 + 2)/2 \approx 0.1280765251$, bracketed as $128076/10^6 < \rho_{\mathrm{clump}}^* < 128077/10^6$, strictly above $1.33\,\rho^*$ (in fact $\rho_{\mathrm{clump}}^* / \rho^* \approx 1.339117$).
+\end{itemize}
+
+\begin{theorembox}[Theorem 4.1 (Exact 2D $(k_{00}, k_{000})$ Phase Transition and Clumped Wedge, \texttt{\#621})]
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Two-sided \texttt{000}-free phase transition:} Restricting to $k_{000}(w) = 0$ and $k_{00}(w) \le \lfloor \alpha L \rfloor$, the $\varepsilon L$-boundary band and uniform all-frequency boundary Fourier sums decay as $C (1 - \eta)^L$ for every $0 \le \alpha < \rho_{\mathrm{no000}}^*$. Conversely, for every $\rho_{\mathrm{no000}}^* \le \alpha \le 1$, boundary density satisfies $\ge c / (L + 1)^5$ and the mod-$9$ pruned-boundary Fourier spike satisfies $\ge c / (2(L + 1)^5)$ for all $L \ge L_0$.
+  \item \textbf{Clumped 2D wedge past \texttt{\#620}:} Whenever $0 < r_3 < r_2$ satisfies $\Gamma^*(r_2, r_3) > 0$, the clumped wedge $W_L(r_2, r_3) = \{w \in \mathcal{C}_L : k_{00}(w) \le \lfloor r_2 L \rfloor,\, k_{000}(w) \ge \lceil r_3 L \rceil\}$ exhibits exponential boundary-band and uniform Fourier decay (\nolinkurl{k00k000_clumped_wedge_subcritical_exp_decay}). In particular, at the explicit witness $(r_2, r_3) = (11/100, 9/100)$, we have $\rho^* < 11/100$ and $\Gamma^*(11/100, 9/100) \approx 0.012557 > 0$, so $W_L(11/100, 9/100)$ is non-empty for all $L \ge L_0$ and decays exponentially strictly above \texttt{\#620}'s 1D ceiling $\rho^*$.
+\end{enumerate}
+\end{theorembox}
+
+The geometric meaning of the $> 33\%$ jump from $\rho^* \approx 0.09564$ to $\rho_{\mathrm{clump}}^* \approx 0.12808$ is clear: forcing \texttt{00} pairs to coalesce into \texttt{000} triples compresses the entropic number of ways to scatter zero pairs across the word faster than it reduces the ballot margin, suppressing the \texttt{DE-0267} boundary spike well beyond the 1D threshold.
+
+\begin{leanbox}[Lean 4 Formal Anchors: Milestone \texttt{\#621}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}: \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{37}{gammaStar2D}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{41}{rho3CritCurve}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{45}{rhoCritNo000}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{49}{rhoPeakNo000}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{53}{rhoCritClumpMax}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{93}{rhoCritNo000_decimal_bracket}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionBase.lean}{162}{rhoCritClumpMax_decimal_bracket}.
+  \item \leanfile{CollatzAnalytic/No000SubcriticalDecayBase.lean}: \leandeclline{CollatzAnalytic/No000SubcriticalDecayBase.lean}{187}{no000_subcritical_sharp_band_and_fourier_exp_decay}.
+  \item \leanfile{CollatzAnalytic/ClumpedWedgeSubcriticalBase.lean}: \leandeclline{CollatzAnalytic/ClumpedWedgeSubcriticalBase.lean}{340}{k00k000_clumped_wedge_subcritical_exp_decay}.
+  \item \leanfile{CollatzAnalytic/Sharp2DK00K000PhaseTransitionCore.lean}: \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionCore.lean}{197}{no000_supercritical_boundary_density_and_pruned_spike_converse}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionCore.lean}{399}{k00k000_clumped_past620_witness}, \leandeclline{CollatzAnalytic/Sharp2DK00K000PhaseTransitionCore.lean}{426}{sharp_2d_k00_k000_phase_transition_subcritical_and_converse}.
+  \item \leanfile{Challenge.lean}: \leandeclline{Challenge.lean}{163}{sharp_2d_k00_k000_phase_transition_and_clumped_wedge} (Theorem~\texttt{\#9}).
+\end{itemize}
+\end{leanbox}
+
+\section{Zero-Axiom Alternating-Run Wu-Floor Exclusion (\texorpdfstring{\texttt{\#622}}{\#622})}
+\label{sec:k622}
+
+In milestone \texttt{\#598}, sub-logarithmic Wu-floor exclusion invoked the unformalised $p$-adic Subspace axiom \nolinkurl{SchlickeweiSAdicSubspaceProp} \cite{schlickewei1976,schlickewei1977}. Milestone \texttt{\#622} removes that external assumption entirely on the alternating-run block-count hierarchy $R(w) = \mathrm{altRunCount}(L, w) = 1 + |\{0 \le t < L - 1 : w_{t+1} \ne w_t\}|$ (for $L \ge 1$) by chaining three completely unconditional Lean pillars:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Universal even $3$-adic Lifting-the-Exponent:} For every even $r \ge 2$, $v_3(2^r - 1) = 1 + v_3(r)$, yielding an all-$r \ge 1$ backward $3$-adic run-pair cap (\nolinkurl{run_pair_all_r_backward_three_adic_cap}). The offset $c = 9$ (Foil~3) explicitly breaks this LTE lock (\nolinkurl{foil3_c9_breaks_three_adic_lte_witness}).
+  \item \textbf{Bidirectional two-logarithm altitude contraction:} Coupling the unconditional $2$-adic (\nolinkurl{BugeaudLaurentTwoAdicRatioBase}, \texttt{\#606}) and $3$-adic (\nolinkurl{BugeaudLaurentThreeAdicRatioBase}, \texttt{\#607}) Bugeaud--Laurent height-ratio bounds \cite{bugeaud-laurent1996} (both with $C_{\mathrm{BL}} = C_{\mathrm{BL3}} = 345{,}600$) with bidirectional run-pair locking (\texttt{\#611}) yields the contraction base
+  \[
+    \gamma_{\mathrm{bi}} = \sqrt{(\log_2 3)^2 - 14 \times 10^{-9}} \approx 1.5849624963,
+  \]
+  satisfying $3/2 < \gamma_{\mathrm{bi}} < \gamma_{\mathrm{BL}} < \log_2 3$ and $2 / \log(\log_2 3) < 2 / \log \gamma_{\mathrm{bi}}$ (numerically $\approx 4.342532$).
+  \item \textbf{Valley-time switch sandwich:} Exact telescoping along maximal $1$-runs and $0$-runs (\nolinkurl{run_pair_count_sandwich_altRunCount}) translates valley run pairs directly into $R(w)$.
+\end{enumerate}
+
+\begin{theorembox}[Theorem 5.1 (Unconditional Zero-Axiom Block-Count Wu-Floor Exclusion, \texttt{\#622})]
+There exists an unconditional constant $C_9 > 0$ such that, for every odd/positive start $x_0 \in \mathbb{N}$ whose shortcut parity word $w = \mathrm{shortcutParityWord}(x_0)$ is a strict-ballot word of length $L$ inside the Wu record floor $3 x_0 \le C_9 (L + 1)^{10}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Logarithmic block count:} For every $c < 2 / \log \gamma_{\mathrm{bi}}$ (and hence every $c \le 2 / \log(\log_2 3) \approx 4.342532$), there exists $L_0 \ge 4$ such that for all $L \ge L_0$, $R(w) > c \log L$.
+  \item \textbf{Sub-logarithmic block count:} For every $c_0 > 0$, there exists $L_0 \ge 4$ such that for all $L \ge L_0$, $R(w) > c_0 \log L / (\log\log L)^2$.
+  \item \textbf{Bounded block count:} For every $K \in \mathbb{N}$, there exists $L_0 \ge 4$ such that for all $L \ge L_0$, $R(w) > K$.
+\end{enumerate}
+The theorem is calibrated against both \textbf{Foil~1a} ($3x - 1$ at $x_0 = 1$, where $R(1^L) = 1$ permanently) and \textbf{Foil~3} ($3x + 9$, explicit counterexample to the $3$-adic LTE cap).
+\end{theorembox}
+
+\begin{barrierbox}[Side-B Obstruction: Pairwise Two-Logarithm Steady-State Adversary Floor]
+Why does Theorem~5.1 stop at $R(w) \asymp c \log L$ rather than linear $R(w) \asymp \theta L$? Theorem \nolinkurl{side_b_pairwise_two_log_steady_state_adversary_floor} constructs an explicit constant-$\eta$ geometric profile with $\eta_{\mathrm{ss}} = 16 \times 10^{-9}$, $\gamma_{\mathrm{ss}} = \alpha - (\alpha - 1)\eta_{\mathrm{ss}} \in (3/2, \alpha)$ ($\alpha = \log_2 3$, $\gamma_{\mathrm{ss}} \approx 1.5849624914$), $A_j = \gamma_{\mathrm{ss}}^j A_0$, $u_j = (1 - \eta_{\mathrm{ss}}) A_j$, $H_2 = \eta_{\mathrm{ss}} A_j$, and $H_3 = (\eta_{\mathrm{ss}} / \alpha) A_{j+1}$ that satisfies \emph{both} the forward $2$-adic and backward $3$-adic Bugeaud--Laurent inequalities simultaneously at every step $j \in \mathbb{N}$:
+\[
+  u_{j+1} \le C_{\mathrm{BL}} H_2 \big(\log \max(u_j / H_2, 4)\big)^2, \qquad
+  u_j \le H_3 + C_{\mathrm{BL3}} H_3 \big(\log \max(u_{j+1} / H_3, 4)\big)^2.
+\]
+Hence pairwise two-logarithm altitude contraction alone cannot push $R(w)$ past $O(\log L)$; closing the linear regime requires global multi-step cancellation across $\sim 0.24 L$ carry-coupled steps.
+\end{barrierbox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Milestone \texttt{\#622}]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \leanfile{CollatzAnalytic/ThreeAdicLteAndAllRBackwardCapBase.lean}: \leandeclline{CollatzAnalytic/ThreeAdicLteAndAllRBackwardCapBase.lean}{41}{padicValNat_three_four_pow_sub_one_eq}, \leandeclline{CollatzAnalytic/ThreeAdicLteAndAllRBackwardCapBase.lean}{85}{three_adic_lte_two_pow_sub_one_even}, \leandeclline{CollatzAnalytic/ThreeAdicLteAndAllRBackwardCapBase.lean}{96}{run_pair_all_r_backward_three_adic_cap}, \leandeclline{CollatzAnalytic/ThreeAdicLteAndAllRBackwardCapBase.lean}{186}{foil3_c9_breaks_three_adic_lte_witness}.
+  \item \leanfile{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}: \leandeclline{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}{50}{epsRunBi}, \leandeclline{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}{53}{gammaBi}, \leandeclline{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}{69}{gammaBi_lt_gammaBL_lt_log2_3}, \leandeclline{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}{123}{unconditional_bidir_two_step_altitude_contraction}, \leandeclline{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}{339}{unconditional_bidir_run_pair_chain_bounds}, \leandeclline{CollatzAnalytic/BidirectionalTwoLogAltitudeContractionBase.lean}{411}{side_b_pairwise_two_log_steady_state_adversary_floor}.
+  \item \leanfile{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}: \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{47}{altRunCount}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{199}{run_pair_count_sandwich_altRunCount}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{292}{unconditional_wu_floor_alt_run_lower_bound}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{446}{unconditional_log_alt_run_elimination_below_2_over_log_gammaBi}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{476}{unconditional_sublog_alt_run_elimination_c0}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{511}{unconditional_bounded_alt_run_elimination}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{537}{foil1a_all_ones_altRunCount_eq_one}, \leandeclline{CollatzAnalytic/UnconditionalBlockCountWuFloorCore.lean}{548}{unconditional_blockcount_wu_floor_and_sublog_598_upgrade_core}.
+  \item Supporting context: \leanfile{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean} (\leandeclline{CollatzAnalytic/AperiodicReductionAndArbitraryKTelescopingCore.lean}{93}{wu_horizon_aperiodic_strict_ballot_collatz_reduction}), \leanfile{CollatzAnalytic/SchlickeweiOrderedSlackBase.lean} (\leandeclline{CollatzAnalytic/SchlickeweiOrderedSlackBase.lean}{32}{SchlickeweiSAdicSubspaceProp}), \leanfile{CollatzAnalytic/BugeaudLaurentTwoAdicRatioBase.lean} (\leandeclline{CollatzAnalytic/BugeaudLaurentTwoAdicRatioBase.lean}{452}{unconditional_bugeaud_laurent_two_adic_ratio_bound}), \leanfile{CollatzAnalytic/BugeaudLaurentThreeAdicRatioBase.lean} (\leandeclline{CollatzAnalytic/BugeaudLaurentThreeAdicRatioBase.lean}{280}{unconditional_bugeaud_laurent_three_adic_ratio_bound}).
+  \item \leanfile{Challenge.lean}: \leandeclline{Challenge.lean}{230}{unconditional_zero_axiom_blockcount_wu_floor_exclusion} (Theorem~\texttt{\#10}).
+\end{itemize}
+\end{leanbox}
+
+\section{Quantitative Tables, Comparator Anchors, and Cliff-Face Scope}
+\label{sec:tables}
+
+Tables~\ref{tab:thresholds}, \ref{tab:b622}, and \ref{tab:p3comp} consolidate all exact thresholds, constants, and multi-kernel comparator anchors for Paper~III.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact strict-ballot phase-transition thresholds and supercritical polynomial converse exponents (\texttt{\#615}, \texttt{\#616}, \texttt{\#620}, \texttt{\#621}).}
+\label{tab:thresholds}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.95cm}>{\centering\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.75cm}@{}}
+\toprule
+Slice / Subshift & ID & Critical Threshold (Bracket) & Subcrit.\ Decay & Supercrit.\ Converse \\
+\midrule
+\texttt{00}-free ($k_{00} = 0$) & \texttt{\#615} & $\alpha = 0$ & $C (39/40)^L$ & \textit{n.r.} \\
+Linear $k_{00} \le L / 100$ & \texttt{\#616} & $\alpha = 0.01 < \rho^*$ & $C (999/1000)^L$ & \textit{n.r.} \\
+1D $k_{00} \le \alpha L$ & \texttt{\#620} & $\rho^* \in (0.095642, 0.095643)$ & $C (1 - \eta)^L$ & $c / (L + 1)^6$ \\
+\texttt{000}-free ($k_{000} = 0$) & \texttt{\#621} & $\rho_{\mathrm{no000}}^* \in (0.087700, 0.087701)$ & $C (1 - \eta)^L$ & $c / (L + 1)^5$ \\
+Wedge $(11/100, 9/100)$ & \texttt{\#621} & $\Gamma^* \approx +0.012557 > 0$ & $C (1 - \eta)^L$ & \textit{n.r.} (past \texttt{\#620}) \\
+Diagonal ($r_3 = r_2$) & \texttt{\#621} & $\rho_{\mathrm{clump}}^* \in (0.128076, 0.128077)$ & $\Gamma^* > 0$ & $1.3391 \times \rho^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative constants, adversary-floor parameters, and foil calibration for zero-axiom milestone \texttt{\#622}.}
+\label{tab:b622}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter / Witness & Exact Lean Definition / Value & Role in \texttt{\#622} \\
+\midrule
+$\alpha = \log_2 3$ & \nolinkurl{Real.log 3 / Real.log 2} ($\approx 1.5849625007$) & Ideal run-pair growth base \\
+$\varepsilon_{\mathrm{bi}}$ & $14 / 10^9$ & Pairwise two-log slack loss \\
+$\gamma_{\mathrm{bi}}$ & $\sqrt{\alpha^2 - \varepsilon_{\mathrm{bi}}}$ ($\approx 1.5849624963$) & Contraction base ($> 3/2$) \\
+$2 / \log \gamma_{\mathrm{bi}}$ & $> 2 / \log(\log_2 3) \approx 4.342532$ & Max logarithmic block slope \\
+$C_{\mathrm{BL}}, C_{\mathrm{BL3}}$ & $345{,}600$ & Uncond.\ $2$-/$3$-adic BL constants \\
+$\eta_{\mathrm{ss}}, \gamma_{\mathrm{ss}}$ & $16 / 10^9$, $\approx 1.5849624914$ & Side-B steady-state floor \\
+Foil~1a / Foil~3 & $3x - 1@1$ ($R = 1$) / $c = 9$ (breaks LTE) & Sharpness calibration \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-kernel comparator anchors (\nolinkurl{Challenge.lean}) and core module footprint for \texttt{\#620}--\texttt{\#622}.}
+\label{tab:p3comp}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Comparator Theorem & Milestone & Module Group (Lines) & Kernel Verification \\
+\midrule
+Theorem \texttt{\#8} (\nolinkurl{Challenge.lean}:L123) & \texttt{\#620} & $3$ files ($1{,}608$ lines) & $5/5$ local (\texttt{con-ron} CI) \\
+Theorem \texttt{\#9} (\nolinkurl{Challenge.lean}:L163) & \texttt{\#621} & $6$ files ($3{,}108$ lines) & $5/5$ local (\texttt{con-ron} CI) \\
+Theorem \texttt{\#10} (\nolinkurl{Challenge.lean}:L230) & \texttt{\#622} & $3$ files ($1{,}285$ lines) & $5/5$ local (\texttt{con-ron} CI) \\
+Combined \texttt{\#620}--\texttt{\#622} core & \texttt{\#620}--\texttt{\#622} & $12$ files ($6{,}001$ lines) & $0$ \texttt{sorryAx}, $0$ \texttt{ofReduceBool} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Relation to the Remaining Post-\texttt{\#615} Cliff Face]
+Together with the companion Barrier Atlases (\nolinkurl{WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md}, \nolinkurl{WALL1_OUTSIDE_PARADIGMS_BARRIER_ATLAS_DE0290_DE0318.md}, and \nolinkurl{WALL1_WALL3_BARRIER_ATLAS_DE0319_DE0337.md}), Theorems~\texttt{\#620}--\texttt{\#622} clarify exactly what remains open for the full aperiodic Collatz core $3 z_L^{+1}(w) > C_9 (L + 1)^{10}$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Fourier and Poisson floors (\texttt{\#612}, \texttt{\#614}, \texttt{\#615}, \texttt{DE-0267}):} Even after removing polynomial boundary spikes on the subcritical \texttt{\#620}/\texttt{\#621} regions, uniform shrinking-window equidistribution hits \texttt{\#612}'s Poisson translation-variance floor near $K(L) \approx 0.050044 L$ and \texttt{\#614}/\texttt{\#615}'s origin-anchored real/imaginary Parseval equipartition.
+  \item \textbf{Post-\texttt{\#620} falsifications (\texttt{DE-0323}--\texttt{DE-0331}):} Subsequent negative probes recorded in the Barrier Atlas eliminate sliding-window integer hulls below horizon $B$, signed non-positive Fourier support compression (\texttt{DE-0327}), and forward--backward seam energy separation at $t = B$ (\texttt{DE-0329}).
+  \item \textbf{Block-count ceiling (\texttt{\#622}):} Removing \nolinkurl{SchlickeweiSAdicSubspaceProp} closes $R(w) \le c \log L$ unconditionally, while the Side-B steady-state floor shows that moving from $O(\log L)$ to linear $R(w) \asymp \theta L$ requires genuinely new global cancellation across carry-coupled short steps.
+\end{enumerate}
+\end{remark}
+
+\section{Conclusion and Independent Verification}
+
+Milestones \texttt{\#615}, \texttt{\#616}, and \texttt{\#620}--\texttt{\#622} give exact, unconditional, machine-checked answers to two central structural questions on strict-ballot words: the precise 1D and 2D $(k_{00}, k_{000})$ phase boundaries where polynomial \texttt{DE-0267} boundary spikes emerge (including the $> 33\%$ clumped-wedge elevation past \texttt{\#620}), and the zero-axiom elimination of alternating-run words with $R(w) \le c \log L$ from the Wu record floor, calibrated against \textbf{Foil~1a}, \textbf{Foil~3}, and a sharp Side-B steady-state floor. All three principal theorems (\texttt{\#620}--\texttt{\#622}) pass $5/5$ local kernels in the $15$-theorem \texttt{lake comparator} contract with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and zero \texttt{maxHeartbeats} overrides.
+
+\textbf{Independent Verification Commands.} From the repository root:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (incremental audit of all declarations).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier both --five-kernel --badge-md} ($15$-theorem comparator including Theorems \texttt{\#8}, \texttt{\#9}, \texttt{\#10}).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_manuscript_claims.py} (audits all \texttt{\textbackslash leandeclline} anchors, \texttt{DE}/\texttt{AF} IDs, spelling, and em dashes).
+\end{itemize}
+
+\paragraph{AI-Assistance Disclosure.} This formalisation and manuscript were developed with AI assistance and machine-checked end-to-end by the Lean \texttt{v4.36.0} kernel with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}. Symbolic cross-checks used Python/SymPy \cite{meurer2017-sympy}.
+
+\bibliographystyle{plain}
+\bibliography{wall1_unconditional_references}
+
+\end{document}

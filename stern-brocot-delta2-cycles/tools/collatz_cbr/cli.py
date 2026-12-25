@@ -39,6 +39,10 @@ from .cli_lab_disjoint_sets import (
     dispatch_lab_disjoint_set_command,
     register_lab_disjoint_set_subcommands,
 )
+from .cli_lab_disjoint_sets_b import (
+    dispatch_lab_disjoint_set_b_command,
+    register_lab_disjoint_set_b_subcommands,
+)
 from .cli_framework import emit_output, format_table, parse_int_csv
 from .cli_legacy import dispatch_legacy_command, register_legacy_subcommands
 
@@ -70,6 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
     register_lab_rapid_triage_subcommands(lab_sub)
     register_lab_overnight_subcommands(lab_sub)
     register_lab_disjoint_set_subcommands(lab_sub)
+    register_lab_disjoint_set_b_subcommands(lab_sub)
     return parser
 
 
@@ -95,6 +100,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             or dispatch_lab_rapid_triage_command(args)
             or dispatch_lab_overnight_command(args)
             or dispatch_lab_disjoint_set_command(args)
+            or dispatch_lab_disjoint_set_b_command(args)
         ):
             return 0
     parser.error(f"Unhandled command: {args.command}")

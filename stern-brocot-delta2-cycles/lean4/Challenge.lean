@@ -25,7 +25,7 @@ lake comparator --config comparator_full.json --paranoid
 ```
 
 Note on scope:
-- Theorems 1 to 6 and 8 to 13 are unconditional machine-checked theorems proved in `Solution`
+- Theorems 1 to 6 and 8 to 20 are unconditional machine-checked theorems proved in `Solution`
   with zero `sorry`, zero `native_decide`, and standard axioms `[propext, Quot.sound, Classical.choice]`.
 - Theorem 7 is an unconditional equivalence reduction (shortcut cycles imply textbook cycles);
   it does not assert that no non-trivial Collatz cycles exist.
@@ -484,6 +484,429 @@ theorem general_prime_kakutani_corner_dichotomy_and_moment_phase :
     ((∀ (p A : ℕ), Nat.Prime p → 1 ≤ A → ∀ (s q : ℝ), 0 < s → 0 < q →
         momentTruncP p A s q = lamTruncP p A (s * q) / (lamTruncP p A s) ^ q) ∧
      (∀ (p : ℕ), 5 ≤ p → ∀ (s : ℝ), 1 < s → 1 < lamP p s)) := by
+  sorry
+
+/-- **Theorem 16 (Full Tier; `#629`):** Universal all-odd-prime `p ≥ 3` macro-chain resolvent
+polynomial `R = (I - A_{p, r}^{(c)}(s))⁻¹`, Sherman-Morrison macro eigenvalue and amplification
+law `μ_p(s) - 1 = (λ_p(s) - 1) / (1 - α_p(s))`, `r`-step rank-`1` nilpotency, `p ∤ c` conjugacy,
+`s = 1` stationary-weight invariance, ascending `a = 1` chain endpoint lock, and `1`-circuit
+Diophantine law. -/
+theorem macro_chain_resolvent_sherman_morrison_and_endpoint_lock :
+    let intModP : ℕ → ℕ → ℤ → ℕ := fun p r n => (n % ((p : ℤ) ^ r)).toNat
+    let mulModP : ℕ → ℤ → ℕ → ℕ → ℕ := fun p c r y => intModP p r (c * (y : ℤ))
+    let pClasses : ℕ → ℕ → Finset ℕ := fun p r => (Finset.range (p ^ r)).filter (fun x => x % p ≠ 0)
+    let pMean : ℕ → ℕ → (ℕ → ℝ) → ℝ :=
+      fun p r f => (∑ x ∈ pClasses p r, f x) / ((pClasses p r).card : ℝ)
+    let pStepW : ℕ → ℝ → ℕ → ℕ → ℝ :=
+      fun p s P a => (p : ℝ) ^ s * (2 : ℝ) ^ (s * ((P - a : ℕ) : ℝ)) / ((2 : ℝ) ^ (s * (P : ℝ)) - 1)
+    let pTStepW : ℕ → ℝ → ℕ → ℝ := fun p s a => (p : ℝ) ^ s * (2 : ℝ) ^ (-(s * (a : ℝ)))
+    let K_prime : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y =>
+        let Q : ℤ := (p : ℤ) ^ r
+        let P : ℕ := (p - 1) * p ^ r
+        let ym : ℤ := ((y % p ^ r : ℕ) : ℤ)
+        (1 / (p : ℝ)) * ∑ j ∈ Finset.range p, ∑ a ∈ Finset.Icc 1 P,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % (p : ℤ) = 0 ∧ (intModP p r (num / (p : ℤ))) % p ≠ 0 then
+            pStepW p s P a * f (intModP p r (num / (p : ℤ)))
+          else 0
+    let A_chain : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y =>
+        let Q : ℤ := (p : ℤ) ^ r
+        let ym : ℤ := ((y % p ^ r : ℕ) : ℤ)
+        (1 / (p : ℝ)) * ∑ j ∈ Finset.range p, ∑ a ∈ Finset.Icc 1 1,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % (p : ℤ) = 0 ∧ (intModP p r (num / (p : ℤ))) % p ≠ 0 then
+            pTStepW p s a * f (intModP p r (num / (p : ℤ)))
+          else 0
+    let alphaChain : ℕ → ℝ → ℝ := fun p s => (p : ℝ) ^ (s - 1) * (2 : ℝ) ^ (-s)
+    let D_drop : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y => K_prime p c s r f y - A_chain p c s r f y
+    let R_chain : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y =>
+        (∑ k ∈ Finset.range r, ((A_chain p c s r)^[k] f) y) +
+          (1 - alphaChain p s)⁻¹ * ((A_chain p c s r)^[r] f) y
+    let M_macro : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y => R_chain p c s r (D_drop p c s r f) y
+    let lamP : ℕ → ℝ → ℝ := fun p s => (p : ℝ) ^ (s - 1) / ((2 : ℝ) ^ s - 1)
+    let muMacro : ℕ → ℝ → ℝ :=
+      fun p s => (lamP p s - alphaChain p s) / (1 - alphaChain p s)
+    let h_prime : ℕ → ℤ → ℝ → ℕ → ℕ → ℝ :=
+      fun p c s r y => (lamP p s)⁻¹ ^ r * ((K_prime p c s r)^[r] (fun _ => 1) y)
+    let h_macro : ℕ → ℤ → ℝ → ℕ → ℕ → ℝ :=
+      fun p c s r y => (muMacro p s)⁻¹ ^ r * ((M_macro p c s r)^[r] (fun _ => 1) y)
+    (∀ (p : ℕ), Nat.Prime p → p ≠ 2 → ∀ (c : ℤ), c % (p : ℤ) ≠ 0 →
+      ∀ (s : ℝ), 0 < s → s ≤ 1 → ∀ (r : ℕ), 1 ≤ r →
+      (∀ f y,
+        R_chain p c s r f y - A_chain p c s r (R_chain p c s r f) y = f y ∧
+        R_chain p c s r (fun x => f x - A_chain p c s r f x) y = f y) ∧
+      muMacro p s =
+        (p : ℝ) ^ (s - 1) / (((2 : ℝ) ^ s - (p : ℝ) ^ (s - 1)) * ((2 : ℝ) ^ s - 1)) ∧
+      muMacro p s - 1 = (lamP p s - 1) / (1 - alphaChain p s) ∧
+      (∀ f y,
+        ((M_macro p c s r)^[r] f) y =
+          (muMacro p s) ^ r * h_macro p c s r y * pMean p r f) ∧
+      (∀ y, h_macro p c s r (mulModP p c r y) = h_macro p 1 s r y) ∧
+      (∀ y, M_macro p c 1 r (h_prime p c 1 r) y = h_prime p c 1 r y)) ∧
+    (∀ (a c : ℤ) (x : ℕ → ℤ) (L : ℕ),
+      (∀ k, k < L → a * x k + c = 2 * x (k + 1)) →
+      (2 : ℤ) ^ L * ((a - 2) * x L + c) = a ^ L * ((a - 2) * x 0 + c)) ∧
+    (∀ (c q x_first x_last : ℤ) (L a : ℕ), 1 ≤ a →
+      x_first + c = (2 : ℤ) ^ (L + 1) * q →
+      (2 : ℤ) ^ L * (x_last + c) = (3 : ℤ) ^ L * (x_first + c) →
+      3 * x_last + c = (2 : ℤ) ^ a * x_first →
+      q * ((2 : ℤ) ^ (L + a) - (3 : ℤ) ^ (L + 1)) = c * ((2 : ℤ) ^ (a - 1) - 1)) := by
+  sorry
+
+/-- **Theorem 17 (Full Tier; `#630`):** Universal all-odd-prime `p ≥ 3` non-commutative signed-weight
+Syracuse step algebra (inhomogeneous `r`-fold rank-`≤ 1` collapse, right-scalar absorption,
+`(r + 1)`-nilpotent zero-mean ideal), arbitrary-threshold `0^A`-free subshift resolvent and
+Sherman-Morrison macro operator, universal pointwise sub-eigenvector Bellman amplification,
+constant-valuation `v` endpoint lock, `00`-free alternating-centre `±2c` block-pair dual identities,
+and all-`M` `(1^1, 2^M)` positive `3x + 1` cycle exclusion. -/
+theorem syracuse_step_algebra_subshift_resolvent_and_alt_centre_chain :
+    let intModP : ℕ → ℕ → ℤ → ℕ := fun p r n => (n % ((p : ℤ) ^ r)).toNat
+    let pClasses : ℕ → ℕ → Finset ℕ := fun p r => (Finset.range (p ^ r)).filter (fun x => x % p ≠ 0)
+    let pMean : ℕ → ℕ → (ℕ → ℝ) → ℝ :=
+      fun p r f => (∑ x ∈ pClasses p r, f x) / ((pClasses p r).card : ℝ)
+    let pStepW : ℕ → ℝ → ℕ → ℕ → ℝ :=
+      fun p s P a => (p : ℝ) ^ s * (2 : ℝ) ^ (s * ((P - a : ℕ) : ℝ)) / ((2 : ℝ) ^ (s * (P : ℝ)) - 1)
+    let pTStepW : ℕ → ℝ → ℕ → ℝ := fun p s a => (p : ℝ) ^ s * (2 : ℝ) ^ (-(s * (a : ℝ)))
+    let K_prime : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y =>
+        let Q : ℤ := (p : ℤ) ^ r
+        let P : ℕ := (p - 1) * p ^ r
+        let ym : ℤ := ((y % p ^ r : ℕ) : ℤ)
+        (1 / (p : ℝ)) * ∑ j ∈ Finset.range p, ∑ a ∈ Finset.Icc 1 P,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % (p : ℤ) = 0 ∧ (intModP p r (num / (p : ℤ))) % p ≠ 0 then
+            pStepW p s P a * f (intModP p r (num / (p : ℤ)))
+          else 0
+    let K_truncP : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s A r f y =>
+        let Q : ℤ := (p : ℤ) ^ r
+        let ym : ℤ := ((y % p ^ r : ℕ) : ℤ)
+        (1 / (p : ℝ)) * ∑ j ∈ Finset.range p, ∑ a ∈ Finset.Icc 1 A,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % (p : ℤ) = 0 ∧ (intModP p r (num / (p : ℤ))) % p ≠ 0 then
+            pTStepW p s a * f (intModP p r (num / (p : ℤ)))
+          else 0
+    let lamP : ℕ → ℝ → ℝ := fun p s => (p : ℝ) ^ (s - 1) / ((2 : ℝ) ^ s - 1)
+    let lamTruncP : ℕ → ℕ → ℝ → ℝ :=
+      fun p A s => (p : ℝ) ^ (s - 1) * (1 - (2 : ℝ) ^ (-(s * (A : ℝ)))) / ((2 : ℝ) ^ s - 1)
+    let h_prime : ℕ → ℤ → ℝ → ℕ → ℕ → ℝ :=
+      fun p c s r y => (lamP p s)⁻¹ ^ r * ((K_prime p c s r)^[r] (fun _ => 1) y)
+    let S_single : ℕ → ℤ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c r a f y =>
+        ((2 : ℝ) ^ a / (p : ℝ)) * (K_truncP p c 1 a r f y - K_truncP p c 1 (a - 1) r f y)
+    let W_step : ℕ → ℤ → ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c A r w f y => ∑ a ∈ Finset.Icc 1 A, w a * S_single p c r a f y
+    let W_mean : ℕ → ℕ → (ℕ → ℝ) → ℝ :=
+      fun p A w => (1 / (p : ℝ)) * ∑ a ∈ Finset.Icc 1 A, w a
+    let chainComp : ℕ → ℤ → ℕ → (ℕ → ℕ) → (ℕ → ℕ → ℝ) → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c r As W k =>
+        Nat.rec (motive := fun _ => (ℕ → ℝ) → ℕ → ℝ) (fun f => f)
+          (fun j ih f => W_step p c (As j) r (W j) (ih f)) k
+    let R_sub : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s A r f y =>
+        (∑ k ∈ Finset.range r, ((K_truncP p c s A r)^[k] f) y) +
+          (1 - lamTruncP p A s)⁻¹ * ((K_truncP p c s A r)^[r] f) y
+    let D_sub : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s A r f y => K_prime p c s r f y - K_truncP p c s A r f y
+    let M_sub : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s A r f y => R_sub p c s A r (D_sub p c s A r f) y
+    let muSub : ℕ → ℕ → ℝ → ℝ :=
+      fun p A s => (lamP p s - lamTruncP p A s) / (1 - lamTruncP p A s)
+    let h_sub : ℕ → ℤ → ℝ → ℕ → ℕ → ℕ → ℝ :=
+      fun p c s A r y => (muSub p A s)⁻¹ ^ r * ((M_sub p c s A r)^[r] (fun _ => 1) y)
+    (∀ (p : ℕ), Nat.Prime p → p ≠ 2 → ∀ (c : ℤ), c % (p : ℤ) ≠ 0 →
+      ∀ (r : ℕ), 1 ≤ r → ∀ (As : ℕ → ℕ) (W : ℕ → ℕ → ℝ) (A₀ : ℕ) (w₀ f : ℕ → ℝ) (y : ℕ),
+      chainComp p c r As W r f y =
+        chainComp p c r As W r (fun _ => 1) y * pMean p r f ∧
+      chainComp p c r As W r (W_step p c A₀ r w₀ f) y =
+        W_mean p A₀ w₀ * chainComp p c r As W r f y ∧
+      (W_mean p A₀ w₀ = 0 → ((W_step p c A₀ r w₀)^[r + 1] f) y = 0)) ∧
+    (∀ (p : ℕ), Nat.Prime p → p ≠ 2 → ∀ (c : ℤ), c % (p : ℤ) ≠ 0 →
+      ∀ (A : ℕ), 1 ≤ A → ∀ (r : ℕ), 1 ≤ r → ∀ (s : ℝ), 0 < s →
+      lamTruncP p A s < 1 →
+      (∀ f y,
+        R_sub p c s A r f y - K_truncP p c s A r (R_sub p c s A r f) y = f y ∧
+        R_sub p c s A r (fun x => f x - K_truncP p c s A r f x) y = f y) ∧
+      muSub p A s - 1 = (lamP p s - 1) / (1 - lamTruncP p A s) ∧
+      (∀ f y,
+        ((M_sub p c s A r)^[r] f) y =
+          (muSub p A s) ^ r * h_sub p c s A r y * pMean p r f) ∧
+      (∀ y, M_sub p c 1 A r (h_prime p c 1 r) y = h_prime p c 1 r y) ∧
+      (∀ (ρ : ℝ) (v d : ℕ → ℝ), (∀ x, 0 ≤ v x) → ρ ≤ 1 →
+        (∀ x, K_truncP p c s A r v x + d x ≤ ρ * v x) →
+        ∀ y, R_sub p c s A r d y ≤ ρ * v y)) ∧
+    (∀ (a c : ℤ) (v L : ℕ) (x : ℕ → ℤ),
+      (∀ k < L, a * x k + c = (2 : ℤ) ^ v * x (k + 1)) →
+      (2 : ℤ) ^ (v * L) * ((a - (2 : ℤ) ^ v) * x L + c) =
+        a ^ L * ((a - (2 : ℤ) ^ v) * x 0 + c)) ∧
+    (∀ (c x0 xMid x1 : ℤ) (L M : ℕ),
+      (2 : ℤ) ^ L * (xMid + c) = (3 : ℤ) ^ L * (x0 + c) →
+      (4 : ℤ) ^ M * (x1 - c) = (3 : ℤ) ^ M * (xMid - c) →
+      (2 : ℤ) ^ (L + 2 * M) * (x1 + c) =
+        (3 : ℤ) ^ (L + M) * (x0 + c) + 2 * c * (2 : ℤ) ^ L * ((4 : ℤ) ^ M - (3 : ℤ) ^ M) ∧
+      (2 : ℤ) ^ (L + 2 * M) * (x1 - c) =
+        (3 : ℤ) ^ (L + M) * (x0 - c) + 2 * c * (3 : ℤ) ^ M * ((3 : ℤ) ^ L - (2 : ℤ) ^ L)) ∧
+    (∀ (M : ℕ) (x0 : ℤ), 1 ≤ M → 1 ≤ x0 →
+      (2 : ℤ) ^ (1 + 2 * M) * (x0 + 1) ≠
+        (3 : ℤ) ^ (1 + M) * (x0 + 1) + 2 * (1 : ℤ) * (2 : ℤ) ^ 1 * ((4 : ℤ) ^ M - (3 : ℤ) ^ M)) := by
+  sorry
+
+/-- **Theorem 18 (Full Tier; `#631`):** Infinite-horizon `d`-periodic multiplier Kirchhoff algebra
+(`r`-step rank-`≤ 1` collapse, degree-`r` resolvent, and strict root-of-unity halving-time
+contraction `1 / (5 - 4 cos(2 π k / d)) < 1` with alternating-parity `-1 / 3`), composite-modulus
+cross-prime Kirchhoff collapse and unique uniform mod-`q` equilibrium (vs. Foil-3 split),
+`00`-free `{2, 3}`-Pillai dual divisibility lock, all-`L` `(1^L, 2^1)` and all-`M` `(1^2, 2^M)`
+positive `3x + 1` exclusions, and inductive `k`-pair block-Horner telescoping identity. -/
+theorem periodic_cross_prime_kirchhoff_and_multi_pair_pillai :
+    let intModP : ℕ → ℕ → ℤ → ℕ := fun p r n => (n % ((p : ℤ) ^ r)).toNat
+    let pClasses : ℕ → ℕ → Finset ℕ := fun p r => (Finset.range (p ^ r)).filter (fun x => x % p ≠ 0)
+    let pMean : ℕ → ℕ → (ℕ → ℝ) → ℝ :=
+      fun p r f => (∑ x ∈ pClasses p r, f x) / ((pClasses p r).card : ℝ)
+    let pStepW : ℕ → ℝ → ℕ → ℕ → ℝ :=
+      fun p s P a => (p : ℝ) ^ s * (2 : ℝ) ^ (s * ((P - a : ℕ) : ℝ)) / ((2 : ℝ) ^ (s * (P : ℝ)) - 1)
+    let pTStepW : ℕ → ℝ → ℕ → ℝ := fun p s a => (p : ℝ) ^ s * (2 : ℝ) ^ (-(s * (a : ℝ)))
+    let K_prime : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s r f y =>
+        let Q : ℤ := (p : ℤ) ^ r
+        let P : ℕ := (p - 1) * p ^ r
+        let ym : ℤ := ((y % p ^ r : ℕ) : ℤ)
+        (1 / (p : ℝ)) * ∑ j ∈ Finset.range p, ∑ a ∈ Finset.Icc 1 P,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % (p : ℤ) = 0 ∧ (intModP p r (num / (p : ℤ))) % p ≠ 0 then
+            pStepW p s P a * f (intModP p r (num / (p : ℤ)))
+          else 0
+    let K_truncP : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s A r f y =>
+        let Q : ℤ := (p : ℤ) ^ r
+        let ym : ℤ := ((y % p ^ r : ℕ) : ℤ)
+        (1 / (p : ℝ)) * ∑ j ∈ Finset.range p, ∑ a ∈ Finset.Icc 1 A,
+          let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+          if num % (p : ℤ) = 0 ∧ (intModP p r (num / (p : ℤ))) % p ≠ 0 then
+            pTStepW p s a * f (intModP p r (num / (p : ℤ)))
+          else 0
+    let lamP : ℕ → ℝ → ℝ := fun p s => (p : ℝ) ^ (s - 1) / ((2 : ℝ) ^ s - 1)
+    let h_prime : ℕ → ℤ → ℝ → ℕ → ℕ → ℝ :=
+      fun p c s r y => (lamP p s)⁻¹ ^ r * ((K_prime p c s r)^[r] (fun _ => 1) y)
+    let S_single : ℕ → ℤ → ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c r a f y =>
+        ((2 : ℝ) ^ a / (p : ℝ)) * (K_truncP p c 1 a r f y - K_truncP p c 1 (a - 1) r f y)
+    let W_step : ℕ → ℤ → ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c A r w f y => ∑ a ∈ Finset.Icc 1 A, w a * S_single p c r a f y
+    let P_per : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s d r ψ f y =>
+        let P : ℕ := d * ((p - 1) * p ^ r)
+        W_step p c P r (fun a => pStepW p s P a * ψ a) f y
+    let lamPer : ℕ → ℝ → ℕ → (ℕ → ℝ) → ℝ :=
+      fun p s d ψ =>
+        ((p : ℝ) ^ (s - 1) / ((2 : ℝ) ^ (s * (d : ℝ)) - 1)) *
+          ∑ a ∈ Finset.Icc 1 d, ψ a * (2 : ℝ) ^ (s * ((d - a : ℕ) : ℝ))
+    let R_per : ℕ → ℤ → ℝ → ℕ → ℕ → (ℕ → ℝ) → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c s d r ψ f y =>
+        (∑ k ∈ Finset.range r, ((P_per p c s d r ψ)^[k] f) y) +
+          (1 - lamPer p s d ψ)⁻¹ * ((P_per p c s d r ψ)^[r] f) y
+    let tauQ : (p q : ℕ) → Nat.Coprime p q → ℤ → ℕ → ZMod q → ZMod q :=
+      fun p q hpq c a v =>
+        (((ZMod.unitOfCoprime p hpq)⁻¹ : (ZMod q)ˣ) : ZMod q) * ((2 : ZMod q) ^ a * v - (c : ZMod q))
+    let K_cross : (p q : ℕ) → Nat.Coprime p q → ℤ → ℝ → ℕ →
+        (ℕ → ZMod q → ℝ) → ℕ → ZMod q → ℝ :=
+      fun p q hpq c s r f u v =>
+        let L : ℕ := ((p - 1) * p ^ r) * Nat.totient q
+        ∑ a ∈ Finset.Icc 1 L,
+          pStepW p s L a * S_single p c r a (fun u' => f u' (tauQ p q hpq c a v)) u
+    let Pi_q : (p q r : ℕ) → (ℕ → ZMod q → ℝ) → ℕ → ZMod q → ℝ :=
+      fun p _q r f _u v => pMean p r (fun u' => f u' v)
+    let Q_red : (p q : ℕ) → Nat.Coprime p q → ℤ → ℝ → (ZMod q → ℝ) → ZMod q → ℝ :=
+      fun p q hpq c s g v =>
+        (1 / (p : ℝ)) * ∑ a ∈ Finset.Icc 1 (Nat.totient q),
+          pStepW p s (Nat.totient q) a * g (tauQ p q hpq c a v)
+    let halvingSum : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ :=
+      fun L M k => ∑ i ∈ Finset.range k, (L i + 2 * M i)
+    let stepSum : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℕ :=
+      fun L M k => ∑ i ∈ Finset.range k, (L i + M i)
+    let impulseAccum : (ℕ → ℕ) → (ℕ → ℕ) → ℕ → ℤ :=
+      fun L M k =>
+        Nat.rec (motive := fun _ => ℤ) 0
+          (fun j acc =>
+            (3 : ℤ) ^ (L j + M j) * acc +
+              (2 : ℤ) ^ (halvingSum L M j + L j) * ((4 : ℤ) ^ (M j) - (3 : ℤ) ^ (M j))) k
+    (∀ (p d r : ℕ), Nat.Prime p → p ≠ 2 → ∀ (c : ℤ), c % (p : ℤ) ≠ 0 →
+      ∀ (s : ℝ), 0 < s → 1 ≤ d → 1 ≤ r → ∀ (ψ : ℕ → ℝ),
+      (∀ a, ψ (a + d) = ψ a) → ∀ (f : ℕ → ℝ) (y : ℕ),
+      ((P_per p c s d r ψ)^[r] f) y =
+        ((P_per p c s d r ψ)^[r] (fun _ => 1) y) * pMean p r f ∧
+      ((P_per p c s d r ψ)^[r + 1] f) y =
+        lamPer p s d ψ * ((P_per p c s d r ψ)^[r] f) y ∧
+      (lamPer p s d ψ ≠ 1 →
+        R_per p c s d r ψ f y - P_per p c s d r ψ (R_per p c s d r ψ f) y = f y ∧
+        R_per p c s d r ψ (fun x => f x - P_per p c s d r ψ f x) y = f y)) ∧
+    (∀ (p d k : ℕ), 0 < p → 2 ≤ d → 1 ≤ k → k < d →
+      let θ : ℝ := 2 * Real.pi * (k : ℝ) / (d : ℝ)
+      (lamPer p 1 d (fun a => Real.cos ((a : ℝ) * θ))) ^ 2 +
+        (lamPer p 1 d (fun a => Real.sin ((a : ℝ) * θ))) ^ 2 =
+          1 / (5 - 4 * Real.cos θ) ∧
+        1 / (5 - 4 * Real.cos θ) < 1) ∧
+    (∀ (p : ℕ), 0 < p → lamPer p 1 2 (fun a => (-1 : ℝ) ^ a) = -1 / 3) ∧
+    (∀ (p q r : ℕ) [NeZero q], Nat.Prime p → p ≠ 2 → 3 ≤ q →
+      ∀ (hpq : Nat.Coprime p q), Nat.Coprime 2 q → ∀ (c : ℤ), 1 ≤ r → c % (p : ℤ) ≠ 0 →
+      (∀ (f : ℕ → ZMod q → ℝ) (u : ℕ) (v : ZMod q),
+        ((K_cross p q hpq c 1 r)^[r] f) u v =
+          ((K_cross p q hpq c 1 r)^[r] (Pi_q p q r f)) u v) ∧
+      (∀ (f : ℕ → ZMod q → ℝ) (v : ZMod q),
+        pMean p r (fun u => K_cross p q hpq c 1 r f u v) =
+          Q_red p q hpq c 1 (fun v' => pMean p r (fun u' => f u' v')) v) ∧
+      (IsUnit (c : ZMod q) →
+        ∀ f : ℕ → ZMod q → ℝ,
+          (∀ u v, K_cross p q hpq c 1 r f u v = f u v) →
+          ∀ u v, f u v = pMean p r (fun u' => f u' 0) * h_prime p c 1 r u) ∧
+      ((c : ZMod q) = 0 →
+        ∀ u v,
+          K_cross p q hpq c 1 r
+            (fun u' v' => (if v' = 0 then (1 : ℝ) else 0) * h_prime p c 1 r u') u v =
+            (if v = 0 then (1 : ℝ) else 0) * h_prime p c 1 r u ∧
+          K_cross p q hpq c 1 r
+            (fun u' v' => (if v' ≠ 0 then (1 : ℝ) else 0) * h_prime p c 1 r u') u v =
+            (if v ≠ 0 then (1 : ℝ) else 0) * h_prime p c 1 r u)) ∧
+    (∀ (L M : ℕ), 1 ≤ L → 1 ≤ M → ∀ (c x0 : ℤ),
+      (2 : ℤ) ^ (L + 2 * M) * (x0 + c) =
+        (3 : ℤ) ^ (L + M) * (x0 + c) + 2 * c * (2 : ℤ) ^ L * ((4 : ℤ) ^ M - (3 : ℤ) ^ M) →
+      (2 : ℤ) ^ (L + 2 * M) * (x0 - c) =
+        (3 : ℤ) ^ (L + M) * (x0 - c) + 2 * c * (3 : ℤ) ^ M * ((3 : ℤ) ^ L - (2 : ℤ) ^ L) →
+      ((2 : ℤ) ^ (L + 1)) ∣ (x0 + c) ∧ ((3 : ℤ) ^ M) ∣ (x0 - c)) ∧
+    (∀ (L : ℕ) (x0 : ℤ), 1 ≤ L → 1 ≤ x0 →
+      (2 : ℤ) ^ (L + 2 * 1) * (x0 + 1) ≠
+        (3 : ℤ) ^ (L + 1) * (x0 + 1) + 2 * (1 : ℤ) * (2 : ℤ) ^ L * ((4 : ℤ) ^ 1 - (3 : ℤ) ^ 1)) ∧
+    (∀ (M : ℕ) (x0 : ℤ), 1 ≤ M → 1 ≤ x0 →
+      (2 : ℤ) ^ (2 + 2 * M) * (x0 + 1) ≠
+        (3 : ℤ) ^ (2 + M) * (x0 + 1) + 2 * (1 : ℤ) * (2 : ℤ) ^ 2 * ((4 : ℤ) ^ M - (3 : ℤ) ^ M)) ∧
+    (∀ (c : ℤ) (L M : ℕ → ℕ) (y : ℕ → ℤ) (k : ℕ),
+      (∀ i < k,
+        (2 : ℤ) ^ (L i + 2 * M i) * (y (i + 1) + c) =
+          (3 : ℤ) ^ (L i + M i) * (y i + c) +
+            2 * c * (2 : ℤ) ^ (L i) * ((4 : ℤ) ^ (M i) - (3 : ℤ) ^ (M i))) →
+      (2 : ℤ) ^ (halvingSum L M k) * (y k + c) =
+        (3 : ℤ) ^ (stepSum L M k) * (y 0 + c) +
+          2 * c * impulseAccum L M k) := by
+  sorry
+
+/-- **Theorem 19 (Full Tier; `#649`/`#650`):** Odd-prime sub-unit `L^q` collapse ceiling,
+`p ≥ 5` bounds `< 39/40` and `≤ 6/p`, `p = 3` sub-unit positivity `1 < λ_3(q)^{1/q}`,
+all-`α > s_*(p)` Krasikov cutoff, and `p = 3` exponential freezing for `α ≥ 3/2`. -/
+theorem odd_prime_subunit_collapse_and_above_sStar_krasikov_cutoff :
+    let coprimeModP' : ℕ → ℕ → Finset ℕ :=
+      fun p k => (Finset.range (p ^ k)).filter (fun r => r % p ≠ 0)
+    let mul2PowP' : ℕ → ℕ → ℕ → ℕ → ℕ :=
+      fun p k j r => (2 ^ j * r) % p ^ k
+    let oddChildModP' : ℕ → ℤ → ℕ → ℕ → ℕ :=
+      fun p c k r₀ =>
+        ((((p : ℤ) * (r₀ : ℤ) + c) * (((p ^ k + 1) / 2 : ℕ) : ℤ)) % ((p ^ k : ℕ) : ℤ)).toNat
+    let dualCP' : ℕ → ℤ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c k lam s =>
+        ∑ r₀ ∈ coprimeModP' p (k - 1), if oddChildModP' p c k r₀ = s then lam r₀ else 0
+    let klCycleSum' : ℕ → ℤ → ℕ → ℝ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c k α lam r =>
+        let D := Nat.totient (p ^ k)
+        (1 - (2 : ℝ) ^ (-((D : ℕ) : ℝ) * α))⁻¹ *
+          ∑ j ∈ Finset.range D,
+            (2 : ℝ) ^ (-((j : ℕ) : ℝ) * α) * ((p : ℝ) / 2) ^ α *
+              dualCP' p c k lam (mul2PowP' p k j r)
+    let kirchhoffLamP' : ℕ → ℝ → ℝ :=
+      fun p α => (p : ℝ) ^ (α - 1) / ((2 : ℝ) ^ α - 1)
+    let klLiftIter' : ℕ → ℤ → ℝ → ℕ → (ℕ → ℝ) → ℕ → ℕ → ℝ :=
+      fun p c α k₀ g₀ m =>
+        Nat.rec (motive := fun _ => ℕ → ℝ) g₀
+          (fun j acc => klCycleSum' p c (k₀ + j + 1) α acc) m
+    let normSyrDens' : ℕ → ℤ → ℝ → ℕ → ℕ → ℝ :=
+      fun p c α M r => klLiftIter' p c α 1 (fun _ => 1) M r / (kirchhoffLamP' p α) ^ M
+    let minSyrDens' : ℕ → ℤ → ℝ → ℕ → ℝ :=
+      fun p c α M =>
+        if h : (coprimeModP' p (1 + M)).Nonempty then
+          (coprimeModP' p (1 + M)).inf' h (normSyrDens' p c α M)
+        else 0
+    let feketeFloor' : ℕ → ℝ → ℝ :=
+      fun p α => ⨆ M : {M : ℕ // 1 ≤ M}, (minSyrDens' p 1 α M.1) ^ ((1 : ℝ) / (M.1 : ℝ))
+    (∀ (p : ℕ) (α q : ℝ), p.Prime → p % 2 = 1 → 0 < α → 0 < q → q ≤ 1 →
+      feketeFloor' p α ≤ (kirchhoffLamP' p (α * q)) ^ (1 / q) / kirchhoffLamP' p α) ∧
+    (∀ (p : ℕ), p.Prime → 5 ≤ p →
+      feketeFloor' p 1 < 39 / 40 ∧ feketeFloor' p 1 ≤ 6 / (p : ℝ)) ∧
+    (∀ (q : ℝ), 0 < q → q < 1 → 1 < (kirchhoffLamP' 3 q) ^ (1 / q)) ∧
+    (∀ (α : ℝ), 1 < α → feketeFloor' 3 α * kirchhoffLamP' 3 α < 1) ∧
+    (∀ (α : ℝ), 3 / 2 ≤ α →
+      feketeFloor' 3 α * kirchhoffLamP' 3 α ≤ (kirchhoffLamP' 3 (3 / 2)) ^ ((2 / 3 : ℝ) * α)) ∧
+    (∀ (p : ℕ) (α s_star : ℝ), p.Prime → 5 ≤ p → 0 < s_star → s_star < 1 →
+      kirchhoffLamP' p s_star = 1 → s_star < α →
+      feketeFloor' p α * kirchhoffLamP' p α < 1) := by
+  sorry
+
+/-- **Theorem 20 (Full Tier; `#649`/`#650`):** Exact `p = 3, α = 1` `[3/4, 3/2]` Kirchhoff
+sandwich, complete mutual singularity (`TV → 1`) of every sub-unit `p = 3, α = 1` eigenmeasure,
+and exact non-singularity criterion (`∃ δ > 0, TV ≤ 1 - δ → μ = 1`). -/
+theorem p3_kirchhoff_sandwich_and_haar_mutual_singularity_criterion :
+    let coprimeModP' : ℕ → ℕ → Finset ℕ :=
+      fun p k => (Finset.range (p ^ k)).filter (fun r => r % p ≠ 0)
+    let mul2PowP' : ℕ → ℕ → ℕ → ℕ → ℕ :=
+      fun p k j r => (2 ^ j * r) % p ^ k
+    let oddChildModP' : ℕ → ℤ → ℕ → ℕ → ℕ :=
+      fun p c k r₀ =>
+        ((((p : ℤ) * (r₀ : ℤ) + c) * (((p ^ k + 1) / 2 : ℕ) : ℤ)) % ((p ^ k : ℕ) : ℤ)).toNat
+    let dualCP' : ℕ → ℤ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c k lam s =>
+        ∑ r₀ ∈ coprimeModP' p (k - 1), if oddChildModP' p c k r₀ = s then lam r₀ else 0
+    let klCycleSum' : ℕ → ℤ → ℕ → ℝ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun p c k α lam r =>
+        let D := Nat.totient (p ^ k)
+        (1 - (2 : ℝ) ^ (-((D : ℕ) : ℝ) * α))⁻¹ *
+          ∑ j ∈ Finset.range D,
+            (2 : ℝ) ^ (-((j : ℕ) : ℝ) * α) * ((p : ℝ) / 2) ^ α *
+              dualCP' p c k lam (mul2PowP' p k j r)
+    let klMatrixCoeff' : ℕ → ℤ → ℕ → ℝ → ℕ → ℕ → ℝ :=
+      fun p c k α r u =>
+        let D := Nat.totient (p ^ k)
+        (1 - (2 : ℝ) ^ (-((D : ℕ) : ℝ) * α))⁻¹ *
+          ∑ j ∈ Finset.range D,
+            (2 : ℝ) ^ (-((j : ℕ) : ℝ) * α) * ((p : ℝ) / 2) ^ α *
+              (if oddChildModP' p c k u = mul2PowP' p k j r then 1 else 0)
+    let normSyrDens1' : ℤ → ℕ → ℕ → ℝ :=
+      fun c M r =>
+        Nat.rec (motive := fun _ => ℕ → ℝ) (fun _ => 1)
+          (fun j acc => klCycleSum' 3 c (1 + j + 1) 1 acc) M r /
+        (((3 : ℝ) ^ ((1 : ℝ) - 1) / ((2 : ℝ) ^ (1 : ℝ) - 1)) ^ M)
+    let finsetTV' : ℕ → ℕ → (ℕ → ℝ) → ℝ :=
+      fun p k ν => (1 / 2 : ℝ) * ∑ r ∈ coprimeModP' p k, |ν r - 1 / ((coprimeModP' p k).card : ℝ)|
+    let intMod3' : ℕ → ℤ → ℕ := fun r n => (n % ((3 : ℤ) ^ r)).toNat
+    let kirchhoffOp' : ℤ → ℕ → (ℕ → ℝ) → ℕ → ℝ :=
+      fun c r f y =>
+        let Q : ℤ := (3 : ℤ) ^ r
+        let P : ℕ := 2 * 3 ^ r
+        let ym : ℤ := ((y % 3 ^ r : ℕ) : ℤ)
+        (1 / 3 : ℝ) * ∑ j ∈ Finset.range 3,
+          ∑ a ∈ Finset.Icc 1 P,
+            let num : ℤ := (2 : ℤ) ^ a * (ym + (j : ℤ) * Q) - c
+            if num % 3 = 0 ∧ (intMod3' r (num / 3)) % 3 ≠ 0 then
+              ((3 : ℝ) * (2 : ℝ) ^ (P - a) / ((2 : ℝ) ^ P - 1)) * f (intMod3' r (num / 3))
+            else 0
+    let kirchhoffW3' : ℤ → ℕ → ℕ → ℝ := fun c r => (kirchhoffOp' c r)^[r] (fun _ => 1)
+    let isProj3 : (ℕ → ℕ → ℝ) → Prop := fun σ =>
+      (∀ k : ℕ, 1 ≤ k → ∀ r ∈ coprimeModP' 3 k, 0 ≤ σ k r) ∧
+      (∀ k : ℕ, 1 ≤ k → ∑ r ∈ coprimeModP' 3 k, σ k r = 1) ∧
+      (∀ k : ℕ, 1 ≤ k → ∀ u ∈ coprimeModP' 3 k,
+        ∑ r ∈ (coprimeModP' 3 (k + 1)).filter (fun r => r % 3 ^ k = u), σ (k + 1) r = σ k u)
+    let is1Step3 : ℤ → (ℕ → ℕ → ℝ) → ℝ → Prop := fun c σ μ =>
+      ∀ k : ℕ, 1 ≤ k → ∀ u ∈ coprimeModP' 3 k,
+        ∑ r ∈ coprimeModP' 3 (k + 1), σ (k + 1) r * klMatrixCoeff' 3 c (k + 1) 1 r u = μ * σ k u
+    (∀ (c : ℤ), ¬ ((3 : ℤ) ∣ c) → ∀ (M : ℕ), ∀ y ∈ coprimeModP' 3 (1 + M),
+      (3 / 4 : ℝ) * kirchhoffW3' c (1 + M) y ≤ normSyrDens1' c M y ∧
+      normSyrDens1' c M y ≤ (3 / 2 : ℝ) * kirchhoffW3' c (1 + M) y) ∧
+    (∀ (c : ℤ), ¬ ((3 : ℤ) ∣ c) → ∀ (σ : ℕ → ℕ → ℝ) (μ : ℝ),
+      0 < μ → μ < 1 → isProj3 σ → is1Step3 c σ μ →
+      Filter.Tendsto (fun M : ℕ => finsetTV' 3 (1 + M) (σ (1 + M))) Filter.atTop (nhds 1)) ∧
+    (∀ (c : ℤ), ¬ ((3 : ℤ) ∣ c) → ∀ (σ : ℕ → ℕ → ℝ) (μ : ℝ),
+      0 < μ → μ ≤ 1 → isProj3 σ → is1Step3 c σ μ →
+      (∃ δ : ℝ, 0 < δ ∧ ∀ M : ℕ, finsetTV' 3 (1 + M) (σ (1 + M)) ≤ 1 - δ) → μ = 1) := by
   sorry
 
 end CollatzChallenge

@@ -377,6 +377,10 @@ class MinEnvelopePerronEngine(BaseDomainAnalyzer):
             "collatz_conjecture_closed": False,
         }
 
+    def run_doob_adjoint_dv_and_fiber_summability_666_audit(self) -> Dict[str, object]:
+        """Pure-stdlib exact `Fraction` & float parity oracle for Lean `#666`."""
+        return _run_666_audit()
+
 
 class ParametricKirchhoffOracleEngine(BaseDomainAnalyzer):
     """Exact/numerical oracle verifying Lean `#624` and `#625` identities."""
@@ -472,6 +476,122 @@ class ParametricKirchhoffOracleEngine(BaseDomainAnalyzer):
             "eig_err": eig_err,
             "weights": weights,
         }
+
+
+def _cop_666(prime_p: int, level_k: int) -> Tuple[int, ...]:
+    return tuple(filter(lambda x: x % prime_p != 0, range(1, prime_p ** level_k)))
+
+
+def _kl_alpha1_666(prime_p: int, c_val: int, level_k: int, f_prev: Dict, use_frac: bool) -> Dict:
+    mod_q, cop_prev, cop_cur = prime_p ** level_k, _cop_666(prime_p, level_k - 1), _cop_666(prime_p, level_k)
+    zero, one, half = (Fraction(0), Fraction(1), Fraction(1, 2)) if use_frac else (0.0, 1.0, 0.5)
+    scale, hm = (Fraction(prime_p, 2) if use_frac else 0.5 * float(prime_p)), (mod_q + 1) // 2
+    rhs = reduce(lambda a, w: {**a, ((prime_p * w + c_val) * hm) % mod_q: a.get(((prime_p * w + c_val) * hm) % mod_q, zero) + scale * f_prev[w]}, cop_prev, {})
+    rhs_full, period = dict(map(lambda r: (r, rhs.get(r, zero)), cop_cur)), (prime_p - 1) * (prime_p ** (level_k - 1))
+    if not use_frac and period > 128:
+        return reduce(lambda st, _: (dict(map(lambda r: (r, st[0][r] + st[2] * st[0][(r * st[1]) % mod_q]), cop_cur)), (st[1] * st[1]) % mod_q, st[2] * st[2]), range(7), (rhs_full, 2 % mod_q, half))[0]
+    denom = Fraction((1 << period) - 1, 1 << period) if use_frac else (1.0 - (0.5 ** float(period)))
+    bits = tuple(map(lambda i: (period >> i) & 1, range(period.bit_length())))
+    ag = reduce(lambda st, bit: (dict(map(lambda r: (r, st[0][r] + st[5] * st[1][(r * st[4]) % mod_q]), cop_cur)) if bit else st[0], dict(map(lambda r: (r, st[1][r] + st[3] * st[1][(r * st[2]) % mod_q]), cop_cur)), (st[2] * st[2]) % mod_q, st[3] * st[3], (st[4] * st[2]) % mod_q if bit else st[4], st[5] * st[3] if bit else st[5]), bits, (dict(map(lambda r: (r, zero), cop_cur)), rhs_full, 2 % mod_q, half, 1, one))[0]
+    return dict(map(lambda r: (r, ag[r] / denom), cop_cur))
+
+
+def _seed_666(prime_p: int, c_val: int, use_frac: bool) -> Dict:
+    one, zero, den = (Fraction(1), Fraction(0), Fraction(prime_p)) if use_frac else (1.0, 0.0, float(prime_p))
+    h1 = _kl_alpha1_666(prime_p, c_val, 2, dict(map(lambda u: (u, one), _cop_666(prime_p, 1))), use_frac)
+    return dict(map(lambda u: (u, sum(map(lambda j: h1[u + j * prime_p], range(prime_p)), zero) / den), _cop_666(prime_p, 1)))
+
+
+def _audit_666_frac_case(prime_p: int, c_val: int, level_b: int) -> Dict[str, object]:
+    cop_b, p_b, pf = _cop_666(prime_p, level_b), prime_p ** level_b, Fraction(prime_p)
+    n_b, f_one, f_zero = Fraction(len(cop_b)), Fraction(1), Fraction(0)
+    h_seq = reduce(lambda acc, lv: acc + (_kl_alpha1_666(prime_p, c_val, lv + 1, acc[-1], True),), range(1, level_b + 1), (_seed_666(prime_p, c_val, True),))
+    h_prev, h_cur = h_seq[level_b - 1], h_seq[level_b]
+    pi_b = dict(map(lambda u: (u, h_prev[u] / n_b), cop_b))
+    cols_q = dict(map(lambda w: (w, _kl_alpha1_666(prime_p, c_val, level_b + 1, dict(map(lambda x: (x, f_one if x == w else f_zero), cop_b)), True)), cop_b))
+    m_rev = dict(map(lambda w: (w, dict(map(lambda u: (u, sum(map(lambda j: cols_q[w][u + j * p_b], range(prime_p)), f_zero) / pf), cop_b))), cop_b))
+    row_ok = all(map(lambda w: sum(m_rev[w].values(), f_zero) == f_one, cop_b))
+    stat_ok = all(map(lambda u: sum(map(lambda w: pi_b[w] * m_rev[w][u], cop_b), f_zero) == pi_b[u], cop_b))
+    _mm = lambda a, b: dict(map(lambda w: (w, dict(map(lambda u: (u, sum(map(lambda x: a[w][x] * b[x][u], cop_b), f_zero)), cop_b))), cop_b))
+    m_pow = reduce(lambda acc, _: _mm(acc, m_rev), range(level_b), dict(map(lambda w: (w, dict(map(lambda u: (u, f_one if w == u else f_zero), cop_b))), cop_b)))
+    nilp_all_ok = all(map(lambda wu: m_pow[wu[0]][wu[1]] == pi_b[wu[1]], map(lambda i: (cop_b[i // len(cop_b)], cop_b[i % len(cop_b)]), range(len(cop_b) * len(cop_b)))))
+    dead_ws = tuple(filter(lambda w: h_prev[w] == 0, cop_b))
+    nilp_dead_ok = all(map(lambda wu: m_pow[wu[0]][wu[1]] == pi_b[wu[1]], map(lambda i: (dead_ws[i // len(cop_b)], cop_b[i % len(cop_b)]), range(len(dead_ws) * len(cop_b)))))
+    sigma = dict(map(lambda u: (u, u + ((u * 3 + 1) % prime_p) * p_b), cop_b))
+    pz = dict(map(lambda w: (w, sum(map(lambda u: cols_q[w][sigma[u]], cop_b), f_zero)), cop_b))
+    haar_pz_ok = (sum(pz.values(), f_zero) / n_b) == f_one
+    pi_pz_ok = sum(map(lambda w: pi_b[w] * pz[w], cop_b), f_zero) == (sum(map(lambda u: h_cur[sigma[u]], cop_b), f_zero) / n_b)
+    f_vec = dict(map(lambda u: (u, Fraction((u * 5 + 2) % 11 - 5, 1)), cop_b))
+    g_vec = dict(map(lambda u: (u, Fraction((u * 7 + 1) % 13 - 6, 1)), cop_b))
+    kf = _kl_alpha1_666(prime_p, c_val, level_b + 1, dict(map(lambda w: (w, h_prev[w] * f_vec[w]), cop_b)), True)
+    af = dict(map(lambda u: (u, f_zero if h_prev[u] == 0 else sum(map(lambda j: kf[u + j * p_b], range(prime_p)), f_zero) / (pf * h_prev[u])), cop_b))
+    mg = dict(map(lambda w: (w, sum(map(lambda u: m_rev[w][u] * g_vec[u], cop_b), f_zero)), cop_b))
+    adj_ok = sum(map(lambda u: pi_b[u] * af[u] * g_vec[u], cop_b), f_zero) == sum(map(lambda w: pi_b[w] * f_vec[w] * mg[w], cop_b), f_zero)
+    sim_ok = all(map(lambda wu: (True if (h_prev[wu[0]] == 0 or h_cur[sigma[wu[0]]] == 0) else (pi_b[wu[0]] * ((h_cur[sigma[wu[0]]] / h_prev[wu[0]]) * (cols_q[wu[1]][sigma[wu[0]]] * h_prev[wu[1]] / h_cur[sigma[wu[0]]])) == pi_b[wu[1]] * cols_q[wu[1]][sigma[wu[0]]])), map(lambda i: (cop_b[i // len(cop_b)], cop_b[i % len(cop_b)]), range(len(cop_b) * len(cop_b)))))
+    return {"p": prime_p, "c": c_val, "B": level_b, "dead_ws": len(dead_ws), "row_ok": row_ok, "stat_ok": stat_ok, "nilp_all_ok": nilp_all_ok, "nilp_dead_ok": nilp_dead_ok, "haar_pZ_ok": haar_pz_ok, "pi_pZ_ok": pi_pz_ok, "adj_ok": adj_ok, "sim_ok": sim_ok}
+
+
+def _kl_col_map_666(prime_p: int, c_val: int, level_k: int) -> Dict[int, Dict[int, float]]:
+    mod_q, hm, scale = prime_p ** level_k, (prime_p ** level_k + 1) // 2, 0.5 * float(prime_p)
+    cop_cur = _cop_666(prime_p, level_k)
+
+    def _walk(r0: int) -> Dict[int, float]:
+        _, wt_e, acc_e, closed = reduce(lambda st, _: st if st[3] else ((st[0] * hm) % mod_q, st[1] * 0.5, {**st[2], st[0]: st[2].get(st[0], 0.0) + scale * st[1]}, ((st[0] * hm) % mod_q) == r0), range(min(len(cop_cur), 140)), (r0, 1.0, {}, False))
+        den = (1.0 - wt_e) if closed else 1.0
+        return dict(map(lambda kv: (kv[0], kv[1] / den), acc_e.items()))
+
+    return dict(map(lambda w: (w, _walk(((prime_p * w + c_val) * hm) % mod_q)), _cop_666(prime_p, level_k - 1)))
+
+
+def _audit_666_float_case(prime_p: int, level_b: int, h_seq: Tuple[Dict[int, float], ...]) -> Dict[str, object]:
+    cop_b, p_b, pf = _cop_666(prime_p, level_b), prime_p ** level_b, float(prime_p)
+    n_b, h_b, h_bp1, cols = len(cop_b), h_seq[level_b - 1], h_seq[level_b], _kl_col_map_666(prime_p, 1, level_b + 1)
+    pi_b = dict(map(lambda u: (u, h_b[u] / float(n_b)), cop_b))
+    m_rev = dict(map(lambda w: (w, dict(map(lambda u: (u, sum(map(lambda j: cols[w].get(u + j * p_b, 0.0), range(prime_p))) / pf), cop_b))), cop_b))
+    _apply_l = lambda vec: reduce(lambda a, w: {**a, **dict(map(lambda rk: (rk[0], a.get(rk[0], 0.0) + rk[1] * vec[w]), cols[w].items()))}, cop_b, {})
+    v_raw = reduce(lambda vc, _: (lambda gc: (lambda nv: (lambda mx: dict(map(lambda u: (u, nv[u] / mx), cop_b)))(max(nv.values())))(dict(map(lambda u: (u, min(map(lambda j: gc.get(u + j * p_b, 0.0), range(prime_p)))), cop_b))))(_apply_l(vc)), range(550), dict(map(lambda u: (u, 1.0), cop_b)))
+    mv = sum(v_raw.values()) / float(n_b)
+    v = dict(map(lambda u: (u, v_raw[u] / mv), cop_b))
+    g = _apply_l(v)
+    sigma = dict(map(lambda u: (u, u + min(range(prime_p), key=lambda j: g.get(u + j * p_b, 0.0)) * p_b), cop_b))
+    rho = sum(map(lambda u: g[sigma[u]] / v[u], cop_b)) / float(n_b)
+    nu_raw = reduce(lambda nv, _: (lambda nxt: (lambda s: dict(map(lambda w: (w, nxt[w] / s), cop_b)))(sum(nxt.values())))(dict(map(lambda w: (w, sum(map(lambda u: cols[w].get(sigma[u], 0.0) * nv[u], cop_b))), cop_b))), range(700), dict(map(lambda u: (u, 1.0 / float(n_b)), cop_b)))
+    z_nv = sum(map(lambda u: nu_raw[u] * v[u], cop_b))
+    tmu = dict(map(lambda u: (u, nu_raw[u] * v[u] / z_nv), cop_b))
+    z_sig = dict(map(lambda w: (w, sum(map(lambda u: cols[w].get(sigma[u], 0.0) / pf, cop_b))), cop_b))
+    pairs = tuple(filter(lambda wu: tmu[wu[0]] > 1e-18 and nu_raw[wu[0]] > 1e-18 and nu_raw[wu[1]] > 1e-18 and cols[wu[0]].get(sigma[wu[1]], 0.0) > 0.0, map(lambda i: (cop_b[i // n_b], cop_b[i % n_b]), range(n_b * n_b))))
+    kl_full = sum(map(lambda wu: tmu[wu[0]] * (cols[wu[0]][sigma[wu[1]]] * nu_raw[wu[1]] / (rho * nu_raw[wu[0]])) * math.log((pf * nu_raw[wu[1]]) / (rho * nu_raw[wu[0]])), pairs))
+    kl_in_sec = sum(map(lambda wu: tmu[wu[0]] * (cols[wu[0]][sigma[wu[1]]] * nu_raw[wu[1]] / (rho * nu_raw[wu[0]])) * math.log((pf * z_sig[wu[0]] * nu_raw[wu[1]]) / (rho * nu_raw[wu[0]])), pairs))
+    sec_term = sum(map(lambda w: tmu[w] * (-math.log(z_sig[w])) if tmu[w] > 1e-18 and z_sig[w] > 0.0 else 0.0, cop_b))
+    kl_mrev = sum(map(lambda wu: tmu[wu[0]] * (cols[wu[0]][sigma[wu[1]]] * nu_raw[wu[1]] / (rho * nu_raw[wu[0]])) * math.log((cols[wu[0]][sigma[wu[1]]] * nu_raw[wu[1]] / (rho * nu_raw[wu[0]])) / m_rev[wu[0]][wu[1]]), pairs))
+    e_log_th = sum(map(lambda wu: tmu[wu[0]] * (cols[wu[0]][sigma[wu[1]]] * nu_raw[wu[1]] / (rho * nu_raw[wu[0]])) * math.log((pf * m_rev[wu[0]][wu[1]]) / cols[wu[0]][sigma[wu[1]]]), pairs))
+    kl_tmu_pi = sum(map(lambda u: tmu[u] * math.log(tmu[u] / pi_b[u]) if tmu[u] > 1e-18 and pi_b[u] > 0.0 else 0.0, cop_b))
+    mu_hat = reduce(lambda mh, _: (lambda nxt: (lambda s: dict(map(lambda u: (u, nxt[u] / s), cop_b)))(sum(nxt.values())))(dict(map(lambda u: (u, sum(map(lambda w: mh[w] * (cols[w].get(sigma[u], 0.0) / (pf * z_sig[w])) if z_sig[w] > 0.0 else 0.0, cop_b))), cop_b))), range(700), dict(map(lambda u: (u, 1.0 / float(n_b)), cop_b)))
+    e_log_pz_hat = sum(map(lambda w: mu_hat[w] * math.log(pf * z_sig[w]) if mu_hat[w] > 1e-18 and z_sig[w] > 0.0 else 0.0, cop_b))
+    kl_inc = sum(map(lambda r: h_bp1[r] * math.log(h_bp1[r] / h_b[r % p_b]) if h_bp1[r] > 0.0 else 0.0, _cop_666(prime_p, level_b + 1))) / float(n_b * prime_p)
+    pinsk_lhs = (1.0 / (2.0 * pf * pf)) * sum(map(lambda u: pi_b[u] * ((h_bp1[sigma[u]] / h_b[u]) - 1.0) ** 2, cop_b))
+    dv_err = abs(kl_full - math.log(pf / rho))
+    sec_err = abs(kl_full - (kl_in_sec + sec_term))
+    mrev_err = abs(kl_full - (kl_mrev + e_log_th))
+    foil2_ok = True if prime_p == 3 else ((kl_full >= math.log(pf) + math.log(40.0 / 39.0) - 1e-10) and (e_log_pz_hat <= math.log(39.0 / 40.0) + 1e-10))
+    ok = (dv_err <= 1e-10) and (sec_err <= 1e-10) and (kl_in_sec >= -1e-12) and (mrev_err <= 1e-10) and (kl_mrev >= -1e-12) and (e_log_th >= -1e-12) and (kl_tmu_pi / float(level_b) <= kl_mrev + 1e-10) and (e_log_pz_hat <= math.log(rho) + 1e-10) and (pinsk_lhs <= kl_inc + 1e-12) and foil2_ok
+    return {"p": prime_p, "B": level_b, "rho": rho, "kl_full": kl_full, "kl_mrev": kl_mrev, "e_log_th": e_log_th, "kl_tmu_pi_over_B": kl_tmu_pi / float(level_b), "e_log_pz_hat": e_log_pz_hat, "pinsk_lhs": pinsk_lhs, "kl_inc": kl_inc, "dv_err": dv_err, "sec_err": sec_err, "mrev_err": mrev_err, "foil2_ok": foil2_ok, "ok": ok}
+
+
+def _audit_666_float_prime(prime_p: int, max_b: int) -> Dict[str, object]:
+    h_seq = reduce(lambda acc, lv: acc + (_kl_alpha1_666(prime_p, 1, lv + 1, acc[-1], False),), range(1, max_b + 1), (_seed_666(prime_p, 1, False),))
+    rows = tuple(map(lambda b_val: _audit_666_float_case(prime_p, b_val, h_seq), range(2, max_b + 1)))
+    return {"p": prime_p, "max_b": max_b, "ok": all(map(lambda r: bool(r["ok"]), rows)), "rows": list(rows)}
+
+
+def _run_666_audit() -> Dict[str, object]:
+    b2_cases = tuple(map(lambda pc: _audit_666_frac_case(pc[0], pc[1], 2), ((3, 1), (3, -1), (3, 5), (5, 1), (7, 1))))
+    b1_cases = tuple(map(lambda pc: _audit_666_frac_case(pc[0], pc[1], 1), ((3, 1), (7, 1))))
+    b2_ok = all(map(lambda r: all(map(lambda k: bool(r[k]), ("row_ok", "stat_ok", "nilp_all_ok", "nilp_dead_ok", "haar_pZ_ok", "pi_pZ_ok", "adj_ok", "sim_ok"))), b2_cases))
+    b1_ok = all(map(lambda r: bool(r["nilp_all_ok"]) and (not bool(r["haar_pZ_ok"])), b1_cases))
+    float_cases = (_audit_666_float_prime(3, 5), _audit_666_float_prime(5, 3))
+    float_ok = all(map(lambda r: bool(r["ok"]), float_cases))
+    return {"milestone": 666, "frac_ok": b2_ok and b1_ok, "float_ok": float_ok, "all_ok": b2_ok and b1_ok and float_ok, "collatz_conjecture_closed": False, "b2_cases": list(b2_cases), "b1_cases": list(b1_cases), "float_cases": list(float_cases)}
 
 
 __all__ = [

@@ -308,6 +308,71 @@ theorem nontrivial_cycle_o_pow81_extinction
       seed_invariant_count_k9_lower_bound hS hx0 hx03 hSx0 hX)
     ho
 
+private def checkLamPosK9 (idx : ℕ) : Bool :=
+  checkBinPowCap
+    (fun u => decide (u % 3 = 0) || decide (1 ≤ trieGet lamTreeK9 u))
+    6561 10 (idx * 1024)
+
+private lemma shard_lam_k9_0 : checkLamPosK9 0 = true := by rfl
+private lemma shard_lam_k9_1 : checkLamPosK9 1 = true := by rfl
+private lemma shard_lam_k9_2 : checkLamPosK9 2 = true := by rfl
+private lemma shard_lam_k9_3 : checkLamPosK9 3 = true := by rfl
+private lemma shard_lam_k9_4 : checkLamPosK9 4 = true := by rfl
+private lemma shard_lam_k9_5 : checkLamPosK9 5 = true := by rfl
+private lemma shard_lam_k9_6 : checkLamPosK9 6 = true := by rfl
+
+private theorem cert_lam_k9_shards (i : Fin 7) : checkLamPosK9 i.1 = true := by
+  rcases i with ⟨v, hv⟩
+  dsimp only
+  by_cases h0 : v < 4
+  · by_cases h1 : v < 2
+    · by_cases h2 : v < 1
+      · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_0 (by omega)
+      · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_1 (by omega)
+    · by_cases h2 : v < 3
+      · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_2 (by omega)
+      · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_3 (by omega)
+  · by_cases h1 : v < 6
+    · by_cases h2 : v < 5
+      · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_4 (by omega)
+      · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_5 (by omega)
+    · exact Eq.ndrec (motive := fun m => checkLamPosK9 m = true) shard_lam_k9_6 (by omega)
+
+/-- Exports the verified `k = 9` (`α = 81/100`) row inequalities and strict positivity of
+`lamTreeK9` on `coprimeClasses 8` without exposing the raw shard trie constants. -/
+theorem cert_k9_row_all_and_lam_pos :
+    ∃ (lamTree muTree : BitTrie ℕ),
+      (∀ r ∈ coprimeClasses 9,
+        dualA 9 lamTree muTree r ≤ 63673 ∧
+        1000000 * dualA 9 lamTree muTree r + 1 ≤
+          570381 * dualA 9 lamTree muTree (mul2Mod 9 r) + 1388781 * dualC 9 lamTree r) ∧
+      (∀ u ∈ coprimeClasses 8, 1 ≤ trieGet lamTree u) := by
+  refine ⟨lamTreeK9, muTreeK9, ?_, ?_⟩
+  · intro r hr
+    rw [coprimeClasses, Finset.mem_filter, Finset.mem_range] at hr
+    have hlt : r < 19683 := by simpa [show (3 : ℕ) ^ 9 = 19683 by decide] using hr.1
+    let idx := r / 1024
+    have hidx_lt : idx < 20 := by omega
+    have hfast := checkBinPowCap_sound (cert_k9_shards ⟨idx, hidx_lt⟩) r
+      (by dsimp only [idx]; omega) (by dsimp only [idx]; omega) hlt
+    have hpowK : (19683 : ℕ) = 3 ^ 9 := by decide
+    have hpowPred : (6561 : ℕ) = 3 ^ 8 := by decide
+    rw [hpowK, hpowPred, lpRowCheckFast_eq] at hfast
+    unfold lpRowCheck at hfast
+    have hcond : (r < 3 ^ 9 && decide (r % 3 ≠ 0)) = true := by
+      rw [Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq]; exact hr
+    simp only [hcond, ↓reduceIte, Bool.and_eq_true, decide_eq_true_eq] at hfast
+    exact hfast
+  · intro u hu
+    rw [coprimeClasses, Finset.mem_filter, Finset.mem_range] at hu
+    have hlt : u < 6561 := by simpa [show (3 : ℕ) ^ 8 = 6561 by decide] using hu.1
+    let idx := u / 1024
+    have hidx_lt : idx < 7 := by omega
+    have hok := checkBinPowCap_sound (cert_lam_k9_shards ⟨idx, hidx_lt⟩) u
+      (by dsimp only [idx]; omega) (by dsimp only [idx]; omega) hlt
+    simp only [Bool.or_eq_true, decide_eq_true_eq, hu.2, false_or] at hok
+    exact hok
+
 end CollatzAnalytic.SeedInvariantBackwardTree
 
 -- APAF Bioinformatics | SeedInvariantKrasikovCert.lean | Approved | 2026-12-10

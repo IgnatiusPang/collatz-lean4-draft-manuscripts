@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=TealLink,citecolor=NavyBlue,bookmarksopen=true]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{12355B}
+\definecolor{TealLink}{HTML}{0E6E78}
+\definecolor{SoftIce}{HTML}{EEF5FA}
+\definecolor{SoftMint}{HTML}{EEF8F4}
+\definecolor{SoftRose}{HTML}{FDF2F2}
+\definecolor{BorderSlate}{HTML}{5C7388}
+\definecolor{BorderMint}{HTML}{2B7A5B}
+\definecolor{BorderRose}{HTML}{9E3A3A}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+
+\newcommand{\ptRepoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/post-tao-density-bridge/lean4}
+\newcommand{\ptfile}[1]{\href{\ptRepoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\ptdeclline}[3]{\href{\ptRepoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\newcommand{\repoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/stern-brocot-delta2-cycles/lean4}
+\newcommand{\leanfile}[1]{\href{\repoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\leandeclline}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{BorderSlate}{Post-Tao Natural-Density \& Odd-$c$ Transfer}}
+\rhead{\small\textcolor{BorderSlate}{Lean \texttt{v4.36.0} (\texttt{PostTaoBridge \#1--\#239})}}
+\cfoot{\small\thepage}
+
+\newtcolorbox{theorembox}[1][Unconditional Formalised Result]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\newtcolorbox{leanbox}[1][Lean 4 Formal Anchors]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries\small,title={#1},
+  fontupper=\footnotesize,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{barrierbox}[1][Scope of Obstruction and Pivots]{
+  enhanced,breakable,
+  colback=SoftRose,colframe=BorderRose,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\newtcolorbox{scopebox}[1][Trust Boundary and Non-Claim]{
+  enhanced,breakable,
+  colback=SoftIce,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,title={#1},
+  left=9pt,right=9pt,top=7pt,bottom=7pt
+}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2.5em}
+
+\title{\vspace{-0.7cm}\textbf{\Large Unconditional Natural-Density-One Stopping-Time Laws, Explicit Finite-$N$ Ergodic Rates, Odd-$c$ Modular and Residue Transfers, and $\kappa = 9$ Cycle Compression in Lean 4}}
+\author{Ignatius Pang\\
+\small Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia\\
+\small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297}\\
+\small \textit{MSC 2020:} 11B83, 11K06, 11J86, 37A44, 68V20}
+\date{December 24, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We present the machine-checked natural-density, ergodic stopping-time, cycle-compression, and odd-$c$ transfer pillar of \nolinkurl{post-tao-density-bridge/lean4/}, formalised in Lean \texttt{v4.36.0} \cite{moura-ullrich2021} across $120$ files ($62{,}486$ lines, $239/239$ \texttt{\#print axioms}-audited declarations) with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{maxHeartbeats} overrides, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+The pillar advances four connected lines of unconditional results: (i) the natural-density-one upgrade of Terence Tao's logarithmic-density theorem \cite{tao2019} (Remark~1.16, anchored independently in \nolinkurl{Challenge.lean} Theorem~\texttt{\#5}), together with quantitative Orlicz ($O(1/\log(1 + \delta^{-1/2}))$), Super-Orlicz, sharp critical-$L^p$ ($O_p(\delta^{1 - 1/p})$ for $p \in (1, 2)$), critical $p = 2$ sub-polynomial endpoint bounds, and unconditional $3$-adic projective pair-capacity flattening at exponent $-1/500000$; (ii) explicit finite-$N$ ergodic stopping-time natural-density rates (\texttt{\#227}--\texttt{\#228}) proving $\delta_{\mathrm{nat}}(E_\varepsilon; N) \le 3 \cdot 2^{-(\lfloor \log_2 \lfloor \log_2 N \rfloor \rfloor)^2}$ for all $N \ge 2^{128}$ at the sharp ergodic horizon $\tau_\varepsilon(n) = \lfloor(2/(2 - \log_2 3) + \varepsilon)\log_2 n\rfloor$, paired with unconditional harmonic convergence $\sum_{t} (\log u(t))^p / u(t) < \infty$ for every non-periodic odd Syracuse orbit (\texttt{\#220}--\texttt{\#223}); (iii) unconditional simultaneous Pad\'e $\kappa = 9$ two-logarithm unification (\texttt{\#224}--\texttt{\#226}, anchored in \nolinkurl{Challenge.lean} Theorem~\texttt{\#6}) yielding $x_{\min} \le (C_9 / 3) S^{10}$ and valley-harmonic compression $x_{\min} \le 2 C_9 V P^9$; and (iv) universal odd-$c$ ($3 \nmid c$) modular twisted-Fourier, KL, Orlicz, and critical-$L^p$ transfers (\texttt{\#229}--\texttt{\#230}), all five residue-level odd-$c$ ports (\texttt{N02-A} and \texttt{N02-B}, \texttt{\#231}--\texttt{\#235}), and the full unconditional odd-$c$ Archimedean closure (\texttt{N02-C}, \texttt{\#236}--\texttt{\#239}) extending the fixed-floor checkpoint hierarchy, quasi-polylogarithmic and linear stopping-time density-$1$ laws, the sharp $c$-independent ergodic stopping-time law ($2/(2 - \log_2 3) + \varepsilon$) with explicit finite-$N$ rates, and non-periodic shortcut/Syracuse log-power harmonic convergence to every odd $c \ge 1$ with $3 \nmid c$. \emph{This paper does not claim a proof of the full Collatz conjecture.}
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction and Derivation Overview}
+
+Terence Tao \cite{tao2019} proved that for every function $f : \mathbb{N} \to \mathbb{R}$ with $f(n) \to \infty$, almost all positive integers (in \emph{logarithmic} density) have a Collatz iterate $T^k(n) < f(n)$. Remark~1.16 of \cite{tao2019} asks whether logarithmic density can be upgraded to \emph{natural} density $1$. As demonstrated formally in \nolinkurl{DyadicShellNaturalDensity.lean}, logarithmic density zero does not imply natural density zero in general: the explicit counterexample \nolinkurl{sparseDyadicUnion} satisfies $\delta_{\log}(A) \to 0$ while maintaining $\overline{\delta}_{\mathrm{nat}}(A) \ge 1/2$. Bridging that Ces\`aro dyadic-shell gap requires uniform integrability of the pre-exhaustion Syracuse Green densities across dyadic shells $[2^k, 2^{k+1})$.
+
+Rather than attempting a sum-conditioned two-dimensional fine-scale $\ell^1$ mixing theorem directly on $(A_n, R_n)$, the formalisation in \nolinkurl{post-tao-density-bridge/} follows an experimentally guided pivot recorded in \nolinkurl{DEAD_ENDS_TIER3B.md}: seven plausible Tier~3B hypotheses (\texttt{DE-0024}, \texttt{DE-0025}, \texttt{DE-0026}, \texttt{DE-0032}, \texttt{DE-0036}, \texttt{DE-0037}, \texttt{DE-0038}) were falsified first in Python and an exact $s = 1 \dots 14$ Rust mutual-information dynamic programme (\nolinkurl{rust_syr_mi/}). Those falsifications steered the proof toward twisted $3$-adic Fourier decay, pointwise $\ell^2 / \pi_F(w) \le \ell^1$ collision weighting, and $L \log L$ Orlicz / critical-$L^p$ shell uniform integrability, complementing the standalone \texttt{Mathlib}-only proof repository \cite{tao2022-remark116-natural-density} (Concept DOI \texttt{10.5281/zenodo.24926983}).
+
+\begin{scopebox}[Trust Boundary and Non-Claim]
+Every unconditional result reported here is machine-checked in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{maxHeartbeats} overrides, and exact axiom footprint \texttt{[propext, Classical.choice, Quot.sound]} across all $239/239$ audited declarations in \nolinkurl{post-tao-density-bridge/lean4/}. The textbook Remark~1.16 statement (\texttt{\#5}), the Wu $\kappa = 9$ polynomial cycle minimum bound (\texttt{\#6}), and the shortcut-to-textbook cycle reduction (\texttt{\#7}) are additionally audited in the $15$-theorem multi-kernel \texttt{lake comparator} contract in \nolinkurl{stern-brocot-delta2-cycles/lean4/Challenge.lean} ($5/5$ local kernels accepted; \texttt{con-ron} retained in CI). We explicitly state \texttt{collatz\_conjecture\_closed = false}: this paper proves neither the absence of non-trivial Collatz cycles nor the convergence of every individual orbit.
+\end{scopebox}
+
+\subsection{Architecture and Companion Trilogy}
+
+This manuscript serves as \textbf{Paper~I} of a three-paper formalised trilogy accompanying \cite{collatz-lean4-draft-manuscripts}: Paper~II develops the exact $p$-adic Kirchhoff operators and truncated subshift obstructions (\texttt{\#389}, \texttt{\#421}, \texttt{\#623}--\texttt{\#628}), and Paper~III establishes the exact 1D/2D $(k_{00}, k_{000})$ strict-ballot phase transitions and zero-axiom alternating-run block-count Wu-floor exclusion (\texttt{\#615}, \texttt{\#616}, \texttt{\#620}--\texttt{\#622}). Table~\ref{tab:roadmap} summarises the four pillars covered in Paper~I.
+
+\begin{table}[htbp]
+\centering
+\caption{Roadmap of the four formalised pillars in Paper~I (\nolinkurl{post-tao-density-bridge/lean4/}).}
+\label{tab:roadmap}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{8.0cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+Pillar & Primary Lean Modules / Declarations & Anchor / Comparator \\
+\midrule
+Remark 1.16 \& Track A1--A6 & \nolinkurl{Tier3BTwistedTaoClosure}, \nolinkurl{SharpCriticalLpTransfer}, \nolinkurl{CriticalL2SubpolyEndpoint} & Theorem~\texttt{\#5} (\nolinkurl{Challenge.lean}) \\
+Finite-$N$ Rates \& Track 84A & \nolinkurl{QuantitativeErgodicNaturalDensityRateCore} (\texttt{\#227}--\texttt{\#228}), Track~84A (\texttt{\#220}--\texttt{\#223}) & $0$-axiom standalone \\
+Wu $\kappa = 9$ Unification & \nolinkurl{TwoLogWuPadeKappa9}, \nolinkurl{KappaOnePlusEpsCycleCompression} (\texttt{\#224}--\texttt{\#226}) & Theorem~\texttt{\#6} (\nolinkurl{Challenge.lean}) \\
+Odd-$c$ Transfer (\texttt{N02-A/B/C}) & \nolinkurl{OddCModularTwistedTransferCore} (\texttt{\#229}--\texttt{\#230}), \texttt{\#231}--\texttt{\#239} & $0$-axiom / cond.\ \texttt{Tao13\_c} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Remark~1.16 Upgrade, Orlicz and Critical-\texorpdfstring{$L^p$}{Lp} Transfers, and Projective Flattening}
+\label{sec:remark116}
+
+Let $T(n) = n / 2$ for even $n$ and $T(n) = (3n + 1)/2$ for odd $n$ be the compressed shortcut Collatz map (\nolinkurl{collatzShortcut}), and let $S(x) = (3x + 1)/2^{v_2(3x + 1)}$ be the accelerated Syracuse map on odd positive integers. For a threshold $f : \mathbb{N} \to \mathbb{R}$, define the exceptional set $E_f = \{n \ge 1 : \forall k \in \mathbb{N},\, T^k(n) \ge f(n)\}$. Writing $\delta_{\log}(A; N) = (\sum_{n \in A \cap [1, N]} 1/n) / (\sum_{n=1}^N 1/n)$, $\delta_{\mathrm{nat}}(A; N) = |A \cap [1, N]| / N$, and $\delta_K(A) = |A \cap [2^K, 2^{K+1})| / 2^K$, the Remark~1.16 bridge eliminates the gap between $\delta_{\log}(E_f; N) \to 0$ and $\delta_{\mathrm{nat}}(E_f; N) \to 0$ via five chained theorems.
+
+\begin{theorembox}[Theorem 2.1 (Twisted-Fourier Remark~1.16 Bridge and Quantitative Hierarchy)]
+In \nolinkurl{post-tao-density-bridge/lean4/}:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Memory erasure and KL regularity:} The period-folded Syracuse renewal operator \nolinkurl{syracuseRenewalOp} on $\mathbb{Z}/3^N\mathbb{Z}$ erases initial memory in exactly $N$ steps onto the stationary measure $\pi_N$ (\nolinkurl{stationarySyracuseMeasure}). Under uniform-in-$\theta$ twisted decay (\nolinkurl{AllLevelTwistedFourierDecay}), complex step differences obey $O((j + 1)^{-2})$ $\ell^1$ decay, yielding the uniform $3$-adic Kullback--Leibler bound $0 \le D_{\mathrm{KL}}(\pi_s \Vert U_s) \le \log 3 + 6 C_2$ for all $s \ge 1$.
+  \item \textbf{Weighted DFT collision and drift-weight ceiling:} Cancelling $\pi_F(w)^{-1}$ pointwise yields Track~3.1 collision decay $O(M_F / \sqrt{s})$ and a uniform $L \log L$ Orlicz bound on the canonical drift slice. Combining this with the uniform joint $(s, a)$ drift-weight ceiling $\Omega_K(y) \le 30{,}000$ establishes Green shell uniform integrability and upgrades \nolinkurl{TaoTheorem13Harmonic} to \nolinkurl{HasNatDensityOne} for every diverging $f : \mathbb{N} \to \mathbb{R}$ (with exact shortcut-to-unshortcut orbit-minimum equality \nolinkurl{syrOrbitMin_eq_collatzOrbitMin}).
+  \item \textbf{Unconditional textbook form:} \nolinkurl{Challenge.lean} Theorem~\texttt{\#5} discharges \nolinkurl{TaoTheorem13Harmonic} and \nolinkurl{AllLevelTwistedFourierDecay} unconditionally (via the full $65$-file cone), proving $\lim_{N \to \infty} |\{1 \le n \le N : \exists k,\, \operatorname{collatz}^k(n) < f(n)\}| / N = 1$ for every $f(n) \to \infty$.
+  \item \textbf{Quantitative transfer ladder (Tracks A1--A5):} Suppose $\delta_{\log}(E_{\tilde{f}}; N) \le \delta \in (0, 1]$ eventually, where $\tilde{f}$ is the monotone lower envelope \nolinkurl{monoNatEnvelope}. Then $\delta_K(E_f)$ satisfies:
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+    \item \emph{Orlicz (A1):} $O(1 / \log(1 + \delta^{-1/2}))$ with explicit Chernoff remainder $\le K^2 / 2^{\lfloor K/2000\rfloor}$ for $K \ge 2000$;
+    \item \emph{Super-Orlicz (A2):} $O_r((\log(1 + \delta^{-1/2}))^{-r})$ for every integer $r \ge 1$;
+    \item \emph{Sharp critical $L^p$ (A4):} $2 C_p \delta^{1 - 1/p} + \varepsilon$ for every $p \in (1, 2)$ and $\varepsilon > 0$, governed by the subcritical IFS phase transition $\Phi(p) = 3^{p-1}/(2^p - 1) < 1$ on $(1, 2)$ (with $\Phi(1) = \Phi(2) = 1$);
+    \item \emph{Critical $p = 2$ endpoint (A5):} Under \nolinkurl{DoubleExpTwistedFourierDecay}, $\delta_K(E_f) \le C_0 \delta^{1/2} \exp(C_1 \log(2 + \delta^{-1}) / \log(2 + \log(2 + \delta^{-1}))) + \varepsilon$ eventually.
+  \end{itemize}
+  \item \textbf{Unconditional projective pair-capacity flattening (Track A6):} Without any external Fourier hypothesis, the top-trit deficit decays as $(s + 1)^{-1/250000}$ and the $\theta = 0$ projective $\ell^1$ step difference decays as $(s + 1)^{-1/500000}$, forcing $D_{\mathrm{KL}}(\pi_s \Vert U_s) \le C_{\mathrm{KL}} s^{249999/250000}$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{barrierbox}[Scope of Obstruction and Pivots (\texttt{DE-0024}--\texttt{DE-0038})]
+Seven plausible Tier~3B hypotheses recorded in \nolinkurl{DEAD_ENDS_TIER3B.md} failed numerical triage in \nolinkurl{simulations/} and \nolinkurl{rust_syr_mi/} ($s = 1 \dots 14$) before the proof above succeeded: unweighted $L^2$ renewal norms reaching $5/3$ (\texttt{DE-0024}), blind-spot masking reaching $2.9989$ (\texttt{DE-0025}), mod-$3$ bias floors requiring the explicit $\log 3$ base guard (\texttt{DE-0026}), post-exhaustion active TV circularity (\texttt{DE-0032}), worst-case $L^\infty$ clumping forcing averaged Green densities (\texttt{DE-0036}, \texttt{DE-0037}), and unweighted fixed-slice $L^2$ linear drift resolved by pointwise $\pi_F(w)^{-1}$ weighting (\texttt{DE-0038}). Note also that the \nolinkurl{post-tao-density-bridge} Track~A1--A5 theorems take \nolinkurl{AllLevelTwistedFourierDecay} (or \nolinkurl{DoubleExpTwistedFourierDecay}) explicitly as a hypothesis parameter; the unconditional discharge of the Remark~1.16 endpoint is proved separately in \nolinkurl{Challenge.lean} Theorem~\texttt{\#5} and \cite{tao2022-remark116-natural-density}.
+\end{barrierbox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Remark~1.16 and Tracks A1--A6]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \ptfile{PostTaoBridge/DyadicShellNaturalDensity.lean}: \ptdeclline{PostTaoBridge/DyadicShellNaturalDensity.lean}{82}{sparseDyadicUnion}, \ptdeclline{PostTaoBridge/DyadicShellNaturalDensity.lean}{365}{dyadic_shell_decay_implies_natural_density_zero}, \ptdeclline{PostTaoBridge/DyadicShellNaturalDensity.lean}{526}{dyadic_shell_weighted_barrier_sharpness}.
+  \item \ptfile{PostTaoBridge/TaoSyracuseMemoryErasure.lean}: \ptdeclline{PostTaoBridge/TaoSyracuseMemoryErasure.lean}{126}{syracuseRenewalOp}, \ptdeclline{PostTaoBridge/TaoSyracuseMemoryErasure.lean}{575}{syracuseRenewalOp_pow_eq_stationary_pi}.
+  \item \ptfile{PostTaoBridge/SyracuseKLRegularity.lean}: \ptdeclline{PostTaoBridge/SyracuseKLRegularity.lean}{399}{syracuse_three_adic_kl_uniform_bound_of_tv_decay}.
+  \item \ptfile{PostTaoBridge/TwistedSection6StepDecay.lean}: \ptdeclline{PostTaoBridge/TwistedSection6StepDecay.lean}{32}{twisted_liftDiffC_l1_inv_sq_decay}, \ptdeclline{PostTaoBridge/TwistedSection6StepDecay.lean}{573}{kl_regularity_of_twisted_fourier_decay}.
+  \item \ptfile{PostTaoBridge/Track31WeightedDFTCore.lean}: \ptdeclline{PostTaoBridge/Track31WeightedDFTCore.lean}{434}{track_3_1_weighted_dft_collision_bound}, \ptdeclline{PostTaoBridge/Track31WeightedDFTCore.lean}{595}{modular_slice_orlicz_uniform_bound}.
+  \item \ptfile{PostTaoBridge/PreExhaustionCosetDriftWeight.lean}: \ptdeclline{PostTaoBridge/PreExhaustionCosetDriftWeight.lean}{105}{drift_weight_sum_uniform_bound}.
+  \item \ptfile{PostTaoBridge/PreExhaustionOrliczShellBridge.lean}: \ptdeclline{PostTaoBridge/PreExhaustionOrliczShellBridge.lean}{492}{uniform_slice_orlicz_implies_green_orlicz_bounded}.
+  \item \ptfile{PostTaoBridge/Tier3BTwistedTaoClosure.lean}: \ptdeclline{PostTaoBridge/Tier3BTwistedTaoClosure.lean}{47}{TaoTheorem13Harmonic}, \ptdeclline{PostTaoBridge/Tier3BTwistedTaoClosure.lean}{80}{tier3b_twisted_tao_arbitrary_threshold_closure}, \ptdeclline{PostTaoBridge/Tier3BTwistedTaoClosure.lean}{214}{syrOrbitMin_eq_collatzOrbitMin}, \ptdeclline{PostTaoBridge/Tier3BTwistedTaoClosure.lean}{246}{tao_remark_1_16_natural_density_upgrade}.
+  \item \ptfile{PostTaoBridge/QuantitativeOrliczNaturalDensity.lean}: \ptdeclline{PostTaoBridge/QuantitativeOrliczNaturalDensity.lean}{62}{preExhaustion_shell_remainder_exp_bound}, \ptdeclline{PostTaoBridge/QuantitativeOrliczNaturalDensity.lean}{124}{quantitative_orlicz_odd_shell_transfer_bound}, \ptdeclline{PostTaoBridge/QuantitativeOrliczNaturalDensity.lean}{187}{quantitative_orlicz_full_dyadic_shell_transfer_bound}.
+  \item \ptfile{PostTaoBridge/SuperOrliczNaturalDensity.lean}: \ptdeclline{PostTaoBridge/SuperOrliczNaturalDensity.lean}{96}{modular_slice_super_orlicz_uniform_bound}, \ptdeclline{PostTaoBridge/SuperOrliczNaturalDensity.lean}{637}{quantitative_super_orlicz_full_dyadic_shell_transfer_bound}.
+  \item \ptfile{PostTaoBridge/SubcriticalLpGreenTauberianBridge.lean}: \ptdeclline{PostTaoBridge/SubcriticalLpGreenTauberianBridge.lean}{100}{syracuse_ifs_lp_subcritical_phase_transition}, \ptdeclline{PostTaoBridge/SubcriticalLpGreenTauberianBridge.lean}{521}{green_uniform_integrability_upgrades_log_density_to_nat_density_one}.
+  \item \ptfile{PostTaoBridge/SharpCriticalLpTransfer.lean}: \ptdeclline{PostTaoBridge/SharpCriticalLpTransfer.lean}{643}{unconditional_critical_lp_full_dyadic_shell_transfer_bound}, \ptdeclline{PostTaoBridge/SharpCriticalLpTransfer.lean}{780}{unconditional_critical_lp_asymptotic_shell_density_bound}.
+  \item \ptfile{PostTaoBridge/CriticalL2SubpolyEndpoint.lean}: \ptdeclline{PostTaoBridge/CriticalL2SubpolyEndpoint.lean}{149}{twisted_slice_diff_lp_envelope_double_exp}, \ptdeclline{PostTaoBridge/CriticalL2SubpolyEndpoint.lean}{399}{critical_l2_subpoly_asymptotic_shell_density_bound}.
+  \item \ptfile{PostTaoBridge/ProjectiveLiftMultiScaleDecayBridge.lean}: \ptdeclline{PostTaoBridge/ProjectiveLiftMultiScaleDecayBridge.lean}{283}{projective_liftDiff_multiscale_pair_gain}, \ptdeclline{PostTaoBridge/ProjectiveLiftMultiScaleDecayBridge.lean}{352}{track_a6_twisted_projective_decay_upgrade}.
+  \item \leanfile{Challenge.lean}: \leandeclline{Challenge.lean}{89}{tao_remark_1_16_unconditional_natural_density_one} (Theorem~\texttt{\#5}).
+\end{itemize}
+\end{leanbox}
+
+\section{Explicit Finite-\texorpdfstring{$N$}{N} Ergodic Rates (\texttt{\#227}--\texttt{\#228}) and Harmonic Convergence (\texttt{\#220}--\texttt{\#223})}
+\label{sec:finiteN}
+
+Independent of \nolinkurl{TaoTheorem13Harmonic} and of any twisted Fourier hypothesis, \nolinkurl{post-tao-density-bridge} formalises a completely elementary multi-leg pre-exhaustion relay ladder progressing strictly past Korec's $n^{0.7925}$ barrier (cf.\ \cite{terras1976,lagarias-weiss1992}): from $n^\varepsilon$ ($\forall \varepsilon > 0$) and $n^{(\log\log n)^{-1/32}}$, to stretched exponential $\exp((\log n)^{63/64})$, to quasi-polylogarithmic $\exp(2^{30}(\log\log n)^2)$, and finally to the linear horizon $t \le 10 \lfloor \log_2 n \rfloor + 10$ and the exact ergodic stopping time $\tau_\varepsilon(n) = \lfloor (2 / (2 - \log_2 3) + \varepsilon) \lfloor \log_2 n \rfloor \rfloor$ (where $2/(2 - \log_2 3) \approx 4.818842$), matched by pre-exhaustion lower-drift concentration.
+
+Milestones \texttt{\#227} and \texttt{\#228} convert these asymptotic dyadic-shell decay estimates into completely explicit finite-$N$ natural-density upper bounds valid for every $N \ge 2^8$ and $N \ge 2^{128}$.
+
+\begin{theorembox}[Theorem 3.1 (Explicit Finite-$N$ Ergodic Stopping-Time Rates, \texttt{\#227}--\texttt{\#228})]
+Let $L = \lfloor \log_2 N \rfloor$. Define:
+\begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+  \item $E_{\mathrm{stop}} = \{n \ge 1 : \forall t \le 10 \lfloor \log_2 n \rfloor + 10,\, \exp(2^{30}(\log\log n)^2) < T^t(n)\}$, and
+  \item for each $\varepsilon > 0$ (with its associated constant $C_\varepsilon > 0$), $E_\varepsilon = \{n \ge 1 : \forall t \le \tau_\varepsilon(n),\, \exp(C_\varepsilon (\log\log n)^2) < T^t(n)\}$.
+\end{itemize}
+Then both sets $E \in \{E_{\mathrm{stop}}, E_\varepsilon\}$ satisfy the unconditional finite-$N$ natural-density bounds
+\[
+  \delta_{\mathrm{nat}}(E; N) \le 2 \cdot 2^{-(\lfloor \log_2 L \rfloor)^2} + 2^{-(L - \lfloor L / 2 \rfloor)} \qquad (\forall N \ge 2^8)
+\]
+and the single-term quasi-polylogarithmic upper bound
+\[
+  \delta_{\mathrm{nat}}(E; N) \le 3 \cdot 2^{-(\lfloor \log_2 \lfloor \log_2 N \rfloor \rfloor)^2} \qquad (\forall N \ge 2^{128}).
+\]
+\end{theorembox}
+
+Chaining the sharp ergodic stopping-time law with forward orbit injectivity yields an unconditional closure of Tier~3C Stage~1 (Track~84A, \texttt{\#220}--\texttt{\#223}): every non-periodic shortcut or odd Syracuse orbit has convergent reciprocal moments of every logarithmic order.
+
+\begin{theorembox}[Theorem 3.2 (Unconditional Harmonic Convergence for Non-Periodic Orbits, \texttt{\#220}--\texttt{\#223})]
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Shortcut orbits:} For every $x_0 \ge 1$ whose forward orbit $n \mapsto T^n(x_0)$ is injective, $\sum_{n=0}^\infty 1 / T^n(x_0) < \infty$ unconditionally (with explicit uniform partial-sum cap $C > 0$).
+  \item \textbf{Syracuse orbits and log-power moments:} For every injective odd Syracuse orbit $u : \mathbb{N} \to \mathbb{N}$ ($1 \le u(t)$, $u(t)$ odd, $2^{a_t} u(t + 1) = 3 u(t) + 1$ with $a_t \ge 1$) and every $p \in \mathbb{N}$,
+  \[
+    \sum_{t=0}^\infty \frac{(\log u(t))^p}{u(t)} < \infty.
+  \]
+  \item \textbf{Super-polynomial cycle shell confinement:} For any periodic shortcut orbit with minimum $x_{\min} \ge 3$, every orbit element in a dyadic shell $[2^K, 2^{K+1})$ ($K \ge 4$) whose quasi-polylogarithmic target lies below $x_{\min}$ is forced into the ergodic exceptional set $E_\varepsilon$ (at $\varepsilon = 1/10$).
+\end{enumerate}
+\end{theorembox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Stopping-Time Ladder, \texttt{\#227}--\texttt{\#228}, and Track 84A]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \ptfile{PostTaoBridge/SubpolynomialNaturalDensityRelay.lean}: \ptdeclline{PostTaoBridge/SubpolynomialNaturalDensityRelay.lean}{32}{unconditional_collatz_power_eps_nat_density_one}, \ptdeclline{PostTaoBridge/SubpolynomialNaturalDensityRelay.lean}{157}{unconditional_collatz_subpolynomial_loglog_nat_density_one}.
+  \item \ptfile{PostTaoBridge/LogPowerSubexpNaturalDensityRelay.lean}: \ptdeclline{PostTaoBridge/LogPowerSubexpNaturalDensityRelay.lean}{149}{unconditional_collatz_log_power_subexp_nat_density_one}.
+  \item \ptfile{PostTaoBridge/QuasiPolylogCheckpointRelay.lean}: \ptdeclline{PostTaoBridge/QuasiPolylogCheckpointRelay.lean}{273}{unconditional_collatz_quasi_polylog_nat_density_one}.
+  \item \ptfile{PostTaoBridge/LinearStoppingTimeQuasiPolylog.lean}: \ptdeclline{PostTaoBridge/LinearStoppingTimeQuasiPolylog.lean}{554}{unconditional_collatz_linear_stopping_time_quasi_polylog_density_one}.
+  \item \ptfile{PostTaoBridge/ExactErgodicStoppingTimeLaw.lean}: \ptdeclline{PostTaoBridge/ExactErgodicStoppingTimeLaw.lean}{170}{unconditional_collatz_exact_ergodic_stopping_upper_bound}, \ptdeclline{PostTaoBridge/ExactErgodicStoppingTimeLaw.lean}{646}{pre_exhaustion_ergodic_drift_lower_concentration}.
+  \item \ptfile{PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean}: \ptdeclline{PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean}{67}{quantitative_dyadic_shell_to_finite_natDensity_bound}, \ptdeclline{PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean}{243}{unconditional_linear_stopping_time_explicit_finite_N_rate}, \ptdeclline{PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean}{259}{unconditional_exact_ergodic_stopping_explicit_finite_N_rate}, \ptdeclline{PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean}{278}{unconditional_ergodic_stopping_explicit_finite_N_natural_density_rates_core}.
+  \item \ptfile{PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean}: \ptdeclline{PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean}{796}{unconditional_nonperiodic_shortcut_orbit_harmonic_convergence}, \ptdeclline{PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean}{807}{unconditional_nonperiodic_syracuse_orbit_harmonic_convergence}, \ptdeclline{PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean}{840}{unconditional_nonperiodic_syracuse_orbit_log_power_harmonic_convergence}, \ptdeclline{PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean}{856}{periodic_cycle_superpoly_shell_forced_into_ergodic_exceptional_set}.
+\end{itemize}
+\end{leanbox}
+
+\section{Simultaneous Pad\'e \texorpdfstring{$\kappa = 9$}{kappa = 9} Unification and Cycle Compression (\texorpdfstring{\texttt{\#224}--\texttt{\#226}}{\#224--\#226})}
+\label{sec:kappa9}
+
+While classical Beukers--Rhin 2D rational integrals \cite{beukers1981,rhin1987} give unconditional irrationality exponent $\kappa = 13$ for $\log 3 / \log 2$ (yielding $x_{\min} \le C_{13} S^{14}$ for periodic Collatz cycles of length $S$, cf.\ \cite{bohm-sontacchi1978,brox2000,simons-deweger2005,hercher2023}), milestones \texttt{\#224}--\texttt{\#226} unify the sharper simultaneous Pad\'e $\kappa = 9$ stack from \nolinkurl{stern-brocot-delta2-cycles} directly into \nolinkurl{post-tao-density-bridge/lean4/}. The kernel uses exact rational arithmetic over $[-12, -8]$ with uniform decay bound $|K_{\mathrm{Wu}}(t)| \le 1 / (25 \cdot 10^{20})$, $\operatorname{lcm}(1, \dots, 62\nu + 1)$ integrality, and step-$1$ sign separation $J_1(\nu) < 0 < J_2(\nu)$.
+
+\begin{theorembox}[Theorem 4.1 (Unconditional $\kappa = 9$ Two-Logarithm Measure and Cycle Compression)]
+There exists an explicit constant $C_9 > 0$ such that:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Unconditional $\kappa = 9$ measure:} \nolinkurl{HasTwoLogMeasure 9 C_9} holds unconditionally.
+  \item \textbf{Cycle and valley-harmonic compression:} Every periodic shortcut Collatz cycle of period $S \ge 1$ and minimum $x_{\min} \ge 1$ satisfies
+  \[
+    x_{\min} \le \frac{C_9}{3} S^{10},
+  \]
+  and every valley-harmonic configuration with $V$ valleys and $P$ steps satisfies $x_{\min} \le 2 C_9 V P^9$.
+  \item \textbf{Conditional horizon comparison (\cite{barina2025}):} Under a hypothetical $\kappa = 1.05$ measure, Barina's verified bound $x_{\min} > 2^{71}$ forces $P > 433 \times 10^8$. Conversely, the $(485, 306)$ convergent witness establishes a sharp $[9/8, 3/4]$ $O(P^2)$ zig-zag barrier showing why $\kappa = 1 + \varepsilon$ valley compression alone cannot eliminate all large periods.
+\end{enumerate}
+\end{theorembox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Wu $\kappa = 9$ Unification (\texttt{\#224}--\texttt{\#226})]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \ptfile{CollatzAnalytic/TwoLogWuPadeKappa9.lean}: \ptdeclline{CollatzAnalytic/TwoLogWuPadeKappa9.lean}{496}{wu_transfinite_kernel_bound_and_arithmetic}, \ptdeclline{CollatzAnalytic/TwoLogWuPadeKappa9.lean}{507}{linear_form_two_log_kappa9_unconditional}.
+  \item \ptfile{PostTaoBridge/KappaOnePlusEpsCycleCompression.lean}: \ptdeclline{PostTaoBridge/KappaOnePlusEpsCycleCompression.lean}{171}{barina_two_pow_71_kappa_105_vs_wu_k9_horizon}, \ptdeclline{PostTaoBridge/KappaOnePlusEpsCycleCompression.lean}{306}{unconditional_kappa9_valley_harmonic_xmin_cap}, \ptdeclline{PostTaoBridge/KappaOnePlusEpsCycleCompression.lean}{319}{unconditional_kappa9_cycle_min_cap}, \ptdeclline{PostTaoBridge/KappaOnePlusEpsCycleCompression.lean}{333}{kappa9_unification_and_cycle_compression_core}.
+  \item \leanfile{Challenge.lean}: \leandeclline{Challenge.lean}{101}{shortcut_cycle_kappa9_polynomial_min_bound} (Theorem~\texttt{\#6}), \leandeclline{Challenge.lean}{113}{shortcut_no_cycles_implies_textbook_collatz_no_nontrivial_cycles} (Theorem~\texttt{\#7}).
+\end{itemize}
+\end{leanbox}
+
+\section{Odd-\texorpdfstring{$c$}{c} Modular, Residue, and Archimedean Transfers (\texttt{\#229}--\texttt{\#239})}
+\label{sec:oddc}
+
+For any odd integer $c$ (and in particular every $c$ with $3 \nmid c$), consider the generalised shortcut map $T_c(x) = (3x + c)/2$ on odd $x$ (and $x/2$ on even $x$) and accelerated Syracuse map $S_c(x) = (3x + c) / 2^{v_2(3x + c)}$ (cf.\ \cite{belaga-mignotte1998,lagarias1985}). A central structural question is how much of the \nolinkurl{post-tao-density-bridge} machinery transfers verbatim from $c = 1$ to general odd $c$ without reproving Section~7 from scratch. Milestones \texttt{\#229}--\texttt{\#239} settle the \emph{modular} ($\mathbb{Z}/3^s\mathbb{Z}$) layer, all five \emph{residue-level} (\texttt{N02-A} and \texttt{N02-B}) modules, and the full \emph{Archimedean stopping-time and harmonic-convergence closure} (\texttt{N02-C}) cleanly.
+
+\begin{theorembox}[Theorem 5.1 (Odd-$c$ Modular Twisted-Fourier and Conditional Transfer, \texttt{\#229}--\texttt{\#230})]
+For every integer $c$ with $3 \nmid c$ and every precision $s \ge 1$, multiplication by $c$ defines a unit bijection \nolinkurl{mulOddCEquiv} on $\mathbb{Z}/3^s\mathbb{Z}$ intertwining the reversed Syracuse offset identically:
+\[
+  \mathrm{syracIterOffsetC}(c, h, \ell) = c \cdot \mathrm{syracIterOffsetC}(1, h, \ell).
+\]
+Consequently, \nolinkurl{AllLevelTwistedFourierDecay}, \nolinkurl{DoubleExpTwistedFourierDecay}, uniform $3$-adic KL regularity, Track~3.1 weighted DFT collision decay, uniform modular slice $L \log L$ Orlicz bounds, stationary $L^2$ polynomial growth, double-exp $L^p$ bounds, and Stage~V critical-$L^p$ / double-exp $L^2$ slice-difference envelopes all transfer verbatim to every $c$ with $3 \nmid c$. Moreover, on signed integers $\mathbb{Z}$, \nolinkurl{TaoTheorem13HarmonicC c} implies $\operatorname{HasNatDensityOne}(\{n : \operatorname{collatzOrbitAbsMinC}(c, n) < f(n)\})$ for every diverging $f$.
+\end{theorembox}
+
+At the integer residue level (\texttt{N02-A} and \texttt{N02-B}), multiplying directly by $c$ overflows the dyadic shell $[2^m, 2^{m+1})$. The corrected bijection
+\[
+  \phi_{c,m}(x) = 2^m + ((c x) \bmod 2^m) \qquad (x \in \mathrm{oddDyadicShell}(m + 1))
+\]
+maps $\mathrm{oddDyadicShell}(m + 1)$ bijectively onto itself for every odd $c \ge 1$ while preserving $v_2$-tuples modulo $2^m$, enabling exact transfer of all five residue-level modules with sharp hypotheses.
+
+\begin{theorembox}[Theorem 5.2 (Odd-$c$ Residue-Level Transfers \texttt{N02-A} and \texttt{N02-B}, \texttt{\#231}--\texttt{\#235})]
+Let $c \ge 1$ be odd. The following theorems hold unconditionally with zero external axioms:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Halving-tuple Chernoff and $L^\infty$ fibre transfer (\texttt{\#231}):} For all $m \ge 1$ and $M \le m - 1$, exact \nolinkurl{posTuplesLe} counts and both upper ($1 \le z < 2$) and lower ($0 < z \le 1$) rational Chernoff tails transfer identically on \nolinkurl{oddDyadicShell (m + 1)}, paired with exact scaling \nolinkurl{syrHalvingTupleC c t (c * x) = syrHalvingTuple t x} and pointwise $L^\infty$ fibre cap $|F_y| \le M$.
+  \item \textbf{Renewal $\ell^1$ convergence and climbing Cantor sparsity (\texttt{\#232}):} When $3 \nmid c$, pre-exhaustion $\ell^1$ renewal obeys $\sum_y |\mathrm{shellSyrDistC}_{c,N,k}(y) - \pi_{c,N}(y)| \le 4 k^N 2^{-k/2}$ ($N \ge 1$, $k \ge 2$), and \nolinkurl{strictClimbingCantorSetC c N} lies strictly in $(\mathbb{Z}/3^N\mathbb{Z})^\times$ with relative density $\le (3/2) \cdot 3^{-0.05 N}$. Both hypotheses are sharp: \nolinkurl{strict_climb_gap_sharpness_c17} exhibits $S_{17}(1) = 5 > 1$ with $2^2 = 4 \not< 3^1$, and \nolinkurl{cantor_units_sharpness_c3} exhibits $0 \in \mathbb{Z}/3\mathbb{Z}$ as a non-unit at $c = 3$.
+  \item \textbf{Sharp $c$-free multi-leg coalescence (\texttt{\#233}):} Cylinder-event cardinality invariance holds for all odd $c \ge 1$; for $3 \nmid c$, cancellation removes $c$-inflation from the pointwise $L^\infty$ fibre bound ($|F_y| \le M$) and multi-leg Cauchy--Schwarz coalescence cap $W \cdot |G| \cdot (2M - 1)$.
+  \item \textbf{Suffix $\sqrt{\cdot}$-moment and $3$-shell drop window (\texttt{\#234}):} For all odd $c \ge 1$, the suffix height tail is $\le 14 / 2^H$ and the two-sided sum-window tail is $\le 2 / 2^{\lfloor B_0 / 128 \rfloor}$. Under $m_{\mathrm{odd}} \ge 220$, $2H \le m_{\mathrm{odd}}/22$, and $c \le 2^{\lfloor m_{\mathrm{odd}}/2 \rfloor}$, every good-slice image is odd, drops below $2^{0.9 m_{\mathrm{odd}}}$, and lands in $\bigcup_{j=1}^3 \mathrm{oddDyadicShell}(k_{\mathrm{tgt}} + j)$.
+  \item \textbf{Windowed checkpoint and joint $3$-value lock (\texttt{\#235}):} For all odd $c \ge 1$ and $m \ge 4096$, the suffix drop tail is $\le 2^{-\lfloor w/64 \rfloor}$ and the combined checkpoint-window failure tail is $\le (2m + 40) 2^m 2^{-m / 2^{15}}$. Under $3 \nmid c$ and $16 c \le 2^{k - 1}$ (i.e.\ $\lfloor \log_2 c \rfloor + 6 \le k$), every hitting tuple sum lies in $\{S_0 + 1, S_0 + 2, S_0 + 3\}$ with exact $c$-free pointwise fibre cap $\le 115 \cdot 2^{m - k}$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{theorembox}[Theorem 5.3 (Odd-$c$ Archimedean Closure, Exact Ergodic Law, and Track~84A, \texttt{\#236}--\texttt{\#239})]
+Let $c \ge 1$ be odd with $3 \nmid c$, let $T_c$ denote \nolinkurl{collatzShortcutC c}, and let $K_0(c) = \mathrm{oddCMinShell}(c) \ge 4$ (with $K_0(5) = K_0(17) = 4$). The following hold unconditionally with zero external axioms:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Fixed-floor checkpoint hierarchy and dyadic lift (\texttt{\#236}):} Whenever $m \ge 4096$ and $16 c \le 2^{\lfloor m/32 \rfloor}$, the checkpoint drop window holds with zero $c$-inflation in the prefactor, yielding the $r$-level odd-shell bound $((2^{15}(K+1)^2)^{r+1} 2^m 2^{-m_0/2^{16}})$ for $9^{r+1} m \le 10^{r+1} m_0$ and the $v_2$-coset even-to-odd dyadic lift $\delta_K(E_{c,2^{m_0}}) \le 4 C \rho$.
+  \item \textbf{Quasi-polylogarithmic and linear stopping-time density~$1$ (\texttt{\#237}):} At threshold $f(n) = \exp(2^{30}(\log\log n)^2)$, both the full orbit-minimum exceptional set and the linear stopping-time set ($t \le 10 \lfloor \log_2 n \rfloor + 10$) obey $\delta_K(E) \le 2^{-(\lfloor \log_2 K \rfloor + 1)^2}$ for all $K \ge K_0(c)$, hence \nolinkurl{HasNatDensityOne} and the explicit finite-$N$ bound $\delta_{\mathrm{nat}}(E; N) \le 3 \cdot 2^{-(\lfloor \log_2 \lfloor \log_2 N \rfloor \rfloor)^2}$ for all $N \ge \max(2^{128}, 2^{2 K_0(c)})$.
+  \item \textbf{Sharp $c$-independent ergodic stopping-time law (\texttt{\#238}):} Exact cardinality invariance $|\mathrm{ergodicWinBadC}(c, M, m)| = |\mathrm{ergodicWinBad}(M, m)|$ holds for all odd $c \ge 1$ ($M \ge 16$, $m \ge 4096 M^2$). Consequently, for every $\varepsilon > 0$ there exists $C_\varepsilon > 0$ (independent of $c$) such that every odd $c \ge 1$ with $3 \nmid c$ obeys $\delta_K(E_\varepsilon) \le 2^{-(\lfloor \log_2 K \rfloor + 1)^2}$ for all $K \ge K_0(c)$, \nolinkurl{HasNatDensityOne}, and $\delta_{\mathrm{nat}}(E_\varepsilon; N) \le 3 \cdot 2^{-(\lfloor \log_2 \lfloor \log_2 N \rfloor \rfloor)^2}$ for all $N \ge \max(2^{128}, 2^{2 K_0(c)})$ at the exact ergodic horizon $\tau_\varepsilon(n) = \lfloor (2/(2 - \log_2 3) + \varepsilon) \lfloor \log_2 n \rfloor \rfloor$.
+  \item \textbf{Non-periodic harmonic convergence and cycle confinement (\texttt{\#239}):} Every injective shortcut orbit $n \mapsto T_c^n(x_0)$ ($x_0 \ge 1$) satisfies $\sum_{n=0}^\infty 1/T_c^n(x_0) < \infty$, and every injective odd Syracuse orbit $u : \mathbb{N} \to \mathbb{N}$ ($2^{a_t} u(t + 1) = 3 u(t) + c$) satisfies $\sum_{t=0}^\infty (\log u(t))^p / u(t) < \infty$ for all $p \in \mathbb{N}$. Moreover, any periodic $T_c$-cycle with minimum $x_{\min} \ge 3$ has every shell-$K$ element ($K \ge K_0(c)$) above its quasi-polylog target forced into $E_\varepsilon$ ($\varepsilon = 1/10$). Non-vacuity is verified explicitly by the $3x + 5$ periodic witnesses $T_5^3(1) = 1$ and $T_5^5(19) = 19$.
+\end{enumerate}
+\end{theorembox}
+
+\begin{barrierbox}[Scope Separation: Completed \texttt{N02-A/B/C} vs.\ Pending \texttt{1A-ii}]
+Milestones \texttt{\#231}--\texttt{\#239} complete all \texttt{N02-A}, \texttt{N02-B}, and \texttt{N02-C} odd-$c$ modules (including explicit finite-$N$ stopping-time rates and Track~84A log-power harmonic convergence). Completing an \emph{unconditional} arbitrary-diverging-$f$ odd-$c$ Remark~1.16 theorem (discharging \nolinkurl{TaoTheorem13HarmonicC c} without assumption) still requires only the $15$-file ($8{,}639$-line) \nolinkurl{CollatzSynthesis/} port (\texttt{1A-ii}). Moreover, any odd-$c$ stopping-time bound preserves the known finite traps of $3x + c$ at height $\asymp |c|$ (for example, the $3x + 5$ periodic witnesses $T_5^3(1) = 1$ and $T_5^5(19) = 19$ verified explicitly across \texttt{\#231}--\texttt{\#239}).
+\end{barrierbox}
+
+\begin{leanbox}[Lean 4 Formal Anchors: Odd-$c$ Transfers (\texttt{\#229}--\texttt{\#239})]
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item \ptfile{PostTaoBridge/OddCModularTwistedTransferCore.lean}: \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{58}{syracIterOffsetC_eq_mul}, \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{118}{mulOddCEquiv}, \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{182}{allLevelTwistedFourierDecay_transfer}, \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{191}{doubleExpTwistedFourierDecay_transfer}, \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{283}{odd_c_modular_slice_orlicz_uniform_bound}, \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{494}{odd_c_twisted_fourier_and_modular_slice_transfer_core}, \ptdeclline{PostTaoBridge/OddCModularTwistedTransferCore.lean}{591}{odd_c_conditional_nat_density_one_closure_core}.
+  \item \ptfile{PostTaoBridge/OddCHalvingTupleTransferBase.lean}: \ptdeclline{PostTaoBridge/OddCHalvingTupleTransferBase.lean}{145}{syrHalvingTupleC_mul_scaling}, \ptdeclline{PostTaoBridge/OddCHalvingTupleTransferBase.lean}{244}{oddShellMulBij}, \ptdeclline{PostTaoBridge/OddCHalvingTupleTransferBase.lean}{299}{oddDyadicShell_syrHalvingTupleC_card_eq}, \ptdeclline{PostTaoBridge/OddCHalvingTupleTransferBase.lean}{528}{odd_c_halving_tuple_chernoff_and_pointwise_fiber_transfer_core}.
+  \item \ptfile{PostTaoBridge/OddCRenewalAndClimbingCore.lean}: \ptdeclline{PostTaoBridge/OddCRenewalAndClimbingCore.lean}{251}{pre_exhaustion_dyadic_shell_exponential_renewal_convergence_odd_c}, \ptdeclline{PostTaoBridge/OddCRenewalAndClimbingCore.lean}{397}{strict_climbing_cantor_c_binomial_exponential_sparsity}, \ptdeclline{PostTaoBridge/OddCRenewalAndClimbingCore.lean}{532}{strict_climb_gap_sharpness_c17}, \ptdeclline{PostTaoBridge/OddCRenewalAndClimbingCore.lean}{543}{cantor_units_sharpness_c3}, \ptdeclline{PostTaoBridge/OddCRenewalAndClimbingCore.lean}{557}{odd_c_renewal_l1_and_three_adic_climbing_cantor_core}.
+  \item \ptfile{PostTaoBridge/OddCMultiLegCoalescenceCore.lean}: \ptdeclline{PostTaoBridge/OddCMultiLegCoalescenceCore.lean}{151}{syracuse_pointwise_fiber_bound_odd_c_sharp}, \ptdeclline{PostTaoBridge/OddCMultiLegCoalescenceCore.lean}{302}{pre_exhaustion_slice_coalescence_contraction_bridge_odd_c}, \ptdeclline{PostTaoBridge/OddCMultiLegCoalescenceCore.lean}{378}{odd_c_multileg_coalescence_and_sharp_fiber_core}.
+  \item \ptfile{PostTaoBridge/OddCSuffixMomentAndWindowCore.lean}: \ptdeclline{PostTaoBridge/OddCSuffixMomentAndWindowCore.lean}{35}{oddDyadicShell_suffix_height_sqrt_moment_tail_odd_c}, \ptdeclline{PostTaoBridge/OddCSuffixMomentAndWindowCore.lean}{77}{goodSuffixSlice_drop_and_odd_window_odd_c}, \ptdeclline{PostTaoBridge/OddCSuffixMomentAndWindowCore.lean}{216}{odd_c_suffix_moment_and_good_slice_drop_window_core}.
+  \item \ptfile{PostTaoBridge/OddCWindowedSuffixCheckpointCore.lean}: \ptdeclline{PostTaoBridge/OddCWindowedSuffixCheckpointCore.lean}{61}{checkpoint_window_telescoping_and_tail_bound_odd_c}, \ptdeclline{PostTaoBridge/OddCWindowedSuffixCheckpointCore.lean}{136}{syracuse_joint_across_sum_pointwise_fiber_bound_odd_c}, \ptdeclline{PostTaoBridge/OddCWindowedSuffixCheckpointCore.lean}{292}{odd_c_windowed_suffix_checkpoint_and_joint_fiber_core}.
+  \item \ptfile{PostTaoBridge/OddCFixedFloorCheckpointCore.lean}: \ptdeclline{PostTaoBridge/OddCFixedFloorCheckpointCore.lean}{54}{oddCMinShell}, \ptdeclline{PostTaoBridge/OddCFixedFloorCheckpointCore.lean}{177}{checkpoint_drop_and_window_odd_c}, \ptdeclline{PostTaoBridge/OddCFixedFloorCheckpointCore.lean}{370}{odd_fixed_floor_checkpoint_hierarchy_odd_c}, \ptdeclline{PostTaoBridge/OddCFixedFloorCheckpointCore.lean}{586}{even_to_odd_fixed_floor_dyadic_lift_odd_c}, \ptdeclline{PostTaoBridge/OddCFixedFloorCheckpointCore.lean}{669}{odd_c_fixed_floor_checkpoint_hierarchy_and_dyadic_lift_core}.
+  \item \ptfile{PostTaoBridge/OddCQuasiPolylogAndLinearStoppingCore.lean}: \ptdeclline{PostTaoBridge/OddCQuasiPolylogAndLinearStoppingCore.lean}{92}{odd_c_quasi_polylog_shell_decay_and_nat_density_one}, \ptdeclline{PostTaoBridge/OddCQuasiPolylogAndLinearStoppingCore.lean}{249}{unconditional_odd_c_quasi_polylog_nat_density_one}, \ptdeclline{PostTaoBridge/OddCQuasiPolylogAndLinearStoppingCore.lean}{402}{odd_fixed_floor_linear_stopping_time_hierarchy_odd_c}, \ptdeclline{PostTaoBridge/OddCQuasiPolylogAndLinearStoppingCore.lean}{608}{unconditional_odd_c_linear_stopping_time_quasi_polylog_density_one}, \ptdeclline{PostTaoBridge/OddCQuasiPolylogAndLinearStoppingCore.lean}{657}{odd_c_quasi_polylog_linear_stopping_and_finite_N_rate_core}.
+  \item \ptfile{PostTaoBridge/OddCErgodicStoppingLawCore.lean}: \ptdeclline{PostTaoBridge/OddCErgodicStoppingLawCore.lean}{68}{ergodicWinBadC_card_eq}, \ptdeclline{PostTaoBridge/OddCErgodicStoppingLawCore.lean}{105}{ergodicWinBadC_card_bound}, \ptdeclline{PostTaoBridge/OddCErgodicStoppingLawCore.lean}{223}{odd_ergodic_stopping_hierarchy_odd_c}, \ptdeclline{PostTaoBridge/OddCErgodicStoppingLawCore.lean}{439}{unconditional_odd_c_exact_ergodic_stopping_upper_bound}, \ptdeclline{PostTaoBridge/OddCErgodicStoppingLawCore.lean}{552}{odd_c_exact_ergodic_stopping_law_and_finite_N_rate_core}.
+  \item \ptfile{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}: \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{275}{syracuse_orbit_embeds_strictMono_into_shortcut_odd_c}, \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{308}{nonperiodic_orbit_dyadic_shell_card_bound_odd_c}, \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{549}{unconditional_nonperiodic_shortcut_orbit_harmonic_convergence_odd_c}, \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{557}{unconditional_nonperiodic_syracuse_orbit_harmonic_convergence_odd_c}, \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{581}{unconditional_nonperiodic_syracuse_orbit_log_power_harmonic_convergence_odd_c}, \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{590}{periodic_cycle_superpoly_shell_forced_into_ergodic_exceptional_set_odd_c}, \ptdeclline{PostTaoBridge/OddCNonperiodicHarmonicConvergenceCore.lean}{637}{odd_c_unconditional_nonperiodic_harmonic_convergence_core}.
+\end{itemize}
+\end{leanbox}
+
+\section{Summary Tables and Multi-Kernel Verification}
+\label{sec:tables}
+
+Tables~\ref{tab:ladder}, \ref{tab:oddc}, and \ref{tab:comparators} consolidate the quantitative thresholds, odd-$c$ transfer conditions, and independent comparator anchors across Paper~I.
+
+\begin{table}[htbp]
+\centering
+\caption{Natural-density-one threshold ladder and quantitative logarithmic-to-natural transfer rates in \nolinkurl{post-tao-density-bridge/lean4/}.}
+\label{tab:ladder}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Stage / Track & Threshold or Transfer Rate & Horizon / Domain & Status \\
+\midrule
+Power $\varepsilon$ (C9) & $n^\varepsilon$ ($\forall \varepsilon > 0$) & Unbounded & Uncond.\ \texttt{HasNatDensityOne} \\
+Log-log (C9) & $n^{(\log\log n)^{-1/32}}$ & Unbounded & Uncond.\ \texttt{HasNatDensityOne} \\
+Stretched exp (C10) & $\exp((\log n)^{63/64})$ & Unbounded & Uncond.\ \texttt{HasNatDensityOne} \\
+Quasi-polylog (C11) & $\exp(2^{30}(\log\log n)^2)$ & Unbounded & Uncond.\ \texttt{HasNatDensityOne} \\
+Linear (C12, \texttt{\#227}) & $\le 3 \cdot 2^{-(\lfloor \log_2 \lfloor \log_2 N \rfloor \rfloor)^2}$ & $t \le 10 \log_2 n + 10$, $N \ge 2^{128}$ & Uncond.\ finite-$N$ \\
+Ergodic (C13, \texttt{\#228}) & $\le 3 \cdot 2^{-(\lfloor \log_2 \lfloor \log_2 N \rfloor \rfloor)^2}$ & $\tau_\varepsilon(n) \approx 4.819 \log_2 n$, $N \ge 2^{128}$ & Uncond.\ finite-$N$ \\
+Orlicz (A1) & $O(1 / \log(1 + \delta^{-1/2}))$ & Arbitrary $f(n) \to \infty$ & Under \nolinkurl{AllLevelTwisted} \\
+Super-Orlicz (A2) & $O_r((\log(1 + \delta^{-1/2}))^{-r})$ & Arbitrary $f(n) \to \infty$, $r \ge 1$ & Under \nolinkurl{AllLevelTwisted} \\
+Critical $L^p$ (A4) & $2 C_p \delta^{1 - 1/p} + \varepsilon$ & $p \in (1, 2)$, $f(n) \to \infty$ & Under \nolinkurl{AllLevelTwisted} \\
+Critical $L^2$ (A5) & $C_0 \delta^{1/2} e^{C_1 L_\delta / \log L_\delta} + \varepsilon$ & $p = 2$ endpoint, $f(n) \to \infty$ & Under \nolinkurl{DoubleExpTwisted} \\
+Remark 1.16 (\texttt{\#5}) & $\delta_{\mathrm{nat}}(\exists k,\, T^k(n) < f(n)) = 1$ & Arbitrary $f(n) \to \infty$ & Uncond.\ ($65$-file cone) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Odd-$c$ transfer matrix across \texttt{\#229}--\texttt{\#239}, recording divisibility conditions, Archimedean caps, and sharp witnesses.}
+\label{tab:oddc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\centering\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{3.25cm}@{}}
+\toprule
+ID & Module (Lines) & Condition on $c$ & Key Quantitative Cap & Sharpness / Witness \\
+\midrule
+\texttt{\#229}--\texttt{\#230} & \nolinkurl{OddCModularTwisted...} (636) & $3 \nmid c$ & Exact \nolinkurl{ZMod (3^s)} bijection & Cond.\ \nolinkurl{TaoTheorem13HarmonicC} \\
+\texttt{\#231} & \nolinkurl{OddCHalvingTuple...} (567) & Odd $c \ge 1$ & $M \le m - 1$ Chernoff & $S_5(1) = 1$ \\
+\texttt{\#232} & \nolinkurl{OddCRenewalAnd...} (590) & Odd, $3 \nmid c$ & $4 k^N 2^{-k/2}$; $1.5 \cdot 3^{-0.05 N}$ & $c = 17$ gap; $c = 3$ non-unit \\
+\texttt{\#233} & \nolinkurl{OddCMultiLeg...} (420) & Odd, $3 \nmid c$ & $c$-free $|F_y| \le M$ & Cylinder inv.\ $\forall$ odd $c$ \\
+\texttt{\#234} & \nolinkurl{OddCSuffixMoment...} (253) & Odd, $c \le 2^{m/2}$ & $14 / 2^H$; $3$-shell drop & $m_{\mathrm{odd}} \ge 220$ \\
+\texttt{\#235} & \nolinkurl{OddCWindowedSuffix...} (335) & Odd, $3 \nmid c$, $16c \le 2^{k-1}$ & $115 \cdot 2^{m-k}$, $3$-val.\ $S$-lock & $m \ge 4096$, $S_5(1) = 1$ \\
+\texttt{\#236} & \nolinkurl{OddCFixedFloor...} (708) & Odd, $3 \nmid c$, $16c \le 2^{m_0/32}$ & $0$ $c$-infl.\ $r$-hier.; $4 C \rho$ & $K_0(5) = K_0(17) = 4$ \\
+\texttt{\#237} & \nolinkurl{OddCQuasiPolylog...} (691) & Odd, $3 \nmid c$ & $\le 3 \cdot 2^{-(\log_2\log_2 N)^2}$ & $T_5^3(1){=}1$, $T_5^5(19){=}19$ \\
+\texttt{\#238} & \nolinkurl{OddCErgodicStop...} (579) & Odd, $3 \nmid c$ & $\tau_\varepsilon$, $c$-indep.\ $C_\varepsilon$ & $|{\rm Bad}_c| = |{\rm Bad}_1|$ \\
+\texttt{\#239} & \nolinkurl{OddCNonperiodic...} (676) & Odd, $3 \nmid c$ & $\sum (\log u_t)^p/u_t < \infty$ & $T_5^3(1){=}1$, $T_5^5(19){=}19$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Multi-kernel comparator anchors (\nolinkurl{Challenge.lean}) and suite-wide Lean \texttt{v4.36.0} verification footprint.}
+\label{tab:comparators}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Theorem / Suite & Scope / Cone & Kernel Check & Status \\
+\midrule
+Theorem \texttt{\#5} (\nolinkurl{Challenge.lean}:L89) & Uncond.\ Remark 1.16 ($65$ files) & $5/5$ local kernels & Accepted (\texttt{con-ron} CI) \\
+Theorem \texttt{\#6} (\nolinkurl{Challenge.lean}:L101) & Wu $\kappa = 9$ $x_{\min} \le (C_9/3) S^{10}$ ($82$ files) & $5/5$ local kernels & Accepted (\texttt{con-ron} CI) \\
+Theorem \texttt{\#7} (\nolinkurl{Challenge.lean}:L113) & Shortcut-to-textbook cycle red.\ & $5/5$ local kernels & Accepted (\texttt{con-ron} CI) \\
+\nolinkurl{post-tao-density-bridge/lean4/} & $120$ files, $62{,}486$ lines, $239/239$ decls & \nolinkurl{verify_lean4_kernel.py} & $0$ \texttt{sorryAx}, $0$ \texttt{ofReduceBool} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion and Independent Verification}
+
+The formalisation in \nolinkurl{post-tao-density-bridge/lean4/} ($120$ files, $62{,}486$ lines, $239/239$ audited declarations) unifies the quantitative logarithmic-to-natural density bridge for Tao's Remark~1.16, explicit finite-$N$ ergodic stopping-time bounds valid from $N = 2^8$ and $N = 2^{128}$, unconditional log-power harmonic convergence for every non-periodic Syracuse orbit, simultaneous Pad\'e $\kappa = 9$ cycle compression, and universal odd-$c$ modular, residue-level, and Archimedean transfers (\texttt{N02-A}, \texttt{N02-B}, and \texttt{N02-C}) into a single machine-checked Lean \texttt{v4.36.0} library. Every proof compiles with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and zero \texttt{maxHeartbeats} overrides.
+
+\textbf{Independent Verification Commands.} From the repository root:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build OddCFrontier && python3 ../simulations/verify_lean4_kernel.py --incremental} ($239/239$ pass; use \nolinkurl{--rebuild} for cold audits).
+  \item \nolinkurl{python3 post-tao-density-bridge/simulations/verify_n02c_oddc_archimedean_closure.py} (exact zero-loop Python verifier for \texttt{\#236}--\texttt{\#239}).
+  \item \nolinkurl{python3 post-tao-density-bridge/simulations/verify_n02b_oddc_residue_port.py} (exact zero-loop Python verifier for \texttt{\#232}--\texttt{\#235}).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier both --five-kernel --badge-md} ($15$-theorem comparator including Theorems \texttt{\#5}, \texttt{\#6}, \texttt{\#7}).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_manuscript_claims.py} (audits all \texttt{\textbackslash ptdeclline} and \texttt{\textbackslash leandeclline} anchors, \texttt{DE}/\texttt{AF} IDs, spelling, and em dashes).
+\end{itemize}
+
+\paragraph{AI-Assistance Disclosure.} This formalisation and manuscript were developed with AI assistance and machine-checked end-to-end by the Lean \texttt{v4.36.0} kernel with zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool}. Symbolic and numerical falsification probes used Python/SymPy \cite{meurer2017-sympy} and Rust.
+
+\bibliographystyle{plain}
+\bibliography{post_tao_references}
+
+\end{document}

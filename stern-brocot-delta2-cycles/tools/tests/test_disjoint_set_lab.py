@@ -206,6 +206,17 @@ class TestDisjointSetLab(unittest.TestCase):
         self.assertTrue(bool(p7["lean626_subshift_oracle"]["exact_s1_all_ok"]))
         self.assertFalse(bool(p7["collatz_conjecture_closed"]))
 
+    def test_doob_geometric_kernel_and_free_energy_667_audit_exact(self) -> None:
+        res = SymbolicKirchhoffOperatorEngine().run_doob_geometric_kernel_and_free_energy_667_audit()
+        self.assertEqual(res["milestone"], "#667")
+        self.assertFalse(bool(res["collatz_conjecture_closed"]))
+        self.assertTrue(bool(res["frac_ok"]))
+        self.assertTrue(bool(res["fe_ok"]))
+        self.assertTrue(bool(res["all_ok"]))
+        p3_b2 = next(filter(lambda r: r["p"] == 3 and r["B"] == 2 and r["alpha"] == 1.0, res["free_energy_cases"]))
+        self.assertAlmostEqual(float(p3_b2["rho"]), 0.57589, places=4)
+        self.assertLess(float(p3_b2["free_energy_residual"]), 1e-12)
+
 
 if __name__ == "__main__":
     unittest.main()

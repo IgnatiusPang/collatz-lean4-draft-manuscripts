@@ -91,5 +91,14 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `schlickewei1976` | H. P. Schlickewei, "Die $p$-adische Verallgemeinerung des Satzes von Thue-Siegel-Roth-Schmidt", *Journal für die reine und angewandte Mathematik* **288** (1976), 86–105 | https://doi.org/10.1515/crll.1976.288.86 |
 | `schlickewei1977` | H. P. Schlickewei, "The $p$-adic Thue-Siegel-Roth-Schmidt theorem", *Archiv der Mathematik* **29**(3) (1977), 267–270 | https://doi.org/10.1007/BF01220404 |
 | `terras1976` | R. Terras, "A stopping time problem on the positive integers", *Acta Arithmetica* **30**(3) (1976), 241–252 | https://doi.org/10.4064/aa-30-3-241-252 |
+| `krasikov1989` | I. Krasikov, "How many numbers satisfy the conjecture?", *International Journal of Mathematics and Mathematical Sciences* **12**(4) (1989), 791-796 | https://doi.org/10.1155/S0161171289000979 |
+| `applegate-lagarias1995a` | D. Applegate and J. C. Lagarias, "Density bounds for the 3x+1 problem. I. Tree-search method", *Mathematics of Computation* **64**(209) (1995), 411-426 | https://doi.org/10.2307/2153345 |
+| `applegate-lagarias1995` | D. Applegate and J. C. Lagarias, "Density bounds for the 3x+1 problem. II. Krasikov inequalities", *Mathematics of Computation* **64**(209) (1995), 427-438 | https://doi.org/10.2307/2153346 |
+| `krasikov-lagarias2003` | I. Krasikov and J. C. Lagarias, "Bounds for the 3x+1 problem using difference inequalities", *Acta Arithmetica* **109**(3) (2003), 237-258 (`arXiv:math/0205002`) | https://doi.org/10.4064/aa109-3-4 |
+| `lagarias-bib-1963-1999` | J. C. Lagarias, "The 3x+1 problem: an annotated bibliography (1963-1999)" | https://arxiv.org/abs/math/0309224 |
+| `lagarias-bib-2000-2009` | J. C. Lagarias, "The 3x+1 problem: an annotated bibliography, II (2000-2009)" | https://arxiv.org/abs/math/0608208 |
+| `kahane-peyriere1976` | J.-P. Kahane and J. Peyrière, "Sur certaines martingales de Benoit Mandelbrot", *Advances in Mathematics* **22**(2) (1976), 131-145 | https://doi.org/10.1016/0001-8708(76)90151-1 |
+| `hochman2014` | M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy", *Annals of Mathematics* **180**(2) (2014), 773-822 | https://doi.org/10.4007/annals.2014.180.2.7 |
+| `sharpe-collatz` | M. Sharpe, "Machine-verified results on the 3x+1 problem (Lean 4)" (MIT License; `Grid50.lean` / `Krasikov50` `X^{0.8676}` density exponent, `NoGo.lean`, `Sturmian.lean`) | https://github.com/msharpe248/collatz |
 
-<!-- APAF Bioinformatics | references.md | Approved | 2026-12-21 -->
+<!-- APAF Bioinformatics | references.md | Approved | 2026-12-25 -->

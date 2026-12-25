@@ -1,6 +1,6 @@
 name = "delta2_phase_transition"
 version = "0.1.0"
-defaultTargets = ["KernelVerification", "MainTheorem", "UnconditionalFlagships", "Solution"]
+defaultTargets = ["CollatzFrontier"]
 
 [[require]]
 name = "mathlib"
@@ -18,6 +18,14 @@ globs = ["CollatzAnalytic.*"]
 [[lean_lib]]
 name = "CollatzSynthesis"
 globs = ["CollatzSynthesis.*"]
+
+[[lean_lib]]
+name = "CollatzFrontier"
+globs = ["CollatzFrontier"]
+
+[[lean_lib]]
+name = "KirchhoffFrontier"
+globs = ["KirchhoffFrontier"]
 
 [[lean_lib]]
 name = "KernelVerification"

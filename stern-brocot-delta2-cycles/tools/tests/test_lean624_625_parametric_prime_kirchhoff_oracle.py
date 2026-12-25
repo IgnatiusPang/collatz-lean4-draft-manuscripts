@@ -11,7 +11,7 @@ _TOOLS_DIR = str(pathlib.Path(__file__).resolve().parents[1])
 if _TOOLS_DIR not in sys.path:
     sys.path.insert(0, _TOOLS_DIR)
 
-from collatz_cbr.wall1_lab.disjoint_min_envelope_ops import ParametricKirchhoffOracleEngine
+from collatz_cbr.wall1_lab.disjoint_min_envelope_ops import MinEnvelopePerronEngine, ParametricKirchhoffOracleEngine
 
 
 class TestLean624625ParametricPrimeKirchhoffOracle(unittest.TestCase):
@@ -63,6 +63,16 @@ class TestLean624625ParametricPrimeKirchhoffOracle(unittest.TestCase):
         self.assertGreater(self.oracle.eigenvalue(3, 0.5), 1.0)
         self.assertLess(self.oracle.eigenvalue(3, 1.5), 1.0)
         self.assertGreater(self.oracle.eigenvalue(3, 2.5), 1.0)
+
+    def test_doob_adjoint_dv_and_fiber_summability_666_audit_exact(self) -> None:
+        audit = MinEnvelopePerronEngine().run_doob_adjoint_dv_and_fiber_summability_666_audit()
+        self.assertEqual(audit["milestone"], 666)
+        self.assertTrue(audit["frac_ok"])
+        self.assertTrue(audit["float_ok"])
+        self.assertTrue(audit["all_ok"])
+        self.assertFalse(audit["collatz_conjecture_closed"])
+        ops_path = pathlib.Path(_TOOLS_DIR) / "collatz_cbr" / "wall1_lab" / "disjoint_min_envelope_ops.py"
+        self.assertLess(len(ops_path.read_text(encoding="utf-8").splitlines()), 650)
 
 
 if __name__ == "__main__":

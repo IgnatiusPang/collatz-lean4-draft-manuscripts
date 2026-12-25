@@ -4074,3 +4074,1041 @@ PostTaoBridge.OddCHalvingTupleTransferBase.odd_c_halving_tuple_chernoff_and_poin
 'PostTaoBridge.OddCHalvingTupleTransferBase.odd_c_halving_tuple_chernoff_and_pointwise_fiber_transfer_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCRenewalAndClimbingCore.odd_c_renewal_l1_and_three_adic_climbing_cantor_core : (∀ (c N k : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        1 ≤ N →
+          2 ≤ k →
+            ∑ y,
+                |PostTaoBridge.OddCRenewalAndClimbingCore.shellSyrDistC c N k y -
+                    PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N y| ≤
+              4 * ↑k ^ N * 2 ^ (-↑k / 2)) ∧
+  (∀ (c N : ℕ),
+      c % 3 ≠ 0 →
+        1 ≤ N →
+          (∀ y ∈ PostTaoBridge.OddCRenewalAndClimbingCore.strictClimbingCantorSetC c N, IsUnit y) ∧
+            ↑(PostTaoBridge.OddCRenewalAndClimbingCore.strictClimbingCantorSetC c N).card / (2 * 3 ^ (N - 1)) ≤
+              3 / 2 * 3 ^ (-(50 / 1000) * ↑N)) ∧
+    (∀ (c N_star x_min : ℕ),
+        c % 2 = 1 →
+          1 ≤ N_star →
+            x_min % 2 = 1 →
+              1 ≤ x_min →
+                (∀ r < N_star,
+                    3 * (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[r] x_min + c <
+                      3 * (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[r + 1] x_min) →
+                  2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c N_star x_min).sum < 3 ^ N_star ∧
+                    ↑((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[N_star] x_min) ∈
+                      PostTaoBridge.OddCRenewalAndClimbingCore.strictClimbingCantorSetC c N_star) ∧
+      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 17 1 = 5 ∧
+          ¬2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC 17 1 1).sum < 3 ^ 1) ∧
+        (PostTaoBridge.OddCRenewalAndClimbingCore.cantorTupleStateC 3 1 [1] = 0 ∧
+            ¬IsUnit (PostTaoBridge.OddCRenewalAndClimbingCore.cantorTupleStateC 3 1 [1])) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCRenewalAndClimbingCore.odd_c_renewal_l1_and_three_adic_climbing_cantor_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCMultiLegCoalescenceCore.odd_c_multileg_coalescence_and_sharp_fiber_core : (∀ (c m j : ℕ)
+    (P : List ℕ → Prop),
+    c % 2 = 1 →
+      1 ≤ m →
+        (∀ (ks : List ℕ), ks.length = j → (∀ a ∈ ks, 1 ≤ a) → P ks → ks.sum ≤ m - 1) →
+          {x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                  P (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c j x)}.card =
+              {x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                  P (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple j x)}.card ∧
+            {x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                  ¬P (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c j x)}.card =
+              {x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                  ¬P (PostTaoBridge.TwoThreeAdicResonanceDecoupling.syrHalvingTuple j x)}.card) ∧
+  (∀ (c : ℕ) (S_slice Y_bad : Finset ℕ) (t S M : ℕ),
+      c % 3 ≠ 0 →
+        1 ≤ M →
+          (∀ x ∈ S_slice, 1 ≤ x) →
+            (∀ x ∈ S_slice, (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum = S) →
+              (∀ x ∈ S_slice,
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x) <
+                    M * 3 ^ t) →
+                (∀ (y : ℕ),
+                    {x ∈ S_slice | (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x = y}.card ≤ M) ∧
+                  {x ∈ S_slice | (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x ∈ Y_bad}.card ≤
+                    M * Y_bad.card) ∧
+    (∀ (c : ℕ) (S_slice Y_bad : Finset ℕ) (G : Finset (List ℕ)) (t S M W : ℕ),
+        c % 3 ≠ 0 →
+          1 ≤ M →
+            (∀ x ∈ S_slice, 1 ≤ x) →
+              (∀ x ∈ S_slice, PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x ∈ G) →
+                (∀ ks ∈ G, ∀ a ∈ ks, 1 ≤ a) →
+                  (∀ ks ∈ G, ks.length = t) →
+                    (∀ ks ∈ G, ks.sum = S) →
+                      (∀ ks ∈ G, PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC ks < M * 3 ^ t) →
+                        (∀ ks ∈ G,
+                            {x ∈ S_slice |
+                                  PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x = ks}.card ≤
+                              W) →
+                          {p ∈ S_slice ×ˢ S_slice |
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] p.1 =
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] p.2}.card ≤
+                              W * (G.card * (2 * M - 1)) ∧
+                            ↑{x ∈ S_slice |
+                                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x ∈ Y_bad}.card ^
+                                2 ≤
+                              ↑Y_bad.card * ↑(W * (G.card * (2 * M - 1)))) ∧
+      PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 1 = 1 ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCMultiLegCoalescenceCore.odd_c_multileg_coalescence_and_sharp_fiber_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSuffixMomentAndWindowCore.odd_c_suffix_moment_and_good_slice_drop_window_core : (∀ (c K t M H : ℕ),
+    c % 2 = 1 →
+      1 ≤ K →
+        M ≤ K - 1 →
+          ↑{x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) |
+                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum ≤ M ∧
+                    2 ^ ((PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum + 2 * H) ≤
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                        (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x)}.card ≤
+            ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1)).card * (14 / 2 ^ H)) ∧
+  (∀ (c K t : ℕ),
+      c % 2 = 1 →
+        1 ≤ K →
+          2 * t + (t / 16 + 1) ≤ K - 1 →
+            have B0 := t / 16 + 1;
+            ↑{x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) |
+                    ¬(2 * t - B0 ≤ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum ∧
+                        (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum ≤ 2 * t + B0)}.card ≤
+              ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1)).card * (2 / 2 ^ (B0 / 128))) ∧
+    (∀ (c m_odd H : ℕ),
+        c % 2 = 1 →
+          220 ≤ m_odd →
+            2 * H ≤ m_odd / 22 →
+              c ≤ 2 ^ (m_odd / 2) →
+                have q := m_odd / 22;
+                have t := 10 * q;
+                have B0 := t / 16 + 1;
+                ∀ S ∈ Finset.Icc (2 * t - B0) (2 * t + B0),
+                  ∀ x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m_odd + 1),
+                    PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x ∈
+                        PostTaoBridge.SuffixMomentAndPointwiseFiber.goodSuffixSlice t S H →
+                      have y := (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x;
+                      have k_tgt := Nat.log 2 (3 ^ t * 2 ^ m_odd / 2 ^ S);
+                      y % 2 = 1 ∧
+                        ↑y < 2 ^ (9 / 10 * ↑m_odd) ∧
+                          m_odd / 2 ≤ k_tgt ∧
+                            2 ^ k_tgt * 2 ^ S ≤ 3 ^ t * 2 ^ m_odd ∧
+                              y ∈
+                                PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 1) ∪
+                                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 2) ∪
+                                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 3)) ∧
+      PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 1 = 1 ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSuffixMomentAndWindowCore.odd_c_suffix_moment_and_good_slice_drop_window_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCWindowedSuffixCheckpointCore.odd_c_windowed_suffix_checkpoint_and_joint_fiber_core : (∀
+    (c m t₀ w : ℕ),
+    c % 2 = 1 →
+      4096 ≤ m →
+        t₀ + 8 * w ≤ m - 1 →
+          2 ≤ w →
+            have W := 8 * w;
+            have S := PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1);
+            ↑{u ∈ S |
+                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c (t₀ + W) u).sum ≤ m - 1 ∧
+                      (List.drop t₀ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c (t₀ + W) u)).sum +
+                          4 <
+                        15 * w}.card ≤
+              ↑S.card / 2 ^ (w / 64)) ∧
+  (∀ (c m : ℕ),
+      c % 2 = 1 →
+        4096 ≤ m →
+          have q := m / 22;
+          have t := 10 * q;
+          have w := m / 512;
+          have W := 8 * w;
+          have S := PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1);
+          ↑{u ∈ S |
+                  ¬((∀ s ∈ Finset.Icc (t - W) t,
+                        2 * s - (s / 16 + 1) ≤ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum ∧
+                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum ≤
+                            2 * s + (s / 16 + 1)) ∧
+                      ∃ s ∈ Finset.Icc (t - W) t,
+                        PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                            (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u) <
+                          16 * 2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum)}.card ≤
+            ↑(2 * m + 40) * 2 ^ m * 2 ^ (-↑m / ↑(2 ^ 15))) ∧
+    (∀ (c m s k y : ℕ),
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            1 ≤ k →
+              16 * c ≤ 2 ^ (k - 1) →
+                k < m →
+                  1 ≤ s →
+                    y ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k + 1) →
+                      have S₀ := Nat.log 2 (3 ^ s * 2 ^ m / 2 ^ (k + 1));
+                      (∀ u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1),
+                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] u = y →
+                            PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u) <
+                                16 * 2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum →
+                              (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum ∈
+                                Finset.Icc (S₀ + 1) (S₀ + 3)) ∧
+                        {u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] u = y ∧
+                                PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u) <
+                                  16 *
+                                    2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum}.card ≤
+                          115 * 2 ^ (m - k)) ∧
+      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 1 = 1 ∧ 16 * 17 ≤ 2 ^ 9) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCWindowedSuffixCheckpointCore.odd_c_windowed_suffix_checkpoint_and_joint_fiber_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCFixedFloorCheckpointCore.odd_c_fixed_floor_checkpoint_hierarchy_and_dyadic_lift_core : (∀
+    (c m s S_val : ℕ),
+    c % 2 = 1 →
+      4096 ≤ m →
+        16 * c ≤ 2 ^ (m / 32) →
+          10 * (m / 22) - 8 * (m / 512) ≤ s →
+            s ≤ 10 * (m / 22) →
+              2 * s - (s / 16 + 1) ≤ S_val →
+                S_val ≤ 2 * s + (s / 16 + 1) →
+                  have k_tgt := Nat.log 2 (3 ^ s * 2 ^ m / 2 ^ S_val);
+                  16 * c * 2 ^ S_val ≤ 3 ^ s * 2 ^ m ∧
+                    3 ^ s ≤ 2 ^ S_val ∧
+                      10 * (k_tgt + 3) ≤ 9 * m ∧
+                        2 ^ k_tgt * 2 ^ S_val ≤ 3 ^ s * 2 ^ m ∧
+                          ∀ u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1),
+                            (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u).sum = S_val →
+                              PostTaoBridge.TwoThreeAdicResonanceDecoupling.syracuseTupleC
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c s u) <
+                                  16 * 2 ^ S_val →
+                                (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] u ∈
+                                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 1) ∪
+                                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 2) ∪
+                                    PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (k_tgt + 3)) ∧
+  (∀ (c r K m₀ m : ℕ),
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          4096 ≤ m₀ →
+            16 * c ≤ 2 ^ (m₀ / 32) →
+              m ≤ K →
+                9 ^ (r + 1) * m ≤ 10 ^ (r + 1) * m₀ →
+                  ↑{u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                          2 ^ m₀ < PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c u}.card ≤
+                    (2 ^ 15 * ↑(K + 1) ^ 2) ^ (r + 1) * 2 ^ m * 2 ^ (-↑m₀ / ↑(2 ^ 16))) ∧
+    (∀ (c m₀ K : ℕ) (C ρ : ℝ),
+        0 ≤ C →
+          0 ≤ ρ →
+            (∀ m ≤ K,
+                ↑{u ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (m + 1) |
+                        2 ^ m₀ < PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c u}.card ≤
+                  C * 2 ^ m * ρ) →
+              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun x => ↑(2 ^ m₀)) K ≤
+                4 * C * ρ) ∧
+      (PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell 5 = 4 ∧
+          PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell 17 = 4) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCFixedFloorCheckpointCore.odd_c_fixed_floor_checkpoint_hierarchy_and_dyadic_lift_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCQuasiPolylogAndLinearStoppingCore.odd_c_quasi_polylog_linear_stopping_and_finite_N_rate_core : (∀
+    (c : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        have f := fun n => Real.exp (2 ^ 30 * Real.log (Real.log ↑n) ^ 2);
+        have E := PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c f;
+        have K₀ := PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell c;
+        (∀ (K : ℕ),
+            K₀ ≤ K → PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+              (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                  ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n))) ∧
+                ∀ (N : ℕ),
+                  max (2 ^ 128) (2 ^ (2 * K₀)) ≤ N →
+                    PostTaoBridge.DyadicShellNaturalDensity.natDensity E N ≤
+                      3 * 2 ^ (-↑(Nat.log 2 (Nat.log 2 N) ^ 2))) ∧
+  (∀ (c : ℕ),
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          have f := fun n => Real.exp (2 ^ 30 * Real.log (Real.log ↑n) ^ 2);
+          have E_stop :=
+            {n |
+              1 ≤ n ∧
+                ∀ t ≤ 10 * Nat.log 2 n + 10,
+                  f n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)};
+          have K₀ := PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell c;
+          (∀ (K : ℕ),
+              K₀ ≤ K →
+                PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_stop K ≤ 2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+            PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_stop ∧
+              PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_stop ∧
+                (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                    ¬(1 ≤ n ∧
+                        ∀ t ≤ 10 * Nat.log 2 n + 10,
+                          f n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n))) ∧
+                  ∀ (N : ℕ),
+                    max (2 ^ 128) (2 ^ (2 * K₀)) ≤ N →
+                      PostTaoBridge.DyadicShellNaturalDensity.natDensity E_stop N ≤
+                        3 * 2 ^ (-↑(Nat.log 2 (Nat.log 2 N) ^ 2))) ∧
+    ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[3] 1 = 1 ∧
+        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCQuasiPolylogAndLinearStoppingCore.odd_c_quasi_polylog_linear_stopping_and_finite_N_rate_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCErgodicStoppingLawCore.odd_c_exact_ergodic_stopping_law_and_finite_N_rate_core : (∀ (c M m : ℕ),
+    c % 2 = 1 →
+      16 ≤ M →
+        4096 * M ^ 2 ≤ m →
+          (PostTaoBridge.OddCErgodicStoppingLawCore.ergodicWinBadC c M m).card =
+              (PostTaoBridge.ErgodicStoppingWindowCore.ergodicWinBad M m).card ∧
+            ↑(PostTaoBridge.OddCErgodicStoppingLawCore.ergodicWinBadC c M m).card ≤
+              ↑(2 * m ^ 2 + 40) * 2 ^ m * 2 ^ (-↑m / ↑(128 * M ^ 2))) ∧
+  (∀ (ε : ℝ),
+      0 < ε →
+        ∃ C_ε,
+          0 < C_ε ∧
+            ∀ (c : ℕ),
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+                  have τ_ε := fun n => ⌊(2 / (2 - Real.log 3 / Real.log 2) + ε) * ↑(Nat.log 2 n)⌋₊;
+                  have E_ε :=
+                    {n |
+                      1 ≤ n ∧
+                        ∀ t ≤ τ_ε n, f_ε n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)};
+                  have K₀ := PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell c;
+                  (∀ (K : ℕ),
+                      K₀ ≤ K →
+                        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_ε K ≤
+                          2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+                    PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_ε ∧
+                      PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_ε ∧
+                        (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                            ¬(1 ≤ n ∧
+                                ∀ t ≤ τ_ε n,
+                                  f_ε n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n))) ∧
+                          ∀ (N : ℕ),
+                            max (2 ^ 128) (2 ^ (2 * K₀)) ≤ N →
+                              PostTaoBridge.DyadicShellNaturalDensity.natDensity E_ε N ≤
+                                3 * 2 ^ (-↑(Nat.log 2 (Nat.log 2 N) ^ 2))) ∧
+    ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCErgodicStoppingLawCore.odd_c_exact_ergodic_stopping_law_and_finite_N_rate_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCNonperiodicHarmonicConvergenceCore.odd_c_unconditional_nonperiodic_harmonic_convergence_core : (∀
+    (c x₀ : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        1 ≤ x₀ →
+          (Function.Injective fun n => (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[n] x₀) →
+            (Summable fun n => 1 / ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[n] x₀)) ∧
+              ∃ C,
+                0 < C ∧
+                  ∀ (N : ℕ),
+                    ∑ n ∈ Finset.range N,
+                        1 / ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[n] x₀) ≤
+                      C) ∧
+  (∀ (c : ℕ) (u : ℕ → ℕ),
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+            Function.Injective u →
+              (∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c) →
+                (Summable fun t => 1 / ↑(u t)) ∧
+                  (∃ C, 0 < C ∧ ∀ (M : ℕ), ∑ t ∈ Finset.Icc 1 M, 1 / ↑(u t) ≤ C) ∧
+                    ∀ (p : ℕ), Summable fun t => Real.log ↑(u t) ^ p / ↑(u t)) ∧
+    (∃ C_ε,
+        0 < C_ε ∧
+          ∀ (c : ℕ),
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                have α := 2 / (2 - Real.log 3 / Real.log 2) + 1 / 10;
+                have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+                have τ_ε := fun n => ⌊α * ↑(Nat.log 2 n)⌋₊;
+                have E_ε :=
+                  {n |
+                    1 ≤ n ∧
+                      ∀ t ≤ τ_ε n, f_ε n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)};
+                ∀ {S x_min : ℕ},
+                  1 ≤ S →
+                    3 ≤ x_min →
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[S] x_min = x_min →
+                        (∀ (t : ℕ), x_min ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] x_min) →
+                          ∀ (K t : ℕ),
+                            PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell c ≤ K →
+                              Real.exp (C_ε * Real.log (↑(K + 1) * Real.log 2) ^ 2) < ↑x_min →
+                                2 ^ K ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] x_min →
+                                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] x_min <
+                                      2 ^ (K + 1) →
+                                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] x_min ∈ E_ε) ∧
+      ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[3] 1 = 1 ∧
+          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCNonperiodicHarmonicConvergenceCore.odd_c_unconditional_nonperiodic_harmonic_convergence_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUnifiedFiniteNRateFamilyCore.odd_c_unified_finite_N_natural_density_rate_family_core : (∀ (ε : ℝ),
+    0 < ε →
+      ∃ δ_ε,
+        0 < δ_ε ∧
+          δ_ε < 1 / 4 ∧
+            ∀ (c : ℕ),
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  have E := PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n => ↑n ^ ε;
+                  ∃ K₀,
+                    4 ≤ K₀ ∧
+                      (∀ (K : ℕ),
+                          K₀ ≤ K →
+                            PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E K ≤ 2 ^ (-4 * δ_ε * ↑K)) ∧
+                        PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+                          PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+                            (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                                ¬(1 ≤ n ∧
+                                    ↑n ^ ε < ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n))) ∧
+                              ∀ (N : ℕ),
+                                2 ^ (2 * K₀) ≤ N →
+                                  PostTaoBridge.DyadicShellNaturalDensity.natDensity E N ≤ 4 * ↑N ^ (-δ_ε)) ∧
+  (∀ (c : ℕ),
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          have f := fun n => Real.exp (Real.log ↑n ^ (63 / 64));
+          have E := PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c f;
+          ∃ K₀,
+            4 ≤ K₀ ∧
+              (∀ (K : ℕ),
+                  K₀ ≤ K → PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E K ≤ 2 ^ (-↑K ^ (3 / 4))) ∧
+                PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+                  PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+                    (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                        ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n))) ∧
+                      ∀ (N : ℕ),
+                        2 ^ (2 * K₀) ≤ N →
+                          PostTaoBridge.DyadicShellNaturalDensity.natDensity E N ≤
+                            3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (3 / 4))) ∧
+    (∀ (ε : ℝ),
+        0 < ε →
+          ∃ C_ε,
+            0 < C_ε ∧
+              ∀ (c : ℕ),
+                c % 2 = 1 →
+                  c % 3 ≠ 0 →
+                    have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+                    have τ_ε := fun n => ⌊(2 / (2 - Real.log 3 / Real.log 2) + ε) * ↑(Nat.log 2 n)⌋₊;
+                    have E_ε :=
+                      {n |
+                        1 ≤ n ∧
+                          ∀ t ≤ τ_ε n,
+                            f_ε n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)};
+                    have K₀ := PostTaoBridge.OddCFixedFloorCheckpointCore.oddCMinShell c;
+                    (∀ (K : ℕ),
+                        K₀ ≤ K →
+                          PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E_ε K ≤
+                            2 ^ (-↑((Nat.log 2 K + 1) ^ 2))) ∧
+                      PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_ε ∧
+                        PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_ε ∧
+                          (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                              ¬(1 ≤ n ∧
+                                  ∀ t ≤ τ_ε n,
+                                    f_ε n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n))) ∧
+                            ∀ (N : ℕ),
+                              max (2 ^ 128) (2 ^ (2 * K₀)) ≤ N →
+                                PostTaoBridge.DyadicShellNaturalDensity.natDensity E_ε N ≤
+                                  3 * 2 ^ (-↑(Nat.log 2 (Nat.log 2 N) ^ 2))) ∧
+      ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[3] 1 = 1 ∧
+          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCUnifiedFiniteNRateFamilyCore.odd_c_unified_finite_N_natural_density_rate_family_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUnconditionalArchimedeanRemainderCore.odd_c_unconditional_archimedean_remainder_core : (∀ (c : ℕ)
+    (u : ℕ → ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+          Function.Injective u →
+            ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+              (∃ C,
+                  0 < C ∧
+                    have K_c := Real.exp (↑c / 3 * (1 / ↑(u 0) + C));
+                    (∀ (N : ℕ),
+                        ↑(u 0) * (3 ^ N / 2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep N) ≤ ↑(u N) ∧
+                          ↑(u N) ≤
+                            K_c * ↑(u 0) *
+                              (3 ^ N / 2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep N)) ∧
+                      (∀ (M : ℝ),
+                          ∃ N₀,
+                            ∀ (N : ℕ),
+                              N₀ ≤ N → M ≤ 3 ^ N / 2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep N) ∧
+                        ∀ (p : ℕ),
+                          Summable fun t =>
+                            Real.log ↑(u t) ^ p *
+                              (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep t / 3 ^ t)) ∧
+                have S := PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep;
+                have α := PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrAlpha c hstep;
+                have R := PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep;
+                have E := fun N => R N - ↑c;
+                have B := fun N => 2 ^ S N * (↑(u N) + ↑c) / 3 ^ N;
+                (∀ (N : ℕ), ↑c < R N) ∧
+                  (∀ (N : ℕ),
+                      2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep N * R (N + 1) = 3 * R N - ↑c) ∧
+                    (∀ (N : ℕ), 2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep N < 3 * R N / ↑c - 1) ∧
+                      (∀ (N : ℕ), B N ≤ B (N + 1) ∧ B N < α) ∧
+                        Filter.Tendsto B Filter.atTop (nhds α) ∧
+                          Filter.Tendsto (fun N => E N / (↑(u N) + ↑c)) Filter.atTop (nhds 0) ∧
+                            Filter.Tendsto
+                                (fun N => 2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep N / ↑(u N))
+                                Filter.atTop (nhds 0) ∧
+                              (Summable fun t =>
+                                  (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t - 2) /
+                                    (↑(u t) + ↑c)) ∧
+                                (∀ (N h q : ℕ),
+                                    1 ≤ h →
+                                      q % 2 = 1 →
+                                        u N + c = 2 ^ h * q →
+                                          have d :=
+                                            PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + h - 1);
+                                          2 ≤ d ∧
+                                            2 ^ (h - 1 + d) * E (N + h) = 3 ^ h * E N - ↑c * 2 ^ (h - 1) * (2 ^ d - 2) ∧
+                                              (2 / 3) ^ h * ↑c * (2 ^ (d - 1) - 1) < E N) ∧
+                                  ¬Summable fun t => 1 / R t) ∧
+  ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCUnconditionalArchimedeanRemainderCore.odd_c_unconditional_archimedean_remainder_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.odd_c_suffix_min_repulsion_ballot_horizon_and_minbound_core : (∃
+    C_wu C_rep,
+    0 < C_wu ∧
+      0 < C_rep ∧
+        ∀ {c : ℕ} {u : ℕ → ℕ},
+          1 ≤ c →
+            (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+              ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c) {N K : ℕ},
+                1 ≤ K →
+                  3 * c ≤ u N →
+                    (∀ (M : ℕ), N < M → u N ≤ u M) →
+                      C_wu * ↑c * ↑K ^ 10 < ↑(u N) →
+                        2 ^ PostTaoBridge.OddCSuffixMinRepulsionBase.oddCSyrDeltaS hstep N K < 3 ^ K ∧
+                          ↑(u N) / (C_rep * ↑K ^ 9) < ↑(u (N + K)) - ↑(u N)) ∧
+  (∀ (c M : ℕ),
+      {n | PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.OddCMinBound c M n} =
+        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun x => ↑M) ∧
+    (∀ (ε : ℝ),
+        0 < ε →
+          ∃ δ_ε,
+            0 < δ_ε ∧
+              δ_ε < 1 / 4 ∧
+                ∀ (c : ℕ),
+                  c % 2 = 1 →
+                    c % 3 ≠ 0 →
+                      ∃ K₀,
+                        4 ≤ K₀ ∧
+                          ∀ (N : ℕ),
+                            2 ^ (2 * K₀) ≤ N →
+                              PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                  {n | PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.OddCMinBound c ⌊↑n ^ ε⌋₊ n}
+                                  N ≤
+                                4 * ↑N ^ (-δ_ε)) ∧
+      (∀ (c : ℕ),
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∃ K₀,
+                4 ≤ K₀ ∧
+                  ∀ (N : ℕ),
+                    2 ^ (2 * K₀) ≤ N →
+                      PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                          {n |
+                            PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.OddCMinBound c
+                              ⌊Real.exp (Real.log ↑n ^ (63 / 64))⌋₊ n}
+                          N ≤
+                        3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (3 / 4))) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.odd_c_suffix_min_repulsion_ballot_horizon_and_minbound_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSuffixMinAscRunAndRemainderOscillationCore.odd_c_suffix_min_ascRun_remainder_oscillation_and_minbound_core : (∀
+    {c : ℕ} {u : ℕ → ℕ},
+    1 ≤ c →
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+            Function.Injective u →
+              ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+                have R := PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep;
+                have E := fun t => R t - ↑c;
+                (∀ (t : ℕ),
+                    2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t →
+                      ↑c * (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t - 2) / 3 < E t ∧
+                        2 / 3 * ↑c < E t ∧ 5 / 3 * ↑c < R t) ∧
+                  (∀ (N : ℕ),
+                      ∃ t,
+                        N ≤ t ∧ 2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t ∧ 2 / 3 * ↑c < E t) ∧
+                    ∃ K_c,
+                      1 ≤ K_c ∧
+                        ∀ (N : ℕ),
+                          have w := fun k =>
+                            (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + k) - 2) /
+                              (↑(u (N + k)) + ↑c);
+                          Summable w ∧
+                            ↑c / 3 * ∑' (k : ℕ), w k ≤ E N / (↑(u N) + ↑c) ∧
+                              E N / (↑(u N) + ↑c) ≤ ↑c * K_c / 3 * ∑' (k : ℕ), w k) ∧
+  (∃ C_wu c_run,
+      0 < C_wu ∧
+        0 < c_run ∧
+          ∀ {c : ℕ} {u : ℕ → ℕ},
+            1 ≤ c →
+              c % 2 = 1 →
+                (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+                  (∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c) →
+                    ∃ M₁,
+                      4 ≤ M₁ ∧
+                        ∀ {N : ℕ},
+                          M₁ * c ≤ u N →
+                            (∀ (M : ℕ), N < M → u N ≤ u M) →
+                              have L := ⌊(↑(u N) / (2 * C_wu * ↑c)) ^ (1 / 10)⌋₊;
+                              1 ≤ L ∧
+                                c_run * Real.log (↑(u N) / ↑c) ≤
+                                  ↑(PostTaoBridge.OddCAscRunSuffixMinBase.ascRunCount L
+                                      (PostTaoBridge.OddCAscRunSuffixMinBase.shortcutParityWordC c (u N)))) ∧
+    (∀ (c : ℕ),
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∃ C_eps N₀,
+              0 < C_eps ∧
+                2 ^ 128 ≤ N₀ ∧
+                  ∀ (N : ℕ),
+                    N₀ ≤ N →
+                      PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                          {n |
+                            PostTaoBridge.OddCSuffixMinRepulsionAndMinBoundCore.OddCMinBound c
+                              ⌊Real.exp (C_eps * Real.log (Real.log ↑n) ^ 2)⌋₊ n}
+                          N ≤
+                        3 * 2 ^ (-↑(Nat.log 2 (Nat.log 2 N)) ^ 2)) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSuffixMinAscRunAndRemainderOscillationCore.odd_c_suffix_min_ascRun_remainder_oscillation_and_minbound_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.odd_c_sub_unit_summability_mahler_tail_and_cycle_floor_core : ∀
+  {c : ℕ},
+  1 ≤ c →
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        (∃ C19,
+            0 < C19 ∧
+              (∀ {x₀ : ℕ},
+                  1 ≤ x₀ →
+                    (Function.Injective fun n =>
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[n] x₀) →
+                      (Summable fun n =>
+                          1 / ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[n] x₀) ^ (19 / 20)) ∧
+                        ∀ (N : ℕ),
+                          ∑ n ∈ Finset.range N,
+                              1 /
+                                ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[n] x₀) ^ (19 / 20) ≤
+                            C19) ∧
+                ∀ {u : ℕ → ℕ},
+                  (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+                    Function.Injective u →
+                      (∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c) →
+                        (Summable fun t => 1 / ↑(u t) ^ (19 / 20)) ∧
+                          ∀ (N : ℕ), ∑ t ∈ Finset.range N, 1 / ↑(u t) ^ (19 / 20) ≤ C19) ∧
+          (∃ C_m,
+              0 < C_m ∧
+                ∀ {u : ℕ → ℕ},
+                  (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+                    Function.Injective u →
+                      ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+                        (∀ (N : ℕ),
+                            (∀ (M : ℕ), N ≤ M → u N ≤ u M) →
+                              ∑' (k : ℕ), 1 / ↑(u (N + k)) ≤ C_m * ↑(u N) ^ (-(1 / 20)) ∧
+                                PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N / ↑(u N) ≤
+                                  (↑c / 3 * Real.exp (↑c / 3 * C_m) * ∑' (k : ℕ), 1 / ↑(u (N + k)) ^ (19 / 20)) *
+                                    ↑(u N) ^ (-(1 / 20))) ∧
+                          ∀ (ε : ℝ),
+                            0 < ε →
+                              ∃ N₀,
+                                ∀ (N : ℕ),
+                                  N₀ ≤ N →
+                                    (∀ (M : ℕ), N ≤ M → u N ≤ u M) →
+                                      PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N / ↑(u N) ≤
+                                        ε * ↑(u N) ^ (-(1 / 20))) ∧
+            (∃ C_b,
+                0 < C_b ∧
+                  ∀ {u : ℕ → ℕ},
+                    (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+                      Function.Injective u →
+                        ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c) {N K : ℕ},
+                          1 ≤ K →
+                            (∀ (M : ℕ), N ≤ M → u N ≤ u M) →
+                              3 ^ K < 3 / (2 * ↑c * C_b) * ↑(u N) ^ (1 / 20) →
+                                2 ^ PostTaoBridge.OddCSuffixMinRepulsionBase.oddCSyrDeltaS hstep N K < 3 ^ K) ∧
+              (∃ C_cyc,
+                  0 < C_cyc ∧
+                    ∀ (W : PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.OddCShortcutCycle c),
+                      ∑ t ∈ Finset.range W.period,
+                            1 /
+                              ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] W.x_min) ^
+                                (19 / 20) ≤
+                          C_cyc ∧
+                        (↑{t ∈ Finset.range W.period |
+                                  35 * ↑W.x_min <
+                                    ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t]
+                                        W.x_min)}.card <
+                            1 / 4 * ↑W.period →
+                          (3 / (4 * C_cyc)) ^ (20 / 19) / 35 * ↑W.period ^ (20 / 19) ≤ ↑W.x_min)) ∧
+                PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.cycle3x5_1.x_min = 1 ∧
+                  PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.cycle3x5_19.x_min = 19 ∧
+                    PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.cycle3x5_23.x_min = 23
+'PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.odd_c_sub_unit_summability_mahler_tail_and_cycle_floor_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.OddCValleyExcessAndHighAltitudeExpulsionCore.odd_c_valley_excess_sub_unit_peak_drop_and_altitude_expulsion_core : ∀
+  {c : ℕ},
+  1 ≤ c →
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        (∀ {u : ℕ → ℕ},
+            (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+              Function.Injective u →
+                ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+                  (∀ {N h : ℕ},
+                      1 ≤ h →
+                        (∀ j < h - 1, PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + j) = 1) →
+                          2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + (h - 1)) →
+                            have d := PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + (h - 1));
+                            2 ^ (h - 1 + d) *
+                                  (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep (N + h) - ↑c) =
+                                3 ^ h * (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c) -
+                                  ↑c * 2 ^ (h - 1) * (2 ^ d - 2) ∧
+                              ↑c * (2 / 3) ^ h * (2 ^ (d - 1) - 1) <
+                                PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c) ∧
+                    (∀ (ε : ℝ),
+                        0 < ε →
+                          ∃ N₀,
+                            ∀ (N : ℕ),
+                              N₀ ≤ N →
+                                (∀ (M : ℕ), N ≤ M → u N ≤ u M) →
+                                  2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep N ≤
+                                      ε * ↑(u N) ^ (19 / 20) + 2 ∧
+                                    ∀ (h : ℕ),
+                                      1 ≤ h →
+                                        (∀ j < h - 1,
+                                            PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + j) = 1) →
+                                          2 ≤
+                                              PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep
+                                                (N + (h - 1)) →
+                                            (2 / 3) ^ h *
+                                                (2 ^
+                                                    (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep
+                                                        (N + (h - 1)) -
+                                                      1) -
+                                                  1) ≤
+                                              ε * ↑(u N) ^ (19 / 20)) ∧
+                      (Summable fun t =>
+                          (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t - 2) / (↑(u t) + ↑c)) ∧
+                        ∀ (M : ℕ),
+                          ∑ t ∈ Finset.range M,
+                              (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t - 2) / (↑(u t) + ↑c) ≤
+                            3 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrAlpha c hstep /
+                              (↑c * (↑(u 0) + ↑c))) ∧
+          ∃ C19,
+            0 < C19 ∧
+              ∀ (W : PostTaoBridge.OddCSubUnitSummabilityAndMahlerTailCore.OddCShortcutCycle c) {M η : ℝ},
+                1 ≤ M →
+                  0 < η →
+                    η < 1 →
+                      have E_in :=
+                        {t ∈ Finset.range W.period |
+                          ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] W.x_min) ≤
+                            M * ↑W.x_min};
+                      have E_out :=
+                        {t ∈ Finset.range W.period |
+                          M * ↑W.x_min <
+                            ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] W.x_min)};
+                      ↑E_in.card ≤ C19 * (M * ↑W.x_min) ^ (19 / 20) ∧
+                        ((η / C19) ^ (20 / 19) / M * ↑W.period ^ (20 / 19) ≤ ↑W.x_min ∨
+                          (1 - η) * ↑W.period < ↑E_out.card)
+'PostTaoBridge.OddCValleyExcessAndHighAltitudeExpulsionCore.odd_c_valley_excess_sub_unit_peak_drop_and_altitude_expulsion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.odd_c_exact_tail_identity_infinite_ballot_ray_and_drop_band_core : ∀
+  {c : ℕ},
+  1 ≤ c →
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ {u : ℕ → ℕ},
+          (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+            Function.Injective u →
+              ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+                (∀ (t : ℕ),
+                    0 < PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep t ∧
+                      0 < PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrRelExcess c hstep t ∧
+                        PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrRelExcess c hstep t < 1) ∧
+                  (∀ (t : ℕ),
+                      PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrRelExcess c hstep t -
+                          PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrRelExcess c hstep (t + 1) =
+                        ↑c / 3 *
+                          ((2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t - 2) /
+                            PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep t)) ∧
+                    Filter.Tendsto (PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrRelExcess c hstep)
+                        Filter.atTop (nhds 0) ∧
+                      (∀ (N : ℕ),
+                          have w := fun k =>
+                            (2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + k) - 2) /
+                              PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k);
+                          Summable w ∧
+                            PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrRelExcess c hstep N =
+                              ↑c / 3 * ∑' (k : ℕ), w k) ∧
+                        (∀ {N : ℕ} {M : ℝ},
+                            1 ≤ M →
+                              ∀ (F : Finset ℕ),
+                                (∀ k ∈ F,
+                                    2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + k) ∧
+                                      PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) ≤
+                                        M * PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N) →
+                                  ↑F.card ≤
+                                      3 * M / (2 * ↑c) *
+                                        (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c) ∧
+                                    (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c <
+                                        2 * ↑c / (3 * M) →
+                                      F = ∅)) ∧
+                          (∀ (ε : ℝ),
+                              0 < ε →
+                                ∃ N₀,
+                                  ∀ (N : ℕ),
+                                    N₀ ≤ N →
+                                      (∀ (m : ℕ), N ≤ m → u N ≤ u m) →
+                                        ∀ {M : ℝ},
+                                          1 ≤ M →
+                                            ∀ (F : Finset ℕ),
+                                              (∀ k ∈ F,
+                                                  2 ≤
+                                                      PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep
+                                                        (N + k) ∧
+                                                    ↑(u (N + k)) ≤ M * ↑(u N)) →
+                                                ↑F.card ≤ ε * M * ↑(u N) ^ (19 / 20)) ∧
+                            (∃ τ,
+                                StrictMono τ ∧
+                                  (∀ (i : ℕ),
+                                      PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (τ i) <
+                                        PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep
+                                          (τ (i + 1))) ∧
+                                    ∀ (i k : ℕ),
+                                      1 ≤ k →
+                                        PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (τ i) <
+                                            PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep
+                                              (τ i + k) ∧
+                                          2 ^
+                                                  (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep
+                                                      (τ i + k) -
+                                                    PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep (τ i)) *
+                                                PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep
+                                                  (τ i + k) =
+                                              3 ^ k *
+                                                PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep
+                                                  (τ i) ∧
+                                            2 ^
+                                                (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep (τ i + k) -
+                                                  PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep (τ i)) <
+                                              3 ^ k) ∧
+                              ∃ N_c,
+                                ∀ (N : ℕ),
+                                  N_c ≤ N →
+                                    (∀ (k : ℕ),
+                                        1 ≤ k →
+                                          PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N <
+                                            PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep
+                                              (N + k)) →
+                                      (∀ (t : ℕ),
+                                          1 ≤ t →
+                                            2 ^ t <
+                                              3 ^
+                                                {j ∈ Finset.range t |
+                                                    PostTaoBridge.OddCAscRunSuffixMinBase.shortcutParityWordC c (u N)
+                                                        j =
+                                                      true}.card) ∧
+                                        ∀ (η : ℝ),
+                                          0 < η →
+                                            ∃ L₀,
+                                              2 ≤ L₀ ∧
+                                                ∀ (L : ℕ),
+                                                  L₀ ≤ L →
+                                                    (1 / Real.log PostTaoBridge.OddCAscRunSuffixMinBase.ascRunBase -
+                                                          η) *
+                                                        Real.log ↑L ≤
+                                                      ↑(PostTaoBridge.OddCAscRunSuffixMinBase.ascRunCount L
+                                                          (PostTaoBridge.OddCAscRunSuffixMinBase.shortcutParityWordC c
+                                                            (u N)))
+'PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.odd_c_exact_tail_identity_infinite_ballot_ray_and_drop_band_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.OddCHarmonicPotentialAndValuationRunCore.odd_c_harmonic_potential_v2_run_lock_and_ray_ascent_density_core : ∀
+  {c : ℕ},
+  1 ≤ c →
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ {u : ℕ → ℕ},
+          (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+            Function.Injective u →
+              ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+                (∀ (N : ℕ),
+                    (Summable fun k =>
+                        1 / PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k)) ∧
+                      ∑' (k : ℕ), 1 / PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) =
+                        3 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N /
+                          (↑c * PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N)) ∧
+                  (∀ (N : ℕ),
+                      have g := fun k =>
+                        2 ^
+                            (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep (N + k) -
+                              PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrSum hstep N) /
+                          3 ^ k;
+                      Summable g ∧
+                        PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N = ↑c / 3 * ∑' (k : ℕ), g k ∧
+                          (Summable fun k => g (k + 1)) ∧
+                            ∑' (k : ℕ), g (k + 1) =
+                                3 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N / ↑c - 1 ∧
+                              2 < ∑' (k : ℕ), g (k + 1)) ∧
+                    (∀ (N : ℕ),
+                        have m := (u N + c).factorization 2;
+                        have r := m - 1;
+                        have d := PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + r);
+                        1 ≤ m ∧
+                          (∀ j < r, PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (N + j) = 1) ∧
+                            (∀ j ≤ r, 2 ^ j * (u (N + j) + c) = 3 ^ j * (u N + c)) ∧
+                              2 ≤ d ∧
+                                2 ^ r * (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep (N + r) - ↑c) =
+                                    3 ^ r * (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c) ∧
+                                  2 ^ (r + d) *
+                                        (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep (N + m) - ↑c) =
+                                      3 ^ m * (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c) -
+                                        ↑c * 2 ^ r * (2 ^ d - 2) ∧
+                                    ↑m ≤ Real.log (↑(u N) + ↑c) / Real.log 2 ∧
+                                      ↑c * (2 / 3) ^ m * (2 ^ (d - 1) - 1) <
+                                          PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c ∧
+                                        ↑c * (↑(u N) + ↑c) ^ (1 - Real.log 3 / Real.log 2) <
+                                          PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c) ∧
+                      (∀ (t₁ t₂ : ℕ),
+                          t₁ < t₂ →
+                            2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep t₁ →
+                              (∀ (j : ℕ),
+                                  t₁ < j → j < t₂ → PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep j = 1) →
+                                ↑(t₂ - t₁) ≤ Real.log (↑(u t₁) + ↑c) / Real.log 2 + 1) ∧
+                        (∀ (ε : ℝ),
+                            0 < ε →
+                              ∃ N₀,
+                                ∀ (N : ℕ),
+                                  N₀ ≤ N →
+                                    2 ^ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep N ≤
+                                      ε * (↑(u N) + ↑c) + 2) ∧
+                          ∃ τ,
+                            StrictMono τ ∧
+                              ∀ (i K : ℕ),
+                                1 ≤ K →
+                                  have A₁ :=
+                                    {k ∈ Finset.range K |
+                                      PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (τ i + k) = 1};
+                                  have A₂ :=
+                                    {k ∈ Finset.range K |
+                                      2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (τ i + k)};
+                                  ↑A₂.card < (Real.log 3 / Real.log 2 - 1) * ↑K ∧
+                                    (2 - Real.log 3 / Real.log 2) * ↑K < ↑A₁.card ∧
+                                      415 / 1000 * ↑K < ↑A₁.card ∧
+                                        ∑ k ∈ Finset.range K,
+                                            ↑(PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (τ i + k) -
+                                                1) <
+                                          (Real.log 3 / Real.log 2 - 1) * ↑K
+'PostTaoBridge.OddCHarmonicPotentialAndValuationRunCore.odd_c_harmonic_potential_v2_run_lock_and_ray_ascent_density_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore.odd_c_harmonic_moments_excursion_and_congruence_core : ∀
+  {c : ℕ},
+  1 ≤ c →
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ {u : ℕ → ℕ},
+          (∀ (t : ℕ), 1 ≤ u t ∧ u t % 2 = 1) →
+            Function.Injective u →
+              ∀ (hstep : ∀ (t : ℕ), ∃ a, 1 ≤ a ∧ 2 ^ a * u (t + 1) = 3 * u t + c),
+                (∀ (N : ℕ),
+                    (Summable fun k =>
+                        (6 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep (N + k) - ↑c) /
+                          PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) ^ 2) ∧
+                      ∑' (k : ℕ),
+                          (6 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep (N + k) - ↑c) /
+                            PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) ^ 2 =
+                        9 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N ^ 2 /
+                          (↑c * PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N ^ 2)) ∧
+                  (∀ (N m : ℕ),
+                      1 ≤ m →
+                        (Summable fun k =>
+                            1 / PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) ^ m) ∧
+                          ∑' (k : ℕ),
+                              1 / PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) ^ m ≤
+                            3 ^ m / (3 ^ m - 2 ^ m) *
+                              (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N /
+                                  (↑c * PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N)) ^
+                                m) ∧
+                    (∀ (N m : ℕ),
+                        2 ≤ m →
+                          3 ^ m - 2 ^ m <
+                            (∑' (k : ℕ),
+                                  1 / PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k)) ^
+                                m /
+                              ∑' (k : ℕ),
+                                1 /
+                                  PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) ^ m) ∧
+                      (∀ (N k : ℕ),
+                          ↑c * PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N /
+                              PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N <
+                            PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k)) ∧
+                        (∀ (N k : ℕ),
+                            1 ≤ k →
+                              ↑c * PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N /
+                                  (PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N - ↑c / 3) <
+                                PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k)) ∧
+                          (∀ (N : ℕ),
+                              ∑' (k : ℕ),
+                                    PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N /
+                                      PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k) =
+                                  3 * PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrRem c hstep N / ↑c ∧
+                                3 <
+                                  ∑' (k : ℕ),
+                                    PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep N /
+                                      PostTaoBridge.OddCInfiniteBallotRayAndExactTailCore.oddCSyrPot c hstep (N + k)) ∧
+                            ∃ τ,
+                              StrictMono τ ∧
+                                ∀ (i K : ℕ),
+                                  1 ≤ K →
+                                    have R := Finset.range K;
+                                    have A₁ :=
+                                      {k ∈ R |
+                                        PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (τ i + k) = 1};
+                                    have A₂ :=
+                                      {k ∈ R |
+                                        2 ≤ PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (τ i + k)};
+                                    have A₁₂ :=
+                                      {k ∈ R |
+                                        PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep (τ i + k) ≤ 2};
+                                    (∀ (d : ℕ),
+                                        2 ≤ d →
+                                          ↑{k ∈ R |
+                                                  d ≤
+                                                    PostTaoBridge.OddCArchimedeanRemainderBase.oddCSyrExp hstep
+                                                      (τ i + k)}.card <
+                                            (Real.log 3 / Real.log 2 - 1) / (↑d - 1) * ↑K) ∧
+                                      707 / 1000 * ↑K < ↑A₁₂.card ∧
+                                        415 / 1000 * ↑K < ↑{k ∈ R | (u (τ i + k) + c) % 4 = 0}.card ∧
+                                          ↑{k ∈ R | (u (τ i + k) + c) % 4 = 2}.card < 585 / 1000 * ↑K ∧
+                                            ↑{k ∈ R | u (τ i + k) % 8 = 5 * c % 8}.card < 2925 / 10000 * ↑K ∧
+                                              707 / 1000 * ↑K < ↑{k ∈ R | u (τ i + k) % 8 ≠ 5 * c % 8}.card ∧
+                                                709 / 1000 * ↑A₂.card < ↑A₁.card
+'PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore.odd_c_harmonic_moments_excursion_and_congruence_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

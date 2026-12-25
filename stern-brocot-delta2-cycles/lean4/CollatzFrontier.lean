@@ -1,0 +1,99 @@
+/-
+Copyright (c) 2026 Ignatius Pang.
+SPDX-License-Identifier: Apache-2.0
+-/
+import CollatzAnalytic.AperiodicReductionAndArbitraryKTelescopingCore
+import CollatzAnalytic.SharpK00PhaseTransitionCore
+import CollatzAnalytic.Sharp2DK00K000PhaseTransitionCore
+import CollatzAnalytic.UnconditionalBlockCountWuFloorCore
+import CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore
+import CollatzAnalytic.TruncatedSubshiftKirchhoffCore
+import CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffCore
+import CollatzAnalytic.GeneralPrimeKakutaniCornerCore
+import CollatzAnalytic.MacroChainResolventKirchhoffCore
+import CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore
+import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
+import CollatzAnalytic.ConstantValSuperBlockWuFloorCore
+import CollatzAnalytic.PeriodicPairFinitenessAndWall2BridgeCore
+import CollatzAnalytic.KrasikovMod2bCollapseBase
+import CollatzAnalytic.AscRunAllGlideWuFloorAndWall2Core
+import CollatzAnalytic.KrasikovTelescopingAndSyracuseFloorBridgeCore
+import CollatzAnalytic.CycleAscRunWuFloorAndSuperBlockSchlickeweiCore
+import CollatzAnalytic.KrasikovStationaryMartingaleBase
+import CollatzAnalytic.KrasikovFeketeSpectralCollapseCore
+import CollatzAnalytic.ZeroZeroFreeAllPairCycleAndSuperlogCore
+import CollatzAnalytic.CyclePeriodAscRunFloorBase
+import CollatzAnalytic.CyclePeriodAscRunFloorAndOddCZeroZeroFreeCore
+import CollatzAnalytic.KrasikovPowerMeanCappedEscapeAndP3MartingaleCore
+import CollatzAnalytic.KrasikovBellmanStageOneReachesSeedCore
+import CollatzAnalytic.OddCAscRunBallotAndCycleMedianFloorCore
+import CollatzAnalytic.KrasikovProfiniteVariationalAndThreadCore
+import CollatzAnalytic.OddCBackwardTreeAndTwoPincerCore
+import CollatzAnalytic.KrasikovTwoMapWordBridgeAndPrimitiveRootCore
+import CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore
+import CollatzAnalytic.KrasikovPrimeDichotomyAndHaarSeparationCore
+import CollatzAnalytic.KrasikovHaarMutualSingularityCore
+import CollatzAnalytic.KrasikovConvolutionConductorRigidityCore
+import CollatzAnalytic.KrasikovWordConservationCycleDecayAndEnergyDivergenceCore
+import CollatzAnalytic.KrasikovBellmanPowerScalingCore
+import CollatzAnalytic.KrasikovStrictSubadditivityDefectCore
+import CollatzAnalytic.KrasikovFiniteLevelStrictGapCore
+import CollatzAnalytic.KrasikovHaarLogRatioConservationAndTvDefectCore
+import CollatzAnalytic.KrasikovGeneralWeightLogRatioAndSizeBiasedCore
+import CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapLawAndFiberSandwichCore
+import CollatzAnalytic.KrasikovBellmanMultiScaleTowerAndSpreadExponentCore
+import CollatzAnalytic.KrasikovBellmanKakutaniCornerExplosionAndSyracuseRatioCore
+import CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore
+import CollatzAnalytic.KrasikovBellmanMartingaleQuotientAndL2EnergyCore
+import CollatzAnalytic.KrasikovOperatorL2SandwichAndDoobKLConvergenceCore
+import CollatzAnalytic.KrasikovDoobRankOneMixingAndDirichletEnergyCore
+import CollatzAnalytic.KrasikovDoobTowerNilpotencyAndPolicyKLCore
+import CollatzAnalytic.KrasikovDoobAdjointDonskerVaradhanAndFiberSummabilityCore
+import CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore
+import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
+
+/-!
+# Active Collatz Frontier (`CollatzFrontier`)
+
+Default Collatz-first build entrypoint for `stern-brocot-delta2-cycles/lean4/`, importing
+the active `#596` Wu-horizon strict-ballot reduction, `#620`--`#622` phase transitions and
+zero-axiom block-count exclusion, and `#625`--`#667` Kirchhoff, step-algebra, Pillai-finiteness,
+constant-valuation super-block, Wall-2 suffix-minimum, Krasikov-Lagarias MDP lift duality /
+`mod 2^b` collapse (`#634`), all-`u = 1`-glide `ascRunCount` (`#635`), multi-scale telescoping
+`T_lift` Syracuse density bridge (`#636`), `FrontierCycleWitness` `ascRunCount` /
+`00`-free super-block Schlickewei upgrade (`#637`), Fekete Krasikov spectral collapse &
+non-Wiener `Q_B` log-Jensen escape bridge (`#638`), all-`d` `00`-free positive cycle Wu
+`κ = 9` height bound / general odd-`c` elimination / conditional `#598` finiteness (`#639`),
+universal cycle circuit-count floor / odd-`c` `00`-free finiteness (`#640`), power-mean /
+spike-capped Fekete escape / concrete `p = 3` stationary martingale / `3`-adic anti-starvation (`#641`),
+and standalone pure-Mathlib projective digit-erasure algebra, general-base `(p, b)` Kirchhoff &
+rational-centre/Pillai spines, composite-radix Mahler-Cartier operators, Korec-Znám/Erdős-Selfridge
+disjoint congruence coverings, and cross-modulus commutator equilibrium (`#642`),
+Krasikov-Bellman-Fekete spectral equivalence & Stage-1 `ReachesSeed` bridge (`#643`),
+universal odd-`c` `ascRunCount` strict-ballot exclusion & cycle-period floor (`#644`),
+profinite variational continuity & realising `p`-adic unit thread (`#645`), and
+universal odd-`c` backward-tree Krasikov growth, `3x + 5` basins, & two-pincer closure (`#646`), and
+two-map forward-Collatz profinite transfer, `n`-step parity-word expansion, & Artin primitive-root / non-Wieferich iff (`#647`), and
+level-2 cylinder mass cap, `div2`-closed support, & cyclic log-product inequality across all odd primes (`#648`), and
+odd-prime sub-unit `L^q` dichotomy, exact zero-slack profinite eigenmeasure existence, `p = 3` Kirchhoff sandwich, & uniform Haar TV separation (`#649`), and
+Kahane-Peyriere freezing, exact two-map KL/JS rigidity, & complete `p = 3` Haar mutual singularity (`TV → 1`, `#650`), and
+multiplicative convolution factorisation, Young/entropy non-concentration, Dirichlet spectral envelope, & conductor-shift nilpotency/cascade (`#651`), and
+`n`-step parity-word adjoint conservation, `p`-adic periodic-orbit decay / Kakutani suppression, Plancherel primitive-shell decomposition, & unconditional `p = 3, α = 1` KL/`L^q`/`∑ E_prim` divergence (`#652`), and
+unconditional odd-prime power-scaling inequalities for `klCycleSum`, `klBellmanRadius`, and `feketeKrasikovFloor p α * kirchhoffLamP p α` with non-strict `p = 3` endpoint transfer (`#653`), and
+exact Euler-theorem two-map `klCycleSum` recurrence, zero-loss `rpow` subadditivity defect conservation law & telescoping product, two-root `kirchhoffLamP p s = 1` / `α_KP(p)` bracketing, non-pointwise strict power-scaling criterion bypassing `DE-0380`, and unconditional `p = 3` Haar Cesàro defect limit `-log (kirchhoffLamP 3 α₁) < 0` (`#654`), and
+exact finite-level policy + subadditivity defect conservation identity & Farkas sub-eigenmeasure inequality, unconditional strict finite-`B` Bellman power scaling `(klBellmanRadius p c B α₂) ^ (α₁ / α₂) < klBellmanRadius p c B α₁` for `orderOf (2 : ZMod (p ^ 2)) = p * (p - 1)`, and exact `B → ∞` Fekete strict-scaling transfer criterion (`#655`), and
+exact universal `v`- and `B`-independent Haar log-ratio conservation law `mean log(1 + R(u)⁻¹) = p * α * log 2` (plus unconditional active-cycle bound `≤ p * α * log 2` covering dead-coset primes), Jensen mean & Markov tail lower bounds, explicit TV-to-defect floor bridging TV-non-singular eigenmeasures to `#655` strict Bellman gaps, exact derivative sign flip `-(log λ_p)'(1) = log(4 / p)`, and unconditional `α = 81 / 100` prime cutoff (`p = 3` vs. `p ≥ 5`, `#656`), and
+exact general-weight log-ratio master identity (for any `ν` and `v > 0`, recovering `#656` at constant `ν`), exact Bellman slack cancellation of `log μ₂` in `nuLogShiftDefect`, zero-TV eigenmeasure Jensen-mean and Markov-to-defect floor under any log-shift cap, and unconditional size-biased `π₁` log-Jensen lower bound `log λ_p(α) + KL(π₁ || μ_Haar)` (`#657`), and
+exact nonlinear Bellman eigenvector two-map law (`v u = 2^{-α} v(2u)` off-shell, `×2`-equivariant optimal adversary lifts explaining `DE-0378`, shell two-map min/max sandwich), universal all-odd-prime Haar shell log-ratio conservation without `orderOf`, exact shell reduction of `bellmanPotentialLogShift`, global 1-digit fiber-oscillation eigenvalue sandwich, and `Q1` limit criterion (`#658`), and
+multi-scale cylinder extrema two-map hierarchy (`cylMin`, `cylMax`, `cylSpan`), exact pointwise Green's function sandwich & super/sub-eigenvector descent, `K`-step `klLiftIter` & `normalizedSyracuseDensity` eigenvector sandwich, `L¹` span recurrence, global `(min v / mean v)^{1/(B-1)} ≤ μ / λ_p(α) ≤ feketeKrasikovFloor p α` quantifying `DE-0377`, and sub-exponential spread `Q1` criterion (`#659`), and
+profinite Kakutani corner fixed-point lift (`oddChildModP_kakutaniCornerModP_eq`), linear Syracuse density corner growth & exact `log_2(p / (p - 1))` threshold, unconditional proof of `DE-0377` (`(3/2)^{B-1} ≤ max v / min v` at `p = 3, α = 1` and exponential divergence for all `α > s_sing(p)`), extremal pinch between `v` and `h_{B-1}`, `v / h_{B-1}` quotient-spread sandwich, and sharpness equivalence (`#660`), and
+division-free multi-scale Syracuse density step-ratio Markov monotonicity, Fekete boost & Kakutani upper floor, exact Doob `h`-transform Markov Bellman equation for `q_B = v_B / h_{B-1}`, off-shell `×2`-invariance & on-shell convex-combination sandwich, fiber-step-ratio eigenvalue pinch, and supremum-root Fekete convergence (`#661`), and
+universal rank-1 stationary `p`-adic martingale conservation, exact `L²` two-map energy identity & `p = 3` vs. `p ≥ 5` Foil-2 dichotomy at `α = 1`, exact martingale Doob `h`-transform Bellman equation with strict sub-unit fiber pinch, zero-LP strict `ρ_B < 1` criterion, and supremum-root Fekete convergence (`#662`), and
+square-root-free two-sided `L²` operator sandwich for `klCycleSum` (`[3/5, 5/3]` at `p = 3, α = 1` vs. `≥ 7p/27 ≥ 35/27` signed expansion for `p ≥ 5`), stationary `π`-measure-preserving dead-coset-safe Doob Markov operator `L²` contraction, exact `KL(π || μ_Haar)` increment & `fiberMin` quadratic lower bound, exact `p = 3` bridge `statSyracuseDensity 3 1 = kirchhoffWeight` with `L²`/`L^p`/Orlicz & `fiberMin → 1` Haar-fraction convergence, and `p = 3` vs. `p ≥ 5` Foil-2 subquadratic `L^{9/5}` / increment dichotomy (`#663`), and
+exact `B`-step rank-1 fiber-average mixing of `klLiftIter / λ_p(α)^K` to `statSyracuseDensity · E_Haar[f]`, pointwise Bellman quotient ceiling `q_B ≤ ρ_B^{-B} E_π[q_B]` & dead-coset `klBellmanRadius = 0` corollary, exact `L²(π)` conditional-variance Dirichlet identity, `L¹(π)` slack & `L^s(π)` harmonic contraction (`s ≥ 1`), `L²(π)` Dirichlet-plus-harmonic eigenpair decomposition, sharp Pinsker/KL bound `2 TV_π(q_B, 1)² ≤ KL(q_B || π_{B-1}) ≤ B log(ρ_B⁻¹)` with sublinear-gap `TV → 0` corollary, unconditional `p = 3, α = 1` eigenvector `L^q` (`1 < q < 2`) / `L²` domination by `ρ_B^{-B}`, and `p = 3` vs. `p ≥ 5` Foil-2 ceiling dichotomy (`#664`), and
+exact Doob tower conditional-expectation intertwining (`Π_{B+1} ∘ P_{B+1} = P_B ∘ Π_B`), `L²(π)` Pythagoras & singular-value contraction, `B`-step rank-1 nilpotency of `A_B = Π_B ∘ P_B` off dead cosets, pointwise `K`-step harmonic Renyi Bellman quotient ceiling `ρ^{K s} q(u)^s H_{B, K, s}(u) ≤ E_π[q^s]` (`s ≥ 1`), exact optimal-policy log-Laplace identity, exact parameter-free time-reversed kernel `Q_B` KL chain rule & section-mass lower bound, and `p = 3` vs. `p ≥ 5` Foil-2 reversed-KL dichotomy at `α = 1` (`#665`), and
+parameter-free adjoint reverse-projection Markov chain `M_B^{rev}` (`L²(π_{B-1})` adjointness to `A_B`, stationarity, universal `B`-step rank-1 nilpotency including dead cosets), policy-section conservation (`E_π[p Z_σ] = E_Haar[h_B(σ)]`, `E_Haar[p Z_σ] = 1` for `B ≥ 2`, exact `D_π` similarity), zero-Jensen-gap Donsker-Varadhan principle at the Doob-twisted bi-eigenpair chain `(tmu, tQ)`, exact section-mass Pythagorean & `M_B^{rev}` + lift-share `θ_σ` KL splits, `B`-step data-processing ceiling `(1 / B) KL(tmu || π_{B-1}) + E[-log θ_σ] ≤ log(p / ρ)`, all-policy Pinsker `L²(π)`-summability with `E_{π_B}[3 Z_{σ_{B+1}}] → 1` at `p = 3, α = 1`, and sharp `p = 3` vs. `∀ p ≥ 5` Foil-2 dichotomy (`#666`), and
+exact truncated-geometric kernel formulas for `Q_B`, `M_B^{rev}`, and `θ_σ` (including dead cosets and Wieferich primes), closed-form row entropy `H(M_B^{rev}) < H_∞(α)`, exact KL-to-thermodynamic-free-energy identity, zero-gap variational pressure principle at `(tmu, tQ)`, finite-`d_{B+1}` geometric entropy ceiling, algebraic binary-KL Pinsker floor on `φ_α(v)`, exact two-term non-negative split, wrapped-lift Markov decay, and sharp `p = 3` vs. `∀ p ≥ 5` Foil-2 dichotomy at `α = 1` (`#667`) theorems.
+-/
+
+/- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-24 -/

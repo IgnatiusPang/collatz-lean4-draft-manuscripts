@@ -220,6 +220,187 @@ class SymbolicKirchhoffOperatorEngine(BaseDomainAnalyzer):
             out["lean389_mismatches"] = len(mismatches)
         return out
 
+    def run_doob_geometric_kernel_and_free_energy_667_audit(
+        self,
+        frac_cases: Sequence[Tuple[int, int, int]] = (
+            (3, 1, 1), (3, 1, 2), (3, -1, 1), (3, -1, 2),
+            (3, 5, 1), (3, 5, 2), (5, 1, 1), (5, 1, 2),
+            (7, 1, 1), (7, 1, 2),
+        ),
+        fe_cases: Sequence[Tuple[int, int, int, float]] = (
+            (3, 1, 2, 1.0), (3, 1, 3, 1.0), (3, 1, 4, 1.0),
+            (3, 1, 2, 0.5), (5, 1, 2, 1.0), (5, 1, 3, 1.0),
+            (7, 1, 2, 1.0),
+        ),
+    ) -> Dict[str, object]:
+        """Run exact Fraction and thermodynamic free-energy parity audit for Lean `#667`."""
+        return _run_667_audit_impl(frac_cases, fe_cases)
+
+
+def _euler_totient_ppow(p: int, k: int) -> int:
+    return (p - 1) * (p ** (k - 1)) if k >= 1 else 1
+
+
+def _two_order_p(p: int, k: int) -> int:
+    mod_pk = p ** k
+    tot = _euler_totient_ppow(p, k)
+    divs = tuple(filter(lambda d: tot % d == 0 and pow(2, d, mod_pk) == 1, range(1, tot + 1)))
+    return divs[0]
+
+
+def _odd_child_mod_p(p: int, c: int, k: int, w: int) -> int:
+    mod_pk = p ** k
+    inv2 = (mod_pk + 1) // 2
+    return ((p * w + c) * inv2) % mod_pk
+
+
+def _div2_pow_p(p: int, k: int, i: int, s: int) -> int:
+    mod_pk = p ** k
+    inv2 = (mod_pk + 1) // 2
+    return (s * pow(inv2, i, mod_pk)) % mod_pk
+
+
+def _coprime_mod_p(p: int, k: int) -> Tuple[int, ...]:
+    return tuple(filter(lambda u: u % p != 0, range(1, p ** k)))
+
+
+def _geom_kernel_frac_alpha1(p: int, k: int, idx: int) -> Fraction:
+    d_ord = _two_order_p(p, k)
+    return Fraction(1 << (d_ord - 1 - idx), (1 << d_ord) - 1)
+
+
+def _geom_kernel_float(p: int, k: int, alpha: float, idx: int) -> float:
+    d_ord = _two_order_p(p, k)
+    q = 2.0 ** (-alpha)
+    return ((1.0 - q) / (1.0 - (q ** d_ord))) * (q ** idx)
+
+
+def _neg_mul_log(x: float) -> float:
+    return 0.0 if x <= 0.0 else -x * math.log(x)
+
+
+def _audit_667_exact_fraction_case(p: int, c: int, b_lvl: int) -> Dict[str, object]:
+    """Verify exact Fraction equality for Q_B, M_B^{rev}, and theta_sigma at alpha = 1."""
+    d_b, d_b1 = _two_order_p(p, b_lvl), _two_order_p(p, b_lvl + 1)
+    tot_b1, mod_b, mod_b1 = _euler_totient_ppow(p, b_lvl + 1), p ** b_lvl, p ** (b_lvl + 1)
+    states_b, states_b1 = _coprime_mod_p(p, b_lvl), _coprime_mod_p(p, b_lvl + 1)
+    pref_q = Fraction(1 << (tot_b1 - 1), (1 << tot_b1) - 1)
+    ratio_c = Fraction((1 << d_b) - 1, 1 << d_b) / Fraction((1 << d_b1) - 1, 1 << d_b1)
+
+    def _check_w(w: int) -> Tuple[bool, bool, bool]:
+        s_w = _odd_child_mod_p(p, c, b_lvl + 1, w)
+        orb_b1 = dict(map(lambda i: (_div2_pow_p(p, b_lvl + 1, i, s_w), i), range(d_b1)))
+        orb_b = dict(map(lambda j: (_div2_pow_p(p, b_lvl, j, s_w % mod_b), j), range(d_b)))
+        q_acc = reduce(
+            lambda acc, j: {**acc, _div2_pow_p(p, b_lvl + 1, j, s_w): acc.get(_div2_pow_p(p, b_lvl + 1, j, s_w), Fraction(0)) + pref_q * Fraction(1, 1 << j)},
+            range(tot_b1),
+            {},
+        )
+        q_ok = all(map(lambda r: q_acc.get(r, Fraction(0)) == (_geom_kernel_frac_alpha1(p, b_lvl + 1, orb_b1[r]) if r in orb_b1 else Fraction(0)), states_b1))
+        m_map = dict(map(
+            lambda u: (u, sum(map(lambda kj: _geom_kernel_frac_alpha1(p, b_lvl + 1, orb_b1[u + kj * mod_b]) if (u + kj * mod_b) in orb_b1 else Fraction(0), range(p)), Fraction(0))),
+            states_b,
+        ))
+        m_ok = all(map(lambda u: m_map[u] == (_geom_kernel_frac_alpha1(p, b_lvl, orb_b[u]) if u in orb_b else Fraction(0)), states_b))
+        th_ok = all(map(
+            lambda u: True if u not in orb_b1 else (
+                m_map[u] > 0 and (_geom_kernel_frac_alpha1(p, b_lvl + 1, orb_b1[u]) / m_map[u]) == ratio_c * Fraction(1, 1 << ((orb_b1[u] // d_b) * d_b))
+            ),
+            states_b,
+        ))
+        return (q_ok, m_ok, th_ok)
+
+    res = tuple(map(_check_w, states_b))
+    return {
+        "p": p, "c": c, "B": b_lvl, "d_B": d_b, "d_B1": d_b1,
+        "exact_q_match": all(map(lambda t: t[0], res)),
+        "exact_mrev_match": all(map(lambda t: t[1], res)),
+        "exact_theta_match": all(map(lambda t: t[2], res)),
+    }
+
+
+def _audit_667_free_energy_case(p: int, c: int, b_lvl: int, alpha: float) -> Dict[str, object]:
+    """Compute Bellman policy, Doob-twisted chain, and verify `#667` thermodynamic identities."""
+    d_b, d_b1, mod_b = _two_order_p(p, b_lvl), _two_order_p(p, b_lvl + 1), p ** b_lvl
+    states_b = _coprime_mod_p(p, b_lvl)
+    n_st = len(states_b)
+    lam_p = (float(p) ** (alpha - 1.0)) / ((2.0 ** alpha) - 1.0)
+    orbs_b1 = tuple(map(lambda w: dict(map(lambda i: (_div2_pow_p(p, b_lvl + 1, i, _odd_child_mod_p(p, c, b_lvl + 1, w)), i), range(d_b1))), states_b))
+    q_w = tuple(map(lambda i: _geom_kernel_float(p, b_lvl + 1, alpha, i), range(d_b1)))
+    lift_rows = tuple(map(
+        lambda u: tuple(map(
+            lambda j: tuple(map(lambda pair: (pair[0], float(p) * q_w[pair[1][u + j * mod_b]]), filter(lambda pair: (u + j * mod_b) in pair[1], enumerate(orbs_b1)))),
+            range(p),
+        )),
+        states_b,
+    ))
+
+    def _bellman_step(v_vec: Tuple[float, ...], _it: int) -> Tuple[float, ...]:
+        raw = tuple(map(lambda u_l: min(map(lambda cols: sum(map(lambda wc: wc[1] * v_vec[wc[0]], cols), 0.0), u_l)), lift_rows))
+        m_max = max(raw)
+        return tuple(map(lambda x: x / m_max if m_max > 0 else 1.0, raw))
+
+    v_star = reduce(_bellman_step, range(400), tuple(map(lambda _i: 1.0, range(n_st))))
+    raw_v = tuple(map(lambda u_l: tuple(map(lambda cols: sum(map(lambda wc: wc[1] * v_star[wc[0]], cols), 0.0), u_l)), lift_rows))
+    opt_j = tuple(map(lambda vals: min(range(p), key=lambda j: vals[j]), raw_v))
+    pos_ui = tuple(filter(lambda ui: v_star[ui] > 1e-15, range(n_st)))
+    rho = sum(map(lambda ui: raw_v[ui][opt_j[ui]] / v_star[ui], pos_ui), 0.0) / float(len(pos_ui))
+    mu_val = rho * lam_p
+    sig_u = tuple(map(lambda ui: states_b[ui] + opt_j[ui] * mod_b, range(n_st)))
+    mat_a = tuple(map(lambda wi: tuple(map(lambda ui: (float(p) * q_w[orbs_b1[wi][sig_u[ui]]]) if sig_u[ui] in orbs_b1[wi] else 0.0, range(n_st))), range(n_st)))
+    step_m = tuple(map(lambda wi: tuple(map(lambda ui: orbs_b1[wi][sig_u[ui]] if sig_u[ui] in orbs_b1[wi] else -1, range(n_st))), range(n_st)))
+
+    def _left_step(nu_vec: Tuple[float, ...], _it: int) -> Tuple[float, ...]:
+        nxt = tuple(map(lambda wi: sum(map(lambda ui: mat_a[wi][ui] * nu_vec[ui], range(n_st)), 0.0), range(n_st)))
+        m_max = max(nxt)
+        return tuple(map(lambda x: x / m_max if m_max > 0 else 1.0, nxt))
+
+    nu_star = reduce(_left_step, range(500), tuple(map(lambda _i: 1.0, range(n_st))))
+    z_norm = sum(map(lambda ui: nu_star[ui] * v_star[ui], range(n_st)), 0.0)
+    tmu = tuple(map(lambda ui: (nu_star[ui] * v_star[ui]) / z_norm, range(n_st)))
+    tq = tuple(map(lambda wi: tuple(map(lambda ui: (mat_a[wi][ui] * nu_star[ui]) / (rho * nu_star[wi]) if nu_star[wi] > 0.0 else 0.0, range(n_st))), range(n_st)))
+    v_bar = 1.0 + sum(map(lambda wi: sum(map(lambda ui: (tmu[wi] * tq[wi][ui]) * float(step_m[wi][ui]) if step_m[wi][ui] >= 0 else 0.0, range(n_st)), 0.0), range(n_st)), 0.0)
+    h_rate = sum(map(lambda wi: tmu[wi] * sum(map(lambda ui: _neg_mul_log(tq[wi][ui]), range(n_st)), 0.0), range(n_st)), 0.0)
+    h_max = v_bar * math.log(v_bar) - ((v_bar - 1.0) * math.log(v_bar - 1.0) if v_bar > 1.0 else 0.0)
+    h_max_trunc = h_max + math.log(1.0 - (((v_bar - 1.0) / v_bar) ** d_b1)) if v_bar > 1.0 else 0.0
+    phi_alpha = (alpha * math.log(2.0)) * v_bar - math.log((2.0 ** alpha) - 1.0) - h_max
+    pinsker_floor = 2.0 * v_bar * ((1.0 / v_bar - (1.0 - (2.0 ** (-alpha)))) ** 2)
+    fe_res = abs((math.log(mu_val) + math.log(1.0 - (2.0 ** (-float(d_b1) * alpha)))) - (alpha * (math.log(float(p)) - v_bar * math.log(2.0)) + h_rate))
+    wrapped_prob = sum(map(lambda wi: sum(map(lambda ui: tmu[wi] * tq[wi][ui] if step_m[wi][ui] >= d_b else 0.0, range(n_st)), 0.0), range(n_st)), 0.0)
+    wrapped_cap = math.log(float(p) / rho) / (float(d_b) * alpha * math.log(2.0))
+    row_h = sum(map(lambda j: _neg_mul_log(_geom_kernel_float(p, b_lvl, alpha, j)), range(d_b)), 0.0)
+    h_inf = ((2.0 ** (-alpha)) * alpha * math.log(2.0)) / (1.0 - (2.0 ** (-alpha))) - math.log(1.0 - (2.0 ** (-alpha)))
+    x_db = 2.0 ** (-float(d_b) * alpha)
+    h_defect_closed = -math.log1p(-x_db) + (float(d_b) * x_db / (1.0 - x_db)) * (alpha * math.log(2.0))
+    row_ok = (h_defect_closed > 0.0 and row_h <= h_inf + 1e-14) and (
+        (row_h > math.log(3.0)) if (p == 3 and b_lvl >= 2 and abs(alpha - 1.0) < 1e-12)
+        else (row_h <= 2.0 * math.log(2.0) + 1e-14 and 2.0 * math.log(2.0) < math.log(float(p))) if (p >= 5 and abs(alpha - 1.0) < 1e-12) else True
+    )
+    return {
+        "p": p, "c": c, "B": b_lvl, "alpha": alpha, "d_B": d_b, "d_B1": d_b1,
+        "rho": rho, "mu": mu_val, "v_bar": v_bar, "H_rate": h_rate, "H_max": h_max,
+        "H_max_trunc": h_max_trunc, "non_geom_gap": h_max_trunc - h_rate,
+        "phi_alpha": phi_alpha, "pinsker_floor": pinsker_floor, "free_energy_residual": fe_res,
+        "wrapped_prob": wrapped_prob, "wrapped_markov_cap": wrapped_cap,
+        "row_entropy_Mrev": row_h, "H_inf": h_inf, "row_entropy_defect": h_defect_closed, "row_ok": row_ok,
+        "identities_ok": (fe_res < 1e-10 and phi_alpha >= pinsker_floor - 1e-12 and pinsker_floor >= 0.0 and (h_max_trunc - h_rate) >= -1e-12 and wrapped_prob <= wrapped_cap + 1e-12 and row_ok),
+    }
+
+
+def _run_667_audit_impl(
+    frac_cases: Sequence[Tuple[int, int, int]],
+    fe_cases: Sequence[Tuple[int, int, int, float]],
+) -> Dict[str, object]:
+    frac_rows = tuple(map(lambda cfg: _audit_667_exact_fraction_case(cfg[0], cfg[1], cfg[2]), frac_cases))
+    fe_rows = tuple(map(lambda cfg: _audit_667_free_energy_case(cfg[0], cfg[1], cfg[2], cfg[3]), fe_cases))
+    frac_ok = all(map(lambda r: bool(r["exact_q_match"]) and bool(r["exact_mrev_match"]) and bool(r["exact_theta_match"]), frac_rows))
+    fe_ok = all(map(lambda r: bool(r["identities_ok"]), fe_rows))
+    return {
+        "milestone": "#667", "collatz_conjecture_closed": False,
+        "frac_ok": frac_ok, "fe_ok": fe_ok, "all_ok": frac_ok and fe_ok,
+        "frac_cases": list(frac_rows), "free_energy_cases": list(fe_rows),
+    }
+
 
 class DisjointPatternFormulaFitter(BaseDomainAnalyzer):
     """Fits `w * d(ReachesSeed(w) cap [1, 2^B)) ~ kappa * h_r(w mod 3^r)` & tracks `DE-0136`."""

@@ -1,6 +1,6 @@
 name = "post_tao_density_bridge"
 version = "0.1.0"
-defaultTargets = ["KernelVerification"]
+defaultTargets = ["PostTaoCore"]
 
 [[require]]
 name = "mathlib"
@@ -16,4 +16,13 @@ name = "PostTaoBridge"
 globs = ["PostTaoBridge.*"]
 
 [[lean_lib]]
+name = "PostTaoCore"
+globs = ["PostTaoCore"]
+
+[[lean_lib]]
+name = "OddCFrontier"
+globs = ["OddCFrontier"]
+
+[[lean_lib]]
 name = "KernelVerification"
+globs = ["KernelVerification", "KernelVerification.*"]

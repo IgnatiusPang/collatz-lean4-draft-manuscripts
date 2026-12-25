@@ -300,7 +300,7 @@ class TestWall1LabSprintsD(unittest.TestCase):
         self.assertEqual(Base3BitOps().pop2(0b10110), 3)
         self.assertEqual(Base3BitOps().sum_digits_base3(26), 6)
         analyzer_names = tuple(filter(lambda k: k.endswith("Analyzer"), cbr.__all__))
-        self.assertEqual(len(analyzer_names), 96)
+        self.assertEqual(len(analyzer_names), 100)
         self.assertIn("DisjointSetViewAnalyzer", analyzer_names)
         self.assertIn("HypercubePartitionAnalyzer", analyzer_names)
         self.assertIn("CordobaKakeyaTubeAnalyzer", analyzer_names)
