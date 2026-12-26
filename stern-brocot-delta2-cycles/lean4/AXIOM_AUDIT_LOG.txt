@@ -30096,6 +30096,90 @@ CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditiona
 'CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core : (∀ {p M k r : ℕ} {c : ℤ}
+    {α : ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          0 < α →
+            r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1) →
+              (∀ j < k,
+                  CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M + 1) j r ∉
+                    CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell p c (1 + M)) →
+                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1) r =
+                  2 ^ (-↑k * α) *
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                      (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M + 1) k r)) ∧
+  (∀ {p M k u : ℕ} {c : ℤ} {α : ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          ¬↑p ∣ c →
+            0 < α →
+              1 ≤ M →
+                u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M) →
+                  (∀ j < k,
+                      CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M) j u ∉
+                        CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell p c M) →
+                    0 < CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M u →
+                      CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.missingDigitEntropy p c α M u =
+                        CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.missingDigitEntropy p c α M
+                          (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M) k u)) ∧
+    (∀ {p M : ℕ} {c : ℤ} {α : ℝ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+        0 < α →
+          orderOf 2 = p - 1 →
+            (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1)).inf' ⋯
+                  (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)) =
+                (CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c (1 + M + 1)).inf' ⋯
+                  (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)) ∧
+              (CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c (1 + M + 1)).inf' ⋯
+                  (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)) =
+                2 ^ (-↑(p - 2) * α) *
+                  (CollatzAnalytic.KrasikovHalvingChainEntryBandBase.exitBand p c (1 + M + 1)).inf' ⋯
+                    (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1))) ∧
+      (∀ {M : ℕ} {α : ℝ},
+          0 < α →
+            orderOf 2 = 3 ∧
+              3 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 (1 + M + 1) ∧
+                3 ∉ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.activeTwoCoset 7 1 (1 + M + 1) ∧
+                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 7 1 α (M + 1) 3 = 0) ∧
+        (∀ {p : ℕ} {α : ℝ} {f : ℕ → ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                0 < α →
+                  orderOf 2 = p - 1 →
+                    (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+                      Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                        (∀ᶠ (M : ℕ) in Filter.atTop,
+                            ∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p 1 (1 + M + 1),
+                              f M ≤
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α (M + 1)
+                                  u) →
+                          CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+          ∀ {p : ℕ} {α : ℝ} {B : ℕ → Finset ℕ} {k_max : ℕ → ℕ} {f : ℕ → ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                0 < α →
+                  (∀ (M : ℕ), (B M).Nonempty) →
+                    Filter.Tendsto (fun M => ↑(k_max M) / ↑M) Filter.atTop (nhds 0) →
+                      (∀ᶠ (M : ℕ) in Filter.atTop,
+                          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1),
+                            ∃ k ≤ k_max M,
+                              CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M + 1) k r ∈ B M ∧
+                                ∀ j < k,
+                                  CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M + 1) j r ∉
+                                    CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell p 1
+                                      (1 + M)) →
+                        (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+                          Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                            (∀ᶠ (M : ℕ) in Filter.atTop,
+                                ∀ v ∈ B M,
+                                  f M ≤
+                                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α
+                                      (M + 1) v) →
+                              CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1
+'CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

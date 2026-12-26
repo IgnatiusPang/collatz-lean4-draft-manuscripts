@@ -56,6 +56,7 @@ import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
 import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core
 import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
+import CollatzAnalytic.KrasikovHalvingChainEntryBandCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -115,7 +116,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#676` (`KrasikovSubexpMinToQ1Bridge`), and
 - `#677` (`KrasikovSpineTiltInvarianceAndBulkDecouplingCore`), and
 - `#678` (`KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core`), and
-- `#679` (`KrasikovPoleConditionalEntropyFloorCore`).
+- `#679` (`KrasikovPoleConditionalEntropyFloorCore`), and
+- `#680` (`KrasikovHalvingChainEntryBandCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -329,5 +331,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Cramer-Kakutani Pole-Conditional Digit-Entropy Floor (#679)
 #check @CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core
 #print axioms CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core
+
+-- Halving-Chain Entry-Band Confinement & 2-Power Scaling Invariance (#680)
+#check @CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core
+#print axioms CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/
