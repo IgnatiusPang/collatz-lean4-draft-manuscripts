@@ -36,53 +36,7 @@ open CollatzAnalytic.KrasikovFiniteLevelStrictGapBase
 open CollatzAnalytic.KrasikovHaarLogRatioConservationBase
 open CollatzAnalytic.KrasikovGeneralWeightLogRatioBase
 
-/-! ## 1. Local Helpers -/
-
-private lemma coprimeModP_card_succ_gw {p B : ℕ} (hp : p.Prime) (hB : 1 ≤ B) :
-    (coprimeModP p (B + 1)).card = p * (coprimeModP p B).card := by
-  have hc : ∀ k, 1 ≤ k → (coprimeModP p k).card = Nat.totient (p ^ k) := fun k hk => by
-    rw [Nat.totient_eq_card_coprime]
-    congr 1; ext u; simp only [coprimeModP_mem_iff, Finset.mem_filter, Finset.mem_range]
-    refine and_congr_right fun _ => ?_
-    rw [Nat.coprime_pow_left_iff (by omega : 0 < k), hp.coprime_iff_not_dvd]
-    exact ⟨fun hne hd => hne (Nat.mod_eq_zero_of_dvd hd), fun hnd hz => hnd (Nat.dvd_of_mod_eq_zero hz)⟩
-  rw [hc (B + 1) (by omega), hc B hB,
-      Nat.totient_prime_pow hp (by omega : 0 < B + 1),
-      Nat.totient_prime_pow hp (by omega : 0 < B)]
-  have hpow : p ^ (B + 1 - 1) = p * p ^ (B - 1) := by
-    rw [show B + 1 - 1 = (B - 1) + 1 by omega, pow_succ']
-  rw [hpow]; ring
-
-private lemma convexOn_log_one_add_exp_neg_gw :
-    ConvexOn ℝ Set.univ (fun y : ℝ => Real.log (1 + Real.exp (-y))) := by
-  let g : ℝ → ℝ := fun y => Real.log (1 + Real.exp (-y))
-  let g' : ℝ → ℝ := fun y => -(1 + Real.exp y)⁻¹
-  have hd1 : ∀ y : ℝ, HasDerivAt g (g' y) y := fun y => by
-    have h1 : HasDerivAt (fun z : ℝ => 1 + Real.exp (-z)) (-Real.exp (-y)) y := by
-      simpa using ((Real.hasDerivAt_exp (-y)).comp y (hasDerivAt_neg y)).const_add 1
-    have hpos : 1 + Real.exp (-y) ≠ 0 := by linarith [Real.exp_pos (-y)]
-    exact (h1.log hpos).congr_deriv (by
-      dsimp [g']
-      have hmul : Real.exp y * Real.exp (-y) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-      field_simp [hpos, (by linarith [Real.exp_pos y] : 1 + Real.exp y ≠ 0)]
-      nlinarith [hmul])
-  have hd2 : ∀ y : ℝ, HasDerivAt g' (Real.exp y / (1 + Real.exp y) ^ 2) y := fun y => by
-    have h1 : HasDerivAt (fun z : ℝ => 1 + Real.exp z) (Real.exp y) y :=
-      (Real.hasDerivAt_exp y).const_add 1
-    have hpos : 1 + Real.exp y ≠ 0 := by linarith [Real.exp_pos y]
-    exact (h1.inv hpos).neg.congr_deriv (by field_simp [hpos])
-  refine convexOn_of_deriv2_nonneg convex_univ
-    (continuous_iff_continuousAt.mpr fun y => (hd1 y).continuousAt).continuousOn
-    (fun y _ => (hd1 y).differentiableAt.differentiableWithinAt)
-    (fun y _ => by
-      have heq : deriv g = g' := funext fun z => (hd1 z).deriv
-      rw [heq]; exact (hd2 y).differentiableAt.differentiableWithinAt)
-    (fun y _ => by
-      have heq : deriv g = g' := funext fun z => (hd1 z).deriv
-      rw [Function.iterate_succ_apply', Function.iterate_one, heq, (hd2 y).deriv]
-      positivity)
-
-/-! ## 2. Recovery of `#656` Haar Conservation at Constant `ν` -/
+/-! ## 1. Recovery of `#656` Haar Conservation at Constant `ν` -/
 
 theorem klCycleSum_nu_log_master_recovers_haar {p B : ℕ} {c : ℤ} {α₁ α₂ : ℝ} {v : ℕ → ℝ}
     (hp : p.Prime) (hp_odd : p % 2 = 1) (hc : ¬ ((p : ℤ) ∣ c))
@@ -130,7 +84,7 @@ theorem klCycleSum_nu_log_master_recovers_haar {p B : ℕ} {c : ℤ} {α₁ α�
       ∑ r ∈ coprimeModP p (B + 1), a * klMatrixCoeff p c (B + 1) α₁ r u =
       kirchhoffLamP p α₁ * (C.card : ℝ)⁻¹ := fun u hu => by
     rw [← Finset.mul_sum, klMatrixCoeff_col_sum hp hp_odd hc hB hα₁ hu]
-    dsimp [a]; rw [coprimeModP_card_succ_gw hp hB, Nat.cast_mul]
+    dsimp [a]; rw [coprimeModP_card_succ hp hB, Nat.cast_mul]
     have hp_ne : (p : ℝ) ≠ 0 := by exact_mod_cast hp.ne_zero
     field_simp [hp_ne]; rfl
   rw [hdl_zero, mul_zero, add_zero, hsum_nu, mul_one,
@@ -199,7 +153,7 @@ theorem eigenmeasure_log_shift_cap_implies_nu_defect_floor
     exact (le_div_iff₀' hμ₁).mpr hup
   have h2 : (Real.exp C - 1)⁻¹ ≤ ∑ u ∈ S, ν B u * klChildRatio p c B α₂ v u := by
     set ybar : ℝ := ∑ u ∈ S, ν B u * Real.log (klChildRatio p c B α₂ v u)
-    have hj1 := convexOn_log_one_add_exp_neg_gw.map_sum_le hν_nn hνB_sum
+    have hj1 := convexOn_log_one_add_exp_neg.map_sum_le hν_nn hνB_sum
       (fun u _ => Set.mem_univ (Real.log (klChildRatio p c B α₂ v u)))
     simp only [smul_eq_mul] at hj1
     have hsimp1 : ∑ u ∈ S, ν B u * Real.log (1 + Real.exp (-Real.log (klChildRatio p c B α₂ v u))) =
@@ -296,7 +250,7 @@ theorem sizeBiased_pi1_log_jensen_lower {p B : ℕ} {c : ℤ} {α : ℝ} {v : �
     have h := klCycleSum_sum_eq_mul_lam (c := c) (v := fun _ => 1) hp hp_odd hc hB hα
     simpa [Z, S, R, U, Finset.sum_const, nsmul_eq_mul] using h
   have hZ_eq_cardR : Z = kirchhoffLamP p α * (R.card : ℝ) := by
-    rw [hZ_eq, coprimeModP_card_succ_gw hp hB, Nat.cast_mul]; ring
+    rw [hZ_eq, coprimeModP_card_succ hp hB, Nat.cast_mul]; ring
   have hlam_pos := kirchhoffLamP_pos hp hα
   have hcardR_pos : (0 : ℝ) < (R.card : ℝ) := by exact_mod_cast (coprimeModP_nonempty hp (by omega)).card_pos
   have hZ_pos : 0 < Z := by rw [hZ_eq_cardR]; exact mul_pos hlam_pos hcardR_pos

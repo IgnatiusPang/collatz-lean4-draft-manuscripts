@@ -11,6 +11,7 @@ import CollatzAnalytic.TwoLogPadeBeukersSharp
 import CollatzAnalytic.LinearDefectPolyBoxExclusion
 import CollatzAnalytic.Tier3CNoSkippingValleyLadder
 import CollatzAnalytic.SharpEntropyCarryAndTilt
+import CollatzAnalytic.MultiCutTowerAndBoundedZeroRunGhostEvacuationCore
 
 /-!
 # Method 3: Full-Horizon Beukers–Rhin Lock & Exact `H₂(log₃ 2)` Valley Bound
@@ -122,10 +123,6 @@ private lemma two_pow_mul_iterShortcut_le_non_drop (K y₀ : ℕ)
                 (1 + 1 / (3 * (2 : ℝ) ^ K)) ^ (onesTotal t w + 1) := by
                 rw [pow_succ, pow_succ]; ring
 
-private lemma onesTotal_le_len (K : ℕ) (w : ℕ → Bool) : onesTotal K w ≤ K := by
-  unfold onesTotal
-  exact le_trans (Finset.card_filter_le (Finset.range K) (fun i => w i = true)) (by simp)
-
 private lemma nat_le_two_pow_self (K : ℕ) : K ≤ 2 ^ K := by
   induction K with
   | zero => simp
@@ -156,7 +153,7 @@ theorem full_shell_strict_valley_forces_two_pow_lt_three_pow :
   have hle32 : 3 ^ onesTotal K (fun k => iterShortcut k y₀ % 2 == 1) ≤ 2 ^ K := Nat.not_lt.mp hnot
   let w : ℕ → Bool := fun k => iterShortcut k y₀ % 2 == 1
   let A : ℕ := onesTotal K w
-  have hA_le_K : A ≤ K := onesTotal_le_len K w
+  have hA_le_K : A ≤ K := MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.onesTotal_le_len K w
   have hnondrop : ∀ t ≤ K, 2 ^ K ≤ iterShortcut t y₀ := by
     intro t _
     cases t with

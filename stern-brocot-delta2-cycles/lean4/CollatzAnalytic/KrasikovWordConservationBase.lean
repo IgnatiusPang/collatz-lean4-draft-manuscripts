@@ -104,22 +104,6 @@ private lemma two_mul_div2ModP_modEq {p k x : ℕ} (hp_odd : p % 2 = 1) :
       (x : ℤ) * ((p ^ k : ℕ) : ℤ) + (x : ℤ) by linear_combination (x : ℤ) * h2m] at h2
   exact h2.trans (Int.modEq_iff_dvd.mpr ⟨-(x : ℤ), by ring⟩)
 
-private lemma two_mul_oddChildModP_modEq {p k x : ℕ} {c : ℤ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) :
-    (2 : ℤ) * (oddChildModP p c (k + 1) x : ℤ) ≡ (p : ℤ) * (x : ℤ) + c
-      [ZMOD ((p ^ (k + 1) : ℕ) : ℤ)] := by
-  have h2m : (2 : ℤ) * (((p ^ (k + 1) + 1) / 2 : ℕ) : ℤ) = ((p ^ (k + 1) : ℕ) : ℤ) + 1 := by
-    exact_mod_cast two_mul_inv2_pow_p hp_odd (k := k + 1)
-  have h1 : (oddChildModP p c (k + 1) x : ℤ) ≡
-      ((p : ℤ) * (x : ℤ) + c) * (((p ^ (k + 1) + 1) / 2 : ℕ) : ℤ)
-      [ZMOD ((p ^ (k + 1) : ℕ) : ℤ)] := by
-    rw [oddChildModP_cast_eq c hp x]; exact Int.mod_modEq _ _
-  have h2 := h1.mul_left 2
-  rw [show (2 : ℤ) * (((p : ℤ) * (x : ℤ) + c) * (((p ^ (k + 1) + 1) / 2 : ℕ) : ℤ)) =
-      ((p : ℤ) * (x : ℤ) + c) * ((p ^ (k + 1) : ℕ) : ℤ) + ((p : ℤ) * (x : ℤ) + c) by
-        linear_combination ((p : ℤ) * (x : ℤ) + c) * h2m] at h2
-  exact h2.trans (Int.modEq_iff_dvd.mpr ⟨-((p : ℤ) * (x : ℤ) + c), by ring⟩)
-
 /-- **Exact Parity-Word Affine Congruence:**
 `2^|w| * wordLiftState(u, w) ≡ p^|w|₁ * u + wordAffineC(w) (mod p^{k₀ + |w|₁})`. -/
 lemma wordLiftState_affine_modEq {p : ℕ} {c : ℤ} {k₀ u : ℕ}
@@ -140,8 +124,8 @@ lemma wordLiftState_affine_modEq {p : ℕ} {c : ℤ} {k₀ u : ℕ}
       exact hdiv.trans ih
   | true :: rest => by
       have ih := wordLiftState_affine_modEq (c := c) (k₀ := k₀) (u := u) hp hp_odd rest
-      have hstep := (two_mul_oddChildModP_modEq (p := p) (k := k₀ + wordOnes rest)
-        (x := wordLiftState p c k₀ u rest) (c := c) hp hp_odd).mul_left ((2 : ℤ) ^ rest.length)
+      have hstep := (two_mul_oddChildModP_modEq (p := p) (k := k₀ + wordOnes rest + 1)
+        (u := wordLiftState p c k₀ u rest) (c := c) hp hp_odd).mul_left ((2 : ℤ) ^ rest.length)
       have hih_p : (2 : ℤ) ^ rest.length * ((p : ℤ) * (wordLiftState p c k₀ u rest : ℤ) + c) ≡
           ((p ^ (wordOnes rest + 1) : ℕ) : ℤ) * (u : ℤ) +
             ((p : ℤ) * wordAffineC p c rest + c * (2 : ℤ) ^ rest.length)

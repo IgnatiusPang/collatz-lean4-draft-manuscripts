@@ -49,16 +49,41 @@ private lemma mul2PowP_zero_loc {p k r : ℕ} (_hp : p.Prime) (hr : r ∈ coprim
   unfold mul2PowP
   rw [pow_zero, one_mul, Nat.mod_eq_of_lt (coprimeModP_mem_iff.mp hr).1]
 
-private lemma mul2PowP_step_loc {p k j r : ℕ} :
+lemma mul2PowP_step_loc {p k j r : ℕ} :
     mul2PowP p k j (mul2PowP p k 1 r) = mul2PowP p k (j + 1) r := by
   unfold mul2PowP
   rw [Nat.mul_mod (2 ^ j), Nat.mod_mod, ← Nat.mul_mod, pow_one, ← mul_assoc, ← pow_succ]
 
-private lemma mul2PowP_totient_loc {p k r : ℕ} (hp : p.Prime) (hp_odd : p % 2 = 1)
+lemma mul2PowP_one_step_loc {p k j r : ℕ} :
+    mul2PowP p k 1 (mul2PowP p k j r) = mul2PowP p k (j + 1) r := by
+  unfold mul2PowP
+  rw [pow_one, Nat.mul_mod 2, Nat.mod_mod, ← Nat.mul_mod, ← mul_assoc, ← pow_succ']
+
+lemma mul2PowP_totient_loc {p k r : ℕ} (hp : p.Prime) (hp_odd : p % 2 = 1)
     (hr : r ∈ coprimeModP p k) : mul2PowP p k (Nat.totient (p ^ k)) r = r := by
   have h := congrArg (mul2PowP p k (Nat.totient (p ^ k))) (div2PowP_totient hp hp_odd hr)
   rw [mul2PowP_div2PowP hp hp_odd hr] at h
   exact h.symm
+
+lemma sum_mul2_reindex_on {p k : ℕ} {S : Finset ℕ} {F : ℕ → ℝ}
+    (hp : p.Prime) (hp_odd : p % 2 = 1) (_hk : 1 ≤ k)
+    (hS_sub : S ⊆ coprimeModP p k)
+    (hS_mul : ∀ r ∈ S, mul2PowP p k 1 r ∈ S)
+    (hS_div : ∀ r ∈ S, div2PowP p k 1 r ∈ S) :
+    ∑ r ∈ S, F (mul2PowP p k 1 r) = ∑ r ∈ S, F r := by
+  refine Finset.sum_bij (fun r _ => mul2PowP p k 1 r) hS_mul ?_ ?_ (fun _ _ => rfl)
+  · intro r₁ hr₁ r₂ hr₂ heq
+    have h := congrArg (div2PowP p k 1) heq
+    rwa [div2PowP_mul2PowP hp hp_odd (hS_sub hr₁), div2PowP_mul2PowP hp hp_odd (hS_sub hr₂)] at h
+  · intro r hr
+    exact ⟨div2PowP p k 1 r, hS_div r hr, mul2PowP_div2PowP hp hp_odd (hS_sub hr)⟩
+
+lemma sum_mul2_reindex {p k : ℕ} {F : ℕ → ℝ}
+    (hp : p.Prime) (hp_odd : p % 2 = 1) (hk : 1 ≤ k) :
+    ∑ r ∈ coprimeModP p k, F (mul2PowP p k 1 r) = ∑ r ∈ coprimeModP p k, F r :=
+  sum_mul2_reindex_on hp hp_odd hk (Finset.Subset.refl _)
+    (fun _ hr => mul2PowP_mem hp hp_odd hk hr)
+    (fun _ hr => div2PowP_mem hp hp_odd hk hr)
 
 /-- **Exact Euler-Theorem Two-Map Recurrence (`∀ p ≥ 3, ∀ k ≥ 1, ∀ α > 0`).** -/
 theorem klCycleSum_two_map_recurrence {p k : ℕ} {c : ℤ} {α : ℝ} {f : ℕ → ℝ} {r : ℕ}
@@ -198,7 +223,7 @@ private lemma sum_oddChild_eq_sum_coprime {p k : ℕ} {c : ℤ} {F : ℕ → ℝ
   rw [← (oddChildModP_image_eq_level2_shell hp hp_odd hc hk).1,
       Finset.sum_image (oddChildModP_injOn hp hp_odd hk)]
 
-private lemma dualCP_eq_of_mem_oddChild {p k u : ℕ} {c : ℤ} {g : ℕ → ℝ}
+lemma dualCP_eq_of_mem_oddChild {p k u : ℕ} {c : ℤ} {g : ℕ → ℝ}
     (hp : p.Prime) (hp_odd : p % 2 = 1) (hk : 1 ≤ k) (hu : u ∈ coprimeModP p k) :
     dualCP p c (k + 1) g (oddChildModP p c (k + 1) u) = g u := by
   unfold dualCP
@@ -210,7 +235,7 @@ private lemma dualCP_eq_of_mem_oddChild {p k u : ℕ} {c : ℤ} {g : ℕ → ℝ
     simp [hnc]
   · intro hn; exact absurd hu hn
 
-private lemma dualCP_eq_zero_of_not_shell {p k r : ℕ} {c : ℤ} {g : ℕ → ℝ}
+lemma dualCP_eq_zero_of_not_shell {p k r : ℕ} {c : ℤ} {g : ℕ → ℝ}
     (hp : p.Prime) (hp_odd : p % 2 = 1) (hc : ¬ ((p : ℤ) ∣ c)) (hk : 1 ≤ k)
     (hr : r ∉ oddChildLevel2Shell p c k) :
     dualCP p c (k + 1) g r = 0 := by

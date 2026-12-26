@@ -15,12 +15,12 @@ description: >-
 
 # Collatz Disjoint-Set & Wall 3 `Q1` Lab (`collatz-disjoint-set-lab`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for all Wall 3 disjoint-set, $p$-adic Kirchhoff, Krasikov-Lagarias Bellman, and `Q1` ($\rho_*(3, 1) = 1$) investigations. Full `#389..#675` module table and CLI index: [wall3_module_and_cli_index.md](./references/wall3_module_and_cli_index.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for all Wall 3 disjoint-set, $p$-adic Kirchhoff, Krasikov-Lagarias Bellman, and `Q1` ($\rho_*(3, 1) = 1$) investigations. Full `#389..#676` module table and CLI index: [wall3_module_and_cli_index.md](./references/wall3_module_and_cli_index.md).
 
 > [!WARNING]
-> **Post-R21 `Pattern #18` Pause Rule:** **`13 / 30`** Wall 3 `Q1` families are **`RETIRED`** (`DE-0386..DE-0440`), **`16`** sit at `1` kill (`W3-R6A/R7A/R11/R15A/R15B/R16A`, `AffBranchPairing`, `R17A/B/C`, `R18A/B`, `R19A/B`, `R20A`, `R21`), and **`W3-R20B`** sits at `0` kills (empirical only; R21 adds pure-PL `R^2` trap). Re-open only outside `DE-0001..DE-0459`. **`SB #672..#675` & `PT #265..#270`** banked.
+> **Post-R23 `Pattern #18` Pause Rule:** **`13 / 34`** Wall 3 `Q1` families are **`RETIRED`** (`DE-0386..DE-0440`), **`20`** sit at `1` kill (`W3-R6A/R7A/R11/R15A/R15B/R16A`, `AffBranchPairing`, `R17A/B/C`, `R18A/B`, `R19A/B`, `R20A`, `R21`, `R22A/B`, `R23A/B`), and **`W3-R20B`** sits at `0` kills (empirical only). Re-open only outside `DE-0001..DE-0463`. **`SB #672..#676` & `PT #265..#274`** banked.
 
-## 1. Deduplication & Retired `DE-0136..DE-0459` Guardrails
+## 1. Deduplication & Retired `DE-0136..DE-0463` Guardrails
 
 1. **Already proved unconditionally (do not re-prove):** `K_r` nilpotency, odd-`c` conjugacy, `#389` parity, and `DE-0136` corner growth (`#623..#628`); macro-chain and signed-weight step algebra (`#629..#633`); `mod 2^b` KL LP collapse (`#634`); Fekete spectral collapse and 4-way equivalence (`#638`); power scaling, strictness defect, Haar log-ratio, Doob `h`-transform, tower nilpotency, adjoint `M_B^{rev}`, Donsker-Varadhan zero-gap, truncated-geometric free-energy dichotomy, full-wrap policy independence, odometer valuation isometry, ultrametric Coifman-Fefferman, `hbase` discharge of `#668` Theorem `4c`, `(CV_0)/(WD_eps) => Q1` (`#653..#669`); rank-1 odometer pullback conjugacy, mod-$p^{M-1}$ shear, pure-Jensen no-go, Kahane-Peyriere duality, and `tau` gap lower bounds (`#670`, verified non-closing); and all-$\alpha \in (0, 1]$ uniform `[2/7, 11/7]` Tree-Doubling, concrete 2-branch cover $3(2^\alpha - 1) 2^{-6\alpha}$, sharpened parametric Coifman-Fefferman (`q > 1`, $\alpha_0^{\mathrm{sharp}} = 2^{-q'} C_{\mathrm{RH}}^{-1/(q - 1)}$, exact layer-cake exponent $q_0 < -\log(1 - \alpha_0) / \log(2 / c_{\mathrm{lo}})$), sharp $\theta = 1$ Jensen defect floor, and zero-constant `#657 + #658` shell conservation (`#671`, verified non-closing). Lean `#672` remains deferred.
 2. **Pre-`Q1` retired routes (`DE-0107..DE-0385`):** Lower-boundary truncated Krasikov LPs (`DE-0107`), `c_0 / w^beta` for $\beta < 0.81$ (`DE-0109..DE-0111`), Stage 3 $Q_{B-1}$ Hamming/Cordoba ratios (`DE-0332`), 1-step negative-moment contractions and Wiener `L^1` bounds (`DE-0333`), finite-`m` `T_min^(m)` bumps (`DE-0334`), finite-cutoff dual-weighted truncation (`DE-0337`), macro/subshift starvation amplification (`DE-0339..DE-0340`), `mod 2^b` KL LP refinement (`DE-0345`), `Q_B` `L^2`-mixing escape (`DE-0349`), capped escape `< 0.84` (`DE-0352`), and `DE-0376..DE-0385` (pointwise $\alpha$-antitonicity, $\kappa_B$ collapse, top-`3` locality, `1`-step telescoping, pointwise two-shift dominance, additive digit-pair potentials, naive unique ergodicity, `Phi_B_opt`, factor-free Holder, singular finite-`B` eigenmeasures).
@@ -36,7 +36,7 @@ Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SK
    - `W3-Q1-SymbolicPullbackElevation-JohnNirenberg` (`RETIRED`, `DE-0414`, `DE-0415`): Overnight B2 Attack I banked non-closing `#670`, while `W3-A2` (multi-step pullback AM-GM/Holder/Gram/`K`-packet elevation even with sharp prefactor $\eta^q (1 - \eta)^\delta$, `DE-0414`) and `W3-B2`/`W3-B3` (growing deep-cylinder $\mathrm{BMO}^-$ and finite-$M$ empty-set $\alpha_{\mathrm{eff}}(n) = 1.0$, `DE-0415`) failed `K-B2b`.
    - `W3-Strictness-AllAlphaCF-ShellLogDefect` (`RETIRED`, `DE-0416`, `DE-0417`): Overnight B3 Attack II banked non-closing `#671`, while `S1-B1` (martingale cross-term $X_M < 0$, mod-$p$ `#651` Parseval aliasing, and `ExactPrefixGood` $2^{(1 - \alpha) S}$ tail loss, `DE-0416`) and `S2-B` cap / `S2-C1` / `S2-C2` (linearly growing shell log-shift, `TV -> 1` per `DE-0385`, `KL(w_B || Haar)` `> 2x` `#664`'s cap, and flat $\mathbb{E}_{w_B}[\log(1 + R_B^{-1})]$ per `DE-0383`, `DE-0417`) failed `K-B3b`.
    - `W3-EXT-A`/`W3-EXT-B`/`W3-R6B` (`RETIRED`, `DE-0428..DE-0431`, `DE-0437/0439/0440`): coupled-sibling non-AM-GM, ultrametric `W_1`/Hellmann-Feynman circularity, and Doob-`k` susceptibility/Green-Kubo/Poisson-martingale limits (non-closing `SB #672` blueprint retained).
-   - **Active (`1` kill each unless noted):** `W3-R6A` (`DE-0436`), `W3-R7A` (`DE-0438`), `W3-R11` (`DE-0441`), `W3-R15A` (`DE-0445`), `W3-R15B` (`DE-0446`), `W3-R16A` (`DE-0449`), `AffBranchPairing` (`DE-0450`), `W3-R17A` (`DE-0451`), `W3-R17B` (`DE-0452`), `W3-R17C` (`DE-0453`; `SB #674` blueprint), `W3-R18A` (`DE-0454`), `W3-R18B` (`DE-0455`), `W3-R19A` (`DE-0456`), `W3-R19B` (`DE-0457`), `W3-R20A` (`DE-0458`), `W3-R21` (`DE-0459`), and `W3-R20B` (`0` kills, empirical diagnostic; joint fit required).
+   - **Active (`1` kill each unless noted):** `W3-R6A` (`DE-0436`), `W3-R7A` (`DE-0438`), `W3-R11` (`DE-0441`), `W3-R15A` (`DE-0445`), `W3-R15B` (`DE-0446`), `W3-R16A` (`DE-0449`), `AffBranchPairing` (`DE-0450`), `W3-R17A` (`DE-0451`), `W3-R17B` (`DE-0452`), `W3-R17C` (`DE-0453`; `SB #674` blueprint), `W3-R18A` (`DE-0454`), `W3-R18B` (`DE-0455`), `W3-R19A` (`DE-0456`), `W3-R19B` (`DE-0457`), `W3-R20A` (`DE-0458`), `W3-R21` (`DE-0459`), `W3-R22A` (`DE-0460`), `W3-R22B` (`DE-0461`), `W3-R23A` (`DE-0462`), `W3-R23B` (`DE-0463`), and `W3-R20B` (`0` kills, empirical diagnostic; joint fit required).
 
 ## 2. Mandatory 5-Check Wall 3 `Q1` Paper-Gate & Four-Regime Foil Matrix
 
@@ -69,11 +69,11 @@ python3 .agents/skills/collatz-disjoint-set-lab/scripts/audit_disjoint_set_gate.
   --mode q1-audit --input <scratch>/q1_audit_output.json
 ```
 
-## 3. Shared Primitives, 7-Model Symbolic-First OOP Suite, & `< 2 s` Stage-0 Instant Falsifier
+## 3. Shared Primitives, 8-Model Symbolic-First OOP Suite, & `< 2 s` Stage-0 Instant Falsifier
 
 Reuse `stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/disjoint_q1_primitives.py` (zero-loop, Python `3.9.6`-safe, `HAS_NUMPY`-guarded with pure-stdlib fallback; no `*Analyzer` suffix) instead of duplicating `kirchhoff_lam`, `coprime_mod_p`, `exact_cycle_sum_step_frac`, `pow2_cycle_np`, `solve_roll_cycle_np`, `q1_fwd_step_np`, `q1_trans_step_np`, `dirichlet_char_table_np`, `syracuse_rs_dp_np`, `enum_kesten_paths`, `eval_swap_graph_shell_np`, or `cramer_kakutani_profile`.
 
-**Mandatory 7-Model Symbolic-First Wall 3 OOP Suite (no brute-force sweeps without SymPy pre-proof):** Run the SymPy-first, exact-`Fraction`, `RamBudgetSpec`-guarded OOP suite spanning seven cohesive `< 600`-line modules:
+**Mandatory 8-Model Symbolic-First Wall 3 OOP Suite (no brute-force sweeps without SymPy pre-proof):** Run the SymPy-first, exact-`Fraction`, `RamBudgetSpec`-guarded OOP suite spanning eight cohesive `< 600`-line modules:
 1. `disjoint_padic_transfer_base.py`: `PadicTransferModel` ABC, `FourRegimeVerifier`, `PadicRegimeSpec`, `RamBudgetSpec`, and shared public helpers `ord_p_2` and `exact_h0_seed_frac`.
 2. `disjoint_odometer_ifs_models.py`: `OdometerPullbackSymbolicModel` (cyclic resolvent, `p`-adic pullback derivatives, `rfft`/`irfft`) and `KestenSelfSimilarIFSModel` (`s_sim(p, alpha)` and Kahane-Peyriere `alpha_crit(p)`).
 3. `disjoint_strictness_defect_model.py`: `StrictnessDefectSymbolicModel` (`rpowDefectPhi`, `lambda_p(alpha)` log-derivatives, Doob `delta_B`, `#671` `S2-A` `sharp_jensen_defect_floor`, and `#671` `S2-B` `exact_shell_conservation_657_658_frac` with zero `mpmath` dependency).
@@ -81,9 +81,10 @@ Reuse `stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/disjoint_q1_primit
 5. `disjoint_all_alpha_cf_model.py`: `AllAlphaCoifmanFeffermanModel` (`#671` `S1-A` all-$\alpha$ `[2/7, 11/7]` Tree-Doubling & `p3_two_branch_cmin`, `S1-B2` `cf_alpha_sharp`, `cf_layer_cake_q_star`, and RAM-guarded `empirical_rh_q_np`).
 6. `disjoint_tropical_double_shift_model.py` (`438`L): `TropicalDoubleShiftSymbolicModel` (`SB #672`/`#673`, `R14` `S_0` cores, `p=7` `active_only=False` fix, `PT #262` `prime_radical(c)` & `(18,12,9)` witness).
 7. `disjoint_conductor_cocycle_model.py` (`438`L): `ConductorFourierCocycleModel` (`SB #674` / `R17` conductor-raising Fourier cocycle, `p=7` multi-orbit support `n_orbits=2`, 5-regime `neg_kp_entropy` separation, `cocycle_max_err <= 9.99e-16`, zero `*Analyzer`).
+8. `disjoint_subexp_min_bridge_model.py` (`359`L): `SubexpMinBridgeSymbolicModel` (`SB #675/#676` `cMinBranch`, `SubexpMin`/`PolyMin => Q1`, `#670` rank-1 odometer `argmin_r` oracle, `q1_s_sim_margin`).
 
 ```bash
-# 7-model symbolic-first OOP preflight (< 5 s, model_count: 7, collatz_conjecture_closed: false)
+# 8-model symbolic-first OOP preflight (< 5 s, model_count: 8, collatz_conjecture_closed: false)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
 ```
 
@@ -91,7 +92,7 @@ Before allocating any $\ge 3^{15}$ or $5^{10}$ array, also run `Wall3Q1FastScree
 
 ## 4. Promotion, Sunset Cap, & Dead-End Logging Protocol
 
-- **Live frontier (`2026-12-26`, Wave 4):** `945 = 675 (SB) + 270 (PT)` (`SB`: `847` files, `409,506`L, max `949`L, `0` oversized, `18` clones; `PT`: `173` files, `90,449`L, max `799`L, `0` clones/near-limit), `SB #675` (`KrasikovMartingaleSublevelIntersection.lean`), `6/6`-kernel archived comparator, `lab_cmds = 131`, `97` `*Analyzer`, `7`-model preflight (`0` `matmul` warnings), `DE-0001..DE-0459`, `AF-0001..AF-0007`, `13 / 30` `Q1` `RETIRED` (`17` active), `collatz_conjecture_closed = false`.
+- **Live frontier (`2026-12-26`, Wave 6):** `950 = 676 (SB) + 274 (PT)` (`SB`: `848` files, `409,648`L, max `949`L, `0` oversized, `0` clones; `PT`: `177` files, `92,344`L, max `799`L, `0` clones/near-limit), `SB #676`, `PT #273..#274`, `6/6`-kernel archived comparator, `lab_cmds = 131`, `97` `*Analyzer`, `8`-model preflight, `DE-0001..DE-0463`, `AF-0001..AF-0007`, `13 / 34` `Q1` `RETIRED` (`21` active), `collatz_conjecture_closed = false`.
 - **Lean promotion gate:** Only promote a universal structural theorem after passing `q1-paper-gate`, `disjoint-padic-symbolic-preflight`, `Wall3Q1FastScreener`, `q1-audit` (or Stage 3 `5`-Foil gate), `proof_lab paper-gate` (where applicable), and `rust_sieve treadmill-audit` (`ApprovedForLean`).
 - **Sunset enforcement:** Log every failed probe sequentially as `DE-XXXX` identically in both `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` mirrors (`diff -u` exit `0`) and update `references/wall3_q1_family_ledger.json`. `current_consecutive_zero_lean_rounds = 0` (reset by non-closing `#670` and `#671`; strategy fork triggers at `>= 3` consecutive zero-Lean rounds).
 

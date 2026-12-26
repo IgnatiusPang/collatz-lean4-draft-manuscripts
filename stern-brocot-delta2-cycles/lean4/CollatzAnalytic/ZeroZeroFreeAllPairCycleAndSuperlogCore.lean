@@ -508,58 +508,6 @@ theorem zeroZeroFree_d_pair_cycle_wu_height_bound :
 
 /-! ## 3. Pillar 2 (Conditional `#598`): All-`d` `00`-Free Cycle Finiteness -/
 
-private lemma pair_small_step_bound {Lj Mj : ℕ} {xj xj1 : ℤ} {b : ℕ}
-    (hb : 1 ≤ b) (hL : 1 ≤ Lj) (_hM : 1 ≤ Mj) (hxj_pos : 1 ≤ xj)
-    (hxj_le : xj + 1 ≤ (b : ℤ)) (hdvd : (2 : ℤ) ^ Lj ∣ (xj + 1))
-    (hpair : (2 : ℤ) ^ (Lj + 2 * Mj) * (xj1 + 1) =
-      (3 : ℤ) ^ (Lj + Mj) * (xj + 1) + 2 * (2 : ℤ) ^ Lj * ((4 : ℤ) ^ Mj - (3 : ℤ) ^ Mj)) :
-    Lj + 2 * Mj ≤ 3 * b ^ 2 ∧ xj1 + 1 ≤ ((b ^ 2 : ℕ) : ℤ) := by
-  have h2L_le : (2 : ℤ) ^ Lj ≤ xj + 1 := Int.le_of_dvd (by omega) hdvd
-  have hL_le : Lj ≤ b := by
-    have hlt : (Lj : ℤ) < (2 : ℤ) ^ Lj := by exact_mod_cast (Nat.lt_two_pow_self (n := Lj))
-    have : (Lj : ℤ) ≤ (b : ℤ) := by linarith
-    exact_mod_cast this
-  rcases hdvd with ⟨qj, hqj⟩
-  have hqj_pos : 1 ≤ qj := by nlinarith [pow_pos (by norm_num : (0 : ℤ) < 2) Lj]
-  have hdiv4 : (4 : ℤ) ^ Mj * (xj1 - 1) = (3 : ℤ) ^ Mj * ((3 : ℤ) ^ Lj * qj - 2) := by
-    have h2m : (2 : ℤ) ^ (Lj + 2 * Mj) = (2 : ℤ) ^ Lj * (4 : ℤ) ^ Mj := by
-      rw [pow_add, pow_mul]; norm_num
-    have h3m : (3 : ℤ) ^ (Lj + Mj) = (3 : ℤ) ^ Lj * (3 : ℤ) ^ Mj := by rw [pow_add]
-    have heq : (2 : ℤ) ^ Lj * ((4 : ℤ) ^ Mj * (xj1 - 1)) =
-        (2 : ℤ) ^ Lj * ((3 : ℤ) ^ Mj * ((3 : ℤ) ^ Lj * qj - 2)) := by
-      rw [hqj, h2m, h3m] at hpair; linarith
-    exact mul_left_cancel₀ (pow_pos (by norm_num : (0 : ℤ) < 2) Lj).ne' heq
-  have hxp_gt2 : 2 < (3 : ℤ) ^ Lj * qj := by
-    have h3 : (3 : ℤ) ≤ (3 : ℤ) ^ Lj := by
-      simpa using pow_le_pow_right₀ (by norm_num : (1 : ℤ) ≤ 3) hL
-    nlinarith
-  have hxp_le : (3 : ℤ) ^ Lj * qj ≤ (b : ℤ) ^ 2 := by
-    have h32 : (3 : ℤ) ^ Lj ≤ (2 : ℤ) ^ Lj * (2 : ℤ) ^ Lj := by
-      have h : (3 : ℤ) ^ Lj ≤ (4 : ℤ) ^ Lj := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-      rwa [show (4 : ℤ) ^ Lj = (2 : ℤ) ^ Lj * (2 : ℤ) ^ Lj by rw [← mul_pow]; norm_num] at h
-    have h1 : (3 : ℤ) ^ Lj * qj ≤ (2 : ℤ) ^ Lj * (xj + 1) := by nlinarith [hqj]
-    nlinarith
-  have h3M_le : (3 : ℤ) ^ Mj ≤ (3 : ℤ) ^ Lj * qj - 2 := by
-    have hcop : IsCoprime ((3 : ℤ) ^ Mj) ((4 : ℤ) ^ Mj) := (by decide : IsCoprime (3 : ℤ) 4).pow
-    have h4 : (4 : ℤ) ^ Mj ∣ ((3 : ℤ) ^ Lj * qj - 2) :=
-      hcop.symm.dvd_of_dvd_mul_left ⟨xj1 - 1, by linarith⟩
-    have h34 : (3 : ℤ) ^ Mj ≤ (4 : ℤ) ^ Mj := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-    exact h34.trans (Int.le_of_dvd (by omega) h4)
-  have hM_le : Mj ≤ b ^ 2 := by
-    have hlt : (Mj : ℤ) < (3 : ℤ) ^ Mj := by
-      have h1 : Mj < 2 ^ Mj := Nat.lt_two_pow_self
-      have h2 : 2 ^ Mj ≤ 3 ^ Mj := Nat.pow_le_pow_left (by decide) _
-      exact_mod_cast (by omega : Mj < 3 ^ Mj)
-    have hM_Z : (Mj : ℤ) ≤ (b : ℤ) ^ 2 := by linarith
-    exact_mod_cast hM_Z
-  have hx1_le : xj1 - 1 ≤ (3 : ℤ) ^ Lj * qj - 2 := by
-    have h34 : (3 : ℤ) ^ Mj ≤ (4 : ℤ) ^ Mj := pow_le_pow_left₀ (by norm_num) (by norm_num) _
-    have h4pos : (0 : ℤ) < (4 : ℤ) ^ Mj := by positivity
-    have hpos_r : 0 < (3 : ℤ) ^ Lj * qj - 2 := by omega
-    nlinarith
-  refine ⟨by nlinarith, ?_⟩
-  push_cast; linarith
-
 private lemma poly_18_div_two_pow_tendsto_zero (K : ℝ) :
     Tendsto (fun S : ℕ =>
       K * ((S + 1 : ℕ) : ℝ) ^ (18 : ℕ) / (2 : ℝ) ^ ((3 / 4 : ℝ) * (S : ℝ)))
@@ -640,15 +588,31 @@ theorem zeroZeroFree_d_pair_cycle_finiteness_of_schlickewei
         | zero => intro _; exact hx0_cap
         | succ j ih =>
             intro hj1
-            have hstep := pair_small_step_bound (hstepCap_pos j) (hL j (by omega)) (hM j (by omega))
-              (by linarith [hmin j (by omega)]) (ih (by omega)) (hdvd_L j (by omega)) (hpair j (by omega))
+            have hxj_gt : (1 : ℤ) < x j := by
+              by_cases hj0 : j = 0
+              · rw [hj0]; omega
+              · linarith [hmin j (by omega)]
+            have hxj1_gt : (1 : ℤ) < x (j + 1) := by
+              by_cases hjd : j + 1 = d
+              · rw [hjd, hcyc]; omega
+              · linarith [hmin (j + 1) (by omega)]
+            have hstep := pair_small_step_bound_c (c := 1) le_rfl (hstepCap_pos j) (hL j (by omega)) (hM j (by omega))
+              hxj_gt hxj1_gt (ih (by omega)) (hdvd_L j (by omega)) (by simpa using hpair j (by omega))
             have hsc : stepCap (j + 1) = (stepCap j) ^ 2 :=
               Function.iterate_succ_apply' (fun b => b ^ 2) j B₀
             rw [hsc]; exact hstep.2
       have hS_le_sm : S ≤ S_small := Finset.sum_le_sum fun j hj => by
         have hjd := Finset.mem_range.mp hj
-        exact (pair_small_step_bound (hstepCap_pos j) (hL j hjd) (hM j hjd)
-          (by linarith [hmin j hjd]) (hx_cap j hjd) (hdvd_L j hjd) (hpair j hjd)).1
+        have hxj_gt : (1 : ℤ) < x j := by
+          by_cases hj0 : j = 0
+          · rw [hj0]; omega
+          · linarith [hmin j hjd]
+        have hxj1_gt : (1 : ℤ) < x (j + 1) := by
+          by_cases hjd1 : j + 1 = d
+          · rw [hjd1, hcyc]; omega
+          · linarith [hmin (j + 1) (by omega)]
+        exact (pair_small_step_bound_c (c := 1) le_rfl (hstepCap_pos j) (hL j hjd) (hM j hjd)
+          hxj_gt hxj1_gt (hx_cap j hjd) (hdvd_L j hjd) (by simpa using hpair j hjd)).1
       omega
     · have hL0_le : L 0 ≤ S := pairExpS_ge_L0_loc L M hd
       have hx_posR : (0 : ℝ) < (x 0 + 1 : ℝ) := by exact_mod_cast (by omega : 0 < x 0 + 1)

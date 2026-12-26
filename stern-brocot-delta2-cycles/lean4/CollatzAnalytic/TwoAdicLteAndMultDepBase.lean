@@ -326,6 +326,17 @@ lemma padicValNat_two_three_pow_mul_sub_of_dep {e : ℕ} {b : ℤ} {r : ℕ}
       rw [habs, padicValNat_two_mul (by omega) (by positivity), hr_no2, zero_add]
       exact (padicValNat_two_three_pow_add_one_le (e + q)).trans (by omega)
 
+lemma pow_two_padicValNat_dvd (n : ℕ) : 2 ^ padicValNat 2 n ∣ n := by
+  rw [Nat.padicValNat_def]
+  exact pow_multiplicity_dvd 2 n
+
+lemma padicValNat_two_odd_eq_zero {n : ℕ} (hn : Odd n) : padicValNat 2 n = 0 := by
+  by_contra hne
+  have h1 : 1 ≤ padicValNat 2 n := Nat.pos_of_ne_zero hne
+  have hdvd : 2 ∣ n :=
+    (by simpa using Nat.pow_dvd_pow 2 h1 : 2 ∣ 2 ^ padicValNat 2 n).trans (pow_two_padicValNat_dvd n)
+  rcases hn with ⟨k, rfl⟩; omega
+
 end
 
 end CollatzAnalytic.TwoAdicLteAndMultDepBase

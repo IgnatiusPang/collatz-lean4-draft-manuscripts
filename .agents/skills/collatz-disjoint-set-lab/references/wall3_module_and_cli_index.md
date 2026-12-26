@@ -121,4 +121,11 @@ python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-pref
 
 **`13 / 30`** registered Wall 3 `Q1` families are `RETIRED` (`DE-0386..DE-0440`), **`16`** sit at `1` kill each (`W3-R6A` `DE-0436`, `W3-R7A` `DE-0438`, `W3-R11` `DE-0441`, `W3-R15A` `DE-0445`, `W3-R15B` `DE-0446`, `W3-R16A` `DE-0449`, `W3-Q1-AffBranchPairing-Decoupling` `DE-0450`, `W3-R17A` `DE-0451`, `W3-R17B` `DE-0452`, `W3-R17C` `DE-0453`, `W3-R18A` `DE-0454`, `W3-R18B` `DE-0455`, `W3-R19A` `DE-0456`, `W3-R19B` `DE-0457`, `W3-R20A` `DE-0458`, `W3-R21` `DE-0459`), and **`W3-R20B`** sits at `0` kills (empirical diagnostic only; Wave 4 `R21` adds a pure-PL `R^2` trap). Do **not** open incremental Wall 3 `Q1` patch families outside `DE-0001..DE-0459`. Wave 4 formalised and kernel-verified **`SB #675`** (`KrasikovMartingaleSublevelIntersection.lean`, `529`L, transitive cone `2`, `675/675` SB + `270/270` PT = **`945`** total across `1,020 = 847 + 173` `.lean` files, `499,955` lines; `collatz_conjecture_closed = false`).
 
+## 5. Wave 5 Delta (`2026-12-26`, `R22`, `SB #676`, `PT #271..#272`)
+
+- **`SB #676`:** `CollatzAnalytic/KrasikovSubexpMinToQ1Bridge.lean` (`489`L, principal `krasikov_subexp_min_to_q1_bridge_core`; `SB`: `848` files, `409,837`L, `10` clone stems down from `18`, `0` oversized, `0` `maxHeartbeats`).
+- **`PT #271`:** `PostTaoBridge/OddCSyracuseFixedSliceAdditiveWindowCore.lean` (`371`L, principal `odd_c_syracuse_fixed_slice_additive_window_core`, `ApprovedForLean`).
+- **`PT #272`:** `PostTaoBridge/OddCTao2022InterfaceAndProjectiveCore.lean` (`457`L, principal `odd_c_tao2022_interface_and_projective_consistency_core`, `ApprovedForLean`; `PT`: `175` files, `91,289`L, `0` oversized/near-limit/clones).
+- **Wall 3 `R22` (`DE-0460..DE-0461`):** Both `W3-R22A-UltrametricVMOMinus-GarnettJones` (`DE-0460`) and `W3-R22B-DoobMartingaleCWWFreedman` (`DE-0461`) logged `1` kill each (`Q1_AUDIT_KILLED`, `BlockedFiniteHorizonTreadmill`). Ledger: `13 / 32` `RETIRED`, `18` active at `1` kill, `W3-R20B` at `0` kills; `collatz_conjecture_closed = false`.
+
 <!-- APAF Bioinformatics | wall3_module_and_cli_index.md | Approved | 2026-12-26 -->

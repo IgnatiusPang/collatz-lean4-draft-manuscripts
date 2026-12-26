@@ -166,14 +166,6 @@ lemma kirchhoffOpParam_iterate_smul (c : ℤ) (s : ℝ) (r : ℕ) (α : ℝ) :
 
 /-! ## 2. Top-Trit Fibre Factorisation (`kirchhoffOpParam_eq_of_fibreAvg`) -/
 
-private lemma two_pow_mod_three_eq_one_or_two (a : ℕ) :
-    ((2 : ℤ) ^ a) % 3 = 1 ∨ ((2 : ℤ) ^ a) % 3 = 2 := by
-  induction a with
-  | zero => left; decide
-  | succ n ih =>
-      rw [pow_succ, Int.mul_emod]
-      rcases ih with h | h <;> simp [h]
-
 private lemma sum_top_trit_shift_param {r : ℕ} (hr : 2 ≤ r) (f : ℕ → ℝ) (x₀ : ℤ) (a : ℕ) :
     (1 / 3 : ℝ) * ∑ j ∈ Finset.range 3,
       f (intModThreePow r (x₀ + (j : ℤ) * (2 : ℤ) ^ a * (3 : ℤ) ^ (r - 1))) =

@@ -30,18 +30,6 @@ open CollatzAnalytic.GeneralPrimeKirchhoffOperatorBase
 open CollatzAnalytic.GeneralPrimeKirchhoffSlopeDichotomyBase
 open CollatzAnalytic.GeneralPrimeTruncatedSubshiftKirchhoffBase
 
-private lemma geom_mean_lt_arith_mean2_p {w₁ w₂ x y : ℝ}
-    (hw1 : 0 < w₁) (hw2 : 0 < w₂) (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) (hw : w₁ + w₂ = 1) :
-    x ^ w₁ * y ^ w₂ < w₁ * x + w₂ * y := by
-  have hlog : Real.log x ≠ Real.log y := fun h => hxy (Real.log_injOn_pos hx hy h)
-  have hsc := strictConvexOn_exp.2 (Set.mem_univ (Real.log x)) (Set.mem_univ (Real.log y))
-    hlog hw1 hw2 hw
-  simp only [smul_eq_mul, Real.exp_log hx, Real.exp_log hy] at hsc
-  calc x ^ w₁ * y ^ w₂ = Real.exp (w₁ * Real.log x + w₂ * Real.log y) := by
-          rw [Real.exp_add, Real.rpow_def_of_pos hx, Real.rpow_def_of_pos hy,
-            mul_comm (Real.log x) w₁, mul_comm (Real.log y) w₂]
-    _ < w₁ * x + w₂ * y := hsc
-
 private lemma prime_div_two_pow_ne_one {p : ℕ} (hp : Nat.Prime p) (hp2 : p ≠ 2) (a : ℕ) :
     (p : ℝ) / (2 : ℝ) ^ a ≠ 1 := fun h1 => by
   have hpow : (2 : ℕ) ^ a = p := by
@@ -83,7 +71,7 @@ private lemma primeTruncEigFn_strict_convex_step {p A : ℕ} (hp : Nat.Prime p) 
           have := congr_arg Real.log heq
           rwa [Real.log_rpow hx_pos, Real.log_rpow hx_pos] at this)
         linarith
-      have hgm := geom_mean_lt_arith_mean2_p ht1 ht0
+      have hgm := geom_mean_lt_arith_mean2 ht1 ht0
         (Real.rpow_pos_of_pos hx_pos s₁) (Real.rpow_pos_of_pos hx_pos 1) hx_ne (by ring)
       calc x ^ s₂ = x ^ ((1 - t) * s₁ + t * 1) := by rw [hs_eq]
         _ = (x ^ s₁) ^ (1 - t) * (x ^ (1 : ℝ)) ^ t := by

@@ -188,7 +188,7 @@ lemma fibreAvg_idem (r : ℕ) (f : ℕ → ℝ) (x : ℕ) :
 
 /-! ## 2. Top-Trit Fibre Factorisation (`kirchhoffOp_eq_of_fibreAvg`) -/
 
-private lemma two_pow_mod_three_eq_one_or_two (a : ℕ) :
+lemma two_pow_mod_three_eq_one_or_two (a : ℕ) :
     ((2 : ℤ) ^ a) % 3 = 1 ∨ ((2 : ℤ) ^ a) % 3 = 2 := by
   induction a with
   | zero => left; decide

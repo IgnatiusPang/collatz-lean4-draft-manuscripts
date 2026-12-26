@@ -107,28 +107,6 @@ theorem onePair_pos_offset_forces_D_pos_L_lt_M_and_height_bounds
     linarith
   exact ⟨h3lt2, hL_lt_M, hcx, hD_lt, hx0_le⟩
 
-private lemma pow_ten_div_factorial_le_three_pow (M : ℕ) :
-    (M : ℝ) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤ (3 : ℝ) ^ M := by
-  have hlog3_gt1 : (1 : ℝ) < Real.log 3 := by
-    have he3 : Real.exp 1 < 3 := by linarith [Real.exp_one_lt_d9]
-    have h := Real.log_lt_log (Real.exp_pos 1) he3
-    rwa [Real.log_exp] at h
-  have harg_nn : 0 ≤ (M : ℝ) * Real.log 3 := by positivity
-  have hterm : ((M : ℝ) * Real.log 3) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤
-      Real.exp ((M : ℝ) * Real.log 3) := by
-    have hsum := Real.sum_le_exp_of_nonneg harg_nn 11
-    have hsingle : ((M : ℝ) * Real.log 3) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤
-        ∑ i ∈ Finset.range 11, ((M : ℝ) * Real.log 3) ^ i / (Nat.factorial i : ℝ) :=
-      Finset.single_le_sum (f := fun i => ((M : ℝ) * Real.log 3) ^ i / (Nat.factorial i : ℝ))
-        (fun i _ => by positivity) (Finset.mem_range.mpr (by decide))
-    exact hsingle.trans hsum
-  rw [exp_nat_mul_log 3 (by norm_num) M] at hterm
-  have hle : (M : ℝ) ≤ (M : ℝ) * Real.log 3 := by
-    have hMnn : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
-    nlinarith only [hlog3_gt1, hMnn]
-  exact (div_le_div_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg M) hle 10)
-    (by positivity)).trans hterm
-
 /-- Intersecting `#631` with Wu `κ = 9` yields `3^M < 2 c C₉ (3 M)^9` and an explicit cutoff. -/
 theorem onePair_wu_kappa9_exp_poly_bound
     {C₉ : ℝ} (hmeas : HasTwoLogMeasure 9 C₉) {c : ℤ} (hc : 1 ≤ c) {L M : ℕ} {x0 : ℤ}

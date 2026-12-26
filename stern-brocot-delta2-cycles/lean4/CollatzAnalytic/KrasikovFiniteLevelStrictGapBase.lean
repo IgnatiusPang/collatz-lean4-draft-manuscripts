@@ -149,41 +149,6 @@ def finiteLevelDefectGap (p : ℕ) (c : ℤ) (B : ℕ) (α₂ t : ℝ)
         (klCycleSum p c (B + 1) α₂ v (mul2PowP p (B + 1) 1 (oddChildModP p c (B + 1) u)) /
           ((p : ℝ) ^ α₂ * v u))
 
-private lemma dualCP_eq_of_mem_oddChild_loc {p k u : ℕ} {c : ℤ} {g : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hk : 1 ≤ k) (hu : u ∈ coprimeModP p k) :
-    dualCP p c (k + 1) g (oddChildModP p c (k + 1) u) = g u := by
-  unfold dualCP
-  rw [show k + 1 - 1 = k by omega, Finset.sum_eq_single u]
-  · simp
-  · intro u' hu' hne
-    have hnc : oddChildModP p c (k + 1) u' ≠ oddChildModP p c (k + 1) u :=
-      fun heq => hne (oddChildModP_injOn hp hp_odd hk hu' hu heq)
-    simp [hnc]
-  · intro hn; exact absurd hu hn
-
-private lemma dualCP_eq_zero_of_not_shell_loc {p k r : ℕ} {c : ℤ} {g : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hc : ¬ ((p : ℤ) ∣ c)) (hk : 1 ≤ k)
-    (hr : r ∉ oddChildLevel2Shell p c k) :
-    dualCP p c (k + 1) g r = 0 := by
-  unfold dualCP; rw [show k + 1 - 1 = k by omega]
-  refine Finset.sum_eq_zero fun u hu => ?_
-  have hnc : oddChildModP p c (k + 1) u ≠ r := fun heq => by
-    apply hr; rw [← heq, ← (oddChildModP_image_eq_level2_shell hp hp_odd hc hk).1]
-    exact Finset.mem_image_of_mem _ hu
-  simp [hnc]
-
-private lemma sum_mul2_reindex {p k : ℕ} {F : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hk : 1 ≤ k) :
-    ∑ r ∈ coprimeModP p k, F (mul2PowP p k 1 r) = ∑ r ∈ coprimeModP p k, F r := by
-  refine Finset.sum_bij (fun r _ => mul2PowP p k 1 r) ?_ ?_ ?_ ?_
-  · intro r hr; exact mul2PowP_mem hp hp_odd hk hr
-  · intro r₁ hr₁ r₂ hr₂ heq
-    have h := congrArg (div2PowP p k 1) heq
-    rwa [div2PowP_mul2PowP hp hp_odd hr₁, div2PowP_mul2PowP hp hp_odd hr₂] at h
-  · intro r hr
-    exact ⟨div2PowP p k 1 r, div2PowP_mem hp hp_odd hk hr, mul2PowP_div2PowP hp hp_odd hr⟩
-  · intro _ _; rfl
-
 /-- **Exact Finite-Level Master Identity (`0` Axioms, No Eigen-Hypothesis Needed):**
 Relates any level-`(B+1)` weight `ν` to `h = klCycleSum p c (B + 1) α₂ v` via `profiniteNuToSigma`
 with zero inequality loss. -/
@@ -243,7 +208,7 @@ theorem finite_level_nu_rpow_defect_master_identity {p B : ℕ} {c : ℤ} {α₁
   have hzero_off : ∀ r ∈ coprimeModP p k, r ∉ oddChildLevel2Shell p c B →
       σ k r * ((h r) ^ t - (2 : ℝ) ^ (-α₁) * (h (mul2PowP p k 1 r)) ^ t) = 0 := fun r hr hns => by
     have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd hk1 hα₂ hr
-    rw [dualCP_eq_zero_of_not_shell_loc hp hp_odd hc hB hns, mul_zero, add_zero] at hrec
+    rw [dualCP_eq_zero_of_not_shell hp hp_odd hc hB hns, mul_zero, add_zero] at hrec
     have hd : (h r) ^ t = (2 : ℝ) ^ (-α₁) * (h (mul2PowP p k 1 r)) ^ t := by
       dsimp [h] at hrec ⊢; rw [hrec, hmul_a r]
     rw [hd, sub_self, mul_zero]
@@ -264,7 +229,7 @@ theorem finite_level_nu_rpow_defect_master_identity {p B : ℕ} {c : ℤ} {α₁
     set r0 : ℕ := oddChildModP p c k u
     have hr0 : r0 ∈ coprimeModP p k := oddChildModP_mem_loc hp hp_odd hc hk1
     have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd hk1 hα₂ hr0
-    rw [dualCP_eq_of_mem_oddChild_loc hp hp_odd hB hu] at hrec
+    rw [dualCP_eq_of_mem_oddChild hp hp_odd hB hu] at hrec
     have hh_nn : 0 ≤ h (mul2PowP p k 1 r0) :=
       klCycleSum_nonneg hp hα₂ (fun w hw => (hv_pos w (by simpa [k] using hw)).le) _
     have ha_nn : 0 ≤ (2 : ℝ) ^ (-α₂) * h (mul2PowP p k 1 r0) :=

@@ -497,22 +497,9 @@ theorem truncKirchhoffOp_le_full {c : ℤ} {s : ℝ} {A r : ℕ} (hs : 0 < s)
 
 /-! ## 3. Sharp W1-B Subshift Backward-Volume Obstruction Dichotomy (`A ≤ 3` vs. `A ≥ 4`) -/
 
-private lemma geom_mean_lt_arith_mean2_w {w₁ w₂ x y : ℝ}
-    (hw1 : 0 < w₁) (hw2 : 0 < w₂) (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) (hw : w₁ + w₂ = 1) :
-    x ^ w₁ * y ^ w₂ < w₁ * x + w₂ * y := by
-  have hlog : Real.log x ≠ Real.log y := fun h => hxy (Real.log_injOn_pos hx hy h)
-  have hsc := strictConvexOn_exp.2 (Set.mem_univ (Real.log x)) (Set.mem_univ (Real.log y))
-    hlog hw1 hw2 hw
-  simp only [smul_eq_mul, Real.exp_log hx, Real.exp_log hy] at hsc
-  calc x ^ w₁ * y ^ w₂
-      = Real.exp (w₁ * Real.log x + w₂ * Real.log y) := by
-          rw [Real.exp_add, Real.rpow_def_of_pos hx, Real.rpow_def_of_pos hy,
-            mul_comm (Real.log x) w₁, mul_comm (Real.log y) w₂]
-    _ < w₁ * x + w₂ * y := hsc
-
 private lemma rpow_lt_linear_of_Ioo {x s : ℝ} (hx : 0 < x) (hx1 : x ≠ 1)
     (hs0 : 0 < s) (hs1 : s < 1) : x ^ s < s * x + (1 - s) := by
-  simpa using geom_mean_lt_arith_mean2_w hs0 (sub_pos.mpr hs1) hx
+  simpa using geom_mean_lt_arith_mean2 hs0 (sub_pos.mpr hs1) hx
     (by norm_num : (0 : ℝ) < 1) hx1 (by ring)
 
 private lemma three_div_two_pow_ne_one (a : ℕ) : (3 : ℝ) / (2 : ℝ) ^ a ≠ 1 := by
@@ -551,7 +538,7 @@ private lemma truncEigFn_strict_convex_on_step {A : ℕ} (hA : 1 ≤ A) {s₁ s�
           have := congr_arg Real.log heq
           rwa [Real.log_rpow hx_pos, Real.log_rpow hx_pos] at this)
         linarith
-      have hgm := geom_mean_lt_arith_mean2_w ht1 ht0
+      have hgm := geom_mean_lt_arith_mean2 ht1 ht0
         (Real.rpow_pos_of_pos hx_pos s₁) (Real.rpow_pos_of_pos hx_pos 1) hx_ne (by ring)
       calc x ^ s₂ = x ^ ((1 - t) * s₁ + t * 1) := by rw [hs_eq]
         _ = (x ^ s₁) ^ (1 - t) * (x ^ (1 : ℝ)) ^ t := by

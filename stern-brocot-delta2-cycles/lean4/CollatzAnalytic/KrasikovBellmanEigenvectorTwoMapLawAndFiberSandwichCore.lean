@@ -37,6 +37,7 @@ open CollatzAnalytic.KrasikovFeketeSupermultBase
 open CollatzAnalytic.KrasikovProfiniteFarkasBase
 open CollatzAnalytic.KrasikovTwoMapCollatzTransferBase
 open CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore
+open CollatzAnalytic.KrasikovHaarLogRatioConservationBase
 open CollatzAnalytic.KrasikovGeneralWeightLogRatioBase
 open CollatzAnalytic.KrasikovBellmanSpectralEquivBase
 open CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapBase
@@ -52,21 +53,6 @@ def fiberMinSum (p B : ℕ) (v : ℕ → ℝ) : ℝ :=
 def fiberMaxSum (p B : ℕ) (v : ℕ → ℝ) : ℝ :=
   ∑ w ∈ coprimeModP p (B - 1),
     if h : (liftFiber p (B - 1) w).Nonempty then (liftFiber p (B - 1) w).sup' h v else 0
-
-private lemma coprimeModP_card_succ_bm {p B : ℕ} (hp : p.Prime) (hB : 2 ≤ B) :
-    (coprimeModP p B).card = p * (coprimeModP p (B - 1)).card := by
-  have hc : ∀ k, 1 ≤ k → (coprimeModP p k).card = Nat.totient (p ^ k) := fun k hk => by
-    rw [Nat.totient_eq_card_coprime]
-    congr 1; ext u; simp only [coprimeModP_mem_iff, Finset.mem_filter, Finset.mem_range]
-    refine and_congr_right fun _ => ?_
-    rw [Nat.coprime_pow_left_iff (by omega : 0 < k), hp.coprime_iff_not_dvd]
-    exact ⟨fun hne hd => hne (Nat.mod_eq_zero_of_dvd hd),
-           fun hnd hz => hnd (Nat.dvd_of_mod_eq_zero hz)⟩
-  rw [hc B (by omega), hc (B - 1) (by omega), Nat.totient_prime_pow hp (by omega),
-      Nat.totient_prime_pow hp (by omega)]
-  have hpow : p ^ (B - 1) = p * p ^ (B - 1 - 1) := by
-    conv_lhs => rw [show B - 1 = (B - 1 - 1) + 1 by omega, pow_succ']
-  rw [hpow]; ring
 
 private lemma shell_subset_coprime {p B : ℕ} {c : ℤ} (hB : 2 ≤ B) :
     oddChildLevel2Shell p c (B - 1) ⊆ coprimeModP p B := by
@@ -129,7 +115,7 @@ theorem bellman_eigenvector_haar_shell_log_ratio_conservation
   have hcard_pos : (0 : ℝ) < ((coprimeModP p (B - 1)).card : ℝ) := by
     exact_mod_cast (coprimeModP_nonempty hp (by omega : 1 ≤ B - 1)).card_pos
   have hcard_cast : ((coprimeModP p B).card : ℝ) = (p : ℝ) * ((coprimeModP p (B - 1)).card : ℝ) := by
-    exact_mod_cast coprimeModP_card_succ_bm hp hB
+    exact_mod_cast (by simpa [Nat.sub_add_cancel (by omega : 1 ≤ B)] using coprimeModP_card_succ (B := B - 1) hp (by omega))
   rw [hsum_full, hsum_val, hcard_cast]
   field_simp [hcard_pos.ne']
 

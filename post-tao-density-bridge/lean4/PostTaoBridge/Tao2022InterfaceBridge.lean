@@ -257,7 +257,7 @@ private lemma sum_Icc_three_mul (L : ℕ) (g : ℕ → ℝ) :
     · intro r hr; rw [Finset.mem_Icc] at hr; rw [show 2 * L + (r - 2 * L) = r by omega]
   rw [hs2, hs3, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
 
-private lemma marginal3_intertwines_syracuseRenewalOp {k : ℕ} (hk : 1 ≤ k)
+lemma marginal3_intertwines_syracuseRenewalOp {k : ℕ} (hk : 1 ≤ k)
     (q : ZMod (3 ^ (k + 1)) → ℝ) :
     marginal3 (k + 1) k (Nat.le_succ k) (syracuseRenewalOp (k + 1) q) =
       syracuseRenewalOp k (marginal3 (k + 1) k (Nat.le_succ k) q) := by

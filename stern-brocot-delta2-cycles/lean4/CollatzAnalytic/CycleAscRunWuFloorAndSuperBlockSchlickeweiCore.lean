@@ -603,6 +603,52 @@ theorem frontier_cycle_asc_run_wu_floor_and_superblock_schlickewei_core :
    fun hsch d hd ε hε => zeroZeroFree_superblock_schlickewei_contraction hsch d hd ε hε,
    ⟨false, rfl⟩⟩
 
+lemma pair_small_step_bound_c {c : ℤ} {Lj Mj : ℕ} {xj xj1 : ℤ} {b : ℕ}
+    (hc : 1 ≤ c) (_hb : 1 ≤ b) (_hL : 1 ≤ Lj) (_hM : 1 ≤ Mj) (_hxj_gt : c < xj) (hxj1_gt : c < xj1)
+    (hxj_le : xj + c ≤ (b : ℤ)) (hdvd : (2 : ℤ) ^ Lj ∣ (xj + c))
+    (hpair : (2 : ℤ) ^ (Lj + 2 * Mj) * (xj1 + c) =
+      (3 : ℤ) ^ (Lj + Mj) * (xj + c) + 2 * c * (2 : ℤ) ^ Lj * ((4 : ℤ) ^ Mj - (3 : ℤ) ^ Mj)) :
+    Lj + 2 * Mj ≤ 3 * b ^ 2 ∧ xj1 + c ≤ ((b ^ 2 : ℕ) : ℤ) := by
+  have h2L_le : (2 : ℤ) ^ Lj ≤ xj + c := Int.le_of_dvd (by omega) hdvd
+  have hL_le : Lj ≤ b := by
+    have hlt : (Lj : ℤ) < (2 : ℤ) ^ Lj := by exact_mod_cast (Nat.lt_two_pow_self (n := Lj))
+    exact_mod_cast (by linarith : (Lj : ℤ) ≤ (b : ℤ))
+  rcases hdvd with ⟨qj, hqj⟩
+  have hqj_pos : 1 ≤ qj := by nlinarith [pow_pos (by norm_num : (0 : ℤ) < 2) Lj]
+  have hdiv4 : (4 : ℤ) ^ Mj * (xj1 - c) = (3 : ℤ) ^ Mj * ((3 : ℤ) ^ Lj * qj - 2 * c) := by
+    have h2m : (2 : ℤ) ^ (Lj + 2 * Mj) = (2 : ℤ) ^ Lj * (4 : ℤ) ^ Mj := by
+      rw [pow_add, pow_mul]; norm_num
+    have h3m : (3 : ℤ) ^ (Lj + Mj) = (3 : ℤ) ^ Lj * (3 : ℤ) ^ Mj := by rw [pow_add]
+    have heq : (2 : ℤ) ^ Lj * ((4 : ℤ) ^ Mj * (xj1 - c)) =
+        (2 : ℤ) ^ Lj * ((3 : ℤ) ^ Mj * ((3 : ℤ) ^ Lj * qj - 2 * c)) := by
+      rw [hqj, h2m, h3m] at hpair; linarith
+    exact mul_left_cancel₀ (pow_pos (by norm_num : (0 : ℤ) < 2) Lj).ne' heq
+  have hxp_gt : 2 * c < (3 : ℤ) ^ Lj * qj := by
+    have hpos_l : 0 < (4 : ℤ) ^ Mj * (xj1 - c) := mul_pos (by positivity) (by omega)
+    nlinarith [pow_pos (by norm_num : (0 : ℤ) < 3) Mj]
+  have hxp_le : (3 : ℤ) ^ Lj * qj ≤ (b : ℤ) ^ 2 := by
+    have h32 : (3 : ℤ) ^ Lj ≤ (2 : ℤ) ^ Lj * (2 : ℤ) ^ Lj := by
+      have h : (3 : ℤ) ^ Lj ≤ (4 : ℤ) ^ Lj := pow_le_pow_left₀ (by norm_num) (by norm_num) _
+      rwa [show (4 : ℤ) ^ Lj = (2 : ℤ) ^ Lj * (2 : ℤ) ^ Lj by rw [← mul_pow]; norm_num] at h
+    have h1 : (3 : ℤ) ^ Lj * qj ≤ (2 : ℤ) ^ Lj * (xj + c) := by nlinarith [hqj]
+    nlinarith
+  have h3M_le : (3 : ℤ) ^ Mj ≤ (3 : ℤ) ^ Lj * qj - 2 * c := by
+    have hcop : IsCoprime ((3 : ℤ) ^ Mj) ((4 : ℤ) ^ Mj) := (by decide : IsCoprime (3 : ℤ) 4).pow
+    have h4 : (4 : ℤ) ^ Mj ∣ ((3 : ℤ) ^ Lj * qj - 2 * c) :=
+      hcop.symm.dvd_of_dvd_mul_left ⟨xj1 - c, by linarith⟩
+    exact (pow_le_pow_left₀ (by norm_num) (by norm_num) _).trans (Int.le_of_dvd (by omega) h4)
+  have hM_le : Mj ≤ b ^ 2 := by
+    have hlt : (Mj : ℤ) < (3 : ℤ) ^ Mj := by
+      have h1 : Mj < 2 ^ Mj := Nat.lt_two_pow_self
+      have h2 : 2 ^ Mj ≤ 3 ^ Mj := Nat.pow_le_pow_left (by decide) _
+      exact_mod_cast (by omega : Mj < 3 ^ Mj)
+    exact_mod_cast (by linarith : (Mj : ℤ) ≤ (b : ℤ) ^ 2)
+  have hx1_le : xj1 - c ≤ (3 : ℤ) ^ Lj * qj - 2 * c := by
+    have h34 : (3 : ℤ) ^ Mj ≤ (4 : ℤ) ^ Mj := pow_le_pow_left₀ (by norm_num) (by norm_num) _
+    nlinarith [pow_pos (by norm_num : (0 : ℤ) < 4) Mj]
+  refine ⟨by nlinarith, ?_⟩
+  push_cast; linarith
+
 end
 
 end CollatzAnalytic.CycleAscRunWuFloorAndSuperBlockSchlickeweiCore

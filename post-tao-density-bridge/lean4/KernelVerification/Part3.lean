@@ -59,11 +59,15 @@ import PostTaoBridge.OddCThreeAdicSimplexPinskerCore
 import PostTaoBridge.OddCSyracuseEulerAndCubicCore
 import PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
+import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
+import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
+import PostTaoBridge.OddCCarryAsymmetryAndModThreeFloorCore
+import PostTaoBridge.OddCCycleEntropyAndFoilCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#270`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#274`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -229,5 +233,21 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xix Closure: Joint Bi-Radix Carry Transition, Spectral-Gap Bridge, & Exclusion Floor (#270)
 #check @PostTaoBridge.OddCPostExhaustionCarryMixingCore.odd_c_post_exhaustion_carry_mixing_core
 #print axioms PostTaoBridge.OddCPostExhaustionCarryMixingCore.odd_c_post_exhaustion_carry_mixing_core
+
+-- Odd-c 1A-xx Closure: Fixed-S Syracuse Affine Block Law & Additive Pair-Capacity Depth (#271)
+#check @PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore.odd_c_syracuse_fixed_slice_additive_window_core
+#print axioms PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore.odd_c_syracuse_fixed_slice_additive_window_core
+
+-- Odd-c 1A-xxi Closure: Tao2022 Unshortcut Interface & Projective Renewal Consistency (#272)
+#check @PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore.odd_c_tao2022_interface_and_projective_consistency_core
+#print axioms PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore.odd_c_tao2022_interface_and_projective_consistency_core
+
+-- Odd-c 1A-xxii Closure: Base-2/3 Carry Asymmetry & Mod-3 Renewal Floor (#273)
+#check @PostTaoBridge.OddCCarryAsymmetryAndModThreeFloorCore.odd_c_carry_asymmetry_and_mod_three_floor_core
+#print axioms PostTaoBridge.OddCCarryAsymmetryAndModThreeFloorCore.odd_c_carry_asymmetry_and_mod_three_floor_core
+
+-- Odd-c 1A-xxiii Closure: Wu κ=9 Cycle Entropy, Primitive-Divisor Rényi Decay, & 3x-c Foil (#274)
+#check @PostTaoBridge.OddCCycleEntropyAndFoilCore.odd_c_cycle_entropy_and_foil_core
+#print axioms PostTaoBridge.OddCCycleEntropyAndFoilCore.odd_c_cycle_entropy_and_foil_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

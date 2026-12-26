@@ -50,18 +50,7 @@ def klChildRatio (p : ℕ) (c : ℤ) (B : ℕ) (α : ℝ) (v : ℕ → ℝ) (u :
 def finsetTVHaar (s : Finset ℕ) (σ : ℕ → ℝ) : ℝ :=
   (1 / 2 : ℝ) * ∑ u ∈ s, |σ u - ((s.card : ℝ))⁻¹|
 
-private lemma mul2PowP_totient_loc {p k r : ℕ} (hp : p.Prime) (hp_odd : p % 2 = 1)
-    (hr : r ∈ coprimeModP p k) : mul2PowP p k (Nat.totient (p ^ k)) r = r := by
-  have h := congrArg (mul2PowP p k (Nat.totient (p ^ k))) (div2PowP_totient hp hp_odd hr)
-  rw [mul2PowP_div2PowP hp hp_odd hr] at h
-  exact h.symm
-
-private lemma mul2PowP_step_loc {p k j r : ℕ} :
-    mul2PowP p k 1 (mul2PowP p k j r) = mul2PowP p k (j + 1) r := by
-  unfold mul2PowP
-  rw [pow_one, Nat.mul_mod 2, Nat.mod_mod, ← Nat.mul_mod, ← mul_assoc, ← pow_succ']
-
-private lemma coprimeModP_card_eq_totient {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
+lemma coprimeModP_card_eq_totient {p k : ℕ} (hp : p.Prime) (hk : 1 ≤ k) :
     (coprimeModP p k).card = Nat.totient (p ^ k) := by
   rw [Nat.totient_eq_card_coprime]
   congr 1; ext u; simp only [coprimeModP_mem_iff, Finset.mem_filter, Finset.mem_range]
@@ -69,7 +58,7 @@ private lemma coprimeModP_card_eq_totient {p k : ℕ} (hp : p.Prime) (hk : 1 ≤
   rw [Nat.coprime_pow_left_iff (by omega : 0 < k), hp.coprime_iff_not_dvd]
   exact ⟨fun hne hd => hne (Nat.mod_eq_zero_of_dvd hd), fun hnd hz => hnd (Nat.dvd_of_mod_eq_zero hz)⟩
 
-private lemma coprimeModP_card_succ {p B : ℕ} (hp : p.Prime) (hB : 1 ≤ B) :
+lemma coprimeModP_card_succ {p B : ℕ} (hp : p.Prime) (hB : 1 ≤ B) :
     (coprimeModP p (B + 1)).card = p * (coprimeModP p B).card := by
   rw [coprimeModP_card_eq_totient hp (by omega), coprimeModP_card_eq_totient hp hB,
       Nat.totient_prime_pow hp (by omega : 0 < B + 1),
@@ -77,42 +66,6 @@ private lemma coprimeModP_card_succ {p B : ℕ} (hp : p.Prime) (hB : 1 ≤ B) :
   have hpow : p ^ (B + 1 - 1) = p * p ^ (B - 1) := by
     rw [show B + 1 - 1 = (B - 1) + 1 by omega, pow_succ']
   rw [hpow]; ring
-
-private lemma dualCP_eq_of_mem_oddChild_haar {p k u : ℕ} {c : ℤ} {g : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hk : 1 ≤ k) (hu : u ∈ coprimeModP p k) :
-    dualCP p c (k + 1) g (oddChildModP p c (k + 1) u) = g u := by
-  unfold dualCP
-  rw [show k + 1 - 1 = k by omega, Finset.sum_eq_single u]
-  · simp
-  · intro u' hu' hne
-    have hnc : oddChildModP p c (k + 1) u' ≠ oddChildModP p c (k + 1) u :=
-      fun heq => hne (oddChildModP_injOn hp hp_odd hk hu' hu heq)
-    simp [hnc]
-  · intro hn; exact absurd hu hn
-
-private lemma dualCP_eq_zero_of_not_shell_haar {p k r : ℕ} {c : ℤ} {g : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hc : ¬ ((p : ℤ) ∣ c)) (hk : 1 ≤ k)
-    (hr : r ∉ oddChildLevel2Shell p c k) :
-    dualCP p c (k + 1) g r = 0 := by
-  unfold dualCP; rw [show k + 1 - 1 = k by omega]
-  refine Finset.sum_eq_zero fun u hu => ?_
-  have hnc : oddChildModP p c (k + 1) u ≠ r := fun heq => by
-    apply hr; rw [← heq, ← (oddChildModP_image_eq_level2_shell hp hp_odd hc hk).1]
-    exact Finset.mem_image_of_mem _ hu
-  simp [hnc]
-
-private lemma sum_mul2_reindex_on {p k : ℕ} {S : Finset ℕ} {F : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (_hk : 1 ≤ k)
-    (hS_sub : S ⊆ coprimeModP p k)
-    (hS_mul : ∀ r ∈ S, mul2PowP p k 1 r ∈ S)
-    (hS_div : ∀ r ∈ S, div2PowP p k 1 r ∈ S) :
-    ∑ r ∈ S, F (mul2PowP p k 1 r) = ∑ r ∈ S, F r := by
-  refine Finset.sum_bij (fun r _ => mul2PowP p k 1 r) hS_mul ?_ ?_ (fun _ _ => rfl)
-  · intro r₁ hr₁ r₂ hr₂ heq
-    have h := congrArg (div2PowP p k 1) heq
-    rwa [div2PowP_mul2PowP hp hp_odd (hS_sub hr₁), div2PowP_mul2PowP hp hp_odd (hS_sub hr₂)] at h
-  · intro r hr
-    exact ⟨div2PowP p k 1 r, hS_div r hr, mul2PowP_div2PowP hp hp_odd (hS_sub hr)⟩
 
 private lemma klCycleSum_zero_iff_mul2_zero {p B : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → ℝ} {r : ℕ}
     (hp : p.Prime) (hp_odd : p % 2 = 1) (hB : 1 ≤ B) (hα : 0 < α)
@@ -148,7 +101,7 @@ private lemma klCycleSum_zero_iff_mul2_zero {p B : ℕ} {c : ℤ} {α : ℝ} {v 
       induction j with
       | zero => simpa using h2z
       | succ j ih =>
-        rw [← mul2PowP_step_loc]
+        rw [← mul2PowP_one_step_loc]
         exact hstep_imp _ (mul2PowP_mem hp hp_odd hk1 hr) ih
     have hD : 1 ≤ Nat.totient (p ^ k) := Nat.totient_pos.mpr (pow_pos hp.pos k)
     have hfin := hiter (Nat.totient (p ^ k) - 1)
@@ -167,7 +120,7 @@ private lemma klCycleSum_oddChild_mul2_pos {p B u : ℕ} {c : ℤ} {α : ℝ} {v
   have hr0 : r0 ∈ coprimeModP p k := oddChildModP_mem_loc hp hp_odd hc (by omega)
   have hv_nn : ∀ w ∈ coprimeModP p B, 0 ≤ v w := fun w hw => (hv_pos w hw).le
   have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd (by omega : 1 ≤ k) hα hr0
-  rw [dualCP_eq_of_mem_oddChild_haar hp hp_odd hB hu] at hrec
+  rw [dualCP_eq_of_mem_oddChild hp hp_odd hB hu] at hrec
   have hh_nn : 0 ≤ klCycleSum p c k α v (mul2PowP p k 1 r0) :=
     klCycleSum_nonneg hp hα (fun w hw => hv_nn w (by simpa [k] using hw)) _
   have hwe_nn : 0 ≤ (2 : ℝ) ^ (-α) := Real.rpow_nonneg (by norm_num) _
@@ -257,7 +210,7 @@ theorem klCycleSum_haar_log_one_add_inv_ratio_eq_active {p B : ℕ} {c : ℤ} {�
       have hr0 : r0 ∈ coprimeModP p k := oddChildModP_mem_loc hp hp_odd hc hk1
       have ⟨hr0_pos, h2_pos⟩ := klCycleSum_oddChild_mul2_pos hp hp_odd hc hB hα hv_pos hu
       have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd hk1 hα hr0
-      rw [dualCP_eq_of_mem_oddChild_haar hp hp_odd hB hu] at hrec
+      rw [dualCP_eq_of_mem_oddChild hp hp_odd hB hu] at hrec
       have h2a_pos : (0 : ℝ) < (2 : ℝ) ^ α := Real.rpow_pos_of_pos (by norm_num) α
       have hpa_pos : (0 : ℝ) < (p : ℝ) ^ α := Real.rpow_pos_of_pos hpos_p α
       have hR_eq : 1 + (klChildRatio p c B α v u)⁻¹ =
@@ -288,7 +241,7 @@ theorem klCycleSum_haar_log_one_add_inv_ratio_eq_active {p B : ℕ} {c : ℤ} {�
       have hrc := hS_sub hrS
       have h2_pos : 0 < h (mul2PowP p k 1 r) := (Finset.mem_filter.mp (hS_mul r hrS)).2
       have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd hk1 hα hrc
-      rw [dualCP_eq_zero_of_not_shell_haar hp hp_odd hc hB hrNS, mul_zero, add_zero] at hrec
+      rw [dualCP_eq_zero_of_not_shell hp hp_odd hc hB hrNS, mul_zero, add_zero] at hrec
       have hlog : Real.log (h r) = Real.log ((2 : ℝ) ^ (-α)) + Real.log (h (mul2PowP p k 1 r)) := by
         dsimp [h] at hrec ⊢
         rw [hrec, Real.log_mul (Real.rpow_pos_of_pos (by norm_num) _).ne' h2_pos.ne']
@@ -357,7 +310,7 @@ private lemma klChildRatio_pos {p B u : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → �
   div_pos (klCycleSum_oddChild_mul2_pos hp hp_odd hc hB hα hv_pos hu).2
     (mul_pos (Real.rpow_pos_of_pos (by exact_mod_cast hp.pos) α) (hv_pos u hu))
 
-private lemma convexOn_log_one_add_exp_neg :
+lemma convexOn_log_one_add_exp_neg :
     ConvexOn ℝ Set.univ (fun y : ℝ => Real.log (1 + Real.exp (-y))) := by
   let g : ℝ → ℝ := fun y => Real.log (1 + Real.exp (-y))
   let g' : ℝ → ℝ := fun y => -(1 + Real.exp y)⁻¹

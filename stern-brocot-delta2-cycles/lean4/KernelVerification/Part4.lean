@@ -52,6 +52,7 @@ import CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity
 import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
 import CollatzAnalytic.KrasikovConductorFourierCocycleBase
 import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
+import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -107,7 +108,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#672` (`BellmanHellmannFeynmanGreenKubo`), and
 - `#673` (`KrasikovBellmanTropicalMpgMonotonicity` + `KrasikovFiniteAlphaDoubleShiftReduction`), and
 - `#674` (`KrasikovConductorFourierCocycleBase`), and
-- `#675` (`KrasikovMartingaleSublevelIntersection`).
+- `#675` (`KrasikovMartingaleSublevelIntersection`), and
+- `#676` (`KrasikovSubexpMinToQ1Bridge`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -305,5 +307,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Martingale Simultaneous Sublevel-Set Intersection & c_min-Slack Covering Bounds (#675)
 #check @CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core
 #print axioms CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core
+
+-- Subexponential & Polynomial Minimum to Q1 Bridge (#676)
+#check @CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core
+#print axioms CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

@@ -534,6 +534,32 @@ theorem linear_form_two_log_kappa9_unconditional :
   rw [show (S : ℝ) ^ (9 : ℝ) = (S : ℝ) ^ (9 : ℕ) by norm_cast]
   exact h
 
+lemma pow_ten_div_factorial_le_three_pow (M : ℕ) :
+    (M : ℝ) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤ (3 : ℝ) ^ M := by
+  have hlog3_gt1 : (1 : ℝ) < Real.log 3 := by
+    have hb := Real.exp_bound (x := (1 : ℝ)) (n := 4) (by norm_num) (by norm_num)
+    simp only [Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty,
+      Nat.factorial_zero, Nat.factorial_succ, pow_zero, pow_one, one_pow,
+      Nat.cast_one, Nat.cast_mul, Nat.cast_ofNat, abs_one] at hb
+    have he3 : Real.exp 1 < 3 := by linarith [(abs_le.mp hb).2]
+    have h := Real.log_lt_log (Real.exp_pos 1) he3
+    rwa [Real.log_exp] at h
+  have harg_nn : 0 ≤ (M : ℝ) * Real.log 3 := by positivity
+  have hterm : ((M : ℝ) * Real.log 3) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤
+      Real.exp ((M : ℝ) * Real.log 3) := by
+    have hsum := Real.sum_le_exp_of_nonneg harg_nn 11
+    have hsingle : ((M : ℝ) * Real.log 3) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤
+        ∑ i ∈ Finset.range 11, ((M : ℝ) * Real.log 3) ^ i / (Nat.factorial i : ℝ) :=
+      Finset.single_le_sum (f := fun i => ((M : ℝ) * Real.log 3) ^ i / (Nat.factorial i : ℝ))
+        (fun i _ => by positivity) (Finset.mem_range.mpr (by decide))
+    exact hsingle.trans hsum
+  rw [exp_nat_mul_log 3 (by norm_num) M] at hterm
+  have hle : (M : ℝ) ≤ (M : ℝ) * Real.log 3 := by
+    have hMnn : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
+    nlinarith only [hlog3_gt1, hMnn]
+  exact (div_le_div_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg M) hle 10)
+    (by positivity)).trans hterm
+
 end CollatzAnalytic.TwoLogWuPadeKappa9
 
 /- APAF Bioinformatics | TwoLogWuPadeKappa9.lean | Approved | 2026-12-10 -/

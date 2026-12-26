@@ -294,6 +294,52 @@ theorem prime_critical_slope_dichotomy :
         rw [h5c] at this; norm_num at this
       linarith
 
+lemma geom_mean_lt_arith_mean2 {w₁ w₂ x y : ℝ}
+    (hw1 : 0 < w₁) (hw2 : 0 < w₂) (hx : 0 < x) (hy : 0 < y) (hxy : x ≠ y) (hw : w₁ + w₂ = 1) :
+    x ^ w₁ * y ^ w₂ < w₁ * x + w₂ * y := by
+  set m : ℝ := w₁ * x + w₂ * y
+  have hm_def : m = w₁ * x + w₂ * y := rfl
+  have hm : 0 < m := by positivity
+  have hxm_ne : x / m ≠ 1 := by
+    intro h
+    have hx_eq : x = m := (div_eq_one_iff_eq hm.ne').mp h
+    have hdiff : w₂ * (x - y) = 0 := by
+      calc w₂ * (x - y) = (w₁ + w₂) * x - (w₁ * x + w₂ * y) := by ring
+        _ = x - m := by rw [hw, one_mul, hm_def]
+        _ = 0 := sub_eq_zero.mpr hx_eq
+    exact hxy (sub_eq_zero.mp ((mul_eq_zero.mp hdiff).resolve_left hw2.ne'))
+  have hym_ne : y / m ≠ 1 := by
+    intro h
+    have hy_eq : y = m := (div_eq_one_iff_eq hm.ne').mp h
+    have hdiff : w₁ * (y - x) = 0 := by
+      calc w₁ * (y - x) = (w₁ + w₂) * y - (w₁ * x + w₂ * y) := by ring
+        _ = y - m := by rw [hw, one_mul, hm_def]
+        _ = 0 := sub_eq_zero.mpr hy_eq
+    exact hxy (sub_eq_zero.mp ((mul_eq_zero.mp hdiff).resolve_left hw1.ne')).symm
+  have h1 : Real.log (x / m) < x / m - 1 := Real.log_lt_sub_one_of_pos (div_pos hx hm) hxm_ne
+  have h2 : Real.log (y / m) < y / m - 1 := Real.log_lt_sub_one_of_pos (div_pos hy hm) hym_ne
+  have hcomb : w₁ * Real.log (x / m) + w₂ * Real.log (y / m) < 0 := by
+    have hsum : w₁ * (x / m - 1) + w₂ * (y / m - 1) = 0 := by
+      have hm_eq : (w₁ * x + w₂ * y) / m = 1 := div_self hm.ne'
+      have hlin : w₁ * (x / m) + w₂ * (y / m) = (w₁ * x + w₂ * y) / m := by ring
+      linarith only [hm_eq, hlin, hw]
+    nlinarith only [hw1, hw2, h1, h2, hsum]
+  have hexp_lt : Real.exp (w₁ * Real.log (x / m) + w₂ * Real.log (y / m)) < 1 := by
+    simpa using Real.exp_lt_exp.mpr hcomb
+  have hlhs : Real.exp (w₁ * Real.log (x / m) + w₂ * Real.log (y / m)) =
+      (x ^ w₁ * y ^ w₂) / m := by
+    rw [Real.log_div hx.ne' hm.ne', Real.log_div hy.ne' hm.ne']
+    have hlin : w₁ * (Real.log x - Real.log m) + w₂ * (Real.log y - Real.log m) =
+        w₁ * Real.log x + w₂ * Real.log y - Real.log m := by
+      calc w₁ * (Real.log x - Real.log m) + w₂ * (Real.log y - Real.log m)
+          = w₁ * Real.log x + w₂ * Real.log y - (w₁ + w₂) * Real.log m := by ring
+        _ = w₁ * Real.log x + w₂ * Real.log y - Real.log m := by rw [hw, one_mul]
+    rw [hlin, Real.exp_sub, Real.exp_add, Real.exp_log hm,
+      Real.rpow_def_of_pos hx, Real.rpow_def_of_pos hy,
+      mul_comm (Real.log x) w₁, mul_comm (Real.log y) w₂]
+  rw [hlhs, div_lt_one hm] at hexp_lt
+  exact hexp_lt
+
 end CollatzAnalytic.GeneralPrimeKirchhoffSlopeDichotomyBase
 
 -- APAF Bioinformatics | GeneralPrimeKirchhoffSlopeDichotomyBase.lean | Approved | 2026-12-23

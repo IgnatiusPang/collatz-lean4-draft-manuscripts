@@ -10,6 +10,7 @@
   "lean_673_status": "VERIFIED_NON_CLOSING",
   "lean_674_status": "VERIFIED_NON_CLOSING",
   "lean_675_status": "VERIFIED_NON_CLOSING",
+  "lean_676_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -327,6 +328,42 @@
         "DE-0459"
       ],
       "kill_summary": "Wave 4 R21 (~/collatz_remote_runs/w3_r21/, 24 zero-crate Rust runs up to p=3 M=16 [2654.8 MB] and p=5 M=11 [5605.0 MB], max_mean_err<=5.45e-13, max_mart_err<=1.46e-11, 0 exact Fraction mismatches on rank-1 q-series identity): exact H_M = [p(1-q)]^M f0_stat(q) q^{r0-1} P_M(u;q) (P_M in Z_{>=0}[[q]] alpha-independent) explains argmin_r alpha-invariance and nested p-adic balls (p3: 54529036 mod 3^7=565, p5: 215815761 mod 5^5=136), but max_E_min grows linearly (3,5,6,8,9,10,11 for p=3; 4,8,12,16 for p=5), 1-step/r-step escape multipliers along argmin_r are strictly phase-inverted (p3_a2 40.2..660.9 > p3_a1 5.1..13.1; p5_a1 16.3..183.3 > p5_twin 6.1..33.8), and pure PL R^2 beats pure EXP R^2 even on proven-subcritical p3_a150 (0.9913>0.9850, #650 rho<=0.99507) and p5_a085 (0.9882>0.9857, #650 rho<=0.99771). Q1_PAPER_GATE_BLOCKED (3/5), Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill (while universal PolyMin=>Q1 bridge is ApprovedForLean). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R22A-UltrametricVMOMinus-GarnettJones": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0460"
+      ],
+      "kill_summary": "Wave 5 R22-A (~/collatz_remote_runs/w3_r22/, 7 zero-crate Rust runs up to p=3 M=16 [2666.7 MB] and p=5 M=11 [5628.2 MB], oracle_max_err=4.81e-11, max_mean_err<=4.66e-13, max_mart_err<=7.28e-11, max_bmo_sym_err<=2.76e-13): exact symmetry BMO^-_avg(B) == (1/2) BMO_1(B); deep-scale BMO^-_avg(k, M) fails to vanish across k=1..12 (p3_a1: 0.3677..0.3139; p3_a085: 0.2774..0.2205) and k=1..8 (p5_twin: 0.3976..0.2939), locking at strictly positive fixed-gap limits (p3_a1 gap=1..3: 0.2724, 0.3109, 0.3053; p5_twin gap=1..2: 0.2195, 0.2683) and growing monotonically in M at every fixed k (p3_a1 k=1: 0.3357->0.3677, k=2: 0.2873->0.3535; p5_twin k=1: 0.2345->0.3976; Jensen-centred BMO^-_mart k=2: 0.3419->0.6622 / 0.3241->0.7424). Garnett-Jones gj_neg(1,4) >> log 2 across all 7 regimes (3.7762 p3_a1, 6.0062 p5_twin, 9.5481 p3_a150, 16.3952 p3_a2) and d_GJ^- stays positive (p3_a1: 0.8093->0.6734; p5_twin: 0.9293->0.7037). Q1_PAPER_GATE_PASSED preflight, Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R22B-DoobMartingaleCWWFreedman": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0461"
+      ],
+      "kill_summary": "Wave 5 R22-B (~/collatz_remote_runs/w3_r22/, same 7 verified Rust runs, max_tele_err<=8.74e-13, max_orth_err<=7.74e-12, max_pred_var_err<=8.33e-12, max_dk_cond_err<=1.07e-12, max_supermart_cgf_err<=4.38e-10): ||d_k||_infty == ||d_k^-||_infty identically stays bounded away from 0 and turns upward on p=3 (p3_a1: min 0.7061->0.8173; p5_twin: 0.8187..1.0315). Negative slopes of max S_M^2/M and max V_M^-/M are O(1)/M transients shared by #650-subcritical p3_a150/p5_a085 and frozen p3_a2/p5_a1; marginal increments stabilise strictly positive (d(max S_M^2)/d(max V_M^-): p3_a085 +0.0844/+0.0844, p3_a1 +0.1677/+0.1599, p3_a150 +0.5217/+0.4738, p3_a2 +0.9876/+0.8884, p5_twin +0.3807/+0.1035, p5_a085 +0.7646/+0.2169, p5_a1 +1.1174/+0.3201). Extrema fire on volatile boundary branches (p3_a1 max_vn_res=43046720=3^16-1, max_s2=3.7525 vs 1.2733 at argmin_r). Implied radii stay < 1 (p3_a1 rho_CWW/Freedman/CGF=0.4878/0.3367/0.4708, asymp CWW 0.5449; p5_twin 0.2756/0.2443/0.4367, asymp 0.3306), and E[exp(c S_M^2)] diverges exponentially for c > (ln p)/s_floor (6.550 p3_a1, 4.228 p5_twin), while small c gives only finite q <= sqrt(c/2). Q1_PAPER_GATE_PASSED preflight, Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R23A-PowerMeanJensenDefect-SpineTilt": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0462"
+      ],
+      "kill_summary": "Wave 6 R23-A (~/collatz_remote_runs/w3_r23/, 7 zero-crate log-sum-exp Rust runs up to p=3 M=16 [2971.3 MB] and p=5 M=11 [5993.1 MB], oracle_all_ok=true, oracle_parity_max_rel_err=1.981e-11, oracle_max_id_err=7.105e-15, max_mean_err<=4.660e-13, max_mart_err<=7.276e-11, max_log_id_err<=4.235e-12, max_log_theta_pos_err=0.0): discovered exact M-invariant #670 W3-C1 corollary E_u[T_{M,q}]/E[H_M^{-q}] == M_tilde_1(p, alpha, q) (max log span <= 2.82e-10 across M; direct Fraction rel_err <= 1.343e-10). Yet ratio_neg = E_Q[Theta_q] * M_tilde_1(q) remains strictly > 1 at every (M, q) across all 7 regimes and q in {1,2,4,8,16,32} (p3_a085: 1.0014..1.1436; p3_a1: 1.0062..1.5710; p5_twin: 1.0292..32.6354), giving zero gamma_q < 1 contraction. Both E_Q[Theta_q] and E_Q[log R_sib] are strictly phase-inverted (p=3 q=32: frozen p3_a2 2.519e-42/11.73, subcrit p3_a150 3.351e-31/7.82 vs unfrozen p3_a1 6.702e-20/3.62, p3_a085 1.780e-16/2.70; p=5 q=32: frozen p5_a1 4.924e-48/9.70, subcrit p5_a085 1.169e-40/7.94 vs p5_twin 9.134e-31/5.72), because M_tilde_1 inflates faster on frozen controls. Asserting E_Q[Theta_q] <= M_tilde_1(q)^{-1} is a Pattern #8 tautology. Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R23B-MultifractalFreeEnergyCurve-BulkOrlicz": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0463"
+      ],
+      "kill_summary": "Wave 6 R23-B (~/collatz_remote_runs/w3_r23/, same 7 verified zero-crate log-sum-exp Rust runs, s in {-8,-6,-4,-3,-2,-1,-0.5,0,0.5,1,1.5,2}): finite-M tau_M(s) = M^{-1} log E[H_M^s] remains strictly positive for all s < 0 across all 7 regimes (s=-8: p3_a085 +0.8704, p3_a1 +1.2681, p5_twin +3.1366 vs #650-subcrit p3_a150 +3.2092, p5_a085 +5.2986, frozen p3_a2 +5.8451, p5_a1 +7.2079); marginal M*dE(-1) stays flat on proven #650-subcrit p3_a150 (1.119..1.132) and p5_a085 (1.051..1.147) while joint fits at s=-8 give large se_g (+0.0485+-0.1458, +0.0183+-0.3384). Empirical decay of M*dE(-1) on unfrozen regimes (p3_a085 0.079->0.022, p3_a1 0.200->0.098, p5_twin 0.432->0.317) lacks any analytic bridge, and bulk KP non-degeneracy (s_sim > 1, tau'(1) -> 0, bounded KL) is provably decoupled from tau(-q)=0 by both the deterministic martingale H_M(0)=0.01^M (tau(s)->0 for all s>=0, tau(-q)>=q ln 100 - ln 3 > 0 for q > 0.2386) and the L^2-bounded Mandelbrot cascade P(all 3 weights=0.01)=0.01 (tau(-q)>=(q-1) ln 100 > 0 for q > 1). Spine-vs-leaf means decouple (p3_a1 q=8: -3.071 vs -2.554). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

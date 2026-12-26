@@ -2,6 +2,7 @@
 Copyright (c) 2026 Ignatius Pang.
 SPDX-License-Identifier: Apache-2.0
 -/
+import Mathlib.Analysis.Complex.ExponentialBounds
 import CollatzAnalytic.TwoAdicLaurentZeroGridBase
 
 /-!
@@ -584,6 +585,93 @@ lemma twoAdicLaurentMatrix_arch_upper {e K R L₁ L₂ H : ℕ} {b r : ℤ}
     simp only [Int.natAbs_pow, Int.natAbs_natCast]; ring
   rw [Int.natAbs_mul, Int.natAbs_mul, Int.natAbs_mul, hna]
   exact Nat.mul_le_mul (Nat.mul_le_mul hc_le h9_le) hbr_le
+
+lemma log_four_gt_one : (1 : ℝ) < Real.log 4 := by
+  rw [show (4 : ℝ) = (2 : ℝ) ^ (2 : ℕ) by norm_num, Real.log_pow]
+  push_cast; linarith [Real.log_two_gt_d9]
+
+lemma R_param_upper_of_bounds {X a c : ℝ} {m₀ : ℕ}
+    (hX : 4 ≤ X) (ha : 0 ≤ a)
+    (hm0 : (m₀ : ℝ) ≤ c * Real.log 4)
+    (ha_le : a / Real.log 2 + 1 ≤ c) :
+    (max m₀ (Nat.ceil (a * Real.log X / Real.log 2)) : ℝ) ≤ c * Real.log X := by
+  have hlog2_pos : 0 < Real.log 2 := by linarith [Real.log_two_gt_d9]
+  have hL4 : Real.log 4 ≤ Real.log X := Real.log_le_log (by norm_num) hX
+  have hLX1 : (1 : ℝ) < Real.log X := lt_of_lt_of_le log_four_gt_one hL4
+  have hc_nn : 0 ≤ c := le_trans (by positivity) ha_le
+  refine max_le (hm0.trans (mul_le_mul_of_nonneg_left hL4 hc_nn)) ?_
+  have hceil := (Nat.ceil_lt_add_one (by positivity : 0 ≤ a * Real.log X / Real.log 2)).le
+  have h1 : a * Real.log X / Real.log 2 + 1 ≤ (a / Real.log 2 + 1) * Real.log X := by
+    have heq : a * Real.log X / Real.log 2 = a / Real.log 2 * Real.log X := by ring
+    nlinarith only [heq, hLX1]
+  exact hceil.trans (h1.trans (mul_le_mul_of_nonneg_right ha_le (by linarith)))
+
+lemma det_arch_lt_val_bound_of_log_sum {detNat K R L₁ L₂ H : ℕ} {B_base : ℝ}
+    (hK : 1 ≤ K) (hR : 2 ≤ R) (hB : 0 < B_base)
+    (harch : (detNat : ℝ) ≤ (K * R).factorial *
+      (B_base ^ K * (9 : ℝ) ^ (L₁ * (R - 1)) *
+        ((2 : ℝ) ^ (2 * H)) ^ (L₂ * (R - 1))) ^ (K * R))
+    (hlog_sum :
+      Real.log (K * R : ℝ) + (K : ℝ) * Real.log B_base +
+        (L₁ : ℝ) * ((R : ℝ) - 1) * Real.log 9 +
+        2 * (H : ℝ) * (L₂ : ℝ) * ((R : ℝ) - 1) * Real.log 2 <
+      3 * ((K * (R - 1) : ℕ) : ℝ) ^ 2 / (2 * (K * R : ℝ)) * Real.log 2) :
+    detNat < 2 ^ (3 * (K * (R - 1)) * (K * (R - 1) + 1) / 2) := by
+  let M_cnt := K * (R - 1)
+  by_contra hge; push Not at hge
+  have hdet_pos : 0 < detNat := lt_of_lt_of_le (Nat.pos_of_ne_zero (by positivity)) hge
+  have hlog2_pos : 0 < Real.log 2 := by linarith [Real.log_two_gt_d9]
+  have hKR_pos : (0 : ℝ) < (K * R : ℝ) := by positivity
+  have hRm1_r : ((R - 1 : ℕ) : ℝ) = (R : ℝ) - 1 := by rw [Nat.cast_sub (by omega : 1 ≤ R)]; simp
+  have hfac_le : ((K * R).factorial : ℝ) ≤ ((K : ℝ) * (R : ℝ)) ^ (K * R) := by
+    simpa [Nat.cast_mul] using
+      (show ((K * R).factorial : ℝ) ≤ ((K * R : ℕ) : ℝ) ^ (K * R) by
+        exact_mod_cast Nat.factorial_le_pow (K * R))
+  have hrhs_log : Real.log (detNat : ℝ) ≤
+      (K * R : ℝ) * (Real.log (K * R : ℝ) + (K : ℝ) * Real.log B_base +
+        (L₁ : ℝ) * ((R : ℝ) - 1) * Real.log 9 +
+        2 * (H : ℝ) * (L₂ : ℝ) * ((R : ℝ) - 1) * Real.log 2) := by
+    have h1 : (detNat : ℝ) ≤
+        ((K * R : ℝ) * (B_base ^ K * (9 : ℝ) ^ (L₁ * (R - 1)) *
+          ((2 : ℝ) ^ (2 * H)) ^ (L₂ * (R - 1)))) ^ (K * R) := by
+      rw [mul_pow]
+      exact harch.trans (mul_le_mul_of_nonneg_right hfac_le (by positivity))
+    have hlog := Real.log_le_log (by exact_mod_cast hdet_pos) h1
+    rw [Real.log_pow] at hlog; push_cast at hlog
+    have hlog_prod : Real.log ((K * R : ℝ) * (B_base ^ K * (9 : ℝ) ^ (L₁ * (R - 1)) *
+          ((2 : ℝ) ^ (2 * H)) ^ (L₂ * (R - 1)))) =
+        Real.log (K * R : ℝ) + (K : ℝ) * Real.log B_base +
+          (L₁ : ℝ) * ((R : ℝ) - 1) * Real.log 9 +
+          2 * (H : ℝ) * (L₂ : ℝ) * ((R : ℝ) - 1) * Real.log 2 := by
+      have hl1 := Real.log_mul (by positivity : ((K : ℝ) * (R : ℝ)) ≠ 0)
+        (by positivity : (B_base ^ K * (9 : ℝ) ^ (L₁ * (R - 1)) *
+          ((2 : ℝ) ^ (2 * H)) ^ (L₂ * (R - 1))) ≠ 0)
+      have hl2 := Real.log_mul (by positivity : (B_base ^ K * (9 : ℝ) ^ (L₁ * (R - 1))) ≠ 0)
+        (by positivity : (((2 : ℝ) ^ (2 * H)) ^ (L₂ * (R - 1))) ≠ 0)
+      have hl3 := Real.log_mul (by positivity : (B_base ^ K) ≠ 0)
+        (by positivity : ((9 : ℝ) ^ (L₁ * (R - 1))) ≠ 0)
+      rw [hl1, hl2, hl3, Real.log_pow, Real.log_pow, Real.log_pow, Real.log_pow]
+      push_cast; rw [hRm1_r]; ring
+    rwa [hlog_prod] at hlog
+  have hlhs_log :
+      (3 * (M_cnt : ℝ) ^ 2 / 2) * Real.log 2 ≤ Real.log (detNat : ℝ) := by
+    have hlog := Real.log_le_log (by positivity)
+      (by exact_mod_cast hge : ((2 : ℝ) ^ (3 * M_cnt * (M_cnt + 1) / 2)) ≤ (detNat : ℝ))
+    rw [Real.log_pow] at hlog
+    have heven : 2 ∣ 3 * M_cnt * (M_cnt + 1) := by
+      rcases Nat.even_or_odd M_cnt with ⟨k, hk⟩ | ⟨k, hk⟩
+      · exact ⟨3 * k * (M_cnt + 1), by rw [hk]; ring⟩
+      · exact ⟨3 * M_cnt * (k + 1), by rw [hk]; ring⟩
+    have hm_r : 2 * ((3 * M_cnt * (M_cnt + 1) / 2 : ℕ) : ℝ) =
+        3 * (M_cnt : ℝ) * ((M_cnt : ℝ) + 1) := by exact_mod_cast Nat.mul_div_cancel' heven
+    have hle : 3 * (M_cnt : ℝ) ^ 2 / 2 ≤ ((3 * M_cnt * (M_cnt + 1) / 2 : ℕ) : ℝ) := by
+      nlinarith only [hm_r, show (0 : ℝ) ≤ (M_cnt : ℝ) by positivity]
+    exact (mul_le_mul_of_nonneg_right hle hlog2_pos.le).trans hlog
+  have hlt := mul_lt_mul_of_pos_left hlog_sum hKR_pos
+  have hcancel : (K * R : ℝ) * (3 * (M_cnt : ℝ) ^ 2 / (2 * (K * R : ℝ)) * Real.log 2) =
+      (3 * (M_cnt : ℝ) ^ 2 / 2) * Real.log 2 := by field_simp [hKR_pos.ne']
+  rw [hcancel] at hlt
+  linarith only [hlhs_log, hrhs_log, hlt]
 
 end
 

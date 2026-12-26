@@ -85,17 +85,6 @@ lemma half_p_rpow_div_one_sub {p : ℕ} {α : ℝ} (hp : p.Prime) (hα : 0 < α)
         rw [Real.rpow_sub hp_pos, Real.rpow_one]]
   field_simp [h2a_pos.ne', hden_ne, h1q_ne, hp_pos.ne']
 
-private lemma sum_mul2_reindex_gw {p k : ℕ} {F : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (_hk : 1 ≤ k) :
-    ∑ r ∈ coprimeModP p k, F (mul2PowP p k 1 r) = ∑ r ∈ coprimeModP p k, F r := by
-  refine Finset.sum_nbij (mul2PowP p k 1)
-    (fun _ hr => mul2PowP_mem hp hp_odd _hk hr)
-    (fun _ hr₁ _ hr₂ heq => by
-      have h := congrArg (div2PowP p k 1) heq
-      rwa [div2PowP_mul2PowP hp hp_odd hr₁, div2PowP_mul2PowP hp hp_odd hr₂] at h)
-    (fun r hr => ⟨div2PowP p k 1 r, div2PowP_mem hp hp_odd _hk hr, mul2PowP_div2PowP hp hp_odd hr⟩)
-    (fun _ _ => rfl)
-
 lemma sum_profiniteNuToSigma_eq {p k : ℕ} {α : ℝ} {ν : ℕ → ℕ → ℝ}
     (hp : p.Prime) (hp_odd : p % 2 = 1) (hα : 0 < α) (hk : 1 ≤ k) :
     ∑ r ∈ coprimeModP p k, profiniteNuToSigma p α ν k r =
@@ -177,28 +166,6 @@ theorem klCycleSum_sum_eq_mul_lam {p B : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → 
 
 /-! ## 3. Exact General-Weight Log-Ratio Master Identity -/
 
-private lemma dualCP_eq_of_mem_oddChild_gw {p k u : ℕ} {c : ℤ} {g : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hk : 1 ≤ k) (hu : u ∈ coprimeModP p k) :
-    dualCP p c (k + 1) g (oddChildModP p c (k + 1) u) = g u := by
-  unfold dualCP; rw [show k + 1 - 1 = k by omega, Finset.sum_eq_single u]
-  · simp
-  · intro u' hu' hne
-    have hnc : oddChildModP p c (k + 1) u' ≠ oddChildModP p c (k + 1) u :=
-      fun heq => hne (oddChildModP_injOn hp hp_odd hk hu' hu heq)
-    simp [hnc]
-  · intro hn; exact absurd hu hn
-
-private lemma dualCP_eq_zero_of_not_shell_gw {p k r : ℕ} {c : ℤ} {g : ℕ → ℝ}
-    (hp : p.Prime) (hp_odd : p % 2 = 1) (hc : ¬ ((p : ℤ) ∣ c)) (hk : 1 ≤ k)
-    (hr : r ∉ oddChildLevel2Shell p c k) :
-    dualCP p c (k + 1) g r = 0 := by
-  unfold dualCP; rw [show k + 1 - 1 = k by omega]
-  refine Finset.sum_eq_zero fun u hu => ?_
-  have hnc : oddChildModP p c (k + 1) u ≠ r := fun heq => by
-    apply hr; rw [← heq, ← (oddChildModP_image_eq_level2_shell hp hp_odd hc hk).1]
-    exact Finset.mem_image_of_mem _ hu
-  simp [hnc]
-
 /-- **Exact General-Weight Log-Ratio Master Identity (`0` Axioms):**
 Holds for every odd prime `p`, `p ∤ c`, `B ≥ 1`, `α₁ > 0`, `α₂ > 0`, `v > 0`, `h > 0`, and
 **arbitrary** `ν : ℕ → ℕ → ℝ`. Recovers `#656` identically when `ν` is constant. -/
@@ -243,7 +210,7 @@ theorem klCycleSum_nu_log_one_add_inv_ratio_master_identity
             q1 * (∑ r ∈ coprimeModP p k, σ k r * Real.log (h (mul2PowP p k 1 r))) -
             (1 - q1) * ∑ r ∈ coprimeModP p k, σ k r * Real.log (h (mul2PowP p k 1 r)) := by
             congr 3
-            rw [← sum_mul2_reindex_gw (F := fun r => σ k (div2ModP p k r) * Real.log (h r)) hp hp_odd hk1]
+            rw [← sum_mul2_reindex (F := fun r => σ k (div2ModP p k r) * Real.log (h r)) hp hp_odd hk1]
             exact Finset.sum_congr rfl fun r hr => by
               rw [← div2PowP_one, div2PowP_mul2PowP hp hp_odd hr]
       _ = _ := by
@@ -275,7 +242,7 @@ theorem klCycleSum_nu_log_one_add_inv_ratio_master_identity
     have hr0_pos : 0 < h r0 := hh_pos r0 hr0
     have h2_pos : 0 < h (mul2PowP p k 1 r0) := hh_pos _ (mul2PowP_mem hp hp_odd hk1 hr0)
     have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd hk1 hα₂ hr0
-    rw [dualCP_eq_of_mem_oddChild_gw hp hp_odd hB hu] at hrec
+    rw [dualCP_eq_of_mem_oddChild hp hp_odd hB hu] at hrec
     have h2a_pos : (0 : ℝ) < (2 : ℝ) ^ α₂ := Real.rpow_pos_of_pos (by norm_num) α₂
     have hpa_pos : (0 : ℝ) < (p : ℝ) ^ α₂ := Real.rpow_pos_of_pos hpos_p α₂
     have hR_eq : 1 + (klChildRatio p c B α₂ v u)⁻¹ =
@@ -303,7 +270,7 @@ theorem klCycleSum_nu_log_one_add_inv_ratio_master_identity
     rcases Finset.mem_sdiff.mp hr with ⟨hrc, hrNS⟩
     have h2_pos : 0 < h (mul2PowP p k 1 r) := hh_pos _ (mul2PowP_mem (j := 1) hp hp_odd hk1 hrc)
     have hrec := klCycleSum_two_map_recurrence (c := c) (f := v) hp hp_odd hk1 hα₂ hrc
-    rw [dualCP_eq_zero_of_not_shell_gw hp hp_odd hc hB hrNS, mul_zero, add_zero] at hrec
+    rw [dualCP_eq_zero_of_not_shell hp hp_odd hc hB hrNS, mul_zero, add_zero] at hrec
     have hlog : Real.log (h r) = Real.log ((2 : ℝ) ^ (-α₂)) + Real.log (h (mul2PowP p k 1 r)) := by
       change Real.log (klCycleSum p c k α₂ v r) =
         Real.log ((2 : ℝ) ^ (-α₂)) + Real.log (klCycleSum p c k α₂ v (mul2PowP p k 1 r))

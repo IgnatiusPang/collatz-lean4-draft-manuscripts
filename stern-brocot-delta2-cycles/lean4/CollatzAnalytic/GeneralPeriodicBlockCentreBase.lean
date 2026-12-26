@@ -326,28 +326,6 @@ theorem twoBlock_pillai_dual_divisibility_lock
     linarith
   exact ⟨hD_pos, h3A_lt, hcx, hdvd2, ⟨u, hu⟩, hD_lt, hEx0_le⟩
 
-private lemma pow_ten_div_factorial_le_three_pow_gp (M : ℕ) :
-    (M : ℝ) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤ (3 : ℝ) ^ M := by
-  have hlog3_gt1 : (1 : ℝ) < Real.log 3 := by
-    have he3 : Real.exp 1 < 3 := by linarith [Real.exp_one_lt_d9]
-    have h := Real.log_lt_log (Real.exp_pos 1) he3
-    rwa [Real.log_exp] at h
-  have harg_nn : 0 ≤ (M : ℝ) * Real.log 3 := by positivity
-  have hterm : ((M : ℝ) * Real.log 3) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤
-      Real.exp ((M : ℝ) * Real.log 3) := by
-    have hsum := Real.sum_le_exp_of_nonneg harg_nn 11
-    have hsingle : ((M : ℝ) * Real.log 3) ^ (10 : ℕ) / (Nat.factorial 10 : ℝ) ≤
-        ∑ i ∈ Finset.range 11, ((M : ℝ) * Real.log 3) ^ i / (Nat.factorial i : ℝ) :=
-      Finset.single_le_sum (f := fun i => ((M : ℝ) * Real.log 3) ^ i / (Nat.factorial i : ℝ))
-        (fun i _ => by positivity) (Finset.mem_range.mpr (by decide))
-    exact hsingle.trans hsum
-  rw [exp_nat_mul_log 3 (by norm_num) M] at hterm
-  have hle : (M : ℝ) ≤ (M : ℝ) * Real.log 3 := by
-    have hMnn : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
-    nlinarith only [hlog3_gt1, hMnn]
-  exact (div_le_div_of_nonneg_right (pow_le_pow_left₀ (Nat.cast_nonneg M) hle 10)
-    (by positivity)).trans hterm
-
 /-- **Universal Effective Finiteness of All Positive `(P₁^L, P₂^M)` Two-Block Cycles (`0` Axioms).**
 For every `c ≥ 1`, every ascending parity block `P₁`, and every descending parity block `P₂`,
 the set of positive `(P₁^L, P₂^M)` cycles is finite (explicitly bounded via Wu `κ = 9`),
@@ -469,7 +447,7 @@ theorem all_general_twoBlock_pos_cycles_finite_and_sharp :
       (3 : ℝ) ^ (m1 * L) * ((c : ℝ) * (G : ℝ) * C₉ * (Ks * (M : ℝ)) ^ (9 : ℕ))) h3L_pos.le
   have h3M_le : (3 : ℝ) ^ M ≤ (3 : ℝ) ^ (m2 * M) :=
     pow_le_pow_right₀ (by norm_num) (Nat.le_mul_of_pos_left M h2.1)
-  have htay := (pow_ten_div_factorial_le_three_pow_gp M).trans_lt (h3M_le.trans_lt h3m2M_lt)
+  have htay := (pow_ten_div_factorial_le_three_pow M).trans_lt (h3M_le.trans_lt h3m2M_lt)
   have hfac_pos : (0 : ℝ) < (Nat.factorial 10 : ℝ) := by positivity
   have hmul_fac : (M : ℝ) ^ (10 : ℕ) <
       (Nat.factorial 10 : ℝ) * (c : ℝ) * (G : ℝ) * C₉ * Ks ^ (9 : ℕ) * (M : ℝ) ^ (9 : ℕ) := by

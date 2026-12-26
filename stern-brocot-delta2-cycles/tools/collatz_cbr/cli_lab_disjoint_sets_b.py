@@ -23,6 +23,7 @@ from .wall1_lab import (
     Rank1OdometerElevationModel,
     StrictnessDefectSymbolicModel,
     StrictSubadditivityDefectConfig, StrictSubadditivityDefectEngine,
+    SubexpMinBridgeSymbolicModel,
     TropicalDoubleShiftSymbolicModel,
     TwoMapEigenmeasureConfig, TwoMapEigenmeasureEngine,
     WordCycleEnergyConfig, WordCycleEnergyEngine,
@@ -99,6 +100,7 @@ def _handle_padic_symbolic_preflight(args: argparse.Namespace) -> None:
         AllAlphaCoifmanFeffermanModel(),
         TropicalDoubleShiftSymbolicModel(),
         ConductorFourierCocycleModel(),
+        SubexpMinBridgeSymbolicModel(),
     )
     payload = verifier.verify_symbolic_preflight_suite(
         models,
@@ -127,7 +129,7 @@ _REGISTRY = CliCommandRegistry(
         SubcommandSpec(name="disjoint-linear-kirchhoff-floor", help_text="Run Track 1 linear-Kirchhoff / normalizedSyracuseDensity floor oracle (L0-L3)", args=(ArgSpec(("--p3-max-m",), {"type": int, "default": 13}), ArgSpec(("--p5-max-m",), {"type": int, "default": 7}), ArgSpec(("--alphas",), {"type": str, "default": "0.80,0.85,0.90,0.95,1.0"}), ArgSpec(("--j-max",), {"type": int, "default": 96}), _JSON_ARG), handler=_handle_linear_kirchhoff_floor),
         SubcommandSpec(name="disjoint-bellman-radius-ladder", help_text="Run Track 3 Bellman radius ladder & #653 power-scaling probes (B1-B5, optional N2 strictness)", args=(ArgSpec(("--p3-max-b",), {"type": int, "default": 10}), ArgSpec(("--p5-max-b",), {"type": int, "default": 6}), ArgSpec(("--iters",), {"type": int, "default": 700}), ArgSpec(("--strictness",), {"action": "store_true"}), _JSON_ARG), handler=_handle_bellman_radius_ladder),
         SubcommandSpec(name="disjoint-strict-subadditivity-defect", help_text="Run #654 exact two-map subadditivity defect oracle, two-root KP bracketing, N4 telescoping & E1-E3", args=(ArgSpec(("--p3-max-m",), {"type": int, "default": 9}), ArgSpec(("--p5-max-m",), {"type": int, "default": 5}), ArgSpec(("--n4-p3-max-m",), {"type": int, "default": 10}), ArgSpec(("--n4-p5-max-m",), {"type": int, "default": 6}), ArgSpec(("--p5-iters",), {"type": int, "default": 700}), ArgSpec(("--eigenmeasure",), {"action": "store_true"}), _JSON_ARG), handler=_handle_strict_subadditivity_defect),
-        SubcommandSpec(name="disjoint-padic-symbolic-preflight", help_text="Run symbolic-first four-regime preflight across all 7 p-adic transfer models", args=(ArgSpec(("--p3-level",), {"type": int, "default": 4}), ArgSpec(("--p5-level",), {"type": int, "default": 3}), ArgSpec(("--max-ram-mb",), {"type": float, "default": 1024.0}), _JSON_ARG), handler=_handle_padic_symbolic_preflight),
+        SubcommandSpec(name="disjoint-padic-symbolic-preflight", help_text="Run symbolic-first four-regime preflight across all 8 p-adic transfer models", args=(ArgSpec(("--p3-level",), {"type": int, "default": 4}), ArgSpec(("--p5-level",), {"type": int, "default": 3}), ArgSpec(("--max-ram-mb",), {"type": float, "default": 1024.0}), _JSON_ARG), handler=_handle_padic_symbolic_preflight),
     ),
     dest_attr="lab_command",
 )

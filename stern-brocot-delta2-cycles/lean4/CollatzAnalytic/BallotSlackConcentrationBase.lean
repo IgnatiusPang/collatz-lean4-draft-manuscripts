@@ -30,11 +30,6 @@ open CollatzAnalytic.BallotPrunedTreeTransferAndForkAnnihilationBase
 open CollatzAnalytic.AdelicPrefixSuffixSplittingBase
 open CollatzAnalytic.BallotShellParsevalBase
 
-private lemma onesTotal_le_len (n : ℕ) (f : ℕ → Bool) : onesTotal n f ≤ n := by
-  induction n with
-  | zero => simp [onesTotal]
-  | succ n ih => rw [onesTotal_succ]; split_ifs <;> omega
-
 private lemma card_fin_ones_eq (n k : ℕ) :
     ((Finset.univ : Finset (Fin n → Bool)).filter (fun w => finOnes n w = k)).card =
       Nat.choose n k := by
@@ -536,7 +531,7 @@ theorem actual_ballot_slack_tail_concentration_bound {L t₀ G : ℕ} {η : ℝ}
           (fun m => Finset.univ.filter (fun w : Fin L → Bool => finOnes L w = m)) := by
         intro w hw
         have h1 := (Finset.mem_filter.mp hw).2
-        have hle : finOnes L w ≤ L := onesTotal_le_len L (extWord L w)
+        have hle : finOnes L w ≤ L := MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.onesTotal_le_len L (extWord L w)
         exact Finset.mem_biUnion.mpr ⟨finOnes L w, Finset.mem_Icc.mpr ⟨h1, hle⟩, by simp⟩
       calc S₁.card ≤ _ := Finset.card_le_card hbi
         _ ≤ ∑ m ∈ Finset.Icc (ballotMinM L + G / 2) L, _ := Finset.card_biUnion_le
@@ -584,7 +579,7 @@ theorem actual_ballot_slack_tail_concentration_bound {L t₀ G : ℕ} {η : ℝ}
       · have hemp : S₂.filter (fun w => finOnes L w = mL ∧ onesTotal t₀ (extWord L w) = m₀) = ∅ := by
           ext w; simp only [Finset.mem_filter, Finset.notMem_empty, iff_false, not_and]
           intro _ h1 _
-          have hle : finOnes L w ≤ L := onesTotal_le_len L (extWord L w)
+          have hle : finOnes L w ≤ L := MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.onesTotal_le_len L (extWord L w)
           omega
         rw [hemp]; simp; positivity
       by_cases hm0_leL : m₀ ≤ mL
@@ -764,7 +759,7 @@ theorem actual_ballot_slack_tail_concentration_bound {L t₀ G : ℕ} {η : ℝ}
           IsShiftedStrictBallot, zero_add] at hwB
         have hlast := hwB ⟨L - 1, by omega⟩
         exact ballotMinM_le_of_lt (by simpa [finOnes, show L - 1 + 1 = L by omega] using hlast)
-      have hm0_le : onesTotal t₀ (extWord L w) ≤ t₀ := onesTotal_le_len t₀ (extWord L w)
+      have hm0_le : onesTotal t₀ (extWord L w) ≤ t₀ := MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.onesTotal_le_len t₀ (extWord L w)
       exact Finset.mem_biUnion.mpr ⟨(finOnes L w, onesTotal t₀ (extWord L w)),
         Finset.mem_product.mpr ⟨Finset.mem_Ico.mpr ⟨hmL_ge, by omega⟩,
           Finset.mem_Icc.mpr ⟨hm0_ge, hm0_le⟩⟩,
@@ -794,7 +789,7 @@ theorem actual_ballot_slack_tail_concentration_bound {L t₀ G : ℕ} {η : ℝ}
         intro hw
         have hS := (Finset.mem_filter.mp hw).1
         have hm0_ge := (Finset.mem_filter.mp hS).2
-        have hm0_le := onesTotal_le_len t₀ (extWord L w)
+        have hm0_le := MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.onesTotal_le_len t₀ (extWord L w)
         omega
       rw [hemp]; simp; positivity
   rw [hcard_split, add_div]

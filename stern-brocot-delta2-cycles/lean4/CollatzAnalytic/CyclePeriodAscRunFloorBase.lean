@@ -73,10 +73,6 @@ lemma wu_kappa9_two_pow_sub_three_pow_shared {S N : ℕ} {C₉ : ℝ}
           mul_le_mul (by linarith) hlb_log (by positivity) (by positivity)
       _ ≤ (2 : ℝ) ^ S - (3 : ℝ) ^ N := hsub_lb
 
-private lemma onesTotal_le_len (n : ℕ) (w : ℕ → Bool) : onesTotal n w ≤ n := by
-  unfold onesTotal
-  exact (Finset.card_filter_le _ _).trans_eq (Finset.card_range n)
-
 private lemma iterShortcut_block_eq_wordC_loc (n x : ℕ) :
     2 ^ n * iterShortcut n x =
       3 ^ onesTotal n (shortcutParityWord x) * x + wordC n (shortcutParityWord x) := by
@@ -199,7 +195,7 @@ theorem frontier_cycle_wu_kappa9_height_bound :
   have hprod_le : (2 ^ W.S - 3 ^ m) * W.x_min ≤ W.S * 2 ^ W.S := by
     have h_eq : (2 ^ W.S - 3 ^ m) * W.x_min = wordC W.S (shortcutParityWord W.x_min) := hcyc_eq
     exact h_eq.le.trans hwc_le
-  have hm_le : m ≤ W.S := onesTotal_le_len W.S _
+  have hm_le : m ≤ W.S := MultiCutTowerAndBoundedZeroRunGhostEvacuationCore.onesTotal_le_len W.S _
   have hlt_Z : (3 : ℤ) ^ m < (2 : ℤ) ^ W.S := by exact_mod_cast W.h3m_lt_2S
   have hgap := wu_kappa9_two_pow_sub_three_pow_shared hC9_pos hmeas W.hS hm_le hlt_Z
   have hprod_R : ((2 : ℝ) ^ W.S - (3 : ℝ) ^ m) * (W.x_min : ℝ) ≤ (W.S : ℝ) * (2 : ℝ) ^ W.S := by

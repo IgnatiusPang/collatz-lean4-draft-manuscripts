@@ -29762,6 +29762,79 @@ CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.krasikov_tropical_mpg_mo
 'CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core : (∀ {p M r : ℕ} {c : ℤ} {α : ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          0 < α →
+            r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M) →
+              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M r ≤
+                ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 1).card *
+                  CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p c α M r) ∧
+  (∀ {p : ℕ} {α : ℝ} {f : ℕ → ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          0 < α →
+            (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+              Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                (∀ᶠ (M : ℕ) in Filter.atTop,
+                    ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                      f M ≤ CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α M r) →
+                  CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+    (∀ {p : ℕ} {α c β : ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            0 < α →
+              0 < c →
+                (∀ (M : ℕ),
+                    1 ≤ M →
+                      ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                        c * ↑M ^ (-β) ≤
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α M r) →
+                  CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+      (∀ {p : ℕ} {α c κ γ : ℝ},
+          Nat.Prime p →
+            p % 2 = 1 →
+              0 < α →
+                0 < c →
+                  γ < 1 →
+                    (∀ (M : ℕ),
+                        1 ≤ M →
+                          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                            c * Real.exp (-κ * ↑M ^ γ) ≤
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α M r) →
+                      CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+        (∀ {p : ℕ} {α : ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                0 < α →
+                  (∀ (M : ℕ), 1 ≤ M → 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity p 1 α M) →
+                    (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1 ↔
+                      ∃ f,
+                        (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) ∧
+                          Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) ∧
+                            ∀ᶠ (M : ℕ) in Filter.atTop,
+                              ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                                f M ≤
+                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α M
+                                    r)) ∧
+          (∀ {α : ℝ},
+              0 < α →
+                ∀ (f : ℕ → ℝ),
+                  (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+                    Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                      ¬∀ᶠ (M : ℕ) in Filter.atTop,
+                          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 (1 + M),
+                            f M ≤ CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 7 1 α M r) ∧
+            ∀ (M r : ℕ),
+              r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) →
+                2 / 3 * CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 1 M r ≤
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 M r ∧
+                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 M r ≤
+                    4 / 3 * CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 1 M r
+'CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

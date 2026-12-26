@@ -83,7 +83,7 @@ private lemma two_mul_halfCMod_modEq {p m : ℕ} {c : ℤ} (hp : p.Prime) (hp_od
       c * ((p ^ m : ℕ) : ℤ) + c by linear_combination c * h2m] at h2
   exact h2.trans (Int.modEq_iff_dvd.mpr ⟨-c, by ring⟩)
 
-private lemma two_mul_oddChildModP_modEq {p k u : ℕ} {c : ℤ} (hp : p.Prime) (hp_odd : p % 2 = 1) :
+lemma two_mul_oddChildModP_modEq {p k u : ℕ} {c : ℤ} (hp : p.Prime) (hp_odd : p % 2 = 1) :
     (2 : ℤ) * (oddChildModP p c k u : ℤ) ≡ (p : ℤ) * (u : ℤ) + c [ZMOD ((p ^ k : ℕ) : ℤ)] := by
   have h2k : (2 : ℤ) * (((p ^ k + 1) / 2 : ℕ) : ℤ) = ((p ^ k : ℕ) : ℤ) + 1 := by
     exact_mod_cast two_mul_inv2_pow_p hp_odd (k := k)
