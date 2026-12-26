@@ -866,6 +866,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovPoleConditionalEntropyFloorCore.lean",
     "CollatzAnalytic/KrasikovHalvingChainEntryBandBase.lean",
     "CollatzAnalytic/KrasikovHalvingChainEntryBandCore.lean",
+    "CollatzAnalytic/KrasikovCoveringEntropyAndMinSumShiftBase.lean",
+    "CollatzAnalytic/KrasikovCoveringEntropyAndMinSumShiftCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

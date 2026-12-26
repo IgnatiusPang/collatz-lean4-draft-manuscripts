@@ -30180,6 +30180,79 @@ CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_b
 'CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core : (∀
+    {p M S y : ℕ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        1 ≤ M →
+          y ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M →
+            ¬2 * ↑y ≡ 1 [ZMOD ↑p] →
+              (y ∈ CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.xSlice p M (S + 1) ↔
+                CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p M 1 y ∈
+                  CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.xSlice p M S)) ∧
+  (∀ {p M y : ℕ} (hp : Nat.Prime p) (ho : p % 2 = 1) (hM : 1 ≤ M)
+      (hy : y ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M) (hoff : ¬2 * ↑y ≡ 1 [ZMOD ↑p])
+      (hreach :
+        ∃ S,
+          CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p M 1 y ∈
+            CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.xSlice p M S),
+      CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.sMinX p M y ⋯ =
+        CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.sMinX p M
+            (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p M 1 y) hreach +
+          1) ∧
+    (∀ {p M S : ℕ},
+        1 ≤ M →
+          CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M ⊆
+              CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.xSlice p M S →
+            (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M).card ≤ (S - 1).choose (M - 1)) ∧
+      (∀ {p M S : ℕ},
+          1 ≤ M →
+            CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M ⊆
+                CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase.cumXSlice p M S →
+              (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p M).card ≤ S.choose M) ∧
+        (∀ {p M S : ℕ},
+            3 ≤ p →
+              1 ≤ M →
+                M ≤ S →
+                  (p - 1) * p ^ (M - 1) ≤ (S - 1).choose (M - 1) →
+                    CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.gammaBinom p * ↑(M - 1) + 1 < ↑S) ∧
+          (41 / 25 < CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.gammaBinom 3 ∧
+              CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.gammaBinom 3 < 17 / 10 ∧
+                59 / 25 < CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.gammaBinom 5 ∧
+                  CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.gammaBinom 5 < 12 / 5) ∧
+            (∀ {M : ℕ} {α : ℝ},
+                0 < α →
+                  (∀ x ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M + 1),
+                      x % 9 = 7 →
+                        x ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand 3 1 (1 + M + 1) ∧
+                          CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 3 (1 + M + 1) 1 x ∉
+                              CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell 3 1
+                                (1 + M) ∧
+                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 α (M + 1) x =
+                              2 ^ (-3 * α) *
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 α (M + 1)
+                                  (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 3 (1 + M + 1) 3 x)) ∧
+                    ∀ x ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 (1 + M + 1),
+                      x % 25 = 11 →
+                        x ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand 5 1 (1 + M + 1) ∧
+                          CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 (1 + M + 1) 3 x ∉
+                              CollatzAnalytic.KrasikovTwoMapCyclicPositivityAndEntropyCore.oddChildLevel2Shell 5 1
+                                (1 + M) ∧
+                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 5 1 α (M + 1) x =
+                              2 ^ (-7 * α) *
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 5 1 α (M + 1)
+                                  (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 (1 + M + 1) 7 x)) ∧
+              (∀ᶠ (t : ℕ) in Filter.atTop,
+                  (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (10 * t + 1)).card ≤
+                      (17 * t).choose (10 * t) ∧
+                    ↑(17 * t + 1) / ↑(10 * t + 1) < 17 / 10) ∧
+                ∀ᶠ (t : ℕ) in Filter.atTop,
+                  (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 (5 * t + 1)).card ≤
+                      (12 * t).choose (5 * t) ∧
+                    ↑(12 * t + 1) / ↑(5 * t + 1) < 12 / 5
+'CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

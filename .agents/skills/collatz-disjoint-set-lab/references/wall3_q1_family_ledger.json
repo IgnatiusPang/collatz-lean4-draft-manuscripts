@@ -15,6 +15,7 @@
   "lean_678_status": "VERIFIED_NON_CLOSING",
   "lean_679_status": "VERIFIED_NON_CLOSING",
   "lean_680_status": "VERIFIED_NON_CLOSING",
+  "lean_681_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -620,6 +621,33 @@
         "DE-0496"
       ],
       "kill_summary": "Wave 17-C Q1_AUDIT_KILLED (p=3 M<=13 [3^{13}=1,594,323], p=5 M<=8 [5^8=390,625], all 7 regimes + SB #677). Exact SymPy pole exponent gamma_exact(p,alpha)=max(0,1+log(1-2^{-alpha})/log(p)) cancels H_M(-1) identically at p=3 (naive formula coincides only at alpha=1). Zero-crate rustc -O vs exact oracle parity: max_err=6.421e-15 < 1e-11, int_mismatches=0. Analytic pole regularisation at u=-1 or over all m<=3 unstable Syracuse cycles fails because argmax_u immediately escapes to exact dyadic descendants -2^{-k} mod 3^M (k=1 for single_exact, k=3 for multi_exact_local) where |u+1|_3=1, leaving growth_base_max_u, growth_base_dyn_range (within 0.001), growth_base_l1_norm, and growth_base_l2_norm (>1 on all 7 regimes + SB #677) completely unchanged to within 0.003; at p=5, single_exact at u=-1 suppresses the secondary a=2 fixed point rather than the dominant a=1 fixed point u=-1/3, increasing l1 minor-arc norm. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R35A-LargeHorizonCoveringGap-Beyond2M": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0497"
+      ],
+      "kill_summary": "Wave 18-A Q1_AUDIT_KILLED (parallel striped-bitset rustc -O engine, 6 threads: p=3 M=1..21 [3^21=10.46e9, 3.227s, 1.83 GiB RSS], p=5 M=1..14 [5^14=6.10e9, 1.793s, 0.89 GiB RSS], SB #677 M=2..14 [0.051s]; bonus p=3 M=22 [3^22=31.38e9, 9.550s, 5.48 GiB RSS], p=5 M=15 [5^15=30.52e9, 8.765s, 4.44 GiB RSS]). Parity vs oracle_w18a.json passed (141/141 int, 136/136 float, max_err=7.105e-15); cross-parity vs w17a_bitset_ext.json exact (0 mismatches across p=3 M=2..19 and p=5 M=2..13). Spec correction (board #6-#8): exact SymPy root of s*H_2(1/s)=log_2(p) is S_ent(3)=1.6417941208 and S_ent(5)=2.3621343278 (superseding brief's 1.7866/2.660). Results: p=3 S_cover(20)=44 (miss_prev=183, cov@40=0.982538), S_cover(21)=46 (miss_prev=43, cov@42=0.988993), bonus S_cover(22)=48 (miss_prev=12, cov@44=0.993510), so S_cover(M)-2M holds at +4 for M=16..22 (did NOT cross <=2M yet; cov@2M strictly increasing M=2..21). p=5 S_cover(14)=56 (Delta_cov=+17.4458 vs p5_twin, miss_prev=32, cov@38/39=0.37867/0.48583), bonus S_cover(15)=59 (Delta_cov=+17.6919, miss_prev=15, cov@41/42=0.43194/0.54213); rounding causes local sawtooth. Structural x_last==1 mod p (100% all horizons) and x_last==2^{-ord_p(2)} mod p^2 (100% for p=3 M=3..22 [7 mod 9], p=5 M>=6 [11 mod 25]). Non-circularity kill: S_cover<=gamma_typ*M is necessary, NOT sufficient for Q1 / SB #676 (p3_a1 N_min>=1 at S=2M gives exponent log(3/4)/log(3)=-0.26186 < 0; all 7 regimes negative at S_cover). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R35B-DyadicDescendantPoleChain-Renormalisation": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0498"
+      ],
+      "kill_summary": "Wave 18-B Q1_AUDIT_KILLED (exact SymPy/Fraction oracle vs zero-crate rustc -O parity max_err=2.1944442376043326e-15, int_mismatches=0). Dyadic-descendant pole-chain renormalisation W_M(u) = prod_{k=0}^{K} (p^{-M} + |u - u_* * 2^{-k}|_p)^{gamma_k} (u_* = -1 for p=3, u_* = -1/3 for p=5, optional secondary -1*2^{-k} at p=5) fails via three coupled obstructions: (1) decaying gamma_k = gamma_exact * 2^{-alpha k} leaves exact residual exponent gamma_exact*(1 - 2^{-alpha k}) > 0 for all k >= 1, leaving max_u growth base unchanged; (2) uniform K=8 and K=M chains clear the 1D halving chain but argmax_u immediately escapes to exact first-generation Syracuse preimage children v_{2,1} = +1/8 mod 3^M (p=3) and v_{1,2} = +1/24 (or v_{1,1} = +1/12) mod 5^M (p=5); (3) kM_uniform_exact lowers raw max_u base to ~1.0018..1.0287 on p=3 solely via global Haar valuation suppression E_u[sum_{k=0}^M v_p] ~ (p/(p-1)^2) M (=10.50 at p=3, M=13), which crushes SB #677 to 0.7301, still leaves mean-normalised max_u/mean_units growing exponentially (1.2401..1.9531 on p=3; 1.8632..2.5378 on p=5), collapses min_u far faster than raw (p3_a1: 0.9313 -> 0.5054), worsens dynamic range on all 7 regimes (p3_a1: 1.6114 -> 2.0027; p5_twin: 2.4267 -> 2.9116), and preserves exponential minor-arc l1 (>=1.5482 p=3, >=2.3266 p=5) and l2 (>1.001) blow-up across all 9 variants. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R35C-EntryBandCompression-LargeB-Scaling": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [
+        "DE-0499"
+      ],
+      "kill_summary": "Wave 18-C empirical Q1_AUDIT_CANDIDATE (non-closing: zero analytical operator proof route to Q1, no BREAKTHROUGH_HALT.md). Derived exact streaming compressed entry-band cyclic resolvent on E_B (cycle length p^{B-1}, working memory 2*p^{B-2}*8 bytes; exact Fraction oracle err 0.0; Rust-vs-oracle parity 126 checks max_err=9.637e-14, 0 int mismatches). Scaled to p=3 B=6..16 (peak RSS 88.2 MB, wall 87..148 s, cw_rel_gap <= 9.97e-13) and p=5 B=4..11 (peak RSS 35.5 MB, wall 33..43 s) plus full-space SB #677 M=6..16 (max_scaling_abs_err=1.041e8, 440.7 MB, 0.60 s). Key finding: B*(1-rho_entry(B)) on p3_a1 is NOT flat at 1.018; it dropped monotonically from 1.1281 (B=10) to 1.0182 (B=15) to 0.9847 (B=16, tail-5 slope -0.02787/B, pure power gamma=1.1563). All 3 unfrozen regimes show declining tail B*(1-rho_B) and gamma > 1 (p3_a085: 0.4869, gamma=1.467; p3_a1: 0.9847, gamma=1.156; p5_twin: 2.0265, gamma=1.131), whereas all 4 subcritical/frozen regimes show climbing tail B*(1-rho_B), positive 1/B intercept, and gamma < 1 (p3_a150: 3.5128, gamma=0.657; p3_a2: 6.3878, gamma=0.439; p5_a085: 3.6262, gamma=0.786; p5_a1: 4.8063, gamma=0.612). Empirical only; collatz_conjecture_closed=false."
     }
   }
 }

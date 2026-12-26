@@ -57,6 +57,7 @@ import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core
 import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
 import CollatzAnalytic.KrasikovHalvingChainEntryBandCore
+import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -117,7 +118,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#677` (`KrasikovSpineTiltInvarianceAndBulkDecouplingCore`), and
 - `#678` (`KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core`), and
 - `#679` (`KrasikovPoleConditionalEntropyFloorCore`), and
-- `#680` (`KrasikovHalvingChainEntryBandCore`).
+- `#680` (`KrasikovHalvingChainEntryBandCore`), and
+- `#681` (`KrasikovCoveringEntropyAndMinSumShiftCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -335,5 +337,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Halving-Chain Entry-Band Confinement & 2-Power Scaling Invariance (#680)
 #check @CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core
 #print axioms CollatzAnalytic.KrasikovHalvingChainEntryBandCore.krasikov_halving_chain_entry_band_core
+
+-- Binomial Covering Entropy Floor, S_min_X Shift & Non-Wieferich x_last (#681)
+#check @CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core
+#print axioms CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

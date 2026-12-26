@@ -66,6 +66,8 @@ import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase
 import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
 import CollatzAnalytic.KrasikovHalvingChainEntryBandBase
 import CollatzAnalytic.KrasikovHalvingChainEntryBandCore
+import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase
+import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 /-!
@@ -121,7 +123,8 @@ unconditional universal `SubexpMin ⇒ Q1` / `PolyMin ⇒ Q1` bridge atop `#668`
 exact `M`-invariant `#670 W3-C1` spine-tilt renewal identity, `0 < Θ_q ≤ 1` weighted-Jensen defect bounds, and universal bulk-vs-negative-moment decoupling counterexamples (`detPosUnitMeanH` and `L^2`-bounded `p = 3` Mandelbrot cascade, `#677`, `collatz_conjecture_closed = false`), and
 unconditional Way 1 additive-block convolution Fourier factorisation, `r = 2` Parseval pigeonhole obstruction (`DE-0485`) with `p = 3` equality witness, multi-factor minor-arc `ℓ¹` / shell-gap reduction into `SB #676`, and `p = 7` dead-coset falsifier (`#678`, `collatz_conjecture_closed = false`), and
 unconditional Cramer-Kakutani pole-conditional digit-entropy floor (`α > log_2(p / (p - 1))`), exact `poleHalfModP` off-shell `×2`-invariance, certified `p = 3` (`α = 1`, exact `M = 0` `11/21` witness), `p = 5` (`α = s_*(5)`), and dead-coset `p = 7` witnesses, and non-circular contrast with `SB #676` (`#679`, `collatz_conjecture_closed = false`), and
-unconditional halving-chain `2`-power scaling, universal off-shell conditional-entropy invariance, `entryBand ↔ exitBand` bijection and non-Wieferich shell sandwich, primitive-root global minimum confinement to `c mod p` (`p = 3, 5` instantiated), `p = 7` dead-coset sharpness, abstract `k_max(M)` band-excursion lower bound, and direct reduction into `SB #676` (`#680`, `collatz_conjecture_closed = false`) theorems.
+unconditional halving-chain `2`-power scaling, universal off-shell conditional-entropy invariance, `entryBand ↔ exitBand` bijection and non-Wieferich shell sandwich, primitive-root global minimum confinement to `c mod p` (`p = 3, 5` instantiated), `p = 7` dead-coset sharpness, abstract `k_max(M)` band-excursion lower bound, and direct reduction into `SB #676` (`#680`, `collatz_conjecture_closed = false`), and
+unconditional exact `S_min_X` halving-shift identity, entry-band global-maximum confinement, non-Wieferich `mod p^2` `x_last` witness anatomy (`p = 3` at `7 mod 9`, `p = 5` at `11 mod 25`) plugged into `SB #680`, exact and cumulative binomial covering pigeonhole lower bounds, exact binary-entropy root `gammaBinom p`, certified rational brackets `(1.64, 1.70)` (`p = 3`) and `(2.36, 2.40)` (`p = 5`), pure-`Nat` power certificates, and eventual sharpness witnesses (`#681`, `collatz_conjecture_closed = false`) theorems.
 -/
 
 /- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-26 -/
