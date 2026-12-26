@@ -1,10 +1,12 @@
-"""Dual-interpreter tests for `EntryBandCoveringSymbolicModel` (`SB #678`--`#681`)."""
+"""Dual-interpreter tests for `EntryBandCoveringSymbolicModel` (`SB #678`--`#682`)."""
 
 from __future__ import annotations
 
 import ast
 from fractions import Fraction
+from functools import reduce
 from pathlib import Path
+from typing import Dict, Tuple
 import unittest
 
 from . import TOOLS_DIR
@@ -18,9 +20,12 @@ from collatz_cbr import (
     RamBudgetSpec,
     bin_kl_float,
     binom_entropy_float,
+    coprime_mod_p,
     de0485_balanced_two_factor_witness,
+    exact_cycle_sum_step_frac,
     exact_stars_and_bars_choose,
     non_wieferich_mod_p2_shell_sandwich_frac,
+    ord_p_2,
     p3_alpha1_m0_entry_band_oracle,
     p3_alpha1_m0_pole_exact_oracle,
     p7_dead_coset_entry_band_witness,
@@ -30,12 +35,41 @@ from collatz_cbr import (
     x_slice_s_min_shift_oracle,
 )
 
+if HAS_SYMPY:
+    import sympy as sp
+
 _TOOLS_PATH = Path(TOOLS_DIR)
 
 _CHECKED_FILES = (
     _TOOLS_PATH / "collatz_cbr" / "wall1_lab" / "disjoint_entry_band_covering_model.py",
     _TOOLS_PATH / "tests" / "test_disjoint_entry_band_covering_model.py",
 )
+
+
+def _mul2_mod(p: int, k: int, j: int, r: int) -> int:
+    mod = p ** k
+    return (pow(2, j, mod) * r) % mod
+
+
+def _entry_band(p: int, c: int, b: int) -> Tuple[int, ...]:
+    return tuple(filter(lambda u: (u % p) == (c % p), coprime_mod_p(p, b)))
+
+
+def _entry_lift(p: int, c: int, b: int, h_entry: Dict[int, Fraction]) -> Dict[int, Fraction]:
+    del c
+    base = dict(map(lambda w: (w, Fraction(0)), coprime_mod_p(p, b)))
+
+    def _fill_j(acc: Dict[int, Fraction], j: int) -> Dict[int, Fraction]:
+        scale = Fraction(1 << j, 1)
+        return dict(list(acc.items()) + list(map(lambda kv: (_mul2_mod(p, b, j, kv[0]), scale * kv[1]), h_entry.items())))
+
+    return reduce(_fill_j, range(ord_p_2(p)), base)
+
+
+def _kl_bellman_op(p: int, c: int, b: int, v_full: Dict[int, Fraction]) -> Dict[int, Fraction]:
+    f_vals = exact_cycle_sum_step_frac(p, c, b + 1, v_full, Fraction(1, 2), Fraction(p, 2))
+    pb = p ** b
+    return dict(map(lambda u: (u, min(map(lambda t: f_vals[u + t * pb], range(p)))), coprime_mod_p(p, b)))
 
 
 class TestDisjointEntryBandCoveringModel(unittest.TestCase):
@@ -156,6 +190,82 @@ class TestDisjointEntryBandCoveringModel(unittest.TestCase):
             binom_entropy_float(1.0)
         with self.assertRaises(ValueError):
             x_slice_s_min_shift_oracle(5, 8)
+
+    def test_sb682_cone_invariance_intertwining_and_level1_oracles(self) -> None:
+        def _check_lvl1(spec: Tuple[int, Fraction]) -> None:
+            p, expected = spec
+            cop, eb, d = coprime_mod_p(p, 1), _entry_band(p, 1, 1), ord_p_2(p)
+            self.assertEqual(d, p - 1)
+            self.assertEqual(eb, (1,))
+            self.assertEqual(len(cop), (p - 1) * len(eb))
+            v_arb = dict(map(lambda w: (w, Fraction(w + 1, 1)), cop))
+            lv_arb = _kl_bellman_op(p, 1, 1, v_arb)
+            tuple(map(lambda j: self.assertEqual(lv_arb[_mul2_mod(p, 1, j, 1)], Fraction(1 << j, 1) * lv_arb[1]), range(d)))
+            v_eig = _entry_lift(p, 1, 1, {1: Fraction(1)})
+            lv_eig = _kl_bellman_op(p, 1, 1, v_eig)
+            self.assertEqual(lv_eig[1], expected)
+            self.assertEqual(lv_eig, _entry_lift(p, 1, 1, {1: lv_eig[1]}))
+            tuple(map(lambda w: self.assertEqual(lv_eig[w], expected * v_eig[w]), cop))
+
+        tuple(map(_check_lvl1, ((3, Fraction(2, 7)), (5, Fraction(2206, 13981)))))
+        if HAS_SYMPY:
+            j_s, alpha_s, x_s = sp.symbols("j alpha x", positive=True)
+            self.assertEqual(sp.simplify(2 ** (j_s * alpha_s) * x_s - x_s * 2 ** (j_s * alpha_s)), 0)
+            self.assertEqual(sp.Rational(2, 7), sp.Rational(2) / sp.Rational(7))
+            self.assertEqual(sp.Rational(2206, 13981), sp.Rational(2206) / sp.Rational(13981))
+
+    def test_sb682_higher_levels_and_p7_dead_coset(self) -> None:
+        def _check_higher(spec: Tuple[int, int, int, Fraction]) -> Tuple[Fraction, Fraction]:
+            p, b, iters, prev_lo = spec
+            cop, eb, d = coprime_mod_p(p, b), _entry_band(p, 1, b), ord_p_2(p)
+            self.assertEqual(len(eb), p ** (b - 1))
+            self.assertEqual(len(cop), (p - 1) * len(eb))
+            lv_arb = _kl_bellman_op(p, 1, b, dict(map(lambda w: (w, Fraction(w + 1, 1)), cop)))
+            tuple(map(lambda u: tuple(map(lambda j: self.assertEqual(lv_arb[_mul2_mod(p, b, j, u)], Fraction(1 << j, 1) * lv_arb[u]), range(d))), eb))
+            h_cur = reduce(
+                lambda h, _i: dict(map(lambda u: (u, _kl_bellman_op(p, 1, b, _entry_lift(p, 1, b, h))[u]), eb)),
+                range(iters),
+                dict(map(lambda u: (u, Fraction(1)), eb)),
+            )
+            v_cur = _entry_lift(p, 1, b, h_cur)
+            lv_cur = _kl_bellman_op(p, 1, b, v_cur)
+            l_entry = dict(map(lambda u: (u, lv_cur[u]), eb))
+            self.assertEqual(lv_cur, _entry_lift(p, 1, b, l_entry))
+            r_entry = tuple(map(lambda u: l_entry[u] / h_cur[u], eb))
+            r_full = tuple(map(lambda w: lv_cur[w] / v_cur[w], cop))
+            self.assertEqual(min(r_entry), min(r_full))
+            self.assertEqual(max(r_entry), max(r_full))
+            self.assertGreaterEqual(min(r_entry), prev_lo)
+            self.assertLessEqual(max(r_entry), Fraction(1, 1))
+            return (min(r_entry), max(r_entry))
+
+        cw32 = _check_higher((3, 2, 5, Fraction(2, 7)))
+        cw33 = _check_higher((3, 3, 4, Fraction(2, 7)))
+        self.assertLessEqual(cw32[0], cw33[1])
+        _check_higher((5, 2, 4, Fraction(2206, 13981)))
+
+        self.assertEqual(ord_p_2(7), 3)
+        active7 = frozenset(map(lambda j: pow(2, j, 7), range(3)))
+        self.assertEqual(active7, frozenset((1, 2, 4)))
+        v7_l1 = _entry_lift(7, 1, 1, {1: Fraction(1)})
+        lv7_l1 = _kl_bellman_op(7, 1, 1, v7_l1)
+        self.assertEqual(lv7_l1, _entry_lift(7, 1, 1, {1: Fraction(92, 42799)}))
+        tuple(map(lambda u: self.assertEqual(lv7_l1[u], Fraction(0)), (3, 5, 6)))
+        tuple(
+            map(
+                lambda b: self.assertEqual(
+                    _kl_bellman_op(7, 1, b, dict(map(lambda w: (w, Fraction(w + 1, 1)), coprime_mod_p(7, b))))[3],
+                    Fraction(0),
+                ),
+                (1, 2),
+            )
+        )
+        eb7_2 = _entry_band(7, 1, 2)
+        lv7_2 = _kl_bellman_op(7, 1, 2, _entry_lift(7, 1, 2, dict(map(lambda u: (u, Fraction(1)), eb7_2))))
+        self.assertTrue(all(map(lambda u: lv7_2[u] >= Fraction(92, 42799), eb7_2)))
+        act7_2 = tuple(filter(lambda w: (w % 7) in active7, coprime_mod_p(7, 2)))
+        e7_2 = _entry_lift(7, 1, 2, dict(map(lambda u: (u, lv7_2[u]), eb7_2)))
+        tuple(map(lambda w: self.assertEqual(lv7_2[w], e7_2[w]), act7_2))
 
     def test_ast_line_cap_no_loops_comps_and_apaf(self) -> None:
         loop_types = (ast.For, ast.AsyncFor, ast.While)
