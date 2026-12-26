@@ -59,6 +59,7 @@ import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
 import CollatzAnalytic.KrasikovConductorFourierCocycleBase
 import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
 import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
+import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 /-!
@@ -66,7 +67,7 @@ import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 Default Collatz-first build entrypoint for `stern-brocot-delta2-cycles/lean4/`, importing
 the active `#596` Wu-horizon strict-ballot reduction, `#620`--`#622` phase transitions and
-zero-axiom block-count exclusion, and `#625`--`#676` Kirchhoff, step-algebra, Pillai-finiteness,
+zero-axiom block-count exclusion, and `#625`--`#677` Kirchhoff, step-algebra, Pillai-finiteness,
 constant-valuation super-block, Wall-2 suffix-minimum, Krasikov-Lagarias MDP lift duality /
 `mod 2^b` collapse (`#634`), all-`u = 1`-glide `ascRunCount` (`#635`), multi-scale telescoping
 `T_lift` Syracuse density bridge (`#636`), `FrontierCycleWitness` `ascRunCount` /
@@ -110,7 +111,8 @@ policy-fixed Hellmann-Feynman first derivatives of `log R_σ(α)` and `log ρ_σ
 active doubling-subgroup `V_B` Bellman restriction, integer-scaled tropical Max-Min MPG certificate exactness, unconditional monotonicity `k_trop(p, B+1) ≤ k_trop(p, B)` with real limit existence and `k_trop(3, 2) = 2` witness, plus mod-`p` lift-digit bijection, exact finite-`α` double-shift reduction, exact `1/p` core cardinality ratios, and eigenfunction/tropical-limit lifting (`#673`), and
 exact non-abelian `Aff(ℤ/p^k ℤ)` conductor-raising additive DFT Fourier cocycle, `p`-term `LTE` phase-cancellation identity, and `L^s` branching-factor derivative `d/ds|_{s=1} log c_F(p, q, s) = kp(p, q)` with `s = 2` `L^2` divergence threshold & `p = 5` twin witness (`#674`), and
 exact `r`-step simultaneous sublevel-set inclusion, `(p - 1)^r` branch-sum martingale invariance, `c_min`-slack covering bounds, and certified `p = 3, 5` primitive-root branch instances on `statMart p α` (`#675`, `collatz_conjecture_closed = false`; no `β_r ≥ 1 + ε` claim), and
-unconditional universal `SubexpMin ⇒ Q1` / `PolyMin ⇒ Q1` bridge atop `#668`--`#671` primitives with exact `iff` converse, `p = 7` dead-coset falsifier, and `p = 3, α = 1` seed sandwich (`#676`, `collatz_conjecture_closed = false`) theorems.
+unconditional universal `SubexpMin ⇒ Q1` / `PolyMin ⇒ Q1` bridge atop `#668`--`#671` primitives with exact `iff` converse, `p = 7` dead-coset falsifier, and `p = 3, α = 1` seed sandwich (`#676`, `collatz_conjecture_closed = false`), and
+exact `M`-invariant `#670 W3-C1` spine-tilt renewal identity, `0 < Θ_q ≤ 1` weighted-Jensen defect bounds, and universal bulk-vs-negative-moment decoupling counterexamples (`detPosUnitMeanH` and `L^2`-bounded `p = 3` Mandelbrot cascade, `#677`, `collatz_conjecture_closed = false`) theorems.
 -/
 
 /- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-26 -/

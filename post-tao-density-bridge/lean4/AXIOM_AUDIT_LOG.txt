@@ -6855,3 +6855,103 @@ PostTaoBridge.OddCCycleEntropyAndFoilCore.odd_c_cycle_entropy_and_foil_core : (�
 'PostTaoBridge.OddCCycleEntropyAndFoilCore.odd_c_cycle_entropy_and_foil_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.odd_c_subcritical_lp_green_tauberian_core : ((∀ (p : ℝ),
+      1 < p → p < 2 → PostTaoBridge.SubcriticalLpGreenTauberianBridge.syracuseLpPhi p < 1) ∧
+    (PostTaoBridge.SubcriticalLpGreenTauberianBridge.syracuseLpPhi 1 = 1 ∧
+        PostTaoBridge.SubcriticalLpGreenTauberianBridge.syracuseLpPhi 2 = 1) ∧
+      (∀ (p : ℝ), 2 < p → 1 < PostTaoBridge.SubcriticalLpGreenTauberianBridge.syracuseLpPhi p) ∧
+        ∀ (p : ℝ), 1 < p → 1 < PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.mulLpPhi 5 p) ∧
+  (∀ (c : ℕ),
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          (∀ (K N : ℕ) (A W : Finset ℕ) (p M : ℝ),
+              1 < p →
+                0 < M →
+                  PostTaoBridge.OddCPreExhaustionGreenBase.syrGreenUITailC c K N A W M ≤
+                    PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.syrGreenLpMomentC c K N A W p / M ^ (p - 1)) ∧
+            ∀ (f : ℕ → ℝ),
+              Monotone f →
+                have E := PostTaoBridge.OddCModularTwistedTransferCore.collatzExceptionalSetC (↑c) f;
+                ∀ (A W : ℕ → Finset ℕ),
+                  (∀ (K : ℕ),
+                      1 ≤ K →
+                        (W K).Nonempty ∧
+                          A K ⊆ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) ∧
+                            ∀ x ∈ A K,
+                              ∀ s ∈ W K, (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] x ≤ x) →
+                    Filter.Tendsto
+                        (fun K =>
+                          ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell (K + 1) \ A K).card / 2 ^ K)
+                        Filter.atTop (nhds 0) →
+                      (∀ ε > 0,
+                          ∃ M > 0,
+                            ∃ K₀,
+                              ∀ K ≥ K₀,
+                                PostTaoBridge.OddCPreExhaustionGreenBase.syrGreenUITailC c K (2 ^ (K + 1) - 1) (A K)
+                                    (W K) M ≤
+                                  ε) →
+                        PostTaoBridge.DyadicShellNaturalDensity.HasLogDensityZero E →
+                          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+                            PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+                              PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                                ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n))) ∧
+    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 1 = 1 ∧
+        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+          PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23 ∧
+            PostTaoBridge.OddCPreExhaustionGreenBase.syrGreenCountC 5 {1, 19, 23} {1, 2} 1 = 2 ∧
+              PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 3 3 = 3 ∧
+                PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 2 1 = 5 ∧
+                  PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * 1 + 2) = 0) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.odd_c_subcritical_lp_green_tauberian_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCErgodicDriftLowerConcentrationCore.odd_c_ergodic_drift_lower_concentration_core : (∀ (c : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ (β ε : ℝ),
+          0 < β →
+            β < 1 →
+              0 < ε →
+                have slope := 1 - β * (1 - Real.log 3 / (2 * Real.log 2));
+                have t_step := fun n => ⌊β * ↑(Nat.log 2 n)⌋₊;
+                have E_low :=
+                  {n |
+                    1 ≤ n ∧
+                      Real.log ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t_step n] n) /
+                          Real.log 2 <
+                        (slope - ε) * ↑(Nat.log 2 n)};
+                PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_low ∧
+                  PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_low ∧
+                    PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                      ¬(1 ≤ n ∧
+                          Real.log ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t_step n] n) /
+                              Real.log 2 <
+                            (slope - ε) * ↑(Nat.log 2 n))) ∧
+  (∀ (ε : ℝ),
+      0 < ε →
+        ∃ C_ε,
+          0 < C_ε ∧
+            ∀ (c : ℕ),
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  have f_ε := fun n => Real.exp (C_ε * Real.log (Real.log ↑n) ^ 2);
+                  have τ_ε := fun n => ⌊(2 / (2 - Real.log 3 / Real.log 2) + ε) * ↑(Nat.log 2 n)⌋₊;
+                  have E_ε :=
+                    {n |
+                      1 ≤ n ∧
+                        ∀ t ≤ τ_ε n, f_ε n < ↑((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)};
+                  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E_ε ∧
+                    PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E_ε) ∧
+    (0 < 1 - Real.log 3 / (2 * Real.log 2) ∧ 1 - Real.log 5 / (2 * Real.log 2) < 0) ∧
+      ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[3] 1 = 1 ∧
+          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+              PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 3 = 6 ∧
+                PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 6 = 3 ∧
+                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 2 1 = 2 ∧
+                    PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 2 1 = 5) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCErgodicDriftLowerConcentrationCore.odd_c_ergodic_drift_lower_concentration_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

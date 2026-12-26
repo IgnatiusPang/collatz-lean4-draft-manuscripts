@@ -11,6 +11,7 @@
   "lean_674_status": "VERIFIED_NON_CLOSING",
   "lean_675_status": "VERIFIED_NON_CLOSING",
   "lean_676_status": "VERIFIED_NON_CLOSING",
+  "lean_677_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -364,6 +365,15 @@
         "DE-0463"
       ],
       "kill_summary": "Wave 6 R23-B (~/collatz_remote_runs/w3_r23/, same 7 verified zero-crate log-sum-exp Rust runs, s in {-8,-6,-4,-3,-2,-1,-0.5,0,0.5,1,1.5,2}): finite-M tau_M(s) = M^{-1} log E[H_M^s] remains strictly positive for all s < 0 across all 7 regimes (s=-8: p3_a085 +0.8704, p3_a1 +1.2681, p5_twin +3.1366 vs #650-subcrit p3_a150 +3.2092, p5_a085 +5.2986, frozen p3_a2 +5.8451, p5_a1 +7.2079); marginal M*dE(-1) stays flat on proven #650-subcrit p3_a150 (1.119..1.132) and p5_a085 (1.051..1.147) while joint fits at s=-8 give large se_g (+0.0485+-0.1458, +0.0183+-0.3384). Empirical decay of M*dE(-1) on unfrozen regimes (p3_a085 0.079->0.022, p3_a1 0.200->0.098, p5_twin 0.432->0.317) lacks any analytic bridge, and bulk KP non-degeneracy (s_sim > 1, tau'(1) -> 0, bounded KL) is provably decoupled from tau(-q)=0 by both the deterministic martingale H_M(0)=0.01^M (tau(s)->0 for all s>=0, tau(-q)>=q ln 100 - ln 3 > 0 for q > 0.2386) and the L^2-bounded Mandelbrot cascade P(all 3 weights=0.01)=0.01 (tau(-q)>=(q-1) ln 100 > 0 for q > 1). Spine-vs-leaf means decouple (p3_a1 q=8: -3.071 vs -2.554). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R24A-PadicFrostmanCorrelationDim-RieszEnergy": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0464"
+      ],
+      "kill_summary": "Wave 7 R24-A (~/collatz_remote_runs/w7_r24/, 7 zero-crate cancellation-free Rust runs up to p=3 M=16 [3019.5 MB, 311.59s] and p=5 M=11 [5999.4 MB, 587.38s], 8-model preflight suite_passed=true, oracle_parity_max_rel_err=4.482e-13, max_mean_err<=4.660e-13, max_mart_err<=7.276e-11, max_id_err<=2.842e-14, max_norm_err<=5.329e-14, max_mono_viol=0.0, max_M_tilde_1_log_span=9.990e-12): D_2(Q_{M,q}) fails to yield a uniform-in-q s_* > 0 threshold separating unfrozen from #650-subcritical/frozen controls (unfrozen p5_twin collapses at q=32 M=11: D2=0.0401, d2_deep=0.0039, diag_frac=0.465, I_full(0.5)=7353, I_full(1.0)=1.138e8; subcrit p3_a150/p5_a085 and frozen p3_a2/p5_a1 climb at q=1: D2=0.8673/0.8600/0.8061/0.8112, d2_deep=0.9532/0.9576/0.8704/0.9232). Diagonal-excluded I_s^{neq} is phase-inverted at q=32 (s=1.0: frozen p5_a1 2.401, p3_a2 1085.3 vs unfrozen p5_twin 202268.1). Exact identity C_L(L_{M,q}) = n_live^{-1} E[H_M^{-2q}]/E[H_M^{-q}]^2 makes D2->1 a Pattern #8 restatement of tau(-2q)=2 tau(-q) (err<=6.136e-13), ratio_neg>=1.0014 everywhere, and exact 3^B-ary martingales satisfy D2>=log(3^B-1)/(B log 3) (0.997173 at B=4) and bounded I_s^{full} uniformly in (M, q) yet E[H_M^{-q}]->inf exponentially for all q>0. Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

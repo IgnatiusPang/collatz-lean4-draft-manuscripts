@@ -53,6 +53,7 @@ import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
 import CollatzAnalytic.KrasikovConductorFourierCocycleBase
 import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
 import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
+import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -109,7 +110,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#673` (`KrasikovBellmanTropicalMpgMonotonicity` + `KrasikovFiniteAlphaDoubleShiftReduction`), and
 - `#674` (`KrasikovConductorFourierCocycleBase`), and
 - `#675` (`KrasikovMartingaleSublevelIntersection`), and
-- `#676` (`KrasikovSubexpMinToQ1Bridge`).
+- `#676` (`KrasikovSubexpMinToQ1Bridge`), and
+- `#677` (`KrasikovSpineTiltInvarianceAndBulkDecouplingCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -311,5 +313,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Subexponential & Polynomial Minimum to Q1 Bridge (#676)
 #check @CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core
 #print axioms CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core
+
+-- Spine-Tilt Renewal Invariance & Bulk-vs-Negative-Moment Decoupling (#677)
+#check @CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core
+#print axioms CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

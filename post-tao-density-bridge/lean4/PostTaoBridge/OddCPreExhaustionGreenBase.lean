@@ -578,7 +578,7 @@ theorem preOrlicz_syrGreenRNC_le_drift_sum {c K y : ℕ}
   rw [Nat.cast_sum, Finset.mul_sum, Finset.sum_div]
   exact Finset.sum_le_sum hrow
 
-private lemma oddC_green_pushforward_identity (E : Set ℕ) (c K N : ℕ) (A W : Finset ℕ)
+lemma oddC_green_pushforward_identity (E : Set ℕ) (c K N : ℕ) (A W : Finset ℕ)
     (hN : 1 ≤ N) (hW : W.Nonempty) :
     ∑ y ∈ (Finset.Icc 1 N).filter (· ∈ E), syrGreenRNC c K N A W y / ((y : ℝ) * logNorm N) =
       (∑ s ∈ W,

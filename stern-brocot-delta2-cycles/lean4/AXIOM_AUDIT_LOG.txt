@@ -29835,6 +29835,75 @@ CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_cor
 'CollatzAnalytic.KrasikovSubexpMinToQ1Bridge.krasikov_subexp_min_to_q1_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core : orderOf
+      2 =
+    3 * (3 - 1) ∧
+  orderOf 2 = 5 * (5 - 1) ∧
+    (∀ {p M : ℕ} {α q : ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            orderOf 2 = p * (p - 1) →
+              0 < α →
+                1 ≤ M →
+                  0 < q →
+                    (∀ v ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                        CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.pureJensenWeight p α M 1 q v =
+                          CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.pureJensenWeight p α 0 1 q
+                            (v % p)) ∧
+                      (1 / ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (2 + M)).card *
+                              ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (2 + M),
+                                CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.spineTerm p α M q u) /
+                            CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α M
+                              q =
+                          CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.spineTiltRatio p α q ∧
+                        (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (2 + M),
+                            0 < CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.thetaQ p α M q u ∧
+                              CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.thetaQ p α M q u ≤ 1) ∧
+                          CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α
+                                (M + 1) q /
+                              CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore.negMomentSyracuse p 1 α M
+                                q =
+                            CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.spineTiltRatio p α q *
+                              ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (2 + M),
+                                CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.tiltQ p α M q u *
+                                  CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.thetaQ p α M q u) ∧
+      (∀ {c : ℝ},
+          0 < c →
+            c < 1 →
+              (∀ (M : ℕ),
+                  1 ≤ M → CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.detPosMoment c M 1 = 1) ∧
+                (∀ (s : ℝ),
+                    0 ≤ s →
+                      Filter.Tendsto
+                        (fun M =>
+                          1 / ↑M *
+                            Real.log
+                              (CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.detPosMoment c M s))
+                        Filter.atTop (nhds 0)) ∧
+                  ∀ (q : ℝ),
+                    0 < q →
+                      ∀ (M : ℕ),
+                        1 ≤ M →
+                          q * Real.log (1 / c) - Real.log 3 ≤
+                            1 / ↑M *
+                              Real.log
+                                (CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.detPosMoment c M
+                                  (-q))) ∧
+        (∀ (M : ℕ),
+            CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.cascadeZ2 (1 / 100) (1 / 100) M ≤
+              20198 / 19901) ∧
+          ∀ (q : ℝ),
+            1 < q →
+              ∀ (M : ℕ),
+                1 ≤ M →
+                  (q - 1) * Real.log 100 ≤
+                    1 / ↑M *
+                      Real.log
+                        (CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.cascadeLeafMoment (1 / 100)
+                          (1 / 100) (-q) M)
+'CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

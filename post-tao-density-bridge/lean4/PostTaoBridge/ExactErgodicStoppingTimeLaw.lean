@@ -38,7 +38,7 @@ open PostTaoBridge.ErgodicStoppingWindowCore
 
 /-! ## 1. Shared `v₂`-Coset Partition & Dyadic Shell Upgrade Helpers -/
 
-private lemma erg_dyadicShell_v2_partition (E : Set ℕ) (K : ℕ) :
+lemma erg_dyadicShell_v2_partition (E : Set ℕ) (K : ℕ) :
     dyadicShell E K = (Finset.range (K + 1)).biUnion (fun a => (dyadicShell E K).filter (fun n => v2 n = a)) := by
   ext n; simp only [Finset.mem_biUnion, Finset.mem_range, Finset.mem_filter]
   refine ⟨fun hn => ?_, fun ⟨_, _, hn, _⟩ => hn⟩
@@ -48,7 +48,7 @@ private lemma erg_dyadicShell_v2_partition (E : Set ℕ) (K : ℕ) :
     lt_of_le_of_lt (Nat.le_of_dvd hn_pos (two_pow_v2_dvd hn_pos)) hn_mem.1.2
   exact ⟨v2 n, (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp hpow_lt, hn, rfl⟩
 
-private lemma erg_sum_two_pow_sub (K N : ℕ) (hNK : N ≤ K + 1) :
+lemma erg_sum_two_pow_sub (K N : ℕ) (hNK : N ≤ K + 1) :
     ∑ a ∈ Finset.range N, (2 : ℝ) ^ (K - a) ≤ 2 * (2 : ℝ) ^ K := by
   refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hNK) fun _ _ _ => by positivity).trans ?_
   have hgeom : ∀ n : ℕ, ∑ b ∈ Finset.range (n + 1), 2 ^ (n - b) ≤ 2 * 2 ^ n := by
@@ -59,7 +59,7 @@ private lemma erg_sum_two_pow_sub (K N : ℕ) (hNK : N ≤ K + 1) :
       simp only [Nat.succ_sub_succ_eq_sub, Nat.sub_zero, pow_succ']; omega
   exact_mod_cast hgeom K
 
-private lemma erg_v2_fiber_inj (E : Set ℕ) (K a : ℕ) (hpos : ∀ n ∈ E, 1 ≤ n) :
+lemma erg_v2_fiber_inj (E : Set ℕ) (K a : ℕ) (hpos : ∀ n ∈ E, 1 ≤ n) :
     Set.InjOn (fun n => n / 2 ^ a) (((dyadicShell E K).filter (fun n => v2 n = a) : Finset ℕ) : Set ℕ) := by
   intro n₁ hn₁ n₂ hn₂ heq
   rw [Finset.mem_coe, Finset.mem_filter, dyadicShell, Finset.mem_filter] at hn₁ hn₂
@@ -70,7 +70,7 @@ private lemma erg_v2_fiber_inj (E : Set ℕ) (K a : ℕ) (hpos : ∀ n ∈ E, 1 
     _ = 2 ^ a * (n₂ / 2 ^ a) := by rw [heq]
     _ = n₂ := Nat.mul_div_cancel' hd₂
 
-private lemma erg_shell_decay_and_density_one_of_bound (E : Set ℕ) (P : ℕ → Prop)
+lemma erg_shell_decay_and_density_one_of_bound (E : Set ℕ) (P : ℕ → Prop)
     (hEP : {n : ℕ | ¬ P n} = E) (N₀ : ℕ) (g : ℕ → ℝ)
     (hg_nn : ∀ K, 0 ≤ g K) (hg_lim : Filter.Tendsto g Filter.atTop (nhds 0))
     (hshell : ∀ K : ℕ, N₀ ≤ K → dyadicShellDensity E K ≤ g K) :
@@ -325,7 +325,7 @@ private lemma erg_iterate_diff_ge (t₁ t₂ x : ℕ) (hx : 1 ≤ x) :
       Function.iterate_add_apply]
     exact erg_two_pow_mul_iterate_ge (t₁ - t₂) (Nat.iterate collatzShortcut t₂ x)
 
-private lemma erg_log2_le_two_sqrt (K : ℕ) :
+lemma erg_log2_le_two_sqrt (K : ℕ) :
     ((Nat.log 2 K : ℕ) : ℝ) ≤ 2 * Real.sqrt (K : ℝ) := by
   by_cases hK : K = 0
   · subst hK; simp
@@ -341,7 +341,7 @@ private lemma erg_log2_le_two_sqrt (K : ℕ) :
       rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg K)]; norm_num; exact_mod_cast hv_sq
     exact le_of_sq_le_sq hR (by positivity)
 
-private lemma erg_cube_le_twentyseven_two_pow (e : ℕ) : e ^ 3 ≤ 27 * 2 ^ e := by
+lemma erg_cube_le_twentyseven_two_pow (e : ℕ) : e ^ 3 ≤ 27 * 2 ^ e := by
   let q := e / 3
   have h1 : q + 1 ≤ 2 ^ q := Nat.lt_two_pow_self
   calc e ^ 3 ≤ (3 * (q + 1)) ^ 3 := Nat.pow_le_pow_left (by dsimp [q]; omega) 3
@@ -355,7 +355,7 @@ noncomputable def ergLowerDriftSet (β ε : ℝ) : Set ℕ :=
     Real.log ((Nat.iterate collatzShortcut (Nat.floor (β * (Nat.log 2 n : ℝ))) n : ℕ) : ℝ) / Real.log 2 <
       (1 - β * (1 - Real.log 3 / (2 * Real.log 2)) - ε) * (Nat.log 2 n : ℝ)}
 
-private lemma erg_high_v2_shell_sum (E : Set ℕ) (K a_cut : ℕ)
+lemma erg_high_v2_shell_sum (E : Set ℕ) (K a_cut : ℕ)
     (hpos : ∀ n ∈ E, 1 ≤ n) (hpow_cut : K + 1 ≤ 2 ^ a_cut) :
     ∑ a ∈ Finset.Ico (a_cut + 1) (K + 1),
         (((dyadicShell E K).filter (fun n => v2 n = a)).card : ℝ) ≤
@@ -412,7 +412,7 @@ private lemma erg_high_v2_shell_sum (E : Set ℕ) (K a_cut : ℕ)
       _ ≤ 2 * (2 : ℝ) ^ K := by linarith
   exact (Finset.sum_le_sum hhigh_bd).trans hsum_hi
 
-private lemma erg_lower_log_drift_contradiction (β ε : ℝ) (hβ0 : 0 < β) (hβ1 : β < 1) (hε : 0 < ε)
+lemma erg_lower_log_drift_contradiction (β ε : ℝ) (hβ0 : 0 < β) (hβ1 : β < 1) (hε : 0 < ε)
     (M K a_cut a s z S_u t_u diff_u : ℕ) (hM_pos_R : (0 : ℝ) < (M : ℝ)) (hM_eps : 8 / ε ≤ (M : ℝ))
     (ha_le_cut : a ≤ a_cut) (ha_le : a ≤ K) (herr_eps : 4 * (a_cut : ℝ) + 12 ≤ (ε / 2) * (K : ℝ))
     (hs_hi_R : 2 * (s : ℝ) ≤ β * ((K - a : ℕ) : ℝ)) (hs_lo_R : β * ((K - a : ℕ) : ℝ) - 2 < 2 * (s : ℝ))
