@@ -19,7 +19,7 @@ description: >-
 Use the unified 7-layer `collatz_cbr` + `wall1_lab` workbench ([tools/](../../../stern-brocot-delta2-cycles/tools/)) as the mandatory entry point for Wall 1/Wall 3 discovery, screening, and Lean 4 oracle verification. Verbatim historical pre-screen rules (`DE-0280..DE-0344`), full Living Capability Registry, and campaign changelog: [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 
 > [!NOTE]
-> **Live Verified Frontier (`2026-12-26`, post-B6 morning consolidation atop `v1.39.0`):** `920 = 671 (SB) + 249 (PT)` kernel-verified Lean `v4.36.0` principal declarations across `977 = 842 (SB) + 135 (PT)` `.lean` files (`477,316` lines), `131` `cbr.py lab` subcommands, `97 / 100` `*Analyzer` classes (hard-locked at `100`), `DE-0001..DE-0423`, `AF-0001..AF-0007`, `10 / 10` Wall 3 `Q1` families `RETIRED`, `2 / 2` Block 5 Wall 1C families (`W1C-B5A`/`W1C-B5B`) `RETIRED`, `W2-B6A` `RETIRED`, Lean `#668..#671` and `PostTaoBridge #249` verified non-closing / `#672` deferred, `collatz_conjecture_closed = false`.
+> **Live Verified Frontier (`2026-12-26`, post-GCP overnight consolidation atop `v1.41.0`):** `931 = 671 (SB) + 260 (PT)` kernel-verified Lean `v4.36.0` principal declarations across `1,000 = 842 (SB) + 158 (PT)` `.lean` files (`492,078` lines), `131` `cbr.py lab` subcommands, `97 / 100` `*Analyzer` classes (hard-locked at `100`), `DE-0001..DE-0444`, `AF-0001..AF-0007`, `13 / 16` Wall 3 `Q1` families `RETIRED`, `W1C-B5A/B5B`/`N1-A/B`/`W1C-EXT-A/B` and `W2-B6A` `RETIRED`, `SB #668..#671` and `PT #249..#260` verified (`SB #672/#673` queued behind `con-ron`), `collatz_conjecture_closed = false`.
 
 ## 1. The Bidirectional Loop (`wall1_lab` <-> Lean 4)
 

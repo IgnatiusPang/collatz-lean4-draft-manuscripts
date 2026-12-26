@@ -27,11 +27,32 @@ import PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore
 import PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore
 import PostTaoBridge.OddCLogAveragingPassOptBase
 import PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore
+import PostTaoBridge.OddCFirstPassageChernoffAndParamsBase
+import PostTaoBridge.OddCFirstPassageShellBadTailCore
+import PostTaoBridge.OddCFirstPassageNoneTailCore
+import PostTaoBridge.OddCFirstPassageCoarseCouplingCore
+import PostTaoBridge.OddCFirstPassageBadTrajAndInteriorCore
+import PostTaoBridge.OddCFirstPassageTrajGoodBackwardCore
+import PostTaoBridge.OddCFirstPassageFineOscillationCore
+import PostTaoBridge.OddCFirstPassageFineOscTailCore
+import PostTaoBridge.OddCFirstPassageStabilizationMainCore
+import PostTaoBridge.OddCPreExhaustionGreenBase
+import PostTaoBridge.OddCGreenSuperOrliczBoundBase
+import PostTaoBridge.OddCSuperOrliczNaturalDensityCore
+import PostTaoBridge.OddCSharpCriticalLpBase
+import PostTaoBridge.OddCSharpCriticalLpTransferCore
+import PostTaoBridge.OddCPeriodicSeedFrontierCore
+import PostTaoBridge.OddCExplicitQuantNatDensityRateCore
+import PostTaoBridge.OddCStationaryMomentsAndCheckpointCore
+import PostTaoBridge.OddCBohmValleyDriftBase
+import PostTaoBridge.OddCValleySparsityAndCycleCollapseCore
+import PostTaoBridge.OddCShortIntervalBranchReturnCore
+import PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#250`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#260`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -117,5 +138,45 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-ii Phase 1: Log-Averaging Outer Reduction & Syracuse Bijection (#250)
 #check @PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore.odd_c_log_averaging_first_passage_and_bijection_phase1_core
 #print axioms PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore.odd_c_log_averaging_first_passage_and_bijection_phase1_core
+
+-- Odd-c 1A-ii Phase 2: Cylinder Chernoff, Shell Bad-Tuple Tail, None-Tail, & CoarseValidC (#251)
+#check @PostTaoBridge.OddCFirstPassageNoneTailCore.odd_c_first_passage_none_tail_and_coarse_valid_core
+#print axioms PostTaoBridge.OddCFirstPassageNoneTailCore.odd_c_first_passage_none_tail_and_coarse_valid_core
+
+-- Odd-c 1A-ii Phase 3: Coarse Coupling, Bad-Trajectory Bound, Interior Steps, & Backward Coupling (#252)
+#check @PostTaoBridge.OddCFirstPassageTrajGoodBackwardCore.odd_c_first_passage_coarse_coupling_and_backward_core
+#print axioms PostTaoBridge.OddCFirstPassageTrajGoodBackwardCore.odd_c_first_passage_coarse_coupling_and_backward_core
+
+-- Odd-c 1A-ii Phase 4 Closure: SyracuseFirstPassageStabilizationC & TaoTheorem13HarmonicC under AllLevelTwistedFourierDecay (#253)
+#check @PostTaoBridge.OddCFirstPassageStabilizationMainCore.odd_c_syracuse_first_passage_stabilization_core
+#print axioms PostTaoBridge.OddCFirstPassageStabilizationMainCore.odd_c_syracuse_first_passage_stabilization_core
+
+-- Odd-c 1A-iii Closure: Super-Orlicz Log-to-Shell Transfer & Natural-Density-1 Closure (#254)
+#check @PostTaoBridge.OddCSuperOrliczNaturalDensityCore.odd_c_tao_nat_density_one_closure_core
+#print axioms PostTaoBridge.OddCSuperOrliczNaturalDensityCore.odd_c_tao_nat_density_one_closure_core
+
+-- Odd-c 1A-iv Closure: Sharp Critical L^p (p in (1,2)), L^{4/3} Ratio Moment, & Track A5 L^2 Endpoint (#255)
+#check @PostTaoBridge.OddCSharpCriticalLpTransferCore.odd_c_sharp_critical_lp_and_l2_endpoint_core
+#print axioms PostTaoBridge.OddCSharpCriticalLpTransferCore.odd_c_sharp_critical_lp_and_l2_endpoint_core
+
+-- Odd-c 1A-v Closure: Periodic-Seed Nat-Density-0, Super-Dyadic Effective Frontier, & Explicit f(N) Rate (#256)
+#check @PostTaoBridge.OddCExplicitQuantNatDensityRateCore.odd_c_periodic_frontier_and_explicit_quant_nat_density_core
+#print axioms PostTaoBridge.OddCExplicitQuantNatDensityRateCore.odd_c_periodic_frontier_and_explicit_quant_nat_density_core
+
+-- Odd-c 1A-vi Closure: Uniform Stationary L^{q1}, Super-Orlicz, Double-Exp Step Decay, & Checkpoint Bridge (#257)
+#check @PostTaoBridge.OddCStationaryMomentsAndCheckpointCore.odd_c_stationary_moments_double_exp_and_checkpoint_core
+#print axioms PostTaoBridge.OddCStationaryMomentsAndCheckpointCore.odd_c_stationary_moments_double_exp_and_checkpoint_core
+
+-- Odd-c 1A-vii Closure: Böhm–Sontacchi Cycle Law, 3∤c Obstruction, Terras Bijection, Explicit Period-Free Sparsity, & Trap-Cycle Cert (#258)
+#check @PostTaoBridge.OddCValleySparsityAndCycleCollapseCore.odd_c_bohm_valley_drift_period_free_sparsity_and_cycle_collapse_core
+#print axioms PostTaoBridge.OddCValleySparsityAndCycleCollapseCore.odd_c_bohm_valley_drift_period_free_sparsity_and_cycle_collapse_core
+
+-- Odd-c 1A-viii Closure: Global Cycle abc Radical Collapse, Short-Interval Branch-Return Sieve, κ-Compression, & Trap-Cycle Cert (#259)
+#check @PostTaoBridge.OddCShortIntervalBranchReturnCore.odd_c_short_interval_branch_return_and_kappa_compression_core
+#print axioms PostTaoBridge.OddCShortIntervalBranchReturnCore.odd_c_short_interval_branch_return_and_kappa_compression_core
+
+-- Odd-c 1A-ix Closure: Dirichlet Sublinear Kappa Barrier, Exact N Orbit-Return & Multiplicity Balance, Primitive CRT Sieve, Horner Equidistribution Tail, & Trap-Cycle Cert (#260)
+#check @PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore.odd_c_dirichlet_multi_prime_crt_and_horner_tail_core
+#print axioms PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore.odd_c_dirichlet_multi_prime_crt_and_horner_tail_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

@@ -141,6 +141,64 @@
         "DE-0417"
       ],
       "kill_summary": "Overnight B3 Attack II (b3_s1_all_alpha_sympy.py, b3_s2_strictness_sympy.py, independent audit_b3_independent.py / audit_b3_independent_part2.py, peak RSS 147.66 MiB <= 512 MiB, p=3 M<=7 B<=6, p=5 M<=5 B<=4): both closure routes failed K-B3b. S1-B1 (DE-0416): op_norm2_VM0 > 1 on p=3 alpha >= 0.50; unfrozen p5_twin c_F = 1.1092 > 1 and X_4 = +0.0001244 (ratio 1.10939 > c_F); CS rho_CS in [1.3538, 1.9250] > 1; mod-p #651 Parseval aliases by +2q^2/(q+1)^2; naive ExactPrefixGood loses 2^{(1-alpha)S}. S2-B cap + S2-C1/S2-C2 (DE-0417): max_log_shell_shift grows linearly (2.475->5.107 / 4.345->9.498); TV_hatSig_Haar, TV_wB_Haar, and TV_nuB_Haar -> 1 (DE-0385); naive w_B ratio spans [0.0738, 12.9325] / [0.0122, 76.7324]; KL(w_B || Haar) = 1.000->2.367 > B log(1/rho_2) = 1.014..1.115; E_{w_B}[log(1+R_B^{-1})] stays flat across both unfrozen and frozen (DE-0383). Triggers mandatory Pattern #18 retirement at 2 kills (10/10 Wall 3 Q1 families now RETIRED). Unconditional structural bundle S1-A + S1-B2 + S2-A + S2-B cleared K-B3a, q1-paper-gate, q1-audit (phase separator only), and rust_sieve treadmill-audit (ApprovedForLean) and is kernel-verified as non-closing Lean #671 (919 = 671 + 248); collatz_conjecture_closed = false."
+    },
+    "W3-EXT-A-CoupledSiblingNonAMGM": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "total_kills": 2,
+      "de_ids": [
+        "DE-0428",
+        "DE-0429"
+      ],
+      "kill_summary": "Wave R1 W3-EXT-1 on collatz-gcp: ancestor-grouped sibling averages lag M_r(q) by r-1 steps and remain >1 across all 4 regimes (K_r harmonic pullback collapses tautologically to 1; E[(K_r^* h_r)^{-1}] phase-inverted, DE-0428); {h_m} is not a Haar martingale (exact Fraction max diff 358/511) and sub-Gaussian BDG climbs monotonically and underestimates M_q1 at p3_a1 M=9 (2.89996 < 3.105024, DE-0429). Retired at 2 kills under Pattern #18."
+    },
+    "W3-EXT-B-UltrametricKRAndAlphaDeriv": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "total_kills": 2,
+      "de_ids": [
+        "DE-0430",
+        "DE-0431"
+      ],
+      "kill_summary": "Wave R1 W3-EXT-1 on collatz-gcp: exact ultrametric W_1(w_B, Haar) decays while TV->1, but non-constant sibling-observable Lipschitz constants explode like p^B (KR up to 1788.3) and W_1 is phase-blind (0.1226 vs 0.1248, DE-0430); exact Hellmann-Feynman identity d/d(alpha) log rho_B = -(E_Doob[k] - 1/(2^alpha-1)) log 2 is smooth with no transition at alpha=1 and reduces circularly to lim E_Doob[k]=1 (DE-0431). Retired at 2 kills under Pattern #18."
+    },
+    "W3-R6A-FredholmPseudospectrumOdoL": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0436"
+      ],
+      "kill_summary": "Wave R6 (w3_r6a_probe.py): finite-k truncated L_{p,alpha}^{(k)} overshoots 1 on unfrozen, spectral gap collapses across all 4 regimes (0.0061 on p5_twin), Henrici > 0.92, f_spread grows monotonically (DE-0436). 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R6B-SecondOrderSusceptibilityDoobK": {
+      "status": "RETIRED",
+      "consecutive_kills": 3,
+      "total_kills": 3,
+      "de_ids": [
+        "DE-0437",
+        "DE-0439",
+        "DE-0440"
+      ],
+      "kill_summary": "Waves R6/R8/R9 (w3_r6b_probe.py, w3_r8_probe.py, w3_r9_probe.py): C_B(alpha) peaks at left boundary 0.50 below C_Kirch and Doob k fails log-concavity universally (DE-0437); overflow-free Green-Kubo variance confirms frozen controls show 3.4x-5.6x stronger coboundary suppression with no interior saddle on [0.05, 2.00] (DE-0439); Poisson-martingale variance sigma_mart^2 plateaus strictly non-zero on frozen regimes and large-alpha crossings were float64 underflow artefacts (DE-0440). Retired at 3 kills under Pattern #18; Hellmann-Feynman/Green-Kubo/Poisson-martingale identities retained as non-closing SB #672 blueprint."
+    },
+    "W3-R7A-VanDerPutMahlerDirichlet": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0438"
+      ],
+      "kill_summary": "Wave R7 (w3_r7a_probe.py): Wiener l^1 diverges ~sqrt(p)^M on all 4 regimes (extending DE-0333), vdp_Linf blows up exponentially, exact Fraction v_p(Delta^k) = -1 identically on p3_a1 and p5_a1 (DE-0438). 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R11-TropicalMaxMinMPG": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0441"
+      ],
+      "kill_summary": "Wave R11 (collatz-gcp:~/collatz_remote_runs/tropical_karp/, 21/21 exact i128 Max-Min MPG certificates): k_trop(p, B) is strictly alpha-independent and fails q1-paper-gate (Q1_PAPER_GATE_BLOCKED), lifting exclusively to positive non-integer rational periodic orbits and providing zero finite-alpha=1 Q1 bound (DE-0441). Clean unconditional Side-A monotonicity klTropicalMonotonicity retained for deferred SB #672/#673. 1 kill remaining before Pattern #18 retirement."
     }
   }
 }

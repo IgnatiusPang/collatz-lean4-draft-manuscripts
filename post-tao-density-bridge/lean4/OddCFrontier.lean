@@ -25,12 +25,33 @@ import PostTaoBridge.OddCHarmonicMomentsExcursionAndCongruenceCore
 import PostTaoBridge.OddCKorecExcursionDensityAndHazardEntropyCore
 import PostTaoBridge.OddCLogAveragingPassOptBase
 import PostTaoBridge.OddCLogAveragingOddShellsAndBijectionCore
+import PostTaoBridge.OddCFirstPassageChernoffAndParamsBase
+import PostTaoBridge.OddCFirstPassageShellBadTailCore
+import PostTaoBridge.OddCFirstPassageNoneTailCore
+import PostTaoBridge.OddCFirstPassageCoarseCouplingCore
+import PostTaoBridge.OddCFirstPassageBadTrajAndInteriorCore
+import PostTaoBridge.OddCFirstPassageTrajGoodBackwardCore
+import PostTaoBridge.OddCFirstPassageFineOscillationCore
+import PostTaoBridge.OddCFirstPassageFineOscTailCore
+import PostTaoBridge.OddCFirstPassageStabilizationMainCore
+import PostTaoBridge.OddCPreExhaustionGreenBase
+import PostTaoBridge.OddCGreenSuperOrliczBoundBase
+import PostTaoBridge.OddCSuperOrliczNaturalDensityCore
+import PostTaoBridge.OddCSharpCriticalLpBase
+import PostTaoBridge.OddCSharpCriticalLpTransferCore
+import PostTaoBridge.OddCPeriodicSeedFrontierCore
+import PostTaoBridge.OddCExplicitQuantNatDensityRateCore
+import PostTaoBridge.OddCStationaryMomentsAndCheckpointCore
+import PostTaoBridge.OddCBohmValleyDriftBase
+import PostTaoBridge.OddCValleySparsityAndCycleCollapseCore
+import PostTaoBridge.OddCShortIntervalBranchReturnCore
+import PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#250`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#260`).
 -/
 
 /- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-26 -/

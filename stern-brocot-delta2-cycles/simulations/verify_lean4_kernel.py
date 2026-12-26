@@ -51,7 +51,7 @@ def assert_solution_clean(lean4_dir: pathlib.Path) -> None:
 
 
 def assert_disk_parity(lean4_dir: pathlib.Path) -> None:
-    disk_targets = set(map(lambda p: p.relative_to(lean4_dir).as_posix(), lean4_dir.rglob("*.lean")))
+    disk_targets = set(filter(lambda r: not r.startswith((".lake/", ".git/")), map(lambda p: p.relative_to(lean4_dir).as_posix(), lean4_dir.rglob("*.lean"))))
     listed = set(PAPER_TARGETS) | set(COMPARATOR_CHALLENGE_TARGETS)
     assert disk_targets == listed, (
         f"PAPER_TARGETS disk mismatch: extra_on_disk={sorted(disk_targets - listed)}, "
