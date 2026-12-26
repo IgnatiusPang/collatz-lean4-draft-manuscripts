@@ -30392,6 +30392,94 @@ CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore.krasikov_entry_band_du
 'CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore.krasikov_entry_band_dual_measure_and_minmax_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_and_wrap_step_core : (∀ {p B : ℕ}
+    {c : ℤ} {α lam : ℝ} {P : Finset ℕ} {vR vP : ℕ → ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          1 ≤ B →
+            0 < α →
+              (CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B \ P).Nonempty →
+                (∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B \ P, 0 < vR u) →
+                  CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.IsPoleSubsolution p c B α lam P vR vP →
+                    min lam (CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.schurBulkMin p c B α P vR vP) ≤
+                      CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B α) ∧
+  (∀ {p B u_star : ℕ} {c : ℤ} {α lam : ℝ} {vR : ℕ → ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          ¬↑p ∣ c →
+            1 ≤ B →
+              0 < α →
+                u_star ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B →
+                  (∀ r ∈ CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapBase.liftFiber p B u_star,
+                      CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.poleSelfCoeff p c B α u_star r < lam) →
+                    have t_star :=
+                      CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.singlePoleOpt p c B α lam u_star vR;
+                    lam * t_star =
+                        CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.klEntryBellmanOp p c B α
+                          (CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.schurGlue {u_star} (fun x => t_star)
+                            vR)
+                          u_star ∧
+                      (0 < t_star →
+                        (CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B \ {u_star}).Nonempty →
+                          (∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B \ {u_star},
+                              0 < vR u) →
+                            (lam ≤
+                                CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.schurBulkMin p c B α {u_star} vR
+                                  fun x => t_star) →
+                              lam ≤
+                                CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B
+                                  α)) ∧
+    (∀ {p B u w : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            ¬↑p ∣ c →
+              2 ≤ B →
+                0 < α →
+                  (∀ x ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B,
+                      ∀ i < orderOf 2,
+                        v (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p B i x) = 2 ^ (↑i * α) * v x) →
+                    u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c (B - 1) →
+                      w ∈ CollatzAnalytic.KrasikovBellmanEigenvectorTwoMapBase.liftFiber p (B - 1) u →
+                        0 < v w →
+                          0 < v (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B (orderOf 2) w) →
+                            0 < CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p c α (B - 1) w →
+                              0 <
+                                  CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p c α (B - 1)
+                                    (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B (orderOf 2) w) →
+                                0 <
+                                    CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p c α (B - 1)
+                                      (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B 1 w) →
+                                  Real.logb 2
+                                        (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                          p c B α v w) -
+                                      Real.logb 2
+                                        (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                          p c B α v
+                                          (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B 1 w)) =
+                                    Real.logb 2
+                                          (v w /
+                                            v
+                                              (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B
+                                                (orderOf 2) w)) -
+                                        ↑(orderOf 2) * α -
+                                      Real.logb 2
+                                        (1 -
+                                          CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.syracuseOddShare p c B α
+                                            (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B 1 w))) ∧
+      ((CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.singlePoleOpt 3 1 2 1 (1 / 2) 7 fun x => 1) =
+            5636 / 18119 ∧
+          (CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepBase.schurBulkMin 3 1 2 1 {7} (fun x => 1) fun x =>
+                5636 / 18119) =
+              9739 / 18119 ∧
+            1 / 2 ≤ CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius 3 1 2 1 ∧
+              1 / 2 ≤ CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius 3 1 2 1) ∧
+        CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.syracuseOddShare 3 1 2 1 5 = 0 ∧
+          1 - CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.syracuseOddShare 3 1 2 1 2 = 17 / 80 ∧
+            1 - CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.syracuseOddShare 3 1 2 1 8 = 5 / 68
+'CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_and_wrap_step_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

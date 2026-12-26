@@ -1,4 +1,4 @@
-"""Dual-interpreter tests for `EntryBandCoveringSymbolicModel` (`SB #678`--`#682`)."""
+"""Dual-interpreter tests for `EntryBandCoveringSymbolicModel` (`SB #678`--`#684`)."""
 
 from __future__ import annotations
 
@@ -301,6 +301,32 @@ class TestDisjointEntryBandCoveringModel(unittest.TestCase):
         if HAS_SYMPY:
             j_s, a_s, v_s, h_s = sp.symbols("j alpha v h", positive=True)
             self.assertEqual(sp.simplify((2 ** (j_s * a_s) * v_s) / (2 ** (j_s * a_s) * h_s) - v_s / h_s), 0)
+
+    def test_sb684_schur_single_pole_and_wrap_step(self) -> None:
+        p, c, b, u_star, lam = 3, 1, 2, 7, Fraction(1, 2)
+        fib7 = (7, 16, 25)
+        f_self = exact_cycle_sum_step_frac(p, c, b + 1, _entry_lift(p, c, b, {u_star: Fraction(1)}), Fraction(1, 2), Fraction(p, 2))
+        f_bulk = exact_cycle_sum_step_frac(p, c, b + 1, _entry_lift(p, c, b, {1: Fraction(1), 4: Fraction(1)}), Fraction(1, 2), Fraction(p, 2))
+        a_exp = (Fraction(2732, 29127), Fraction(86, 29127), Fraction(5504, 29127))
+        b_exp = (Fraction(5590, 29127), Fraction(8236, 29127), Fraction(2818, 29127))
+        self.assertEqual(tuple(map(lambda r: f_self[r], fib7)), a_exp)
+        self.assertEqual(tuple(map(lambda r: f_bulk[r], fib7)), b_exp)
+        self.assertTrue(all(map(lambda r: f_self[r] < lam, fib7)))
+        t_star = min(map(lambda r: f_bulk[r] / (lam - f_self[r]), fib7))
+        self.assertEqual(t_star, Fraction(5636, 18119))
+        lv = _kl_bellman_op(p, c, b, _entry_lift(p, c, b, {1: Fraction(1), 4: Fraction(1), u_star: t_star}))
+        self.assertEqual(lv[u_star], lam * t_star)
+        bulk_min = min(lv[1], lv[4])
+        self.assertEqual(bulk_min, Fraction(9739, 18119))
+        self.assertGreaterEqual(bulk_min, lam)
+        h1 = exact_cycle_sum_step_frac(p, c, b, dict(map(lambda w: (w, Fraction(1)), coprime_mod_p(p, b))), Fraction(1, 2), Fraction(p, 2))
+        self.assertEqual((h1[1], h1[4], h1[7]), (Fraction(20, 21), Fraction(17, 21), Fraction(5, 21)))
+        one_minus = tuple(map(lambda s: h1[(2 * s) % 9] / (2 * h1[s]), (2, 5, 8)))
+        self.assertEqual(one_minus, (Fraction(17, 80), Fraction(1, 1), Fraction(5, 68)))
+        self.assertEqual(Fraction(1, 1) - one_minus[1], Fraction(0, 1))
+        if HAS_SYMPY:
+            t_s, a_s, b_s, l_s = sp.symbols("t a b lam", real=True)
+            self.assertEqual(sp.simplify((b_s / (l_s - a_s)) * a_s + b_s - l_s * (b_s / (l_s - a_s))), 0)
 
     def test_ast_line_cap_no_loops_comps_and_apaf(self) -> None:
         loop_types = (ast.For, ast.AsyncFor, ast.While)
