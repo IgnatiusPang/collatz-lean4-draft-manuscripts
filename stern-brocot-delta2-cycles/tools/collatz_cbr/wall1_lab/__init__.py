@@ -376,6 +376,7 @@ _EXPORT_SPECS: Tuple[Tuple[str, Optional[Tuple[str, ...]]], ...] = (
     ("disjoint_conductor_cocycle_model", None),
     ("disjoint_subexp_min_bridge_model", None),
     ("disjoint_blocktype_carry_model", None),
+    ("disjoint_entry_band_covering_model", None),
     ("disjoint_set_workbench", None),
     ("vertical_base3_corridor", (
         "VerticalBase3CorridorConfig",
