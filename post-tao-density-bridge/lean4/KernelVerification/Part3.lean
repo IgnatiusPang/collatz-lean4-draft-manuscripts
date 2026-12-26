@@ -67,11 +67,13 @@ import PostTaoBridge.OddCSubcriticalLpGreenTauberianCore
 import PostTaoBridge.OddCErgodicDriftLowerConcentrationCore
 import PostTaoBridge.OddCTimeBoundedTauberianCore
 import PostTaoBridge.OddCOrliczGreenTauberianCore
+import PostTaoBridge.OddCSyracuseKLRegularityCore
+import PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#278`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#280`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -269,5 +271,13 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xxvii Closure: L log L Orlicz Green Tauberian & Superpolynomial Upgrade (#278)
 #check @PostTaoBridge.OddCOrliczGreenTauberianCore.odd_c_orlicz_green_tauberian_core
 #print axioms PostTaoBridge.OddCOrliczGreenTauberianCore.odd_c_orlicz_green_tauberian_core
+
+-- Odd-c 1A-xxviii Closure: 3-Adic Syracuse KL-Divergence Regularity & c=3 Collapse (#279)
+#check @PostTaoBridge.OddCSyracuseKLRegularityCore.odd_c_syracuse_kl_regularity_core
+#print axioms PostTaoBridge.OddCSyracuseKLRegularityCore.odd_c_syracuse_kl_regularity_core
+
+-- Odd-c 1A-xxix Closure: Unbounded Dynamical Tauberian & Weight Absorption (#280)
+#check @PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core
+#print axioms PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

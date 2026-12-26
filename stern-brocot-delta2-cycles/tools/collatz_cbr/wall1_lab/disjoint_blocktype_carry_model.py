@@ -47,7 +47,6 @@ if HAS_SYMPY:
 @dataclass(frozen=True)
 class BlockTypeCarryConfig:
     """Immutable configuration for `(b -> d)` block-type carry-convolution diagnostics."""
-
     block_b: int = 6
     carry_d: int = 2
     eps_grid: Tuple[float, ...] = (0.1, 0.25, 0.5)
@@ -63,9 +62,7 @@ class BlockTypeCarryConfig:
 
 
 def _check_odd_prime(prime_p: int) -> None:
-    if prime_p < 3 or (prime_p % 2) == 0:
-        raise ValueError(f"prime_p must be an odd prime >= 3, got {prime_p}.")
-    if any(map(lambda d: (prime_p % d) == 0, range(3, math.isqrt(prime_p) + 1, 2))):
+    if prime_p < 3 or (prime_p % 2) == 0 or any(map(lambda d: (prime_p % d) == 0, range(3, math.isqrt(prime_p) + 1, 2))):
         raise ValueError(f"prime_p must be an odd prime >= 3, got {prime_p}.")
 
 
@@ -104,15 +101,18 @@ def block_type_collision_rate(prime_p: int, alpha: float) -> float:
     return (exact_kesten_similarity_dim(prime_p, alpha) - 1.0) * math.log(float(prime_p))
 
 
-def sb677_cascade_carry_control(prime_p: int, carry_d: int) -> Dict[str, float]:
+def sb677_cascade_carry_control(
+    prime_p: int, carry_d: int, ew2: float = 10099.0 / 10000.0
+) -> Dict[str, float]:
     """Return exact `SB #677` independent-cascade negative control (`nu_carry = delta_0`)."""
     _check_odd_prime(prime_p)
     if carry_d < 1:
         raise ValueError(f"carry_d must be >= 1, got {carry_d}.")
     pd = float(prime_p ** carry_d)
+    e2_stat_d = (float(prime_p) / float(prime_p - 1)) * (ew2 ** (carry_d - 1))
     return {
-        "carry_supp_frac": 1.0 / pd, "e2_carry": pd, "pigeonhole_lb": 0.0,
-        "l2_conv_lb": 1.0 - math.sqrt((pd - 1.0) / float(prime_p - 1)),
+        "carry_supp_frac": 1.0 / pd, "e2_carry": pd, "e2_stat_d": e2_stat_d, "pigeonhole_lb": 0.0,
+        "l2_conv_lb": 1.0 - math.sqrt(max(0.0, (pd - 1.0) * (e2_stat_d - 1.0))),
         "exact_conv_min": 0.0, "ultrametric_pair_capacity": 0.0, "level0_pair_capacity": 0.0,
     }
 
@@ -131,6 +131,7 @@ def _compositions(sum_s: int, parts_k: int) -> Tuple[Tuple[int, ...], ...]:
 
 
 def _tau_word_mod(word: Tuple[int, ...], prime_p: int, mod_v: int) -> int:
+    # Pole word 1^b satisfies tau(1^b) == -1/(p - 2) mod p^b (-1 for p=3, -1/3 for p=5).
     inv2 = pow(2, -1, mod_v)
     return reduce(lambda acc, a: (pow(inv2, a, mod_v) * (1 + prime_p * acc)) % mod_v, reversed(word), 0)
 
@@ -233,6 +234,37 @@ def exact_block_dp_counts_np(
         return reduce(_add_a1, range(1, s_max - step_idx + 2), np.zeros((pm, s_max + 1), dtype=np.float64))
 
     return reduce(_step, range(2, block_b + 1), dp0)
+
+
+def _cfft_resolvent_np(f_arr: "np.ndarray", q_cmplx: complex) -> "np.ndarray":
+    n_len = int(f_arr.shape[0])
+    symbol = 1.0 - q_cmplx * np.exp((2j * math.pi * np.arange(n_len, dtype=np.float64)) / float(n_len))
+    return np.fft.ifft(np.fft.fft(f_arr) / symbol)
+
+def exact_r_carry_weights_np(prime_p: int, block_b: int, carry_d: int, alpha: float, ram_budget: Optional[RamBudgetSpec] = None) -> Tuple["np.ndarray", "np.ndarray"]:
+    """Return exact `(nu_r[phi_d, pd, pb], p_ur[phi_d, pb])` via m-decoupled complex cyclic FFT."""
+    if not HAS_NUMPY:
+        raise RuntimeError("NumPy is required for exact_r_carry_weights_np.")
+    _check_primitive_non_wieferich(prime_p)
+    max_mb, phi_d = (ram_budget.max_ram_mb if ram_budget is not None else 512.0), (prime_p - 1) * (prime_p ** (carry_d - 1))
+    RamBudgetSpec(max_ram_mb=max_mb, n_arrays=6 * phi_d, bytes_per_elem=8).require_within_limit(prime_p, block_b + carry_d)
+    mod_v, phi_v = prime_p ** (block_b + carry_d), (prime_p - 1) * (prime_p ** (block_b + carry_d - 1))
+    q_val, cyc = 2.0 ** (-alpha), pow2_cycle_np(mod_v, phi_v)
+    tgt_shift, delta0 = (1 + prime_p * np.arange(mod_v, dtype=np.int64)) % mod_v, np.zeros(phi_v, dtype=np.complex128)
+    delta0[0] = 1.0
+    def _one_m(m: int) -> "np.ndarray":
+        om, p0 = np.exp((2j * math.pi * float(m)) / float(phi_d)), np.zeros(mod_v, dtype=np.complex128)
+        p0[cyc] = _cfft_resolvent_np(np.roll(delta0, -1), q_val * om) * ((1.0 - q_val) * om)
+        def _st(pv: "np.ndarray", _k: int) -> "np.ndarray":
+            sh = np.bincount(tgt_shift, weights=pv.real, minlength=mod_v) + 1j * np.bincount(tgt_shift, weights=pv.imag, minlength=mod_v)
+            nx = np.zeros(mod_v, dtype=np.complex128)
+            nx[cyc] = _cfft_resolvent_np(np.roll(sh[cyc], -1), q_val * om) * ((1.0 - q_val) * om)
+            return nx
+        return reduce(_st, range(2, block_b + 1), p0)
+    pb_r = np.maximum(np.fft.fft(np.stack(tuple(map(_one_m, range(phi_d))), axis=0), axis=0).real / float(phi_d), 0.0)
+    mat = pb_r.reshape(phi_d, prime_p ** carry_d, prime_p ** block_b)
+    p_ur = np.sum(mat, axis=1)
+    return mat / np.maximum(p_ur[:, None, :], 1e-300), p_ur
 
 
 def exact_untruncated_carry_matrix_np(
@@ -338,12 +370,7 @@ class BlockTypeCarryConvolutionModel(PadicTransferModel):
         coll_rate = block_type_collision_rate(spec.prime_p, spec.alpha)
         gamma_typ = typical_block_gamma(spec.alpha)
         phase_ok = (coll_rate > 0.0) if spec.phase == "unfrozen" else (coll_rate < 0.0)
-        base: Dict[str, object] = {
-            "has_sympy": HAS_SYMPY,
-            "typical_gamma": round(gamma_typ, 10),
-            "collision_rate": round(coll_rate, 10),
-            "phase_sign_ok": phase_ok,
-        }
+        base: Dict[str, object] = {"has_sympy": HAS_SYMPY, "typical_gamma": round(gamma_typ, 10), "collision_rate": round(coll_rate, 10), "phase_sign_ok": phase_ok}
         if not HAS_SYMPY:
             return dict(base, passed=phase_ok)
         a_s, p_s, x_s, s0, s1, t0, t1, u_t = sp.symbols("a p x s0 s1 t0 t1 u", positive=True)
@@ -430,7 +457,11 @@ class BlockTypeCarryConvolutionModel(PadicTransferModel):
         h_live = float(np.sum(live_b)) * col_m[live_b]
         cold_pos = int(np.argmin(h_live))
         live_idx = np.flatnonzero(live_b)
-        mu_d = np.bincount(np.arange(pb, dtype=np.int64) % pd, weights=col_m, minlength=pd)
+        if block_b >= d_try:
+            mu_d = np.bincount(np.arange(pb, dtype=np.int64) % pd, weights=col_m, minlength=pd)
+        else:
+            _, col_d = exact_untruncated_carry_matrix_np(p_val, d_try, 1, alpha, budget)
+            mu_d = col_d
         s_typ = max(block_b + 1, int(round(typical_block_gamma(alpha) * float(block_b))))
         inv_2s = pow(pow(2, s_typ, pd), -1, pd)
         mu_dil = np.zeros(pd, dtype=np.float64)
@@ -438,11 +469,23 @@ class BlockTypeCarryConvolutionModel(PadicTransferModel):
         all_cov = tuple(map(lambda u0: evaluate_carry_convolution_covering_np(nu_c[:, int(u0)], mu_dil, p_val, d_try), live_idx))
         cold_cov = all_cov[cold_pos]
         s_fix, z_fix, med_supp_fix = _block_fixed_s_snapshot(p_val, block_b, d_try, alpha, budget)
+        phi_d = (p_val - 1) * (p_val ** (d_try - 1))
+        e2_r_avg = float(cold_cov["e2_carry"])
+        lcs_r_avg = float(cold_cov["l2_conv_lb"])
+        if bool(RamBudgetSpec(max_ram_mb=budget.max_ram_mb, n_arrays=6 * phi_d, bytes_per_elem=8).check(p_val, block_b + d_try)["within_limit"]):
+            nu_r, p_ur = exact_r_carry_weights_np(p_val, block_b, d_try, alpha, budget)
+            u_cold = int(live_idx[cold_pos])
+            w_r = p_ur[:, u_cold] / max(float(np.sum(p_ur[:, u_cold])), 1e-300)
+            e2_stat_d = float(pd) * float(np.sum(mu_d * mu_d))
+            e2_rs = float(pd) * np.sum(nu_r[:, :, u_cold] * nu_r[:, :, u_cold], axis=1)
+            e2_r_avg = float(np.sum(w_r * e2_rs))
+            lcs_r_avg = float(np.sum(w_r * (1.0 - np.sqrt(np.maximum(0.0, e2_rs - 1.0) * max(0.0, e2_stat_d - 1.0)))))
         return {
             "numpy_available": True, "block_b": block_b, "carry_d": d_try, "parity_err": parity_err,
             "min_h_b": round(float(np.min(h_live)), 6),
             "worst_e2_carry": round(max(map(lambda c: c["e2_carry"], all_cov)), 6),
-            "e2_at_coldest": round(cold_cov["e2_carry"], 6),
+            "e2_at_coldest": round(cold_cov["e2_carry"], 6), "e2_r_avg_at_coldest": round(e2_r_avg, 6),
+            "lcs_r_avg_at_coldest": round(lcs_r_avg, 6),
             "min_carry_cell": round(min(map(lambda c: c["min_carry_cell"], all_cov)), 6),
             "at_coldest_min_cell": round(cold_cov["min_carry_cell"], 6),
             "coldest_carry_supp": round(cold_cov["carry_supp_frac"], 6),
@@ -493,7 +536,7 @@ class BlockTypeCarryConvolutionModel(PadicTransferModel):
 __all__ = [
     "BlockTypeCarryConfig", "BlockTypeCarryConvolutionModel", "block_type_collision_rate",
     "evaluate_carry_convolution_covering_np", "exact_block_dp_counts_frac",
-    "exact_block_dp_counts_np", "exact_untruncated_carry_matrix_np",
+    "exact_block_dp_counts_np", "exact_r_carry_weights_np", "exact_untruncated_carry_matrix_np",
     "negbin_type_weight_float", "negbin_type_weight_frac", "sb677_cascade_carry_control",
     "typical_block_gamma", "verify_two_block_carry_identity_frac",
 ]

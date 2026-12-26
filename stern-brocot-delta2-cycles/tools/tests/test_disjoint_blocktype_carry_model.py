@@ -22,6 +22,7 @@ from collatz_cbr import (
     evaluate_carry_convolution_covering_np,
     exact_block_dp_counts_frac,
     exact_block_dp_counts_np,
+    exact_r_carry_weights_np,
     exact_untruncated_carry_matrix_np,
     negbin_type_weight_float,
     negbin_type_weight_frac,
@@ -74,6 +75,7 @@ class TestDisjointBlockTypeCarryModel(unittest.TestCase):
         ctrl = sb677_cascade_carry_control(3, 2)
         self.assertAlmostEqual(ctrl["carry_supp_frac"], 1.0 / 9.0, places=14)
         self.assertAlmostEqual(ctrl["e2_carry"], 9.0, places=14)
+        self.assertAlmostEqual(ctrl["e2_stat_d"], 1.5 * (10099.0 / 10000.0), places=12)
         self.assertEqual(ctrl["pigeonhole_lb"], 0.0)
         self.assertEqual(ctrl["exact_conv_min"], 0.0)
 
@@ -107,6 +109,17 @@ class TestDisjointBlockTypeCarryModel(unittest.TestCase):
         p_vec_1 = (nu_1 * col_1[None, :]).reshape(9)
         self.assertAlmostEqual(float(np.sum(p_vec_1)), 1.0, places=13)
         self.assertAlmostEqual(float(p_vec_1[5]), 32.0 / 63.0, places=13)
+
+        # Exact r-conditioned marginal parity and b < d guard.
+        nu_r, p_ur = exact_r_carry_weights_np(3, 2, 1, 1.0)
+        nu_m, col_m = exact_untruncated_carry_matrix_np(3, 2, 1, 1.0)
+        mat_r = np.sum(nu_r * p_ur[:, None, :], axis=0)
+        self.assertLess(float(np.max(np.abs(mat_r - nu_m * col_m[None, :]))), 1e-12)
+        diag_bd = BlockTypeCarryConvolutionModel().vectorised_diagnostics(
+            CANONICAL_FOUR_REGIME_SPECS[0], 2, RamBudgetSpec(max_ram_mb=256.0), carry_d=2
+        )
+        self.assertIn("e2_r_avg_at_coldest", diag_bd)
+        self.assertGreater(float(diag_bd["e2_r_avg_at_coldest"]), 1.0)
 
         # Punctured-lift parity against iterated q1_fwd_step_np.
         def _check_parity(p_val: int, b_lvl: int, alpha: float) -> None:

@@ -7065,3 +7065,131 @@ PostTaoBridge.OddCOrliczGreenTauberianCore.odd_c_orlicz_green_tauberian_core : (
 'PostTaoBridge.OddCOrliczGreenTauberianCore.odd_c_orlicz_green_tauberian_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSyracuseKLRegularityCore.odd_c_syracuse_kl_regularity_core : (∀ (c : ℤ),
+    c % 3 ≠ 0 →
+      PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c 1) =
+          2 / 3 * Real.log 2 ∧
+        (∀ (k : ℕ),
+            1 ≤ k →
+              have φ := ZMod.castHom ⋯ (ZMod (3 ^ k));
+              PostTaoBridge.SyracuseKLRegularity.syrUniformKL (k + 1)
+                    (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (k + 1)) -
+                  PostTaoBridge.SyracuseKLRegularity.syrUniformKL k
+                    (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c k) ≤
+                3 *
+                  ∑ w,
+                    |PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (k + 1) w -
+                        1 / 3 * PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c k (φ w)|) ∧
+          ∀ (C₂ : ℝ),
+            0 ≤ C₂ →
+              (∀ (k : ℕ),
+                  1 ≤ k →
+                    ∑ w,
+                        |PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (k + 1) w -
+                            1 / 3 *
+                              PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c k
+                                ((ZMod.castHom ⋯ (ZMod (3 ^ k))) w)| ≤
+                      C₂ / ↑k ^ 2) →
+                (∀ (s : ℕ),
+                    1 ≤ s →
+                      0 ≤
+                          PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c s) ∧
+                        PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c s) ≤
+                          Real.log 3 + 6 * C₂) ∧
+                  ∀ (s : ℕ) (M : ℝ),
+                    1 ≤ s →
+                      1 < M →
+                        ∑ w with
+                            M < 3 ^ s * PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c s w,
+                            PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c s w ≤
+                          (Real.log 3 + 6 * C₂ + 1 / Real.exp 1) / Real.log M) ∧
+  (∀ (s : ℕ) (hs : 1 ≤ s),
+      PostTaoBridge.CondEntropyCarryFlattening.marginal3 s 1 hs
+            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 3 s) 0 =
+          1 ∧
+        Real.log 3 ≤
+          PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 3 s)) ∧
+    (PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 1) =
+          2 / 3 * Real.log 2 ∧
+        PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+              (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (-1) 1) =
+            2 / 3 * Real.log 2 ∧
+          PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+                (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 3 1) =
+              Real.log 3 ∧
+            PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+                (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 1) <
+              PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+                (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 3 1)) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSyracuseKLRegularityCore.odd_c_syracuse_kl_regularity_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core : (∀ (c : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ (f : ℕ → ℝ),
+          Monotone f →
+            have E := PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c f;
+            (∀ (K : ℕ),
+                1 ≤ K →
+                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E K ≤
+                    2 ^ 38 * √↑K * ↑(Nat.log 2 K + 1) ^ 2 *
+                        PostTaoBridge.DyadicShellNaturalDensity.logDensityAt E (2 ^ (K + 1) - 1) +
+                      2 ^ 26 * ↑(Nat.log 2 c + 7) / ↑(K + 1)) ∧
+              (Filter.Tendsto
+                  (fun K =>
+                    √↑K * ↑(Nat.log 2 K + 1) ^ 2 *
+                      PostTaoBridge.DyadicShellNaturalDensity.logDensityAt E (2 ^ (K + 1) - 1))
+                  Filter.atTop (nhds 0) →
+                PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+                  PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+                    PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                      ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n)))) ∧
+  ((∀ (j : ℕ),
+        PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+            PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion (2 ^ j) =
+          1) ∧
+      ¬PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero
+            PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion ∧
+        ∀ (j : ℕ),
+          1 ≤ j →
+            PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                PostTaoBridge.DyadicShellNaturalDensity.sparseDyadicUnion (2 ^ (2 ^ j + 1) - 1) ≤
+              4 * ↑(j + 1) / 2 ^ j) ∧
+    ((∀ (support : ℕ → Finset ℕ) (p δ : ℕ → ℕ → ℝ) (C₀ B δ_top : ℝ),
+          1 ≤ C₀ →
+            0 < B →
+              0 ≤ δ_top →
+                (∀ (m : ℕ), δ m 0 ≤ δ_top) →
+                  (∀ (m k : ℕ), k ∈ support m → 9 / 20 * ↑m ≤ ↑k) →
+                    (∀ (m : ℕ), (∀ k ∈ support m, 0 ≤ p m k) ∧ ∑ k ∈ support m, p m k = 1) →
+                      (∀ (m r : ℕ), δ m (r + 1) ≤ C₀ * ∑ k ∈ support m, p m k * δ k r + 2 ^ (-↑m / B)) →
+                        ∀ (r m : ℕ),
+                          δ m r ≤ C₀ ^ r * δ_top + (∑ j ∈ Finset.range r, C₀ ^ j) * 2 ^ (-((9 / 20) ^ r * ↑m / B))) ∧
+        ∀ (ε η δ_seq : ℕ → ℝ) (M_prod δ₀ : ℝ),
+          (∀ (r : ℕ), 0 ≤ ε r) →
+            (∀ (r : ℕ), 0 ≤ η r) →
+              (∀ (R : ℕ), ∏ r ∈ Finset.range R, (1 + ε r) ≤ M_prod) →
+                1 ≤ M_prod →
+                  δ_seq 0 ≤ δ₀ →
+                    0 ≤ δ₀ →
+                      (∀ (r : ℕ), δ_seq (r + 1) ≤ (1 + ε r) * δ_seq r + η r) →
+                        ∀ (R : ℕ), δ_seq R ≤ M_prod * δ₀ + M_prod * ∑ r ∈ Finset.range R, η r) ∧
+      ((1 ∈ PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n => ↑n - 1) ∧
+          (19 ∈ PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n => ↑n - 1) ∧
+            (23 ∈ PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n => ↑n - 1) ∧
+              (3 ∈ PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 3 fun x => 2) ∧
+                2 - Real.log 5 / Real.log 2 < 0 ∧
+                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 2 1 = 2 ∧
+                    PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 2 1 = 5 ∧
+                      PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * 1 + 2) = 0) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
