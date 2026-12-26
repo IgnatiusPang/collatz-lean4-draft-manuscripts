@@ -53,11 +53,15 @@ import PostTaoBridge.OddCStrictValleyPairwiseABCRepulsion
 import PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingBase
 import PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore
 import PostTaoBridge.OddCWittSimplexDualWeightCore
+import PostTaoBridge.OddCPostExhaustionPlancherelCore
+import PostTaoBridge.OddCProjectiveRenewalDecayCore
+import PostTaoBridge.OddCThreeAdicSimplexPinskerCore
+import PostTaoBridge.OddCSyracuseEulerAndCubicCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#264`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#268`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -199,5 +203,21 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xiii Closure: Dual Witt-Jet Simplex, Zero 3-Adic Verschiebung Shift, Radical-c Multi-Block Conservation, & 3x+5 Witnesses (#264)
 #check @PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core
 #print axioms PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core
+
+-- Odd-c 1A-xiv Closure: Post-Exhaustion Plancherel L^2 Decomposition, Trap-Set Coupling, Zig-Zag Cantor Upgrade, & Bilinear Contractivity (#265)
+#check @PostTaoBridge.OddCPostExhaustionPlancherelCore.odd_c_post_exhaustion_plancherel_and_bilinear_contractivity_core
+#print axioms PostTaoBridge.OddCPostExhaustionPlancherelCore.odd_c_post_exhaustion_plancherel_and_bilinear_contractivity_core
+
+-- Odd-c 1A-xv Closure: Projective Renewal Fixed-Point, Top-Trit Unit Invariance, Block-Scale Contraction, & Multi-Scale Decay (#266)
+#check @PostTaoBridge.OddCProjectiveRenewalDecayCore.odd_c_projective_renewal_and_multiscale_decay_core
+#print axioms PostTaoBridge.OddCProjectiveRenewalDecayCore.odd_c_projective_renewal_and_multiscale_decay_core
+
+-- Odd-c 1A-xvi Closure: 3-Simplex Fair-Pair Gain, Affine Fibre Invariance, & Projective Pinsker Bound (#267)
+#check @PostTaoBridge.OddCThreeAdicSimplexPinskerCore.odd_c_three_adic_simplex_pinsker_core
+#print axioms PostTaoBridge.OddCThreeAdicSimplexPinskerCore.odd_c_three_adic_simplex_pinsker_core
+
+-- Odd-c 1A-xvii Closure: Real Euler Product, Dyadic Same-K Collision Lock, & 3-Cubic Ramanujan Annihilation (#268)
+#check @PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core
+#print axioms PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

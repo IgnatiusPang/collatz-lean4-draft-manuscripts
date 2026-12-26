@@ -110,15 +110,15 @@ python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-profinite-thread-mi
 # 19. Run #647 two-map forward-Collatz transfer & primitive-root microscope (DE-0360)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-two-map-collatz-ifs --max-n 12 --p3-max-b 6 --p5-max-b 4 --iters 200 --char-p3-b 5 --char-p5-b 3 --json
 
-# 20. Run 6-model symbolic-first Wall 3 OOP preflight (< 3 s, model_count: 6, collatz_conjecture_closed: false)
+# 20. Run 7-model symbolic-first Wall 3 OOP preflight (< 5 s, model_count: 7, collatz_conjecture_closed: false)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
 
 # 21. Run standalone 5-Foil gate self-test
 .venv/bin/python .agents/skills/collatz-disjoint-set-lab/scripts/audit_disjoint_set_gate.py --self-test
 ```
 
-## 4. Post-`R17` `Pattern #18` Pause Rule
+## 4. Post-`R18` `Pattern #18` Pause Rule
 
-**`13 / 23`** registered Wall 3 `Q1` families are `RETIRED` (`DE-0386..DE-0440`), and **`10`** sit at `1` kill each (`W3-R6A` `DE-0436`, `W3-R7A` `DE-0438`, `W3-R11` `DE-0441`, `W3-R15A` `DE-0445`, `W3-R15B` `DE-0446`, `W3-R16A` `DE-0449`, `W3-Q1-AffBranchPairing-Decoupling` `DE-0450`, `W3-R17A` `DE-0451`, `W3-R17B` `DE-0452`, `W3-R17C` `DE-0453`). Do **not** open incremental Wall 3 `Q1` patch families outside `DE-0001..DE-0453`. Wave 1 refactored 3 `>650`L `disjoint_*.py` modules `< 600`L (`cross_prime_periodic_ops` 732L->197L + helpers 588L, `macro_chain_ops` 695L->167L + helpers 564L, `truncation_subshift_ops` 662L->361L + oracle 355L), strengthened `disjoint_tropical_double_shift_model.py` (`438`L, `p=7` `active_only=False` fix, `SB #672/#673` & `PT #262` checks), guarded `k00_k000_phase_frontier_ops.py` with `HAS_NUMPY` (dual-interpreter green, `model_count: 6`, `*Analyzer`: `97` in `wall1_lab/` / `100` in `collatz_cbr/`), banked `PT #262` (`699`L), `PT #263` (`374`L/`622`L), & `PT #264` (`370`L) (`935 = 671 SB + 264 PT` across `1,005` `.lean` files, `494,524` lines), and queued `SB #672/#673/#674` behind `con-ron` `RUNNING`.
+**`13 / 25`** registered Wall 3 `Q1` families are `RETIRED` (`DE-0386..DE-0440`), and **`12`** sit at `1` kill each (`W3-R6A` `DE-0436`, `W3-R7A` `DE-0438`, `W3-R11` `DE-0441`, `W3-R15A` `DE-0445`, `W3-R15B` `DE-0446`, `W3-R16A` `DE-0449`, `W3-Q1-AffBranchPairing-Decoupling` `DE-0450`, `W3-R17A` `DE-0451`, `W3-R17B` `DE-0452`, `W3-R17C` `DE-0453`, `W3-R18A` `DE-0454`, `W3-R18B` `DE-0455`). Do **not** open incremental Wall 3 `Q1` patch families outside `DE-0001..DE-0455`. Wave 1 refactored 3 `>650`L `disjoint_*.py` modules `< 600`L (`cross_prime_periodic_ops` 732L->197L + helpers 588L, `macro_chain_ops` 695L->167L + helpers 564L, `truncation_subshift_ops` 662L->361L + oracle 355L), strengthened `disjoint_tropical_double_shift_model.py` (`438`L, `p=7` `active_only=False` fix, `SB #672/#673` & `PT #262` checks), guarded `k00_k000_phase_frontier_ops.py` with `HAS_NUMPY`, and banked `PT #262..#264`. Wave 2A added the 7th symbolic-first model `ConductorFourierCocycleModel` (`disjoint_conductor_cocycle_model.py` `399`L, `model_count: 7`, dual-interpreter green, `*Analyzer`: `97` in `wall1_lab/` / `100` in `collatz_cbr/`), refuted `DE-0454..DE-0455`, banked `PT #265` (`OddCPostExhaustionPlancherelCore.lean` `609`L) & `PT #266` (`OddCProjectiveRenewalDecayCore.lean` `349`L) (`937 = 671 SB + 266 PT` across `1,007` `.lean` files, `495,494` lines), and kept `SB #672/#673/#674` queued behind `con-ron` `RUNNING`.
 
 <!-- APAF Bioinformatics | wall3_module_and_cli_index.md | Approved | 2026-12-26 -->

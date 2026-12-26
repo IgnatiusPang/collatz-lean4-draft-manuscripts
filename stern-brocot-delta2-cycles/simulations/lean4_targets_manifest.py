@@ -834,6 +834,10 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovAllAlphaTreeDoublingBase.lean",
     "CollatzAnalytic/KrasikovParametricCoifmanFeffermanBase.lean",
     "CollatzAnalytic/KrasikovSharpJensenDefectAndShellConservationCore.lean",
+    "CollatzAnalytic/BellmanHellmannFeynmanGreenKubo.lean",
+    "CollatzAnalytic/KrasikovBellmanTropicalMpgMonotonicity.lean",
+    "CollatzAnalytic/KrasikovFiniteAlphaDoubleShiftReduction.lean",
+    "CollatzAnalytic/KrasikovConductorFourierCocycleBase.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
@@ -851,4 +855,4 @@ PAPER_TARGETS: tuple[str, ...] = (
 
 COMPARATOR_CHALLENGE_TARGETS: tuple[str, ...] = ("Challenge.lean",)
 
-# APAF Bioinformatics | lean4_targets_manifest.py | Approved | 2026-12-25
+# APAF Bioinformatics | lean4_targets_manifest.py | Approved | 2026-12-26

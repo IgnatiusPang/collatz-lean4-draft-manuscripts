@@ -47,6 +47,10 @@ import CollatzAnalytic.KrasikovNegativeMomentElevationAndBootstrapCore
 import CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core
 import CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore
 import CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore
+import CollatzAnalytic.BellmanHellmannFeynmanGreenKubo
+import CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity
+import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
+import CollatzAnalytic.KrasikovConductorFourierCocycleBase
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -98,7 +102,10 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#668` (`KrasikovNegativeMomentElevationAndBootstrapCore`), and
 - `#669` (`KrasikovUltrametricMuckenhouptAndOdometerCv0Core`), and
 - `#670` (`KrasikovRank1PullbackJensenNoGoAndKPDualityCore`), and
-- `#671` (`KrasikovSharpJensenDefectAndShellConservationCore`).
+- `#671` (`KrasikovSharpJensenDefectAndShellConservationCore`), and
+- `#672` (`BellmanHellmannFeynmanGreenKubo`), and
+- `#673` (`KrasikovBellmanTropicalMpgMonotonicity` + `KrasikovFiniteAlphaDoubleShiftReduction`), and
+- `#674` (`KrasikovConductorFourierCocycleBase`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -280,5 +287,17 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- All-α Tree-Doubling, Parametric Coifman-Fefferman, Sharp Jensen Defect & Shell Conservation (#671)
 #check @CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect
 #print axioms CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect
+
+-- Policy-Fixed Hellmann-Feynman, Green-Kubo, Kipnis-Varadhan Poisson-Martingale, & Odometer Conservation (#672)
+#check @CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.bellman_hellmann_feynman_green_kubo_poisson_core
+#print axioms CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.bellman_hellmann_feynman_green_kubo_poisson_core
+
+-- Tropical Max-Min MPG Monotonicity & Finite-α Double-Shift Reduction (#673)
+#check @CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.krasikov_tropical_mpg_monotonicity_and_double_shift_core
+#print axioms CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.krasikov_tropical_mpg_monotonicity_and_double_shift_core
+
+-- Conductor-Raising Additive Fourier Cocycle, LTE Phase Cancellation, & L^s Derivative (#674)
+#check @CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core
+#print axioms CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

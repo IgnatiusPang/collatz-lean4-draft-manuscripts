@@ -29507,6 +29507,228 @@ CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_a
 'CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore.krasikov_all_alpha_cf_shell_conservation_and_sharp_jensen_defect' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.bellman_hellmann_feynman_green_kubo_poisson_core : (∀ {p B D : ℕ}
+    {c : ℤ} {σ : ℕ → ℕ} {α : ℝ} {ν v : ℝ → ℕ → ℝ} {R : ℝ → ℝ} {ν' v' : ℕ → ℝ} {R' : ℝ},
+    Nat.Prime p →
+      1 ≤ D →
+        0 < α →
+          (∀ᶠ (x : ℝ) in nhds α,
+              CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.IsPerronEigenpair p c B D σ x (ν x) (v x) (R x)) →
+            (∀ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B,
+                HasDerivAt (fun x => ν x u) (ν' u) α) →
+              (∀ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B,
+                  HasDerivAt (fun x => v x u) (v' u) α) →
+                HasDerivAt R R' α →
+                  HasDerivAt (fun x => Real.log (R x))
+                      (Real.log ↑p -
+                        (1 + CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMeanK p c B D σ (ν α) (v α) (R α) α) *
+                          Real.log 2)
+                      α ∧
+                    HasDerivAt
+                      (fun x => Real.log (R x / CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.kirchhoffLam p x))
+                      (-(CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMeanK p c B D σ (ν α) (v α) (R α) α -
+                            1 / (2 ^ α - 1)) *
+                        Real.log 2)
+                      α) ∧
+  (∀ {p B D : ℕ} {c : ℤ} {σ : ℕ → ℕ} {α : ℝ} {ν v : ℝ → ℕ → ℝ} {R : ℝ → ℝ} {ν' v' : ℕ → ℝ} {R' : ℝ},
+      Nat.Prime p →
+        1 ≤ D →
+          0 < α →
+            (∀ᶠ (x : ℝ) in nhds α,
+                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.IsPerronEigenpair p c B D σ x (ν x) (v x) (R x)) →
+              (∀ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B,
+                  HasDerivAt (fun x => ν x u) (ν' u) α) →
+                (∀ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B,
+                    HasDerivAt (fun x => v x u) (v' u) α) →
+                  HasDerivAt R R' α →
+                    ∃ g,
+                      ∑ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B, ν α u * v α u * g u = 0 ∧
+                        (∀ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B,
+                            g u -
+                                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.markovApply
+                                  (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B)
+                                  (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMarkov p c B D σ (v α) (R α) α) g
+                                  u =
+                              CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobCondMean1 p c B D σ (v α) (R α) α u -
+                                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMeanK p c B D σ (ν α) (v α) (R α)
+                                  α) ∧
+                          HasDerivAt
+                              (fun x =>
+                                Real.log ↑p -
+                                  (1 +
+                                      CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMeanK p c B D σ (ν x) (v x)
+                                        (R x) x) *
+                                    Real.log 2)
+                              (Real.log 2 ^ 2 *
+                                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMartingaleVar p c B D σ (ν α) (v α)
+                                  g (R α) α)
+                              α ∧
+                            CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMartingaleVar p c B D σ (ν α) (v α) g
+                                  (R α) α =
+                                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobVarK p c B D σ (ν α) (v α) (R α) α +
+                                  2 *
+                                    CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobCrossCov p c B D σ (ν α) (v α) g
+                                      (R α) α ∧
+                              0 <
+                                Real.log 2 ^ 2 *
+                                  CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMartingaleVar p c B D σ (ν α)
+                                    (v α) g (R α) α) ∧
+    (∀ {p B D : ℕ} {c : ℤ} {σ : ℕ → ℕ} {α R C ρ : ℝ} {ν v g : ℕ → ℝ},
+        CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.IsPerronEigenpair p c B D σ α ν v R →
+          (∀ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B,
+              g u -
+                  CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.markovApply
+                    (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B)
+                    (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMarkov p c B D σ v R α) g u =
+                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobCondMean1 p c B D σ v R α u -
+                  CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMeanK p c B D σ ν v R α) →
+            0 ≤ C →
+              0 ≤ ρ →
+                ρ < 1 →
+                  (∀ (N u : ℕ),
+                      u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B →
+                        |CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.markovPow
+                              (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B)
+                              (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMarkov p c B D σ v R α) N g u| ≤
+                          C * ρ ^ N) →
+                    HasSum (fun j => CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobCovLagNext p c B D σ ν v R α j)
+                      (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobCrossCov p c B D σ ν v g R α)) ∧
+      (∀ {p k : ℕ} {α : ℝ} {g : ℕ → ℕ},
+          Nat.Prime p →
+            orderOf 2 = p * (p - 1) →
+              1 ≤ k →
+                0 < α →
+                  (↑(p ^ k))⁻¹ *
+                      ∑ u ∈ Finset.range (p ^ k),
+                        CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g (fun x => 1) u =
+                    1) ∧
+        (∀ {p B D d₀ Q : ℕ} {c : ℤ} {σ : ℕ → ℕ} {α R : ℝ} {ν v : ℕ → ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                1 ≤ B →
+                  D = d₀ * Q →
+                    1 ≤ d₀ →
+                      1 ≤ Q →
+                        0 < α →
+                          orderOf 2 = d₀ →
+                            2 ^ D % p ^ (B + 1) = 1 % p ^ (B + 1) →
+                              CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.IsPolicyLift p B σ →
+                                CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.IsPerronEigenpair p c B D σ α ν v R →
+                                  (∀ m < D,
+                                      HasSum
+                                        (fun t =>
+                                          CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMassExact p c B σ ν v R α
+                                            (m + t * D))
+                                        (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMassWrap p c B D σ ν v R α
+                                          m)) ∧
+                                    ∑ m ∈ Finset.range D,
+                                          CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMassWrap p c B D σ ν v R α
+                                            m =
+                                        1 ∧
+                                      ∀ r ∈ Finset.range d₀,
+                                        ∑ s ∈ Finset.range Q,
+                                            CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.doobMassWrap p c B D σ ν v R
+                                              α (r + s * d₀) =
+                                          ∑ u ∈ CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p B with
+                                            2 ^ (r + 1) * ↑u ≡ c [ZMOD ↑p], ν u * v u) ∧
+          ∀ {p k : ℕ} {α : ℝ} {g : ℕ → ℕ} {f : ℕ → ℝ},
+            Nat.Prime p →
+              0 < α →
+                have qodo := 2 ^ (-↑(p - 1) * α);
+                (∀ (u : ℕ),
+                    CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g f (u % p ^ k) =
+                      CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g f u) ∧
+                  (∀ (u : ℕ),
+                      CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g (fun w => f (w % p ^ k)) u =
+                        CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g f u) ∧
+                    (∀ (u : ℕ),
+                        CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g f u -
+                            qodo *
+                              CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g f ((u + 1) % p ^ k) =
+                          if u % p ^ k % p ≠ 0 then
+                            CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.rank1Weight p α
+                                (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoR0 p (u % p ^ k)) *
+                              f (g (u % p ^ k) % p ^ k)
+                          else 0) ∧
+                      ∀ (lam : ℝ),
+                        (∀ u ∈ Finset.range (p ^ k),
+                            CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoTruncStep p α k g f u = lam * f u) →
+                          lam * ((↑(p ^ k))⁻¹ * ∑ u ∈ Finset.range (p ^ k), f u) =
+                            (↑(p ^ k))⁻¹ * (1 - qodo)⁻¹ *
+                              ∑ v ∈ Finset.range (p ^ k),
+                                if v % p ≠ 0 then
+                                  CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.rank1Weight p α
+                                      (CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.odoR0 p v) *
+                                    f (g v % p ^ k)
+                                else 0
+'CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.bellman_hellmann_feynman_green_kubo_poisson_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.krasikov_tropical_mpg_monotonicity_and_double_shift_core : ∀
+  (p : ℕ) [inst : Fact (Nat.Prime p)],
+  p ≠ 2 →
+    ∀ (certs : (n : ℕ) → CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity.TropicalCert p (n + 1)),
+      (∀ (n : ℕ), (certs (n + 1)).val ≤ (certs n).val) ∧
+        (Filter.Tendsto (fun n => ↑(certs n).val) Filter.atTop (nhds (⨅ n, ↑(certs n).val)) ∧ 0 ≤ ⨅ n, ↑(certs n).val) ∧
+          CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity.certP3B2.val = 2 ∧
+            (∀ (B : ℕ),
+                2 ≤ B →
+                  ∀ {α : ℝ},
+                    0 < α →
+                      ∀ (v : ZMod (p ^ B) → ℝ) (u : ZMod (p ^ B)),
+                        CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.isDoubleShiftUnit p B u.val →
+                          CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.klFiniteAlphaOperator p B α v u =
+                            2 ^ (-α) *
+                              CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.klFiniteAlphaOperator p B α v
+                                (2 * u)) ∧
+              ∀ (B : ℕ),
+                2 ≤ B →
+                  p * (CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.s0CoreFinset p B false).card =
+                      (p ^ B).totient ∧
+                    p * (CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.s0CoreFinset p B true).card =
+                      (CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity.activeSubgroup p B).card
+'CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.krasikov_tropical_mpg_monotonicity_and_double_shift_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core : ∀ {p M : ℕ},
+  Nat.Prime p →
+    3 ≤ p →
+      ∀ {alpha : ℝ},
+        0 < alpha →
+          ∀ (h_prev : ZMod (p ^ (M + 1)) → ℂ) (m : ZMod (p ^ (M + 2))) {q_d ω : ℂ},
+            ω ^ p = 1 →
+              q_d ^ p ≠ 1 →
+                have D := (p ^ (M + 2)).totient;
+                have q := 2 ^ (-alpha);
+                have c_od := ↑p * (1 - q);
+                ↑q ^ D ≠ 1 ∧
+                  CollatzAnalytic.KrasikovConductorFourierCocycleBase.addDFT (p ^ (M + 2))
+                        (CollatzAnalytic.KrasikovConductorFourierCocycleBase.hNext p (M + 1) (↑q) (↑c_od) h_prev) m =
+                      ↑c_od / (↑p * (1 - ↑q ^ D)) *
+                        ∑ j ∈ Finset.range D,
+                          ↑q ^ j *
+                              CollatzAnalytic.KrasikovConductorFourierCocycleBase.addCharNeg (p ^ (M + 2))
+                                (CollatzAnalytic.KrasikovConductorFourierCocycleBase.invTwoMod p (M + 2) ^ (j + 1) *
+                                  m) *
+                            CollatzAnalytic.KrasikovConductorFourierCocycleBase.addDFT (p ^ (M + 1)) h_prev
+                              ((CollatzAnalytic.KrasikovConductorFourierCocycleBase.projPrev p (M + 1))
+                                (CollatzAnalytic.KrasikovConductorFourierCocycleBase.invTwoMod p (M + 2) ^ (j + 1) *
+                                  m)) ∧
+                    (1 - q_d ^ p)⁻¹ * ∑ t ∈ Finset.range p, (q_d * ω) ^ t = (1 - q_d * ω)⁻¹ ∧
+                      HasDerivAt
+                          (fun s =>
+                            Real.log (CollatzAnalytic.KrasikovConductorFourierCocycleBase.lsBranchingFactor p q s))
+                          (CollatzAnalytic.KrasikovConductorFourierCocycleBase.kahanePeyriereEntropy p q) 1 ∧
+                        deriv
+                              (fun s =>
+                                Real.log (CollatzAnalytic.KrasikovConductorFourierCocycleBase.lsBranchingFactor p q s))
+                              1 =
+                            CollatzAnalytic.KrasikovConductorFourierCocycleBase.kahanePeyriereEntropy p q ∧
+                          CollatzAnalytic.KrasikovConductorFourierCocycleBase.lsBranchingFactor p q 2 =
+                            ↑p * (1 - q) / (1 + q)
+'CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

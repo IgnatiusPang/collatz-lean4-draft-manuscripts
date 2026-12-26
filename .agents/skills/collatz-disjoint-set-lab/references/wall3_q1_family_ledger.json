@@ -6,6 +6,9 @@
   "lean_669_status": "VERIFIED_NON_CLOSING",
   "lean_670_status": "VERIFIED_NON_CLOSING",
   "lean_671_status": "VERIFIED_NON_CLOSING",
+  "lean_672_status": "VERIFIED_NON_CLOSING",
+  "lean_673_status": "VERIFIED_NON_CLOSING",
+  "lean_674_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -262,6 +265,42 @@
         "DE-0453"
       ],
       "kill_summary": "Track R17-C paper-first (r17_followup_receipt.json): ||T_{1..r}||_op^{1/r} -> sqrt(c_F(2)) = 1.0532 > 1 on unfrozen p5_twin (DE-0416), linf(T_c) -> 1.0000 universally, and L^s / Rajchman bounds cannot exclude p^{-M} corners (DE-0407). Q1_PAPER_GATE_BLOCKED (3/5) (DE-0453); non-closing Side-A blueprint SB #674 ApprovedForLean. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R18A-FixedPointExcisedHittingTime": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0454"
+      ],
+      "kill_summary": "Wave R18-A (collatz-prover-01:~/collatz_remote_runs/w3_r18/, 27.24s solver sum, max_peak_rss_mb=165.95 MB, p=3 B=2..12, p=5 B=2..7, 12/12 oracle max_rel_err=4.818e-09): v_p(-1/p)=-1 (empty in Z_p); Z_p fixed point w_fix=-1/(p-2) satisfies exact exit time tau=v_p(u-w_fix)-k0+1 yet preimages leak (hit_into_B=0.949/0.590/0.243), w_fix is near max h (share_m1_in=0.0001..0.0561), backward doubling preimage 2^{-1}(-1)=88573 clones D_B^{top} outside O_2(w_fix) (0.8368 p3_a1, 2.0326 p3_a2; 1.2425 p5_twin, 2.1047 p5_a1), and helev_m1_out > 1 with slp_lm1_out > 0 across all 5 regimes and tubes (DE-0454). Q1_PAPER_GATE_BLOCKED (3/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R18B-TropicalPotentialRecentering": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0455"
+      ],
+      "kill_summary": "Wave R18-B (collatz-prover-01:~/collatz_remote_runs/w3_r18/, 42/42 exact i128 Karp dual certs across p=3 B=2..11 and p=5 B=2..7, oracle max_rel_err=4.818e-09): strips 55.8..86.1% of osc(log h_B) (p3_a085 55.78%, p3_a1 69.67%, p5_twin 79.83%, p5_a1 81.57%, p3_a2 86.09%) yet h_b1 osc climbs linearly across p=3 (+0.1956/+0.2262/+0.1825 per B; v_b1 climbs on all 5 regimes; p5 B=5..7 rises 1.56->1.85 / 2.34->2.82; beta_ols leaves +0.1384..+0.2230/B), beta=1 over-corrects small alpha (phase-inverting v_b1: unfrozen p3_a1 2.690 / p3_a085 2.882 > frozen p3_a2 2.345), and recentering flattens frozen E[h^{-1}] by 560x/36x while leaving all blow-up in alpha-blind 2^{-alpha E_B} (E_span=13.50/21.625, DE-0455). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R19A-CollatzWielandtPrimalAnatomy": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0456"
+      ],
+      "kill_summary": "Wave 3A R19-A (collatz-prover-01:~/collatz_remote_runs/w3_r19/, 5 parallel procs, 7m32s wall clock, peak RSS 269.86 MB, p=3 B=2..12, p=5 B=2..8, 42/42 scc=1/1, 8/8 oracle max_err=4.700e-11, nu_res<=8.473e-11, w_res<=8.264e-11): zero non-tautological Collatz-Wielandt primal survivors (h_100 plateaus at 0.5397/0.6585/0.2471; h_050 and qt_h_050 decline; iter_K8 drops to 0.5387; v_lift_m4 locks to rho_4; EB_hard_100 keeps O(1) gap 0.2405/0.2762/0.2297 and climbs fastest on frozen p5_a1 +0.0447/B); all elementary left measures (haar, qt, h, nu_lift, w_lift) give lcw=0.0000; nu_B and w_B remain multifractal even unfrozen (p3_a1 B=12 D_1=0.676/0.708, TV=0.8911, KL=4.1424; p5_twin B=8 D_1=0.593/0.685, TV=0.9372, KL=5.1451) with R^2_w(m=5)=0.174/0.145 on p=3 (DE-0456). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R19B-SoftKarpAndEShellConditional": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0457"
+      ],
+      "kill_summary": "Wave 3A R19-B (collatz-prover-01:~/collatz_remote_runs/w3_r19/, 42/42 exact i128 Karp dual certs across p=3 B=2..11 and p=5 B=2..7, 8/8 oracle max_err=4.700e-11, max_sk_span=3.661e-04 at in_8, max_sk_leg_err=3.639e-07): fixed-beta_in soft-Karp merely computes v_B(beta_in/ln 2), blowing up linearly when alpha!=alpha' (p3_a1 in_1 +0.0496/B, p3_a085 in_0p5 +0.1043/B, p3_a2 in_0p5 9.164/+0.8189/B) while coupled out_beta retains positive osc_h1 slopes across all 5 regimes and out_B reduces tautologically to solving Bellman (Pattern #8); exact E_B-shell highE_5% w_B-mass grows on p3 unfrozen (0.0281/0.0307 > frozen p3_a2 0.0160, phase-inverted) and reaches 46.6% nu / 14.9% w on unfrozen p5_twin, excl_top10_osc_h climbs linearly on all 5 regimes (6.97/5.37/16.25/6.83/11.37), and within-shell osc_h_max climbs on p=3 (+0.1316/+0.1461/+0.1944) (DE-0457). Q1_PAPER_GATE_BLOCKED (4/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
     }
   }
 }

@@ -6262,3 +6262,259 @@ PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_m
 'PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCPostExhaustionPlancherelCore.odd_c_post_exhaustion_plancherel_and_bilinear_contractivity_core : (∀
+    (c N : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ (p : ZMod (3 ^ N) → ℝ),
+          ∑ x, p x = 1 →
+            PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N p =
+              1 / 3 ^ N *
+                ∑ ξ ∈ Finset.univ.erase 0,
+                  ‖PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N p ξ -
+                        PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                          (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N) ξ‖ ^
+                    2) ∧
+  (∀ (c t N : ℕ),
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          1 ≤ N →
+            N ≤ t →
+              ∀ (T : Finset ℕ),
+                (∀ x ∈ T, PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c x ∈ T) →
+                  ∀ (Ω : Finset ℕ),
+                    (∀ x ∈ Ω, 1 ≤ x ∧ x % 2 = 1) →
+                      ∀ (w : ℕ → ℝ),
+                        (∀ x ∈ Ω, 0 ≤ w x) →
+                          ∑ x ∈ Ω, w x = 1 →
+                            (∀ (ξ : ZMod (3 ^ N)),
+                                PostTaoBridge.TaoSyracuseRenewalCore.fourierCoeff3 N
+                                    (PostTaoBridge.OddCPostExhaustionPlancherelCore.detSyrDistC c t N Ω w) ξ =
+                                  ∑ x ∈ Ω,
+                                    ↑(w x) *
+                                      PostTaoBridge.TaoSyracuseRenewalCore.zmodChar3 N ξ
+                                        (PostTaoBridge.OddCRenewalAndClimbingCore.cantorTupleStateC c N
+                                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x))) ∧
+                              (PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N
+                                    (PostTaoBridge.OddCPostExhaustionPlancherelCore.detSyrDistC c t N Ω w) ≤
+                                  2 *
+                                      PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N
+                                        (PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T
+                                          Ω w t) +
+                                    2 *
+                                      PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N fun y =>
+                                        PostTaoBridge.OddCPostExhaustionPlancherelCore.detSyrDistC c t N Ω w y -
+                                          PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N
+                                            T Ω w t y) ∧
+                                ((∀ x ∈ Ω, (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x ∉ T) →
+                                    PostTaoBridge.OddCPostExhaustionPlancherelCore.detSyrDistC c t N Ω w =
+                                      PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω
+                                        w t) ∧
+                                  ∑ y,
+                                      |PostTaoBridge.OddCPostExhaustionPlancherelCore.detSyrDistC c t N Ω w y -
+                                          PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N
+                                            T Ω w t y| ≤
+                                    2 *
+                                      ∑ x ∈ Ω,
+                                        if (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x ∈ T then w x
+                                        else 0) ∧
+    (∀ (c N_star x_min x_max : ℕ),
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            1 ≤ N_star →
+              x_min % 2 = 1 →
+                1 ≤ x_min →
+                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[N_star] x_min = x_max →
+                    (∀ r < N_star, x_min ≤ (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[r] x_min) →
+                      (3 * x_min + c) ^ N_star * x_min < x_max * (3 * x_min) ^ N_star →
+                        ↑x_max ∈ PostTaoBridge.OddCRenewalAndClimbingCore.strictClimbingCantorSetC c N_star) ∧
+      (∀ (c N : ℕ) (ρ_N : ℝ),
+          c % 3 ≠ 0 →
+            0 ≤ ρ_N →
+              ρ_N < 1 →
+                ∀ (K : (ZMod (3 ^ N) → ℝ) →ₗ[ℝ] ZMod (3 ^ N) → ℝ),
+                  K (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N) =
+                      PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N →
+                    (∀ (f : ZMod (3 ^ N) → ℝ),
+                        PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N f →
+                          PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N (K f) ∧
+                            PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N (K f) ≤
+                              ρ_N ^ 2 * PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N f) →
+                      ∀ (p : ZMod (3 ^ N) → ℝ),
+                        ∑ x, p x = 1 →
+                          (∀ (r : ℕ),
+                              PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N
+                                    ((⇑K)^[r] p) ≤
+                                  ρ_N ^ (2 * r) *
+                                    PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N
+                                      p ∧
+                                ∀ (g : ZMod (3 ^ N) → ℝ),
+                                  |PostTaoBridge.PostExhaustionCarryTransferMixing.inner3 N g fun x =>
+                                        (⇑K)^[r] p x -
+                                          PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N
+                                            x| ≤
+                                    ρ_N ^ r * √(PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N g) *
+                                      √(PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c
+                                          N p)) ∧
+                            Filter.Tendsto
+                              (fun r =>
+                                ρ_N ^ r *
+                                  √(PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N
+                                      p))
+                              Filter.atTop (nhds 0)) ∧
+        ((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5)^[3] 3 <
+              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5)^[2] 3 ∧
+            49 ∈ PostTaoBridge.OddCRenewalAndClimbingCore.strictClimbingCantorSetC 5 6 ∧
+              ∑ z ∈ Finset.image (fun x => ↑x) PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.fiveTrapSet,
+                  PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 2 z <
+                1) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCPostExhaustionPlancherelCore.odd_c_post_exhaustion_plancherel_and_bilinear_contractivity_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCProjectiveRenewalDecayCore.odd_c_projective_renewal_and_multiscale_decay_core : (∀ (c : ℤ),
+    c % 3 ≠ 0 →
+      ∀ (N m : ℕ),
+        1 ≤ N →
+          (PostTaoBridge.OddCModularTwistedTransferCore.syracuseRenewalOpC c N)^[m]
+              (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c N) =
+            PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c N) ∧
+  (∀ (c : ℤ),
+      c % 3 ≠ 0 →
+        ∀ (s : ℕ),
+          PostTaoBridge.ProjectiveTopTritBase.topTritDeficit s
+              (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (s + 1)) =
+            PostTaoBridge.ProjectiveTopTritBase.topTritDeficit s
+              (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure (s + 1))) ∧
+    (∀ (c : ℤ),
+        c % 3 ≠ 0 →
+          ∀ (t : ℕ),
+            660 ≤ t →
+              PostTaoBridge.ProjectiveTopTritBase.topTritDeficit (20 * t)
+                  (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (20 * t + 1)) ≤
+                (1 - 1 / 80000) *
+                  PostTaoBridge.ProjectiveTopTritBase.topTritDeficit t
+                    (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (t + 1))) ∧
+      (∃ C_D C_L1 C_KL,
+          0 < C_D ∧
+            0 < C_L1 ∧
+              0 < C_KL ∧
+                ∀ (c : ℤ),
+                  c % 3 ≠ 0 →
+                    (∀ (s : ℕ),
+                        PostTaoBridge.ProjectiveTopTritBase.topTritDeficit s
+                            (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c (s + 1)) ≤
+                          C_D * ↑(s + 1) ^ (-(1 / 250000))) ∧
+                      (∀ (s : ℕ),
+                          1 ≤ s →
+                            ∑ w,
+                                ‖PostTaoBridge.OddCStationaryMomentsAndCheckpointCore.syrTwistedDistC c (s + 1) 0 w -
+                                    1 / 3 *
+                                      PostTaoBridge.OddCStationaryMomentsAndCheckpointCore.syrTwistedDistC c s 0
+                                        ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow (s + 1) s ⋯) w)‖ ≤
+                              C_L1 * ↑(s + 1) ^ (-(1 / 500000))) ∧
+                        ∀ (s : ℕ),
+                          1 ≤ s →
+                            PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                                (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c s) ≤
+                              C_KL * ↑s ^ (249999 / 250000)) ∧
+        (PostTaoBridge.ProjectiveTopTritBase.topTritDeficit 0
+                (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 1) =
+              2 / 3 * Real.log 2 ∧
+            PostTaoBridge.ProjectiveTopTritBase.topTritDeficit 0
+                  (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 1) <
+                PostTaoBridge.ProjectiveTopTritBase.topTritDeficit 0
+                  (PostTaoBridge.FiniteCondEntropyCore.pushLaw
+                    (PostTaoBridge.TaoSyracuseRenewalCore.stationarySyracuseMeasure 1) fun z => 3 * z) ∧
+              ∀ x ∈ PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.fiveTrapSet,
+                PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 x ∈
+                  PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.fiveTrapSet) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCProjectiveRenewalDecayCore.odd_c_projective_renewal_and_multiscale_decay_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCThreeAdicSimplexPinskerCore.odd_c_three_adic_simplex_pinsker_core : (∀ (c : ℤ),
+    c % 3 ≠ 0 →
+      ∀ (p : Fin 3 → ℝ),
+        (∀ (t : Fin 3), 0 ≤ p t) →
+          ∑ t, p t = 1 →
+            1 / 8 * (Real.log 3 - PostTaoBridge.CondEntropyCarryFlattening.finEntropy p) ≤
+                (PostTaoBridge.CondEntropyCarryFlattening.finEntropy fun t =>
+                    (p t + p (t - PostTaoBridge.OddCThreeAdicSimplexPinskerCore.castFin3 c)) / 2) -
+                  PostTaoBridge.CondEntropyCarryFlattening.finEntropy p ∧
+              ∑ t, |p t - 1 / 3| ≤ √(6 * (Real.log 3 - PostTaoBridge.CondEntropyCarryFlattening.finEntropy p))) ∧
+  (∀ (c : ℤ) (hc : c % 3 ≠ 0) (k : ℕ) (ν : ZMod (3 ^ (k + 1)) → ℝ) (u : ZMod (3 ^ k)),
+      have ν_c :=
+        PostTaoBridge.FiniteCondEntropyCore.pushLaw ν
+          ⇑(PostTaoBridge.OddCModularTwistedTransferCore.mulOddCEquiv c (k + 1) hc);
+      have cu := ↑c * u;
+      PostTaoBridge.CondEntropyCarryFlattening.finEntropy
+            (PostTaoBridge.OddCThreeAdicSimplexPinskerCore.topTritSlice3 k ν_c cu) =
+          PostTaoBridge.CondEntropyCarryFlattening.finEntropy
+            (PostTaoBridge.OddCThreeAdicSimplexPinskerCore.topTritSlice3 k ν u) ∧
+        ∑ t, |PostTaoBridge.OddCThreeAdicSimplexPinskerCore.topTritSlice3 k ν_c cu t - 1 / 3| =
+          ∑ t, |PostTaoBridge.OddCThreeAdicSimplexPinskerCore.topTritSlice3 k ν u t - 1 / 3|) ∧
+    (∀ (k : ℕ) (ν : ZMod (3 ^ (k + 1)) → ℝ),
+        (∀ (w : ZMod (3 ^ (k + 1))), 0 ≤ ν w) →
+          ∑ w, ν w = 1 →
+            ∑ w,
+                |ν w -
+                    1 / 3 *
+                      PostTaoBridge.CondEntropyCarryFlattening.marginal3 (k + 1) k ⋯ ν
+                        ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow (k + 1) k ⋯) w)| ≤
+              √(6 * PostTaoBridge.ProjectiveTopTritBase.topTritDeficit k ν)) ∧
+      (PostTaoBridge.OddCThreeAdicSimplexPinskerCore.castFin3 3 = 0 ∧
+          (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 1 1 = 2 / 3 ∧
+              PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 1 2 = 1 / 3) ∧
+            ∀ x ∈ PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.fiveTrapSet,
+              PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 x ∈
+                PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.fiveTrapSet) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCThreeAdicSimplexPinskerCore.odd_c_three_adic_simplex_pinsker_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core : (∀
+    (c t x x' x_min : ℕ),
+    1 ≤ x →
+      1 ≤ x' →
+        ↑(2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum *
+                (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x) =
+            3 ^ t * ↑x *
+              ∏ j ∈ Finset.range t,
+                (1 + ↑c / (3 * ↑((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[j] x))) ∧
+          ((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x =
+              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x' →
+            x_min ≤ x →
+              x_min ≤ x' →
+                ↑(2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum *
+                        (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x) <
+                    2 * 3 ^ t * ↑x_min →
+                  ↑(2 ^ (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x').sum *
+                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x') <
+                      2 * 3 ^ t * ↑x_min →
+                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x).sum =
+                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x').sum)) ∧
+  (∀ (u v : List ℕ) (c m u₀ : ℕ),
+      1 ≤ m →
+        c % 3 ≠ 0 →
+          u₀ % 3 ≠ 0 →
+            PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c (u ++ v) ≡
+                2 ^ u.sum * PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c v [MOD 3 ^ v.length] ∧
+              ∑ s ∈ Finset.range 3,
+                  Complex.exp (2 * ↑Real.pi * Complex.I * (↑(c * u₀ * 2 ^ (s * (2 * 3 ^ (m - 1)))) / 3 ^ (m + 1))) =
+                0) ∧
+    (∃ z,
+        z =
+            ∑ s ∈ Finset.range 3,
+              Complex.exp (2 * ↑Real.pi * Complex.I * (↑(3 * 1 * 2 ^ (s * (2 * 3 ^ (1 - 1)))) / 3 ^ (1 + 1))) ∧
+          ‖z‖ = 3 ∧ z ≠ 0) ∧
+      (∏ j ∈ Finset.range 3, (1 + 5 / (3 * ↑((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5)^[j] 19))) =
+            32 / 27 ∧
+          ∏ j ∈ Finset.range 3, (1 + 5 / (3 * ↑((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5)^[j] 23))) =
+              32 / 27 ∧
+            (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC 5 2 297).sum =
+              (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC 5 2 367).sum) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,14 +1,14 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 137 `.lean` targets (131 library modules +
+1. Checks exact disk parity across all 169 `.lean` targets (163 library modules +
    `PostTaoCore.lean`, `OddCFrontier.lean`, `KernelVerification/Part1..Part3.lean`,
    and `KernelVerification.lean`).
 2. Supports three fast modes:
-   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`250/250`),
+   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`268/268`),
      updating `lean4/AXIOM_AUDIT_LOG.txt`.
    - `--active-only`: runs `lake build OddCFrontier KernelVerification.Part3` and audits only
-     the active frontier (`Part3.lean`, `27` declarations) for rapid iteration.
+     the active frontier (`Part3.lean`, `45` declarations) for rapid iteration.
    - `--rebuild --jobs N`: compiles all targets from source in parallel topological DAG order
      writing `.olean`s, updating `lean4/AXIOM_AUDIT_LOG.txt`.
 3. Asserts that every audited declaration depends strictly on subsets of
@@ -38,6 +38,7 @@ PAPER_TARGETS = (
     "CollatzAnalytic/TwoLogIntegral.lean",
     "CollatzAnalytic/TwoLogMeasure.lean",
     "CollatzAnalytic/TwoLogMeasureSharp.lean",
+    "CollatzAnalytic/TwoLogPadeBeukersCert.lean",
     "CollatzAnalytic/TwoLogPadeBeukersSharp.lean",
     "CollatzAnalytic/TwoLogWuKernelCert.lean",
     "CollatzAnalytic/TwoLogWuKernelCore.lean",
@@ -62,6 +63,7 @@ PAPER_TARGETS = (
     "PostTaoBridge/ThreeAdicClimbingCantorPinch.lean",
     "PostTaoBridge/PostExhaustionPlancherelCore.lean",
     "PostTaoBridge/PostExhaustionCarryTransferMixing.lean",
+    "PostTaoBridge/PeriodFreeValleyConeBase.lean",
     "PostTaoBridge/PeriodFreeValleySparsity.lean",
     "PostTaoBridge/SyracuseSameKCollisionCore.lean",
     "PostTaoBridge/SyracusePreExhaustionCoalescence.lean",
@@ -185,6 +187,10 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCTwoThreeAdicResonanceDecouplingBase.lean",
     "PostTaoBridge/OddCTwoThreeAdicResonanceDecouplingCore.lean",
     "PostTaoBridge/OddCWittSimplexDualWeightCore.lean",
+    "PostTaoBridge/OddCPostExhaustionPlancherelCore.lean",
+    "PostTaoBridge/OddCProjectiveRenewalDecayCore.lean",
+    "PostTaoBridge/OddCThreeAdicSimplexPinskerCore.lean",
+    "PostTaoBridge/OddCSyracuseEulerAndCubicCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -436,10 +442,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=264)
+        audit_axiom_log(log_txt, expected_count=268)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=264)
+        audit_axiom_log(log_txt, expected_count=268)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -447,7 +453,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=264)
+        audit_axiom_log(log_txt, expected_count=268)
 
 
 if __name__ == "__main__":

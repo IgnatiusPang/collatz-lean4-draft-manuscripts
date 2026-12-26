@@ -53,6 +53,10 @@ import CollatzAnalytic.KrasikovDoobGeometricKernelAndThermodynamicFreeEnergyCore
 import CollatzAnalytic.KrasikovUltrametricMuckenhouptAndOdometerCv0Core
 import CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore
 import CollatzAnalytic.KrasikovSharpJensenDefectAndShellConservationCore
+import CollatzAnalytic.BellmanHellmannFeynmanGreenKubo
+import CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity
+import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
+import CollatzAnalytic.KrasikovConductorFourierCocycleBase
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 /-!
@@ -99,7 +103,10 @@ parameter-free adjoint reverse-projection Markov chain `M_B^{rev}` (`L²(π_{B-1
 exact truncated-geometric kernel formulas for `Q_B`, `M_B^{rev}`, and `θ_σ` (including dead cosets and Wieferich primes), closed-form row entropy `H(M_B^{rev}) < H_∞(α)`, exact KL-to-thermodynamic-free-energy identity, zero-gap variational pressure principle at `(tmu, tQ)`, finite-`d_{B+1}` geometric entropy ceiling, algebraic binary-KL Pinsker floor on `φ_α(v)`, exact two-term non-negative split, wrapped-lift Markov decay, and sharp `p = 3` vs. `∀ p ≥ 5` Foil-2 dichotomy at `α = 1` (`#667`), and
 exact `[2/7, 11/7]` Tree-Doubling monotonicity, universal all-odd-prime ultrametric ball convex domination (uniform `RH_{3/2}`), pure-`Finset` Ultrametric Coifman-Fefferman (small-ball decay, uniform `A_{1+1/q₀}`, unconditional `hbase`, power-law Laplace decay, uniform Log-BMO), concrete `2`-branch cover and `(CV₀) ⇒ Q1`, sub-quadratic `C = 1` anchor-band `(WD_ε) ⇒ Q1`, and exact odometer coarse-annihilation (`#669`), and
 bijective rank-1 odometer pullback coordinates, exact mod-`p^{M-1}` top-digit shear, exact `d₀`-to-`1` fibre cardinality, global rank-1 factorisation & Haar moment pushforward (`W3-C1`), pure-Jensen no-go (`W3-C2a`), Kahane-Peyrière convexity/duality/exact roots (`W3-B1`), and negative-intercept frozen phase separator (`W3-A3`, `#670`), and
-all-`α ∈ (0, 1]` uniform `[2/7, 11/7]` and all-`α > 0` Tree-Doubling sandwiches (`p = 3`, all `3 ∤ c`) with concrete `2`-branch cover (`3 (2^α - 1) 2^{-6 α}`), sharp Hölder parametric pure-`Finset` Coifman-Fefferman suite (`cfAlphaSharp`, layer-cake `q₀ < -log(1 - α₀) / log(2 / c_lo)`), strict convexity `g_t''(z) > 0` with sharp `θ = 1` Haar and eigenmeasure defect floors, and exact zero-constant `#657 + #658` telescoping shell conservation law with shell mass normalisation (`#671`) theorems.
+all-`α ∈ (0, 1]` uniform `[2/7, 11/7]` and all-`α > 0` Tree-Doubling sandwiches (`p = 3`, all `3 ∤ c`) with concrete `2`-branch cover (`3 (2^α - 1) 2^{-6 α}`), sharp Hölder parametric pure-`Finset` Coifman-Fefferman suite (`cfAlphaSharp`, layer-cake `q₀ < -log(1 - α₀) / log(2 / c_lo)`), strict convexity `g_t''(z) > 0` with sharp `θ = 1` Haar and eigenmeasure defect floors, and exact zero-constant `#657 + #658` telescoping shell conservation law with shell mass normalisation (`#671`), and
+policy-fixed Hellmann-Feynman first derivatives of `log R_σ(α)` and `log ρ_σ(α)`, second-order Green-Kubo & Kipnis-Varadhan Poisson-martingale variance identity, exact Haar conservation of the rank-1 odometer transfer operator, exact `ord_p(2)`-periodic residue decomposition of 1-step Doob mass, and mod-`p^k` finite wrapping identity (`#672`), and
+active doubling-subgroup `V_B` Bellman restriction, integer-scaled tropical Max-Min MPG certificate exactness, unconditional monotonicity `k_trop(p, B+1) ≤ k_trop(p, B)` with real limit existence and `k_trop(3, 2) = 2` witness, plus mod-`p` lift-digit bijection, exact finite-`α` double-shift reduction, exact `1/p` core cardinality ratios, and eigenfunction/tropical-limit lifting (`#673`), and
+exact non-abelian `Aff(ℤ/p^k ℤ)` conductor-raising additive DFT Fourier cocycle, `p`-term `LTE` phase-cancellation identity, and `L^s` branching-factor derivative `d/ds|_{s=1} log c_F(p, q, s) = kp(p, q)` with `s = 2` `L^2` divergence threshold & `p = 5` twin witness (`#674`) theorems.
 -/
 
 /- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-26 -/
