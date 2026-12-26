@@ -71,11 +71,15 @@ import PostTaoBridge.OddCSyracuseKLRegularityCore
 import PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore
 import PostTaoBridge.OddCSyracuseMutualInfoCriteriaCore
 import PostTaoBridge.OddCTwistedSyracuseCharacteristicCore
+import PostTaoBridge.OddCSyracuseValuationCylindersCore
+import PostTaoBridge.OddCSection7TriangleGeometryBase
+import PostTaoBridge.OddCSection7PairExpectationBase
+import PostTaoBridge.OddCSection7WhiteContractionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#282`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#286`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -289,5 +293,21 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xxxi Closure: Twisted Syracuse Characteristic, Gibbs Entropy, & Weighted Fourier (#282)
 #check @PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core
 #print axioms PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 1): Valuation Cylinders & ZMod (3^n) Offset Congruence (#283)
+#check @PostTaoBridge.OddCSyracuseValuationCylindersCore.odd_c_syracuse_valuation_cylinders_core
+#print axioms PostTaoBridge.OddCSyracuseValuationCylindersCore.odd_c_syracuse_valuation_cylinders_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 2): Triangle Geometry, White Moat, & Contraction Constants (#284)
+#check @PostTaoBridge.OddCSection7TriangleGeometryBase.odd_c_section7_triangle_geometry_core
+#print axioms PostTaoBridge.OddCSection7TriangleGeometryBase.odd_c_section7_triangle_geometry_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 3): Real Pair-Sum Expectation & Diagonal Truncation (#285)
+#check @PostTaoBridge.OddCSection7PairExpectationBase.odd_c_section7_pair_expectation_core
+#print axioms PostTaoBridge.OddCSection7PairExpectationBase.odd_c_section7_pair_expectation_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 4): White-Step Contraction & Renewal Supermartingale (#286)
+#check @PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core
+#print axioms PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

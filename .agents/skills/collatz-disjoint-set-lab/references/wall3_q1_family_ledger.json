@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "collatz_conjecture_closed": false,
   "lean_668_status": "VERIFIED_NON_CLOSING",
   "lean_669_status": "VERIFIED_NON_CLOSING",
@@ -482,6 +482,24 @@
         "DE-0478"
       ],
       "kill_summary": "Wave 11B W11-B (~/collatz_remote_runs/w11b_q1_affine_antipersist/w11b/, q1-paper-gate PASSED 5/5, 25/25 SymPy/Fraction oracle fixtures, max_abs_err=3.33e-16, max_mean_err<=4.66e-13, 0 bulk inequality violations, 86 rows up to p=3 M=16 [140.7s, 2.50 GiB RSS/proc] and p=5 M=11 [227.6s, 5.04 GiB RSS/proc, 15.12 GiB combined], r=1..4, Q1_AUDIT_KILLED): l_cold_padic_q10 is strictly phase-inverted (p3_a085=p3_a1=15 vs p3_a2=10; p5_twin=10 vs p5_a1=9), l_cold_syr_q10 is alpha-invariant (2 on all p=3 regimes at M=16; 3 on all p=5 regimes at M=11), and global min_prev_bulk(0.50) and min_share_h(0.50) collapse monotonically at every fixed r=1..4 even on unfrozen regimes (p3_a1 r=1: 1.24e-2->1.17e-8, r=4: 3.40e-2->5.46e-3; p5_twin r=1: 6.34e-4->1.75e-19, r=4: 1.98e-1->1.38e-3). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R29A-PoleExcisedResolvent-BellmanCW": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0479"
+      ],
+      "kill_summary": "Wave 12 W12-A (~/collatz_remote_runs/w12_loop/q1_audit/, q1-paper-gate PASSED 5/5, exact SymPy/Fraction oracle all_passed=true with max_t_exc_frac_err=0.0 and max_halving_prop_err=2.22e-16, zero-crate rustc -O parity 0 word/excise mismatches, base max_abs_err=1.240e-12, lin max_abs_err=9.504e-14, converged bell max_abs_err=2.977e-13, 7-regime sweeps up to p=3 B=15 and p=5 B=10 [12m48s, <=291.9 MB RSS/proc], Q1_AUDIT_KILLED): lin mode A1_raw hits mu_exc->1.0000 yet flatlines at CW_B=0.5950 on p3_a1 (0.7050 p3_a085) while lifting #650-subcrit p3_a150 2.5x to 0.3312 and frozen p3_a2 3.75x to 0.1761, and gives zero lift on p5_twin (0.3813 == v_stat); higher cycle-shell excision A2/m0=5,6 lowers p3_a1 CW_B to 0.4364..0.4475; bell mode merely shadows unknown rho_B_full strictly from below (0.9146<0.9321 p3_a1, 0.7865<0.7932 p5_twin, 0.7452<0.7693 p3_a150). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R29B-TopConductor-SiblingDefect-ExplicitTestVec": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0480"
+      ],
+      "kill_summary": "Wave 12 W12-B (~/collatz_remote_runs/w12_loop/q1_audit/, q1-paper-gate PASSED 5/5, exact SymPy/Fraction oracle all_passed=true with 6 Fraction cases/22 fixtures/106 test-vec evals, zero-crate rustc -O mixed-radix (2,3,5) FFT parity max_abs_err=7.905e-13 [wiener_tightness nz 2.367e-13], 7-regime sweeps up to p=3 B=15 [FFT<=13] and p=5 B=10 [FFT<=9], <=318.1 MB RSS/proc, max_rel_sum_delta=1.44e-16, max_rel_parseval=5.456e-13, max_dft_annih_err=1.790e-16, max_diag_resolvent_err=3.888e-16, gap_ineq_violations=0, Q1_AUDIT_KILLED): every explicit non-v_B test vector fails joint (avg_min->1, d_sib_sup->0) survival (v_const: d=0 yet avg_min=0.238/0.092; v_stat: avg_min=1 yet d=0.620/0.619; v_damp_080: d=1.396/9.016, lb=-1.070/-8.877; v_exc_a1/a2: d=0.740/0.739 p3_a1, 0.724/0.776 p5_twin); wiener_top_l1 explodes exponentially across all 7 regimes (v_stat: 380.44 p3_a1 B=13, 750.50 p5_twin B=9, 22281.83 p3_a2 B=13) while top_l2_share decays on unfrozen (0.027/0.081/0.165 vs 0.314..0.451 controls). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

@@ -7338,3 +7338,111 @@ PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_chara
 'PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSyracuseValuationCylindersCore.odd_c_syracuse_valuation_cylinders_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      ∀ (as : List ℕ),
+        (∀ a ∈ as, 1 ≤ a) →
+          ∀ (K : ℕ),
+            as.sum ≤ K →
+              {n ∈ Finset.range (2 ^ (K + 1)) |
+                    n % 2 = 1 ∧ PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c as.length n = as}.card =
+                2 ^ (K - as.sum)) ∧
+  (∀ (c n x : ℕ),
+      1 ≤ x →
+        ↑((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[n] x) =
+          PostTaoBridge.OddCModularTwistedTransferCore.syracIterOffsetC (↑c)
+            (PostTaoBridge.TwistedPrefixGoodInjectivity.halfMod3Pow n)
+            (PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c n x).reverse) ∧
+    (∀ (n x : ℕ), 1 ≤ n → 1 ≤ x → 3 ∣ (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 3)^[n] x) ∧
+      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 19 = 31 ∧
+          PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 31 = 49 ∧
+            PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 49 = 19) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSyracuseValuationCylindersCore.odd_c_syracuse_valuation_cylinders_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSection7TriangleGeometryBase.odd_c_section7_triangle_geometry_core : (∀ (c : ℤ) {n k l : ℕ},
+    13 ≤ k →
+      k ≤ n →
+        ∀ (ξ : ZMod (3 ^ n)),
+          PostTaoBridge.OddCSection7TriangleGeometryBase.isBlackC c n k l ξ ∨
+            PostTaoBridge.OddCSection7TriangleGeometryBase.isWhiteC c n k l ξ) ∧
+  (∀ (c : ℤ) {n k l_wall t : ℕ},
+      15 ≤ k →
+        ∀ (hk : k ≤ n),
+          1 ≤ t →
+            t ≤ 19 →
+              ∀ (ξ : ZMod (3 ^ n)),
+                (PostTaoBridge.OddCSection7TriangleGeometryBase.symRep (3 ^ k)
+                          ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow n k hk)
+                            (ξ * ↑c * PostTaoBridge.TwistedPrefixGoodInjectivity.halfMod3Pow n ^ l_wall))).natAbs %
+                      2 =
+                    1 →
+                  |PostTaoBridge.OddCSection7TriangleGeometryBase.symRep (3 ^ k)
+                          ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow n k hk)
+                            (ξ * ↑c * PostTaoBridge.TwistedPrefixGoodInjectivity.halfMod3Pow n ^ l_wall))| <
+                      3 ^ (k - 12) →
+                    3 ^ (k - 14) ≤
+                      |PostTaoBridge.OddCSection7TriangleGeometryBase.symRep (3 ^ (k - 2))
+                          ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow n (k - 2) ⋯)
+                            (ξ * ↑c * PostTaoBridge.TwistedPrefixGoodInjectivity.halfMod3Pow n ^ (l_wall + t)))|) ∧
+    (0 < PostTaoBridge.OddCSection7TriangleGeometryBase.whiteRho ∧
+        PostTaoBridge.OddCSection7TriangleGeometryBase.whiteRho < 1 ∧
+          0 < PostTaoBridge.OddCSection7TriangleGeometryBase.whiteBeta ∧
+            PostTaoBridge.OddCSection7TriangleGeometryBase.whiteBeta < 1) ∧
+      (∀ (c : ℤ) (n t L len : ℕ) (ξ : ZMod (3 ^ n)),
+          PostTaoBridge.OddCSection7TriangleGeometryBase.syracIterShiftCharC c n t L len ξ =
+            PostTaoBridge.OddCSection7TriangleGeometryBase.syracIterShiftCharC 1 n t L len (ξ * ↑c)) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7TriangleGeometryBase.odd_c_section7_triangle_geometry_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSection7PairExpectationBase.odd_c_section7_pair_expectation_core : (PostTaoBridge.OddCSection7PairExpectationBase.geomPairExpect
+      fun x => 1) =
+    1 ∧
+  (∀ (m : ℕ) (C : ℝ),
+      0 ≤ C →
+        ∀ (G : List ℕ → ℝ),
+          (∀ (ds : List ℕ), ds.length = m → (∀ d ∈ ds, 2 ≤ d) → 0 ≤ G ds ∧ G ds ≤ C) →
+            PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect m G ≤ C) ∧
+    (∀ (F : ℕ → ℕ → ℂ),
+        (∀ (a₁ a₂ : ℕ), ‖F a₁ a₂‖ ≤ 1) →
+          ‖PostTaoBridge.TwistedPrefixGoodInjectivity.geomExpect fun a₁ =>
+                PostTaoBridge.TwistedPrefixGoodInjectivity.geomExpect fun a₂ => F a₁ a₂‖ ≤
+            ∑' (s : ℕ), (1 / 2) ^ (s + 2) * ‖∑ i ∈ Finset.range (s + 1), F (i + 1) (s + 1 - i)‖) ∧
+      ((0 + 1) * (1 / 2) ^ 2 = 1 / 4 ∧ (1 + 1) * (1 / 2) ^ 3 = 1 / 4 ∧ (2 + 1) * (1 / 2) ^ 4 = 3 / 16) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7PairExpectationBase.odd_c_section7_pair_expectation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core : (∀ (c : ℤ) {n k L : ℕ},
+    13 ≤ k →
+      ∀ (hk : k ≤ n) (ξ : ZMod (3 ^ n)),
+        3 ^ (k - 12) ≤
+            |PostTaoBridge.OddCSection7TriangleGeometryBase.symRep (3 ^ k)
+                ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow n k hk)
+                  (ξ * ↑c * PostTaoBridge.TwistedPrefixGoodInjectivity.halfMod3Pow n ^ (L + 2)))| →
+          PostTaoBridge.OddCSection7WhiteContractionCore.geomPairFactorC c n k L 3 ξ ≤
+            PostTaoBridge.OddCSection7TriangleGeometryBase.whiteRho) ∧
+  (∀ (c : ℤ) (n t L m rem R : ℕ),
+      t + 2 * m ≤ n →
+        ∀ (ξ : ZMod (3 ^ n)),
+          ‖PostTaoBridge.OddCSection7TriangleGeometryBase.syracIterShiftCharC c n t L (2 * m + rem) ξ‖ ≤
+            PostTaoBridge.OddCSection7TriangleGeometryBase.whiteBeta ^ R +
+              PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect m fun ds =>
+                if PostTaoBridge.OddCSection7WhiteContractionCore.whiteCountC c n t L ξ ds < R then 1 else 0) ∧
+    (∀ (c : ℤ),
+        c % 3 ≠ 0 →
+          (PostTaoBridge.OddCSection7WhiteContractionCore.AllLevelFourierDecayC c ↔
+            PostTaoBridge.OddCSection7WhiteContractionCore.AllLevelFourierDecayC 1)) ∧
+      (∀ (c : ℤ),
+          PostTaoBridge.OddCModularTwistedTransferCore.AllLevelTwistedFourierDecayC c →
+            PostTaoBridge.OddCSection7WhiteContractionCore.AllLevelFourierDecayC c) ∧
+        (PostTaoBridge.OddCSection7WhiteContractionCore.geomPairFactorC 5 13 13 0 3 ↑(3 ^ 12) ≤
+              PostTaoBridge.OddCSection7TriangleGeometryBase.whiteRho ∧
+            PostTaoBridge.OddCSection7WhiteContractionCore.geomPairFactorC (-1) 13 13 0 3 ↑(3 ^ 12) ≤
+              PostTaoBridge.OddCSection7TriangleGeometryBase.whiteRho) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
