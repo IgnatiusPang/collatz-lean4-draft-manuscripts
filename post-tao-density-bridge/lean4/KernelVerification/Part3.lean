@@ -69,11 +69,13 @@ import PostTaoBridge.OddCTimeBoundedTauberianCore
 import PostTaoBridge.OddCOrliczGreenTauberianCore
 import PostTaoBridge.OddCSyracuseKLRegularityCore
 import PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore
+import PostTaoBridge.OddCSyracuseMutualInfoCriteriaCore
+import PostTaoBridge.OddCTwistedSyracuseCharacteristicCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#280`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#282`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -279,5 +281,13 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xxix Closure: Unbounded Dynamical Tauberian & Weight Absorption (#280)
 #check @PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core
 #print axioms PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core
+
+-- Odd-c 1A-xxx Closure: Finite-Slice Mutual-Information & Orlicz Criteria (#281)
+#check @PostTaoBridge.OddCSyracuseMutualInfoCriteriaCore.odd_c_syracuse_mutual_info_criteria_core
+#print axioms PostTaoBridge.OddCSyracuseMutualInfoCriteriaCore.odd_c_syracuse_mutual_info_criteria_core
+
+-- Odd-c 1A-xxxi Closure: Twisted Syracuse Characteristic, Gibbs Entropy, & Weighted Fourier (#282)
+#check @PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core
+#print axioms PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

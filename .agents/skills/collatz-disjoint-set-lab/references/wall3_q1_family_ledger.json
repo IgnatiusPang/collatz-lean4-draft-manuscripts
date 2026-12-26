@@ -446,6 +446,42 @@
         "DE-0473"
       ],
       "kill_summary": "Wave 10B (collatz-prover-01:~/collatz_remote_runs/w10b_semigroup_e2/, zero-crate Rust 6t up to p=3 b=14 d=2 / b=13 d=3 [189 entries, 357.06s, peak RSS 5684.90 MB, s_max=260, max_w_tail_pd=1.575e-11, min_w_tail=-4.221e-13] and p=5 b=10 d=1 / b=9 d=2 [65 entries, 316.06s, peak RSS 4565.54 MB, s_max=320, max_w_tail_pd=8.327e-13, min_w_tail=-1.135e-13], empty_sum=0, oracle 0 DP mismatches max_frac_err=4.974e-14, Rust parity max_err=3.553e-15, independent auditor 20 sweep + 5 oracle recomps max_err=2.554e-13 / 2.776e-14, 0/254 validity failures): global sup E2_bar^{>= gamma_-} blows up near p^d even unfrozen (p3_a1 geom diag gm=1.65: 2.814..23.901, gm=1.75: 2.814..22.984, gm=1.85: 2.753..19.389; p3_a085: 2.566..13.074; p5_twin d=1: 4.713..4.921 vs p5_a085 4.962..4.986 / p5_a1 4.989..4.996; p5_twin d=2: 23.464..24.387 vs 24.789..24.875 / 24.941..24.963). Argmax residues pin at odometer corners (p3_a1: 15/18 at 25 mod 27; p5_twin: 19/39 at 11 mod 25), where consecutive isolated N=1 fibres near s_min carry 85.5% (p3_a1 5,1 u=169) and 93.4% (p5_twin 4,1 u=396) of conditional mass. Cold buckets fail too: p3_a1 gm=1.85 T5==sup identically and T2>3 (phase-inverted at 12,3: p3_a085 13.07 > p3_a150 12.13 > p3_a1 10.65 > p3_a2 9.03); p5_twin T1=6.030>5 at (9,2) and phase-inverted at (10,1) (p5_a1 1.477 < p5_twin 2.298 < p5_a085 2.450). Fixed-s1 max_e2==p^d on 254/254 entries (p5 median==p^d) and min_h_ge==min_h_full on 254/254 entries. Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R28A-GoodFibreExcision-GeometricTelescoping": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0474"
+      ],
+      "kill_summary": "Wave 11 W3-R28A (~/collatz_remote_runs/w11_r28/r28a/, q1-paper-gate 5/5 passed, SymPy + pure-Fraction oracle_all_ok=true with 0 exact pooling residuals, Rust-vs-Fraction parity max_err=4.785e-14 across 8/8 cases, zero-subtraction verify_scut exact 13-digit match at p3_a1 (10,2) sc=25 and (12,3) sc=31, SB #677 verified R_good==0 on 15/15 pairs, 40 zero-crate rustc -O v2/fast sweeps up to p=3 (15,3) [13019.3 MB <= 24 GiB, 546.65s] and p=5 (10,1)/(9,2) [4363.6 MB]): (1) Soundness defects kill brief-mandated p - eta, r-pooled p - eta, and 1/p + delta_0 modes for SB #676 at general d >= 2 (unavoidable min H_d factor yields submultiplicative min H_{b+d} >= c(eta) min H_d R_good min H_b, satisfied by every exponential A exp(-c2 b)); p^d - eta_d and 1/p^d + delta_0 are outright unsound at d >= 2 (exact counterexample mu = (1/2) delta_0 + (1/2) delta_p gives E_2 = p^2/2 < p^2 yet (mu * nu_stat^(2))(0) = 0). (2) Modes 1, 2, and 3 (p - eta / 1/p) fail to decay on #650-subcritical p3_a150 (th=0.8333: 0.3972->0.3577->0.5002; th=0.8000: 0.1404->0.2538->0.2671), frozen p3_a2 (th=0.8333: 0.2656->0.1840->0.2731), and p5 d=1 (p5_a085: 0.1387->0.5439; p5_a1: 0.0738->0.4429). (3) Genuine SB #676-sufficient Mode 1-CS (E_2 <= 1 + (1-eps)^2 / (E_2(nu_stat^(d)) - 1), zero min H_d factor, SB #677 == 0) separates p3_a085 (0.7061->0.6619->0.8358) and p3_a1 (0.6166->0.5246->0.6941) from p3_a2 (0.2656->0.0315->0.0121) at th=0.8333, yet fails Hard Survival because p3_a150 rebounds +39% at (15,3) (0.3972->0.1156->0.1608; ph01: 0.3207->0.4744), p3_a2 rebounds +35% at th=0.8000 (0.00231->0.00312), sub-critical p3_a1 rises at th=0.6667 (0.0370->0.0371) and th=0.6000 (0.0007->0.0014) despite exact Chernoff caps 0.9705^b and 0.9243^b, p5_twin has only 1 reachable point at th>=0.8920 and drops at th=0.8000 on cs001/cs025/m1/ph01 (0.2939->0.1078, 0.0801->0.0562, 0.3039->0.2848, 0.3039->0.2376), and proving R_good^CS >= c0 b^{-beta} requires open carry equidistribution at scale p^{(1+theta)b}. (4) DE-0459 PL R^2 > EXP R^2 trap re-confirmed on all 7 regimes including p3_a150 (0.9941>0.9757), p3_a2 (0.9912>0.9838), p5_a085 (0.9897>0.9545), and p5_a1 (0.9922>0.9633). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R28C-NonAbelianAffPadic-LocalDispersion": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0476"
+      ],
+      "kill_summary": "Wave 11 W3-R28C (~/collatz_remote_runs/w11_r28/r28c/, q1-paper-gate PASSED 5/5, SymPy + pure-Fraction oracle_all_ok=true with 0 exact residuals, zero-crate rustc -O Hermitian-Jacobi SVD parity max_abs_err=7.105e-15, 132 runs across all 7 canonical regimes up to p=3 b+d=15 [84 runs, 1410.18s, max RSS 8547.0 MB] and p=5 b+d=10 [48 runs, 257.99s, max RSS 2821.5 MB], max_mass_sum_err=1.432e-14, max_hb_err=2.910e-11, max_planch_err=2.686e-15, max_e2_mu_err=9.237e-14, max_mix_sum_err=3.175e-14, max_mix_lift_err=1.563e-13, q1-audit Q1_AUDIT_KILLED): coherent cross-r phase cancellation in Lambda_{b,d}(r, c | u_0) cuts e2_mix_max 1.4x..3.5x below R27 fixed-r E_2 and keeps rho_aff 4.7x..5.3x below Abelian 1D spec_1d_max at p=3 (p3_a1 12,3 C1: 1.161 vs 1.782, 0.1151 vs 0.5506), pins SB #677 and zero-carry dilation identically at rho_aff=1.0000 and m_live_min=0.0000 on 132/132 runs, and separates C1 alone on p=3 theta=0.80 (p3_a085 +0.660/+0.792, p3_a1 +0.415/+0.645 vs p3_a150 -0.763/-0.082, p3_a2 -2.413/-1.167). Yet (1) C2/C5/Cinf collapse negative along constant theta=0.80 on p=3 (p3_a085 12,3: c2Spec=-0.715, c5Spec=-1.402, c2LML=-0.309, c5LML=-0.851; p3_a1 12,3: c2Spec=-0.859, c5Spec=-2.325, c2LML=-0.586, c5LML=-1.738; c5_rho climbs/plateaus 0.4928->0.5694 / 0.5974->0.6328; cinf_rho pins at 1^b pole 0.8165 / 0.9117) and p3_a1 theta=0.75 fails even C1 lb_spec (-0.121 at 9,3; -0.540 at 11,4); (2) unfrozen p5_twin fails even C1 at theta=0.80 (4,1->8,2: c1Spec +0.090->-0.336, c1LML +0.291->-0.066, c2LML +0.291->-0.908, c5LML +0.182->-1.600) and theta=0.667 (4,2->6,3: c1Spec -2.273->-5.039, c1LML -1.529->-3.537); (3) fixed d=1 passes all 7/7 regimes including #650-subcritical p3_a150 (14,1: +0.861/+0.935/+0.569/+0.436) and frozen p3_a2 (14,1: +0.739/+0.854/+0.461/+0.294) and p5_a1 (9,1: +0.182/+0.418/+0.047); (4) c1_rho stalls on p3_a1 d=1 (b=10->12->14: 0.0701->0.0862->0.0836) while EXP R^2 > PL R^2 on p3_a150/p3_a2/p5_twin/p5_a085/p5_a1, and DE-0459 PL R^2 > EXP R^2 fires on 7/7 regimes for min_h_b. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R28D-AffineGroupMixture-Covering": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0477"
+      ],
+      "kill_summary": "Wave 11B W11-A (~/collatz_remote_runs/w11b_q1_affine_antipersist/w11a/, q1-paper-gate PASSED 5/5, 17 SymPy/Fraction oracle fixtures, max_abs_err=1.08e-12, max_mass_err=6.79e-14, max_mix_err=1.16e-10, 144 rows up to p=3 d=2,b+d<=16, d=3,b+d<=15 and p=5 d=1,b+d<=11, d=2,b+d<=10, 75.77s, peak RSS 2.38 GiB, Q1_AUDIT_KILLED): exact real cycle-invariant iota=(k+r) mod phi_d reduction eliminates W10B N=1 collapse and separates SB #677 (cov_a2=0, n_eff_aff=1), yet global_min_cov_a2(0.50) plateaus strictly < 1 and decays with d (p3_a1: 0.0882->0.0379; p5_twin: 0.1769->0.0406), global_min_esc_modp tracks q^{p-1} across all regimes including frozen, and frozen p5_a1 cold_min_cov_a2(0.50)=0.5400 exceeds unfrozen p5_twin 0.5203. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R28E-ColdLineageAntiPersistence-Bellman": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0478"
+      ],
+      "kill_summary": "Wave 11B W11-B (~/collatz_remote_runs/w11b_q1_affine_antipersist/w11b/, q1-paper-gate PASSED 5/5, 25/25 SymPy/Fraction oracle fixtures, max_abs_err=3.33e-16, max_mean_err<=4.66e-13, 0 bulk inequality violations, 86 rows up to p=3 M=16 [140.7s, 2.50 GiB RSS/proc] and p=5 M=11 [227.6s, 5.04 GiB RSS/proc, 15.12 GiB combined], r=1..4, Q1_AUDIT_KILLED): l_cold_padic_q10 is strictly phase-inverted (p3_a085=p3_a1=15 vs p3_a2=10; p5_twin=10 vs p5_a1=9), l_cold_syr_q10 is alpha-invariant (2 on all p=3 regimes at M=16; 3 on all p=5 regimes at M=11), and global min_prev_bulk(0.50) and min_share_h(0.50) collapse monotonically at every fixed r=1..4 even on unfrozen regimes (p3_a1 r=1: 1.24e-2->1.17e-8, r=4: 3.40e-2->5.46e-3; p5_twin r=1: 6.34e-4->1.75e-19, r=4: 1.98e-1->1.38e-3). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

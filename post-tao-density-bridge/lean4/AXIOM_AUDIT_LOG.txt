@@ -7193,3 +7193,148 @@ PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberi
 'PostTaoBridge.OddCDynamicalTauberianWeightAbsorptionCore.odd_c_dynamical_tauberian_weight_absorption_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSyracuseMutualInfoCriteriaCore.odd_c_syracuse_mutual_info_criteria_core : (∀ (c : ℤ),
+    c % 3 ≠ 0 →
+      (∀ (s M : ℕ) (F : Finset ℕ),
+          have p := PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M;
+          ∑ a ∈ F,
+              PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a *
+                (1 / 3 ^ s *
+                  ∑ w,
+                    have f :=
+                      if PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a = 0 then 0
+                      else 3 ^ s * p a w / PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a;
+                    f * Real.log (1 + f)) ≤
+            1 +
+                PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                  (PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F p) +
+              PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI s F p) ∧
+        (∀ (s M : ℕ) (F : Finset ℕ) (pi_s : ZMod (3 ^ s) → ℝ),
+            (∀ (w : ZMod (3 ^ s)),
+                PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F
+                    (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M) w ≤
+                  pi_s w) →
+              PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                  (PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F
+                    (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M)) ≤
+                PostTaoBridge.SyracuseKLRegularity.syrUniformKL s pi_s + 1 / Real.exp 1) ∧
+          (∀ (s M : ℕ) (F : Finset ℕ),
+              have p := PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M;
+              have M_F := ∑ a ∈ F, PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a;
+              0 < M_F →
+                PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI s F p ≤
+                  PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceEntropyA s F p +
+                    M_F * Real.log (PostTaoBridge.SyracuseMutualInfoCriteria.syrWeightedCollision s F p / M_F)) ∧
+            ∀ (s M : ℕ) (F : Finset ℕ) (peak : ZMod (3 ^ s) → ℝ),
+              1 ≤ s →
+                (∀ (w : ZMod (3 ^ s)), 0 < peak w) →
+                  (∀ a ∈ F,
+                      ∀ (w : ZMod (3 ^ s)),
+                        PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M a w ≤ peak w) →
+                    have p := PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M;
+                    have M_F := ∑ a ∈ F, PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a;
+                    PostTaoBridge.SyracuseKLRegularity.syrUniformKL s
+                          (PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F p) +
+                        PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI s F p ≤
+                      PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceEntropyA s F p - M_F / 2 * Real.log ↑s +
+                        PostTaoBridge.SyracuseMutualInfoCriteria.syrLogPeakExpect s F p peak) ∧
+  (∀ (s : ℕ),
+      1 ≤ s →
+        ∀ (M a : ℕ) (w : ZMod (3 ^ s)),
+          ¬3 ∣ w.val → PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 3 s M a w = 0) ∧
+    (PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI 1 {1, 2}
+            (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 5 1 2) =
+          Real.log 2 ∧
+        PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI 1 {1, 2}
+              (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC (-1) 1 2) =
+            Real.log 2 ∧
+          PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI 1 {1, 2}
+                (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 3 1 2) =
+              3 / 4 * Real.log (4 / 3) ∧
+            PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI 1 {1, 2}
+                  (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 3 1 2) <
+                PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI 1 {1, 2}
+                  (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 5 1 2) ∧
+              PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+                  (PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi 1 {1, 2}
+                    (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 5 1 2)) <
+                PostTaoBridge.SyracuseKLRegularity.syrUniformKL 1
+                  (PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi 1 {1, 2}
+                    (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC 3 1 2))) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSyracuseMutualInfoCriteriaCore.odd_c_syracuse_mutual_info_criteria_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core : (∀ (θ : ℝ),
+    ‖PostTaoBridge.TwistedSyracuseCharacteristic.twistedStepChar θ‖ ^ 2 = 1 / (5 - 4 * Real.cos θ)) ∧
+  (∀ (θ : ℝ),
+      |θ| ≤ Real.pi →
+        ‖PostTaoBridge.TwistedSyracuseCharacteristic.twistedStepChar θ‖ ^ 2 ≤ 1 / (1 + 8 / Real.pi ^ 2 * θ ^ 2) ∧
+          1 / (1 + 8 / Real.pi ^ 2 * θ ^ 2) ≤ Real.exp (-(8 / (9 * Real.pi ^ 2) * θ ^ 2))) ∧
+    (∀ (c : ℤ),
+        c % 3 ≠ 0 →
+          (∀ (s : ℕ),
+              1 ≤ s →
+                ∀ (w : ZMod (3 ^ s)),
+                  PostTaoBridge.OddCStationaryMomentsAndCheckpointCore.syrTwistedDistC c s 0 w =
+                    ↑(PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC c s w)) ∧
+            (∀ (s M : ℕ) (V : ℝ) (F : Finset ℕ),
+                1 ≤ s →
+                  0 < V →
+                    have p := PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M;
+                    have M_F := ∑ a ∈ F, PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a;
+                    ∑ a ∈ F, PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a * (↑a - 2 * ↑s) ^ 2 ≤ V * ↑s →
+                      PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceEntropyA s F p ≤
+                        M_F / 2 * Real.log ↑s + PostTaoBridge.TwistedSyracuseCharacteristic.gibbsGaussianConst V) ∧
+              ∀ (s M : ℕ) (V C₃ C_KL : ℝ) (F : Finset ℕ) (pi_s : ZMod (3 ^ s) → ℝ),
+                1 ≤ s →
+                  1 ≤ M →
+                    0 < V →
+                      0 < C₃ →
+                        F ⊆ Finset.range M →
+                          (∀ (w : ZMod (3 ^ s)),
+                              PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F
+                                  (PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M) w ≤
+                                pi_s w) →
+                            PostTaoBridge.SyracuseKLRegularity.syrUniformKL s pi_s ≤ C_KL →
+                              have p := PostTaoBridge.OddCModularTwistedTransferCore.syrTupleJointLawC c s M;
+                              have M_F := ∑ a ∈ F, PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a;
+                              ∑ a ∈ F, PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a * (↑a - 2 * ↑s) ^ 2 ≤
+                                  V * ↑s →
+                                (∑ w,
+                                      if PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F p w = 0 then 0
+                                      else
+                                        (1 / ↑M *
+                                            ∑ r ∈ Finset.range M,
+                                              ‖PostTaoBridge.TwistedSyracuseCharacteristic.sliceDFT M
+                                                    (fun a => if a ∈ F then p a w else 0) r‖ ^
+                                                2) /
+                                          PostTaoBridge.SyracuseMutualInfoCriteria.syrSlicePi s F p w) ≤
+                                    C₃ * M_F / √↑s →
+                                  PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceMI s F p ≤
+                                      PostTaoBridge.TwistedSyracuseCharacteristic.gibbsGaussianConst V +
+                                        max 0 (Real.log C₃) ∧
+                                    ∑ a ∈ F,
+                                        PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a *
+                                          (1 / 3 ^ s *
+                                            ∑ w,
+                                              have f :=
+                                                if PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a = 0 then 0
+                                                else
+                                                  3 ^ s * p a w /
+                                                    PostTaoBridge.SyracuseMutualInfoCriteria.syrSliceQ s F p a;
+                                              f * Real.log (1 + f)) ≤
+                                      1 + C_KL + 1 / Real.exp 1 +
+                                          PostTaoBridge.TwistedSyracuseCharacteristic.gibbsGaussianConst V +
+                                        max 0 (Real.log C₃)) ∧
+      (∀ (j : ℕ),
+          1 ≤ j →
+            ∀ (θ : ℝ) (w : ZMod (3 ^ j)),
+              ¬3 ∣ w.val → PostTaoBridge.OddCStationaryMomentsAndCheckpointCore.syrTwistedDistC 3 j θ w = 0) ∧
+        (PostTaoBridge.SubcriticalLpGreenTauberianBridge.syracuseLpPhi (3 / 2) < 1 ∧
+            PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.mulLpPhi 5 2 = 5 / 3 ∧
+              ∀ (p : ℝ), 1 < p → 1 < PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.mulLpPhi 5 p) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCTwistedSyracuseCharacteristicCore.odd_c_twisted_syracuse_characteristic_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
