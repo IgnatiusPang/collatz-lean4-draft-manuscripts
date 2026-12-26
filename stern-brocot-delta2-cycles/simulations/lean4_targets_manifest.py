@@ -860,6 +860,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovSubexpMinToQ1Bridge.lean",
     "CollatzAnalytic/KrasikovSpineTiltInvarianceBase.lean",
     "CollatzAnalytic/KrasikovSpineTiltInvarianceAndBulkDecouplingCore.lean",
+    "CollatzAnalytic/KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.lean",
+    "CollatzAnalytic/KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

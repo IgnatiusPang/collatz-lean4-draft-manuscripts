@@ -54,6 +54,7 @@ import CollatzAnalytic.KrasikovConductorFourierCocycleBase
 import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
 import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
 import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
+import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -111,7 +112,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#674` (`KrasikovConductorFourierCocycleBase`), and
 - `#675` (`KrasikovMartingaleSublevelIntersection`), and
 - `#676` (`KrasikovSubexpMinToQ1Bridge`), and
-- `#677` (`KrasikovSpineTiltInvarianceAndBulkDecouplingCore`).
+- `#677` (`KrasikovSpineTiltInvarianceAndBulkDecouplingCore`), and
+- `#678` (`KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -317,5 +319,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Spine-Tilt Renewal Invariance & Bulk-vs-Negative-Moment Decoupling (#677)
 #check @CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core
 #print axioms CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core
+
+-- Additive-Block Convolution, DE-0485 Parseval Floor, & Multi-Factor Q1 Reduction (#678)
+#check @CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core
+#print axioms CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

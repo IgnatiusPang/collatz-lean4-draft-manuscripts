@@ -29904,6 +29904,122 @@ CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_
 'CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore.krasikov_spine_tilt_invariance_and_bulk_decoupling_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core : (∀
+    {N r : ℕ} [inst : NeZero N] (s : Fin r → ZMod N) (μ : Fin r → ZMod N → ℂ) (ξ : ZMod N),
+    CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT N
+        (CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.finAddConv N fun i =>
+          CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.pushMul N (s i) (μ i))
+        ξ =
+      ∏ i, CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT N (μ i) (s i * ξ)) ∧
+  (∀ {p L r Δ₁ : ℕ} [inst : NeZero p] (μ_blk : ZMod (p ^ (r * L)) → ℂ) (ξ : ZMod (p ^ (r * L))),
+      CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT (p ^ (r * L))
+          (CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.syracuseBlockConv p L r Δ₁ μ_blk) ξ =
+        ∏ i ∈ Finset.range r,
+          CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT (p ^ (r * L)) μ_blk
+            (CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.syracuseShiftBase p L r Δ₁ ^ i * ξ)) ∧
+    (∀ {p M L₁ L₂ : ℕ} [inst : NeZero p],
+        L₁ + L₂ = M →
+          ∀ (μ : ZMod (p ^ M) → ℝ),
+            ∑ x, μ x = 1 →
+              ∀ (S : Finset (ZMod (p ^ M))),
+                (∀ x ∉ S, μ x = 0) →
+                  S.card ≤ p ^ L₂ →
+                    ↑p ^ L₁ ≤
+                      ∑ ξ,
+                        ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT (p ^ M)
+                              (fun x => ↑(μ x)) ξ‖ ^
+                          2) ∧
+      (∀ {p M L₁ L₂ : ℕ} [inst : NeZero p],
+          L₁ + L₂ = M →
+            ∀ (μ₁ μ₂ : ZMod (p ^ M) → ℝ),
+              ∑ x, μ₁ x = 1 →
+                ∑ x, μ₂ x = 1 →
+                  ∀ (S₁ S₂ : Finset (ZMod (p ^ M))),
+                    (∀ x ∉ S₁, μ₁ x = 0) →
+                      (∀ x ∉ S₂, μ₂ x = 0) →
+                        S₁.card ≤ p ^ L₁ →
+                          S₂.card ≤ p ^ L₂ →
+                            ↑p ^ (↑M / 2) ≤
+                              √(∑ ξ,
+                                    ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT
+                                          (p ^ M) (fun x => ↑(μ₁ x)) ξ‖ ^
+                                      2) *
+                                √(∑ ξ,
+                                    ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT
+                                          (p ^ M) (fun x => ↑(μ₂ x)) ξ‖ ^
+                                      2)) ∧
+        √(∑ ξ,
+                  ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT 9
+                        (fun x =>
+                          ↑(CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.uniformOnFinset
+                              {0, 1, 2} x))
+                        ξ‖ ^
+                    2) *
+              √(∑ ξ,
+                  ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT 9
+                        (fun x =>
+                          ↑(CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.uniformOnFinset
+                              {0, 3, 6} x))
+                        ξ‖ ^
+                    2) =
+            3 ^ (2 / 2) ∧
+          (∀ {p : ℕ} [inst : NeZero p] {α c_scale : ℝ} {f : ℕ → ℝ},
+              Nat.Prime p →
+                p % 2 = 1 →
+                  0 < α →
+                    0 < c_scale →
+                      (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+                        Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                          (∀ᶠ (M : ℕ) in Filter.atTop,
+                              ∃ rM s μ ν,
+                                (∀ (i : Fin rM), ∑ x, μ i x = 1) ∧
+                                  (∀ (x : ZMod (p ^ (1 + M))),
+                                      ↑(ν x) =
+                                        CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.finAddConv
+                                          (p ^ (1 + M))
+                                          (fun i =>
+                                            CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.pushMul
+                                              (p ^ (1 + M)) (s i) fun y => ↑(μ i y))
+                                          x) ∧
+                                    ∑ ξ ∈ Finset.univ.erase 0,
+                                          ∏ i,
+                                            ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT
+                                                (p ^ (1 + M)) (fun y => ↑(μ i y)) (s i * ξ)‖ ≤
+                                        1 - f M ∧
+                                      ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                                        c_scale * (↑(p ^ (1 + M)) * ν ↑r) ≤
+                                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                                            α M r) →
+                            CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1) ∧
+            ∀ {α c_scale : ℝ},
+              0 < α →
+                0 < c_scale →
+                  ∀ (f : ℕ → ℝ),
+                    (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+                      Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                        ¬∀ᶠ (M : ℕ) in Filter.atTop,
+                            ∃ rM s μ ν,
+                              (∀ (i : Fin rM), ∑ x, μ i x = 1) ∧
+                                (∀ (x : ZMod (7 ^ (1 + M))),
+                                    ↑(ν x) =
+                                      CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.finAddConv
+                                        (7 ^ (1 + M))
+                                        (fun i =>
+                                          CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.pushMul
+                                            (7 ^ (1 + M)) (s i) fun y => ↑(μ i y))
+                                        x) ∧
+                                  ∑ ξ ∈ Finset.univ.erase 0,
+                                        ∏ i,
+                                          ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT
+                                              (7 ^ (1 + M)) (fun y => ↑(μ i y)) (s i * ξ)‖ ≤
+                                      1 - f M ∧
+                                    ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 (1 + M),
+                                      c_scale * (↑(7 ^ (1 + M)) * ν ↑r) ≤
+                                        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 7 1 α
+                                          M r
+'CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

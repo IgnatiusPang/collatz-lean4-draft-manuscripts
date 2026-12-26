@@ -16,10 +16,10 @@ description: >-
 
 # Barrier-Breaking Mathematical Invention Workflow (`collatz-barrier-breaking-math`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (`975 = 677 SB + 298 PT`, `PT`: `204` files/`0` near-limit, zero-premise odd-$c$ Tao Remark 1.16 closed, `DE-0001..DE-0487`, `13 / 54` `Q1` `RETIRED`, `41` active, `collatz_conjecture_closed = false`). Digest & `R15..R25`: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (`976 = 678 SB + 298 PT`, `PT`: `204` files/`0` near-limit, Tao Remark 1.16 closed, `DE-0001..DE-0490`, `13 / 56` `Q1` `RETIRED`, `43` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
 
 > [!IMPORTANT]
-> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1 / Wall 2. **`13 / 54`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `40` Wall 3 families sit at `1` kill (`DE-0436..DE-0487`) and `W3-R20B` sits at `0` kills (empirical only). Future proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0487`.
+> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`13 / 56`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `42` Wall 3 families sit at `1` kill (`DE-0436..DE-0489`) and `W3-R20B` at `0` kills. New proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0490`.
 
 > [!NOTE]
 > **Three Final Cliff-Face Walls (Post-`#615`):**
@@ -66,7 +66,8 @@ where $x_0, \dots, x_L$ are pairwise distinct and $2^L \mid 3^{m_L(w)} z_L^{+1}(
 8. **`W1C-R24B` (`DE-0465`, `1` kill, `2/6`):** Bi-radix Minkowski height keeps `(a, t) -> (-a, t)` reflection isometry, odd-`c` scaling, `v_3` bracketing, `#617` bypass, and `0` sieve survivors.
 9. **`W1C-R28B` (`DE-0475`, `1` kill, `4/6`):** Real carry-parity twists $(-1)^{K_L^{(c)}}$ keep `#615` `50/50` equipartition identically; Newman law $\alpha_c (3/4)^{k-1}$ ($\alpha_{13}=\alpha_{+1}=-1$) decays as $O(2^{-0.2075 b})$ and fails Foil 4.
 10. **`W1C-R29A` (`DE-0481`, `1` kill, `3/6`):** Complex $f$ on $3+4\mathbb{Z}$ ($L\ge 3$) keeps `#615` `50/50` equipartition; Rudin-Shapiro `12`-state automaton gives $\mu_{\mathrm{RS}}(b;+1)=O(2^{-0.2697b})$ oscillating, $\mu_{\mathrm{RS}}(b;-1)=2^{2-b}$, full foil overlap.
-11. **`W1C-R30A` (`DE-0484`, `1` kill, `3/6`):** $x_L^{(c)}$ and $\Delta_L^{(c)}$ escape $3+4\mathbb{Z}$ support yet $\eta_{\mathrm{RI}}$ oscillates around `0` (`c=25` reaches `+0.1056`), `dl_win ~ 0.25` is Archimedean wraparound ($I_{\mathrm{pair}}\le 0$), centred $2\Delta_L^{(c)}-3^{m_L}$ stays antisymmetric, full foil overlap.
+11. **`W1C-R30A` (`DE-0484`, `1` kill, `3/6`):** $x_L^{(c)}$ and $\Delta_L^{(c)}$ escape $3+4\mathbb{Z}$ support yet $\eta_{\mathrm{RI}}$ oscillates around `0` (`c=25`: `+0.1056`), `dl_win ~ 0.25` is wraparound ($I_{\mathrm{pair}}\le 0$), $2\Delta_L^{(c)}-3^{m_L}$ stays antisymmetric, full foil overlap.
+12. **`W1C-R32C` (`DE-0490`, `1` kill, `3/6`):** Unnormalised $|x_i-x_j|\ge 1$ creates slack `c-1`; $g_{\min}R_{\mathrm{even}}$ is odd-$c$ invariant, `pillar4_defect=0`; antipodal pairing kills odd-$a$ sums at `L=6,14`; `both_exc` keeps `c<->-c` conjugation; `1/z` puts `63%..75%` mass near `0^+`.
 
 ### 3.2 Wall 2 `Seam2B` Guardrails (Positive Cycles Only, Conditional on `EffectiveABC` & $\mu(\log 2/\log 3) = 2$)
 Do **not** retry these retired Wall 2 routes (`proof_lab paper-gate` `BLOCKED`):

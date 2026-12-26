@@ -12,6 +12,7 @@
   "lean_675_status": "VERIFIED_NON_CLOSING",
   "lean_676_status": "VERIFIED_NON_CLOSING",
   "lean_677_status": "VERIFIED_NON_CLOSING",
+  "lean_678_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -545,6 +546,24 @@
         "DE-0487"
       ],
       "kill_summary": "Wave 14-C Q1_AUDIT_KILLED (p=3 M<=60 pointwise / M<=13 full FFT, p=5 M<=36 pointwise / M<=9 full FFT, SB #677 control). Additive exponential-sum parity max_abs_err=2.314e-15. Full-circle minor-arc L^2/L^1/L^inf exponents track combinatorial entropy c_ent = log_p(binom(S-1,M-1))/M smoothly across all 7 regimes without separating unfrozen from #650-subcritical/frozen phases; excess_l2 above (1 - c_ent) is positive and largest on unfrozen targets (p3_a085 +0.3456, p3_a1 +0.1414, p5_twin +0.0255 vs p3_a2 +0.0008, p5_a1 +0.0015). Relative L^inf Fourier inversion fails everywhere (lam1_all = +0.2683..+0.7138 > 0; SB #677 +0.3754/+0.3671). Typical-unit pointwise exponents match square-root cancellation -c_ent/2 across all phases. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R32A-MultiBlockAdditiveCarry-SpectralGap": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0488"
+      ],
+      "kill_summary": "Wave 15-A Q1_AUDIT_KILLED (p=3 L<=11 M<=14, p=5 L<=7 M<=10, SB #677 at p=3 and p=5). Parity max_abs_err=5.087e-12 < 1e-11 across 1,626 scalar checks (oracle all_passed=true, max_prod_identity_err=1.695e-15). Exact non-overlapping r=3,4,5,6 additive block products diverge exponentially on both unfrozen targets (p3_a1: cond_typ 516->1,180->2,690->12,200 at M=12, uncond_indep 209->570->1,650 across M=10->12->14, exact base 1.706; p5_twin: exact M=10 4,027 base 2.322, mix_r6 269,000 cond / 3,120 uncond). Staggered overlapping d=1 convolutions oversample halving steps by L/d, leaving total k1>=1 on p3_a1 (1.038 cond_typ rising to 1.20 at M=14; 1.471 uncond_indep) while vacuously pushing hi_prod_l1<1 on subcritical p3_a150 (0.0342), p5_a085 (0.0855), frozen p5_a1 (0.732), and zero-carry SB #677 (k1=0.0444, hi=6.26e-26). Single-block unconditioned carry-overhang decay kappa_peak varies smoothly without sharp phase separation. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R32B-UltrametricVarjuEntropySquaring-And-NegLqFlattening": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0489"
+      ],
+      "kill_summary": "Wave 15-B Q1_AUDIT_KILLED (p=3 M<=14 [3^14=4,782,969], p=5 M<=9 [5^9=1,953,125], SB #677 M<=14). Parity max_err=9.326e-15 across 6,340 checks (17 exact fixtures), Kahan max_sum_err=1.332e-15. Self-convolution (r=2,3,4, mult_self and add_self_all) fails SB #677 non-circularity catastrophically (SB #677 r=1 m=1.067e-8/alpha_max=0.9006 becomes m2=0.9960/alpha_max=3.097e-10 mult, m2=0.7291/alpha_max=5.859e-10 add, N_{-1}=N_{-2}=1.0000, ratio_to_base=1.380e6, beating all 7 Syracuse regimes). Cross-scale ratio_to_base is strictly phase-inverted (p3_a085 8.122 < p3_a1 15.60 < p3_a150 183.1 < p3_a2 2170 < sb677 1.380e6; p5_twin 120.9 < p5_a085 952.5 < p5_a1 4566), and 2*s_sim>1 holds for all 7 regimes so subcritical/frozen controls also flatten for r>=2. On the true r=1 law (and Way 1 scale-separated additive split add_shift_half), worst-case alpha_k^{max} stalls strictly positive at the Cramer-Kakutani corner (p3_a1 0.11145 at u=-1/2 mod 3^{13}, 8.69x above alpha_avg_cond=0.0128; p5_twin 0.07819), and m_norm decays across all regimes including unfrozen p5_twin (3.885e-3, D_2=0.9356<1, D_inf=0.6294<1) and p3_a1 (3.128e-2, D_inf=0.6309<1). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }
