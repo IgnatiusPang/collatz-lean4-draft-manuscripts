@@ -58,6 +58,7 @@ import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core
 import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
 import CollatzAnalytic.KrasikovHalvingChainEntryBandCore
 import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore
+import CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -341,5 +342,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Binomial Covering Entropy Floor, S_min_X Shift & Non-Wieferich x_last (#681)
 #check @CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core
 #print axioms CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core
+
+-- Entry-Band Bellman Cone Invariance & Exact (p - 1)x Spectral Compression (#682)
+#check @CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core
+#print axioms CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

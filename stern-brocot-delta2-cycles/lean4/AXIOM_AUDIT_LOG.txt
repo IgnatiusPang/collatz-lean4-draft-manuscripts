@@ -30253,6 +30253,55 @@ CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entr
 'CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore.krasikov_covering_entropy_and_min_sum_shift_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core : (∀
+    {p B j u : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          1 ≤ B →
+            0 < α →
+              u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B →
+                j < orderOf 2 →
+                  CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.klBellmanOp p c B α v
+                      (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p B j u) =
+                    2 ^ (↑j * α) * CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.klBellmanOp p c B α v u) ∧
+  (∀ {p B w : ℕ} {c : ℤ} {α : ℝ} {h : ℕ → ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          ¬↑p ∣ c →
+            1 ≤ B →
+              0 < α →
+                w ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.activeTwoCoset p c B →
+                  CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.klBellmanOp p c B α
+                      (CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.entryLift p c B α h) w =
+                    CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.entryLift p c B α
+                      (CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase.klEntryBellmanOp p c B α h) w) ∧
+    (∀ {p B : ℕ} {c : ℤ} {α : ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            ¬↑p ∣ c →
+              1 ≤ B →
+                0 < α →
+                  orderOf 2 = p - 1 →
+                    (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B).card =
+                        (p - 1) * (CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B).card ∧
+                      CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B α =
+                        CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius p c B α) ∧
+      (CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius 3 1 1 1 = 2 / 7 ∧
+          CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius 3 1 1 1 = 2 / 7 ∧
+            CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius 5 1 1 1 = 2206 / 13981 ∧
+              CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius 5 1 1 1 = 2206 / 13981) ∧
+        orderOf 2 = 3 ∧
+          (∀ (B : ℕ),
+              1 ≤ B → ∀ (α : ℝ), 0 < α → CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius 7 1 B α = 0) ∧
+            CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius 7 1 1 1 = 92 / 42799 ∧
+              ∀ (B : ℕ),
+                1 ≤ B →
+                  CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius 7 1 B 1 <
+                    CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius 7 1 B 1
+'CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →
