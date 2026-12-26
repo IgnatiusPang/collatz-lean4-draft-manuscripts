@@ -518,6 +518,33 @@
         "DE-0483"
       ],
       "kill_summary": "Wave 13-B Q1_AUDIT_KILLED (p=3 M<=14, p=5 M<=9, SB #677 M<=14). Pure-Syracuse excess Delta C_syr(1) grows monotonically WITH alpha into the frozen phase (p3_a085 +0.390 < p3_a1 +0.431 < p3_a150 +0.501 < p3_a2 +0.526; p5_twin +0.664 < p5_a085 +0.685 < p5_a1 +0.694); incremental Biggins beta_c_inc_M pins at 12.00 with negative g48 across all 7 regimes and non-hit SB #677 levels. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R31A-TwoFactorCauchySchwarz-FourierL1": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0485"
+      ],
+      "kill_summary": "Wave 14-A Q1_AUDIT_KILLED (p=3 M<=12, p=5 M<=8, SB #677 M<=12). Parity max_abs_err=6.395e-14 across 3,128 checks. Every two-factor splitting (equal-scale block conditioned on S_1, alternating odd-even marginals and independent-digit Kesten, Hare-Vavra equal-sum slice self-convolution, exact multiplicative geometric-shift) in both additive Z/p^M Z and multiplicative (Z/p^M Z)^* bases exhibits exponentially diverging minor-arc product l^1 and Cauchy-Schwarz majorant on both unfrozen p3_a1 (min k1_prod=26.78, base>=1.292) and p5_twin (min k1_prod=68.18, base>=1.670), with cs_bound/prod_l1 in [1.16, 3.60] and subgroup pigeonhole floor ||hat(mu_2)||_{l^2}^2 >= p^{M/2} holding even in the S_1 right tail. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R31B-DualBellmanEigenmeasure-NonConcentration": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0486"
+      ],
+      "kill_summary": "Wave 14-B Q1_AUDIT_KILLED (p=3 B<=15 [phi_prev=3,188,646], p=5 B<=10 [phi_prev=1,562,500], SB #677 B<=15; parity max_abs_err=2.434e-12, exact SymPy p=3 B=2 alpha=1 rho=2/7 pi=[2/3,1/3] err=0.0, dot_err=1.11e-16). Canonical Doob eigenmeasure pi_B = nu_B * v_B / Z concentrates exponentially in L^2(Haar) (d(ln L2_pi)/dB=+0.180..+0.320, L2_pi=13.35..34.78), max_haar_pi (2769..8292), and TV (0.8525..0.9677, extending DE-0385) across all 7 regimes. H(pi_B)/log phi fails separation against SB #677 (0.7649 > p3_a1 0.7292, p5_twin 0.7021); dKL/dB converges to 0.133..0.165 across all four p=3 regimes at B=15; pole/cold-spot masses <=1e-4 and theta=0.5 notch masses equal exact Haar (0.096..0.101). Cauchy-Schwarz (q=2: 0.815..19.821) and q=1.5 Holder diverge on p3_a1/p5_twin; q=1.1 Holder decreases empirically only via the stationary deficit d11 with no non-circular upper bound on ||pi_B||_{1.1}. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R31C-AdditiveCircleMethod-L1L2": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0487"
+      ],
+      "kill_summary": "Wave 14-C Q1_AUDIT_KILLED (p=3 M<=60 pointwise / M<=13 full FFT, p=5 M<=36 pointwise / M<=9 full FFT, SB #677 control). Additive exponential-sum parity max_abs_err=2.314e-15. Full-circle minor-arc L^2/L^1/L^inf exponents track combinatorial entropy c_ent = log_p(binom(S-1,M-1))/M smoothly across all 7 regimes without separating unfrozen from #650-subcritical/frozen phases; excess_l2 above (1 - c_ent) is positive and largest on unfrozen targets (p3_a085 +0.3456, p3_a1 +0.1414, p5_twin +0.0255 vs p3_a2 +0.0008, p5_a1 +0.0015). Relative L^inf Fourier inversion fails everywhere (lam1_all = +0.2683..+0.7138 > 0; SB #677 +0.3754/+0.3671). Typical-unit pointwise exponents match square-root cancellation -c_ent/2 across all phases. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

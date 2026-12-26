@@ -16,10 +16,10 @@ description: >-
 
 # Barrier-Breaking Mathematical Invention Workflow (`collatz-barrier-breaking-math`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (live frontier `967 = 677 (SB) + 290 (PT)`, `SB #677` [`868` files, `0` clones], `PT`: `196` files/`102,681`L/`0` near-limit, `DE-0001..DE-0484`, `13 / 51` `Q1` `RETIRED`, `38` active, `SB #672..#677` & `PT #265..#290`, `collatz_conjecture_closed = false`). Digest & `R15..R25`: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (`975 = 677 SB + 298 PT`, `PT`: `204` files/`0` near-limit, zero-premise odd-$c$ Tao Remark 1.16 closed, `DE-0001..DE-0487`, `13 / 54` `Q1` `RETIRED`, `41` active, `collatz_conjecture_closed = false`). Digest & `R15..R25`: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
 
 > [!IMPORTANT]
-> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1 / Wall 2. **`13 / 51`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `37` Wall 3 families sit at `1` kill (`DE-0436..DE-0483`) and `W3-R20B` sits at `0` kills (empirical only). Future proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0484`.
+> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1 / Wall 2. **`13 / 54`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `40` Wall 3 families sit at `1` kill (`DE-0436..DE-0487`) and `W3-R20B` sits at `0` kills (empirical only). Future proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0487`.
 
 > [!NOTE]
 > **Three Final Cliff-Face Walls (Post-`#615`):**

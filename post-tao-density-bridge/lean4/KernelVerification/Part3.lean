@@ -58,6 +58,14 @@ import PostTaoBridge.OddCProjectiveRenewalDecayCore
 import PostTaoBridge.OddCThreeAdicSimplexPinskerCore
 import PostTaoBridge.OddCSyracuseEulerAndCubicCore
 import PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore
+import PostTaoBridge.OddCSection7NegBinPMFBase
+import PostTaoBridge.OddCSection7LocalLimitBase
+import PostTaoBridge.OddCSection7Lemma79Base
+import PostTaoBridge.OddCSection7EpochTrackerBase
+import PostTaoBridge.OddCSection7StagePigeonholeBase
+import PostTaoBridge.OddCSection7StageTailCore
+import PostTaoBridge.OddCTwistedProposition71Base
+import PostTaoBridge.OddCTwistedProposition117Core
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -331,5 +339,37 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c Section 7 Renewal DAG (Layer 8): Proposition 1.17 Stage Product & Characteristic Stabilisation (#290)
 #check @PostTaoBridge.OddCSection7Proposition117Core.odd_c_section7_proposition_117_core
 #print axioms PostTaoBridge.OddCSection7Proposition117Core.odd_c_section7_proposition_117_core
+
+-- Odd-c Section 7 Local Limit Theorem (1D Negative-Binomial Convolution) (#291)
+#check @PostTaoBridge.OddCSection7LocalLimitBase.geomPairTupleExpect_sum_eq_local_limit
+#print axioms PostTaoBridge.OddCSection7LocalLimitBase.geomPairTupleExpect_sum_eq_local_limit
+
+-- Odd-c Section 7 Unconditional Lemma 7.10 (Large Triangles, zero hpt premise) (#292)
+#check @PostTaoBridge.OddCSection7LocalLimitBase.tao_lemma_7_10_large_triangles_c_uncond
+#print axioms PostTaoBridge.OddCSection7LocalLimitBase.tao_lemma_7_10_large_triangles_c_uncond
+
+-- Odd-c Section 7 Lemma 7.9 (Many Triangles Implies White Steps) (#293)
+#check @PostTaoBridge.OddCSection7Lemma79Base.tao_lemma_7_9_many_triangles_white_c
+#print axioms PostTaoBridge.OddCSection7Lemma79Base.tao_lemma_7_9_many_triangles_white_c
+
+-- Odd-c Section 7 Single-Stage Tail Bound (Discharges hstage) (#294)
+#check @PostTaoBridge.OddCSection7StageTailCore.stage_whiteCount_le_inv_two_pow_c
+#print axioms PostTaoBridge.OddCSection7StageTailCore.stage_whiteCount_le_inv_two_pow_c
+
+-- Odd-c Twisted Proposition 7.1 (Uniform Renewal Supermartingale Bound) (#295)
+#check @PostTaoBridge.OddCTwistedProposition71Base.tao_twisted_proposition_7_1_c
+#print axioms PostTaoBridge.OddCTwistedProposition71Base.tao_twisted_proposition_7_1_c
+
+-- Unconditional AllLevelTwistedFourierDecay (Closes Twisted Proposition 1.17) (#296)
+#check @PostTaoBridge.OddCTwistedProposition117Core.tao_twisted_proposition_1_17_uncond
+#print axioms PostTaoBridge.OddCTwistedProposition117Core.tao_twisted_proposition_1_17_uncond
+
+-- Unconditional Zero-Premise Odd-c Tao Remark 1.16 Theorem (#297)
+#check @PostTaoBridge.OddCTwistedProposition117Core.odd_c_tao_remark_1_16_unconditional
+#print axioms PostTaoBridge.OddCTwistedProposition117Core.odd_c_tao_remark_1_16_unconditional
+
+-- Principal Zero-Premise Odd-c Twisted Tao Remark 1.16 Verification Bundle (#298)
+#check @PostTaoBridge.OddCTwistedProposition117Core.odd_c_twisted_tao_remark_1_16_core
+#print axioms PostTaoBridge.OddCTwistedProposition117Core.odd_c_twisted_tao_remark_1_16_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/
