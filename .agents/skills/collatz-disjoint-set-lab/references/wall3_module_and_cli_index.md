@@ -110,15 +110,15 @@ python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-profinite-thread-mi
 # 19. Run #647 two-map forward-Collatz transfer & primitive-root microscope (DE-0360)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-two-map-collatz-ifs --max-n 12 --p3-max-b 6 --p5-max-b 4 --iters 200 --char-p3-b 5 --char-p5-b 3 --json
 
-# 20. Run 5-model symbolic-first Wall 3 OOP preflight (< 6 s, model_count: 5, collatz_conjecture_closed: false)
-stern-brocot-delta2-cycles/tools/.venv/bin/python stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
+# 20. Run 6-model symbolic-first Wall 3 OOP preflight (< 3 s, model_count: 6, collatz_conjecture_closed: false)
+python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
 
 # 21. Run standalone 5-Foil gate self-test
 .venv/bin/python .agents/skills/collatz-disjoint-set-lab/scripts/audit_disjoint_set_gate.py --self-test
 ```
 
-## 4. Post-Block-6 `Pattern #18` Pause Rule
+## 4. Post-`R15` `Pattern #18` Pause Rule
 
-All `10 / 10` registered Wall 3 `Q1` families are `RETIRED` (`DE-0386..DE-0417`, `active_families_count = 0`). Do **not** open an 11th incremental Wall 3 `Q1` or $\delta_B$ patch family unless a qualitatively external paper-first mechanism drops strictly below pointwise AM-GM, eliminates the $2^{(1 - \alpha) S}$ tail non-circularly, or controls singular $w_B$ without `TV` or `KL`. Subsequent overnight Blocks 5 and 6 completed cleanly (`W1C-B5A`/`W1C-B5B` retired at `DE-0418..DE-0421`, `W2-B6A` retired at `DE-0422..DE-0423`, and unconditional `PostTaoBridge #249` banked); future discovery requires genuinely external non-covariant Archimedean or global-integrality machinery (`DE-0424+`).
+**`13 / 18`** registered Wall 3 `Q1` families are `RETIRED` (`DE-0386..DE-0444`), and **`5`** sit at `1` kill each (`W3-R6A` `DE-0436`, `W3-R7A` `DE-0438`, `W3-R11` `DE-0441`, `W3-R15A` `DE-0445`, `W3-R15B` `DE-0446`). Do **not** open another incremental Wall 3 `Q1` or $\delta_B$ patch family unless a qualitatively external paper-first mechanism drops strictly below pointwise AM-GM, eliminates the $2^{(1 - \alpha) S}$ tail non-circularly, or controls singular $w_B$ without `TV` or `KL`. Round `R15` added the 6th symbolic OOP model (`disjoint_tropical_double_shift_model.py`, `419`L, `TropicalDoubleShiftSymbolicModel`), refuted `R15-A` (`DE-0445`), `R15-B` (`DE-0446`), and `R15-C` (`DE-0447`), and banked unconditional **`PT #261`** (`OddCSmoothBiRadixCrtCore.lean`, `360`L, `932 = 671 SB + 261 PT` across `1,001` files, `492,395` lines); `SB #672/#673` remain queued behind `con-ron`.
 
 <!-- APAF Bioinformatics | wall3_module_and_cli_index.md | Approved | 2026-12-26 -->

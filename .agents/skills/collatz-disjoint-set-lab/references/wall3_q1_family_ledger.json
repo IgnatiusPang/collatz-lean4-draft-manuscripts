@@ -199,6 +199,24 @@
         "DE-0441"
       ],
       "kill_summary": "Wave R11 (collatz-gcp:~/collatz_remote_runs/tropical_karp/, 21/21 exact i128 Max-Min MPG certificates): k_trop(p, B) is strictly alpha-independent and fails q1-paper-gate (Q1_PAPER_GATE_BLOCKED), lifting exclusively to positive non-integer rational periodic orbits and providing zero finite-alpha=1 Q1 bound (DE-0441). Clean unconditional Side-A monotonicity klTropicalMonotonicity retained for deferred SB #672/#673. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R15A-InducedS0DoobReturn-Minorisation": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0445"
+      ],
+      "kill_summary": "Wave R15-A (collatz-gcp:~/collatz_remote_runs/w3_r15/, p=3 B=2..13, p=5 B=2..8, 38/38 converged, peak RSS 469.12 MB): exact Doeblin delta_1, delta_2 collapse double-exponentially to f64 underflow 0 across all 4 regimes; k0_pi is phase-inverted (higher on frozen p3_a2/p5_a1) while k0_min -> 0; P_{S_0} O(1) spectral gap converges only to a singular measure (pi_eff_frac -> 0) (DE-0445). Q1_PAPER_GATE_BLOCKED (3/5) and Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R15B-TopDigitCylinderCoupling-CV0": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0446"
+      ],
+      "kill_summary": "Wave R15-B (collatz-gcp:~/collatz_remote_runs/w3_r15/, p=3 B=2..13, p=5 B=2..8): L^infty top-digit log-oscillation D_B^{top}(u) pins at -1 corner u = 3^{B-1}-1 with persistent O(1) spikes (p3_a1 0.8034, p5_twin 1.2093, vr_max rebounding 0.1096->0.1411); bulk d_haar_mean decays non-summably ~B^{-gamma} across all 4 regimes (unfrozen -1.140/-1.098 vs frozen -0.722/-0.951) (DE-0446). Q1_PAPER_GATE_BLOCKED (2/5) and Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
     }
   }
 }

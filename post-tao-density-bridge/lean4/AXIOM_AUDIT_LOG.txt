@@ -5904,3 +5904,68 @@ PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore.odd_c_dirichlet_multi_prime_crt_
 'PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore.odd_c_dirichlet_multi_prime_crt_and_horner_tail_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core : (∀ (c q S m : ℕ)
+    (hq : Nat.Prime q),
+    3 ^ m < 2 ^ S →
+      q ∣ 2 ^ S - 3 ^ m →
+        ∀ (C : ZMod q), 2 ^ S = 3 ^ m ∧ (q ∣ c → {z | (2 ^ S)⁻¹ * (3 ^ m * z + ↑c * C) = z}.card = q)) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        ∀ (w : List Bool) (x₀ : ℕ),
+          1 ≤ w.length →
+            3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w < 2 ^ w.length →
+              PostTaoBridge.OddCBohmValleyDriftBase.shortcutItineraryC c w.length x₀ = w ∧
+                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[w.length] x₀ = x₀ →
+                (2 ^ w.length - 3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w) /
+                    (2 ^ w.length - 3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w).gcd c ∣
+                  PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w) ∧
+    (∀ (c S m C : ℕ),
+        1 ≤ S →
+          1 ≤ m →
+            3 ^ m < 2 ^ S →
+              c * C < 2 ^ S * 3 ^ m →
+                (2 ^ S - 3 ^ m ∣ c * C ∧ c * C < (2 ^ S - 3 ^ m) * 3 ^ m ↔
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm S m (c * C) =
+                    PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm S m (c * C))) ∧
+      (PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) ≠
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+              (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.sturmian65Word) ∧
+          PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 65 41
+                (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65) ≠
+              PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 65 41
+                (PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.wEvader65) ∧
+            PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 5 3 (5 * 19) = 19 ∧
+              PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 5 3 (5 * 19) = 19 ∧
+                PostTaoBridge.SmoothBiRadixCrtTailPinch.remTwoBohm 5 3 (5 * 23) = 23 ∧
+                  PostTaoBridge.SmoothBiRadixCrtTailPinch.remThreeBohm 5 3 (5 * 23) = 23) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (S N x₀ : ℕ),
+                  1 ≤ S →
+                    N ≤
+                        PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                          (PostTaoBridge.OddCBohmValleyDriftBase.shortcutItineraryC c S x₀) →
+                      x₀ < 3 ^ N →
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[S] x₀ = x₀ →
+                          ((2 ^ S)⁻¹ *
+                                  (↑c *
+                                    ↑(PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                                        (PostTaoBridge.OddCBohmValleyDriftBase.shortcutItineraryC c S x₀)))).val =
+                              x₀ ∧
+                            ↑(PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                                  (PostTaoBridge.OddCBohmValleyDriftBase.shortcutItineraryC c S x₀)) =
+                              (↑c)⁻¹ * (2 ^ S * ↑x₀)) ∧
+          ∀ (c : ℕ) (w₁ w₂ : List Bool),
+            c * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum (w₁ ++ w₂) =
+              3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w₂ *
+                  (c * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w₁) +
+                2 ^ w₁.length * (c * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w₂)
+'PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

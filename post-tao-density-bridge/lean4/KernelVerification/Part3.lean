@@ -48,11 +48,12 @@ import PostTaoBridge.OddCBohmValleyDriftBase
 import PostTaoBridge.OddCValleySparsityAndCycleCollapseCore
 import PostTaoBridge.OddCShortIntervalBranchReturnCore
 import PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore
+import PostTaoBridge.OddCSmoothBiRadixCrtCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#260`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#261`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -178,5 +179,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-ix Closure: Dirichlet Sublinear Kappa Barrier, Exact N Orbit-Return & Multiplicity Balance, Primitive CRT Sieve, Horner Equidistribution Tail, & Trap-Cycle Cert (#260)
 #check @PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore.odd_c_dirichlet_multi_prime_crt_and_horner_tail_core
 #print axioms PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore.odd_c_dirichlet_multi_prime_crt_and_horner_tail_core
+
+-- Odd-c 1A-x Closure: Unit-Slope Translation Barrier, gcd(2^S - 3^m, c) Splitting, Smooth Bi-Radix CRT, 3-Adic Tail-Pinch Uniqueness, & Twisted Horner Bridge (#261)
+#check @PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core
+#print axioms PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

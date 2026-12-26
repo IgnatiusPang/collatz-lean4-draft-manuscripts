@@ -180,6 +180,7 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCValleySparsityAndCycleCollapseCore.lean",
     "PostTaoBridge/OddCShortIntervalBranchReturnCore.lean",
     "PostTaoBridge/OddCDirichletMultiPrimeAndCrtCore.lean",
+    "PostTaoBridge/OddCSmoothBiRadixCrtCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -431,10 +432,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=260)
+        audit_axiom_log(log_txt, expected_count=261)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=260)
+        audit_axiom_log(log_txt, expected_count=261)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -442,7 +443,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=260)
+        audit_axiom_log(log_txt, expected_count=261)
 
 
 if __name__ == "__main__":
