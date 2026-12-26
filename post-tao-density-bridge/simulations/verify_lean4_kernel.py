@@ -1,11 +1,11 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 169 `.lean` targets (163 library modules +
+1. Checks exact disk parity across all 173 `.lean` targets (167 library modules +
    `PostTaoCore.lean`, `OddCFrontier.lean`, `KernelVerification/Part1..Part3.lean`,
    and `KernelVerification.lean`).
 2. Supports three fast modes:
-   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`268/268`),
+   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`270/270`),
      updating `lean4/AXIOM_AUDIT_LOG.txt`.
    - `--active-only`: runs `lake build OddCFrontier KernelVerification.Part3` and audits only
      the active frontier (`Part3.lean`, `45` declarations) for rapid iteration.
@@ -30,6 +30,7 @@ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PAPER_TARGETS = (
     "CollatzAnalytic/LcmBase291Cert.lean",
     "CollatzAnalytic/LcmBound.lean",
+    "CollatzAnalytic/LcmBoundChebyshevBase.lean",
     "CollatzAnalytic/LcmBoundChebyshev.lean",
     "CollatzAnalytic/LinearFormBridge.lean",
     "CollatzAnalytic/PadeCriterion.lean",
@@ -132,6 +133,7 @@ PAPER_TARGETS = (
     "PostTaoBridge/StrictValleyDriftBase.lean",
     "PostTaoBridge/StrictValleyPairwiseABCRepulsion.lean",
     "PostTaoBridge/KappaOnePlusEpsCycleCompression.lean",
+    "PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceBase.lean",
     "PostTaoBridge/UnconditionalNonperiodicOrbitHarmonicConvergenceCore.lean",
     "PostTaoBridge/QuantitativeErgodicNaturalDensityRateCore.lean",
     "PostTaoBridge/OddCModularTwistedTransferCore.lean",
@@ -191,6 +193,8 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCProjectiveRenewalDecayCore.lean",
     "PostTaoBridge/OddCThreeAdicSimplexPinskerCore.lean",
     "PostTaoBridge/OddCSyracuseEulerAndCubicCore.lean",
+    "PostTaoBridge/OddCSyracusePreExhaustionCoalescenceCore.lean",
+    "PostTaoBridge/OddCPostExhaustionCarryMixingCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -442,10 +446,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=268)
+        audit_axiom_log(log_txt, expected_count=270)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=268)
+        audit_axiom_log(log_txt, expected_count=270)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -453,7 +457,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=268)
+        audit_axiom_log(log_txt, expected_count=270)
 
 
 if __name__ == "__main__":

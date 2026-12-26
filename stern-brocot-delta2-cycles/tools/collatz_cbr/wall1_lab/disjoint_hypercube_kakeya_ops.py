@@ -543,11 +543,11 @@ def _qg_g1c_zech_gauss(fast_mode: bool) -> Dict[str, object]:
         yc = reduce(lambda a, _i: np.concatenate((a, (a * int(pow(pow(2, p - 1, pk), len(a), pk))) % pk))[:o1], range(max(1, (o1 - 1).bit_length())), np.array([1], dtype=np.int64))[:o1]
         jv = np.arange(o1, dtype=np.int64); vj = jv[(jv % p) != 0]; kj = dl[((yc[vj] - 1) // p) % pm]
         x1s = np.arange(o1, dtype=np.int64); x1p = x1s[(x1s % p) != 0]; x2s = np.arange(phi, dtype=np.int64); x2p = x2s[(x2s % p) != 0]
-        m_mat = np.abs(np.exp(2j * math.pi * np.outer(x1p, vj) / float(o1)) @ np.exp(-2j * math.pi * np.outer(kj, x2p) / float(phi))) / float(phi)
+        m_mat = np.abs(np.einsum("ij,jk->ik", np.exp(2j * math.pi * np.outer(x1p, vj) / float(o1)), np.exp(-2j * math.pi * np.outer(kj, x2p) / float(phi)), optimize=False)) / float(phi)
         pred = float(p) / (float(p - 1) * (float(p) ** (0.5 * b)))
         def _npb(kc: int) -> Dict[str, object]:
             st = p ** (b - kc); b1 = x1s[(x1s % st == 0) & ((x1s // st) % p != 0)][: min(16, o1)]; b2 = x2s[(x2s % st == 0) & ((x2s // st) % p != 0)][: min(16, phi)]
-            return {"cond_exp": kc, "max_norm": 0.0 if (b1.size == 0 or b2.size == 0) else round(float((np.abs(np.exp(2j * math.pi * np.outer(b1, vj) / float(o1)) @ np.exp(-2j * math.pi * np.outer(kj, b2) / float(phi))) / float(phi)).max()), 6)}
+            return {"cond_exp": kc, "max_norm": 0.0 if (b1.size == 0 or b2.size == 0) else round(float((np.abs(np.einsum("ij,jk->ik", np.exp(2j * math.pi * np.outer(b1, vj) / float(o1)), np.exp(-2j * math.pi * np.outer(kj, b2) / float(phi)), optimize=False)) / float(phi)).max()), 6)}
         return {"p": p, "B": b, "pred": round(pred, 6), "max_err": float(np.max(np.abs(m_mat - pred))), "n_prim": int(x1p.size * x2p.size), "non_prim_blocks": list(map(_npb, range(1, b)))}
     disp_specs = (("p3_a1", 3, 1.0, 4), ("p5_twin", 5, 0.65091864, 3)) if fast_mode else (("p3_a1", 3, 1.0, 7), ("p3_a1", 3, 1.0, 8), ("p3_a1", 3, 1.0, 9), ("p3_a2", 3, 2.0, 7), ("p3_a2", 3, 2.0, 8), ("p5_twin", 5, 0.65091864, 5), ("p5_twin", 5, 0.65091864, 6), ("p5_a1", 5, 1.0, 5))
     def _spec_s(arr: "np.ndarray") -> Tuple[float, float]:

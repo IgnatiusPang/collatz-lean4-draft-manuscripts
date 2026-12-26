@@ -218,7 +218,7 @@ theorem primeChainStepOp_iterate_succ_eq_smul {p : ℕ} (hp : Nat.Prime p) (hp2 
 
 /-! ## 3. Exact Two-Sided Finite-Polynomial Resolvent `(I - A)⁻¹` -/
 
-private lemma sum_range_sub_succ (G : ℕ → ℝ) (n : ℕ) :
+lemma sum_range_sub_succ (G : ℕ → ℝ) (n : ℕ) :
     (∑ k ∈ Finset.range n, G k) - (∑ k ∈ Finset.range n, G (k + 1)) = G 0 - G n := by
   induction n with
   | zero => simp
@@ -380,16 +380,16 @@ theorem primeFibreAvg_primeChainResolventOp_eq {p : ℕ} (hp : Nat.Prime p) (hp2
     (primeFibreAvg p (m + 2) f) y
   rw [hsucc]; field_simp [hne]; ring
 
-private lemma primeCoprimeMean_add (p r : ℕ) (f g : ℕ → ℝ) :
+lemma primeCoprimeMean_add (p r : ℕ) (f g : ℕ → ℝ) :
     primeCoprimeMean p r (fun x => f x + g x) =
       primeCoprimeMean p r f + primeCoprimeMean p r g := by
   unfold primeCoprimeMean; rw [Finset.sum_add_distrib, add_div]
 
-private lemma primeCoprimeMean_smul (p r : ℕ) (β : ℝ) (f : ℕ → ℝ) :
+lemma primeCoprimeMean_smul (p r : ℕ) (β : ℝ) (f : ℕ → ℝ) :
     primeCoprimeMean p r (fun x => β * f x) = β * primeCoprimeMean p r f := by
   unfold primeCoprimeMean; rw [← Finset.mul_sum, mul_div_assoc]
 
-private lemma primeCoprimeMean_sum (p r : ℕ) {ι : Type*} (S : Finset ι) (F : ι → ℕ → ℝ) :
+lemma primeCoprimeMean_sum (p r : ℕ) {ι : Type*} (S : Finset ι) (F : ι → ℕ → ℝ) :
     primeCoprimeMean p r (fun x => ∑ k ∈ S, F k x) =
       ∑ k ∈ S, primeCoprimeMean p r (F k) := by
   classical

@@ -57,6 +57,7 @@ import CollatzAnalytic.BellmanHellmannFeynmanGreenKubo
 import CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity
 import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
 import CollatzAnalytic.KrasikovConductorFourierCocycleBase
+import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 /-!
@@ -106,7 +107,8 @@ bijective rank-1 odometer pullback coordinates, exact mod-`p^{M-1}` top-digit sh
 all-`α ∈ (0, 1]` uniform `[2/7, 11/7]` and all-`α > 0` Tree-Doubling sandwiches (`p = 3`, all `3 ∤ c`) with concrete `2`-branch cover (`3 (2^α - 1) 2^{-6 α}`), sharp Hölder parametric pure-`Finset` Coifman-Fefferman suite (`cfAlphaSharp`, layer-cake `q₀ < -log(1 - α₀) / log(2 / c_lo)`), strict convexity `g_t''(z) > 0` with sharp `θ = 1` Haar and eigenmeasure defect floors, and exact zero-constant `#657 + #658` telescoping shell conservation law with shell mass normalisation (`#671`), and
 policy-fixed Hellmann-Feynman first derivatives of `log R_σ(α)` and `log ρ_σ(α)`, second-order Green-Kubo & Kipnis-Varadhan Poisson-martingale variance identity, exact Haar conservation of the rank-1 odometer transfer operator, exact `ord_p(2)`-periodic residue decomposition of 1-step Doob mass, and mod-`p^k` finite wrapping identity (`#672`), and
 active doubling-subgroup `V_B` Bellman restriction, integer-scaled tropical Max-Min MPG certificate exactness, unconditional monotonicity `k_trop(p, B+1) ≤ k_trop(p, B)` with real limit existence and `k_trop(3, 2) = 2` witness, plus mod-`p` lift-digit bijection, exact finite-`α` double-shift reduction, exact `1/p` core cardinality ratios, and eigenfunction/tropical-limit lifting (`#673`), and
-exact non-abelian `Aff(ℤ/p^k ℤ)` conductor-raising additive DFT Fourier cocycle, `p`-term `LTE` phase-cancellation identity, and `L^s` branching-factor derivative `d/ds|_{s=1} log c_F(p, q, s) = kp(p, q)` with `s = 2` `L^2` divergence threshold & `p = 5` twin witness (`#674`) theorems.
+exact non-abelian `Aff(ℤ/p^k ℤ)` conductor-raising additive DFT Fourier cocycle, `p`-term `LTE` phase-cancellation identity, and `L^s` branching-factor derivative `d/ds|_{s=1} log c_F(p, q, s) = kp(p, q)` with `s = 2` `L^2` divergence threshold & `p = 5` twin witness (`#674`), and
+exact `r`-step simultaneous sublevel-set inclusion, `(p - 1)^r` branch-sum martingale invariance, `c_min`-slack covering bounds, and certified `p = 3, 5` primitive-root branch instances on `statMart p α` (`#675`, `collatz_conjecture_closed = false`; no `β_r ≥ 1 + ε` claim) theorems.
 -/
 
 /- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-26 -/

@@ -51,6 +51,7 @@ import CollatzAnalytic.BellmanHellmannFeynmanGreenKubo
 import CollatzAnalytic.KrasikovBellmanTropicalMpgMonotonicity
 import CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction
 import CollatzAnalytic.KrasikovConductorFourierCocycleBase
+import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -105,7 +106,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#671` (`KrasikovSharpJensenDefectAndShellConservationCore`), and
 - `#672` (`BellmanHellmannFeynmanGreenKubo`), and
 - `#673` (`KrasikovBellmanTropicalMpgMonotonicity` + `KrasikovFiniteAlphaDoubleShiftReduction`), and
-- `#674` (`KrasikovConductorFourierCocycleBase`).
+- `#674` (`KrasikovConductorFourierCocycleBase`), and
+- `#675` (`KrasikovMartingaleSublevelIntersection`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -299,5 +301,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Conductor-Raising Additive Fourier Cocycle, LTE Phase Cancellation, & L^s Derivative (#674)
 #check @CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core
 #print axioms CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core
+
+-- Martingale Simultaneous Sublevel-Set Intersection & c_min-Slack Covering Bounds (#675)
+#check @CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core
+#print axioms CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

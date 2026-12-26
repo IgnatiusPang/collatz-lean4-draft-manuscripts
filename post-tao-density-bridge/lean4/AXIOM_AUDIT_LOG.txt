@@ -6518,3 +6518,109 @@ PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubi
 'PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.odd_c_syracuse_pre_exhaustion_coalescence_core : (∀ (c : ℕ),
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.OpenFrontier_Tier3B1_ShellCollisionDecay_OddC c ∧
+          PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay
+              (PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet c) ∧
+            (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                ¬(1 ≤ n ∧ ∀ (t : ℕ), n ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)) ∧
+              (∀ (k : ℕ),
+                  PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCTerrasMinShell c ≤ k →
+                    PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                        (PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet c) k ≤
+                      2 ^ (-(1 / 80) * ↑k)) ∧
+                ∀ (N : ℕ),
+                  2 ≤ N →
+                    PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                        (PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet c) N ≤
+                      64 * ↑c ^ 2 / ↑N + 3 * (2 * ↑c * (↑(Nat.log 2 N) + 1)) ^ (1 / 20) / ↑N ^ (1 / 20)) ∧
+  (1 ∈ PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet 5 ∧
+      19 ∈ PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet 5 ∧
+        23 ∈ PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet 5) ∧
+    (3 ∈ PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.oddCNonDropBadSet 3 ∧
+        PostTaoBridge.OddCBohmValleyDriftBase.HasOddCCycleWith 3 3 1 2 ∧ 3 % 3 = 0) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.odd_c_syracuse_pre_exhaustion_coalescence_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCPostExhaustionCarryMixingCore.odd_c_post_exhaustion_carry_mixing_core : (∀ (c B N x : ℕ),
+    c % 2 = 1 →
+      1 < x →
+        x % 2 = 1 →
+          PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + c) ≤ B →
+            ↑(PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c x) =
+                ↑(PostTaoBridge.OddCPostExhaustionCarryMixingCore.biradixActiveStepLowBitsC c B x) +
+                  3 * 2 ^ (B - PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + c)) *
+                    ↑(PostTaoBridge.OddCPostExhaustionCarryMixingCore.biradixCarryRegenBitsC c B x) ∧
+              ↑(PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c x) =
+                (2 ^ PostTaoBridge.TwoThreeAdicResonanceDecoupling.v2 (3 * x + c))⁻¹ * (3 * ↑x + ↑c)) ∧
+  (∀ (c N : ℕ) (ρ_N : ℝ),
+      c % 3 ≠ 0 →
+        0 ≤ ρ_N →
+          ρ_N < 1 →
+            ∀ (K : (ZMod (3 ^ N) → ℝ) →ₗ[ℝ] ZMod (3 ^ N) → ℝ),
+              K (PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N) =
+                  PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N →
+                (∀ (f : ZMod (3 ^ N) → ℝ),
+                    PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N f →
+                      PostTaoBridge.PostExhaustionCarryTransferMixing.IsMeanZero3 N (K f) ∧
+                        PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N (K f) ≤
+                          ρ_N ^ 2 * PostTaoBridge.PostExhaustionCarryTransferMixing.l2NormSq3 N f) →
+                  ∀ (P : ℕ → Prop) (p₀ : ℕ → ZMod (3 ^ N) → ℝ) (B₀ : ℝ),
+                    0 ≤ B₀ →
+                      (∀ (k : ℕ), ∑ x, p₀ k x = 1) →
+                        (∀ (k : ℕ),
+                            PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C c N (p₀ k) ≤
+                              B₀) →
+                          ∀ (r : ℕ → ℕ) (a : ℝ),
+                            0 < a →
+                              ∀ (k₁ : ℕ),
+                                (∀ k ≥ k₁, a * ↑k ≤ ↑(r k)) →
+                                  ∀ (C₁ C₂ δ₀ : ℝ),
+                                    0 ≤ C₁ →
+                                      0 ≤ C₂ →
+                                        0 < δ₀ →
+                                          (∀ k ≥ k₁,
+                                              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity {n | ¬P n} k ≤
+                                                C₁ *
+                                                    √(PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.resonanceDiscrepancyL2C
+                                                        c N ((⇑K)^[r k] (p₀ k))) +
+                                                  C₂ * 2 ^ (-δ₀ * ↑k)) →
+                                            PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay {n | ¬P n} ∧
+                                              PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne P) ∧
+    (∀ (c : ℕ),
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ (C δ : ℝ) (k₁ : ℕ),
+              0 < C →
+                1 < δ →
+                  (∀ k ≥ k₁,
+                      PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                          {n | ∀ (t : ℕ), n ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n} k ≤
+                        C * 2 ^ (-δ * ↑k)) →
+                    (∃ k₀ ≥ k₁,
+                        ∀ k ≥ k₀,
+                          {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                                ∀ (t : ℕ),
+                                  n ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n}.card =
+                            0) ∧
+                      (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                          ¬(1 ≤ n ∧
+                              ∀ (t : ℕ), n ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)) ∧
+                        ∃ S_max X_max,
+                          ∀ (n S : ℕ),
+                            1 ≤ n →
+                              1 ≤ S →
+                                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[S] n = n →
+                                  PostTaoBridge.OddCPeriodicSeedFrontierCore.minimalShortcutPeriodC c n ≤ S_max ∧
+                                    n ≤ X_max) ∧
+      (PostTaoBridge.OddCPostExhaustionCarryMixingCore.biradixCarryRegenBitsC 5 4 19 = 1 ∧
+          PostTaoBridge.OddCPostExhaustionCarryMixingCore.biradixCarryRegenBitsC 5 8 297 = 1 ∧
+            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCPostExhaustionCarryMixingCore.odd_c_post_exhaustion_carry_mixing_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

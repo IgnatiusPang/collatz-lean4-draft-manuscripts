@@ -164,13 +164,15 @@ class TestDisjointConductorCocycleModel(unittest.TestCase):
         self.assertLessEqual(float(coc_p11_m0["max_err"]), 1e-13)
 
         # For p = 7, ord_7(2) = 3 < phi(7) = 6 (2 is not a primitive root mod 7):
-        # the DFT cocycle error stays machine-zero, while the single-orbit mean doubles.
+        # multi-orbit decomposition splits (Z/49Z)* into 2 orbits of length 21.
         coc_p7_m0 = verify_conductor_fourier_cocycle(7, 1.0, 0)
         self.assertEqual(coc_p7_m0["modulus"], 49)
+        self.assertEqual(coc_p7_m0["orbit_order"], 21)
+        self.assertEqual(coc_p7_m0["n_orbits"], 2)
         self.assertFalse(bool(coc_p7_m0["skipped_large_dft"]))
         self.assertLessEqual(float(coc_p7_m0["max_err"]), 1e-13)
-        self.assertAlmostEqual(float(coc_p7_m0["mean_h_cur"]), 2.0, places=12)
-        self.assertFalse(bool(coc_p7_m0["passed"]))
+        self.assertAlmostEqual(float(coc_p7_m0["mean_h_cur"]), 1.0, places=12)
+        self.assertTrue(bool(coc_p7_m0["passed"]))
 
         coc_skip_p3 = verify_conductor_fourier_cocycle(
             3, 1.0, 4, ram_budget=RamBudgetSpec(max_ram_mb=512.0)

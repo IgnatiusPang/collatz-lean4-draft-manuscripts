@@ -136,7 +136,7 @@ theorem tier3b1_multiscale_coalescence_implies_collatz_nat_density_one
 
 /-! ## 6. Unconditional `OpenFrontier_Tier3B1_ShellCollisionDecay` & Terras `HasNatDensityOne` -/
 
-private lemma dyadic_shell_mod_pow2_pair_collisions (k M : ℕ) (hMk : M ≤ k) :
+lemma dyadic_shell_mod_pow2_pair_collisions (k M : ℕ) (hMk : M ≤ k) :
     let S := Finset.Ico (2 ^ k) (2 ^ (k + 1))
     ((S ×ˢ S).filter (fun p => p.1 % 2 ^ M = p.2 % 2 ^ M)).card =
         2 ^ M * (2 ^ (k - M)) ^ 2 ∧

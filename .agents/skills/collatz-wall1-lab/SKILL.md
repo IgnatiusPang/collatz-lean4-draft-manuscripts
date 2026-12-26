@@ -19,7 +19,7 @@ description: >-
 Use the unified 7-layer `collatz_cbr` + `wall1_lab` workbench ([tools/](../../../stern-brocot-delta2-cycles/tools/)) as the mandatory entry point for Wall 1/Wall 3 discovery, screening, and Lean 4 oracle verification. Verbatim historical pre-screen rules (`DE-0280..DE-0344`), full Living Capability Registry, and campaign changelog: [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 
 > [!NOTE]
-> **Live Verified Frontier (`2026-12-26`, Wave 2B/3A `v1.45.0`):** `942 = 674 (SB) + 268 (PT)` kernel-verified Lean `v4.36.0` principal declarations across `1,015 = 846 (SB) + 169 (PT)` `.lean` files (`498,447 = 408,994 + 89,453` lines), `6/6`-kernel `--paranoid` comparator `EXIT=0` (`fast 4/4`, `full 20/20`), `131` `cbr.py lab` subcommands, `97` `*Analyzer` in `wall1_lab/` (`100` in `collatz_cbr/`), `7`-model SymPy OOP preflight (`model_count: 7`, dual-interpreter green, `disjoint_conductor_cocycle_model.py` `399`L), `DE-0001..DE-0457`, `AF-0001..AF-0007`, `13 / 27` Wall 3 `Q1` families `RETIRED` (`14` active at `1` kill), `W1C-B5A/B5B`/`N1-A/B`/`W1C-EXT-A/B`/`W1C-R12` and `W2-B6A` `RETIRED`, `W1C-R15C` (`DE-0447`) & `W1C-R16A` (`DE-0448`) at `1` kill, `SB #672..#674` & `PT #265..#268` banked, `collatz_conjecture_closed = false`.
+> **Live Verified Frontier (`2026-12-26`, Wave 4):** `945 = 675 (SB) + 270 (PT)` principal Lean `v4.36.0` declarations (`SB`: `847` files, `409,506`L, max `949`L, `0` oversized, `18` clones, `SB #675` `KrasikovMartingaleSublevelIntersection.lean`; `PT`: `173` files, `90,449`L, max `799`L, `0` oversized/near-limit/clones), archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `131` `cbr.py lab` cmds, `97` `*Analyzer` in `wall1_lab/` (`100` total), `7`-model OOP preflight (`0` `matmul` warnings), `DE-0001..DE-0459`, `AF-0001..AF-0007`, `13 / 30` `Q1` `RETIRED` (`17` active: `16` at `1` kill, `W3-R20B` at `0`), `W1C-R15C`/`R16A` at `1` kill, `SB #672..#675` & `PT #265..#270` banked, `collatz_conjecture_closed = false`.
 
 ## 1. The Bidirectional Loop (`wall1_lab` <-> Lean 4)
 
@@ -42,7 +42,7 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 1. Run rapid pen-and-paper + Python/SymPy hypothesis cycles before opening Lean campaigns.
 2. **Two-Question Kill-in-5-Minutes Filter:** (a) Does it *provably fail* on `3x - 1`? (b) Does it avoid taking `|.|`, CS, or Parseval *before* using `+1`?
 3. Zoom into one minimal unsolved sub-wall: `000`-free pruned `mod 9` spikes past $\Gamma^* = 0$ (Baby A/C), signed cancellation on short-range lifts $|a| \le 15$ (Baby B, not full `2`-adic cosets `W1C-M2`), or global Regime-B carry rigidity (Baby A).
-4. Respect `W1C-M1..M3` and retired `W1C-B5A`/`W1C-B5B` (`DE-0418..DE-0421`) in `collatz-barrier-breaking-math` Section 3.1, plus `Pattern #18` (`13 / 27` Wall 3 `Q1` families and `W2-B6A` `RETIRED`, `14` active at `1` kill).
+4. Respect `W1C-M1..M3` and retired `W1C-B5A`/`W1C-B5B` (`DE-0418..DE-0421`) in `collatz-barrier-breaking-math` Section 3.1, plus `Pattern #18` (`13 / 30` Wall 3 `Q1` families and `W2-B6A` `RETIRED`, `17` active).
 
 ### 1.2 Scientific Calibration
 
@@ -56,7 +56,7 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 - **Shared Foundation Layer & Line Ceiling:** Import shared primitives from the `6` cohesive libraries (`grid2d.py`, `fourier_2adic.py`, `harmonic_barriers.py`, `three_adic_ops.py`, `spectral_operators.py`, `orbit_census.py`); target `< 600` lines for new modules (`< 1,000` hard cap); never cross-import `_`-prefixed private peer symbols.
 - **AST Zero-Loops Standard:** Zero `ast.For`, `ast.AsyncFor`, `ast.While`, loop-emulating recursion, and nested/multi-clause comprehensions in `wall1_lab/`. Use `map`, `filter`, `functools.reduce`, `itertools.accumulate`, `starmap`, and `chain.from_iterable`.
 - **Python `3.9.6` & Dual-Interpreter Discipline:** No `slots=True` dataclasses or `int.bit_count()`. Guard SymPy/NumPy with `HAS_SYMPY`/`HAS_NUMPY` (pure-stdlib `Fraction` fallback, zero `mpmath` requirement) so `/usr/bin/python3`, `.venv/bin/python`, and Anaconda Python all pass.
-- **Surgical SymPy & `7`-Model Wall 3 OOP Preflight:** Keep large-$L$ walks in native `int`/`numpy`; use SymPy for exact transfer matrices, rational identities, and cyclotomic syzygies. For Wall 3 `Q1` models, reuse all **`7`** `PadicTransferModel` subclasses (`disjoint_padic_transfer_base.py` incl. `ord_p_2`/`exact_h0_seed_frac`, `disjoint_odometer_ifs_models.py`, `disjoint_strictness_defect_model.py` incl. `S2-A`/`S2-B`, `disjoint_symbolic_elevation_model.py`, `disjoint_all_alpha_cf_model.py`, `disjoint_tropical_double_shift_model.py` `438`L, and `disjoint_conductor_cocycle_model.py` `399`L covering `SB #674` conductor-raising Fourier cocycle & 5-regime `neg_kp_entropy` separation):
+- **Surgical SymPy & `7`-Model Wall 3 OOP Preflight:** Keep large-$L$ walks in native `int`/`numpy`; use SymPy for exact transfer matrices, rational identities, and cyclotomic syzygies. For Wall 3 `Q1` models, reuse all **`7`** `PadicTransferModel` subclasses (`disjoint_padic_transfer_base.py` incl. `ord_p_2`/`exact_h0_seed_frac`, `disjoint_odometer_ifs_models.py`, `disjoint_strictness_defect_model.py` incl. `S2-A`/`S2-B`, `disjoint_symbolic_elevation_model.py`, `disjoint_all_alpha_cf_model.py`, `disjoint_tropical_double_shift_model.py` `438`L, and `disjoint_conductor_cocycle_model.py` `438`L covering `SB #674` conductor-raising Fourier cocycle, `p=7` multi-orbit support, & 5-regime `neg_kp_entropy` separation):
   ```bash
   python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
   ```
@@ -66,8 +66,8 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 
 - **Wall 1 Capability Registry & `DE-0280..DE-0344` Pre-Screen Rules:** [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 - **Post-`#615` Baby Problems A to C, `W1C-M1..M3`, & Wall 2 `Seam2B` Guardrails:** [`collatz-barrier-breaking-math`](../collatz-barrier-breaking-math/SKILL.md).
-- **Wall 3 `Q1` Gate, `13 / 25` Sunset Ledger, & `7`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
-- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0457`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
+- **Wall 3 `Q1` Gate, `13 / 30` Sunset Ledger, & `7`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
+- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0459`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
 
 ## 4. Co-Evolution Gate (Definition of Done)
 

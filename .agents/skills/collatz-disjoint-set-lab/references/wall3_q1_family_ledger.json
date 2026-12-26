@@ -9,6 +9,7 @@
   "lean_672_status": "VERIFIED_NON_CLOSING",
   "lean_673_status": "VERIFIED_NON_CLOSING",
   "lean_674_status": "VERIFIED_NON_CLOSING",
+  "lean_675_status": "VERIFIED_NON_CLOSING",
   "sunset_policy": {
     "max_consecutive_kills_per_family": 2,
     "max_total_kills_per_family": 3,
@@ -301,6 +302,31 @@
         "DE-0457"
       ],
       "kill_summary": "Wave 3A R19-B (collatz-prover-01:~/collatz_remote_runs/w3_r19/, 42/42 exact i128 Karp dual certs across p=3 B=2..11 and p=5 B=2..7, 8/8 oracle max_err=4.700e-11, max_sk_span=3.661e-04 at in_8, max_sk_leg_err=3.639e-07): fixed-beta_in soft-Karp merely computes v_B(beta_in/ln 2), blowing up linearly when alpha!=alpha' (p3_a1 in_1 +0.0496/B, p3_a085 in_0p5 +0.1043/B, p3_a2 in_0p5 9.164/+0.8189/B) while coupled out_beta retains positive osc_h1 slopes across all 5 regimes and out_B reduces tautologically to solving Bellman (Pattern #8); exact E_B-shell highE_5% w_B-mass grows on p3 unfrozen (0.0281/0.0307 > frozen p3_a2 0.0160, phase-inverted) and reaches 46.6% nu / 14.9% w on unfrozen p5_twin, excl_top10_osc_h climbs linearly on all 5 regimes (6.97/5.37/16.25/6.83/11.37), and within-shell osc_h_max climbs on p=3 (+0.1316/+0.1461/+0.1944) (DE-0457). Q1_PAPER_GATE_BLOCKED (4/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R20A-MartingaleSimultaneousSublevelIntersection": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0458"
+      ],
+      "kill_summary": "Wave 3B R20-A (~/collatz_remote_runs/w3_r20/, p=3 M=2..13 r=1..5, p=5 M=2..8 r=1..5, peak RSS 142.93 MB, 5/5 oracle parity max_rel_nm=4.633e-13, max_mean_err=1.947e-13, max_mart_err=2.910e-11, cov_viol=0, inc_viol=0): exact (p-1)^r-way covering inclusion holds unconditionally yet beta_r is phase-inverted (p3_a1 M=12 r=1 t=1.0: 19.039 vs frozen p3_a2: 23.657; r=2: empty vs 231.639; empty on p=5 and t<=0.5 unfrozen), beta_r_int/(p-1)^r sits in [1.008, 1.369] universally at top M across all 5 regimes, mod-p-conditioned matched-quantile I_1/prod p_j repels on both unfrozen and frozen controls (p5_a1 0.075611 < p5_twin 0.085545 at q_p=0.20), and fixed-t dim_glob/AE reflects CDF mass (DE-0458). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R20B-MartingaleNegativeMomentCriticalExponent": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [],
+      "kill_summary": "Still not killed on q_*(3,1), but R21 adds an essential R^2 caution: pure PL R^2 > EXP R^2 cannot distinguish rho_*=1 from rho_*<1 (fails on #650-subcritical p3_a150 and p5_a085). Under joint c+g*M-beta*log(M) fits (cut=5 p=3, cut=4 p=5), p3_a100 stays compatible with rho_*=1 (g=+0.0019+-0.0127, db=-0.030; g=0 crosses 1.017 [cut=5] / 1.068 [cut=4] vs alpha_L2=1.000 and alpha_KP=1.355), and p5_twin is underpowered (g=-0.0120+-0.0419, db=+0.159). collatz_conjecture_closed=false."
+    },
+    "W3-R21-Rank1QSeriesArgminAndInductiveMinBound": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0459"
+      ],
+      "kill_summary": "Wave 4 R21 (~/collatz_remote_runs/w3_r21/, 24 zero-crate Rust runs up to p=3 M=16 [2654.8 MB] and p=5 M=11 [5605.0 MB], max_mean_err<=5.45e-13, max_mart_err<=1.46e-11, 0 exact Fraction mismatches on rank-1 q-series identity): exact H_M = [p(1-q)]^M f0_stat(q) q^{r0-1} P_M(u;q) (P_M in Z_{>=0}[[q]] alpha-independent) explains argmin_r alpha-invariance and nested p-adic balls (p3: 54529036 mod 3^7=565, p5: 215815761 mod 5^5=136), but max_E_min grows linearly (3,5,6,8,9,10,11 for p=3; 4,8,12,16 for p=5), 1-step/r-step escape multipliers along argmin_r are strictly phase-inverted (p3_a2 40.2..660.9 > p3_a1 5.1..13.1; p5_a1 16.3..183.3 > p5_twin 6.1..33.8), and pure PL R^2 beats pure EXP R^2 even on proven-subcritical p3_a150 (0.9913>0.9850, #650 rho<=0.99507) and p5_a085 (0.9882>0.9857, #650 rho<=0.99771). Q1_PAPER_GATE_BLOCKED (3/5), Q1_AUDIT_KILLED, treadmill-audit=BlockedFiniteHorizonTreadmill (while universal PolyMin=>Q1 bridge is ApprovedForLean). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

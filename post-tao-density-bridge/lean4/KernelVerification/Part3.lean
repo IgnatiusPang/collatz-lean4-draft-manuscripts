@@ -57,11 +57,13 @@ import PostTaoBridge.OddCPostExhaustionPlancherelCore
 import PostTaoBridge.OddCProjectiveRenewalDecayCore
 import PostTaoBridge.OddCThreeAdicSimplexPinskerCore
 import PostTaoBridge.OddCSyracuseEulerAndCubicCore
+import PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore
+import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#268`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#270`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -219,5 +221,13 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xvii Closure: Real Euler Product, Dyadic Same-K Collision Lock, & 3-Cubic Ramanujan Annihilation (#268)
 #check @PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core
 #print axioms PostTaoBridge.OddCSyracuseEulerAndCubicCore.odd_c_syracuse_euler_same_k_and_cubic_ramanujan_core
+
+-- Odd-c 1A-xviii Closure: Pre-Exhaustion Coalescence & Terras Stopping-Time Natural Density 1 (#269)
+#check @PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.odd_c_syracuse_pre_exhaustion_coalescence_core
+#print axioms PostTaoBridge.OddCSyracusePreExhaustionCoalescenceCore.odd_c_syracuse_pre_exhaustion_coalescence_core
+
+-- Odd-c 1A-xix Closure: Joint Bi-Radix Carry Transition, Spectral-Gap Bridge, & Exclusion Floor (#270)
+#check @PostTaoBridge.OddCPostExhaustionCarryMixingCore.odd_c_post_exhaustion_carry_mixing_core
+#print axioms PostTaoBridge.OddCPostExhaustionCarryMixingCore.odd_c_post_exhaustion_carry_mixing_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

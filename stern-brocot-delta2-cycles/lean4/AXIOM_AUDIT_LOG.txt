@@ -29729,6 +29729,39 @@ CollatzAnalytic.KrasikovFiniteAlphaDoubleShiftReduction.krasikov_tropical_mpg_mo
 'CollatzAnalytic.KrasikovConductorFourierCocycleBase.krasikov_conductor_fourier_cocycle_base_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core : ∀ {p : ℕ}
+  {α : ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        0 < α →
+          ∀ (M r : ℕ) (t : ℝ),
+            have Ω := fun n => CollatzAnalytic.BellmanHellmannFeynmanGreenKubo.coprimeModP p (1 + n);
+            have φ := fun n i x => CollatzAnalytic.KrasikovMartingaleSublevelIntersection.klBranchMap p n i x;
+            have c := CollatzAnalytic.KrasikovMartingaleSublevelIntersection.cMinBranch p (p - 1) α;
+            CollatzAnalytic.KrasikovMartingaleSublevelIntersection.sublevelSet (Ω (M + r))
+                  (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α (M + r)) (c ^ r * t) ⊆
+                CollatzAnalytic.KrasikovMartingaleSublevelIntersection.rStepIntersection Ω φ M r
+                  (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α M) t ∧
+              ∑ x ∈ Ω (M + r),
+                    ∑ ω,
+                      CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α M
+                        (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.branchPath φ M r ω x) =
+                  ↑(p * (p - 1)) ^ r * ↑(Ω M).card ∧
+                CollatzAnalytic.KrasikovMartingaleSublevelIntersection.sublevelProb (Ω (M + r))
+                      (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α (M + r)) (c ^ r * t) ≤
+                    ↑(CollatzAnalytic.KrasikovMartingaleSublevelIntersection.rStepIntersection Ω φ M r
+                            (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α M) t).card /
+                      ↑(Ω (M + r)).card ∧
+                  ↑(CollatzAnalytic.KrasikovMartingaleSublevelIntersection.rStepIntersection Ω φ M r
+                              (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α M) t).card /
+                        ↑(Ω (M + r)).card ≤
+                      CollatzAnalytic.KrasikovMartingaleSublevelIntersection.sublevelProb (Ω M)
+                        (CollatzAnalytic.KrasikovMartingaleSublevelIntersection.statMart p α M) t ∧
+                    c * ↑(p - 1) ≤ 1
+'CollatzAnalytic.KrasikovMartingaleSublevelIntersection.krasikov_martingale_sublevel_intersection_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

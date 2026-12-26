@@ -66,29 +66,10 @@ private lemma primeTruncKirchhoffOp_sub (p : ℕ) (c : ℤ) (s : ℝ) (A r : ℕ
   rw [primeTruncKirchhoffOp_smul] at h
   simpa [sub_eq_add_neg] using h
 
-private lemma primeCoprimeMean_add' (p r : ℕ) (f g : ℕ → ℝ) :
-    primeCoprimeMean p r (fun x => f x + g x) =
-      primeCoprimeMean p r f + primeCoprimeMean p r g := by
-  unfold primeCoprimeMean; rw [Finset.sum_add_distrib, add_div]
-
 private lemma primeCoprimeMean_sub' (p r : ℕ) (f g : ℕ → ℝ) :
     primeCoprimeMean p r (fun x => f x - g x) =
       primeCoprimeMean p r f - primeCoprimeMean p r g := by
   unfold primeCoprimeMean; rw [Finset.sum_sub_distrib, sub_div]
-
-private lemma primeCoprimeMean_smul' (p r : ℕ) (β : ℝ) (f : ℕ → ℝ) :
-    primeCoprimeMean p r (fun x => β * f x) = β * primeCoprimeMean p r f := by
-  unfold primeCoprimeMean; rw [← Finset.mul_sum, mul_div_assoc]
-
-private lemma primeCoprimeMean_sum' (p r : ℕ) {ι : Type*} (S : Finset ι) (F : ι → ℕ → ℝ) :
-    primeCoprimeMean p r (fun x => ∑ k ∈ S, F k x) =
-      ∑ k ∈ S, primeCoprimeMean p r (F k) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp [primeCoprimeMean]
-  | @insert a T ha ih =>
-      simp_rw [Finset.sum_insert ha]
-      rw [primeCoprimeMean_add', ih]
 
 private lemma primeFibreAvg_add' (p r : ℕ) (f g : ℕ → ℝ) (y : ℕ) :
     primeFibreAvg p r (fun x => f x + g x) y =
@@ -192,7 +173,7 @@ theorem primeWeightedStepOp_preserves_mean_scaled {p : ℕ} (hp : Nat.Prime p) (
     intro a ha
     have ha1 : 1 ≤ a := (Finset.mem_Icc.mp ha).1
     unfold primeSingleExpOp
-    rw [primeCoprimeMean_smul', primeCoprimeMean_sub',
+    rw [primeCoprimeMean_smul, primeCoprimeMean_sub',
       primeTruncKirchhoffOp_preserves_mean_scaled hp hp2 one_pos hc hr,
       primeTruncKirchhoffOp_preserves_mean_scaled hp hp2 one_pos hc hr,
       primeTruncKirchhoffEigenval_at_one, primeTruncKirchhoffEigenval_at_one]
@@ -206,8 +187,8 @@ theorem primeWeightedStepOp_preserves_mean_scaled {p : ℕ} (hp : Nat.Prime p) (
       rw [this]; field_simp [show (2 : ℝ) ^ (a - 1) ≠ 0 by positivity]
     rw [hpow, hpowm]; field_simp [hp_ne, show (2 : ℝ) ^ a ≠ 0 by positivity]; ring
   unfold primeWeightedStepOp primeWeightMean
-  rw [primeCoprimeMean_sum']
-  simp_rw [primeCoprimeMean_smul']
+  rw [primeCoprimeMean_sum]
+  simp_rw [primeCoprimeMean_smul]
   rw [Finset.sum_congr rfl fun a ha => by rw [hsingle a ha], ← Finset.sum_mul]; ring
 
 /-- **Universal `r = 1` Rank-`≤ 1` Formula for Arbitrary Signed Weights.** -/
@@ -370,12 +351,6 @@ theorem primeTruncKirchhoffOp_iterate_succ_eq_smul {p : ℕ} (hp : Nat.Prime p) 
   rw [hrk, primeTruncKirchhoffOp_smul,
     primeTruncKirchhoffWeight_fixed hp hp2 hA hs hr hc y]; ring
 
-private lemma sum_range_sub_succ' (G : ℕ → ℝ) (n : ℕ) :
-    (∑ k ∈ Finset.range n, G k) - (∑ k ∈ Finset.range n, G (k + 1)) = G 0 - G n := by
-  induction n with
-  | zero => simp
-  | succ m ih => rw [Finset.sum_range_succ, Finset.sum_range_succ]; linarith only [ih]
-
 lemma primeTruncKirchhoffOp_sum' (p : ℕ) (c : ℤ) (s : ℝ) (A r : ℕ)
     {ι : Type*} (S : Finset ι) (F : ι → ℕ → ℝ) (y : ℕ) :
     primeTruncKirchhoffOp p c s A r (fun x => ∑ k ∈ S, F k x) y =
@@ -487,7 +462,7 @@ theorem primeSubshiftResolventOp_right_inv {p : ℕ} (hp : Nat.Prime p) (hp2 : p
     · exact Finset.sum_congr rfl fun k _ =>
         (congrFun (Function.iterate_succ_apply' (primeTruncKirchhoffOp p c s A r) k f) y).symm
     · rw [← Function.iterate_succ_apply' (primeTruncKirchhoffOp p c s A r) r f]
-  have htel := sum_range_sub_succ' (fun k => ((primeTruncKirchhoffOp p c s A r)^[k] f) y) r
+  have htel := sum_range_sub_succ (fun k => ((primeTruncKirchhoffOp p c s A r)^[k] f) y) r
   simp only [Function.iterate_zero_apply] at htel
   have hsucc := primeTruncKirchhoffOp_iterate_succ_eq_smul hp hp2 hA hs hr hc f y
   have hne : 1 - primeTruncKirchhoffEigenval p A s ≠ 0 := sub_ne_zero.mpr hlam.symm
@@ -512,7 +487,7 @@ theorem primeSubshiftResolventOp_left_inv {p : ℕ} (hp : Nat.Prime p) (hp2 : p 
           ((primeTruncKirchhoffOp p c s A r)^[k + 1] f) y := fun k => by
     rw [primeTruncKirchhoffOp_iterate_sub,
       ← congrFun (Function.iterate_succ_apply (primeTruncKirchhoffOp p c s A r) k f) y]
-  have htel := sum_range_sub_succ' (fun k => ((primeTruncKirchhoffOp p c s A r)^[k] f) y) r
+  have htel := sum_range_sub_succ (fun k => ((primeTruncKirchhoffOp p c s A r)^[k] f) y) r
   simp only [Function.iterate_zero_apply] at htel
   have hsucc := primeTruncKirchhoffOp_iterate_succ_eq_smul hp hp2 hA hs hr hc f y
   have hne : 1 - primeTruncKirchhoffEigenval p A s ≠ 0 := sub_ne_zero.mpr hlam.symm

@@ -20,8 +20,9 @@ from __future__ import annotations
 import cmath
 from fractions import Fraction
 from functools import reduce
+from itertools import chain
 import math
-from typing import Dict, Optional, Tuple
+from typing import Dict, FrozenSet, Optional, Tuple
 
 from .disjoint_padic_transfer_base import (
     PadicRegimeSpec,
@@ -76,8 +77,40 @@ def kp_entropy(prime_p: int, alpha: float) -> float:
     return math.log(float(prime_p) * (1.0 - q_val)) + (q_val / (1.0 - q_val)) * math.log(q_val)
 
 
-def _pow_cycle(modulus: int, step: int, length: int) -> Tuple[int, ...]:
-    return reduce(lambda acc, _i: acc + ((acc[-1] * step) % modulus,), range(length - 1), (1,))
+def _pow_cycle(modulus: int, step: int, length: int, start: int = 1) -> Tuple[int, ...]:
+    return reduce(lambda acc, _i: acc + ((acc[-1] * step) % modulus,), range(length - 1), (start,))
+
+
+def _ord_mod(modulus: int, base: int) -> int:
+    def _step(state: Tuple[int, int], idx: int) -> Tuple[int, int]:
+        ord_found, cur = state
+        if ord_found != 0:
+            return state
+        nxt = (cur * base) % modulus
+        return (idx + 1, nxt) if nxt == 1 else (0, nxt)
+
+    found, _ = reduce(_step, range(modulus), (0, 1))
+    if found <= 0:
+        raise ValueError(f"base {base} is not coprime to modulus {modulus}.")
+    return found
+
+
+def _mul2_orbits(prime_p: int, k_level: int) -> Tuple[Tuple[int, ...], ...]:
+    pk = prime_p ** k_level
+    d_cyc = _ord_mod(pk, 2)
+
+    def _add_orbit(
+        state: Tuple[FrozenSet[int], Tuple[Tuple[int, ...], ...]],
+        rep: int,
+    ) -> Tuple[FrozenSet[int], Tuple[Tuple[int, ...], ...]]:
+        seen, orbits = state
+        if rep in seen:
+            return state
+        cyc = _pow_cycle(pk, 2, d_cyc, start=rep)
+        return (seen | frozenset(cyc), orbits + (cyc,))
+
+    _seen, orbits = reduce(_add_orbit, coprime_mod_p(prime_p, k_level), (frozenset(), ()))
+    return orbits
 
 
 def _next_h_level_float(
@@ -86,27 +119,30 @@ def _next_h_level_float(
     k_level: int,
     q_val: float,
 ) -> Dict[int, float]:
-    pk = prime_p ** k_level
     pm = prime_p ** (k_level - 1)
-    d_cyc = (prime_p - 1) * pm
+    orbits = _mul2_orbits(prime_p, k_level)
+    d_cyc = len(orbits[0])
     c_od = float(prime_p) * (1.0 - q_val)
     denom = 1.0 - (q_val ** d_cyc)
-    cyc = _pow_cycle(pk, 2, d_cyc)
-    w_arr = tuple(
-        map(
-            lambda r: c_od * h_prev[((2 * r - 1) // prime_p) % pm]
-            if (((2 * r - 1) % prime_p) == 0 and ((((2 * r - 1) // prime_p) % prime_p) != 0))
-            else 0.0,
-            cyc,
-        )
-    )
     q_pows = reduce(lambda acc, _i: acc + (acc[-1] * q_val,), range(d_cyc - 1), (1.0,))
 
-    def _eval_idx(idx: int) -> Tuple[int, float]:
-        tot = sum(map(lambda j: q_pows[j] * w_arr[(idx + j) % d_cyc], range(d_cyc)), 0.0)
-        return (cyc[idx], tot / denom)
+    def _solve_orbit(cyc: Tuple[int, ...]) -> Tuple[Tuple[int, float], ...]:
+        w_arr = tuple(
+            map(
+                lambda r: c_od * h_prev[((2 * r - 1) // prime_p) % pm]
+                if (((2 * r - 1) % prime_p) == 0 and ((((2 * r - 1) // prime_p) % prime_p) != 0))
+                else 0.0,
+                cyc,
+            )
+        )
+        return tuple(
+            map(
+                lambda idx: (cyc[idx], sum(map(lambda j: q_pows[j] * w_arr[(idx + j) % d_cyc], range(d_cyc)), 0.0) / denom),
+                range(d_cyc),
+            )
+        )
 
-    return dict(map(_eval_idx, range(d_cyc)))
+    return dict(chain.from_iterable(map(_solve_orbit, orbits)))
 
 
 def exact_h_sequence_float(prime_p: int, alpha: float, max_m: int) -> Tuple[Dict[int, float], ...]:
@@ -169,7 +205,8 @@ def verify_conductor_fourier_cocycle(
     f_cur = _dense_dft(tuple(map(lambda r: h_cur.get(r, 0.0), range(pk))))
     f_prv = _dense_dft(tuple(map(lambda u: h_prev.get(u, 0.0), range(pm))))
 
-    d_cyc = (prime_p - 1) * pm
+    d_cyc = _ord_mod(pk, 2)
+    n_orbits = ((prime_p - 1) * pm) // d_cyc
     inv2 = (pk + 1) // 2
     denom = 1.0 - (q_val ** d_cyc)
     pref = c_od / (float(prime_p) * denom)
@@ -194,6 +231,8 @@ def verify_conductor_fourier_cocycle(
         "modulus": pk,
         "ram_budget": ram_info,
         "skipped_large_dft": False,
+        "orbit_order": d_cyc,
+        "n_orbits": n_orbits,
         "mean_h_cur": round(mean_h_cur, 12),
         "max_err": max_err,
         "passed": (max_err <= 1e-13) and (abs(mean_h_cur - 1.0) <= 1e-12),
