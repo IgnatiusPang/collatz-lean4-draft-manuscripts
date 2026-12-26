@@ -267,6 +267,41 @@ class TestDisjointEntryBandCoveringModel(unittest.TestCase):
         e7_2 = _entry_lift(7, 1, 2, dict(map(lambda u: (u, lv7_2[u]), eb7_2)))
         tuple(map(lambda w: self.assertEqual(lv7_2[w], e7_2[w]), act7_2))
 
+    def test_sb683_dual_measure_iter_submult_and_doob_invariance(self) -> None:
+        def _l_entry(p: int, b: int, h: Dict[int, Fraction]) -> Dict[int, Fraction]:
+            lv = _kl_bellman_op(p, 1, b, _entry_lift(p, 1, b, h))
+            return dict(map(lambda u: (u, lv[u]), _entry_band(p, 1, b)))
+
+        def _iter_e(p: int, b: int, m: int, h: Dict[int, Fraction]) -> Dict[int, Fraction]:
+            return reduce(lambda acc, _i: _l_entry(p, b, acc), range(m), h)
+
+        lvl1 = ((3, Fraction(2, 7)), (5, Fraction(2206, 13981)), (7, Fraction(92, 42799)))
+        tuple(map(lambda s: self.assertEqual(_l_entry(s[0], 1, {1: Fraction(1)})[1], s[1]), lvl1))
+        p, b, eb, cop, d = 3, 2, _entry_band(3, 1, 2), coprime_mod_p(3, 2), ord_p_2(3)
+        v_e = dict(map(lambda u: (u, Fraction(u + 1, 1)), eb))
+        lv_e = _l_entry(p, b, v_e)
+        ratios = dict(map(lambda u: (u, lv_e[u] / v_e[u]), eb))
+        nu_raw = dict(map(lambda u: (u, Fraction(u + 2, 1)), eb))
+        nu_sum = reduce(lambda a, x: a + x, nu_raw.values(), Fraction(0))
+        cw_nu = reduce(lambda a, u: a + (nu_raw[u] / nu_sum) * ratios[u], eb, Fraction(0))
+        self.assertTrue(min(ratios.values()) <= cw_nu <= max(ratios.values()))
+        p_ratios = tuple(map(lambda u: lv_e[u] / Fraction((u % p) + 1, 1), eb))
+        self.assertTrue(min(p_ratios) <= reduce(lambda a, r: a + r, p_ratios, Fraction(0)) / len(eb) <= max(p_ratios))
+        v_full = _entry_lift(p, 1, b, v_e)
+        lv2_full = _kl_bellman_op(p, 1, b, _kl_bellman_op(p, 1, b, v_full))
+        lv2_e = _iter_e(p, b, 2, v_e)
+        self.assertEqual(lv2_full, _entry_lift(p, 1, b, lv2_e))
+        r2 = tuple(map(lambda u: lv2_e[u] / v_e[u], eb))
+        self.assertLessEqual(min(ratios.values()) ** 2, min(r2))
+        self.assertLessEqual(max(r2), max(ratios.values()) ** 2)
+        h_e = dict(map(lambda u: (u, Fraction(u + 3, 1)), eb))
+        q_full = dict(map(lambda w: (w, v_full[w] / _entry_lift(p, 1, b, h_e)[w]), cop))
+        tuple(map(lambda u: tuple(map(lambda j: self.assertEqual(q_full[_mul2_mod(p, b, j, u)], q_full[u]), range(d))), eb))
+        self.assertTrue(all(map(lambda u: (_mul2_mod(p, b, d, u) in eb) and q_full[u] == v_e[u] / h_e[u], eb)))
+        if HAS_SYMPY:
+            j_s, a_s, v_s, h_s = sp.symbols("j alpha v h", positive=True)
+            self.assertEqual(sp.simplify((2 ** (j_s * a_s) * v_s) / (2 ** (j_s * a_s) * h_s) - v_s / h_s), 0)
+
     def test_ast_line_cap_no_loops_comps_and_apaf(self) -> None:
         loop_types = (ast.For, ast.AsyncFor, ast.While)
         comp_types = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)

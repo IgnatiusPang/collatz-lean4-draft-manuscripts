@@ -30302,6 +30302,96 @@ CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_b
 'CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore.krasikov_entry_band_dual_measure_and_minmax_core : (∀
+    {p B : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          1 ≤ B →
+            0 < α →
+              (∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B, 0 < v u) →
+                CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMin p c B α v ≤
+                    CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B α ∧
+                  CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B α ≤
+                      CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMax p c B α v ∧
+                    ∃ ν₁ ν₂,
+                      CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.IsEntryProbMeasure p c B ν₁ ∧
+                        CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.IsEntryProbMeasure p c B ν₂ ∧
+                          CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryBandExpect p c B ν₁
+                                (CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWRatio p c B α v) =
+                              CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMin p c B α v ∧
+                            CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryBandExpect p c B ν₂
+                                (CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWRatio p c B α v) =
+                              CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMax p c B α v) ∧
+  (∀ {p B m : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          ¬↑p ∣ c →
+            1 ≤ B →
+              1 ≤ m →
+                0 < α →
+                  (∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B, 0 < v u) →
+                    CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMin p c B α v ≤
+                        CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMinIter p c B α m v ^
+                          (1 / ↑m) ∧
+                      CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMinIter p c B α m v ^ (1 / ↑m) ≤
+                          CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B α ∧
+                        CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.klEntryBellmanRadius p c B α ≤
+                            CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMaxIter p c B α m v ^
+                              (1 / ↑m) ∧
+                          CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMaxIter p c B α m v ^
+                              (1 / ↑m) ≤
+                            CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMax p c B α v) ∧
+    (∀ {p B : ℕ} {c : ℤ} {α : ℝ} {v : ℕ → ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            ¬↑p ∣ c →
+              2 ≤ B →
+                0 < α →
+                  (∀ x ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B,
+                      ∀ i < orderOf 2,
+                        v (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p B i x) = 2 ^ (↑i * α) * v x) →
+                    (∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B,
+                        ∀ j < orderOf 2,
+                          CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                              p c B α v (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p B j u) =
+                            CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                              p c B α v u) ∧
+                      (∀ w ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.activeTwoCoset p c B,
+                          w ∉ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B →
+                            Real.logb 2
+                                  (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                    p c B α v w) -
+                                Real.logb 2
+                                  (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                    p c B α v (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B 1 w)) =
+                              0) ∧
+                        ∀ u ∈ CollatzAnalytic.KrasikovHalvingChainEntryBandBase.entryBand p c B,
+                          Real.logb 2
+                                (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                  p c B α v u) -
+                              Real.logb 2
+                                (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                  p c B α v (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B 1 u)) =
+                            Real.logb 2
+                                (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                  p c B α v u) -
+                              Real.logb 2
+                                (CollatzAnalytic.KrasikovBellmanDoobQuotientAndStepRatioMonotonicityCore.bellmanSyracuseQuotient
+                                  p c B α v
+                                  (CollatzAnalytic.KrasikovTwoMapCollatzTransferBase.div2PowP p B (orderOf 2) u))) ∧
+      (∀ (ν : ℕ → ℝ),
+          CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.IsEntryProbMeasure 3 1 1 ν →
+            CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryBandExpect 3 1 1 ν
+                (CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWRatio 3 1 1 1 fun x => 1) =
+              2 / 7) ∧
+        (CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMin 3 1 2 1 fun x => 1) ≤
+            (CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMinIter 3 1 2 1 2 fun x => 1) ^ (1 / 2) ∧
+          (CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase.entryCWMinIter 3 1 2 1 2 fun x => 1) ^ (1 / 2) ≤
+            CollatzAnalytic.KrasikovBellmanSpectralEquivBase.klBellmanRadius 3 1 2 1
+'CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore.krasikov_entry_band_dual_measure_and_minmax_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

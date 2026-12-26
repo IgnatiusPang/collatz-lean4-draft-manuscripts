@@ -16,10 +16,10 @@ description: >-
 
 # Barrier-Breaking Mathematical Invention Workflow (`collatz-barrier-breaking-math`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open post-`#615` core (`980 = 682 SB + 298 PT`, `SB #682`, Tao Remark 1.16 closed, `DE-0001..DE-0507`, `13 / 73` `Q1` `RETIRED`, `60` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open post-`#615` core (`981 = 683 SB + 298 PT`, `SB #683`, Tao Remark 1.16 closed, `DE-0001..DE-0509`, `13 / 74` `Q1` `RETIRED`, `61` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
 
 > [!IMPORTANT]
-> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`13 / 73`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `58` sit at `1` kill (`DE-0436..DE-0507`), `W3-R20B`/`W3-R35C` at `0`. Require outside machinery past `DE-0001..DE-0507`.
+> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`13 / 74`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `59` sit at `1` kill (`DE-0436..DE-0508`), `W3-R20B`/`W3-R35C` at `0`. Require outside machinery past `DE-0001..DE-0509`.
 
 > [!NOTE]
 > **Three Final Cliff-Face Walls (Post-`#615`):**
@@ -35,7 +35,7 @@ $$\exists L_0 \in \mathbb{N},\ \forall L \ge L_0,\ \forall w \in \mathcal{C}_L^{
 
 where $x_0, \dots, x_L$ are pairwise distinct and $2^L \mid 3^{m_L(w)} z_L^{+1}(w) + C_L(w)$.
 
-**Do not re-solve settled baselines (full details in [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md)):** periodic cycles and $0^+$ vs. $0^-$ poles (`#594`, `#596`), polynomial tube and past-future MITM lock (`#594`, `#597`), `96.37%` single-slice $L^4$ Mellin clearance (`#595`), elementary $2$-adic peeling and super-logarithmic zero runs (`#598`, `#622`), `00`-free supercritical decay (`#615`), sharp `k_00` and 2D `(k_00, k_000)` frontiers (`#620`, `#621`), and `#601..#614` equidistribution.
+**Do not re-solve settled baselines (see [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md)):** periodic cycles/`0^+` vs. `0^-` (`#594`, `#596`), polynomial tube/MITM (`#594`, `#597`), `96.37%` $L^4$ Mellin (`#595`), `2`-adic peeling (`#598`, `#622`), `00`-free decay (`#615`), `(k_00, k_000)` frontiers (`#620`, `#621`), and `#601..#614`.
 
 ## 2. The Three Post-`#598` Canonical $+\varepsilon$ Baby Problems
 
@@ -68,10 +68,11 @@ where $x_0, \dots, x_L$ are pairwise distinct and $2^L \mid 3^{m_L(w)} z_L^{+1}(
 10. **`W1C-R29A` (`DE-0481`, `1` kill, `3/6`):** Complex $f$ on $3+4\mathbb{Z}$ ($L\ge 3$) keeps `#615` `50/50` equipartition; Rudin-Shapiro `12`-state automaton gives $\mu_{\mathrm{RS}}(b;+1)=O(2^{-0.2697b})$ oscillating, $\mu_{\mathrm{RS}}(b;-1)=2^{2-b}$, full foil overlap.
 11. **`W1C-R30A` (`DE-0484`, `1` kill, `3/6`):** $x_L^{(c)}$ and $\Delta_L^{(c)}$ escape $3+4\mathbb{Z}$ support yet $\eta_{\mathrm{RI}}$ oscillates around `0` (`c=25`: `+0.1056`), `dl_win ~ 0.25` is wraparound ($I_{\mathrm{pair}}\le 0$), $2\Delta_L^{(c)}-3^{m_L}$ stays antisymmetric, full foil overlap.
 12. **`W1C-R32C` (`DE-0490`, `1` kill, `3/6`):** Unnormalised $|x_i-x_j|\ge 1$ creates slack `c-1`; $g_{\min}R_{\mathrm{even}}$ is odd-$c$ invariant, `pillar4_defect=0`; antipodal pairing kills odd-$a$ sums at `L=6,14`; `both_exc` keeps `c<->-c` conjugation; `1/z` puts `63%..75%` mass near `0^+`.
+13. **`W1C-R40B` (`DE-0509`, `1` kill, `3/6`):** Signed carry words `T_L,Q_L,S_L^{add},T_L^{rev}` break odd-$c$ scaling yet $0\notin(S+S)\bmod 2^k\implies\eta_{\mathrm{RI}}=0$ kills `T_L,Q_L,S_L^{add}` for all $c>0$; $v_2(z_L^{(+1)}+1)=\mathrm{lead}_1(w)$ identically; $k_2=0$ is a static $c=+1$ artefact; full foil overlap.
 
 ### 3.2 Wall 2 `Seam2B` Guardrails (Positive Cycles Only, Conditional on `EffectiveABC` & $\mu(\log 2/\log 3) = 2$)
 Do **not** retry these retired Wall 2 routes (`proof_lab paper-gate` `BLOCKED`):
-- **`DE-0335`:** Disjoint deviation-cone packing along `3R - 1` shadows (dominated by `#539` and evaded by sparse fast divergence).
+- **`DE-0335`:** Disjoint deviation-cone packing along `3R - 1` (dominated by `#539`).
 - **`DE-0346`:** Generic 3-block periodic `(P_1^{L_1}, P_2^{L_2}, P_3^{L_3})` Baker/Schlickewei locks (fail `+1`-specific separation vs. `3x - 1` and `5x + 1`).
 - **`DE-0348`:** Tightening `#539` + `#541` + `#635` + `3R - 1` valley-tail summability past `u(N)^{-0.050044}` (holds verbatim for every odd `c > 0`).
 - **`DE-0351`:** Pure rationality (`alpha_c in Q`) exclusions on the `3R - c` remainder cascade (scale-invariant under `(u_N, alpha_c, R_N, c) -> (c u_N, c alpha_c, c R_N, c)`).

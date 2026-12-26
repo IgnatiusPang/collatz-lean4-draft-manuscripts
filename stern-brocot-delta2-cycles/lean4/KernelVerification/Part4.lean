@@ -59,6 +59,7 @@ import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
 import CollatzAnalytic.KrasikovHalvingChainEntryBandCore
 import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore
 import CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore
+import CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -120,7 +121,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#678` (`KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core`), and
 - `#679` (`KrasikovPoleConditionalEntropyFloorCore`), and
 - `#680` (`KrasikovHalvingChainEntryBandCore`), and
-- `#681` (`KrasikovCoveringEntropyAndMinSumShiftCore`).
+- `#681` (`KrasikovCoveringEntropyAndMinSumShiftCore`), and
+- `#682` (`KrasikovEntryBandBellmanConeInvarianceCore`), and
+- `#683` (`KrasikovEntryBandDualMeasureAndMinmaxCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -347,4 +350,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 #check @CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core
 #print axioms CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore.krasikov_entry_band_bellman_cone_invariance_core
 
-/- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/
+-- Entry-Band Collatz-Wielandt Duality, Dual Measures, Iterated Cone Bounds & Doob Halving Invariance (#683)
+#check @CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore.krasikov_entry_band_dual_measure_and_minmax_core
+#print axioms CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore.krasikov_entry_band_dual_measure_and_minmax_core
+
+/- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

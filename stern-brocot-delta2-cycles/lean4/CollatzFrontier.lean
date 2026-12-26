@@ -70,6 +70,8 @@ import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftBase
 import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore
 import CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceBase
 import CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore
+import CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxBase
+import CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 /-!
@@ -127,7 +129,8 @@ unconditional Way 1 additive-block convolution Fourier factorisation, `r = 2` Pa
 unconditional Cramer-Kakutani pole-conditional digit-entropy floor (`α > log_2(p / (p - 1))`), exact `poleHalfModP` off-shell `×2`-invariance, certified `p = 3` (`α = 1`, exact `M = 0` `11/21` witness), `p = 5` (`α = s_*(5)`), and dead-coset `p = 7` witnesses, and non-circular contrast with `SB #676` (`#679`, `collatz_conjecture_closed = false`), and
 unconditional halving-chain `2`-power scaling, universal off-shell conditional-entropy invariance, `entryBand ↔ exitBand` bijection and non-Wieferich shell sandwich, primitive-root global minimum confinement to `c mod p` (`p = 3, 5` instantiated), `p = 7` dead-coset sharpness, abstract `k_max(M)` band-excursion lower bound, and direct reduction into `SB #676` (`#680`, `collatz_conjecture_closed = false`), and
 unconditional exact `S_min_X` halving-shift identity, entry-band global-maximum confinement, non-Wieferich `mod p^2` `x_last` witness anatomy (`p = 3` at `7 mod 9`, `p = 5` at `11 mod 25`) plugged into `SB #680`, exact and cumulative binomial covering pigeonhole lower bounds, exact binary-entropy root `gammaBinom p`, certified rational brackets `(1.64, 1.70)` (`p = 3`) and `(2.36, 2.40)` (`p = 5`), pure-`Nat` power certificates, and eventual sharpness witnesses (`#681`, `collatz_conjecture_closed = false`), and
-unconditional Side-A `2^{+j α}` halving-chain cone invariance of `klBellmanOp`, exact intertwining `L_B(E(h)) = E(L_{entry, B}(h))` on `activeTwoCoset`, exact `(p - 1)×` cardinality and spectral compression `klEntryBellmanRadius p c B α = klBellmanRadius p c B α` for primitive-root odd primes (`p = 3, 5`), exact level-`1` (`w17b`/`w18c` `B = 2`) witnesses (`2 / 7` at `p = 3`, `2206 / 13981` at `p = 5`), `B = 2` bounds, and `p = 7` dead-coset sharpness (`orderOf (2 : ZMod 7) = 3 < 6`, `klBellmanRadius 7 1 B 1 = 0 < klEntryBellmanRadius 7 1 B 1`, `#682`, `collatz_conjecture_closed = false`) theorems.
+unconditional Side-A `2^{+j α}` halving-chain cone invariance of `klBellmanOp`, exact intertwining `L_B(E(h)) = E(L_{entry, B}(h))` on `activeTwoCoset`, exact `(p - 1)×` cardinality and spectral compression `klEntryBellmanRadius p c B α = klBellmanRadius p c B α` for primitive-root odd primes (`p = 3, 5`), exact level-`1` (`w17b`/`w18c` `B = 2`) witnesses (`2 / 7` at `p = 3`, `2206 / 13981` at `p = 5`), `B = 2` bounds, and `p = 7` dead-coset sharpness (`orderOf (2 : ZMod 7) = 3 < 6`, `klBellmanRadius 7 1 B 1 = 0 < klEntryBellmanRadius 7 1 B 1`, `#682`, `collatz_conjecture_closed = false`), and
+unconditional Side-A entry-band Collatz-Wielandt weak duality and dual-measure minmax sandwich (same-level and parent-projected, plus policy-dual upper bound), exact `m`-step intertwining `L_B^[m] (E h) = E (L_entry^[m] h)` on `coprimeModP`, supermultiplicativity/submultiplicativity and non-circular `m`-step cone sandwich `entryCWMin v ≤ (entryCWMinIter m v)^{1/m} ≤ ρ_entry(B) ≤ (entryCWMaxIter m v)^{1/m} ≤ entryCWMax v`, exact `α`-bit halving-chain cancellation in `bellmanSyracuseQuotient` and `statDoobQuotient` isolating residual `log2 q_B` oscillation strictly to lift-branch mismatches on `E_B`, level-`1` tightness witnesses (`p = 3, 5, 7`), and `p = 3, B = 2` non-vacuity witness (`#683`, `collatz_conjecture_closed = false`) theorems.
 -/
 
-/- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-26 -/
+/- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-27 -/
