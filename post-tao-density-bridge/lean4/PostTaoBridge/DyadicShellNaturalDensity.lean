@@ -305,7 +305,8 @@ private lemma natCount_le_sum_dyadicShell (E : Set ℕ) {N K : ℕ} (hN : N < 2 
         ≤ ((Finset.range K).biUnion (dyadicShell E)).card := Finset.card_le_card hsub
     _ ≤ ∑ k ∈ Finset.range K, (dyadicShell E k).card := Finset.card_biUnion_le
 
-private lemma sum_two_pow_range (m : ℕ) : (∑ k ∈ Finset.range m, (2 : ℝ) ^ k) = (2 : ℝ) ^ m - 1 := by
+/-- Geometric series identity `∑ k ∈ Finset.range m, (2 : ℝ)^k = 2^m - 1`. -/
+lemma sum_two_pow_range (m : ℕ) : (∑ k ∈ Finset.range m, (2 : ℝ) ^ k) = (2 : ℝ) ^ m - 1 := by
   induction m with
   | zero => simp
   | succ m ih =>

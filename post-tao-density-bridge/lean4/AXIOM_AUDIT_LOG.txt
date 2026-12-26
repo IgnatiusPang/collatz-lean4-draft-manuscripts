@@ -5969,3 +5969,296 @@ PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridg
 'PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCStrictValleyPairwiseABCRepulsion.odd_c_strict_valley_pairwise_abc_localised_exclusion_core : (∀
+    (w : List Bool),
+    PostTaoBridge.StrictValleyDriftBase.IsStrictValleyWord w →
+      2 * PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum w ≤
+        PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w *
+          3 ^ PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes w) ∧
+  (∀ (h s : ℝ), 949 / 1000 ≤ h → h ≤ 1 → 949 / 1051 ≤ max (1 - (1 - h) * s) (h * s / 2) ∧ 81 / 100 < 949 / 1051) ∧
+    (∀ (c : ℕ),
+        1 ≤ c →
+          ∀ (K_abc ε : ℝ),
+            1 ≤ K_abc →
+              0 < ε →
+                (∀ (a b r : ℕ),
+                    1 ≤ a →
+                      1 ≤ b →
+                        a + b = r →
+                          a.Coprime b →
+                            ↑r ≤
+                              K_abc * ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical (a * b * r)) ^ (1 + ε)) →
+                  ∀ (A S p₁ b_after Δx₀ Δx_S U_abs : ℕ),
+                    1 ≤ Δx₀ →
+                      1 ≤ Δx_S →
+                        1 ≤ U_abs →
+                          ∀ (X Y Z : ℤ),
+                            X + Y = Z →
+                              X.natAbs = 3 ^ A * Δx₀ →
+                                Y.natAbs = c * 2 ^ p₁ * 3 ^ b_after * U_abs →
+                                  Z.natAbs = 2 ^ S * Δx_S →
+                                    2 ^ S ≤
+                                      ↑Δx₀ * K_abc *
+                                        (36 * ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical c) * ↑Δx₀ *
+                                              ↑Δx_S *
+                                            ↑U_abs) ^
+                                          (1 + ε)) ∧
+      (PostTaoBridge.StrictValleyPairwiseABCRepulsion.StandardABCConjecture →
+          ∀ (c : ℕ),
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (α η M_drift : ℝ),
+                  3 < α →
+                    0 < η →
+                      η < α - 3 →
+                        1 ≤ M_drift →
+                          ∃ K₀,
+                            ∀ (K S A : ℕ),
+                              K₀ ≤ K →
+                                1 ≤ S →
+                                  A ≤ S →
+                                    α * ↑K ≤ ↑S →
+                                      3 ^ A ≤ M_drift * 2 ^ S →
+                                        ∀ (pref mid mid' suff : List Bool) (p₁ W x₀ x'₀ x_S x'_S : ℕ),
+                                          pref.length = p₁ →
+                                            mid.length = W →
+                                              mid'.length = W →
+                                                (pref ++ mid ++ suff).length = S →
+                                                  PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                                        (pref ++ mid ++ suff) =
+                                                      A →
+                                                    PostTaoBridge.CycleWordEntropyAnnihilation.wordOnes
+                                                          (pref ++ mid' ++ suff) =
+                                                        A →
+                                                      PostTaoBridge.StrictValleyDriftBase.IsStrictValleyWord
+                                                          (pref ++ mid ++ suff) →
+                                                        PostTaoBridge.StrictValleyDriftBase.IsStrictValleyWord
+                                                            (pref ++ mid' ++ suff) →
+                                                          pref ++ mid ++ suff ≠ pref ++ mid' ++ suff →
+                                                            2 ^ K ≤ x₀ →
+                                                              x₀ < 2 ^ (K + 1) →
+                                                                2 ^ K ≤ x'₀ →
+                                                                  x'₀ < 2 ^ (K + 1) →
+                                                                    x'_S ≠ x_S →
+                                                                      2 ^ S * x_S =
+                                                                          3 ^ A * x₀ +
+                                                                            c *
+                                                                              PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                                                                                (pref ++ mid ++ suff) →
+                                                                        2 ^ S * x'_S =
+                                                                            3 ^ A * x'₀ +
+                                                                              c *
+                                                                                PostTaoBridge.CycleWordEntropyAnnihilation.bohmShortNum
+                                                                                  (pref ++ mid' ++ suff) →
+                                                                          ↑W ≤
+                                                                              (α - 3 - η) / (Real.log 6 / Real.log 2) *
+                                                                                ↑K →
+                                                                            False) ∧
+        ((3 + 125 = 128 ∧
+              Nat.Coprime 3 125 ∧
+                ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 125 * 128)) ^ (7 / 5) < 128) ∧
+            (PostTaoBridge.OddCBohmValleyDriftBase.HasOddCCycleWith 5 1 1 3 ∧
+                PostTaoBridge.OddCBohmValleyDriftBase.HasOddCCycleWith 5 19 3 5 ∧
+                  PostTaoBridge.OddCBohmValleyDriftBase.HasOddCCycleWith 5 23 3 5) ∧
+              27 + 5 = 32 ∧
+                Nat.Coprime 27 5 ∧ PostTaoBridge.ConditionalCycleFiniteness.primeRadical (27 * 5 * 32) ≤ 30) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCStrictValleyPairwiseABCRepulsion.odd_c_strict_valley_pairwise_abc_localised_exclusion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.odd_c_two_three_adic_resonance_decoupling_core : (∀
+    (c t x₀ N : ℕ),
+    c % 2 = 1 →
+      1 ≤ x₀ →
+        x₀ % 2 = 1 →
+          N ≤ t →
+            have ks := PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c t x₀;
+            have K := ks.sum;
+            have x_t := (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] x₀;
+            ks.length = t ∧
+              (∀ a ∈ ks, 1 ≤ a) ∧
+                2 ^ K * x_t = 3 ^ t * x₀ + PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c ks ∧
+                  ↑x_t = (2 ^ K)⁻¹ * ↑(PostTaoBridge.OddCHalvingTupleTransferBase.syracuseTupleCC c ks)) ∧
+  (∀ (c k : ℕ) (ks : List ℕ),
+      c % 2 = 1 →
+        2 ≤ k →
+          (∀ a ∈ ks, 1 ≤ a) →
+            ks.sum ≤ k - 2 →
+              have K := ks.sum;
+              have hits :=
+                {x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k |
+                  PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c ks.length x = ks};
+              (∃! r,
+                  r < 2 ^ (K + 1) ∧
+                    r % 2 = 1 ∧
+                      ∀ x ∈ PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k,
+                        PostTaoBridge.OddCHalvingTupleTransferBase.syrHalvingTupleC c ks.length x = ks ↔
+                          x % 2 ^ (K + 1) = r) ∧
+                hits.card = 2 ^ (k - 2 - K) ∧
+                  ↑hits.card / ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k).card = 2 ^ (-↑K) ∧
+                    |↑hits.card / ↑(PostTaoBridge.TwoThreeAdicResonanceDecoupling.oddDyadicShell k).card - 2 ^ (-↑K)| ≤
+                      2 ^ (-↑(k - 2))) ∧
+    (∀ (c N k : ℕ),
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            1 ≤ N →
+              2 ≤ k →
+                ∑ y,
+                    |PostTaoBridge.OddCRenewalAndClimbingCore.shellSyrDistC c N k y -
+                        PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N y| ≤
+                  4 * ↑k ^ N * 2 ^ (-↑k / 2)) ∧
+      (∀ (c N : ℕ),
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              1 ≤ N →
+                PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c c = c ∧
+                  PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N ↑c ≤ 1 / 3 ∧
+                    (∀ (z : ZMod (3 ^ N)),
+                        PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N z ≤ 2 / 3) ∧
+                      ∀ (T : Finset (ZMod (3 ^ N))) (p : ZMod (3 ^ N) → ℝ) (α : ℝ),
+                        ∑ y, p y = 1 →
+                          α ≤ ∑ y ∈ T, p y →
+                            2 *
+                                (α -
+                                  ∑ y ∈ T,
+                                    PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N y) ≤
+                              ∑ y,
+                                |p y -
+                                    PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N y|) ∧
+        (∀ (c N : ℕ) (T Ω : Finset ℕ) (w : ℕ → ℝ),
+            c % 3 ≠ 0 →
+              1 ≤ N →
+                (∀ x ∈ T, PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c x ∈ T) →
+                  (∀ x ∈ Ω, 0 ≤ w x) →
+                    ∑ x ∈ Ω, w x = 1 →
+                      (∀ (s : ℕ) (y : ZMod (3 ^ N)),
+                          0 ≤ PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω w s y) ∧
+                        (∀ (s : ℕ),
+                            ∑ y,
+                                PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω w s
+                                  y =
+                              1) ∧
+                          (∀ (s : ℕ),
+                              (∀ x ∈ Ω, (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] x ∉ T) →
+                                ∀ (y : ZMod (3 ^ N)),
+                                  PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω w s
+                                      y =
+                                    ∑ x ∈ Ω,
+                                      if ↑((PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] x) = y then
+                                        w x
+                                      else 0) ∧
+                            (∀ (s : ℕ),
+                                (∀ x ∈ Ω, (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] x ∈ T) →
+                                  (∀ (t : ℕ),
+                                      PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω
+                                          w (s + t) =
+                                        (PostTaoBridge.OddCModularTwistedTransferCore.syracuseRenewalOpC (↑c) N)^[t]
+                                          (PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N
+                                            T Ω w s)) ∧
+                                    PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω w
+                                        (s + N) =
+                                      PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N) ∧
+                              ∀ (s : ℕ),
+                                ∑ y,
+                                    |PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.stoppedCoupledDistC c N T Ω w
+                                          (s + N) y -
+                                        PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC (↑c) N
+                                          y| ≤
+                                  2 *
+                                    (1 -
+                                      ∑ x ∈ Ω,
+                                        if (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] x ∈ T then w x
+                                        else 0)) ∧
+          (∀ (c : ℕ),
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  ∀ (C δ : ℝ) (k₁ : ℕ),
+                    0 < C →
+                      1 < δ →
+                        (∀ k ≥ k₁,
+                            ↑{n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                                    ∀ (t : ℕ),
+                                      n ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n}.card ≤
+                              C * 2 ^ ((1 - δ) * ↑k)) →
+                          (∃ k₀ ≥ k₁,
+                              ∀ k ≥ k₀,
+                                {n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)) |
+                                      ∀ (t : ℕ),
+                                        n ≤
+                                          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n}.card =
+                                  0) ∧
+                            (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                                ¬(1 ≤ n ∧
+                                    ∀ (t : ℕ),
+                                      n ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[t] n)) ∧
+                              ∃ S_max X_max,
+                                ∀ (n S : ℕ),
+                                  1 ≤ n →
+                                    1 ≤ S →
+                                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[S] n = n →
+                                        PostTaoBridge.OddCPeriodicSeedFrontierCore.minimalShortcutPeriodC c n ≤ S_max ∧
+                                          n ≤ X_max) ∧
+            ∑ y ∈ Finset.image (fun x => ↑x) PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.fiveTrapSet,
+                  PostTaoBridge.OddCModularTwistedTransferCore.stationarySyracuseMeasureC 5 2 y <
+                1 ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.odd_c_two_three_adic_resonance_decoupling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core : (∀
+    (c p i j : ℕ),
+    c *
+        (PostTaoBridge.WittSimplexDualWeightCore.wittDegWeight p j *
+            PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight p i +
+          PostTaoBridge.WittSimplexDualWeightCore.wittDegWeight p i *
+            PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight p j) =
+      c * PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight p (i + j)) ∧
+  (∀ (m : ℕ), 1 ≤ m → PostTaoBridge.WittSimplexDualWeightCore.wittSimplexFourthMomentBound m ≤ 4 / Real.log ↑(m + 1)) ∧
+    (∀ (c : ℕ),
+        c % 3 ≠ 0 →
+          padicValNat 3 c = 0 ∧
+            PostTaoBridge.WittSimplexDualWeightCore.wittDegWeight 3 (padicValNat 3 c) = 1 ∧
+              PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight 3 (padicValNat 3 c) = 0 ∧
+                ∀ (n : ℕ), 1 ≤ n → padicValNat 3 (c * n) = padicValNat 3 n) ∧
+      (∀ (c e : ℕ) (D₀ ε z_G i₀ δ_c : ℝ),
+          c % 3 ≠ 0 →
+            0 ≤ D₀ →
+              (1 / 2 - ε / 4) * ↑e * D₀ ≤ z_G * D₀ + i₀ + δ_c →
+                z_G ≤ 1 / 2 + 3 * ε * ↑e / 4 →
+                  ((↑e - 1) / 2 - ε * ↑e) * D₀ - δ_c ≤ i₀ ∧
+                    ∀ (G : ℕ), 1 ≤ G → padicValNat 3 (c * G ^ e) = e * padicValNat 3 G) ∧
+        (∀ (c r : ℕ) (H R : ℝ) (bLog uLog : Fin r → ℝ),
+            1 ≤ c →
+              1 ≤ r →
+                0 < H →
+                  0 ≤ R →
+                    ∑ m, (bLog m - uLog m) ≤ ↑(r - 1) * H →
+                      ∑ m, uLog m < R + Real.log ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical c) →
+                        PostTaoBridge.WittSimplexDualWeightCore.multiTermWittQuality r H
+                            (R + Real.log ↑(PostTaoBridge.ConditionalCycleFiniteness.primeRadical c))
+                            (H + ∑ m, bLog m) <
+                          1) ∧
+          (∀ (c A S x₀ C x_S : ℕ),
+              1 ≤ c →
+                PostTaoBridge.ConditionalCycleFiniteness.primeRadical c = c →
+                  3 ^ A * x₀ + C = 2 ^ S * x_S →
+                    2 ^ S * x_S < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * x₀ * C * 2 * x_S) →
+                      c.Coprime (3 * x₀ * C * 2 * x_S) →
+                        3 ^ A * (c * x₀) + c * C = 2 ^ S * (c * x_S) ∧
+                          2 ^ S * (c * x_S) <
+                            PostTaoBridge.ConditionalCycleFiniteness.primeRadical (c * (3 * x₀ * C * 2 * x_S))) ∧
+            ((3 ^ 11 * 511 + 179707 = 2 ^ 16 * 1384 ∧
+                  2 ^ 16 * 1384 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 511 * 179707 * 2 * 1384)) ∧
+                (3 ^ 11 * 523 + 5 * 292363 = 2 ^ 16 * 1436 ∧
+                    2 ^ 16 * 1436 <
+                      PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 523 * (5 * 292363) * 2 * 1436)) ∧
+                  (2 ^ 3 * 1 < PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 1 * (5 * 1) * 2 * 1) ∧
+                      PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 19 * (5 * 19) * 2 * 19) < 2 ^ 5 * 19 ∧
+                        PostTaoBridge.ConditionalCycleFiniteness.primeRadical (3 * 23 * (5 * 23) * 2 * 23) <
+                          2 ^ 5 * 23) ∧
+                    padicValNat 3 3 = 1 ∧
+                      PostTaoBridge.WittSimplexDualWeightCore.wittEnergyWeight 3 (padicValNat 3 3) = 3) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

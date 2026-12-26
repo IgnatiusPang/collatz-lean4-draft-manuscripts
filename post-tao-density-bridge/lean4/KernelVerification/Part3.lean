@@ -49,11 +49,15 @@ import PostTaoBridge.OddCValleySparsityAndCycleCollapseCore
 import PostTaoBridge.OddCShortIntervalBranchReturnCore
 import PostTaoBridge.OddCDirichletMultiPrimeAndCrtCore
 import PostTaoBridge.OddCSmoothBiRadixCrtCore
+import PostTaoBridge.OddCStrictValleyPairwiseABCRepulsion
+import PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingBase
+import PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore
+import PostTaoBridge.OddCWittSimplexDualWeightCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#261`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#264`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -183,5 +187,17 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-x Closure: Unit-Slope Translation Barrier, gcd(2^S - 3^m, c) Splitting, Smooth Bi-Radix CRT, 3-Adic Tail-Pinch Uniqueness, & Twisted Horner Bridge (#261)
 #check @PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core
 #print axioms PostTaoBridge.OddCSmoothBiRadixCrtCore.odd_c_smooth_biradix_crt_and_horner_bridge_core
+
+-- Odd-c 1A-xi Closure: Pairwise Strict-Valley ABC Cluster Exclusion, primeRadical c Tracking, & c=5 Primitive Witness (#262)
+#check @PostTaoBridge.OddCStrictValleyPairwiseABCRepulsion.odd_c_strict_valley_pairwise_abc_localised_exclusion_core
+#print axioms PostTaoBridge.OddCStrictValleyPairwiseABCRepulsion.odd_c_strict_valley_pairwise_abc_localised_exclusion_core
+
+-- Odd-c 1A-xii Closure: 2-Adic/3-Adic Resonance Decoupling, Finite Trap-Set Bias Barrier, Stopped Carry-Regeneration Coupling, & Lock B Dichotomy (#263)
+#check @PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.odd_c_two_three_adic_resonance_decoupling_core
+#print axioms PostTaoBridge.OddCTwoThreeAdicResonanceDecouplingCore.odd_c_two_three_adic_resonance_decoupling_core
+
+-- Odd-c 1A-xiii Closure: Dual Witt-Jet Simplex, Zero 3-Adic Verschiebung Shift, Radical-c Multi-Block Conservation, & 3x+5 Witnesses (#264)
+#check @PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core
+#print axioms PostTaoBridge.OddCWittSimplexDualWeightCore.odd_c_witt_simplex_dual_weight_and_multiblock_barrier_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

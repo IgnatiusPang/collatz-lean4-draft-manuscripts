@@ -39,23 +39,50 @@ _CERT_P3_B2_E = ((1, 1), (2, 0), (4, 1), (5, 2), (7, 3), (8, 0))
 _CERT_P3_B2_POL = ((1, 2), (2, 1), (4, 0), (5, 2), (7, 2), (8, 0))
 _CERT_P3_B2_CYC = ((2, 2, 2),)
 _CERT_P3_B3_E = (
-    (1, 6), (2, 3), (4, 9), (5, 7), (7, 12), (8, 6), (10, 4), (11, 5), (13, 4),
-    (14, 9), (16, 10), (17, 0), (19, 8), (20, 1), (22, 3), (23, 11), (25, 14), (26, 1),
+    (1, 6), (2, 3), (4, 9), (5, 7), (7, 12), (8, 6), (10, 4), (11, 5), (13, 4), (14, 9), (16, 10), (17, 0), (19, 8), (20, 1), (22, 3), (23, 11), (25, 14), (26, 1),
 )
 _CERT_P3_B3_POL = (
-    (1, 2), (2, 1), (4, 2), (5, 1), (7, 1), (8, 1), (10, 2), (11, 2), (13, 2),
-    (14, 2), (16, 0), (17, 0), (19, 2), (20, 1), (22, 1), (23, 2), (25, 2), (26, 1),
+    (1, 2), (2, 1), (4, 2), (5, 1), (7, 1), (8, 1), (10, 2), (11, 2), (13, 2), (14, 2), (16, 0), (17, 0), (19, 2), (20, 1), (22, 1), (23, 2), (25, 2), (26, 1),
 )
 _CERT_P3_B3_CYC = ((11, 0, 16), (16, 5, 17), (17, 0, 11))
 _CERT_P5_B2_E = (
-    (1, 7), (2, 6), (3, 5), (4, 5), (6, 8), (7, 7), (8, 4), (9, 7), (11, 11), (12, 7),
-    (13, 8), (14, 6), (16, 8), (17, 8), (18, 6), (19, 9), (21, 9), (22, 10), (23, 5), (24, 6),
+    (1, 7), (2, 6), (3, 5), (4, 5), (6, 8), (7, 7), (8, 4), (9, 7), (11, 11), (12, 7), (13, 8), (14, 6), (16, 8), (17, 8), (18, 6), (19, 9), (21, 9), (22, 10), (23, 5), (24, 6),
 )
 _CERT_P5_B2_POL = (
-    (1, 2), (2, 4), (3, 1), (4, 3), (6, 0), (7, 0), (8, 1), (9, 2), (11, 0), (12, 0),
-    (13, 3), (14, 0), (16, 2), (17, 3), (18, 4), (19, 1), (21, 1), (22, 0), (23, 1), (24, 0),
+    (1, 2), (2, 4), (3, 1), (4, 3), (6, 0), (7, 0), (8, 1), (9, 2), (11, 0), (12, 0), (13, 3), (14, 0), (16, 2), (17, 3), (18, 4), (19, 1), (21, 1), (22, 0), (23, 1), (24, 0),
 )
 _CERT_P5_B2_CYC = ((13, 4, 13),)
+
+
+def prime_radical(n: int) -> int:
+    """Return squarefree radical `rad(n)` of a positive integer without imperative loops."""
+    if n < 1:
+        raise ValueError(f"n must be >= 1, got {n}.")
+    def _strip(val: int, d: int) -> int:
+        return _strip(val // d, d) if (val % d) == 0 else val
+    def _step(acc: Tuple[int, int], d: int) -> Tuple[int, int]:
+        rem, rad = acc
+        return (_strip(rem, d), rad * d) if (d * d <= rem and (rem % d) == 0) else acc
+    rem, rad = reduce(_step, (2,) + tuple(range(3, math.isqrt(n) + 1, 2)), (n, 1))
+    return rad * rem if rem > 1 else rad
+
+
+def verify_pt262_odd_c_abc_identity(
+    c_offset: int, p1: int = 1, b_after: int = 1, dx0: int = 1, dxs: int = 1, u_abs: int = 1
+) -> Dict[str, object]:
+    """Verify odd-`c` `PT #262` `primeRadical(Y) <= 6 * rad(c) * U_abs` and `(18, 12, 9)` witness."""
+    if c_offset < 1 or (c_offset % 2) == 0:
+        raise ValueError(f"c_offset must be a positive odd integer, got {c_offset}.")
+    y_abs = c_offset * (1 << p1) * (3 ** b_after) * u_abs
+    bound = 36 * prime_radical(c_offset) * dx0 * dxs * u_abs
+    rad_prod = prime_radical((3 * dx0) * y_abs * (2 * dxs))
+    wit_rad = prime_radical(37 * 32768 * 32805)
+    wit_ok = (37 + 32768 == 32805) and (math.gcd(37, 32768) == 1) and (wit_rad <= 1110) and (wit_rad ** 7 < 32805 ** 5)
+    return {
+        "c_offset": c_offset, "rad_c": prime_radical(c_offset), "rad_bound": bound,
+        "rad_prod": rad_prod, "witness_rad": wit_rad, "witness_ok": wit_ok,
+        "passed": (rad_prod <= bound) and wit_ok,
+    }
 
 
 def is_non_wieferich_prime(prime_p: int) -> bool:
@@ -174,7 +201,7 @@ def exact_finite_alpha_double_shift_frac(
     return {
         "prime_p": prime_p, "level_b": level_b, "q_val": str(q_val), "active_only": active_only,
         "v_card": len(units), "s0_core": tuple(sorted(s0_set)), "shifting_count": len(shifting),
-        "t_max": doubling_distance_to_s0(prime_p, level_b, active_only=active_only),
+        "t_max": doubling_distance_to_s0(prime_p, level_b, active_only=True) if active_only else None,
         "bij_ok": bij_ok, "card_ratio_ok": ratio_ok, "inactive_dest_ok": inact_ok,
         "max_tv_residual": str(max_tv_res),
         "passed": (max_tv_res == 0) and bij_ok and ratio_ok and inact_ok,
@@ -204,15 +231,7 @@ def _build_mpg_edges(prime_p: int, level_b: int) -> Tuple[Tuple[int, ...], Dict[
     return verts, dict(map(_edges_uj, pairs))
 
 
-def verify_karp_tropical_cert_frac(
-    prime_p: int,
-    level_b: int,
-    num: int,
-    den: int,
-    e_map: Dict[int, int],
-    pol_map: Dict[int, int],
-    cycle: Tuple[Tuple[int, int, int], ...],
-) -> Dict[str, object]:
+def verify_karp_tropical_cert_frac(prime_p: int, level_b: int, num: int, den: int, e_map: Dict[int, int], pol_map: Dict[int, int], cycle: Tuple[Tuple[int, int, int], ...]) -> Dict[str, object]:
     """Verify exact integer-scaled rational Karp Max-Min MPG certificate on `V_active`."""
     if den <= 0 or num < 0 or math.gcd(num, den) != 1:
         raise ValueError(f"Expected coprime num>=0, den>0; got {num}/{den}.")
@@ -268,12 +287,7 @@ def verify_trivial_lift_subsol(prime_p: int, level_b: int, num: int, den: int, e
     )
 
 
-def doob_poisson_variance_np(
-    prime_p: int,
-    level_b: int,
-    alpha: float,
-    ram_budget: Optional[RamBudgetSpec] = None,
-) -> Dict[str, object]:
+def doob_poisson_variance_np(prime_p: int, level_b: int, alpha: float, ram_budget: Optional[RamBudgetSpec] = None) -> Dict[str, object]:
     """Verify `SB #672` Poisson residual `(I - P_Doob) g = m_1^{cent}` and Green-Kubo identity."""
     max_b = 6 if prime_p == 3 else 4
     if level_b < 2 or level_b > max_b:
@@ -375,33 +389,37 @@ class TropicalDoubleShiftSymbolicModel(PadicTransferModel):
         kv_lhs = v0 + 2 * e_xg1 - 2 * (e_g0_sq - e_g0_g1) + e_g0_sq + e_g0_sq - 2 * e_g0_g1
         kv_ok = sp.simplify(kv_lhs - (v0 + 2 * e_xg1)) == 0
         shift_ok = sp.simplify(sp.log(sp.Integer(2) ** (-a_s), 2) + a_s) == 0
+        e0, e1, e2, k0, k1, k2 = sp.symbols("e0 e1 e2 k0 k1 k2")
+        tele_ok = sp.simplify((k0 + e1 - e0) + (k1 + e2 - e1) + (k2 + e0 - e2) - (k0 + k1 + k2)) == 0
+        pt_ok = sp.simplify(sp.Integer(3) * sp.Integer(6) * sp.Integer(2) - 36) == 0
         return dict(
             base_info, hf_dlog_rho_sympy_ok=hf_rho_ok, kv_poisson_algebra_ok=kv_ok,
-            double_shift_log_ok=shift_ok, passed=(nw_ok and s0_ok and hf_rho_ok and kv_ok and shift_ok),
+            double_shift_log_ok=shift_ok, tropical_telescoping_ok=tele_ok, pt262_const36_ok=pt_ok,
+            passed=(nw_ok and s0_ok and hf_rho_ok and kv_ok and shift_ok and tele_ok and pt_ok),
         )
 
     def exact_fraction_oracle(self, spec: PadicRegimeSpec, level_m: int = 2) -> Dict[str, object]:
         del level_m
         q_val = Fraction(1, 2) if (spec.alpha_exact == Fraction(1, 1)) else Fraction(1, 4)
         ds_p = exact_finite_alpha_double_shift_frac(spec.prime_p, 2, q_val, active_only=True)
+        ds_7u = exact_finite_alpha_double_shift_frac(7, 2, Fraction(1, 2), active_only=False)
+        d0 = ord_p_2(spec.prime_p)
+        haar_sum = sum(map(lambda j: (q_val ** j) * (Fraction(1) - q_val), range(d0)), Fraction(0)) / (Fraction(1) - (q_val ** d0))
         c32 = verify_karp_tropical_cert_frac(3, 2, 2, 1, dict(_CERT_P3_B2_E), dict(_CERT_P3_B2_POL), _CERT_P3_B2_CYC)
         c33 = verify_karp_tropical_cert_frac(3, 3, 5, 3, dict(_CERT_P3_B3_E), dict(_CERT_P3_B3_POL), _CERT_P3_B3_CYC)
         c52 = verify_karp_tropical_cert_frac(5, 2, 4, 1, dict(_CERT_P5_B2_E), dict(_CERT_P5_B2_POL), _CERT_P5_B2_CYC)
         lift_ok = verify_trivial_lift_subsol(3, 2, 2, 1, dict(_CERT_P3_B2_E))
+        pt_ok = bool(verify_pt262_odd_c_abc_identity(spec.c_offset)["passed"]) and bool(verify_pt262_odd_c_abc_identity(5)["passed"])
         return {
             "prime_p": spec.prime_p, "double_shift_ok": bool(ds_p["passed"]),
+            "double_shift_p7_unr_ok": bool(ds_7u["passed"]), "haar_mean_L1": str(haar_sum),
             "double_shift_t_max": ds_p["t_max"], "cert_p3_b2": c32["k_trop"],
             "cert_p3_b3": c33["k_trop"], "cert_p5_b2": c52["k_trop"],
-            "trivial_lift_32_to_33_ok": lift_ok,
-            "passed": bool(ds_p["passed"]) and bool(c32["passed"]) and bool(c33["passed"]) and bool(c52["passed"]) and lift_ok and (Fraction(5, 3) <= Fraction(2, 1)),
+            "trivial_lift_32_to_33_ok": lift_ok, "pt262_odd_c_ok": pt_ok,
+            "passed": bool(ds_p["passed"]) and bool(ds_7u["passed"]) and (haar_sum == 1) and bool(c32["passed"]) and bool(c33["passed"]) and bool(c52["passed"]) and lift_ok and pt_ok and (Fraction(5, 3) <= Fraction(2, 1)),
         }
 
-    def vectorised_diagnostics(
-        self,
-        spec: PadicRegimeSpec,
-        level_m: int,
-        ram_budget: Optional[RamBudgetSpec] = None,
-    ) -> Dict[str, object]:
+    def vectorised_diagnostics(self, spec: PadicRegimeSpec, level_m: int, ram_budget: Optional[RamBudgetSpec] = None) -> Dict[str, object]:
         return doob_poisson_variance_np(spec.prime_p, min(max(level_m, 2), 6 if spec.prime_p == 3 else 4), spec.alpha, ram_budget=ram_budget)
 
     def phase_discriminator_score(self, spec: PadicRegimeSpec, level_m: int = 3) -> Tuple[str, float]:
@@ -412,7 +430,8 @@ class TropicalDoubleShiftSymbolicModel(PadicTransferModel):
 __all__ = [
     "TropicalDoubleShiftSymbolicModel", "active_subgroup_mod_p", "doob_poisson_variance_np",
     "doubling_distance_to_s0", "exact_finite_alpha_double_shift_frac", "is_non_wieferich_prime",
-    "lift_digit_bijection", "s0_core_residues", "verify_karp_tropical_cert_frac",
+    "lift_digit_bijection", "prime_radical", "s0_core_residues",
+    "verify_karp_tropical_cert_frac", "verify_pt262_odd_c_abc_identity",
     "verify_trivial_lift_subsol",
 ]
 

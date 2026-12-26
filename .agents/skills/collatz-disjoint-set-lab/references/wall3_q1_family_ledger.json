@@ -217,6 +217,51 @@
         "DE-0446"
       ],
       "kill_summary": "Wave R15-B (collatz-gcp:~/collatz_remote_runs/w3_r15/, p=3 B=2..13, p=5 B=2..8): L^infty top-digit log-oscillation D_B^{top}(u) pins at -1 corner u = 3^{B-1}-1 with persistent O(1) spikes (p3_a1 0.8034, p5_twin 1.2093, vr_max rebounding 0.1096->0.1411); bulk d_haar_mean decays non-summably ~B^{-gamma} across all 4 regimes (unfrozen -1.140/-1.098 vs frozen -0.722/-0.951) (DE-0446). Q1_PAPER_GATE_BLOCKED (2/5) and Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R16A-DirichletLogSobolevResistance": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0449"
+      ],
+      "kill_summary": "R16 external scout (r16_external/w3_r16a_dirichlet.rs, p=3 B=2..8, p=5 B=2..5, ground-truth R_B err <= 3.65e-11, foster_err <= 5.6e-13): K(P_B)/n_v -> 1.000 identically on all 4 regimes; gamma_rev, alpha_ls_ub, rho_mls_ub, and cheeger_ub collapse toward 0 universally with overlapping alpha_ls/gamma; R_mean explodes to 4.87e16..3.44e35 with c_min*R_max -> 1.000 (pure 1/pi_min pendant artefact); Hellinger/Renyi-1/2 singularity rate rh_pi stays strictly positive on all 4 regimes with unfrozen p5_twin (0.22785) > frozen p3_a2 (0.18364) (DE-0449). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-Q1-AffBranchPairing-Decoupling": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0450"
+      ],
+      "kill_summary": "Track Q1-Aff-1 (~/collatz_remote_runs/w3_q1_aff/, 122.56s, peak RSS 1019.36 MiB, p=3 M=3..12, p=5 M=2..7, r=1..3, max_err=4.920e-11): r=1 branches fix -1/p (abelian); Theta_JR2 is c_min^{-r}-inflated, drifts downward on p=3, and is strictly phase-inverted (p3_a2 7.624 > p3_a1 6.145, p3_a085 5.478; p5_a1 255.12 > p5_twin 64.78); unscaled Theta < 1 universally; p=3 r=1 small-ball repulsion is a mod-9 R14 double-shift artefact (absent on p=5, j2/p=1.47..2.27; flips to positive clustering jd2/p=1.403..1.812 under non-abelian r=3 diagonal composition); #668 Thm 4c ratios > 1 universally (DE-0450). Q1_PAPER_GATE_PASSED (5/5), Q1_AUDIT_KILLED. 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R17A-S0MultiplicativeChaos-FKG": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0451"
+      ],
+      "kill_summary": "Track R17-A paper-first (r17_diagnostics_receipt.json): ultrametric log-correlation strictly positive (+0.376..+0.976 for v>=2 on all 5 regimes), placing Harris-FKG opposite to (CV_0); p=5 q=0.25 violates NA (1.539..1.667). Q1_PAPER_GATE_BLOCKED (3/5) (DE-0451). 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R17B-CompressedS0-MinimaxSinkhorn": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0452"
+      ],
+      "kill_summary": "Track R17-B paper-first (r17_followup_receipt.json): dense S_0^{act} removes dead ends yet sk_piPrev explodes linearly (1.37->11.47 p3_a1, 6.97->9.76 p5_twin, 4.65->38.39 p3_a2, 10.85->25.94 p5_a1), sk_h4/4 climbs, and r>>B reduces tautologically to -log rho_B (Pattern #8). Q1_PAPER_GATE_BLOCKED (3/5) (DE-0452). 1 kill remaining before Pattern #18 retirement."
+    },
+    "W3-R17C-AffConductorFourierCocycle": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0453"
+      ],
+      "kill_summary": "Track R17-C paper-first (r17_followup_receipt.json): ||T_{1..r}||_op^{1/r} -> sqrt(c_F(2)) = 1.0532 > 1 on unfrozen p5_twin (DE-0416), linf(T_c) -> 1.0000 universally, and L^s / Rajchman bounds cannot exclude p^{-M} corners (DE-0407). Q1_PAPER_GATE_BLOCKED (3/5) (DE-0453); non-closing Side-A blueprint SB #674 ApprovedForLean. 1 kill remaining before Pattern #18 retirement."
     }
   }
 }

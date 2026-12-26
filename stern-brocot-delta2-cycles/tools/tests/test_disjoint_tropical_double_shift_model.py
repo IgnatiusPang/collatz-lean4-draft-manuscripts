@@ -21,8 +21,10 @@ from collatz_cbr import (
     exact_finite_alpha_double_shift_frac,
     is_non_wieferich_prime,
     lift_digit_bijection,
+    prime_radical,
     s0_core_residues,
     verify_karp_tropical_cert_frac,
+    verify_pt262_odd_c_abc_identity,
     verify_trivial_lift_subsol,
 )
 from collatz_cbr.wall1_lab.disjoint_q1_primitives import HAS_NUMPY
@@ -134,6 +136,18 @@ class TestDisjointTropicalDoubleShiftModel(unittest.TestCase):
             self.assertTrue(bool(sym["hf_dlog_rho_sympy_ok"]))
             self.assertTrue(bool(sym["kv_poisson_algebra_ok"]))
             self.assertTrue(bool(sym["double_shift_log_ok"]))
+            self.assertTrue(bool(sym["tropical_telescoping_ok"]))
+            self.assertTrue(bool(sym["pt262_const36_ok"]))
+
+        ora = verdict.results[0].exact_oracle
+        self.assertTrue(bool(ora["double_shift_p7_unr_ok"]))
+        self.assertEqual(ora["haar_mean_L1"], "1")
+        self.assertTrue(bool(ora["pt262_odd_c_ok"]))
+        self.assertEqual(prime_radical(37 * 32768 * 32805), 1110)
+        self.assertEqual(prime_radical(15 * 15 * 3), 15)
+        self.assertTrue(bool(verify_pt262_odd_c_abc_identity(1, 2, 3, 5, 7, 11)["passed"]))
+        self.assertTrue(bool(verify_pt262_odd_c_abc_identity(9, 2, 3, 5, 7, 11)["passed"]))
+        self.assertTrue(bool(verify_pt262_odd_c_abc_identity(5, 1, 2, 3, 4, 5)["passed"]))
 
         res = model.evaluate_regime(CANONICAL_FOUR_REGIME_SPECS[0], level_m=3)
         self.assertTrue(res.passed_oracle)

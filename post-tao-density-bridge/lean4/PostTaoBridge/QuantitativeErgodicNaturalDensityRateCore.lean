@@ -43,14 +43,6 @@ open PostTaoBridge.ExactErgodicStoppingTimeLaw
 
 /-! ## 1. Reusable Dyadic-Shell-to-Finite-`N` Natural-Density Bridge -/
 
-private lemma sum_two_pow_range_le (L : ℕ) :
-    ∑ K ∈ Finset.range (L + 1), 2 ^ K ≤ 2 * 2 ^ L := by
-  induction L with
-  | zero => decide
-  | succ k ih =>
-    rw [Finset.sum_range_succ, pow_succ' 2 k]
-    omega
-
 private lemma geom_two_pow_Ico_le (M L : ℕ) :
     ∑ K ∈ Finset.Ico M (L + 1), (2 : ℝ) ^ K ≤ 2 * (2 : ℝ) ^ L := by
   have hsub : Finset.Ico M (L + 1) ⊆ Finset.range (L + 1) := by
@@ -59,7 +51,9 @@ private lemma geom_two_pow_Ico_le (M L : ℕ) :
     exact Finset.mem_range.mpr hK.2
   have h1 : ∑ K ∈ Finset.Ico M (L + 1), (2 : ℝ) ^ K ≤ ∑ K ∈ Finset.range (L + 1), (2 : ℝ) ^ K :=
     Finset.sum_le_sum_of_subset_of_nonneg hsub fun _ _ _ => by positivity
-  exact h1.trans (by exact_mod_cast sum_two_pow_range_le L)
+  refine h1.trans ?_
+  rw [sum_two_pow_range (L + 1), pow_succ']
+  linarith
 
 /-- **Reusable Finite-`N` Bridge (`quantitative_dyadic_shell_to_finite_natDensity_bound`):**
 Converts any antitone dyadic-shell density upper bound `dyadicShellDensity E K ≤ g K` (`K ≥ K₀`)

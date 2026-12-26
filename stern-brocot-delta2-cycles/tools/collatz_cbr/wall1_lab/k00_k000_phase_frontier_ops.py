@@ -15,7 +15,12 @@ from itertools import chain, product, starmap
 import math
 from typing import Callable, Dict, Sequence, Tuple
 
-import numpy as np
+try:
+    import numpy as np
+    HAS_NUMPY = True
+except ImportError:  # pragma: no cover - verified via dual-interpreter runs
+    np = None  # type: ignore[assignment]
+    HAS_NUMPY = False
 
 from .overnight_common import (
     bisect_predicate,
