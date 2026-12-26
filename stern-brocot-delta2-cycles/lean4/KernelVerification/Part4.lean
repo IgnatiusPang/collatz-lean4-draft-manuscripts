@@ -55,6 +55,7 @@ import CollatzAnalytic.KrasikovMartingaleSublevelIntersection
 import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
 import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core
+import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -113,7 +114,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#675` (`KrasikovMartingaleSublevelIntersection`), and
 - `#676` (`KrasikovSubexpMinToQ1Bridge`), and
 - `#677` (`KrasikovSpineTiltInvarianceAndBulkDecouplingCore`), and
-- `#678` (`KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core`).
+- `#678` (`KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core`), and
+- `#679` (`KrasikovPoleConditionalEntropyFloorCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -323,5 +325,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Additive-Block Convolution, DE-0485 Parseval Floor, & Multi-Factor Q1 Reduction (#678)
 #check @CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core
 #print axioms CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core
+
+-- Cramer-Kakutani Pole-Conditional Digit-Entropy Floor (#679)
+#check @CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core
+#print axioms CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-26 -/

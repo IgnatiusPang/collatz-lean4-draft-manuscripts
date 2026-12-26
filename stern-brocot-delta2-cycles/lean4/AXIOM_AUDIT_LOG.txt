@@ -30020,6 +30020,82 @@ CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_ad
 'CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core.krasikov_additive_block_convolution_and_multi_factor_q1_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core : (∀ {p M r : ℕ}
+    {c : ℤ} {α : ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        0 < α →
+          r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1) →
+            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1) r =
+              ↑p * (1 - 2 ^ (-α)) *
+                  CollatzAnalytic.KrasikovMdpLiftDualityCore.dualCP p c (1 + M + 1)
+                    (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M) r +
+                2 ^ (-α) *
+                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                    (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p (1 + M + 1) 1 r)) ∧
+  (∀ {p M : ℕ} {c : ℤ} {α : ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          ¬↑p ∣ c →
+            0 < α →
+              1 - 2 ^ (-α) ≤
+                CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.condChildProb p c α M
+                  (CollatzAnalytic.KrasikovBellmanKakutaniCornerBase.kakutaniCornerModP p c (1 + M))
+                  (CollatzAnalytic.KrasikovBellmanKakutaniCornerBase.kakutaniCornerModP p c (1 + M + 1))) ∧
+    (∀ {p : ℕ} {c : ℤ} {α : ℝ} (hp : Nat.Prime p),
+        p % 2 = 1 →
+          ¬↑p ∣ c →
+            Real.log (↑p / (↑p - 1)) / Real.log 2 < α →
+              ∃ c_pole,
+                0 < c_pole ∧
+                  ∀ (M : ℕ),
+                    0 <
+                        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                          (CollatzAnalytic.KrasikovBellmanKakutaniCornerBase.kakutaniCornerModP p c (1 + M)) ∧
+                      c_pole ≤
+                          CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.missingDigitEntropy p c α M
+                            (CollatzAnalytic.KrasikovBellmanKakutaniCornerBase.kakutaniCornerModP p c (1 + M)) ∧
+                        c_pole ≤
+                          CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.maxMissingDigitEntropy hp c α M) ∧
+      (∀ {p : ℕ} {c : ℤ} {α : ℝ} (hp : Nat.Prime p),
+          p % 2 = 1 →
+            ¬↑p ∣ c →
+              Real.log (↑p / (↑p - 1)) / Real.log 2 < α →
+                ¬Filter.Tendsto
+                    (fun M => CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.maxMissingDigitEntropy hp c α M)
+                    Filter.atTop (nhds 0)) ∧
+        (∀ {c : ℤ},
+            ¬3 ∣ c →
+              ∀ (M : ℕ),
+                1 / 20 ≤
+                  CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.missingDigitEntropy 3 c 1 M
+                    (CollatzAnalytic.KrasikovBellmanKakutaniCornerBase.kakutaniCornerModP 3 c (1 + M))) ∧
+          (∀ {c : ℤ} {s_star : ℝ},
+              ¬5 ∣ c →
+                0 < s_star →
+                  CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP 5 s_star = 1 →
+                    ∀ (M : ℕ),
+                      1 / 100 ≤
+                        CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.missingDigitEntropy 5 c s_star M
+                          (CollatzAnalytic.KrasikovBellmanKakutaniCornerBase.kakutaniCornerModP 5 c (1 + M))) ∧
+            ∀ {p : ℕ} {α : ℝ} {f : ℕ → ℝ} (hp : Nat.Prime p),
+              p % 2 = 1 →
+                Real.log (↑p / (↑p - 1)) / Real.log 2 < α →
+                  (∀ᶠ (M : ℕ) in Filter.atTop, 0 < f M) →
+                    Filter.Tendsto (fun M => f M ^ (1 / ↑M)) Filter.atTop (nhds 1) →
+                      (∀ᶠ (M : ℕ) in Filter.atTop,
+                          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                            f M ≤ CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α M r) →
+                        (∃ c_pole,
+                            0 < c_pole ∧
+                              ∀ (M : ℕ),
+                                c_pole ≤
+                                  CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase.maxMissingDigitEntropy hp 1 α
+                                    M) ∧
+                          CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1
+'CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore.krasikov_pole_conditional_entropy_floor_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

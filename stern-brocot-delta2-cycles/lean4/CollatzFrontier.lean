@@ -62,6 +62,8 @@ import CollatzAnalytic.KrasikovSubexpMinToQ1Bridge
 import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base
 import CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Core
+import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorBase
+import CollatzAnalytic.KrasikovPoleConditionalEntropyFloorCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 
 /-!
@@ -115,7 +117,8 @@ exact non-abelian `Aff(ℤ/p^k ℤ)` conductor-raising additive DFT Fourier cocy
 exact `r`-step simultaneous sublevel-set inclusion, `(p - 1)^r` branch-sum martingale invariance, `c_min`-slack covering bounds, and certified `p = 3, 5` primitive-root branch instances on `statMart p α` (`#675`, `collatz_conjecture_closed = false`; no `β_r ≥ 1 + ε` claim), and
 unconditional universal `SubexpMin ⇒ Q1` / `PolyMin ⇒ Q1` bridge atop `#668`--`#671` primitives with exact `iff` converse, `p = 7` dead-coset falsifier, and `p = 3, α = 1` seed sandwich (`#676`, `collatz_conjecture_closed = false`), and
 exact `M`-invariant `#670 W3-C1` spine-tilt renewal identity, `0 < Θ_q ≤ 1` weighted-Jensen defect bounds, and universal bulk-vs-negative-moment decoupling counterexamples (`detPosUnitMeanH` and `L^2`-bounded `p = 3` Mandelbrot cascade, `#677`, `collatz_conjecture_closed = false`), and
-unconditional Way 1 additive-block convolution Fourier factorisation, `r = 2` Parseval pigeonhole obstruction (`DE-0485`) with `p = 3` equality witness, multi-factor minor-arc `ℓ¹` / shell-gap reduction into `SB #676`, and `p = 7` dead-coset falsifier (`#678`, `collatz_conjecture_closed = false`) theorems.
+unconditional Way 1 additive-block convolution Fourier factorisation, `r = 2` Parseval pigeonhole obstruction (`DE-0485`) with `p = 3` equality witness, multi-factor minor-arc `ℓ¹` / shell-gap reduction into `SB #676`, and `p = 7` dead-coset falsifier (`#678`, `collatz_conjecture_closed = false`), and
+unconditional Cramer-Kakutani pole-conditional digit-entropy floor (`α > log_2(p / (p - 1))`), exact `poleHalfModP` off-shell `×2`-invariance, certified `p = 3` (`α = 1`, exact `M = 0` `11/21` witness), `p = 5` (`α = s_*(5)`), and dead-coset `p = 7` witnesses, and non-circular contrast with `SB #676` (`#679`, `collatz_conjecture_closed = false`) theorems.
 -/
 
 /- APAF Bioinformatics | CollatzFrontier.lean | Approved | 2026-12-26 -/

@@ -16,10 +16,10 @@ description: >-
 
 # Barrier-Breaking Mathematical Invention Workflow (`collatz-barrier-breaking-math`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (`976 = 678 SB + 298 PT`, `PT`: `204` files/`0` near-limit, Tao Remark 1.16 closed, `DE-0001..DE-0490`, `13 / 56` `Q1` `RETIRED`, `43` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (`977 = 679 SB + 298 PT`, `PT`: `204` files/`0` near-limit, Tao Remark 1.16 closed, `DE-0001..DE-0493`, `13 / 59` `Q1` `RETIRED`, `46` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
 
 > [!IMPORTANT]
-> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`13 / 56`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `42` Wall 3 families sit at `1` kill (`DE-0436..DE-0489`) and `W3-R20B` at `0` kills. New proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0490`.
+> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`13 / 59`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `45` Wall 3 families sit at `1` kill (`DE-0436..DE-0493`) and `W3-R20B` at `0` kills. New proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0493`.
 
 > [!NOTE]
 > **Three Final Cliff-Face Walls (Post-`#615`):**
