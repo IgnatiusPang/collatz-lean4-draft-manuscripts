@@ -7446,3 +7446,169 @@ PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_
 'PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSection7PairCombinatorsCore.odd_c_section7_pair_combinators_core : (∀ (m : ℕ) (t : ℝ),
+    0 < t →
+      t < 2 →
+        (PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect m fun cs => t ^ cs.sum) =
+          (t ^ 2 / (2 - t) ^ 2) ^ m) ∧
+  (∀ (s J : ℕ),
+      (PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect s fun cs => if ∃ c ∈ cs, J < c then 1 else 0) ≤
+        ↑s * (4 * (4 / 5) ^ J)) ∧
+    (∀ (t D : ℕ),
+        1 ≤ t →
+          have δ := min (1 / 4) (↑D / (20 * ↑t));
+          (PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect t fun cs =>
+              if ↑D ≤ |↑cs.sum - 4 * ↑t| then 1 else 0) ≤
+            2 * Real.exp (-↑D * δ / 10)) ∧
+      (∀ (c : ℤ) (n t L : ℕ) (ξ : ZMod (3 ^ n)) (cs₁ cs₂ : List ℕ),
+          PostTaoBridge.OddCSection7WhiteContractionCore.whiteCountC c n t L ξ (cs₁ ++ cs₂) =
+            PostTaoBridge.OddCSection7WhiteContractionCore.whiteCountC c n t L ξ cs₁ +
+              PostTaoBridge.OddCSection7WhiteContractionCore.whiteCountC c n (t + 2 * cs₁.length) (L + cs₁.sum) ξ cs₂) ∧
+        ((PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect 3 fun cs => 1 ^ cs.sum) = 1 ∧
+            PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 19 = 31 ∧
+              PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 31 = 49 ∧
+                PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 49 = 19) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7PairCombinatorsCore.odd_c_section7_pair_combinators_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSection7LargeTrianglesCore.odd_c_section7_large_triangles_core : (∀ {c : ℤ} {n k l : ℕ},
+    13 ≤ k →
+      k ≤ n →
+        c % 3 ≠ 0 →
+          ∀ {ξ : ZMod (3 ^ n)},
+            ¬3 ∣ ξ.val →
+              PostTaoBridge.OddCSection7TriangleGeometryBase.isBlackC c n k l ξ →
+                5 * PostTaoBridge.OddCSection7WallCoordinatesBase.pointVal2C c n k l ξ < 8 * k) ∧
+  (∀ {c : ℤ},
+      c % 3 ≠ 0 →
+        ∀ {c_ll C_ll : ℝ},
+          0 < c_ll →
+            0 < C_ll →
+              (∀ (j L₀ : ℕ),
+                  (PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect j fun l =>
+                      if l.sum = L₀ then 1 else 0) ≤
+                    4 * C_ll * (↑j + 1) ^ (-(1 / 2)) *
+                      PostTaoBridge.OddCSection7PairCombinatorsCore.taoG (j + 1) (c_ll * |↑L₀ + 3 - 4 * ↑(j + 1)|)) →
+                have K_c := ⌈1 / c_ll⌉₊ + 1;
+                have C₁ := 256 * ↑K_c * C_ll;
+                1 ≤ K_c ∧
+                  0 < C₁ ∧
+                    ∀ {n k_x l_x T C_max D_y L_cut m_rem : ℕ} {ξ : ZMod (3 ^ n)},
+                      k_x ≤ n →
+                        2 * m_rem + 15 ≤ k_x →
+                          ¬3 ∣ ξ.val →
+                            PostTaoBridge.OddCSection7TriangleGeometryBase.isBlackC c n k_x l_x ξ →
+                              2 * T ≤ D_y →
+                                8 ≤ D_y →
+                                  1 ≤ L_cut →
+                                    4 *
+                                            (K_c * L_cut *
+                                              ((PostTaoBridge.OddCSection7WallCoordinatesBase.pointVal2C c n k_x l_x ξ +
+                                                    1).sqrt +
+                                                1)) +
+                                          4 * T ≤
+                                        PostTaoBridge.OddCSection7WallCoordinatesBase.pointVal2C c n k_x l_x ξ →
+                                      (PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect m_rem
+                                          fun rem =>
+                                          if
+                                              PostTaoBridge.OddCSection7LargeTrianglesCore.HitLargeTriangleC c n k_x l_x
+                                                T C_max D_y m_rem ξ rem then
+                                            1
+                                          else 0) ≤
+                                        C₁ * ↑(T * (C_max + 1)) *
+                                            (1 /
+                                                √(↑(PostTaoBridge.OddCSection7WallCoordinatesBase.pointVal2C c n k_x l_x
+                                                        ξ) +
+                                                    1) +
+                                              ↑L_cut / ↑D_y) +
+                                          C₁ *
+                                              ↑((PostTaoBridge.OddCSection7WallCoordinatesBase.pointVal2C c n k_x l_x
+                                                      ξ +
+                                                    1) *
+                                                  T) *
+                                            Real.exp (-↑L_cut ^ 2)) ∧
+    (PostTaoBridge.OddCSection7WallCoordinatesBase.symRepAtC 5 13 13 0 1 ≠ 0 ∧
+        PostTaoBridge.OddCSection7WallCoordinatesBase.symRepAtC 3 13 13 0 ↑(3 ^ 12) = 0) ∧
+      ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7LargeTrianglesCore.odd_c_section7_large_triangles_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSection7EpochPigeonholeCore.odd_c_section7_epoch_pigeonhole_core : (∀ (u : ℕ),
+    u ^ 2 ≤ 16 * PostTaoBridge.OddCSection7EpochPigeonholeCore.fTree u) ∧
+  (∀ (K_gap C_max S_log : ℕ),
+      1 ≤ K_gap →
+        1 ≤ C_max →
+          1 ≤ S_log →
+            ∀ (d : ℕ → ℕ) (G : ℕ → ℕ → ℕ) (q_ep u : ℕ),
+              q_ep ≤ K_gap →
+                (∀ (a b : ℕ), a < b → b ≤ q_ep → G a b ≤ K_gap + ∑ j ∈ Finset.Ioo a b, d j) →
+                  16 * K_gap < u ^ 2 →
+                    ∀ (l r : ℕ),
+                      l < r →
+                        r ≤ q_ep →
+                          PostTaoBridge.OddCSection7EpochPigeonholeCore.treeThresh (8 * K_gap * C_max * S_log) u ^ 2 ≤
+                              d l →
+                            PostTaoBridge.OddCSection7EpochPigeonholeCore.treeThresh (8 * K_gap * C_max * S_log) u ≤
+                                d r →
+                              ∃ x y,
+                                l ≤ x ∧
+                                  x < y ∧
+                                    y ≤ r ∧
+                                      PostTaoBridge.OddCSection7EpochPigeonholeCore.AbstractLogGoodPair
+                                        (8 * K_gap * C_max * S_log) C_max S_log d G x y) ∧
+    (∀ (c : ℤ) (n t_s L₀ : ℕ) (ξ : ZMod (3 ^ n)) (z : ℕ) (pref rem : List ℕ),
+        rem ≠ [] →
+          PostTaoBridge.OddCSection7EpochPigeonholeCore.isEpochStartAtC c n t_s L₀ ξ z pref = true →
+            PostTaoBridge.OddCSection7EpochPigeonholeCore.epochStartStepC c n t_s L₀ ξ (pref ++ rem) z = pref.length) ∧
+      (∀ (L : ℕ), 10 ≤ L → 8 * L ≤ 2 ^ L) ∧
+        (PostTaoBridge.OddCSection7WallCoordinatesBase.symRepAtC 5 13 13 0 1 ≠ 0 ∧
+            PostTaoBridge.OddCSection7WallCoordinatesBase.symRepAtC 3 13 13 0 ↑(3 ^ 12) = 0) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7EpochPigeonholeCore.odd_c_section7_epoch_pigeonhole_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSection7Proposition117Core.odd_c_section7_proposition_117_core : (∀ (N s : ℕ),
+    PostTaoBridge.OddCSection7Proposition117Core.stageT N s + PostTaoBridge.OddCSection7Proposition117Core.stageK N s =
+      N) ∧
+  (∀ {c : ℤ} {N R_stage P_exp q : ℕ} {ξ : ZMod (3 ^ N)},
+      1 ≤ N →
+        ¬3 ∣ ξ.val →
+          (∀ s < q,
+              ∀ (ζ : ZMod (3 ^ N)),
+                ¬3 ∣ ζ.val →
+                  (PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect
+                      (PostTaoBridge.OddCSection7Proposition117Core.stageM N s) fun cs =>
+                      if
+                          PostTaoBridge.OddCSection7WhiteContractionCore.whiteCountC c N
+                              (PostTaoBridge.OddCSection7Proposition117Core.stageT N s) 0 ζ cs <
+                            R_stage then
+                        1
+                      else 0) ≤
+                    (1 / 2) ^ (P_exp + 1)) →
+            PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect
+                (PostTaoBridge.OddCSection7Proposition117Core.stageSumM N q)
+                (PostTaoBridge.OddCSection7Proposition117Core.stageProdC c N ξ R_stage (2 ^ P_exp) q) ≤
+              1) ∧
+    (∀ (c : ℤ) (n t L m rem R : ℕ),
+        t + 2 * m ≤ n →
+          ∀ (ξ : ZMod (3 ^ n)),
+            ‖PostTaoBridge.OddCSection7TriangleGeometryBase.syracIterShiftCharC c n t L (2 * m + rem) ξ‖ ≤
+              PostTaoBridge.OddCSection7TriangleGeometryBase.whiteBeta ^ R +
+                PostTaoBridge.OddCSection7PairExpectationBase.geomPairTupleExpect m fun cs =>
+                  if PostTaoBridge.OddCSection7WhiteContractionCore.whiteCountC c n t L ξ cs < R then 1 else 0) ∧
+      (∀ (c : ℤ) {N m : ℕ},
+          N ≤ m →
+            ∀ (ξ : ZMod (3 ^ N)),
+              PostTaoBridge.OddCSection7TriangleGeometryBase.syracIterCharAtC c N m ξ =
+                PostTaoBridge.OddCSection7TriangleGeometryBase.syracIterCharC c N ξ) ∧
+        (PostTaoBridge.OddCSection7Proposition117Core.stageT 1000 3 +
+                PostTaoBridge.OddCSection7Proposition117Core.stageK 1000 3 =
+              1000 ∧
+            PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 19 = 31 ∧
+              PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 31 = 49 ∧
+                PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 49 = 19) ∧
+          ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSection7Proposition117Core.odd_c_section7_proposition_117_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

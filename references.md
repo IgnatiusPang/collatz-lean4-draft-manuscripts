@@ -100,5 +100,17 @@ External sources cited across `collatz-lean4-draft-manuscripts`. Cite these entr
 | `kahane-peyriere1976` | J.-P. Kahane and J. Peyrière, "Sur certaines martingales de Benoit Mandelbrot", *Advances in Mathematics* **22**(2) (1976), 131-145 | https://doi.org/10.1016/0001-8708(76)90151-1 |
 | `hochman2014` | M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy", *Annals of Mathematics* **180**(2) (2014), 773-822 | https://doi.org/10.4007/annals.2014.180.2.7 |
 | `sharpe-collatz` | M. Sharpe, "Machine-verified results on the 3x+1 problem (Lean 4)" (MIT License; `Grid50.lean` / `Krasikov50` `X^{0.8676}` density exponent, `NoGo.lean`, `Sturmian.lean`) | https://github.com/msharpe248/collatz |
+| `arxiv-api-terms` | arXiv API Terms of Use (`literature-search-arxiv` compliance reference) | https://info.arxiv.org/help/api/index.html |
+| `hare-vavra2023` | K. G. Hare and T. Vávra, "Self-similar sets and self-similar measures in the $p$-adics" (`arXiv:2307.07375v2`) | https://arxiv.org/abs/2307.07375 |
+| `varju2025` | P. P. Varjú, "Entropy rates in the dimension theory of self-similar measures" (`arXiv:2509.22042v2`) | https://arxiv.org/abs/2509.22042 |
+| `varju2016` | P. P. Varjú, "Absolute continuity of Bernoulli convolutions for algebraic parameters" (`arXiv:1602.00261v4`) | https://arxiv.org/abs/1602.00261 |
+| `hochman2012-arxiv` | M. Hochman, "On self-similar sets with overlaps and inverse theorems for entropy" (`arXiv:1212.1873v6`) | https://arxiv.org/abs/1212.1873 |
+| `shmerkin2016` | P. Shmerkin, "On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions" (`arXiv:1609.07802v3`) | https://arxiv.org/abs/1609.07802 |
+| `benard-he-zhang2024` | T. Bénard, W. He, and H. Zhang, "Khintchine dichotomy for self-similar measures" (`arXiv:2409.08061v4`) | https://arxiv.org/abs/2409.08061 |
+| `benard-he-zhang2025` | T. Bénard, W. He, and H. Zhang, "Khintchine dichotomy and Schmidt estimates for self-similar measures on $\mathbb{R}^d$" (`arXiv:2508.09076v2`) | https://arxiv.org/abs/2508.09076 |
+| `he-lakrec-lindenstrauss2020` | W. He, T. Lakrec, and E. Lindenstrauss, "Affine random walks on the torus" (`arXiv:2003.03743v2`) | https://arxiv.org/abs/2003.03743 |
+| `golsefidy2016` | A. Salehi Golsefidy, "Super-approximation, I: $p$-adic semisimple case" (`arXiv:1602.00403v2`) | https://arxiv.org/abs/1602.00403 |
+| `shmerkin-usuki2026` | P. Shmerkin and S. Usuki, "Markov-driven self-similar measures and non-homogeneous slicing" (`arXiv:2611.00962v1`) | https://arxiv.org/abs/2611.00962 |
+| `hare-hare-shen2019` | K. E. Hare, K. G. Hare, and W. Shen, "The $L^q$-spectrum for a class of self-similar measures with overlap" (`arXiv:1909.08941v1`) | https://arxiv.org/abs/1909.08941 |
 
-<!-- APAF Bioinformatics | references.md | Approved | 2026-12-25 -->
+<!-- APAF Bioinformatics | references.md | Approved | 2026-12-27 -->

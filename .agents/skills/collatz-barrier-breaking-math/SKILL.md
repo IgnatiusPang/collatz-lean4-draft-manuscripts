@@ -9,17 +9,17 @@ description: >-
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-26 -->
+<!-- last_verified_date: 2026-12-27 -->
 <!-- apaf_approved: true -->
 <!-- apaf_version: "1.8.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Barrier-Breaking Mathematical Invention Workflow (`collatz-barrier-breaking-math`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1 and Wall 2** attacks on the open aperiodic Collatz core after `#615` (`838 = 615 + 223` baseline; live frontier `963 = 677 (SB) + 286 (PT)`, `SB #677` [`868` files, `0` clones, `3` frozen near-limit], `PT`: `190` files/`99,508`L/`0` near-limit/`0` clones, `DE-0001..DE-0481`, `13 / 49` Wall 3 `Q1` `RETIRED`, `36` active, `9`-model OOP preflight, `SB #672..#677` & `PT #265..#286` banked, `collatz_conjecture_closed = false`). Verbatim digest, pre-screen `(1)..(25)`, and `R15..R25` notes: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the open aperiodic Collatz core post-`#615` (live frontier `967 = 677 (SB) + 290 (PT)`, `SB #677` [`868` files, `0` clones], `PT`: `196` files/`102,681`L/`0` near-limit, `DE-0001..DE-0484`, `13 / 51` `Q1` `RETIRED`, `38` active, `SB #672..#677` & `PT #265..#290`, `collatz_conjecture_closed = false`). Digest & `R15..R25`: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
 
 > [!IMPORTANT]
-> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1 / Wall 2. **`13 / 49`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `35` Wall 3 families sit at `1` kill (`DE-0436..DE-0480`) and `W3-R20B` sits at `0` kills (empirical only). Future proposals require external non-covariant Archimedean or global-integrality machinery (outside `DE-0001..DE-0481`); route Wall 3 proposals to `audit_disjoint_set_gate.py --mode q1-paper-gate` and `wall3_q1_family_ledger.json`.
+> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1 / Wall 2. **`13 / 51`** Wall 3 `Q1` families (`DE-0386..DE-0440`), `W1C-B5A`/`B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** under `Pattern #18` ([`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `37` Wall 3 families sit at `1` kill (`DE-0436..DE-0483`) and `W3-R20B` sits at `0` kills (empirical only). Future proposals need external non-covariant Archimedean or global-integrality machinery outside `DE-0001..DE-0484`.
 
 > [!NOTE]
 > **Three Final Cliff-Face Walls (Post-`#615`):**
@@ -65,7 +65,8 @@ where $x_0, \dots, x_L$ are pairwise distinct and $2^L \mid 3^{m_L(w)} z_L^{+1}(
 7. **`W1C-R16A` (`DE-0448`, `1` kill, `BLOCKED_PAPER_GATE` `4/6`, `BLOCKED_PREFLIGHT_REDESIGN_ON_PAPER`):** Modular-group Dedekind sums `s(z_L^(c), 2^L)` keep exact mod-`2^L` reflection (`err = 0.0`, `z_mean in [-0.56, -0.16]`), `v_2(12 * 2^L * s) = 1` identically, cross-radix `s(z, 3^m)` positive bias is a `(0, 2^L/3^m)` window-truncation artefact (`null_mod16` `+25.19` matches `+1` `+26.85`), and orbit means overlap all foils.
 8. **`W1C-R24B` (`DE-0465`, `1` kill, `2/6`):** Bi-radix Minkowski height keeps `(a, t) -> (-a, t)` reflection isometry, odd-`c` scaling, `v_3` bracketing, `#617` bypass, and `0` sieve survivors.
 9. **`W1C-R28B` (`DE-0475`, `1` kill, `4/6`):** Real carry-parity twists $(-1)^{K_L^{(c)}}$ keep `#615` `50/50` equipartition identically; Newman law $\alpha_c (3/4)^{k-1}$ ($\alpha_{13}=\alpha_{+1}=-1$) decays as $O(2^{-0.2075 b})$ and fails Foil 4.
-10. **`W1C-R29A` (`DE-0481`, `1` kill, `3/6`):** Complex $f$ on $3+4\mathbb{Z}$ ($L\ge 3$) keeps `#615` `50/50` equipartition identically; Rudin-Shapiro `12`-state automaton gives $\mu_{\mathrm{RS}}(b;+1)=O(2^{-0.2697b})$ oscillating, $\mu_{\mathrm{RS}}(b;-1)=2^{2-b}$, full foil overlap.
+10. **`W1C-R29A` (`DE-0481`, `1` kill, `3/6`):** Complex $f$ on $3+4\mathbb{Z}$ ($L\ge 3$) keeps `#615` `50/50` equipartition; Rudin-Shapiro `12`-state automaton gives $\mu_{\mathrm{RS}}(b;+1)=O(2^{-0.2697b})$ oscillating, $\mu_{\mathrm{RS}}(b;-1)=2^{2-b}$, full foil overlap.
+11. **`W1C-R30A` (`DE-0484`, `1` kill, `3/6`):** $x_L^{(c)}$ and $\Delta_L^{(c)}$ escape $3+4\mathbb{Z}$ support yet $\eta_{\mathrm{RI}}$ oscillates around `0` (`c=25` reaches `+0.1056`), `dl_win ~ 0.25` is Archimedean wraparound ($I_{\mathrm{pair}}\le 0$), centred $2\Delta_L^{(c)}-3^{m_L}$ stays antisymmetric, full foil overlap.
 
 ### 3.2 Wall 2 `Seam2B` Guardrails (Positive Cycles Only, Conditional on `EffectiveABC` & $\mu(\log 2/\log 3) = 2$)
 Do **not** retry these retired Wall 2 routes (`proof_lab paper-gate` `BLOCKED`):
@@ -110,4 +111,4 @@ Do **not** retry these retired Wall 2 routes (`proof_lab paper-gate` `BLOCKED`):
 3. **Evidence-override protocol:** All `DE-XXXX` entries and `C1`--`C5` are falsifiable priors; a reproducible `"counterexample_override"` witness reopens the gate.
 4. **Adelic pruned-tree guidance:** Couple at least two projections of $\mathbb{R}_{>0} \times \mathbb{Z}_2 \times \mathbb{Z}_3$ simultaneously (`Gate6MultiProjectionOperator` enforces `>= 2`).
 
-<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-26 -->
+<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-27 -->

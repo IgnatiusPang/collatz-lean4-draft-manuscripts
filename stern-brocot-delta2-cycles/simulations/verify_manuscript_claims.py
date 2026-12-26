@@ -243,8 +243,8 @@ def main() -> int:
     sb_ax = _axiom_count(SB_LEAN)
     pt_ax = _axiom_count(PT_LEAN)
     ax_errs = ()
-    if (sb_ax, pt_ax) != (677, 286):
-        ax_errs = (f"Axiom count mismatch: expected (677, 286), got ({sb_ax}, {pt_ax})",)
+    if (sb_ax, pt_ax) != (677, 290):
+        ax_errs = (f"Axiom count mismatch: expected (677, 290), got ({sb_ax}, {pt_ax})",)
 
     def _audit_one(p: pathlib.Path) -> Tuple[str, ...]:
         if not p.exists():

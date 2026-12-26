@@ -1,0 +1,4 @@
+arXiv API Terms of Use Notification
+Timestamp (UTC): 2026-12-27T00:00:00Z
+Terms URL: https://info.arxiv.org/help/api/index.html
+Notice: Please review arXiv's API Terms of Use and check the individual license of every retrieved paper before redistribution or derivative use. All queries respect the >= 3 second rate limit via literature_search_arxiv/scripts/search_arxiv.py.

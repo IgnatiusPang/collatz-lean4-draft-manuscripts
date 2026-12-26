@@ -500,6 +500,24 @@
         "DE-0480"
       ],
       "kill_summary": "Wave 12 W12-B (~/collatz_remote_runs/w12_loop/q1_audit/, q1-paper-gate PASSED 5/5, exact SymPy/Fraction oracle all_passed=true with 6 Fraction cases/22 fixtures/106 test-vec evals, zero-crate rustc -O mixed-radix (2,3,5) FFT parity max_abs_err=7.905e-13 [wiener_tightness nz 2.367e-13], 7-regime sweeps up to p=3 B=15 [FFT<=13] and p=5 B=10 [FFT<=9], <=318.1 MB RSS/proc, max_rel_sum_delta=1.44e-16, max_rel_parseval=5.456e-13, max_dft_annih_err=1.790e-16, max_diag_resolvent_err=3.888e-16, gap_ineq_violations=0, Q1_AUDIT_KILLED): every explicit non-v_B test vector fails joint (avg_min->1, d_sib_sup->0) survival (v_const: d=0 yet avg_min=0.238/0.092; v_stat: avg_min=1 yet d=0.620/0.619; v_damp_080: d=1.396/9.016, lb=-1.070/-8.877; v_exc_a1/a2: d=0.740/0.739 p3_a1, 0.724/0.776 p5_twin); wiener_top_l1 explodes exponentially across all 7 regimes (v_stat: 380.44 p3_a1 B=13, 750.50 p5_twin B=9, 22281.83 p3_a2 B=13) while top_l2_share decays on unfrozen (0.027/0.081/0.165 vs 0.314..0.451 controls). 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R30A-BellmanDualLP-HilbertBirkhoff": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0482"
+      ],
+      "kill_summary": "Wave 13-A Q1_AUDIT_KILLED (p=3 B<=14, p=5 B<=9, SB #677 B<=5). Matrix-free Jensen-LP over 4-feature carry-pole Green's basis (W=4,8,12) flatlines identically at DE-0479 A1_raw m=1 ceiling (p3_a1 0.5973, p3_a085 0.7077, p3_a150 0.3317, p5_twin 0.3795 == cw_stat); Hilbert-Birkhoff k20_bell(B) grows monotonically with B and alpha across all 7 regimes without separating unfrozen from #650-subcritical controls. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-R30B-LogCorrelatedBRW-AidekonShi": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0483"
+      ],
+      "kill_summary": "Wave 13-B Q1_AUDIT_KILLED (p=3 M<=14, p=5 M<=9, SB #677 M<=14). Pure-Syracuse excess Delta C_syr(1) grows monotonically WITH alpha into the frozen phase (p3_a085 +0.390 < p3_a1 +0.431 < p3_a150 +0.501 < p3_a2 +0.526; p5_twin +0.664 < p5_a085 +0.685 < p5_a1 +0.694); incremental Biggins beta_c_inc_M pins at 12.00 with negative g48 across all 7 regimes and non-hit SB #677 levels. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
     }
   }
 }

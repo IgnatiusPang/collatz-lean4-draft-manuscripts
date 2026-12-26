@@ -73,12 +73,18 @@ import PostTaoBridge.OddCSyracuseValuationCylindersCore
 import PostTaoBridge.OddCSection7TriangleGeometryBase
 import PostTaoBridge.OddCSection7PairExpectationBase
 import PostTaoBridge.OddCSection7WhiteContractionCore
+import PostTaoBridge.OddCSection7PairCombinatorsBase
+import PostTaoBridge.OddCSection7PairCombinatorsCore
+import PostTaoBridge.OddCSection7WallCoordinatesBase
+import PostTaoBridge.OddCSection7LargeTrianglesCore
+import PostTaoBridge.OddCSection7EpochPigeonholeCore
+import PostTaoBridge.OddCSection7Proposition117Core
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#286`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#290`).
 -/
 
 /- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-26 -/

@@ -75,11 +75,17 @@ import PostTaoBridge.OddCSyracuseValuationCylindersCore
 import PostTaoBridge.OddCSection7TriangleGeometryBase
 import PostTaoBridge.OddCSection7PairExpectationBase
 import PostTaoBridge.OddCSection7WhiteContractionCore
+import PostTaoBridge.OddCSection7PairCombinatorsBase
+import PostTaoBridge.OddCSection7PairCombinatorsCore
+import PostTaoBridge.OddCSection7WallCoordinatesBase
+import PostTaoBridge.OddCSection7LargeTrianglesCore
+import PostTaoBridge.OddCSection7EpochPigeonholeCore
+import PostTaoBridge.OddCSection7Proposition117Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#286`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#290`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -309,5 +315,21 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c Section 7 Renewal DAG (Layer 4): White-Step Contraction & Renewal Supermartingale (#286)
 #check @PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core
 #print axioms PostTaoBridge.OddCSection7WhiteContractionCore.odd_c_section7_white_contraction_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 5): Pair Combinators, Pascal MGF, Chernoff, & whiteCountC Shifts (#287)
+#check @PostTaoBridge.OddCSection7PairCombinatorsCore.odd_c_section7_pair_combinators_core
+#print axioms PostTaoBridge.OddCSection7PairCombinatorsCore.odd_c_section7_pair_combinators_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 6): Large Triangles, Strip Covering, & Same-Wall Preservation (#288)
+#check @PostTaoBridge.OddCSection7LargeTrianglesCore.odd_c_section7_large_triangles_core
+#print axioms PostTaoBridge.OddCSection7LargeTrianglesCore.odd_c_section7_large_triangles_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 7): Epoch Tracker, Binary-Tree Dichotomy, & Pigeonhole (#289)
+#check @PostTaoBridge.OddCSection7EpochPigeonholeCore.odd_c_section7_epoch_pigeonhole_core
+#print axioms PostTaoBridge.OddCSection7EpochPigeonholeCore.odd_c_section7_epoch_pigeonhole_core
+
+-- Odd-c Section 7 Renewal DAG (Layer 8): Proposition 1.17 Stage Product & Characteristic Stabilisation (#290)
+#check @PostTaoBridge.OddCSection7Proposition117Core.odd_c_section7_proposition_117_core
+#print axioms PostTaoBridge.OddCSection7Proposition117Core.odd_c_section7_proposition_117_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/
