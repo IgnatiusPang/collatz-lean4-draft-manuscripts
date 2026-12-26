@@ -65,11 +65,13 @@ import PostTaoBridge.OddCCarryAsymmetryAndModThreeFloorCore
 import PostTaoBridge.OddCCycleEntropyAndFoilCore
 import PostTaoBridge.OddCSubcriticalLpGreenTauberianCore
 import PostTaoBridge.OddCErgodicDriftLowerConcentrationCore
+import PostTaoBridge.OddCTimeBoundedTauberianCore
+import PostTaoBridge.OddCOrliczGreenTauberianCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#276`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#278`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -259,5 +261,13 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c 1A-xxv Closure: Two-Sided Ergodic Lower-Drift Concentration & 5x+1 Slope Contrast (#276)
 #check @PostTaoBridge.OddCErgodicDriftLowerConcentrationCore.odd_c_ergodic_drift_lower_concentration_core
 #print axioms PostTaoBridge.OddCErgodicDriftLowerConcentrationCore.odd_c_ergodic_drift_lower_concentration_core
+
+-- Odd-c 1A-xxvi Closure: Time-Bounded Dynamical Tauberian & Direct 1/y Harmonic Bound (#277)
+#check @PostTaoBridge.OddCTimeBoundedTauberianCore.odd_c_time_bounded_tauberian_core
+#print axioms PostTaoBridge.OddCTimeBoundedTauberianCore.odd_c_time_bounded_tauberian_core
+
+-- Odd-c 1A-xxvii Closure: L log L Orlicz Green Tauberian & Superpolynomial Upgrade (#278)
+#check @PostTaoBridge.OddCOrliczGreenTauberianCore.odd_c_orlicz_green_tauberian_core
+#print axioms PostTaoBridge.OddCOrliczGreenTauberianCore.odd_c_orlicz_green_tauberian_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/

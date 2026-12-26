@@ -48,7 +48,7 @@ All modules live under `stern-brocot-delta2-cycles/tools/collatz_cbr/wall1_lab/`
 | `disjoint_symbolic_elevation_model.py` | `Rank1OdometerElevationModel(PadicTransferModel)` (backing `#670`: `W3-C1` exact rank-1 pullback/scalar/conjugacy/shear/moment oracles, `W3-C2a` pure-Jensen `K_r` oracle, `W3-B1` Kahane-Peyriere convexity/duality/`s_kp_exponent` 4-regime discriminator, `W3-A3` `tau` gaps, sharp AM-GM helper; reuses `ord_p_2` from `disjoint_padic_transfer_base.py`) |
 | `disjoint_all_alpha_cf_model.py` | `AllAlphaCoifmanFeffermanModel(PadicTransferModel)` (backing `#671`: `S1-A` `denom_d3`, `r_lo3`, `r_mid3`, `r_hi3`, `p3_two_branch_cmin`, `exact_level01_tree_doubling_frac`, SymPy all-$\alpha \in (0, 1]$ `[2/7, 11/7]` factorisations; `S1-B2` `cf_alpha_sharp`, `cf_layer_cake_q_star`, Holder identities, and RAM-guarded `empirical_rh_q_np` at `q = 1.5` with pure-stdlib fallback) |
 
-CLI routers: `stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_disjoint_sets.py` (`19` subcommands) and `cli_lab_disjoint_sets_b.py` (`disjoint-cyclic-kl-hochman`, `disjoint-two-map-eigenmeasure`, `disjoint-kahane-peyriere-rigidity`, `disjoint-convolution-conductor-rigidity`, `disjoint-word-cycle-energy-divergence`, `disjoint-linear-kirchhoff-floor`, `disjoint-bellman-radius-ladder`, `disjoint-strict-subadditivity-defect`, `disjoint-padic-symbolic-preflight`; total `lab_cmds = 131`, `97 / 100` `*Analyzer` classes hard-locked at `100`, verified post-B6 frontier `920 = 671 (SB) + 249 (PT)` across `977 = 842 (SB) + 135 (PT)` `.lean` files (`477,316` lines) with `20`-theorem comparator, `#645`--`#671` incl. `#668` non-compounding negative-moment/Laplace bridges, `#669` tree-doubling/ultrametric Coifman-Fefferman/`hbase` discharge, `#670` rank-1 pullback/pure-Jensen no-go/KP duality, and `#671` all-$\alpha$ Tree-Doubling/sharp Coifman-Fefferman/sharp $\theta = 1$ Jensen defect/zero-constant `#657 + #658` shell conservation; `PT #243`--`#249`, `DE-0001..DE-0423`, `AF-0001..AF-0007`, **`10 / 10`** Wall 3 `Q1` families **`RETIRED`** under `Pattern #18` pause rule, `2 / 2` Block 5 Wall 1C families (`W1C-B5A`/`W1C-B5B`, `DE-0418..DE-0421`) and `W2-B6A` (`DE-0422..DE-0423`) **`RETIRED`**, Lean `#668..#671` and `PostTaoBridge #249` verified non-closing / `#672` deferred, `collatz_conjecture_closed = false`).
+CLI routers: `stern-brocot-delta2-cycles/tools/collatz_cbr/cli_lab_disjoint_sets.py` (`19` subcommands) and `cli_lab_disjoint_sets_b.py` (`disjoint-cyclic-kl-hochman`, `disjoint-two-map-eigenmeasure`, `disjoint-kahane-peyriere-rigidity`, `disjoint-convolution-conductor-rigidity`, `disjoint-word-cycle-energy-divergence`, `disjoint-linear-kirchhoff-floor`, `disjoint-bellman-radius-ladder`, `disjoint-strict-subadditivity-defect`, `disjoint-padic-symbolic-preflight`, `disjoint-blocktype-carry-probe`; total `lab_cmds = 132`, `97` `*Analyzer` in `wall1_lab/` / `100` in `collatz_cbr`, verified `v1.49.0` frontier `955 = 677 (SB) + 278 (PT)` across `1,042 = 860 (SB) + 182 (PT)` `.lean` files (`505,969` lines, `0` clones, `SB` near-limit `11`, `PT` near-limit `0`), `SB #645..#677`, `PT #243..#278`, `DE-0001..DE-0469`, `AF-0001..AF-0007`, `13 / 39` Wall 3 `Q1` families `RETIRED` (`26` active), `collatz_conjecture_closed = false`).
 
 ## 3. Standard CLI Workflows
 
@@ -110,7 +110,7 @@ python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-profinite-thread-mi
 # 19. Run #647 two-map forward-Collatz transfer & primitive-root microscope (DE-0360)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-two-map-collatz-ifs --max-n 12 --p3-max-b 6 --p5-max-b 4 --iters 200 --char-p3-b 5 --char-p5-b 3 --json
 
-# 20. Run 7-model symbolic-first Wall 3 OOP preflight (< 5 s, model_count: 7, collatz_conjecture_closed: false)
+# 20. Run 9-model symbolic-first Wall 3 OOP preflight (< 20 s, model_count: 9, collatz_conjecture_closed: false)
 python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
 
 # 21. Run standalone 5-Foil gate self-test
@@ -127,5 +127,11 @@ python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-pref
 - **`PT #271`:** `PostTaoBridge/OddCSyracuseFixedSliceAdditiveWindowCore.lean` (`371`L, principal `odd_c_syracuse_fixed_slice_additive_window_core`, `ApprovedForLean`).
 - **`PT #272`:** `PostTaoBridge/OddCTao2022InterfaceAndProjectiveCore.lean` (`457`L, principal `odd_c_tao2022_interface_and_projective_consistency_core`, `ApprovedForLean`; `PT`: `175` files, `91,289`L, `0` oversized/near-limit/clones).
 - **Wall 3 `R22` (`DE-0460..DE-0461`):** Both `W3-R22A-UltrametricVMOMinus-GarnettJones` (`DE-0460`) and `W3-R22B-DoobMartingaleCWWFreedman` (`DE-0461`) logged `1` kill each (`Q1_AUDIT_KILLED`, `BlockedFiniteHorizonTreadmill`). Ledger: `13 / 32` `RETIRED`, `18` active at `1` kill, `W3-R20B` at `0` kills; `collatz_conjecture_closed = false`.
+
+## 6. Waves 6 to 8 Delta (`2026-12-26`, `R23..R25`, `SB #677`, `PT #273..#278`)
+
+- **Wave 8 frontier:** `955 = 677 (SB) + 278 (PT)` across `1,042 = 860 (SB) + 182 (PT)` `.lean` files (`505,969 = 410,827 + 95,142` lines), `0` oversized, `0` private helper clone stems, `0` `maxHeartbeats` files, SB near-limit `11` (`6` splits in Wave 8), PT near-limit `0` (`max_file_lines = 799`), `collatz_conjecture_closed = false`.
+- **`PT #277` & `PT #278`:** `OddCTimeBoundedTauberianCore` (`569`L + `547`L base) and `OddCOrliczGreenTauberianCore` (`509`L), both `ApprovedForLean`.
+- **Wall 3 `R23..R25` (`DE-0462..DE-0466`):** Added `W3-R23A` (`DE-0462`), `W3-R23B` (`DE-0463`), `W3-R24A` (`DE-0464`), `W1C-R24B` (`DE-0465`, Wall 1C), and `W3-R25A-UltrametricHolderBesov-LasotaYorkeRPF` (`DE-0466`, `Q1_AUDIT_KILLED`, `BlockedFiniteHorizonTreadmill`). Ledger: **`36`** families (`13` `RETIRED`, `23` `ACTIVE`: `22` at `1` kill, `W3-R20B` at `0` kills).
 
 <!-- APAF Bioinformatics | wall3_module_and_cli_index.md | Approved | 2026-12-26 -->

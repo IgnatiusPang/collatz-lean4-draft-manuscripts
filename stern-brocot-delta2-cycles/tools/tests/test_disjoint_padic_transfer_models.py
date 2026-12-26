@@ -13,6 +13,7 @@ import unittest
 from . import TOOLS_DIR
 from collatz_cbr import (
     AllAlphaCoifmanFeffermanModel,
+    BlockTypeCarryConvolutionModel,
     CANONICAL_FOUR_REGIME_SPECS,
     ConductorFourierCocycleModel,
     FourRegimeVerifier,
@@ -54,12 +55,14 @@ _NEW_FILES = (
     _TOOLS_PATH / "collatz_cbr" / "wall1_lab" / "disjoint_tropical_double_shift_model.py",
     _TOOLS_PATH / "collatz_cbr" / "wall1_lab" / "disjoint_conductor_cocycle_model.py",
     _TOOLS_PATH / "collatz_cbr" / "wall1_lab" / "disjoint_subexp_min_bridge_model.py",
+    _TOOLS_PATH / "collatz_cbr" / "wall1_lab" / "disjoint_blocktype_carry_model.py",
     _TOOLS_PATH / "collatz_cbr" / "cli_lab_disjoint_sets_b.py",
     _TOOLS_PATH / "tests" / "test_disjoint_padic_transfer_models.py",
     _TOOLS_PATH / "tests" / "test_disjoint_all_alpha_cf_model.py",
     _TOOLS_PATH / "tests" / "test_disjoint_tropical_double_shift_model.py",
     _TOOLS_PATH / "tests" / "test_disjoint_conductor_cocycle_model.py",
     _TOOLS_PATH / "tests" / "test_disjoint_subexp_min_bridge_model.py",
+    _TOOLS_PATH / "tests" / "test_disjoint_blocktype_carry_model.py",
 )
 
 
@@ -107,6 +110,7 @@ class TestDisjointPadicTransferModels(unittest.TestCase):
             TropicalDoubleShiftSymbolicModel(),
             ConductorFourierCocycleModel(),
             SubexpMinBridgeSymbolicModel(),
+            BlockTypeCarryConvolutionModel(),
         )
         self.assertEqual(ord_p_2(3), 2)
         self.assertEqual(ord_p_2(5), 4)
@@ -240,7 +244,7 @@ class TestDisjointPadicTransferModels(unittest.TestCase):
         )
         cli_obj = json.loads(proc.stdout)
         self.assertTrue(bool(cli_obj["suite_passed"]))
-        self.assertEqual(int(cli_obj["model_count"]), 8)
+        self.assertEqual(int(cli_obj["model_count"]), 9)
         self.assertFalse(bool(cli_obj["collatz_conjecture_closed"]))
         self.assertLess(float(cli_obj["elapsed_s"]), 20.0)
 

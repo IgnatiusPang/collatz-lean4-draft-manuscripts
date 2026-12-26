@@ -110,7 +110,7 @@ private lemma oddC_sum_ico_two_pow (w K : ℕ) (hw : w ≤ K) :
     omega
   exact_mod_cast hnat
 
-private lemma oddC_collatzExceptionalSetC_subset_monoNatEnvelope (c : ℕ) (f : ℕ → ℝ) :
+lemma oddC_collatzExceptionalSetC_subset_monoNatEnvelope (c : ℕ) (f : ℕ → ℝ) :
     OddCModularTwistedTransferCore.collatzExceptionalSetC (c : ℤ) f ⊆
       OddCModularTwistedTransferCore.collatzExceptionalSetC (c : ℤ) (monoNatEnvelope f) := by
   rw [collatzExceptionalSetC_natCast_eq c f, collatzExceptionalSetC_natCast_eq c (monoNatEnvelope f)]

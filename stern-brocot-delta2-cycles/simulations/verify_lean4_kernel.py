@@ -1,7 +1,7 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 853 zero-`sorry` `.lean` targets in `PAPER_TARGETS`
+1. Checks exact disk parity across all 859 zero-`sorry` `.lean` targets in `PAPER_TARGETS`
    plus the isolated Mathlib-only comparator contract (`COMPARATOR_CHALLENGE_TARGETS`),
    and confirms `Solution.lean` contains zero `sorry` and zero `native_decide`.
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`

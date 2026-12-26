@@ -252,7 +252,7 @@ lemma taub_param_bounds (m : ℕ) (hm : 2 ^ 24 ≤ m) :
   exact ⟨hv_le, hm_div25, hsq, hB, hdelta, hL1, hLmul, hLm,
     Nat.lt_pow_succ_log_self (by decide : 1 < 2) m⟩
 
-private lemma taub_three_five_gap (d k : ℕ) (hk : 5 * k ≤ d) :
+lemma taub_three_five_gap (d k : ℕ) (hk : 5 * k ≤ d) :
     3 ^ d * 2 ^ (2 * k) ≤ 2 ^ (2 * d) := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hk
   have h243 : (3 : ℕ) ^ 5 * 2 ^ 2 ≤ 2 ^ 10 := by decide

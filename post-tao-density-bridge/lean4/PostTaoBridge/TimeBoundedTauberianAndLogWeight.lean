@@ -141,7 +141,7 @@ theorem odd_shell_direct_harmonic_logWeight_bound (E : Set ℕ) (m s : ℕ)
 
 /-! ## 2. Time-Bounded Multi-Window Dynamical Tauberian Upgrade -/
 
-private lemma tbTaub_mdiv_eventually_ge (M_req : ℕ) :
+lemma tbTaub_mdiv_eventually_ge (M_req : ℕ) :
     ∃ m₀ : ℕ, 2 ^ 24 ≤ m₀ ∧ ∀ m ≥ m₀, M_req ≤ taubMdiv m := by
   have h2t : ∀ t : ℕ, 10 ≤ t → t + 1 ≤ 2 ^ (t / 2) := by
     intro t ht; induction t using Nat.strong_induction_on with
