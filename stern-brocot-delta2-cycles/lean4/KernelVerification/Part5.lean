@@ -20,6 +20,7 @@ import CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore
 import CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore
 import CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore
 import CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore
+import CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -42,7 +43,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`), and
 - `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`), and
 - `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`), and
-- `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`).
+- `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`), and
+- `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -116,5 +118,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Renyi-q Aspect-Ratio Ceiling & Scale-d Unsigned Holder Dichotomy, 3-Adic 7 mod 9 Backward-Lift Annihilation & 1/40 (565 mod 729) Two-Branch Deflection Confluence, & Length-k Prefix-Invariance of Reverse-Depth Collisions and Deficit D_k(T) (#720)
 #check @CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core
 #print axioms CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core
+
+-- Standalone 4 mod 9 Active k = 2 Hot-Lift Escape & 2-Step 1/40 Deflection Termination (Plus 5/119 Fixed Point), Prime-General Valuation-Stratified Top-Digit Annihilation, & Sub-Budget Shrinking-tau Holder Converse and Unit-Ring Sigma Offset (#721)
+#check @CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core
+#print axioms CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

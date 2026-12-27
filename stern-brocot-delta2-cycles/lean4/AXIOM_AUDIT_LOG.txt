@@ -34478,6 +34478,97 @@ CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.
 'CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core : (∀
+    (l : ℕ) {q : ℝ},
+    0 < q →
+      q < 1 →
+        ∀ (y : (ZMod (3 ^ (l + 2)))ˣ),
+          (↑y).val % 9 = 4 →
+            have this := ⋯;
+            have u2 := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit 3 (l + 2) ⋯;
+            (∀ (v : (ZMod (3 ^ (l + 1)))ˣ),
+                u2 * y ≠ CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNextLift 3 l v) ∧
+              (∀ (v : (ZMod (3 ^ (l + 1)))ˣ),
+                  u2 ^ 4 * y ≠ CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNextLift 3 l v) ∧
+                ∃ v₂,
+                  u2 ^ 2 * y = CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNextLift 3 l v₂ ∧
+                    (↑v₂).val % 3 = 2 ∧
+                      CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q (l + 1) y =
+                          q ^ 2 *
+                              CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q (l + 1)
+                                (u2 ^ 2 * y) +
+                            3 * q * (1 - q) *
+                              CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q l v₂ ∧
+                        3 * q * (1 - q) * CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q l v₂ ≤
+                          CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q (l + 1) y) ∧
+  (∀ (M : ℕ),
+      1 ≤ M →
+        ∀ {y x₁ x₂ : ℤ},
+          y % 81 = 79 →
+            3 * x₁ + 1 ≡ 16 * y [ZMOD 3 ^ (M + 3)] →
+              3 * x₂ + 1 ≡ 16 * x₁ [ZMOD 3 ^ (M + 2)] → x₁ % 27 = 16 ∧ x₂ % 9 = 4 ∧ 9 ∣ 16 * x₂ - 1 ∧ 4 * x₂ % 9 = 7) ∧
+    (∀ (M : ℕ),
+        1 ≤ M →
+          ∀ {y x₁ x₂ x₂₂ : ℤ},
+            40 * y ≡ 1 [ZMOD 3 ^ (M + 3)] →
+              3 * x₁ + 1 ≡ 16 * y [ZMOD 3 ^ (M + 3)] →
+                3 * x₂ + 1 ≡ 16 * x₁ [ZMOD 3 ^ (M + 2)] →
+                  3 * x₂₂ + 1 ≡ 4 * x₂ [ZMOD 3 ^ (M + 1)] →
+                    5 * x₁ ≡ -1 [ZMOD 3 ^ (M + 2)] ∧
+                      5 * x₂ ≡ -7 [ZMOD 3 ^ (M + 1)] ∧ x₂ % 9 = 4 ∧ 9 ∣ 16 * x₂ - 1 ∧ 5 * x₂₂ ≡ -11 [ZMOD 3 ^ M]) ∧
+      (∀ {p : ℕ} [Fact (Nat.Prime p)], p ≠ 2 → ∀ (A B : ℕ), ↑p ^ 2 ∣ 2 ^ A - 2 ^ B ↔ orderOf 2 ∣ (↑A - ↑B).natAbs) ∧
+        (∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) {b k : ℕ} (hk3 : 3 ≤ k) (hkb : k ≤ b) {u v : Fin b → ℕ},
+            ∑ j, u j = ∑ j, v j →
+              (∀ (i : Fin b), ↑i < b - k → u i = v i) →
+                ↑p ^ 2 ∣
+                    2 ^
+                        CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.suffixSum u
+                          ⟨b - 2, ⋯⟩ -
+                      2 ^
+                        CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.suffixSum v
+                          ⟨b - 2, ⋯⟩ →
+                  (CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b b u =
+                      CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b b v ↔
+                    ↑p ^ k ∣
+                      ∑ t,
+                        ↑p ^ ↑t *
+                          (2 ^
+                              CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.suffixSum u
+                                ⟨b - k + ↑t, ⋯⟩ -
+                            2 ^
+                              CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.suffixSum v
+                                ⟨b - k + ↑t, ⋯⟩))) ∧
+          (∀ {G : Type u_1} [inst : Fintype G] {p : ℕ},
+              2 ≤ p →
+                ∀ {q CB σ γ η d : ℝ},
+                  1 < q →
+                    0 < CB →
+                      0 < γ →
+                        γ < σ →
+                          σ < 1 →
+                            0 < η →
+                              η ≤ 1 →
+                                0 < d →
+                                  ∀ {κ : G → ℝ},
+                                    (∀ (g : G), 0 ≤ κ g) →
+                                      ∀ (B : Finset G),
+                                        ∑ g, κ g ^ q ≤ ↑p ^ (-(q - 1) * (1 - γ) * d) →
+                                          ↑B.card ≤ CB * ↑p ^ ((1 - σ) * d) →
+                                            CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.subBudgetHolderThreshold
+                                                  p q σ γ CB η <
+                                                d →
+                                              (∑ g, κ g ^ q) ^ (1 / q) * ↑B.card ^ ((q - 1) / q) < η) ∧
+            ∀ {p d : ℕ},
+              2 ≤ p →
+                1 ≤ d →
+                  ∀ {B_card : ℝ},
+                    0 < B_card →
+                      1 - Real.log B_card / (↑d * Real.log ↑p) -
+                          Real.log (↑(p - 1) * ↑p ^ (d - 1) / B_card) / (↑d * Real.log ↑p) =
+                        Real.log (↑p / (↑p - 1)) / (↑d * Real.log ↑p)
+'CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
