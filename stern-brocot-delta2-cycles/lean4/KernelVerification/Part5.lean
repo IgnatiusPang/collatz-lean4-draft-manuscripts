@@ -10,19 +10,41 @@ import CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore
 import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 import CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore
+import CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore
+import CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore
+import CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore
+import CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore
+import CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore
+import CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore
+import CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore
+import CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore
+import CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore
+import CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore
+import CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
 
-Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~17`-file cone):
+Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~18`-file cone):
 - `#625` (`GeneralPrimeKirchhoffOperatorCore`),
 - `#627` (`GeneralPrimeTruncatedSubshiftKirchhoffCore`),
 - `#628` (`GeneralPrimeKakutaniCornerCore`),
 - `#629` (`MacroChainResolventKirchhoffCore`),
 - `#630` (`SyracuseStepAlgebraAndAltCentreChainCore`),
 - `#631` (`PeriodicCrossPrimeAndMultiPairPillaiCore`), and
-- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`), and
-- `#710` (`KrasikovReversibleStationaryChainCheegerCore`).
+- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`),
+- `#710` (`KrasikovReversibleStationaryChainCheegerCore`),
+- `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`),
+- `#712` (`KrasikovSingleSpeedHolderReductionCore`), and
+- `#713` (`KrasikovConditionalSumTiltingAndCarryCapacityCore`), and
+- `#714` (`KrasikovWindowedParsevalCarryShellCore`), and
+- `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`), and
+- `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`), and
+- `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`), and
+- `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`), and
+- `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`), and
+- `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`), and
+- `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -57,4 +79,48 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core
 #print axioms CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core
 
-/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-27 -/
+-- Standalone Pure-Finset Multi-Step Forward Syracuse Kernel, Gram-Matrix Chi-Squared Spectral Parity, Doeblin/Sigma2 Monotonicity, & SB #677 Disjoint-Support Contrast (#711)
+#check @CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core
+#print axioms CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core
+
+-- Standalone Pure-Finset Single-Speed Holder Carry-Escape Reduction, Halving Containment, Renyi-q Capacity Boundary, & SB #677 Zero-Carry Contrast (#712)
+#check @CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core
+#print axioms CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core
+
+-- Standalone Pure-Finset Conditional Sum Tilting, Typical-Parent Window Concentration, Carry Renyi-q Capacity Ceiling, Windowed q=2 Slack Recovery, Two-Map L^q Recursion & Phase Dichotomy, & SB #677 Contrast (#713)
+#check @CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core
+#print axioms CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core
+
+-- Standalone Additive & Multiplicative Carry-Shell Parseval Pythagoras, Word-Collision Split, General-(p, alpha) Windowed q=2 Shannon Capacity, Carry-Shell-Ratio Markov Good-Parent Floor, & SB #677 Contrast (#714)
+#check @CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core
+#print axioms CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core
+
+-- Standalone Two-Scale Off-Diagonal Carry Covariance, Per-Shell Ramanujan Valuation, Non-Wieferich Last-Step Anti-Collision, OffDiag-to-CSR2 Markov Transfer, SB #677 Positive Contrast, & Off-Shell Halving Centred-Moment Invariance (#715)
+#check @CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core
+#print axioms CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core
+
+-- Standalone Universal Decrement Anti-Collision, Windowed Geometric Lag Antitonicity, Exact Closed-Form Negative Shell/Total Ratios, Non-Wieferich LTE, Unconditional lcp = b - 1 Off-Diagonal Non-Positivity, Bulk-Mode (W_bulk) & Multi-Window (W_K) Union Single-Speed Holder Carry-Escape (#716)
+#check @CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core
+#print axioms CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core
+
+-- Standalone Cleared-Denominator Same-Sum Injectivity, Sharp Archimedean Sandwich & Zero-Exclusion Anti-Collision, Exact lcp = b - 2 Delta_S = 0 Non-Wieferich Anti-Collision (All T, p = 3 & p = 5), & Bimodal Pigeonhole Bulk-Mode Holder Escape (#717)
+#check @CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core
+#print axioms CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core
+
+-- Standalone Single-Sum Slice Alpha-Invariance, Parseval Carry-Energy Floor (-1 <= carryCovRatio), K-Atom Renyi-q Ceiling, (4/7, 2/7, 1/7) Geometric-Halving DE-0549 Spike Law, Pole-Excised Width-Floored Bulk Holder Escape, & lcp = b - 3 Diagonal Non-Wieferich Zero-Collision (#718)
+#check @CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core
+#print axioms CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core
+
+-- Standalone Reverse-Depth Carry Partition & k = 1 Same-Sum Vanishing, Multi-Shell Nested-Projection Convex Laws, Universal k-Term Cancellation, Sharpened lcp = b - 3 Positive-Entry Diagonal Bounds (T <= 55/56, 501/502, sharp T = 57), & Subexponential Deeply-Cold Threshold Calibration (#719)
+#check @CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core
+#print axioms CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core
+
+-- Standalone Renyi-q Aspect-Ratio Ceiling & Scale-d Unsigned Holder Dichotomy, 3-Adic 7 mod 9 Backward-Lift Annihilation & 1/40 (565 mod 729) Two-Branch Deflection Confluence, & Length-k Prefix-Invariance of Reverse-Depth Collisions and Deficit D_k(T) (#720)
+#check @CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core
+#print axioms CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core
+
+-- Standalone 4 mod 9 Active k = 2 Hot-Lift Escape & 2-Step 1/40 Deflection Termination (Plus 5/119 Fixed Point), Prime-General Valuation-Stratified Top-Digit Annihilation, & Sub-Budget Shrinking-tau Holder Converse and Unit-Ring Sigma Offset (#721)
+#check @CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core
+#print axioms CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

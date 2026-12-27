@@ -1013,6 +1013,83 @@
         "DE-0544"
       ],
       "kill_summary": "Wave L36 Family #105 (l36-w3-fam105-rhc, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): (M-d)-step forward Syracuse kernel Q_M^{M-d} (exact rank <= phi(p^d)), Gram-matrix chi^2 singular value sigma_2(Q_M^{M-d}), pointwise Doeblin minorisation delta_{M,d}, Hilbert oscillation osc_{M,d}, and MOS reverse-hypercontractive negative-moment ratios tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..12, p=5 M=2..6, d in {1,2}; exact Fraction 18/18 OK, float errs <= 8.88e-16, ast_loop_count=0). Refuted for Q1 closure: (1) positivity of Q_{d+1} forces 0 < delta_{d+1,d} <= delta_{M,d} <= 1 and sigma_2 < 1 universally on frozen p3_a2 and p5_a1 too (multiplicative ratio r_a/nu_M gives zero floor on nu_M); (2) delta_{M,1} saturates strictly < 1 (p3_a1 0.1494, p3_a2 0.00531), sigma_2 decays sub-exponentially, and r_1/nu_M decorrelates from log H_M; (3) E_{nu_M}[H_M^{-1}] = 1 trivially inverts MOS ratios; (4) fixed-quantile noise stability is phase-inverted. Yielded ApprovedForLean Side-A MultiStepForwardKernelDoeblinAndDataProcessingCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-SubUnitCarryEscape-GeometricScale": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [],
+      "kill_summary": "K_P1_SURVIVED (Q1_AUDIT_CANDIDATE, Q1_PAPER_GATE_PASSED 5/5): two-scale sub-unit carry escape esc1_sub(b, d, eps = 0.10) separates unfrozen p3_a1 ((11,2)=0.12071, (10,3)=0.10320, (9,4)=0.13215) and p5_twin ((6,2)=0.03457, (5,3)=0.01285) from frozen controls and SB #677 (0.00000). SB #712 unconditional Side-A blueprint KrasikovSubUnitCarryEscapeAndPoleFreeAbelianCore passed treadmill-audit (ApprovedForLean). Uniform Renyi-2 Lemma A2 sub-claim is separately retired under DE-0545. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-SubUnitCarryEscape-UniformRenyi2-LemmaA2": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0545"
+      ],
+      "kill_summary": "Sub-claim Lemma A2 inside W3-Q1-SubUnitCarryEscape-GeometricScale retired (DE-0545): both full-ring uniform Renyi-2 flattening (R2_max/phi = 0.710..0.837 p3_a1, 0.817..0.892 p5_twin; exact p3_a1 b=5 x_0=205 witness puts 88.29% mass on hot pole v=-1 mod 9 at d=2 and 87.99% at d=4) and cold-restricted Renyi-2 (H_d<=1 / B_d(0.10) spikes 90.7%..99.3% through p=3 b+d=13, p=5 b+d=8) are refuted. Parent observable esc1_sub(b, d, eps) remains ACTIVE (K_P1_SURVIVED). collatz_conjecture_closed=false."
+    },
+    "W3-Q1-SingleSpeedHolder-ColdFibreRenyi": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [],
+      "kill_summary": "Wave 6 status: SB #712, SB #715, and SB #716 banked (KrasikovMultiWindowHolderAndLastStepAntiCollisionCore, 716/716 kernel-verified, 1021 total). Module A (K-W6-T1 split pass, b=6..14): W_bulk(c_0 <= 1/2) escapes DE-0547 cleanly (b=14 max_cold J_bulk(1/2) = 4 on p3_a085, 3 on p3_a1; J_bulk(1/3)/b strictly monotone 0.200 -> 0.143), whereas W_2/W_3(1/28) and W_bulk(2/3) are retired as DE-0548 (inter-peak bridge > 1/28 mass). Deeply-cold H_b <= 3^{-0.22 b} collapses p3_a1 bimodality to 5.9% (1/17). Module B: 0/72 birthday FFT rows positive even at p3_a085 (15,1) fixed_J2 (OffDiag_coarse/Diag = 468.0x, rho_off_diag = -0.74811 vs SB #677 +3.22); word-pair stratification through (9,1) finds same_sum (Delta_S = 0) drives negativity while Delta_S > 0 in lcp <= b - 5 drifts slightly > 1/3 (0.3334..0.3409). Parent remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0547"
+      ],
+      "kill_summary": "Sub-claim of v2 Stage 2 T1 inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0547: through b=16 global_max_var_over_b grows Theta(b) on unfrozen p3_a085 (3.9727, R^2=0.9962) and p3_a1 (2.2623, R^2=0.9957), and exact b=6..13 cold PMFs show bimodal pole-vs-bulk peak_gap/b flat (0.500..0.667 p3_a1, 0.571..0.889 p3_a085) with elevated max_cold J_opt/b (0.750..0.818 p3_a085, 0.833->0.615 p3_a1), explained by SB #715 syrH_offshell_halving_cond_law_invariance. Parent family remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-SmallTailMultiWindowT1-InterPeakBridge": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0548"
+      ],
+      "kill_summary": "Sub-claim of v2 Stage 2 T1 (K-W6-T1) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0548: exact b=6..14 cold PMFs (H_b <= 0.1, up to 2,676,696 residues) show worst-case bimodal PMFs (p3_a1 u=2,110,570 peaks [28,35]; p3_a085 u=998,080 peaks [29,36]) have an inter-peak bridge carrying > 1/28 mass, so W_2/W_3(1/28) save only 1 step over J_opt (10 vs 11 p3_a085; 8 vs 9 p3_a1) and W_bulk(2/3) stalls/rises. Module B also flags that Delta_S > 0 pairs in lcp <= b - 5 drift slightly above 1/3 (0.3334..0.3409). Parent family remains ACTIVE (0 kills) via W_bulk(c_0 <= 1/2) (SB #716) and deeply-cold H_b <= 3^{-eta b}. collatz_conjecture_closed = false."
+    },
+    "W3-Q1-MinWidthBulkModeCoupledRenyi-PoleHalvingSpike": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0549"
+      ],
+      "kill_summary": "Sub-claim of v2 Stage 2 coupled (W_bulk) + (R_bulk) (K-W7-BULK) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0549: exhaustive zero-truncation scans across all 14 (b, d) pairs with b + d <= 14 show critical Collatz p3_a1 spikes on J_bulk = 1..2 sparse-support pole-halving parents near H_b <= 0.1 (exact (4/7, 2/7, 1/7) 3-atom spike, gamma_bulk(q=1.5) = 1 - 0.81623/d -> 1; observed max_cold 0.5989, 0.7509, 0.7959 for c_0=1/3 and 0.5114, 0.7279, 0.6834 for c_0=1/2 at (12,2), (11,3), (10,4)), while frozen p3_a150/p3_a2 hit 1.0000 identically. Parent family remains ACTIVE (0 kills) via deeply-cold H_b <= 3^{-eta b} / pole-excised bulk windows (p3_a1 median 0.2860 -> 0.0578 at d=2) and T0-L2 single-sum slice anti-collision (K-W7-SLICE PASS 135/135 slices). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-LowSPoleExcisionAndConstWidthBulkRenyi": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0550"
+      ],
+      "kill_summary": "Narrow sub-claim of v2 Stage 2 Post-DE-0549 Escape 2a/2b (K-W8-BULK) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0550: exhaustive zero-truncation scans across 16 (b, d) pairs through M=15 show low-S excision (S >= ceil(1.5b) and S >= 2b-2) is a 100% no-op on p3_a085, p3_a1, and p3_a150 (min_rem_mass=1.0000, frac_below_c0=0.0000) because worst p3_a1 3-atom halving spikes sit above 2b-2 (e.g. (13,2) x_0=124,495 I_raw=[25,27]); constant width floors W_min in {5,7,9} attenuate spikes (0.5919->0.3965/0.3460 at (13,2)) yet still creep upward with b (W7 d=2: 0.2418->0.3965) with Holder_cold > 1. Parent family remains ACTIVE (0 kills) via Escape 1 deeply-cold filtering (H_b <= 3^{-eta b}, eta >= 0.18) and T0-L2 single-sum anti-collision (p=3 (15,1) S=42, rho_off_diag=-0.463051). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0546"
+      ],
+      "kill_summary": "Sub-heuristic of v2 Stage 1 D3 inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by Kill Gate K-3 (DE-0546): at b=13->14, coldest-1% parent persistence c1_in_c1 is HIGHER on unfrozen p3_a085 (0.8715) and p3_a1 (0.8322) than subcritical p3_a150 (0.7536), frozen p3_a2 (0.7001), and sb677_product (0.6252), with all Syracuse regimes locking argmin mod 9 = 7 and c1_in_c5 = 1.0000 (0.9987 p3_a2). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-FixedTauAndSuperBudgetScaleDHolder": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0551"
+      ],
+      "kill_summary": "Narrow sub-claim of v2 Stage 2 true scale-d SB #716 multi-window and shifted-carry Holder (K-W10-MW) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0551: exact DP scans across 44 (regime, b, d) rows (d=2..6, b+d<=14, max_h_abs_err=2.91e-11, Fraction oracle max_diff=4.44e-15) prove all four unsigned scale-d Holder bounds exceed 0.5 for d>=4 on p3_a1 at fixed tau in {0.10, 0.15, 0.25} and super-budget d/b in [0.167, 0.750] (at (8,6) base_0p1 q=1.50 tau=0.25: Holder_sw=4.342, Holder_mw(J0=1)=4.679, mw_sum(J0=0)=4.134, kappa_holder_unit=2.787), while exact shifted-carry P_cold,unit stays < 0.5 at tau=0.15 (0.499) and tau=0.10 (0.462). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-27"
