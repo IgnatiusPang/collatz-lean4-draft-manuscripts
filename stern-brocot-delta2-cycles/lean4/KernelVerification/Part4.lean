@@ -80,6 +80,8 @@ import CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore
 import CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore
 import CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore
 import CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore
+import CollatzAnalytic.KrasikovColdSublevelLegendreAndSB677BinomialCore
+import CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -163,7 +165,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#700` (`KrasikovDelayedControlPercolationAndFeynmanKacCGFCore`), and
 - `#701` (`KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore`), and
 - `#702` (`KrasikovSelfConvProjectionAndCharFactorisationCore`), and
-- `#703` (`KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore`).
+- `#703` (`KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore`), and
+- `#704` (`KrasikovColdSublevelLegendreAndSB677BinomialCore`), and
+- `#705` (`KrasikovRank1ProductMeasureRStepDVBoundCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -473,5 +477,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Carry-Split Convolution, Pigeonhole Ceiling & Fermat Kakutani Carry Atom (#703)
 #check @CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.krasikov_carry_split_convolution_and_pigeonhole_ceiling_core
 #print axioms CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.krasikov_carry_split_convolution_and_pigeonhole_ceiling_core
+
+-- Cold-Sublevel Markov/Legendre Bounds, Cold-Tree Branching & SB #677 Binomial Core (#704)
+#check @CollatzAnalytic.KrasikovColdSublevelLegendreAndSB677BinomialCore.krasikov_cold_sublevel_legendre_and_sb677_binomial_core
+#print axioms CollatzAnalytic.KrasikovColdSublevelLegendreAndSB677BinomialCore.krasikov_cold_sublevel_legendre_and_sb677_binomial_core
+
+-- Rank-1 Product-Measure r-Step DV Lower Bounds, Perron Asymptote & SB #677 Zero-Entry Contrast (#705)
+#check @CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore.krasikov_rank1_product_measure_rstep_dv_bound_core
+#print axioms CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore.krasikov_rank1_product_measure_rstep_dv_bound_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

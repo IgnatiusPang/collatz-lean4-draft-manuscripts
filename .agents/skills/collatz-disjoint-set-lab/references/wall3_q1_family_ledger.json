@@ -958,6 +958,15 @@
         "DE-0537"
       ],
       "kill_summary": "Wave L25 (l25-w3-rstep-dv, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact SB #698 + SB #701 (B-2)-step uniform-PF and pure-Haar product-measure DV lower bounds 100% sound (coboundary_err <= 4e-61), refuted for Q1 closure: (1) unscaled numerators N_PF/N_Haar worsen linearly on all 6 regimes (p3_a1 -3.71->-9.54 slope -1.086/B; p5_twin -8.69->-16.53 slope -2.622/B); (2) zero 4-regime separation (ratPF looser on unfrozen 6.73->10.50 vs frozen 5.08->7.54); (3) adversarial greedy policy plunges N_PF to -29.50 even at log rho_adv = +0.4055 > 0; (4) exact r->inf asymptote r(log rho - L_PF) -> KL(pi_unif || nu_sigma) - E[log v_sigma] re-enters DE-0385/DE-0486, Haar strictly beats PF everywhere, and sparse SB #677 gives -inf identically. Yielded ApprovedForLean Side-A Rank1ProductMeasureRStepDVBoundCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-MultiBranch-NegMoment-Decorrelation": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0538"
+      ],
+      "kill_summary": "Wave L26 Family #100 (l26-w3-fam100-decorr, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact weighted AM-GM multi-branch negative-moment correlation kappa_{M,r}(q) tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..10, p=5 M=2..6; primary RSS <= 56.2 MB, ast_loop_count=0, 0 AM-GM failures). Strikes 10^4x..10^{13}x separation vs SB #677 at bulk q <= 4 (p3_a1 0.419 vs sb677_det1 19,651; p5_twin 0.798 vs 3,117/1.26e13), yet refuted for standalone Q1 closure: (1) alpha-blindness at bulk q (frozen p3_a2 0.053/0.011 < unfrozen p3_a1 0.419/0.195; p5_a1 0.121/0.025 < p5_twin 0.798/0.354); (2) exact participation-ratio blow-up log kappa_{M,2}(q) = log phi(p^{M-1}) + (log N_eff_pair - 2 log N_eff_single) - q * pair_gap flips to positive linear slope toward +log(p)/M as N_eff_single -> O(1) at large q (p3_a1 q=64: +0.8275/M, N_eff=2.0; p3_a2: +6.0919/M); (3) proving uniform O(1) kappa for all q > 0 (which discharges SB #669 p3_helev_only_implies_fekete_floor_one at theta=0) is entangled with non-collapse N_eff_single ~ p^M. Yielded ApprovedForLean Side-A MultiBranchNegMomentDecorrelationAMGMCore. collatz_conjecture_closed=false."
     }
   },
   "last_updated": "2026-12-27"
