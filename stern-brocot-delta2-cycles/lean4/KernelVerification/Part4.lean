@@ -69,6 +69,8 @@ import CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore
 import CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore
 import CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore
 import CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore
+import CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichCore
+import CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -141,7 +143,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#689` (`KrasikovOpenStripMomentsAndSubUnitNoGoCore`), and
 - `#690` (`KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore`), and
 - `#691` (`SyracuseLocalSwapCongruenceAndMultShellIdentityCore`), and
-- `#692` (`FixedSumSuffixConvolutionAndCharSpectrumNoGoCore`).
+- `#692` (`FixedSumSuffixConvolutionAndCharSpectrumNoGoCore`), and
+- `#693` (`KrasikovTruncationTailShiftAndSandwichCore`), and
+- `#694` (`KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -407,5 +411,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Fixed-Sum Suffix Convolution, Scaling Limit & Character-Spectrum No-Go (#692)
 #check @CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.fixed_sum_suffix_convolution_and_char_spectrum_nogo_core
 #print axioms CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.fixed_sum_suffix_convolution_and_char_spectrum_nogo_core
+
+-- Truncation-Tail Shift Identity, ord_{p^2}(2) Periodicity & Bellman Sandwich (#693)
+#check @CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichCore.krasikov_truncation_tail_shift_and_sandwich_core
+#print axioms CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichCore.krasikov_truncation_tail_shift_and_sandwich_core
+
+-- Unit-Group Additive Energy, p-Adic Ball Coincidence & Linearised Regime (#694)
+#check @CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.krasikov_unit_group_additive_energy_and_ball_coincidence_core
+#print axioms CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.krasikov_unit_group_additive_energy_and_ball_coincidence_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

@@ -868,6 +868,24 @@
         "DE-0527"
       ],
       "kill_summary": "Wave L12b (l12b-w3-cold-ray, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact midrank Spearman and conditional r-step worst-child audit (p=3 M=2..11, p=5 M=2..7, ru_maxrss<=62.781 MB, AST 0/0) reveals genuine arithmetic cold-trough self-healing separating all 6 Syracuse regimes from 3 SB #677 cascades (pe_log in [-0.361,-0.546], sp_fib in [-0.420,-0.638], heal_g>1 for M>=3 vs SB #677 pe_log~0, heal_g=1.000). However, it fails Q1 phase separation: heal_g is phase-inverted on p=3 (4.318 p3_a2 vs 1.919 p3_a1 at r=1; 11.871 vs 2.529 at r=2, driven by hot-pole r_glob ~ 3q^3/(1-q^6)), pe_log and beta_heal are more negative on frozen controls (|beta_heal|~C/M), ray-jumping v_p(u_M-u_{M-1}) is alpha-blind (p=3 5/9 pinned matching sb677_iid; p=5 4/5 identical), and r_cold5_min varies smoothly across alpha_KP. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-ColdSublevel-SumProduct-AddMultEnergy": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0528"
+      ],
+      "kill_summary": "Wave L13 (l13-w3-cold-addenergy, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): Coset-stripped E+od and Exod agree to 3 decimals (p-adic log isometry); SB #677 (iid/dense) strictly exceeds all Syracuse regimes (3.484/3.482 vs 1.377..1.572); smooth alpha interpolation with no phase transition; absolute tau merely approaches exact full-unit-group identity p(p^2-3p+3)/(p-1)^3 (9/8 at p=3, 65/64 at p=5); ov_carry grows strongly while coset-preserving ovM1 is sub-random (< 1.0x) on all regimes including SB #677. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-LocalPolicy-FiniteMemory-BellmanComplexity": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0529"
+      ],
+      "kill_summary": "Wave L14 (l14-w3-local-policy, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): no constant or r_0-local SB #682 entry-band policy witnesses rho_*(3,1)<1 or cleanly separates frozen controls; optimal policy conditional entropy H(sigma_B^*|u mod p^r)/log p saturates to ~1.000 identically across all phases (alpha-blind). Proved universal k=1 periodic fixed-point and Fermat-prime all-1 constant-policy rigidity (ApprovedForLean blueprint SB694_LOCAL_POLICY_FIXED_POINT_BLUEPRINT.md queued as SB #697). collatz_conjecture_closed=false."
     }
   }
 }
