@@ -886,6 +886,24 @@
         "DE-0529"
       ],
       "kill_summary": "Wave L14 (l14-w3-local-policy, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): no constant or r_0-local SB #682 entry-band policy witnesses rho_*(3,1)<1 or cleanly separates frozen controls; optimal policy conditional entropy H(sigma_B^*|u mod p^r)/log p saturates to ~1.000 identically across all phases (alpha-blind). Proved universal k=1 periodic fixed-point and Fermat-prime all-1 constant-policy rigidity (ApprovedForLean blueprint SB694_LOCAL_POLICY_FIXED_POINT_BLUEPRINT.md queued as SB #697). collatz_conjecture_closed=false."
+    },
+    "W3-Q1-DoobDV-KS-Entropy-Biorthogonal": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0530"
+      ],
+      "kill_summary": "Wave L15 (l15-w3-doob-dv-ks, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact winning-policy Doob P_Doob yields O(1) h_KS (separating Syracuse 0.324..0.608 from SB #677 = 0.0, but smooth in alpha across all 4 regimes), circular dkl_uDoob = log p - log rho_B - o(1), ~p^B EP_bare blowup, decaying gap_rev, and singular H(pi_Doob)/ln|E| = 0.62..0.72. Yielded ApprovedForLean non-closing Side-A blueprint SB698_DOOB_DV_KS_BLUEPRINT.md (exact Doob Gibbs/DV variational principle, EP coboundary cancellation, and universal mod-p^2 policy-independent row-sum law {8/7, 11/7, 2/7} at p=3, alpha=1). collatz_conjecture_closed=false."
+    },
+    "W3-Q1-CoarseModPk-DV-ChainRule": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0531"
+      ],
+      "kill_summary": "Wave L16 (l16-w3-coarse-dv, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact 2-substep coarse-to-fine mod-p^k KL chain rule verified to <=2.80e-14 across p=3 (B=4..10) and p=5 (B=4..7), with policy-independent B-invariant P_raw^{(k+1->k)} (err <=1.64e-13 / 4.44e-16). Refuted as Q1 closure: pi_Doob(u mod p^2) is nearly alpha-blind (p=3 B=10: [0.45..0.47, 0.36..0.37, 0.17..0.18]; p=5 B=7 TV to Haar 0.057..0.064), dkl_raw_sym(2) is nearly flat across regimes, d_k decays exponentially at ~0.38..0.50 (p=3) / ~0.10..0.19 (p=5) identically across all 6 Syracuse regimes (SB #677 has d_k=0 under P_raw), and Delta_coarse(k; B) remains circular in pi_Doob and Q_bar. Discovered exact non-closing Side-A theorem (Fraction-verified error 0, ApprovedForLean): L_unif^T(1_{u=r mod p^2}) = (S_{p,alpha}(r)/p)*1, so P_unif_row is exact doubly stochastic (h_row = Haar) and pi_unif(u=r mod p^2) = S_{p,alpha}(r)/p for all B>=3. collatz_conjecture_closed=false."
     }
   }
 }

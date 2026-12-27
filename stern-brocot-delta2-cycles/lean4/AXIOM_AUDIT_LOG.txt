@@ -31438,6 +31438,205 @@ CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.krasikov_u
 'CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.krasikov_unit_group_additive_energy_and_ball_coincidence_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.krasikov_truncated_bellman_zero_closure_and_fixed_point_cap_core : (∀
+    {p K : ℕ} {q : ℝ},
+    0 < q →
+      q < 1 →
+        1 ≤ K →
+          ∑ k ∈ Finset.Icc 1 K,
+              CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight p K q k =
+            ↑p) ∧
+  (∀ {p B K : ℕ} {q : ℝ},
+      Nat.Prime p →
+        3 ≤ p →
+          orderOf 2 = p - 1 →
+            2 ≤ B →
+              1 ≤ K →
+                0 < q →
+                  q < 1 →
+                    ∀ (v : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.EntryState p B → ℝ)
+                      (u : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.LiftState p B),
+                      CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncEntryOp p B K q v u =
+                        ∑
+                          jt ∈
+                            CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.activeBranchesModP2
+                              p K (CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.redP2 p B ↑u),
+                          have w :=
+                            CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.mulPow2Lift p B
+                              ((p - 1) * (jt.2 + 1)) u;
+                          CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight p K q
+                              ((p - 1) * (jt.2 + 1) - jt.1) *
+                            v
+                              (CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.stepEntry p B
+                                (((↑w).val - 1) / p) jt.1)) ∧
+    (∀ {p B K : ℕ} [inst : NeZero p] {q ρ : ℝ},
+        Nat.Prime p →
+          3 ≤ p →
+            orderOf 2 = p - 1 →
+              2 ≤ B →
+                1 ≤ K →
+                  0 < q →
+                    q < 1 →
+                      0 < ρ →
+                        ∀ (v : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.EntryState p B → ℝ),
+                          (∀ (i : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.EntryState p B), 0 ≤ v i) →
+                            (∀ (i : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.EntryState p B),
+                                ρ * v i ≤
+                                  CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.bellmanTruncOp
+                                    p B K q v i) →
+                              ∀ (i₀ : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.EntryState p B),
+                                v i₀ = 0 →
+                                  (∀
+                                      i ∈
+                                        CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.zeroClosure
+                                          p B K i₀,
+                                      v i = 0) ∧
+                                    (CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.aliveSet p
+                                          B K i₀ =
+                                        ∅ →
+                                      ∀ (i : CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichBase.EntryState p B),
+                                        v i = 0)) ∧
+      ((∀ (B : ℕ),
+            2 ≤ B →
+              ∀ (α : ℝ),
+                0 < α →
+                  CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.collatzWielandtRho 3 B 4
+                      (2 ^ (-α)) ≤
+                    CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 3 4 (2 ^ (-α))
+                      4) ∧
+          CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 3 4 (2 ^ (-1)) 4 = 1 / 5 ∧
+            CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 3 4 (2 ^ (-2)) 4 =
+              3 / 85) ∧
+        ((∀ (B : ℕ),
+              2 ≤ B →
+                ∀ (α : ℝ),
+                  0 < α →
+                    CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.collatzWielandtRho 5 B 8
+                          (2 ^ (-α)) ≤
+                        CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 5 8
+                          (2 ^ (-α)) 5 ∧
+                      CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.collatzWielandtRho 5 B 10
+                          (2 ^ (-α)) ≤
+                        CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 5 10
+                          (2 ^ (-α)) 5) ∧
+            CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 5 8 (2 ^ (-1)) 5 =
+                8 / 51 ∧
+              CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.truncWeight 5 10 (2 ^ (-1)) 5 =
+                160 / 1023) ∧
+          (have q := 1 / 2;
+            CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.activeBranchesModP2 3 5 7 =
+                {(0, 1), (1, 2)} ∧
+              CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.sb682ModP2RowSum 3 5 q 7 =
+                  9 / 31 ∧
+                CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.prehalvingModP2RowSum 3 5 q 7 =
+                    6 / 31 ∧
+                  CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.sb682ModP2RowSum 3 6 q 7 =
+                      2 / 7 ∧
+                    CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.prehalvingModP2RowSum 3 6 q
+                          7 =
+                        5 / 21 ∧
+                      CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.prehalvingModP2RowSum 3 5
+                            q 5 =
+                          15 / 31 ∧
+                        CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.activeBranchesModP2 5 12
+                              11 =
+                            {(0, 2), (3, 1)} ∧
+                          CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.sb682ModP2RowSum 5 12
+                              q 11 =
+                            43 / 273) ∧
+            CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.aliveSet 3 3 4 ⟨7, ⋯⟩ = ∅ ∧
+              CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.aliveSet 3 4 4 ⟨25, ⋯⟩ = ∅ ∧
+                CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.aliveSet 3 5 4 ⟨25, ⋯⟩ = ∅ ∧
+                  CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.aliveSet 3 6 4 ⟨187, ⋯⟩ = ∅ ∧
+                    CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapBase.aliveSet 5 3 8 ⟨11, ⋯⟩ = ∅
+'CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.krasikov_truncated_bellman_zero_closure_and_fixed_point_cap_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.sumset_avoidance_equipartition_and_carry_word_collapse_core : (∀
+    (p M k : ℕ) (hp : Nat.Prime p),
+    1 ≤ k →
+      ∀ (hkM : k < M) (S : Finset (ZMod (p ^ k))),
+        CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.SumsetAvoidsZero (p ^ k) S →
+          ∀ (f : ZMod (p ^ M) → ℂ),
+            (∀ (u : ZMod (p ^ M)), f u ≠ 0 → (ZMod.castHom ⋯ (ZMod (p ^ k))) u ∈ S) →
+              have Rprim := {r | ¬p ∣ r.val};
+              ∑ r ∈ Rprim,
+                    (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (p ^ M) f r).re ^ 2 =
+                  ∑ r ∈ Rprim,
+                    (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (p ^ M) f r).im ^ 2 ∧
+                ∑ r ∈ Rprim,
+                      (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (p ^ M) f r).re *
+                        (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (p ^ M) f r).im =
+                    0 ∧
+                  ∑ r, CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (p ^ M) f r ^ 2 =
+                    0) ∧
+  (∀ (L x c : ℕ),
+      (x ^^^ c ^^^ (x + c) % 2 ^ L) % 2 ^ L =
+        2 * CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.carryWordT L x c % 2 ^ L) ∧
+    (∀ (L x : ℕ),
+        CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.carryWordT L x 1 =
+          (2 ^ padicValNat 2 (x + 1) - 1) % 2 ^ L) ∧
+      (∀ (L x c : ℕ),
+          2 ≤ L →
+            x % 4 = 3 →
+              (c % 4 = 1 →
+                  CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.carryWordT L x c % 4 = 3) ∧
+                (c % 2 = 1 →
+                  CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.ternaryCarryWordQ L x c % 4 =
+                    3)) ∧
+        (∀ (L x c : ℕ),
+            4 ≤ L →
+              x % 4 = 3 →
+                (c % 8 = 1 →
+                    CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.sAddWord L x c % 8 = 6) ∧
+                  (c % 16 = 5 →
+                      CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.sAddWord L x c % 16 = 10 ∨
+                        CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.sAddWord L x c % 16 = 14) ∧
+                    ∀ y ∈ {2, 6, 10, 14},
+                      ∃ u,
+                        u % 4 = 3 ∧
+                          u < 16 ∧
+                            CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.sAddWord 4 u 13 % 16 =
+                              y) ∧
+          (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.ballotPrefix8Y1Set.card = 19 ∧
+              CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.SumsetAvoidsZero 128
+                CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.ballotPrefix8Y1Set) ∧
+            (∀ (L c : ℕ),
+                8 ≤ L →
+                  Odd c →
+                    ∀ (f : ZMod (2 ^ L) → ℂ),
+                      (∀ (u : ZMod (2 ^ L)),
+                          f u ≠ 0 →
+                            ∃ w,
+                              CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.IsStrictBallotWord
+                                  w ∧
+                                CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.uY1Mod L c w = u) →
+                        have Rodd := {r | ¬2 ∣ r.val};
+                        ∑ r ∈ Rodd,
+                              (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (2 ^ L) f
+                                    r).re ^
+                                2 =
+                            ∑ r ∈ Rodd,
+                              (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (2 ^ L) f
+                                    r).im ^
+                                2 ∧
+                          ∑ r ∈ Rodd,
+                              (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (2 ^ L) f
+                                    r).re *
+                                (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod (2 ^ L) f
+                                    r).im =
+                            0) ∧
+              ¬CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.SumsetAvoidsZero 4 {1, 3} ∧
+                have f := fun u => if u = 1 ∨ u = 7 then 1 else 0;
+                have Rodd := {r | ¬2 ∣ r.val};
+                ∑ r ∈ Rodd, (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod 8 f r).re ^ 2 =
+                    8 ∧
+                  ∑ r ∈ Rodd,
+                      (CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseBase.dftMod 8 f r).im ^ 2 =
+                    0
+'CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.sumset_avoidance_equipartition_and_carry_word_collapse_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

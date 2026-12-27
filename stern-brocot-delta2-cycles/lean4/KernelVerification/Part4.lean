@@ -71,6 +71,8 @@ import CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore
 import CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore
 import CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichCore
 import CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore
+import CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore
+import CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -145,7 +147,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#691` (`SyracuseLocalSwapCongruenceAndMultShellIdentityCore`), and
 - `#692` (`FixedSumSuffixConvolutionAndCharSpectrumNoGoCore`), and
 - `#693` (`KrasikovTruncationTailShiftAndSandwichCore`), and
-- `#694` (`KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore`).
+- `#694` (`KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore`), and
+- `#695` (`KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore`), and
+- `#696` (`SumsetAvoidanceEquipartitionAndCarryWordCollapseCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -419,5 +423,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Unit-Group Additive Energy, p-Adic Ball Coincidence & Linearised Regime (#694)
 #check @CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.krasikov_unit_group_additive_energy_and_ball_coincidence_core
 #print axioms CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.krasikov_unit_group_additive_energy_and_ball_coincidence_core
+
+-- Truncated-Bellman Zero-Closure, 1-Branch Fixed-Point Cap & K=5 Dichotomy (#695)
+#check @CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.krasikov_truncated_bellman_zero_closure_and_fixed_point_cap_core
+#print axioms CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.krasikov_truncated_bellman_zero_closure_and_fixed_point_cap_core
+
+-- Sumset-Avoidance #615 Equipartition, Carry-Word Collapse & Delayed k=7 u_y1 (#696)
+#check @CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.sumset_avoidance_equipartition_and_carry_word_collapse_core
+#print axioms CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.sumset_avoidance_equipartition_and_carry_word_collapse_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/
