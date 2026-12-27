@@ -1055,6 +1055,15 @@
       ],
       "kill_summary": "Sub-claim of v2 Stage 2 T1 (K-W6-T1) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0548: exact b=6..14 cold PMFs (H_b <= 0.1, up to 2,676,696 residues) show worst-case bimodal PMFs (p3_a1 u=2,110,570 peaks [28,35]; p3_a085 u=998,080 peaks [29,36]) have an inter-peak bridge carrying > 1/28 mass, so W_2/W_3(1/28) save only 1 step over J_opt (10 vs 11 p3_a085; 8 vs 9 p3_a1) and W_bulk(2/3) stalls/rises. Module B also flags that Delta_S > 0 pairs in lcp <= b - 5 drift slightly above 1/3 (0.3334..0.3409). Parent family remains ACTIVE (0 kills) via W_bulk(c_0 <= 1/2) (SB #716) and deeply-cold H_b <= 3^{-eta b}. collatz_conjecture_closed = false."
     },
+    "W3-Q1-MinWidthBulkModeCoupledRenyi-PoleHalvingSpike": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0549"
+      ],
+      "kill_summary": "Sub-claim of v2 Stage 2 coupled (W_bulk) + (R_bulk) (K-W7-BULK) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0549: exhaustive zero-truncation scans across all 14 (b, d) pairs with b + d <= 14 show critical Collatz p3_a1 spikes on J_bulk = 1..2 sparse-support pole-halving parents near H_b <= 0.1 (exact (4/7, 2/7, 1/7) 3-atom spike, gamma_bulk(q=1.5) = 1 - 0.81623/d -> 1; observed max_cold 0.5989, 0.7509, 0.7959 for c_0=1/3 and 0.5114, 0.7279, 0.6834 for c_0=1/2 at (12,2), (11,3), (10,4)), while frozen p3_a150/p3_a2 hit 1.0000 identically. Parent family remains ACTIVE (0 kills) via deeply-cold H_b <= 3^{-eta b} / pole-excised bulk windows (p3_a1 median 0.2860 -> 0.0578 at d=2) and T0-L2 single-sum slice anti-collision (K-W7-SLICE PASS 135/135 slices). collatz_conjecture_closed = false."
+    },
     "W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic": {
       "status": "RETIRED",
       "consecutive_kills": 1,

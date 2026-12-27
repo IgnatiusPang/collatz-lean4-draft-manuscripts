@@ -34147,6 +34147,76 @@ CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_m
 'CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core : (∀
+    (p b : ℕ),
+    p % 2 = 1 →
+      ∀ (u v : Fin b → ℕ),
+        (∀ (j : Fin b), 1 ≤ u j) →
+          (∀ (j : Fin b), 1 ≤ v j) →
+            ∑ j, u j = ∑ j, v j →
+              CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.syrWordInt p u =
+                  CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.syrWordInt p v →
+                u = v) ∧
+  (∀ (p b S : ℕ),
+      3 ≤ p →
+        1 ≤ b →
+          b ≤ S →
+            (p - 2) *
+                (CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.syrWordIntMax p b S -
+                  CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.syrWordIntMin p b) =
+              (p ^ (b - 1) - 2 ^ (b - 1)) * (2 ^ (S - b + 1) - 2)) ∧
+    (∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (b S d : ℕ),
+        1 ≤ b →
+          b ≤ S →
+            (p ^ (b - 1) - 2 ^ (b - 1)) * (2 ^ (S - b + 1) - 2) < (p - 2) * p ^ (b + d) →
+              ∀ (W_S : Finset (Fin b → ℕ)),
+                (∀ u ∈ W_S, ∀ (j : Fin b), 1 ≤ u j) →
+                  (∀ u ∈ W_S, ∑ j, u j = S) →
+                    ∀ (π : (Fin b → ℕ) → ℝ),
+                      (∀ u ∈ W_S, 0 ≤ π u) →
+                        CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.offDiagCarryCov p d W_S π
+                            (CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b
+                              (b + d))
+                            ⇑(CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.addProj p b d) ≤
+                          0) ∧
+      (∀ (p e d T r : ℕ),
+          2 ≤ p →
+            1 ≤ e →
+              CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.penultShellOffDiagSum p e T r ≤
+                  0 ∧
+                CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.penultTotalOffDiagSum p d T
+                    r ≤
+                  0) ∧
+        (∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (b r e T a₁ a₂ : ℕ) (hb : 2 ≤ b),
+            1 ≤ r →
+              orderOf 2 = r →
+                ¬p ^ 2 ∣ 2 ^ r - 1 →
+                  ∀ (u₀ : Fin b → ℕ),
+                    1 ≤ a₁ →
+                      a₁ ≤ a₂ →
+                        a₂ < T →
+                          (CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b
+                                (b + e)
+                                (CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.sameSumPenultWord
+                                  hb u₀ T a₁) =
+                              CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2
+                                b (b + e)
+                                (CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.sameSumPenultWord
+                                  hb u₀ T a₂) ↔
+                            r * p ^ (1 + e) ∣ a₂ - a₁)) ∧
+          ∀ (c0 : ℝ),
+            1 / 2 < c0 →
+              ∀ (G : ℕ),
+                ∃ pts prob,
+                  pts 0 = 0 ∧
+                    pts 1 = G ∧
+                      (∀ (i : Fin 2), 0 ≤ prob i) ∧
+                        ∑ i, prob i = 1 ∧
+                          (∀ (a b : ℕ), c0 ≤ ∑ i with a ≤ pts i ∧ pts i ≤ b, prob i → G ≤ b - a) ∧
+                            ∀ c1 ≤ 1 / 2, ∃ a, c1 ≤ ∑ i with a ≤ pts i ∧ pts i ≤ a, prob i
+'CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

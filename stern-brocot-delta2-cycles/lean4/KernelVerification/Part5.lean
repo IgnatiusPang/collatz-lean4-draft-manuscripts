@@ -16,6 +16,7 @@ import CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore
 import CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore
 import CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore
 import CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore
+import CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -34,7 +35,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#713` (`KrasikovConditionalSumTiltingAndCarryCapacityCore`), and
 - `#714` (`KrasikovWindowedParsevalCarryShellCore`), and
 - `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`), and
-- `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`).
+- `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`), and
+- `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -92,5 +94,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Universal Decrement Anti-Collision, Windowed Geometric Lag Antitonicity, Exact Closed-Form Negative Shell/Total Ratios, Non-Wieferich LTE, Unconditional lcp = b - 1 Off-Diagonal Non-Positivity, Bulk-Mode (W_bulk) & Multi-Window (W_K) Union Single-Speed Holder Carry-Escape (#716)
 #check @CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core
 #print axioms CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core
+
+-- Standalone Cleared-Denominator Same-Sum Injectivity, Sharp Archimedean Sandwich & Zero-Exclusion Anti-Collision, Exact lcp = b - 2 Delta_S = 0 Non-Wieferich Anti-Collision (All T, p = 3 & p = 5), & Bimodal Pigeonhole Bulk-Mode Holder Escape (#717)
+#check @CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core
+#print axioms CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
