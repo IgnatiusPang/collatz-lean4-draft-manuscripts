@@ -34069,6 +34069,84 @@ CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_
 'CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core : (∀
+    (p e N : ℕ),
+    2 ≤ p →
+      1 ≤ e →
+        ∀ (g : ℕ → ℝ),
+          (∀ (a b : ℕ), 1 ≤ a → a ≤ b → b ≤ p ^ e * N → g b ≤ g a) →
+            (↑p - 1) * ∑ j ∈ Finset.Icc 1 N, g (p ^ e * j) -
+                ∑ s ∈ Finset.Icc 1 (p * N) with ¬p ∣ s, g (p ^ (e - 1) * s) ≤
+              0) ∧
+  (∀ (p e d : ℕ),
+      2 ≤ p →
+        1 ≤ e →
+          1 ≤ d →
+            ∀ (x : ℝ),
+              0 < x →
+                x < 1 →
+                  CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio p x
+                        e <
+                      0 ∧
+                    CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepTotalRatio p d
+                          x <
+                        0 ∧
+                      0 <
+                        CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.sb677LcpLastStepRatio x) ∧
+    (CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 3 (1 / 4) 1 =
+          -2 / 7 ∧
+        CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 3 (1 / 16) 1 =
+            -6 / 91 ∧
+          CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 5 (1 / 16)
+                1 =
+              -466 / 13981 ∧
+            CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 3 (1 / 4)
+                  1 <
+                CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 3
+                  (1 / 16) 1 ∧
+              CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 3 (1 / 4)
+                  1 <
+                CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.exactLcpLastStepShellRatio 5
+                  (1 / 16) 1) ∧
+      (∀ (p a : ℕ),
+          Nat.Prime p →
+            p ≠ 2 → 1 ≤ a → p ∣ a - 1 → ¬p ^ 2 ∣ a - 1 → ∀ (e t : ℕ), 1 ≤ t → (p ^ (1 + e) ∣ a ^ t - 1 ↔ p ^ e ∣ t)) ∧
+        (∀ (p e d r A B : ℕ),
+            2 ≤ p →
+              1 ≤ e →
+                1 ≤ d →
+                  1 ≤ r →
+                    ∀ (q0 : ℝ),
+                      0 < q0 →
+                        q0 < 1 →
+                          CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.lcpShellOffDiagSum p e
+                                q0 r A B ≤
+                              0 ∧
+                            CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.lcpTotalOffDiagSum p d
+                                q0 r A B ≤
+                              0) ∧
+          (∀ (p M K : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (a : ZMod (p ^ M)) (sTop : Fin K → ℕ)
+              (B : Finset (ZMod (p ^ M))ˣ),
+              (Finset.univ.biUnion fun j =>
+                    CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.singleSpeedBadSet p M hp2 a (sTop j)
+                      B).card ≤
+                K * B.card) ∧
+            ∀ (ι : Type u_1) [inst : Fintype ι] (p K : ℕ),
+              0 < p →
+                1 ≤ K →
+                  ∀ (q q' ε γ qStar d cSb : ℝ),
+                    1 < q →
+                      q' = q / (q - 1) →
+                        0 < cSb →
+                          ∀ (μ : ι → ℝ),
+                            (∀ (i : ι), 0 ≤ μ i) →
+                              ∀ (E : Finset ι),
+                                ∑ i, μ i ^ q ≤ ↑p ^ (-(q - 1) * (1 - γ) * d) →
+                                  ↑E.card ≤ ↑K * cSb * ↑p ^ ((1 - qStar * ε / 2) * d) →
+                                    ∑ i ∈ E, μ i ≤ ↑K ^ (1 / q') * cSb ^ (1 / q') * ↑p ^ ((γ - qStar * ε / 2) * d / q')
+'CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

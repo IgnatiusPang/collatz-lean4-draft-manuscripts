@@ -15,6 +15,7 @@ import CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore
 import CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore
 import CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore
 import CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore
+import CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -32,7 +33,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#712` (`KrasikovSingleSpeedHolderReductionCore`), and
 - `#713` (`KrasikovConditionalSumTiltingAndCarryCapacityCore`), and
 - `#714` (`KrasikovWindowedParsevalCarryShellCore`), and
-- `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`).
+- `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`), and
+- `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -86,5 +88,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Two-Scale Off-Diagonal Carry Covariance, Per-Shell Ramanujan Valuation, Non-Wieferich Last-Step Anti-Collision, OffDiag-to-CSR2 Markov Transfer, SB #677 Positive Contrast, & Off-Shell Halving Centred-Moment Invariance (#715)
 #check @CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core
 #print axioms CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core
+
+-- Standalone Universal Decrement Anti-Collision, Windowed Geometric Lag Antitonicity, Exact Closed-Form Negative Shell/Total Ratios, Non-Wieferich LTE, Unconditional lcp = b - 1 Off-Diagonal Non-Positivity, Bulk-Mode (W_bulk) & Multi-Window (W_K) Union Single-Speed Holder Carry-Escape (#716)
+#check @CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core
+#print axioms CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.krasikov_multi_window_holder_and_last_step_anti_collision_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

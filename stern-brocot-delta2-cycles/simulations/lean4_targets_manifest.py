@@ -935,6 +935,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovWindowedParsevalCarryShellCore.lean",
     "CollatzAnalytic/KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.lean",
     "CollatzAnalytic/KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.lean",
+    "CollatzAnalytic/KrasikovMultiWindowHolderAndLastStepAntiCollisionBase.lean",
+    "CollatzAnalytic/KrasikovMultiWindowHolderAndLastStepAntiCollisionCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

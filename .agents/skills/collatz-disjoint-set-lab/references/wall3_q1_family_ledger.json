@@ -1035,7 +1035,7 @@
       "consecutive_kills": 0,
       "total_kills": 0,
       "de_ids": [],
-      "kill_summary": "Wave 5 status: SB #712 and SB #715 banked (KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore, non-equivalent Side-A off-diagonal carry covariance, Ramanujan valuation trichotomy, non-Wieferich anti-collision, and off-shell halving law invariance). Module A: 0/332 rows positive OffDiag_carry across all 6 regimes. Module B: single-window uniform T1 sub-claim retired -> DE-0547 (W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt); parent remains ACTIVE via two-window (W_2)/bulk-mode relaxation or deeply cold H_b <= 3^{-eta b}. Module C: Track V2-B M=18 shows lcp_17_18=17 and unique S_min=14 lock on 79 mod 243 across all 4 regimes (p3_a1 m_18=2.6949e-2, alpha_max(18)=1.1827). Wave 2 D3 heuristic remains retired (DE-0546). collatz_conjecture_closed = false."
+      "kill_summary": "Wave 6 status: SB #712, SB #715, and SB #716 banked (KrasikovMultiWindowHolderAndLastStepAntiCollisionCore, 716/716 kernel-verified, 1021 total). Module A (K-W6-T1 split pass, b=6..14): W_bulk(c_0 <= 1/2) escapes DE-0547 cleanly (b=14 max_cold J_bulk(1/2) = 4 on p3_a085, 3 on p3_a1; J_bulk(1/3)/b strictly monotone 0.200 -> 0.143), whereas W_2/W_3(1/28) and W_bulk(2/3) are retired as DE-0548 (inter-peak bridge > 1/28 mass). Deeply-cold H_b <= 3^{-0.22 b} collapses p3_a1 bimodality to 5.9% (1/17). Module B: 0/72 birthday FFT rows positive even at p3_a085 (15,1) fixed_J2 (OffDiag_coarse/Diag = 468.0x, rho_off_diag = -0.74811 vs SB #677 +3.22); word-pair stratification through (9,1) finds same_sum (Delta_S = 0) drives negativity while Delta_S > 0 in lcp <= b - 5 drifts slightly > 1/3 (0.3334..0.3409). Parent remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     },
     "W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt": {
       "status": "RETIRED",
@@ -1045,6 +1045,15 @@
         "DE-0547"
       ],
       "kill_summary": "Sub-claim of v2 Stage 2 T1 inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0547: through b=16 global_max_var_over_b grows Theta(b) on unfrozen p3_a085 (3.9727, R^2=0.9962) and p3_a1 (2.2623, R^2=0.9957), and exact b=6..13 cold PMFs show bimodal pole-vs-bulk peak_gap/b flat (0.500..0.667 p3_a1, 0.571..0.889 p3_a085) with elevated max_cold J_opt/b (0.750..0.818 p3_a085, 0.833->0.615 p3_a1), explained by SB #715 syrH_offshell_halving_cond_law_invariance. Parent family remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-SmallTailMultiWindowT1-InterPeakBridge": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0548"
+      ],
+      "kill_summary": "Sub-claim of v2 Stage 2 T1 (K-W6-T1) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0548: exact b=6..14 cold PMFs (H_b <= 0.1, up to 2,676,696 residues) show worst-case bimodal PMFs (p3_a1 u=2,110,570 peaks [28,35]; p3_a085 u=998,080 peaks [29,36]) have an inter-peak bridge carrying > 1/28 mass, so W_2/W_3(1/28) save only 1 step over J_opt (10 vs 11 p3_a085; 8 vs 9 p3_a1) and W_bulk(2/3) stalls/rises. Module B also flags that Delta_S > 0 pairs in lcp <= b - 5 drift slightly above 1/3 (0.3334..0.3409). Parent family remains ACTIVE (0 kills) via W_bulk(c_0 <= 1/2) (SB #716) and deeply-cold H_b <= 3^{-eta b}. collatz_conjecture_closed = false."
     },
     "W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic": {
       "status": "RETIRED",
