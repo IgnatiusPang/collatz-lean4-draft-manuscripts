@@ -84,6 +84,8 @@ import CollatzAnalytic.KrasikovColdSublevelLegendreAndSB677BinomialCore
 import CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore
 import CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore
 import CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore
+import CollatzAnalytic.KrasikovPoleCappedOdometerFejerDiscrepancyCore
+import CollatzAnalytic.KrasikovBridgedPathEntropyAndGibbsDualCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -171,7 +173,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#704` (`KrasikovColdSublevelLegendreAndSB677BinomialCore`), and
 - `#705` (`KrasikovRank1ProductMeasureRStepDVBoundCore`), and
 - `#706` (`KrasikovMultiBranchNegMomentDecorrelationAMGMCore`), and
-- `#707` (`KrasikovFullPeriodOdometerColdRunEscapeCore`).
+- `#707` (`KrasikovFullPeriodOdometerColdRunEscapeCore`), and
+- `#708` (`KrasikovPoleCappedOdometerFejerDiscrepancyCore`), and
+- `#709` (`KrasikovBridgedPathEntropyAndGibbsDualCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -497,5 +501,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Hull-Dobell / LTE Full-Period T_d Odometer, p^r-Transversal Equidistribution, Cold-Run Escape Bounds & Conditional SB #676 Bridge (#707)
 #check @CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.krasikov_full_period_odometer_cold_run_escape_core
 #print axioms CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.krasikov_full_period_odometer_cold_run_escape_core
+
+-- Symmetric Fejer Kernel, 1-Step Pole-Capped T_d-Odometer Discrepancy Bounds & Conditional SB #676 Bridge (#708)
+#check @CollatzAnalytic.KrasikovPoleCappedOdometerFejerDiscrepancyCore.krasikov_pole_capped_odometer_fejer_discrepancy_core
+#print axioms CollatzAnalytic.KrasikovPoleCappedOdometerFejerDiscrepancyCore.krasikov_pole_capped_odometer_fejer_discrepancy_core
+
+-- Bridged-Path Gibbs Equality, Local Dimension Split, SB #677 Contrast, Top-Digit Cyclic Shift, Backward-Policy Sion Dual & SB #676 Bridge (#709)
+#check @CollatzAnalytic.KrasikovBridgedPathEntropyAndGibbsDualCore.krasikov_bridged_path_entropy_and_gibbs_dual_core
+#print axioms CollatzAnalytic.KrasikovBridgedPathEntropyAndGibbsDualCore.krasikov_bridged_path_entropy_and_gibbs_dual_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/
