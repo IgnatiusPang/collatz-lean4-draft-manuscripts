@@ -31603,3 +31603,103 @@ CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore.krasikov_fibre_entropy_and_
 'CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore.krasikov_fibre_entropy_and_tail_shift_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.krasikov_open_strip_moments_and_sub_unit_nogo_core : (∀
+    {p : ℕ} {α s : ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        0 < α →
+          0 < s →
+            CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p (α * s) /
+                  CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p α ^ s =
+                Real.exp (CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α s) ∧
+              Real.exp (CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α s) =
+                1 / (↑p * (1 - CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.qOdo p α ^ s)) *
+                  ∑ r₀ ∈ Finset.Icc 1 (p - 1),
+                    CollatzAnalytic.KrasikovRank1OdometerPullbackBase.rank1Weight p α r₀ ^ s) ∧
+  (∀ {p : ℕ} {α_kp : ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          0 < α_kp →
+            CollatzAnalytic.KrasikovKahanePeyriereFreezingBase.kpDerivP p α_kp = 0 →
+              (∀ (α : ℝ),
+                  0 < α →
+                    α < α_kp →
+                      ∀ (q : ℝ),
+                        0 < q →
+                          q < 1 →
+                            0 < CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α q) ∧
+                (∀ (α : ℝ),
+                    0 < α →
+                      α ≤ CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.sSingP p →
+                        ∀ (s : ℝ),
+                          1 < s →
+                            CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α s < 0) ∧
+                  ∀ (α : ℝ),
+                    CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.sSingP p < α →
+                      α < α_kp →
+                        ∃ r_crit,
+                          1 < r_crit ∧
+                            CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α r_crit =
+                                0 ∧
+                              (∀ (r : ℝ),
+                                  1 < r →
+                                    r < r_crit →
+                                      CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α
+                                          r <
+                                        0) ∧
+                                (∀ (r : ℝ),
+                                    r_crit < r →
+                                      0 <
+                                        CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α
+                                          r) ∧
+                                  (∀ (r : ℝ),
+                                      1 < r →
+                                        CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy p α
+                                              r =
+                                            0 →
+                                          r = r_crit) ∧
+                                    (r_crit < 2 ↔
+                                      CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.sF2P p < α)) ∧
+    ((∀ {ι : Type u_1} (S : Finset ι) (w H : ι → ℝ) {q r : ℝ},
+          (∀ x ∈ S, 0 ≤ w x) →
+            ∑ x ∈ S, w x = 1 →
+              (∀ x ∈ S, 0 ≤ H x) →
+                ∑ x ∈ S, w x * H x = 1 →
+                  0 < q → q < 1 → 1 < r → (∑ x ∈ S, w x * H x ^ r) ^ (-((1 - q) / (r - 1))) ≤ ∑ x ∈ S, w x * H x ^ q) ∧
+        ∃ C,
+          0 < C ∧
+            ∀ {c : ℤ},
+              ¬3 ∣ c →
+                ∀ {q : ℝ},
+                  0 < q →
+                    q < 1 →
+                      ∀ (M : ℕ),
+                        C ^ (-2 * (1 - q)) ≤
+                          1 / ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card *
+                            ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                              CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 c 1 M u ^ q) ∧
+      (∀ {p k : ℕ} {α q : ℝ},
+          Nat.Prime p →
+            p % 2 = 1 →
+              orderOf 2 = p * (p - 1) →
+                0 < α →
+                  0 < q →
+                    q ≤ 1 →
+                      1 ≤ k →
+                        ∀ (ε : ℝ),
+                          0 < ε →
+                            ∃ M₀,
+                              ∀ (m_in : ℕ),
+                                M₀ ≤ m_in →
+                                  ∃ w ∈ Finset.range (p ^ m_in),
+                                    Real.exp
+                                          (↑k *
+                                            CollatzAnalytic.KrasikovRank1PullbackJensenNoGoAndKPDualityCore.kpFreeEnergy
+                                              p α q) -
+                                        ε ≤
+                                      CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.odoColQSum p α q m_in k
+                                        w) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.krasikov_open_strip_moments_and_sub_unit_nogo_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

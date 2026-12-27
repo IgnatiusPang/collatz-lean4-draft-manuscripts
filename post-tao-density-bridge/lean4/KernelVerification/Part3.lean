@@ -68,6 +68,7 @@ import PostTaoBridge.OddCTwistedProposition71Base
 import PostTaoBridge.OddCTwistedProposition117Core
 import PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore
 import PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore
+import PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -95,7 +96,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#300`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#301`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -381,5 +382,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Polynomial-in-(log N) Subexponential Natural-Density Rates Bundle (#300)
 #check @PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore.odd_c_quant_polylog_subexp_nat_density_rate_core
 #print axioms PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore.odd_c_quant_polylog_subexp_nat_density_rate_core
+
+-- Unconditional Slow-Growth Quantitative Natural-Density Rates Bundle (#301)
+#check @PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore.odd_c_slow_growth_quant_nat_density_rate_core
+#print axioms PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore.odd_c_slow_growth_quant_nat_density_rate_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-27 -/

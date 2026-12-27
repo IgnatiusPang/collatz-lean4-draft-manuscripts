@@ -7922,3 +7922,109 @@ PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore.odd_c_quant_polylog_subex
 'PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore.odd_c_quant_polylog_subexp_nat_density_rate_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore.odd_c_slow_growth_quant_nat_density_rate_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ (a : ℝ),
+          0 < a →
+            ∀ (κ : ℝ),
+              0 < κ →
+                κ < 2 →
+                  ∀ (p : ℝ),
+                    1 < p →
+                      p < 2 →
+                        have f := fun n => Real.exp (a * Real.log (Real.log ↑n) ^ κ);
+                        ∃ N₀ C_eff η,
+                          16 ≤ N₀ ∧
+                            0 < C_eff ∧
+                              0 < η ∧
+                                η ≤ 1 ∧
+                                  ∀ (N : ℕ),
+                                    N₀ ≤ N →
+                                      PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                          (PostTaoBridge.OddCModularTwistedTransferCore.collatzExceptionalSetC (↑c) f)
+                                          N ≤
+                                        C_eff / Real.log (Real.log ↑N) ^ η) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∀ (a : ℝ),
+            0 < a →
+              have f := fun n => Real.log ↑n ^ a;
+              ∃ N₀ C_eff η,
+                16 ≤ N₀ ∧
+                  0 < C_eff ∧
+                    0 < η ∧
+                      η ≤ 1 ∧
+                        (∀ (N : ℕ),
+                            N₀ ≤ N →
+                              PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                  (PostTaoBridge.OddCModularTwistedTransferCore.collatzExceptionalSetC (↑c) f) N ≤
+                                C_eff / Real.log (Real.log ↑N) ^ η) ∧
+                          ∀ (r : ℕ),
+                            1 ≤ r →
+                              ∀ᶠ (N : ℕ) in Filter.atTop,
+                                C_eff / Real.log (Real.log ↑N) ^ η ≤ 1 / Real.log (Real.log (Real.log ↑N)) ^ r) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ (a : ℝ),
+              0 < a →
+                ∀ (p : ℝ),
+                  1 < p →
+                    p < 2 →
+                      have f := fun n => Real.log (Real.log ↑n) ^ a;
+                      ∃ N₀ C_eff η,
+                        16 ≤ N₀ ∧
+                          0 < C_eff ∧
+                            0 < η ∧
+                              η ≤ 1 ∧
+                                ∀ (N : ℕ),
+                                  N₀ ≤ N →
+                                    PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                        (PostTaoBridge.OddCModularTwistedTransferCore.collatzExceptionalSetC (↑c) f) N ≤
+                                      C_eff / Real.log (Real.log (Real.log ↑N)) ^ η) ∧
+      (∃ C_0 C_1,
+          0 < C_0 ∧
+            0 < C_1 ∧
+              ∀ {c : ℕ},
+                c % 2 = 1 →
+                  c % 3 ≠ 0 →
+                    ∀ (a : ℝ),
+                      0 < a →
+                        have f := fun n => Real.log ↑n ^ a;
+                        ∀ (δ ε : ℝ),
+                          0 < δ →
+                            δ ≤ 1 →
+                              0 < ε →
+                                ∀ᶠ (K : ℕ) in Filter.atTop,
+                                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                                      (PostTaoBridge.OddCModularTwistedTransferCore.collatzExceptionalSetC (↑c) f) K ≤
+                                    C_0 * δ ^ (1 / 2) *
+                                        Real.exp (C_1 * Real.log (2 + δ⁻¹) / Real.log (2 + Real.log (2 + δ⁻¹))) +
+                                      ε) ∧
+        (∀ (f : ℕ → ℝ),
+            Filter.Tendsto f Filter.atTop Filter.atTop →
+              PostTaoBridge.OddCModularTwistedTransferCore.collatzOrbitAbsMinC 5 1 ≤ 1 ∧
+                PostTaoBridge.OddCModularTwistedTransferCore.collatzOrbitAbsMinC 5 19 ≤ 19 ∧
+                  PostTaoBridge.OddCModularTwistedTransferCore.collatzOrbitAbsMinC 5 23 ≤ 23 ∧
+                    ((PostTaoBridge.OddCModularTwistedTransferCore.collatzShortcutInt 5)^[3] 1 = 1 ∧
+                        (PostTaoBridge.OddCModularTwistedTransferCore.collatzShortcutInt 5)^[5] 19 = 19 ∧
+                          (PostTaoBridge.OddCModularTwistedTransferCore.collatzShortcutInt 5)^[5] 23 = 23) ∧
+                      ∃ N₀,
+                        ∀ (n : ℕ),
+                          N₀ ≤ n →
+                            PostTaoBridge.OddCModularTwistedTransferCore.collatzOrbitAbsMinC 5 n ≤ 23 →
+                              ↑(PostTaoBridge.OddCModularTwistedTransferCore.collatzOrbitAbsMinC 5 n) < f n) ∧
+          (1 ∈ PostTaoBridge.OddCPeriodicSeedFrontierCore.periodicSeedSetC 5 ∧
+              5 ∈ PostTaoBridge.OddCPeriodicSeedFrontierCore.periodicSeedSetC 5 ∧
+                19 ∈ PostTaoBridge.OddCPeriodicSeedFrontierCore.periodicSeedSetAboveC 5 ∧
+                  23 ∈ PostTaoBridge.OddCPeriodicSeedFrontierCore.periodicSeedSetAboveC 5) ∧
+            (PostTaoBridge.OddCSection7WallCoordinatesBase.symRepAtC 5 13 13 0 1 ≠ 0 ∧
+                PostTaoBridge.OddCSection7WallCoordinatesBase.symRepAtC 3 13 13 0 ↑(3 ^ 12) = 0) ∧
+              (PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.mulLpPhi 5 2 = 5 / 3 ∧
+                  ∀ (p : ℝ), 1 < p → 1 < PostTaoBridge.OddCSubcriticalLpGreenTauberianCore.mulLpPhi 5 p) ∧
+                ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore.odd_c_slow_growth_quant_nat_density_rate_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

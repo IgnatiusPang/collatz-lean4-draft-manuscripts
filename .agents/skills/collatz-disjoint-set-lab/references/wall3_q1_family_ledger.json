@@ -814,6 +814,24 @@
         "DE-0521"
       ],
       "kill_summary": "Local Mac Wave L6c l6c-w3-mult-rate (q1-paper-gate 5/5 passed): zero Hamming-2 S-preserving swaps; local swaps obey linear congruence (2^{S'}-2^S)n == C'-C (mod p^{L+r}); fixed j=0..4 shells lose mass linearly as mean_j drifts +0.313/M on p3_a1; v_0 entropy is phase-inverted at M=12. Yielded ApprovedForLean blueprint SyracuseLocalSwapCongruenceAndMultShellIdentityCore."
+    },
+    "W3-Q1-BulkSaddle-Ratio-GlobalPathMixing": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0522"
+      ],
+      "kill_summary": "Local Mac Wave L7 l7-w3-bulk-saddle (q1-paper-gate 5/5 passed): exact negative-hypergeometric suffix-convolution identity proves fixed-k low-conductor projections converge to H_k(u; 2^{-a}) (Q1 itself); l^1 Fourier inversion diverges for h_bin(s) < 2 log p; L^2 grows on p3_a1/p5_twin and is blind to SB #677. Yielded ApprovedForLean blueprint FixedSumSuffixConvolutionAndCharSpectrumNoGoCore."
+    },
+    "W3-Q1-RelFibreRatio-TruncatedIFS-Mod9Turnover": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0523"
+      ],
+      "kill_summary": "Wave L8 (l8-w3-rel-fibre, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): REQ-06 exact mod 9/27 prefix-tax (k_1>=4, double tax k_1+k_2>=8) mirrors H_3(v) and drops budget delta -> delta-2 recursively; finite-K truncated IFS worsens at K=5 (odd-parity exclusion on u=1/13) and clones full cold spot for K>=p*ord_p(2); R_M/R_M^(<=K) hits min=0 on fixed-sum slices and d_rel(M, M/2) matches d_full. Unconditional non-closing monotonicity r_d(m)<=r_d(m+1) approved for Lean (SB692_REL_FIBRE_MONO_AND_MODP2_TAX_BLUEPRINT.md)."
     }
   }
 }

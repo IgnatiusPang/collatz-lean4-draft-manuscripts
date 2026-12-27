@@ -65,6 +65,7 @@ import CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore
 import CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore
 import CollatzAnalytic.KrasikovCappedRatioAndHotPoleStepExclusionCore
 import CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore
+import CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -133,7 +134,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#685` (`KrasikovOdometerShellAndHenselOverlapCore`), and
 - `#686` (`KrasikovAffineCarryRotationAndPoleNoGoCore`), and
 - `#687` (`KrasikovCappedRatioAndHotPoleStepExclusionCore`), and
-- `#688` (`KrasikovFibreEntropyAndTailShiftCore`).
+- `#688` (`KrasikovFibreEntropyAndTailShiftCore`), and
+- `#689` (`KrasikovOpenStripMomentsAndSubUnitNoGoCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -383,5 +385,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Fibre Word Entropy, Short-Sum Floor & Non-Wieferich Tail-Shift Carry Bounds (#688)
 #check @CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore.krasikov_fibre_entropy_and_tail_shift_core
 #print axioms CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore.krasikov_fibre_entropy_and_tail_shift_core
+
+-- Open-Strip Moments, r_crit Bifurcation, & Multi-Step Sub-Unit L^q No-Go (#689)
+#check @CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.krasikov_open_strip_moments_and_sub_unit_nogo_core
+#print axioms CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.krasikov_open_strip_moments_and_sub_unit_nogo_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/
