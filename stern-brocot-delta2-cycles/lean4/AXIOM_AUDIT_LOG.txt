@@ -33911,6 +33911,69 @@ CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_condi
 'CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core : (∀ (p b d : ℕ),
+    1 ≤ p →
+      ∀ [inst : NeZero (p ^ b)] [inst_1 : NeZero (p ^ (b + d))] (P : ZMod (p ^ (b + d)) → ℝ),
+        ∑ y, P y ^ 2 -
+            1 / ↑p ^ d * ∑ x₀, CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.coarseMarginal p b d P x₀ ^ 2 =
+          1 / ↑p ^ (b + d) *
+            ∑ ξ with ¬p ^ d ∣ ξ.val,
+              ‖CollatzAnalytic.KrasikovAdditiveBlockConvolutionAndMultiFactorQ1Base.probAddFT (p ^ (b + d))
+                    (fun y => ↑(P y)) ξ‖ ^
+                2) ∧
+  (∀ (p b d : ℕ),
+      Nat.Prime p →
+        1 ≤ b →
+          ∀ [inst : NeZero (p ^ b)] [inst_1 : NeZero (p ^ (b + d))] (P : (ZMod (p ^ (b + d)))ˣ → ℝ),
+            ∑ y, P y ^ 2 -
+                1 / ↑p ^ d *
+                  ∑ x₀, CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.unitCoarseMarginal p b d P x₀ ^ 2 =
+              1 / ↑(Fintype.card (ZMod (p ^ (b + d)))ˣ) *
+                ∑ χ with ¬CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.isCoarseChar p b d χ,
+                  ‖CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.mulCharFT P χ‖ ^ 2) ∧
+    (∀ (p K b d : ℕ),
+        2 ≤ p →
+          1 ≤ K →
+            ∀ (α J : ℝ),
+              0 < α →
+                have q0 := 2 ^ (-α);
+                have Wlow :=
+                  {w |
+                    ↑b / (1 - q0) - J ≤ ↑(CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.wordSum w)};
+                have wProb := fun w =>
+                  (1 - q0) ^ b * q0 ^ (CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.wordSum w - b);
+                ↑p ^ (b + d) * ∑ w ∈ Wlow, wProb w ^ 2 ≤
+                  q0 ^ (-J) *
+                    ↑p ^ (↑d - (CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.shannonCap p α - 1) * ↑b)) ∧
+      (1 < CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.shannonCap 3 1 ∧
+          1 < CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.shannonCap 5 (65 / 100) ∧
+            CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.shannonCap 3 2 < 1 ∧
+              CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.shannonCap 5 1 < 1) ∧
+        (∀ (κ : Type u_1) (γ : Type u_2) [inst : Fintype κ] [inst_1 : Fintype γ] (P : κ × γ → ℝ),
+            (∀ (y : κ × γ), 0 ≤ P y) →
+              ∀ (p d : ℕ),
+                1 ≤ p →
+                  Fintype.card γ = p ^ d →
+                    ∀ (εc η : ℝ),
+                      0 ≤ εc →
+                        0 < η →
+                          0 < ∑ x₀, (∑ c, P (x₀, c)) ^ 2 →
+                            ∑ y, P y ^ 2 - 1 / ↑p ^ d * ∑ x₀, (∑ c, P (x₀, c)) ^ 2 ≤
+                                εc / ↑p ^ d * ∑ x₀, (∑ c, P (x₀, c)) ^ 2 →
+                              have ν := fun x₀ => ∑ c, P (x₀, c);
+                              have μ := fun x₀ c => P (x₀, c) / ν x₀;
+                              (∑ x₀, ν x₀ ^ 2 * ∑ c, μ x₀ c ^ 2) / ∑ x₀, ν x₀ ^ 2 ≤ (1 + εc) / ↑p ^ d ∧
+                                1 - η ≤
+                                  (∑ x₀ with ∑ c, μ x₀ c ^ 2 ≤ (1 + εc / η) / ↑p ^ d, ν x₀ ^ 2) / ∑ x₀, ν x₀ ^ 2) ∧
+          ∀ (κ : Type u_3) (γ : Type u_4) [inst : Fintype κ] [inst_1 : Fintype γ] (ν : κ → ℝ) (f : κ → γ) (p d : ℕ),
+            1 ≤ p →
+              Fintype.card γ = p ^ d →
+                ∑ y, (if y.2 = f y.1 then ν y.1 else 0) ^ 2 - 1 / ↑p ^ d * ∑ x₀, ν x₀ ^ 2 =
+                    (1 - 1 / ↑p ^ d) * ∑ x₀, ν x₀ ^ 2 ∧
+                  ∑ y, (ν y.1 / ↑p ^ d) ^ 2 - 1 / ↑p ^ d * ∑ x₀, ν x₀ ^ 2 = 0
+'CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
