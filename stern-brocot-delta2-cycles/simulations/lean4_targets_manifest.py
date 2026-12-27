@@ -909,6 +909,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovSelfConvProjectionAndCharFactorisationBase.lean",
     "CollatzAnalytic/KrasikovSelfConvProjectionAndCharFactorisationMeasure.lean",
     "CollatzAnalytic/KrasikovSelfConvProjectionAndCharFactorisationCore.lean",
+    "CollatzAnalytic/KrasikovCarrySplitConvolutionAndPigeonholeCeilingBase.lean",
+    "CollatzAnalytic/KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

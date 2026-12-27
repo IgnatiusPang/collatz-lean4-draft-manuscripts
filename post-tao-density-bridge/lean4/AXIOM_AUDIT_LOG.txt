@@ -8079,3 +8079,132 @@ PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.odd_c_all_tau_stretched_e
 'PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.odd_c_all_tau_stretched_exp_nat_density_rate_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCQuantCesaroAndMomentMinimaCore.odd_c_quant_cesaro_and_moment_minima_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ {τ δ : ℝ},
+          0 < τ →
+            τ < 1 →
+              0 < δ →
+                have K₀ := PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ;
+                (∀ (N : ℕ),
+                    2 ^ (2 * max K₀ (PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.goodCutShell τ)) ≤ N →
+                      PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroRatioMomentC c δ N ≤
+                        4 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2)) + 2 ^ (-(δ / 2) * ↑(Nat.log 2 N / 2))) ∧
+                  (∀ (N : ℕ),
+                      2 ^
+                            (2 *
+                              max K₀
+                                (max (PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.goodCutShell τ)
+                                  (PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.deltaCutShell τ δ))) ≤
+                          N →
+                        PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroRatioMomentC c δ N ≤
+                          5 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2))) ∧
+                    Filter.Tendsto (PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroRatioMomentC c δ)
+                        Filter.atTop (nhds 0) ∧
+                      ∀ (A : ℝ),
+                        Filter.Tendsto
+                          (fun N =>
+                            Real.log ↑N ^ A * PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroRatioMomentC c δ N)
+                          Filter.atTop (nhds 0)) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∀ {τ r : ℝ},
+            0 < τ →
+              τ < 1 →
+                0 < r →
+                  ∀ (N : ℕ),
+                    2 ^ (2 * PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ) ≤ N →
+                      PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroLogMomentC c r N ≤
+                        (Real.log ↑N ^ τ + 1) ^ r + 3 * Real.log (↑N + 1) ^ r * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2))) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ {r ε : ℝ},
+              0 < r →
+                0 < ε →
+                  Filter.Tendsto
+                      (fun N =>
+                        PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroLogMomentC c r N / Real.log ↑N ^ (r * ε))
+                      Filter.atTop (nhds 0) ∧
+                    Filter.Tendsto
+                      (fun N =>
+                        PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroLogMomentC c r N ^ (1 / r) /
+                          Real.log ↑N ^ ε)
+                      Filter.atTop (nhds 0)) ∧
+      (∀ (c : ℕ) {N : ℕ},
+          1 ≤ N →
+            (∀ {δ lam : ℝ},
+                0 < δ →
+                  0 < lam →
+                    PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n => lam * ↑n) N ≤
+                      lam ^ (-δ) * PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroRatioMomentC c δ N) ∧
+              ∀ {r M : ℝ},
+                0 < r →
+                  0 < M →
+                    PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun x => Real.exp M - 1)
+                        N ≤
+                      M ^ (-r) * PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroLogMomentC c r N) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ {τ : ℝ},
+                  0 < τ →
+                    τ < 1 →
+                      ∀ (N : ℕ),
+                        2 ^ (2 * PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ) ≤ N →
+                          PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                                Real.exp (Real.log ↑n ^ τ))
+                              N ≤
+                            2 * ↑(PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ + 1) /
+                              ↑(Nat.log 2 N)) ∧
+          ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 1 = 1 ∧
+                PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 5 = 5 ∧
+                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+                    PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23) ∧
+              ∀ {τ : ℝ},
+                0 < τ →
+                  τ < 1 →
+                    ∀ {N : ℕ},
+                      23 ≤ N →
+                        (∀ {δ : ℝ},
+                            0 < δ →
+                              4 / ↑N ≤ PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroRatioMomentC 5 δ N) ∧
+                          (∀ {r : ℝ},
+                              0 < r →
+                                (Real.log 2 ^ r + Real.log 6 ^ r + Real.log 20 ^ r + Real.log 24 ^ r) / ↑N ≤
+                                  PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroLogMomentC 5 r N) ∧
+                            (1 / 5 + 1 / 19 + 1 / 23) / PostTaoBridge.DyadicShellNaturalDensity.logNorm N ≤
+                                PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n =>
+                                    Real.exp (Real.log ↑n ^ τ))
+                                  N ∧
+                              3 / ↑N ≤
+                                PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n =>
+                                    Real.exp (Real.log ↑n ^ τ))
+                                  N) ∧
+            ((∀ (k : ℕ),
+                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * k) =
+                    3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 k) ∧
+                (∀ (k : ℕ),
+                    1 ≤ k →
+                      3 ≤ PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 3 (3 * k) ∧
+                        3 ∣ PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 3 (3 * k)) ∧
+                  ∀ {N : ℕ},
+                    3 ≤ N →
+                      ∀ {r : ℝ},
+                        0 < r →
+                          ↑(N / 3) / ↑N * Real.log 4 ^ r ≤
+                            PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.cesaroLogMomentC 3 r N) ∧
+              ((1 < 5 / 4 ∧ 0 < 1 / 2 * Real.log (5 / 4)) ∧
+                  PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[5] 1 = 1 ∧
+                    PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[7] 13 = 13) ∧
+                ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCQuantCesaroAndMomentMinimaCore.odd_c_quant_cesaro_and_moment_minima_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

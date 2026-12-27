@@ -32214,6 +32214,75 @@ CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.krasikov_u
 'CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.krasikov_carry_split_convolution_and_pigeonhole_ceiling_core : (∀
+    {G : Type} [inst : Fintype G] [inst_1 : AddCommGroup G] [inst_2 : DecidableEq G] (A B : Finset G) (t : G),
+    A.card + B.card ≤
+      CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.overlapCount A B t + Fintype.card G) ∧
+  (∀ {p L₂ : ℕ} [inst : NeZero (p ^ L₂)],
+      Nat.Prime p →
+        1 ≤ L₂ →
+          ∀ (C G : Finset (ZMod (p ^ L₂))),
+            G ⊆ CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.unitGroupFinset p L₂ →
+              p ^ L₂ < C.card + G.card → p ^ (L₂ - 1) < C.card ∧ 1 / ↑p < ↑C.card / ↑p ^ L₂) ∧
+    (∀ {p L₂ : ℕ} [inst : NeZero (p ^ L₂)],
+        Nat.Prime p →
+          ∀ (c₀ : ZMod (p ^ L₂)),
+            p ^ L₂ < {c₀}.card + Finset.univ.card ∧ 1 < (↑{c₀}.card + ↑Finset.univ.card) / ↑p ^ L₂) ∧
+      (∀ {p L₁ L₂ : ℕ} [inst : NeZero p] (hp : Nat.Prime p) (hp_odd : p ≠ 2),
+          1 ≤ L₁ →
+            1 ≤ L₂ →
+              ∀ {q : ℝ},
+                0 ≤ q →
+                  q < 1 →
+                    ∀ (u₀ : ZMod (p ^ L₁)) (t : ZMod (p ^ L₂)),
+                      0 <
+                          CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModProb p hp hp_odd
+                            q L₁ u₀ →
+                        CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModDensity p hp hp_odd
+                            q (L₁ + L₂)
+                            (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.packSplit p L₁ L₂ u₀
+                              t) =
+                          ↑p / (↑p - 1) *
+                              CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModDensity p hp
+                                hp_odd q L₁ u₀ *
+                            ∑ c,
+                              ∑ r,
+                                CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrCarryJointProb
+                                      p hp hp_odd q L₁ L₂ u₀ c r /
+                                    CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModProb p
+                                      hp hp_odd q L₁ u₀ *
+                                  if IsUnit (t - c) then
+                                    CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModDensity
+                                      p hp hp_odd q L₂
+                                      (↑(CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.twoUnit
+                                              hp hp_odd L₂) ^
+                                          r.val *
+                                        (t - c))
+                                  else 0) ∧
+        (∀ {p m L₁ L₂ : ℕ} [inst : NeZero p] (hp : Nat.Prime p) (hm : 1 ≤ m) (hF : p = 2 ^ m + 1),
+            have hp_odd := ⋯;
+            have cStar :=
+              CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatCarryAtom hp hp_odd m L₁ L₂;
+            CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.lowSplit p L₁ L₂
+                  (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModVal p (L₁ + L₂) L₁ hp
+                    hp_odd
+                    (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatConstWord L₁ m)) =
+                -1 ∧
+              CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.highSplit p L₁ L₂
+                    (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.syrZModVal p (L₁ + L₂) L₁ hp
+                      hp_odd
+                      (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatConstWord L₁ m)) =
+                  cStar ∧
+                2 ^ (m * L₁) * (cStar + 1) = 1) ∧
+          (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatCarryAtom ⋯ ⋯ 1 5 3).val = 10 ∧
+            (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatCarryAtom ⋯ ⋯ 1 6 3).val = 18 ∧
+              (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatCarryAtom ⋯ ⋯ 1 5 4).val =
+                  37 ∧
+                (CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.fermatCarryAtom ⋯ ⋯ 2 3 3).val =
+                  83
+'CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.krasikov_carry_split_convolution_and_pigeonhole_ceiling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

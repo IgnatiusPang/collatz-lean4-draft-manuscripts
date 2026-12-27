@@ -79,6 +79,7 @@ import CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore
 import CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore
 import CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore
 import CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore
+import CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -161,7 +162,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#699` (`KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore`), and
 - `#700` (`KrasikovDelayedControlPercolationAndFeynmanKacCGFCore`), and
 - `#701` (`KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore`), and
-- `#702` (`KrasikovSelfConvProjectionAndCharFactorisationCore`).
+- `#702` (`KrasikovSelfConvProjectionAndCharFactorisationCore`), and
+- `#703` (`KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -467,5 +469,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Self-Convolution Projection, Character Factorisation & Garsia Entropy (#702)
 #check @CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core
 #print axioms CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core
+
+-- Carry-Split Convolution, Pigeonhole Ceiling & Fermat Kakutani Carry Atom (#703)
+#check @CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.krasikov_carry_split_convolution_and_pigeonhole_ceiling_core
+#print axioms CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore.krasikov_carry_split_convolution_and_pigeonhole_ceiling_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/
