@@ -10,6 +10,7 @@ import CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore
 import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 import CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore
+import CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -21,8 +22,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#629` (`MacroChainResolventKirchhoffCore`),
 - `#630` (`SyracuseStepAlgebraAndAltCentreChainCore`),
 - `#631` (`PeriodicCrossPrimeAndMultiPairPillaiCore`), and
-- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`), and
-- `#710` (`KrasikovReversibleStationaryChainCheegerCore`).
+- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`),
+- `#710` (`KrasikovReversibleStationaryChainCheegerCore`), and
+- `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -56,5 +58,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Pure-Finset Reversible Stationary Chain, Forward Syracuse Fibre Compression, Cheeger Symmetry, & SB #677 Spectral Gap Contrast (#710)
 #check @CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core
 #print axioms CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core
+
+-- Standalone Pure-Finset Multi-Step Forward Syracuse Kernel, Gram-Matrix Chi-Squared Spectral Parity, Doeblin/Sigma2 Monotonicity, & SB #677 Disjoint-Support Contrast (#711)
+#check @CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core
+#print axioms CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-27 -/

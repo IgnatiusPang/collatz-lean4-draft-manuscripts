@@ -1013,6 +1013,22 @@
         "DE-0544"
       ],
       "kill_summary": "Wave L36 Family #105 (l36-w3-fam105-rhc, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): (M-d)-step forward Syracuse kernel Q_M^{M-d} (exact rank <= phi(p^d)), Gram-matrix chi^2 singular value sigma_2(Q_M^{M-d}), pointwise Doeblin minorisation delta_{M,d}, Hilbert oscillation osc_{M,d}, and MOS reverse-hypercontractive negative-moment ratios tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..12, p=5 M=2..6, d in {1,2}; exact Fraction 18/18 OK, float errs <= 8.88e-16, ast_loop_count=0). Refuted for Q1 closure: (1) positivity of Q_{d+1} forces 0 < delta_{d+1,d} <= delta_{M,d} <= 1 and sigma_2 < 1 universally on frozen p3_a2 and p5_a1 too (multiplicative ratio r_a/nu_M gives zero floor on nu_M); (2) delta_{M,1} saturates strictly < 1 (p3_a1 0.1494, p3_a2 0.00531), sigma_2 decays sub-exponentially, and r_1/nu_M decorrelates from log H_M; (3) E_{nu_M}[H_M^{-1}] = 1 trivially inverts MOS ratios; (4) fixed-quantile noise stability is phase-inverted. Yielded ApprovedForLean Side-A MultiStepForwardKernelDoeblinAndDataProcessingCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-SubUnitCarryEscape-GeometricScale": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [],
+      "kill_summary": "K_P1_SURVIVED (Q1_AUDIT_CANDIDATE, Q1_PAPER_GATE_PASSED 5/5): two-scale sub-unit carry escape esc1_sub(b, d, eps = 0.10) separates unfrozen p3_a1 ((11,2)=0.12071, (10,3)=0.10320, (9,4)=0.13215) and p5_twin ((6,2)=0.03457, (5,3)=0.01285) from frozen controls and SB #677 (0.00000). SB #712 unconditional Side-A blueprint KrasikovSubUnitCarryEscapeAndPoleFreeAbelianCore passed treadmill-audit (ApprovedForLean). Uniform Renyi-2 Lemma A2 sub-claim is separately retired under DE-0545. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-SubUnitCarryEscape-UniformRenyi2-LemmaA2": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0545"
+      ],
+      "kill_summary": "Sub-claim Lemma A2 inside W3-Q1-SubUnitCarryEscape-GeometricScale retired (DE-0545): both full-ring uniform Renyi-2 flattening (R2_max/phi = 0.710..0.837 p3_a1, 0.817..0.892 p5_twin; exact p3_a1 b=5 x_0=205 witness puts 88.29% mass on hot pole v=-1 mod 9 at d=2 and 87.99% at d=4) and cold-restricted Renyi-2 (H_d<=1 / B_d(0.10) spikes 90.7%..99.3% through p=3 b+d=13, p=5 b+d=8) are refuted. Parent observable esc1_sub(b, d, eps) remains ACTIVE (K_P1_SURVIVED). collatz_conjecture_closed=false."
     }
   },
   "last_updated": "2026-12-27"

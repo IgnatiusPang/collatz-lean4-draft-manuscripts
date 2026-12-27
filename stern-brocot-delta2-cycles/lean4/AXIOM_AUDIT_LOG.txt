@@ -33664,6 +33664,87 @@ CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible
 'CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core : (∀
+    (p d0 k : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (α : ℝ),
+    0 < α →
+      have q := 2 ^ (-α);
+      CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.GeneratesUnits p (d0 + k + 2) hp2 →
+        have P :=
+          CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.matPow
+            (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrQ p (d0 + k + 2) hp2 q) (k + 1);
+        have νd := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNu p hp2 q d0;
+        have ν1 := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNu p hp2 q (d0 + 1);
+        have νM := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNu p hp2 q (d0 + k + 1);
+        have r1 := fun a y => CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrR p hp2 q d0 a 1 y;
+        have rM := fun a y => CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrR p hp2 q d0 a (k + 1) y;
+        (∀ (x y : (ZMod (p ^ (d0 + k + 2)))ˣ),
+            P x y = rM ((CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.unitProjTo p ⋯) x) y) ∧
+          (∀ (y : (ZMod (p ^ (d0 + (k + 1) + 1)))ˣ), ∑ a, νd a * rM a y = νM y) ∧
+            ∑ y, νM y * (CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH p hp2 q (d0 + k + 1) y)⁻¹ = 1 ∧
+              CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.gramTrace νd νM rM - 1 =
+                  ∑ a, νd a * CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.chiSq (rM a) νM ∧
+                (∀ (lam : ℝ),
+                    lam ≠ 0 →
+                      ((∃ g,
+                          g ≠ 0 ∧
+                            ∀ (y : (ZMod (p ^ (d0 + k + 2)))ˣ),
+                              CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.matVec
+                                  (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.revSymKernel P νM) g y =
+                                lam * g y) ↔
+                        ∃ c,
+                          c ≠ 0 ∧
+                            ∀ (a : (ZMod (p ^ (d0 + 1)))ˣ),
+                              CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.matVec
+                                  (CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.gramMatrix νd νM rM) c a =
+                                lam * c a)) ∧
+                  0 < CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor ν1 r1 ∧
+                    CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor ν1 r1 ≤
+                        CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor νM rM ∧
+                      CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor νM rM ≤ 1 ∧
+                        1 ≤ CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.envCeil νM rM ∧
+                          CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.envCeil νM rM ≤
+                              CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.envCeil ν1 r1 ∧
+                            CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.maxLogRatioOsc νM rM ≤
+                                CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.maxLogRatioOsc ν1 r1 ∧
+                              CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq νd νM rM ≤
+                                  CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq νd ν1 r1 ∧
+                                CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq νd ν1 r1 < 1) ∧
+  (∀ (k : ℕ) (α : ℝ),
+      0 < α →
+        have this := ⋯;
+        have hp2 := ⋯;
+        have q := 2 ^ (-α);
+        CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.GeneratesUnits 3 (0 + k + 2) hp2 →
+          have ν₁ := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNu 3 hp2 q 0;
+          have νM := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNu 3 hp2 q (0 + k + 1);
+          have r := fun a y => CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrR 3 hp2 q 0 a (k + 1) y;
+          CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq ν₁ νM r =
+            ν₁ 1 * ν₁ (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit 3 1 hp2) *
+              ∑ y,
+                (r 1 y - r (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit 3 1 hp2) y) ^ 2 /
+                  νM y) ∧
+    (∀ (p d0 k : ℕ) (hp : 2 ≤ p) (w : Fin p → Fin p → ℝ) (π : Fin p → ℝ),
+        (∀ (a d : Fin p), 0 < w a d) →
+          (∀ (a : Fin p), ∑ d, w a d = 1) →
+            (∀ (d : Fin p), 0 < π d) →
+              have x := ⋯;
+              have x_1 := ⋯;
+              have νd := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π d0;
+              have νM := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (d0 + k + 1);
+              have r := fun a y =>
+                CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.treeShiftR p ⋯ w d0 a (k + 1) y;
+              (∀ (a b : Fin (p ^ (d0 + 1))),
+                  CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.gramMatrix νd νM r a b =
+                    if a = b then 1 else 0) ∧
+                CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.gramTrace νd νM r - 1 = ↑p ^ (d0 + 1) - 1 ∧
+                  CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq νd νM r = 1 ∧
+                    CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor νM r = 0 ∧
+                      ∀ (a : Fin (p ^ (d0 + 1))), ∃ y₁ y₂, r a y₁ = 0 ∧ 0 < r a y₂) ∧
+      have this := ⋯;
+      CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.GeneratesUnits 3 2 ⋯
+'CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
