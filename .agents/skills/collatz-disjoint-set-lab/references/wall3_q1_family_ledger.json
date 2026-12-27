@@ -960,13 +960,32 @@
       "kill_summary": "Wave L25 (l25-w3-rstep-dv, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact SB #698 + SB #701 (B-2)-step uniform-PF and pure-Haar product-measure DV lower bounds 100% sound (coboundary_err <= 4e-61), refuted for Q1 closure: (1) unscaled numerators N_PF/N_Haar worsen linearly on all 6 regimes (p3_a1 -3.71->-9.54 slope -1.086/B; p5_twin -8.69->-16.53 slope -2.622/B); (2) zero 4-regime separation (ratPF looser on unfrozen 6.73->10.50 vs frozen 5.08->7.54); (3) adversarial greedy policy plunges N_PF to -29.50 even at log rho_adv = +0.4055 > 0; (4) exact r->inf asymptote r(log rho - L_PF) -> KL(pi_unif || nu_sigma) - E[log v_sigma] re-enters DE-0385/DE-0486, Haar strictly beats PF everywhere, and sparse SB #677 gives -inf identically. Yielded ApprovedForLean Side-A Rank1ProductMeasureRStepDVBoundCore. collatz_conjecture_closed=false."
     },
     "W3-Q1-MultiBranch-NegMoment-Decorrelation": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "total_kills": 2,
+      "de_ids": [
+        "DE-0538",
+        "DE-0541"
+      ],
+      "kill_summary": "RETIRED (2/2 kills: Wave L26 DE-0538 + Wave L28b DE-0541). Wave L26 (q1-paper-gate 5/5, q1-audit Q1_AUDIT_KILLED) banked unconditional Side-A SB #706 (MultiBranchNegMomentDecorrelationAMGMCore) while showing bulk alpha-blindness and large-q participation-ratio collapse. Following colleague REQ-19 (flat negative log kappa through M=16, q=32), Wave L28b deep decomposition killed all 3 non-circular proof paths (ast_loop_count=0, RSS <= 43.2 MB): (1) kappa_fine^{(c)} -> 1.000 fails for q >= 4 (0.0050 at q=32, c=4: 0.002 vs c=7: 7.201; L=5 absorbs -19.04/+0.01; frozen p3_a2 -46.80 and A_6-shifted SB #677 -29.07 are more negative); (2) Corr(X - P_2 X) ~ 0 is a Var(X) blow-up artefact, R_pair is non-closing, and other affine shifts flip positive (+0.55..+3.06); (3) lift-averaged L^{(2)}_sync off-diagonal spectral radius (0.53934, 0.61310 / 0.75826) is 100% alpha-blind. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-FullPeriodOdometer-ColdRunEscape": {
       "status": "ACTIVE",
       "consecutive_kills": 1,
       "total_kills": 1,
       "de_ids": [
-        "DE-0538"
+        "DE-0539"
       ],
-      "kill_summary": "Wave L26 Family #100 (l26-w3-fam100-decorr, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact weighted AM-GM multi-branch negative-moment correlation kappa_{M,r}(q) tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..10, p=5 M=2..6; primary RSS <= 56.2 MB, ast_loop_count=0, 0 AM-GM failures). Strikes 10^4x..10^{13}x separation vs SB #677 at bulk q <= 4 (p3_a1 0.419 vs sb677_det1 19,651; p5_twin 0.798 vs 3,117/1.26e13), yet refuted for standalone Q1 closure: (1) alpha-blindness at bulk q (frozen p3_a2 0.053/0.011 < unfrozen p3_a1 0.419/0.195; p5_a1 0.121/0.025 < p5_twin 0.798/0.354); (2) exact participation-ratio blow-up log kappa_{M,2}(q) = log phi(p^{M-1}) + (log N_eff_pair - 2 log N_eff_single) - q * pair_gap flips to positive linear slope toward +log(p)/M as N_eff_single -> O(1) at large q (p3_a1 q=64: +0.8275/M, N_eff=2.0; p3_a2: +6.0919/M); (3) proving uniform O(1) kappa for all q > 0 (which discharges SB #669 p3_helev_only_implies_fekete_floor_one at theta=0) is entangled with non-collapse N_eff_single ~ p^M. Yielded ApprovedForLean Side-A MultiBranchNegMomentDecorrelationAMGMCore. collatz_conjecture_closed=false."
+      "kill_summary": "Wave L27 Family #101 (l27-w3-fam101-coldrun, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): Hull-Dobell / LTE full-period T_d(v) = 2^d v + (2^d-1)/p odometer cold-run lengths J_max(M; tau), clumping ratio Xi_u = J_max_u / J_rand_u, and exact 1-step escape lower bounds tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..11, p=5 M=2..7; primary RSS <= 59.25 MB, ast_loop_count=0, 420/420 escape checks + 800/800 unit-to-all bounds + 9/9 Hull-Dobell Fraction checks OK). Refuted for standalone Q1 closure: (1) fixed-bulk J_max(M; 0.5) is Theta(M) matching Erdos-Renyi (p3_a1 2->11 slope +0.90/M; p5_twin 3->17 slope +3.00/M; frozen p3_a2 143, p5_a1 31); (2) zero phase/control separation in Xi_u (O(1) across all 6 Syracuse regimes and SB #677 0.22..1.01); (3) SB #669 hbase alone permits |C_u(p^{-eps M})| <= C_0 p^{(1-q_0 eps) M} >> M cold units, leaving deterministic anti-clumping J_max_u(M; 3^{-eps M}) = o(eps M) open and entangled with SubexpMin/Q1. Yielded ApprovedForLean Side-A FullPeriodOdometerColdRunEscapeCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-PoleCappedOdometer-FejerDiscrepancy": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0540"
+      ],
+      "kill_summary": "Wave L28 Family #102 (l28-w3-fam102-fejer-cap, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): 1-step pole-capped T_d-odometer signal f_{M,tau} = min(H_tilde_M, tau), symmetric Fejer discrepancy D_M(tau, J), geometric Wiener ratio W_M(tau), and p-adic conductor shells tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..11, p=5 M=2..7; exact Fraction 18/18 Fejer + 8/8 H_M->H_{M+1}, 0 violations across 7,588 float checks, ast_loop_count=0). Refuted for standalone Q1 closure: (1) although capping cuts W_M 32x (371.48->11.58), D_M(tau, M) and W_M still blow up exponentially p^{beta M} across all regimes and caps (p3_a1 tau_1/M beta_D=+0.215 crossing 1 at M=10; p5_twin beta_D=+0.274 crossing M=5; p3_a2 +0.413; sb677_iid 5.73); (2) top-shell l^1/CS ratio S_M/sqrt(phi(p^M) E_M) = 0.861..0.886 matches exact complex-Gaussian Rayleigh sqrt(pi)/2 = 0.8862 across all 6 Syracuse regimes and sb677_iid; (3) |f_hat(r)| triangle inequality throws away p^{M/2} phase cancellation even while actual Kmin(2M)/mu stays 0.81..0.96. Yielded ApprovedForLean Side-A PoleCappedOdometerFejerDiscrepancyCore. collatz_conjecture_closed=false."
     }
   },
   "last_updated": "2026-12-27"

@@ -16,10 +16,10 @@ description: >-
 
 # Barrier-Breaking Mathematical Invention Workflow (`collatz-barrier-breaking-math`)
 
-Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the post-`#615` core (`1,008 = 705 SB + 303 PT`, `SB #705`, `PT #303`, `DE-0001..DE-0538`, `14/100` `Q1` `RETIRED`, `86` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
+Use this skill alongside [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md) and [`collatz-wall1-lab`](../collatz-wall1-lab/SKILL.md) for **Wall 1/2** attacks on the post-`#615` core (`1,011 = 707 SB + 304 PT`, `SB #707`, `PT #304`, `DE-0001..DE-0541`, `15/102` `Q1` `RETIRED`, `87` active, `collatz_conjecture_closed = false`). Digest: [wall1_post598_barrier_digest.md](./references/wall1_post598_barrier_digest.md).
 
 > [!IMPORTANT]
-> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`14/100`** `Q1` families, `W1C-B5A/B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** (`Pattern #18`, [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `84` at `1` kill (`DE-0436..DE-0538`), `W3-R20B/R35C` at `0`. Outside `DE-0001..DE-0538`. Future `Q1` work: paper-first math on $d_{\max}(\nu_{3, 1}) = 1$, no brute-force sweeps.
+> **Wall 3 Routing Note:** `check_baby_problem_gate.py` (`3x - 1`, `c = +1`) applies **only** to Wall 1/2. **`15/102`** `Q1` families, `W1C-B5A/B5B` (`DE-0418..DE-0421`), and `W2-B6A` (`DE-0422..DE-0423`) are **`RETIRED`** (`Pattern #18`, [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md)); `85` at `1` kill (`DE-0436..DE-0540`), `W3-R20B/R35C` at `0`. Outside `DE-0001..DE-0541`. Future `Q1` work: paper-first math on $d_{\max}(\nu_{3, 1}) = 1$, no brute-force sweeps.
 
 > [!NOTE]
 > **Three Final Cliff-Face Walls (Post-`#615`):**

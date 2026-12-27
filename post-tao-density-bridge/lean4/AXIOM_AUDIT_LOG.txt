@@ -8208,3 +8208,179 @@ PostTaoBridge.OddCQuantCesaroAndMomentMinimaCore.odd_c_quant_cesaro_and_moment_m
 'PostTaoBridge.OddCQuantCesaroAndMomentMinimaCore.odd_c_quant_cesaro_and_moment_minima_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.odd_c_quant_short_interval_and_arith_prog_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ {τ c₂ : ℝ},
+          0 < τ →
+            τ < 1 →
+              0 < c₂ →
+                c₂ < PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.c1OfTau τ →
+                  have E :=
+                    PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                      Real.exp (Real.log ↑n ^ τ);
+                  have K₀ := PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ;
+                  (∀ (a N q : ℕ),
+                      2 ^ (2 * K₀) ≤ N →
+                        1 ≤ q →
+                          ↑q ≤ Real.exp (c₂ * Real.log ↑N ^ (τ / 2)) →
+                            PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity E q a N ≤
+                              6 *
+                                Real.exp
+                                  (-(PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.c1OfTau τ - c₂) *
+                                    Real.log ↑N ^ (τ / 2))) ∧
+                    ∀ (a : ℕ) (q : ℕ → ℕ),
+                      (∀ᶠ (N : ℕ) in Filter.atTop, 1 ≤ q N ∧ ↑(q N) ≤ Real.exp (c₂ * Real.log ↑N ^ (τ / 2))) →
+                        Filter.Tendsto
+                          (fun N => PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity E (q N) a N)
+                          Filter.atTop (nhds 0)) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∀ {τ : ℝ},
+            0 < τ →
+              τ < 1 →
+                ∀ {q : ℕ},
+                  1 ≤ q →
+                    ∀ (a : ℕ) (A : ℝ),
+                      Filter.Tendsto
+                        (fun N =>
+                          Real.log ↑N ^ A *
+                            PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity
+                              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                                Real.exp (Real.log ↑n ^ τ))
+                              q a N)
+                        Filter.atTop (nhds 0)) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ {τ c₂ : ℝ},
+              0 < τ →
+                τ < 1 →
+                  0 < c₂ →
+                    c₂ < PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.c1OfTau τ →
+                      have E :=
+                        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                          Real.exp (Real.log ↑n ^ τ);
+                      have K₀ := PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ;
+                      (∀ (N H : ℕ),
+                          2 ^ (2 * K₀) ≤ N →
+                            1 ≤ H →
+                              ↑N * Real.exp (-c₂ * Real.log ↑N ^ (τ / 2)) ≤ ↑H →
+                                PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.shortIntDensity E N H ≤
+                                  6 *
+                                    Real.exp
+                                      (-(PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.c1OfTau τ - c₂) *
+                                        Real.log ↑N ^ (τ / 2))) ∧
+                        ∀ (A B : ℝ) (H : ℕ → ℕ),
+                          0 < A →
+                            (∀ᶠ (N : ℕ) in Filter.atTop, 1 ≤ H N ∧ ↑N / Real.log ↑N ^ A ≤ ↑(H N)) →
+                              Filter.Tendsto
+                                (fun N =>
+                                  Real.log ↑N ^ B *
+                                    PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.shortIntDensity E N (H N))
+                                Filter.atTop (nhds 0)) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ {τ : ℝ},
+                0 < τ →
+                  τ < 1 →
+                    (∀ (N H : ℕ),
+                        2 ^ (2 * PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ) ≤ N →
+                          4 * ↑N *
+                                Real.exp
+                                  (-PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.c1OfTau τ *
+                                    Real.log ↑N ^ (τ / 2)) ≤
+                              ↑H →
+                            ∃ n,
+                              N < n ∧
+                                n ≤ N + H ∧
+                                  ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n) ≤
+                                    Real.exp (Real.log ↑n ^ τ)) ∧
+                      ∀ (N H : ℕ),
+                        2 ^
+                              (2 *
+                                PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c (τ / 2)) ≤
+                            N →
+                          4 * ↑N *
+                                Real.exp
+                                  (-PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.c1OfTau (τ / 2) *
+                                    Real.log ↑N ^ (τ / 4)) ≤
+                              ↑H →
+                            ∃ n,
+                              N < n ∧
+                                n ≤ N + H ∧
+                                  ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n) <
+                                    Real.exp (Real.log ↑n ^ τ)) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (a : ℝ),
+                  0 < a →
+                    ∃ N₀ C_eff η,
+                      16 ≤ N₀ ∧
+                        0 < C_eff ∧
+                          0 < η ∧
+                            η ≤ 1 ∧
+                              ∀ (N H : ℕ),
+                                N₀ ≤ N →
+                                  2 * C_eff * ↑N / Real.log (Real.log ↑N) ^ η ≤ ↑H →
+                                    ∃ n,
+                                      N < n ∧
+                                        n ≤ N + H ∧
+                                          ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n) <
+                                            Real.log ↑n ^ a) ∧
+          ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 1 = 1 ∧
+                PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 5 = 5 ∧
+                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+                    PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23) ∧
+              (∀ {τ : ℝ},
+                  0 < τ →
+                    τ < 1 →
+                      have E :=
+                        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n =>
+                          Real.exp (Real.log ↑n ^ τ);
+                      5 ∈ E ∧
+                        19 ∈ E ∧
+                          23 ∈ E ∧
+                            (∀ (q N : ℕ),
+                                1 ≤ q →
+                                  23 ≤ N →
+                                    ∀ x ∈ {5, 19, 23},
+                                      1 / ↑(PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apSize q x N) ≤
+                                        PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity E q x N) ∧
+                              ∀ x ∈ {5, 19, 23},
+                                PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.shortIntDensity E (x - 1) 1 = 1) ∧
+                ∀ {a : ℝ},
+                  0 < a →
+                    a ≤ 1 →
+                      have E :=
+                        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 5 fun n => Real.log ↑n ^ a;
+                      1 ∈ E ∧ 5 ∈ E ∧ 19 ∈ E ∧ 23 ∈ E) ∧
+            ((∀ {m : ℕ},
+                  1 ≤ m →
+                    ∀ (r : ℕ) {N : ℕ},
+                      3 * m ≤ N →
+                        PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity
+                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 3 fun x => 2) (3 * m)
+                            (3 * r) N =
+                          1) ∧
+                (∀ (N : ℕ) {H : ℕ},
+                    1 ≤ H →
+                      ↑(H / 3) / ↑H ≤
+                        PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.shortIntDensity
+                          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 3 fun x => 2) N H) ∧
+                  ∀ {τ : ℝ},
+                    0 < τ →
+                      τ < 1 →
+                        3 ∈
+                          PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC 3 fun n =>
+                            Real.exp (Real.log ↑n ^ τ)) ∧
+              ((1 < 5 / 4 ∧ 0 < 1 / 2 * Real.log (5 / 4)) ∧
+                  PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[5] 1 = 1 ∧
+                    PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[7] 13 = 13) ∧
+                ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.odd_c_quant_short_interval_and_arith_prog_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

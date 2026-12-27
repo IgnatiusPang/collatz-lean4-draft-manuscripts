@@ -32486,6 +32486,198 @@ CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore.krasikov_rank1_produ
 'CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore.krasikov_rank1_product_measure_rstep_dv_bound_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.krasikov_multi_branch_neg_moment_decorrelation_amgm_core : (∀
+    {U_prev U_next : Type} [inst : Fintype U_prev] [inst_1 : Fintype U_next] [Nonempty U_prev] {r : ℕ},
+    0 < r →
+      ∀ {H : U_prev → ℝ},
+        (∀ (v : U_prev), 0 < H v) →
+          ∀ {H_next : U_next → ℝ} {g : Fin r → U_next → U_prev} {w : Fin r → ℝ},
+            (∀ (i : Fin r), 0 < w i) →
+              ∀ {q : ℝ},
+                0 < q →
+                  (∀ (u : U_next), ∑ i, w i * H (g i u) ≤ H_next u) →
+                    (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.avgOver fun u =>
+                        H_next u ^ (-q)) ≤
+                      CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.branchWeightSum w ^ (-q) *
+                          CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.kappaCross H g
+                            (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.branchProb w) q *
+                        ∏ i,
+                          CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.avgOver fun v =>
+                            H v ^
+                              (-q * CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.branchProb w i)) ∧
+  (∀ {U : Type} [inst : Fintype U] [inst_1 : Nonempty U] {H : U → ℝ},
+      (∀ (u : U), 0 < H u) →
+        ∀ (g₁ g₂ : U → U) {q : ℝ},
+          0 < q →
+            Real.log (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.kappaPairEq H g₁ g₂ q) =
+              Real.log ↑(Fintype.card U) +
+                  (Real.log (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.nEffPair H g₁ g₂ q) -
+                    2 * Real.log (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.nEffSingle H q)) -
+                q * CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.pairGap H g₁ g₂) ∧
+    (∀ {p M Δ : ℕ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            Function.Bijective
+                (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.affineShiftMod p M Δ) ∧
+              ∀ (hM : 2 ≤ M),
+                p ∣ 2 ^ Δ - 1 →
+                  ¬p ^ 2 ∣ 2 ^ Δ - 1 →
+                    ∀ (v : ZMod (p ^ M)),
+                      (ZMod.castHom ⋯ (ZMod p))
+                            (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.affineShiftMod p M
+                              (p * Δ) v) =
+                          (ZMod.castHom ⋯ (ZMod p)) v ∧
+                        (ZMod.castHom ⋯ (ZMod (p ^ 2)))
+                            (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.affineShiftMod p M
+                              (p * Δ) v) ≠
+                          (ZMod.castHom ⋯ (ZMod (p ^ 2))) v) ∧
+      ((orderOf 2 = 2 ∧
+            3 ∣ 2 ^ 2 - 1 ∧
+              ¬3 ^ 2 ∣ 2 ^ 2 - 1 ∧
+                ∀ (v : ZMod 9),
+                  CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.affineShiftMod 3 2 6 v ≠ v ∧
+                    ¬(v = 7 ∧
+                        CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.affineShiftMod 3 2 6 v = 7)) ∧
+          orderOf 2 = 4 ∧
+            5 ∣ 2 ^ 4 - 1 ∧
+              ¬5 ^ 2 ∣ 2 ^ 4 - 1 ∧
+                ∀ (v : ZMod 25),
+                  CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.affineShiftMod 5 2 20 v ≠ v) ∧
+        (∀ {p M r : ℕ},
+            2 ≤ p →
+              2 ≤ r →
+                ∀ {c q : ℝ},
+                  0 < c →
+                    c < 1 →
+                      0 < q →
+                        ∀ {pvec : Fin r → ℝ},
+                          (∀ (i : Fin r), 0 < pvec i) →
+                            ∑ i, pvec i = 1 →
+                              CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677Kappa p M c pvec
+                                    q =
+                                  CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa p c
+                                      pvec q ^
+                                    (M - 1) ∧
+                                1 <
+                                    CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa p c
+                                      pvec q ∧
+                                  (2 ≤ M →
+                                    1 <
+                                      CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677Kappa p M c
+                                        pvec q)) ∧
+          (CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa 3 (1 / 100) (fun x => 1 / 2)
+                  2 =
+                29803 / 10201 ∧
+              CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa 3 (1 / 4)
+                    (fun x => 1 / 2) 2 =
+                  43 / 25 ∧
+                CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa 3 (1 / 100)
+                      (fun x => 1 / 3) 3 =
+                    8910305 / 1030301 ∧
+                  CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa 5 (1 / 100)
+                        (fun x => 1 / 2) 2 =
+                      49813 / 10609 ∧
+                    CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.sb677BaseKappa 5 (1 / 100)
+                        (fun x => 1 / 5) 5 =
+                      6187749501319 / 11592740743) ∧
+            ∃ g₁ g₂,
+              (∀ (M : ℕ) (u : ↥(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + (M + 1)))),
+                  ↑(g₁ M u) % 3 = 1 ∧ ↑(g₂ M u) % 3 = 2) ∧
+                ((∀ (q : ℝ),
+                    0 < q →
+                      ∃ C_q,
+                        0 ≤ C_q ∧
+                          ∀ (M : ℕ),
+                            1 ≤ M →
+                              CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMBase.kappaPairEqCross
+                                  (fun v =>
+                                    CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 1 M ↑v)
+                                  (g₁ M) (g₂ M) q ≤
+                                C_q) →
+                  CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 = 1)
+'CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.krasikov_multi_branch_neg_moment_decorrelation_amgm_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.krasikov_full_period_odometer_cold_run_escape_core : (∀
+    {p M d : ℕ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        1 ≤ M →
+          p ∣ 2 ^ d - 1 →
+            ¬p ^ 2 ∣ 2 ^ d - 1 →
+              ∀ (v : ZMod (p ^ M)),
+                (Function.Bijective fun j =>
+                    (CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep p M d)^[↑j] v) ∧
+                  (CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep p M d)^[p ^ M] v = v) ∧
+  (∀ {p r M d : ℕ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          1 ≤ r →
+            ∀ (hrM : r ≤ M),
+              p ∣ 2 ^ d - 1 →
+                ¬p ^ 2 ∣ 2 ^ d - 1 →
+                  ∀ (v : ZMod (p ^ M)),
+                    Function.Bijective fun j =>
+                      (ZMod.castHom ⋯ (ZMod (p ^ r)))
+                        ((CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep p M d)^[↑j] v)) ∧
+    (∀ {p M d J J_u : ℕ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            1 ≤ M →
+              p ∣ 2 ^ d - 1 →
+                ¬p ^ 2 ∣ 2 ^ d - 1 →
+                  ∀ (v : ZMod (p ^ M)),
+                    CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerUnitCount p M d v J ≤ J_u →
+                      (p - 1) * J ≤ p * J_u + (p - 1) ∧ J ≤ J_u + (J_u + p - 2) / (p - 1) + 1) ∧
+      ((∀ {M : ℕ},
+            1 ≤ M →
+              ∀ (v : ZMod (3 ^ M)),
+                orderOf (2 ^ 2) = 3 ^ M ∧
+                  Function.Bijective fun j =>
+                    (CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep 3 M 2)^[↑j] v) ∧
+          (∀ {M : ℕ},
+              1 ≤ M →
+                ∀ (v : ZMod (5 ^ M)),
+                  orderOf (2 ^ 4) = 5 ^ M ∧
+                    Function.Bijective fun j =>
+                      (CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep 5 M 4)^[↑j] v) ∧
+            (CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.exactEscapeLB 3 1 2 (1 / 2) 1 = 3 / 32 ∧
+                CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.exactEscapeLB 3 1 2 (1 / 2) 1 ≤ 4 / 21) ∧
+              CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.exactEscapeLB 5 1 4 (1 / 2) 1 = 5 / 512 ∧
+                CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.exactEscapeLB 5 1 4 (1 / 2) 1 ≤
+                  8824 / 209715) ∧
+        (∀ {p M d N k₀ J_max : ℕ} {α τ H_next : ℝ} {v₀ : ZMod (p ^ M)} {Htilde : ZMod (p ^ M) → ℝ},
+            0 < α →
+              k₀ ≤ d →
+                0 ≤ τ →
+                  (∀ (v : ZMod (p ^ M)), 0 ≤ Htilde v) →
+                    ↑p * (2 ^ α - 1) * 2 ^ (-α * ↑k₀) *
+                          ∑ j ∈ Finset.range N,
+                            2 ^ (-α * ↑d * ↑j) *
+                              Htilde
+                                ((CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep p M d)^[j]
+                                  v₀) ≤
+                        H_next →
+                      (∃ j < N,
+                          j ≤ J_max ∧
+                            τ ≤
+                              Htilde
+                                ((CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeBase.odometerStep p M d)^[j]
+                                  v₀)) →
+                        ↑p * (2 ^ α - 1) * 2 ^ (-α * ↑d) * τ * 2 ^ (-α * ↑d * ↑J_max) ≤ H_next) ∧
+          ((∀ (ε : ℝ),
+              0 < ε →
+                ∃ τ J,
+                  (∀ᶠ (M : ℕ) in Filter.atTop, 3 ^ (-ε * ↑M) ≤ τ M) ∧
+                    Filter.Tendsto (fun M => ↑(J M) / ↑M) Filter.atTop (nhds 0) ∧
+                      ∀ᶠ (M : ℕ) in Filter.atTop,
+                        ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                          3 * (2 ^ 1 - 1) * 2 ^ (-1 * 2) * τ M * 2 ^ (-1 * 2 * ↑(J M)) ≤
+                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 M r) →
+            CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 = 1)
+'CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.krasikov_full_period_odometer_cold_run_escape_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

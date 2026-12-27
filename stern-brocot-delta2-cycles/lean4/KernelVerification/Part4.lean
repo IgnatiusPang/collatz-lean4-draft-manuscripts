@@ -82,6 +82,8 @@ import CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore
 import CollatzAnalytic.KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore
 import CollatzAnalytic.KrasikovColdSublevelLegendreAndSB677BinomialCore
 import CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore
+import CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore
+import CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -167,7 +169,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#702` (`KrasikovSelfConvProjectionAndCharFactorisationCore`), and
 - `#703` (`KrasikovCarrySplitConvolutionAndPigeonholeCeilingCore`), and
 - `#704` (`KrasikovColdSublevelLegendreAndSB677BinomialCore`), and
-- `#705` (`KrasikovRank1ProductMeasureRStepDVBoundCore`).
+- `#705` (`KrasikovRank1ProductMeasureRStepDVBoundCore`), and
+- `#706` (`KrasikovMultiBranchNegMomentDecorrelationAMGMCore`), and
+- `#707` (`KrasikovFullPeriodOdometerColdRunEscapeCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -485,5 +489,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Rank-1 Product-Measure r-Step DV Lower Bounds, Perron Asymptote & SB #677 Zero-Entry Contrast (#705)
 #check @CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore.krasikov_rank1_product_measure_rstep_dv_bound_core
 #print axioms CollatzAnalytic.KrasikovRank1ProductMeasureRStepDVBoundCore.krasikov_rank1_product_measure_rstep_dv_bound_core
+
+-- Multi-Branch AM-GM Negative-Moment Decorrelation, Participation Ratio, Affine Shift, SB #677 Cascade & SB #669 Bridge (#706)
+#check @CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.krasikov_multi_branch_neg_moment_decorrelation_amgm_core
+#print axioms CollatzAnalytic.KrasikovMultiBranchNegMomentDecorrelationAMGMCore.krasikov_multi_branch_neg_moment_decorrelation_amgm_core
+
+-- Hull-Dobell / LTE Full-Period T_d Odometer, p^r-Transversal Equidistribution, Cold-Run Escape Bounds & Conditional SB #676 Bridge (#707)
+#check @CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.krasikov_full_period_odometer_cold_run_escape_core
+#print axioms CollatzAnalytic.KrasikovFullPeriodOdometerColdRunEscapeCore.krasikov_full_period_odometer_cold_run_escape_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/
