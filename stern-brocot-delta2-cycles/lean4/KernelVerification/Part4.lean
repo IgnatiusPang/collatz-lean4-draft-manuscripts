@@ -75,6 +75,8 @@ import CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore
 import CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore
 import CollatzAnalytic.KrasikovConstantPolicyFixedPointRigidityCore
 import CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore
+import CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore
+import CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -153,7 +155,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#695` (`KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore`), and
 - `#696` (`SumsetAvoidanceEquipartitionAndCarryWordCollapseCore`), and
 - `#697` (`KrasikovConstantPolicyFixedPointRigidityCore`), and
-- `#698` (`KrasikovDoobDVKSAndModP2RowSumCore`).
+- `#698` (`KrasikovDoobDVKSAndModP2RowSumCore`), and
+- `#699` (`KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore`), and
+- `#700` (`KrasikovDelayedControlPercolationAndFeynmanKacCGFCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -443,5 +447,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Doob Gibbs/DV/KS/EP Identities & Policy-Independent mod p^2 Entry-Band Row Sums (#698)
 #check @CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.krasikov_doob_dv_ks_and_mod_p2_rowsum_core
 #print axioms CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.krasikov_doob_dv_ks_and_mod_p2_rowsum_core
+
+-- Doubly-Stochastic P_unif_row, mod p^2 Marginals & Coarse-Grained KL Chain Rule (#699)
+#check @CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.krasikov_doubly_stochastic_unif_row_and_coarse_kl_chain_rule_core
+#print axioms CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.krasikov_doubly_stochastic_unif_row_and_coarse_kl_chain_rule_core
+
+-- (B - 2)-Step Delayed-Control Percolation & Uniform-Lift Feynman-Kac CGF Bound (#700)
+#check @CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core
+#print axioms CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

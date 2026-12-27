@@ -31794,6 +31794,207 @@ CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.krasikov_doob_dv_ks_and_mod_p
 'CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.krasikov_doob_dv_ks_and_mod_p2_rowsum_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.krasikov_doubly_stochastic_unif_row_and_coarse_kl_chain_rule_core : (∀
+    {n m₁ m₂ : ℕ} {L : Fin n → Fin n → ℝ} {ρ : ℝ} {v ν_L : Fin n → ℝ} (p_coarse : Fin n → Fin m₁)
+    (p_fine : Fin n → Fin m₂) (refine : Fin m₂ → Fin m₁),
+    refine ∘ p_fine = p_coarse →
+      Function.Surjective refine →
+        Function.Surjective p_fine →
+          (∀ (i j : Fin n), 0 < L i j) →
+            0 < ρ →
+              (∀ (i : Fin n), 0 < v i) →
+                (∀ (i : Fin n), 0 < ν_L i) →
+                  (∀ (i : Fin n), ∑ j, L i j * v j = ρ * v i) →
+                    (∀ (j : Fin n), ∑ i, ν_L i * L i j = ρ * ν_L j) →
+                      ∑ i, ν_L i * v i = 1 →
+                        have pi := CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumBase.biorthProb v ν_L;
+                        have μ :=
+                          CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumBase.edgeMeas pi
+                            (CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumBase.doobKernel L ρ v);
+                        have ν :=
+                          CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumBase.edgeMeas pi fun i j => L i j / ∑ k, L i k;
+                        have logS := fun i => Real.log (∑ k, L i k);
+                        CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleBase.coarseDelta p_coarse
+                              p_coarse μ ν logS ≤
+                            CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleBase.coarseDelta p_fine
+                              p_coarse μ ν logS ∧
+                          CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleBase.coarseDelta p_fine
+                                p_coarse μ ν logS ≤
+                              CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleBase.coarseDelta p_fine
+                                p_fine μ ν logS ∧
+                            CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleBase.coarseDelta p_fine
+                                  p_fine μ ν logS ≤
+                                -Real.log ρ ∧
+                              CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleBase.coarseDelta id id
+                                  μ ν logS =
+                                -Real.log ρ) ∧
+  (∀ {p B : ℕ} {w_e : ℝ} (hp : Nat.Prime p),
+      p % 2 = 1 →
+        orderOf 2 = p - 1 →
+          2 ^ (p - 1) % p ^ 2 ≠ 1 →
+            3 ≤ B →
+              0 < w_e →
+                w_e < 1 →
+                  (∀ (r : Fin p) (u' : Fin (p ^ (B - 2))),
+                      ∑ u with ↑u % p = ↑r,
+                          CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.entryKernelUnif p B
+                            w_e u u' =
+                        CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e r / ↑p) ∧
+                    (∀ (u : Fin (p ^ (B - 2))),
+                        ∑ u',
+                            CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.pUnifRow p B ⋯ w_e u
+                              u' =
+                          1) ∧
+                      (∀ (u' : Fin (p ^ (B - 2))),
+                          ∑ u,
+                              CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.pUnifRow p B ⋯ w_e
+                                u u' =
+                            1) ∧
+                        ∀ (v_unif : Fin (p ^ (B - 2)) → ℝ),
+                          (∀ (u : Fin (p ^ (B - 2))),
+                              ∑ u',
+                                  CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.entryKernelUnif
+                                      p B w_e u u' *
+                                    v_unif u' =
+                                v_unif u) →
+                            ∑ u', (↑(p ^ (B - 2)))⁻¹ * v_unif u' = 1 →
+                              ∀ (r : Fin p),
+                                ∑ u with ↑u % p = ↑r, (↑(p ^ (B - 2)))⁻¹ * v_unif u =
+                                  CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e r / ↑p) ∧
+    (CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum 3 (1 / 2) 0 / 3 = 8 / 21 ∧
+        CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum 3 (1 / 2) 1 / 3 = 11 / 21 ∧
+          CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum 3 (1 / 2) 2 / 3 = 2 / 21 ∧
+            CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum 3 (1 / 2) 0 / 3 +
+                  CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum 3 (1 / 2) 1 / 3 +
+                CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum 3 (1 / 2) 2 / 3 =
+              1) ∧
+      ∀ {p B k : ℕ} {w_e : ℝ} (hp : Nat.Prime p),
+        p % 2 = 1 →
+          orderOf 2 = p - 1 →
+            2 ^ (p - 1) % p ^ 2 ≠ 1 →
+              2 ≤ k →
+                k ≤ B - 2 →
+                  0 < w_e →
+                    w_e < 1 →
+                      ∀ (σ : Fin (p ^ (B - 2)) → Fin p) (a_k1 : Fin (p ^ k)) (b_k : Fin (p ^ (k - 1)))
+                        (u : Fin (p ^ (B - 2))),
+                        ↑u % p ^ k = ↑a_k1 →
+                          (CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e ⟨↑a_k1 % p, ⋯⟩)⁻¹ *
+                              ∑ u' with ↑u' % p ^ (k - 1) = ↑b_k,
+                                CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.entryKernelPolicy
+                                  p B w_e σ u u' =
+                            CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.rectCoarseKernel p k
+                              ⋯ w_e a_k1 b_k
+'CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.krasikov_doubly_stochastic_unif_row_and_coarse_kl_chain_rule_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core : (∀
+    {p B : ℕ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        3 ≤ B →
+          ∀ (t0 : ℤ) (u_a u_b t_a t_b : ℕ → ℤ) (j_seq s_seq : ℕ → ℕ),
+            u_a 0 = u_b 0 →
+              t_a 0 = t0 →
+                t_b 0 = 0 →
+                  (∀ ℓ < B - 2,
+                      CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.ValidCoupledStep p B (u_a ℓ)
+                        (t_a ℓ) (u_b ℓ) (t_b ℓ) (u_a (ℓ + 1)) (u_b (ℓ + 1)) (j_seq ℓ) (s_seq ℓ)) →
+                    (∀ ℓ < B - 2, j_seq ℓ ≤ (p - 1) * (s_seq ℓ + 1)) →
+                      (∀ m ≤ B - 3, u_a m ≡ u_b m [ZMOD ↑p ^ 2]) ∧
+                        (2 ^ ∑ ℓ ∈ Finset.range (B - 2), j_seq ℓ) * (u_a (B - 2) - u_b (B - 2)) ≡ t0 * ↑p [ZMOD
+                            ↑p ^ 2] ∧
+                          u_a (B - 2) ≡
+                            u_b (B - 2) +
+                              t0 * ↑p * 2 ^ ∑ ℓ ∈ Finset.range (B - 2), ((p - 1) * (s_seq ℓ + 1) - j_seq ℓ) [ZMOD
+                            ↑p ^ 2]) ∧
+  (∀ {p B : ℕ} {w_e : ℝ} (hp : Nat.Prime p),
+      p % 2 = 1 →
+        orderOf 2 = p - 1 →
+          2 ^ (p - 1) % p ^ 2 ≠ 1 →
+            3 ≤ B →
+              0 < w_e →
+                w_e < 1 →
+                  (∀ (σ₁ σ₂ : Fin (p ^ (B - 2)) → Fin p) (u0 : Fin (p ^ (B - 2))) (t0 r : Fin p),
+                      CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.delayedChannelCB p B ⋯ w_e
+                          σ₁ u0 t0 r =
+                        CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.delayedChannelCB p B ⋯ w_e
+                          σ₂ u0 t0 r) ∧
+                    (∀ (k : ℕ),
+                        1 ≤ k →
+                          k ≤ B - 2 →
+                            ∀ (u : Fin (p ^ (B - 2))) (t₁ t₂ : Fin p),
+                              CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.applyLInfLift p B
+                                  w_e u t₁
+                                  (CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.bellmanTower p
+                                    B ⋯ w_e (k - 1)) =
+                                CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.applyLInfLift p B
+                                  w_e u t₂
+                                  (CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.bellmanTower p
+                                    B ⋯ w_e (k - 1))) ∧
+                      ∀ (σ : Fin (p ^ (B - 2)) → Fin p) (u0 : Fin (p ^ (B - 2))) (t₁ t₂ : Fin p),
+                        CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.applyLInfLift p B w_e u0
+                            t₁
+                            (CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.iterApplyL p B w_e σ
+                              (B - 3) fun x => 1) =
+                          CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.applyLInfLift p B w_e u0
+                            t₂
+                            (CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.iterApplyL p B w_e σ
+                              (B - 3) fun x => 1)) ∧
+    (∀ {p B : ℕ} {w_e : ℝ} (β : ℝ) (hp : Nat.Prime p),
+        p % 2 = 1 →
+          orderOf 2 = p - 1 →
+            2 ^ (p - 1) % p ^ 2 ≠ 1 →
+              3 ≤ B →
+                0 < w_e →
+                  w_e < 1 →
+                    (∀ (u' : Fin (p ^ (B - 2))),
+                        ∑ u,
+                            CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.tiltedUnifOp p B ⋯ w_e
+                              β u u' =
+                          CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS p w_e β) ∧
+                      (∀ (v : Fin (p ^ (B - 2)) → ℝ) (ρ : ℝ),
+                          (∀ (u : Fin (p ^ (B - 2))), 0 < v u) →
+                            (∀ (u : Fin (p ^ (B - 2))) (t : Fin p),
+                                ρ * v u ≤
+                                  ∑ u',
+                                    CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.tiltedLiftOp p
+                                        B ⋯ w_e β t u u' *
+                                      v u') →
+                              ρ ≤
+                                  CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS p
+                                    w_e β ∧
+                                (0 < ρ →
+                                  Real.log ρ ≤
+                                    CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarCGF p w_e
+                                      β)) ∧
+                        ((∃ r₁ r₂,
+                            CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e r₁ ≠
+                              CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e r₂) →
+                          StrictConvexOn ℝ Set.univ
+                              (CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarCGF p w_e) ∧
+                            ∀ (Λ : ℝ → ℝ),
+                              (∀ (b : ℝ),
+                                  Λ b ≤
+                                    CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarCGF p w_e
+                                      b) →
+                                (∀ (b : ℝ),
+                                    0 < b →
+                                      b < 1 →
+                                        CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarCGF p
+                                              w_e b <
+                                            0 ∧
+                                          Λ b < 0) ∧
+                                  Λ 1 ≤ 0 ∧ ∀ (b_star : ℝ), 0 < b_star → Λ b_star = 0 → 1 ≤ b_star)) ∧
+      CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS 3 (1 / 2) 0 = 1 ∧
+        CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS 3 (1 / 2) 1 = 1 ∧
+          CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS 3 (1 / 2) 2 = 9 / 7 ∧
+            CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS 3 (1 / 4) 0 = 1 ∧
+              CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS 3 (1 / 4) 1 = 1 ∧
+                CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.haarMomentS 3 (1 / 4) 2 = 13 / 7
+'CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →
