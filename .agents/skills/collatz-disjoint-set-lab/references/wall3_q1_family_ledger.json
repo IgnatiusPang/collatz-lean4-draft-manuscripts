@@ -751,6 +751,15 @@
         "DE-0513"
       ],
       "kill_summary": "RETIRED (2/2 kills, DE-0512 + DE-0513): unconditioned typical-slice E_2 flips positive via mod 9 cutoff rotation (ord_9(2)=6); mod p^2 conditioned dead-p^2-shell-removed induction still hits tight loss c_0 = p(1-q)q^{d-1} < 1, closed mod 9 eigenvalue 3q^3/(1+q^2+q^4) < 1 (reproducing 2/7 and 4/91), Hensel exit, and max_{live} S_min > kappa*M."
+    },
+    "W3-Q1-AffineCarryRotation-SmallBallAvoidance": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0515"
+      ],
+      "kill_summary": "Local Mac Wave L2 l2-w3-affine-avoid (q1-paper-gate 5/5 passed, exact Fraction error 0): universal 1^L Kakutani pole forces w_pole > 0, min p_unit <= 1 - w_pole, and E_2 >= w_pole^2 phi(p^d) across all 4 regimes (p(1-q) > 1), rebounding upward even for H_L <= 0.25; rotation worsens worst-case E_2 on 98.6%-100% of u_0 at p=3, d=2. Yielded ApprovedForLean SB #686 blueprint KrasikovAffineCarryRotationAndPoleNoGoCore."
     }
   }
 }

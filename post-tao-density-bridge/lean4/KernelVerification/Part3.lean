@@ -67,6 +67,7 @@ import PostTaoBridge.OddCSection7StageTailCore
 import PostTaoBridge.OddCTwistedProposition71Base
 import PostTaoBridge.OddCTwistedProposition117Core
 import PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore
+import PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -94,7 +95,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#299`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#300`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -376,5 +377,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Double-Exp Twisted Decay & Track A5 Critical L^2 Endpoint Bundle (#299)
 #check @PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore.odd_c_double_exp_and_critical_l2_endpoint_core
 #print axioms PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore.odd_c_double_exp_and_critical_l2_endpoint_core
+
+-- Unconditional Polynomial-in-(log N) Subexponential Natural-Density Rates Bundle (#300)
+#check @PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore.odd_c_quant_polylog_subexp_nat_density_rate_core
+#print axioms PostTaoBridge.OddCQuantPolyLogSubexpNatDensityRateCore.odd_c_quant_polylog_subexp_nat_density_rate_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-27 -/
