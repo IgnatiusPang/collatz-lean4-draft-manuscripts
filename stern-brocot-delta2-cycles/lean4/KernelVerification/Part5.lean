@@ -14,6 +14,7 @@ import CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore
 import CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore
 import CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore
 import CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore
+import CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -30,7 +31,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`),
 - `#712` (`KrasikovSingleSpeedHolderReductionCore`), and
 - `#713` (`KrasikovConditionalSumTiltingAndCarryCapacityCore`), and
-- `#714` (`KrasikovWindowedParsevalCarryShellCore`).
+- `#714` (`KrasikovWindowedParsevalCarryShellCore`), and
+- `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -80,5 +82,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Additive & Multiplicative Carry-Shell Parseval Pythagoras, Word-Collision Split, General-(p, alpha) Windowed q=2 Shannon Capacity, Carry-Shell-Ratio Markov Good-Parent Floor, & SB #677 Contrast (#714)
 #check @CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core
 #print axioms CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core
+
+-- Standalone Two-Scale Off-Diagonal Carry Covariance, Per-Shell Ramanujan Valuation, Non-Wieferich Last-Step Anti-Collision, OffDiag-to-CSR2 Markov Transfer, SB #677 Positive Contrast, & Off-Shell Halving Centred-Moment Invariance (#715)
+#check @CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core
+#print axioms CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

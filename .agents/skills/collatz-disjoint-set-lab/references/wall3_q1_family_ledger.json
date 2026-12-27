@@ -1035,7 +1035,16 @@
       "consecutive_kills": 0,
       "total_kills": 0,
       "de_ids": [],
-      "kill_summary": "Wave 2 status: SB #712 banked (KrasikovSingleSpeedHolderReductionCore, non-equivalent Side-A Theorem 6.1 Single-Speed Holder Reduction + Lemma 4.4 halving law with exact 2^{-alpha} factor). D1 (W) window scaling: conditional survival (slow O(b^{-1/2}) decay, log-log exp 0.5263 nu_avg / 0.6536 global_worst). D2 (R) carry fibre Renyi-q: T0 (nu_avg 0.793->0.843->0.879) and cold-mean (0.927->0.949->0.966) survive strongly excluding hot pole (global_min ~0.68/d pinned by hot pole). D3 coldest-spine persistence heuristic KILLED -> DE-0546 (W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic). D4 diagnostic survival (min ratio 2.0210 raw / 1.7008 detrended). P-OBS exact on H_B / vanishing on q_B (eta^2 0.004/0.001 at B=10). Track V2-B M=15 no disproof (m_15=2.9409e-2, alpha_max(15)=1.2140, g=-0.0400). collatz_conjecture_closed = false."
+      "kill_summary": "Wave 5 status: SB #712 and SB #715 banked (KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore, non-equivalent Side-A off-diagonal carry covariance, Ramanujan valuation trichotomy, non-Wieferich anti-collision, and off-shell halving law invariance). Module A: 0/332 rows positive OffDiag_carry across all 6 regimes. Module B: single-window uniform T1 sub-claim retired -> DE-0547 (W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt); parent remains ACTIVE via two-window (W_2)/bulk-mode relaxation or deeply cold H_b <= 3^{-eta b}. Module C: Track V2-B M=18 shows lcp_17_18=17 and unique S_min=14 lock on 79 mod 243 across all 4 regimes (p3_a1 m_18=2.6949e-2, alpha_max(18)=1.1827). Wave 2 D3 heuristic remains retired (DE-0546). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0547"
+      ],
+      "kill_summary": "Sub-claim of v2 Stage 2 T1 inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0547: through b=16 global_max_var_over_b grows Theta(b) on unfrozen p3_a085 (3.9727, R^2=0.9962) and p3_a1 (2.2623, R^2=0.9957), and exact b=6..13 cold PMFs show bimodal pole-vs-bulk peak_gap/b flat (0.500..0.667 p3_a1, 0.571..0.889 p3_a085) with elevated max_cold J_opt/b (0.750..0.818 p3_a085, 0.833->0.615 p3_a1), explained by SB #715 syrH_offshell_halving_cond_law_invariance. Parent family remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     },
     "W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic": {
       "status": "RETIRED",

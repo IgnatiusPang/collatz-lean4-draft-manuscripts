@@ -33974,6 +33974,101 @@ CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseva
 'CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore.krasikov_windowed_parseval_carry_shell_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core : (∀
+    (W : Type u_1) (G : Type u_2) (H : Type u_3) [inst : Fintype G] [inst_1 : Fintype H] (p d : ℕ) (W_I : Finset W)
+    (w : W → ℝ) (τ : W → G) (π : G → H),
+    have P := fun y => ∑ u ∈ W_I with τ u = y, w u;
+    have Q := fun x₀ => ∑ u ∈ W_I with π (τ u) = x₀, w u;
+    ∑ y, P y ^ 2 - 1 / ↑p ^ d * ∑ x₀, Q x₀ ^ 2 =
+      (1 - 1 / ↑p ^ d) * CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.diagEnergy W_I w +
+        CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.offDiagCarryCov p d W_I w τ π) ∧
+  (∀ (p m : ℕ),
+      Nat.Prime p →
+        1 ≤ m →
+          ∀ [NeZero (p ^ m)] [NeZero (p ^ (m + 1))] (y₁ y₂ : (ZMod (p ^ (m + 1)))ˣ),
+            ∑ χ ∈ CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.exactShellChars p m,
+                χ ↑y₁ * (starRingEnd ℂ) (χ ↑y₂) =
+              if y₁ = y₂ then ↑(p - 1) * ↑(p ^ m).totient
+              else
+                if
+                    (CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.unitProj p m 1) y₁ =
+                      (CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.unitProj p m 1) y₂ then
+                  -↑(p ^ m).totient
+                else 0) ∧
+    (∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (b d r m : ℕ) (hb : 1 ≤ b),
+        1 ≤ d →
+          p ∣ 2 ^ r - 1 →
+            ¬p ^ 2 ∣ 2 ^ r - 1 →
+              ¬p ∣ m →
+                ∀ (u v : Fin b → ℕ),
+                  (∀ (j : Fin b), ↑j < b - 1 → u j = v j) →
+                    v ⟨b - 1, ⋯⟩ = u ⟨b - 1, ⋯⟩ + m * r →
+                      CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b b u =
+                          CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b b
+                            v ∧
+                        CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b
+                            (b + d) u ≠
+                          CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b
+                            (b + d) v) ∧
+      (∀ (W : Type u_4) (κ : Type u_5) (γ : Type u_6) [inst : Fintype κ] [inst_1 : Fintype γ] (W_I : Finset W)
+          (w : W → ℝ),
+          (∀ u ∈ W_I, 0 ≤ w u) →
+            ∀ (τ : W → κ × γ) (p d : ℕ),
+              1 ≤ p →
+                Fintype.card γ = p ^ d →
+                  ∀ (εoff η : ℝ),
+                    0 < η →
+                      0 < ∑ x₀, (∑ u ∈ W_I with (τ u).1 = x₀, w u) ^ 2 →
+                        CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.offDiagCarryCov p d W_I w
+                              τ Prod.fst ≤
+                            εoff / ↑p ^ d * ∑ x₀, (∑ u ∈ W_I with (τ u).1 = x₀, w u) ^ 2 →
+                          0 ≤
+                              (↑p ^ d - 1) *
+                                    CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.diagEnergy
+                                      W_I w /
+                                  ∑ x₀, (∑ u ∈ W_I with (τ u).1 = x₀, w u) ^ 2 +
+                                εoff →
+                            have P := fun y => ∑ u ∈ W_I with τ u = y, w u;
+                            have ν := fun x₀ => ∑ c, P (x₀, c);
+                            have μ := fun x₀ c => P (x₀, c) / ν x₀;
+                            have εc :=
+                              (↑p ^ d - 1) *
+                                    CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.diagEnergy
+                                      W_I w /
+                                  ∑ x₀, ν x₀ ^ 2 +
+                                εoff;
+                            1 - η ≤ (∑ x₀ with ∑ c, μ x₀ c ^ 2 ≤ (1 + εc / η) / ↑p ^ d, ν x₀ ^ 2) / ∑ x₀, ν x₀ ^ 2) ∧
+        (∀ (W : Type u_7) (κ : Type u_8) (γ : Type u_9) (p d : ℕ) (W_I : Finset W) (w : W → ℝ) (τc : W → κ) (f : κ → γ),
+            CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.offDiagCarryCov p d W_I w
+                (fun u => (τc u, f (τc u))) Prod.fst =
+              (1 - 1 / ↑p ^ d) * ∑ u ∈ W_I, ∑ v ∈ W_I.erase u, if τc u = τc v then w u * w v else 0) ∧
+          ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (q : ℝ),
+            0 < q →
+              q < 1 →
+                ∀ (l b : ℕ) (hb : 1 ≤ b) (y : (ZMod (p ^ (l + 2)))ˣ),
+                  (↑y).val % p ≠ 1 →
+                    ∀ (W_y : Finset (Fin b → ℕ)) (w_y : (Fin b → ℕ) → ℝ),
+                      ∑ u ∈ W_y, w_y u =
+                          CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH p hp2 q (l + 1) y →
+                        0 < CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH p hp2 q (l + 1) y →
+                          have W_half :=
+                            Finset.image
+                              (CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.shiftFirstWord hb)
+                              W_y;
+                          have w_half := fun v => q * w_y (Function.update v ⟨0, hb⟩ (v ⟨0, hb⟩ - 1));
+                          have S := fun u => ∑ j, u j;
+                          CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.condVarW W_half w_half
+                                S =
+                              CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.condVarW W_y w_y
+                                S ∧
+                            ∀ (r : ℕ),
+                              CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.condCentredMomentW
+                                  W_half w_half S r =
+                                CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.condCentredMomentW
+                                  W_y w_y S r
+'CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore.krasikov_offdiag_carry_covariance_and_halving_invariance_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
