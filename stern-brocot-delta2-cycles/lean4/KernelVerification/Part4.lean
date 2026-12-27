@@ -63,6 +63,8 @@ import CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore
 import CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore
 import CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore
 import CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore
+import CollatzAnalytic.KrasikovCappedRatioAndHotPoleStepExclusionCore
+import CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -129,7 +131,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#683` (`KrasikovEntryBandDualMeasureAndMinmaxCore`), and
 - `#684` (`KrasikovEntryBandSchurAndWrapStepCore`), and
 - `#685` (`KrasikovOdometerShellAndHenselOverlapCore`), and
-- `#686` (`KrasikovAffineCarryRotationAndPoleNoGoCore`).
+- `#686` (`KrasikovAffineCarryRotationAndPoleNoGoCore`), and
+- `#687` (`KrasikovCappedRatioAndHotPoleStepExclusionCore`), and
+- `#688` (`KrasikovFibreEntropyAndTailShiftCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -371,5 +375,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Affine Carry-Rotation Disintegration & 1^L Kakutani Pole No-Go (#686)
 #check @CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.krasikov_affine_carry_rotation_and_pole_nogo_core
 #print axioms CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.krasikov_affine_carry_rotation_and_pole_nogo_core
+
+-- Capped Step-Ratio Reduction & Hot-Pole Uncapped Exclusion (#687)
+#check @CollatzAnalytic.KrasikovCappedRatioAndHotPoleStepExclusionCore.krasikov_capped_ratio_and_hot_pole_step_exclusion_core
+#print axioms CollatzAnalytic.KrasikovCappedRatioAndHotPoleStepExclusionCore.krasikov_capped_ratio_and_hot_pole_step_exclusion_core
+
+-- Fibre Word Entropy, Short-Sum Floor & Non-Wieferich Tail-Shift Carry Bounds (#688)
+#check @CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore.krasikov_fibre_entropy_and_tail_shift_core
+#print axioms CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore.krasikov_fibre_entropy_and_tail_shift_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

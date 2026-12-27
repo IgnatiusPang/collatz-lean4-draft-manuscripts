@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 from fractions import Fraction
 from functools import reduce
+from itertools import combinations, product
 from pathlib import Path
 from typing import Dict, Tuple
 import unittest
@@ -23,6 +24,7 @@ from collatz_cbr import (
     coprime_mod_p,
     de0485_balanced_two_factor_witness,
     exact_cycle_sum_step_frac,
+    exact_h0_seed_frac,
     exact_stars_and_bars_choose,
     non_wieferich_mod_p2_shell_sandwich_frac,
     ord_p_2,
@@ -70,6 +72,61 @@ def _kl_bellman_op(p: int, c: int, b: int, v_full: Dict[int, Fraction]) -> Dict[
     f_vals = exact_cycle_sum_step_frac(p, c, b + 1, v_full, Fraction(1, 2), Fraction(p, 2))
     pb = p ** b
     return dict(map(lambda u: (u, min(map(lambda t: f_vals[u + t * pb], range(p)))), coprime_mod_p(p, b)))
+
+
+def _div2_mod(p: int, k: int, j: int, r: int) -> int:
+    mod = p ** k
+    return (pow(pow(2, j, mod), -1, mod) * r) % mod
+
+
+def _pos_comps(m: int, s: int) -> Tuple[Tuple[int, ...], ...]:
+    cuts_all = combinations(range(1, s), m - 1)
+    return tuple(
+        map(lambda c: tuple(map(lambda ab: ab[1] - ab[0], zip((0,) + c, c + (s,)))), cuts_all)
+    )
+
+
+def _comp_to_x(p: int, m: int, v: Tuple[int, ...]) -> int:
+    return reduce(lambda acc, j: _div2_mod(p, j + 1, v[j], 1 + p * acc), range(m), 0)
+
+
+def _comp_to_a(v: Tuple[int, ...]) -> Tuple[int, ...]:
+    m = len(v)
+    return tuple(map(lambda j: sum(v[: m - 1 - j]), range(m)))
+
+
+def _hensel_sum(p: int, a: Tuple[int, ...]) -> int:
+    return sum(map(lambda ja: (p ** ja[0]) * (1 << ja[1]), enumerate(a)))
+
+
+def _syr_prefix_val(p: int, m: int, v: Tuple[int, ...]) -> int:
+    mod = p ** m
+    prefs = reduce(lambda acc, x: acc + (acc[-1] + x + 1,), v, (0,))[1:]
+    return sum(map(lambda jp: (p ** jp[0]) * _div2_mod(p, m, jp[1], 1), enumerate(prefs))) % mod
+
+
+def _syr_dist(p: int, q: Fraction, m: int, k: int) -> Dict[Tuple[int, int], Fraction]:
+    mod = p ** m
+    o_cyc = (p - 1) * (p ** (m - 1))
+    denom = Fraction(1) - (q ** o_cyc)
+    w_t = tuple(map(lambda t: (Fraction(1) - q) * (q ** (t - 1)) / denom, range(1, o_cyc + 1)))
+    inv2 = tuple(map(lambda s: _div2_mod(p, m, s, 1), range(o_cyc)))
+
+    def _add(acc: Dict[Tuple[int, int], Fraction], kv: Tuple[Tuple[int, int], Fraction]) -> Dict[Tuple[int, int], Fraction]:
+        key, val = kv
+        return {**acc, key: acc.get(key, Fraction(0)) + val}
+
+    def _step(dist: Dict[Tuple[int, int], Fraction], j: int) -> Dict[Tuple[int, int], Fraction]:
+        pj = p ** j
+        items = tuple(
+            map(
+                lambda xswt: ((((xswt[0][0][0] + pj * inv2[(xswt[0][0][1] + xswt[1][0]) % o_cyc]) % mod), (xswt[0][0][1] + xswt[1][0]) % o_cyc), xswt[0][1] * xswt[1][1]),
+                product(dist.items(), enumerate(w_t, 1)),
+            )
+        )
+        return reduce(_add, items, {})
+
+    return reduce(_step, range(k), {(0, 0): Fraction(1)})
 
 
 class TestDisjointEntryBandCoveringModel(unittest.TestCase):
@@ -327,6 +384,126 @@ class TestDisjointEntryBandCoveringModel(unittest.TestCase):
         if HAS_SYMPY:
             t_s, a_s, b_s, l_s = sp.symbols("t a b lam", real=True)
             self.assertEqual(sp.simplify((b_s / (l_s - a_s)) * a_s + b_s - l_s * (b_s / (l_s - a_s))), 0)
+
+    def test_sb685_hensel_bijection_shift_anticoll_deadp2_and_smin(self) -> None:
+        def _check_bij(spec: Tuple[int, int, int]) -> None:
+            p, m, s = spec
+            mod = p ** m
+            comps = _pos_comps(m, s)
+            a_list = tuple(map(_comp_to_a, comps))
+            self.assertEqual(len(set(a_list)), len(comps))
+            tuple(map(lambda va: self.assertEqual((pow(2, s, mod) * _comp_to_x(p, m, va[0])) % mod, _hensel_sum(p, va[1]) % mod), zip(comps, a_list)))
+            tuple(map(lambda a: self.assertTrue(a[-1] == 0 and a[0] < s and all(map(lambda xy: xy[0] > xy[1], zip(a, a[1:])))), a_list))
+            inv_v = lambda a: tuple(map(lambda i: a[m - 2 - i] - a[m - 1 - i], range(m - 1))) + (s - a[0],)
+            tuple(map(lambda va: self.assertEqual(inv_v(va[1]), va[0]), zip(comps, a_list)))
+
+        tuple(map(_check_bij, ((3, 3, 5), (5, 2, 4))))
+
+        def _check_shift(p: int) -> None:
+            d, g1, a = ord_p_2(p), (pow(2, ord_p_2(p)) - 1) // p, (7, 4, 0)
+            self.assertEqual(pow(2, d), 1 + p * g1)
+            self.assertNotEqual(g1 % p, 0)
+            shifted = tuple(map(lambda i: a[i] + (d if i == 1 else 0), range(3)))
+            self.assertEqual(_hensel_sum(p, shifted), _hensel_sum(p, a) + g1 * (1 << a[1]) * (p ** 2))
+            self.assertNotEqual((_hensel_sum(p, shifted) - _hensel_sum(p, a)) % (p ** 3), 0)
+
+        tuple(map(_check_shift, (3, 5, 7)))
+
+        def _check_anticoll(spec: Tuple[int, int]) -> None:
+            p, m = spec
+            pd, mod = p * ord_p_2(p), p ** m
+            base = tuple(map(lambda i: 2 * (m - 1 - i), range(m)))
+            mk = lambda val: base[: m - 2] + (val, base[m - 1])
+            vals = tuple(range(pd))
+            pairs = filter(lambda ab: ab[0] < ab[1], product(vals, vals))
+            tuple(map(lambda ab: self.assertNotEqual(_hensel_sum(p, mk(ab[0])) % mod, _hensel_sum(p, mk(ab[1])) % mod), pairs))
+
+        tuple(map(_check_anticoll, ((3, 3), (5, 2))))
+
+        def _stat_h(p: int, alpha: int, m: int) -> Dict[int, Fraction]:
+            we = Fraction(1, 1 << alpha)
+            wo = Fraction(p) * (Fraction(1) - we)
+            h0 = exact_h0_seed_frac(p, 1, we, Fraction(1, 1))
+            return reduce(lambda acc, lv: exact_cycle_sum_step_frac(p, 1, lv, acc, we, wo), range(2, m + 3), h0)
+
+        h3_a1_m0, h3_a1_m1, h3_a2_m0, h5_a1_m0 = _stat_h(3, 1, 0), _stat_h(3, 1, 1), _stat_h(3, 2, 0), _stat_h(5, 1, 0)
+        self.assertEqual(h3_a1_m0[7], Fraction(4, 21))
+        self.assertEqual(min(h3_a1_m0.items(), key=lambda kv: (kv[1], kv[0]))[0], 7)
+        self.assertEqual(h3_a1_m0[7] / h3_a1_m0[_mul2_mod(3, 2, 2, 7)], Fraction(1, 4))
+        self.assertEqual(h3_a1_m1[7] / h3_a1_m1[_mul2_mod(3, 3, 2, 7)], Fraction(1, 4))
+        self.assertEqual(h3_a2_m0[7] / h3_a2_m0[_mul2_mod(3, 2, 2, 7)], Fraction(1, 16))
+        self.assertEqual(h5_a1_m0[11] / h5_a1_m0[_mul2_mod(5, 2, 4, 11)], Fraction(1, 16))
+
+        cop32 = coprime_mod_p(3, 2)
+        smin = dict(map(lambda r: (r, min(filter(lambda s: r in set(map(lambda v: _comp_to_x(3, 2, v), _pos_comps(2, s))), range(2, 11)))), cop32))
+        tuple(map(lambda r: self.assertLessEqual(smin[r], smin[_mul2_mod(3, 2, 2, r)] + 2), cop32))
+        dead32 = tuple(filter(lambda r: (r % 3) == 1 and ((4 * r) % 9) == 1, cop32))
+        self.assertEqual(dead32, (7,))
+        tuple(map(lambda r: self.assertEqual(smin[r], smin[_mul2_mod(3, 2, 2, r)] + 2), dead32))
+        self.assertLess(smin[1], smin[7])
+
+    def test_sb686_affine_carry_rotation_pole_decomp_and_e2_nogo(self) -> None:
+        q = Fraction(1, 2)
+        rot_z = lambda p, d, y, c, r: (pow(2, r) * (y - c)) % (p ** d)
+
+        def _check_disint(spec: Tuple[int, int, int]) -> None:
+            p, lv, d = spec
+            pl, pd, phi_l, phi_d, phi_ld = p ** lv, p ** d, (p - 1) * (p ** (lv - 1)), (p - 1) * (p ** (d - 1)), (p - 1) * (p ** (lv + d - 1))
+            d_ld, d_l, d_d, d_full = _syr_dist(p, q, lv + d, lv), _syr_dist(p, q, lv, lv), _syr_dist(p, q, d, d), _syr_dist(p, q, lv + d, lv + d)
+            prob_l = lambda x: sum(map(lambda kv: kv[1], filter(lambda kv: kv[0][0] == x, d_l.items())))
+            prob_d = lambda x: sum(map(lambda kv: kv[1], filter(lambda kv: kv[0][0] == x, d_d.items())))
+            prob_ld = lambda x: sum(map(lambda kv: kv[1], filter(lambda kv: kv[0][0] == x, d_full.items())))
+            jprob = lambda u0, c, r: sum(map(lambda kv: kv[1], filter(lambda kv: kv[0][0] == u0 + pl * c and (kv[0][1] % phi_d) == r, d_ld.items())))
+            self.assertEqual(sum(map(lambda x: phi_l * prob_l(x), coprime_mod_p(p, lv))) / len(coprime_mod_p(p, lv)), Fraction(1))
+
+            def _check_u0_y(uy: Tuple[int, int]) -> None:
+                u0, y = uy
+                pu = prob_l(u0)
+                self.assertEqual(sum(map(lambda cr: jprob(u0, cr[0], cr[1]), product(range(pd), range(phi_d)))), pu)
+                rhs = (phi_l * pu) * Fraction(p, p - 1) * sum(
+                    map(
+                        lambda cr: (jprob(u0, cr[0], cr[1]) / pu) * (phi_d * prob_d(rot_z(p, d, y, cr[0], cr[1])) if ((y - cr[0]) % p) != 0 else Fraction(0)),
+                        product(range(pd), range(phi_d)),
+                    )
+                )
+                self.assertEqual(phi_ld * prob_ld(u0 + pl * y) - rhs, Fraction(0))
+
+            tuple(map(_check_u0_y, product(coprime_mod_p(p, lv), range(pd))))
+
+        tuple(map(_check_disint, ((3, 1, 1), (3, 2, 1))))
+
+        def _check_pole(spec: Tuple[int, int, int, int, int, int, int, int]) -> None:
+            p, lv, d, inv_pm2, inv_2l, u_exp, k_exp, c_exp = spec
+            pl, pd, pld = p ** lv, p ** d, p ** (lv + d)
+            self.assertEqual(((p - 2) * inv_pm2) % pld, 1)
+            self.assertEqual(((1 << lv) * inv_2l) % pd, 1)
+            val = _syr_prefix_val(p, lv + d, (0,) * lv)
+            self.assertEqual(val, (-inv_pm2 + pl * inv_pm2 * inv_2l) % pld)
+            u_star, c_star = val % pl, val // pl
+            self.assertEqual((u_star, c_star), (u_exp, c_exp))
+            self.assertEqual((-inv_pm2 - (u_star + pl * k_exp)) % pld, 0)
+            self.assertEqual(c_star, (k_exp + inv_pm2 * inv_2l) % pd)
+            tuple(map(lambda y: self.assertEqual(((1 << lv) * (y - c_star) - ((1 << lv) * (y - k_exp) - inv_pm2)) % pd, 0), range(pd)))
+
+        _check_pole((3, 2, 1, 1, 1, 8, -1, 0))
+        _check_pole((5, 4, 2, 10417, 11, 208, -17, 20))
+
+        p, lv, d, u_star, c_star, phi_d = 3, 2, 1, 8, 0, 2
+        pl, pd = p ** lv, p ** d
+        d_ld, d_l = _syr_dist(p, q, lv + d, lv), _syr_dist(p, q, lv, lv)
+        pu = sum(map(lambda kv: kv[1], filter(lambda kv: kv[0][0] == u_star, d_l.items())))
+        self.assertGreaterEqual(6 * pu, Fraction(3, 2))
+        w = ((Fraction(1) - q) ** lv) / pu
+        self.assertTrue(Fraction(0) < w <= Fraction(1))
+        mu = dict(map(lambda cr: (cr, sum(map(lambda kv: kv[1], filter(lambda kv: kv[0][0] == u_star + pl * cr[0] and (kv[0][1] % phi_d) == cr[1], d_ld.items()))) / pu), product(range(pd), range(phi_d))))
+        self.assertGreaterEqual(mu[(c_star, lv % phi_d)], w)
+        p_unit = lambda y: sum(map(lambda kv: kv[1], filter(lambda kv: ((y - kv[0][0]) % p) != 0, mu.items())))
+        e2 = lambda y: phi_d * sum(map(lambda z: (sum(map(lambda kv: kv[1], filter(lambda kv: ((y - kv[0][0]) % p) != 0 and rot_z(p, d, y, kv[0][0], kv[0][1]) == z, mu.items()))) / p_unit(y)) ** 2, range(pd)))
+        tuple(map(lambda y: self.assertLessEqual(p_unit(y), Fraction(1) - w) if ((y - c_star) % p) == 0 else self.assertGreaterEqual(e2(y), (w ** 2) * phi_d), range(pd)))
+        if HAS_SYMPY:
+            p_s = sp.symbols("p", positive=True)
+            self.assertEqual(sp.simplify((p_s - 2) * sum(map(lambda j: (p_s ** j) * (2 ** (3 - j)), range(4))) - (p_s ** 4 - 16)), 0)
+            self.assertEqual(sp.simplify((p_s - 1) * (p_s ** 5) - ((p_s - 1) * p_s) * (p_s / (p_s - 1)) * ((p_s - 1) * (p_s ** 3))), 0)
 
     def test_ast_line_cap_no_loops_comps_and_apaf(self) -> None:
         loop_types = (ast.For, ast.AsyncFor, ast.While)

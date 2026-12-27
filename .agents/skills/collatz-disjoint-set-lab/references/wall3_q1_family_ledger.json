@@ -787,6 +787,33 @@
         "DE-0518"
       ],
       "kill_summary": "Local Mac Wave L5b l5b-w3-kp-scaling: REQ-09 log(M)/M intercept zero-crossing at alpha_KP(3) is a finite-M window & prefactor-normalisation artefact (shifting H_M by C moves M=7..14 intercept by +0.0728 log C; raw C=1 crossing jumps 1.7469->1.4419 on p=3 and 0.7920->1.0432-> >1.25 on p=5; constant 3^{-0.3} gives negative intercept -0.0240). Clarified open strip s_*(p) <= alpha <= alpha_KP(p)."
+    },
+    "W3-Q1-OpenStrip-PositiveMoment-FreezingBoundary": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0519"
+      ],
+      "kill_summary": "Local Mac Wave L5 l5-w3-open-strip (q1-paper-gate 5/5 passed): exact SB #650 <-> SB #670 annealed L^q identity proved; multi-step coalesced C_q(m_in,k) climbs to exp(k*f) as m_in->inf (false breakthrough caught at m_in=1); Holder L^r->L^q strictly blocks all q in (0,1) moment proofs on p3_a1. Yielded ApprovedForLean SB #689 blueprint KrasikovOpenStripMomentsAndSubUnitNoGoCore."
+    },
+    "W3-Q1-DiophantineConvergent-MultiStepJump": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0520"
+      ],
+      "kill_summary": "Local Mac Wave L6 l6-w3-diophantine-dips (q1-paper-gate 5/5 passed): log_2(p) convergents ruled out as REQ-10 dip cause (p=3 M=8,12 dips are pure alpha-blind multiplicity surges at constant dS=+2; p=5 M=6,7,9 dips are dS short-circuits breaking 27^{-1} mod 5^m); convergent block jumps push min_avg_d_eff UP and fail SB #677. Exposed key 66.6% vs 24.3% mult_eff cancellation split."
+    },
+    "W3-Q1-NearMinSum-PathMultiplicity-GeneratingFunc": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0521"
+      ],
+      "kill_summary": "Local Mac Wave L6c l6c-w3-mult-rate (q1-paper-gate 5/5 passed): zero Hamming-2 S-preserving swaps; local swaps obey linear congruence (2^{S'}-2^S)n == C'-C (mod p^{L+r}); fixed j=0..4 shells lose mass linearly as mean_j drifts +0.313/M on p3_a1; v_0 entropy is phase-inverted at M=12. Yielded ApprovedForLean blueprint SyracuseLocalSwapCongruenceAndMultShellIdentityCore."
     }
   }
 }
