@@ -76,6 +76,8 @@ import PostTaoBridge.OddCQuantShortIntervalAndArithProgBase
 import PostTaoBridge.OddCQuantShortIntervalAndArithProgCore
 import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase
 import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore
+import PostTaoBridge.OddCLocalDescentAndCriticalExponentCore
+import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -103,7 +105,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#305`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#307`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -410,4 +412,12 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 #check @PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.odd_c_quant_dyadic_shell_and_dirichlet_density_core
 #print axioms PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.odd_c_quant_dyadic_shell_and_dirichlet_density_core
 
-/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-27 -/
+-- Unconditional Layer-Cake Critical Exponent, AP Equidistribution, & Forward Cramér Ballot Ceiling (#306)
+#check @PostTaoBridge.OddCLocalDescentAndCriticalExponentCore.odd_c_local_descent_and_critical_exponent_core
+#print axioms PostTaoBridge.OddCLocalDescentAndCriticalExponentCore.odd_c_local_descent_and_critical_exponent_core
+
+-- Unconditional Odd-c Ceiling, Octave Bottoms, Cost-of-Escape, & Critical-Exponent Bridge (#307)
+#check @PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core
+#print axioms PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

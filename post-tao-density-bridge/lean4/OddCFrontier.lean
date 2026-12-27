@@ -97,12 +97,16 @@ import PostTaoBridge.OddCQuantShortIntervalAndArithProgBase
 import PostTaoBridge.OddCQuantShortIntervalAndArithProgCore
 import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase
 import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore
+import PostTaoBridge.OddCLocalDescentAndCriticalExponentBase
+import PostTaoBridge.OddCLocalDescentAndCriticalExponentCore
+import PostTaoBridge.OddCCeilingAndEscapeBridgeBase
+import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#305`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#307`).
 -/
 
-/- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-27 -/
+/- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-28 -/

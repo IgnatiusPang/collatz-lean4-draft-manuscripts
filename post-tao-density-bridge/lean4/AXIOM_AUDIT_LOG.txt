@@ -8587,3 +8587,120 @@ PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.odd_c_quant_dyadic_she
 'PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.odd_c_quant_dyadic_shell_and_dirichlet_density_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCLocalDescentAndCriticalExponentCore.odd_c_local_descent_and_critical_exponent_core : (∀ (m : ℕ → ℕ)
+    (N : ℕ),
+    (∀ n ∈ Finset.Ico 1 (N + 1), m n ≤ N) →
+      PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.cesaroMeanNat m N =
+        ∑ B ∈ Finset.range N,
+          PostTaoBridge.DyadicShellNaturalDensity.natDensity
+            (PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.tailExceedSet m B) N) ∧
+  (∀ (m : ℕ → ℕ),
+      (∀ (N n : ℕ), n ∈ Finset.Ico 1 (N + 1) → m n ≤ N) →
+        (∀ ε > 0,
+            ∃ B₀,
+              ∀ N ≥ 2,
+                ∀ (B : ℕ),
+                  B₀ ≤ B →
+                    B < N →
+                      PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                          (PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.tailExceedSet m B) N ≤
+                        ε / ↑(B + 1)) →
+          Filter.Tendsto
+            (fun N => PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.cesaroMeanNat m N / Real.log ↑N)
+            Filter.atTop (nhds 0)) ∧
+    (∀ (m : ℕ → ℕ) (N : ℕ) (C γ : ℝ),
+        1 ≤ N →
+          1 < γ →
+            0 ≤ C →
+              (∀ n ∈ Finset.Ico 1 (N + 1), m n ≤ N) →
+                (∀ B < N,
+                    PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                        (PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.tailExceedSet m B) N ≤
+                      C * ↑(B + 1) ^ (-γ)) →
+                  PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.cesaroMeanNat m N ≤ C * (1 + 1 / (γ - 1))) ∧
+      (∀ (c M : ℕ) (F : Set ℕ) (p : ℝ),
+          PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.EventuallyShortcutInvariantC c M F →
+            Filter.Tendsto (fun N => PostTaoBridge.DyadicShellNaturalDensity.natDensity F N) Filter.atTop (nhds p) →
+              ∀ (k : ℕ),
+                Filter.Tendsto (fun N => PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity F (2 ^ k) 0 N)
+                    Filter.atTop (nhds p) ∧
+                  Filter.Tendsto
+                    (fun N => PostTaoBridge.OddCQuantShortIntervalAndArithProgBase.apDensity F (2 ^ (k + 1)) (2 ^ k) N)
+                    Filter.atTop (nhds p)) ∧
+        (∀ (c m : ℕ),
+            c % 2 = 1 →
+              1 ≤ m →
+                2 ^ (18 * m) ≤
+                  19 * m * (19 * m + 1) *
+                    {r ∈ Finset.range (2 ^ (19 * m)) |
+                        ∀ (q : ℕ),
+                          1 ≤ q →
+                            PostTaoBridge.OddCLocalDescentAndCriticalExponentCore.NonDropWithinC c (19 * m)
+                              (r + q * 2 ^ (19 * m))}.card) ∧
+          ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+              PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19) ∧
+            PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[5] 1 = 1 ∧
+              PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[3] 7 = 23
+'PostTaoBridge.OddCLocalDescentAndCriticalExponentCore.odd_c_local_descent_and_critical_exponent_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core : (∀ (c K_pos C_scale M : ℕ),
+    c % 2 = 1 →
+      PostTaoBridge.OddCCeilingAndEscapeBridgeCore.OddCEntryAtom c K_pos C_scale →
+        Filter.Tendsto
+            (fun N =>
+              PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                {y | PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y} N)
+            Filter.atTop (nhds 1) →
+          ∀ (x : ℕ), 1 ≤ x → PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M x) ∧
+  (∀ (c K_pos C_scale x k N T : ℕ),
+      c % 2 = 1 →
+        PostTaoBridge.OddCCeilingAndEscapeBridgeCore.OddCEntryAtom c K_pos C_scale →
+          x % 2 = 1 →
+            1 ≤ x →
+              (∀ (i j : ℕ),
+                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[i] x =
+                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[j] x →
+                    i = j) →
+                C_scale * (max x c * 2 ^ k) ≤ N →
+                  N * k ≤ K_pos * PostTaoBridge.OddCCeilingAndEscapeBridgeCore.totalMinC c N T) ∧
+    (∀ (c K_pos C_scale : ℕ),
+        c % 2 = 1 →
+          PostTaoBridge.OddCCeilingAndEscapeBridgeCore.OddCEntryAtom c K_pos C_scale →
+            (∀ (B : ℕ),
+                1 ≤ B →
+                  ∃ k N T,
+                    C_scale * (B * 2 ^ k) ≤ N ∧
+                      K_pos * PostTaoBridge.OddCCeilingAndEscapeBridgeCore.totalMinC c N T < N * k) →
+              ∀ (x : ℕ),
+                1 ≤ x →
+                  ∃ i j,
+                    i < j ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[i] x =
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[j] x) ∧
+      (∀ (c K_pos C_scale : ℕ),
+          c % 2 = 1 →
+            PostTaoBridge.OddCCeilingAndEscapeBridgeCore.OddCEntryAtom c K_pos C_scale →
+              (∀ ε > 0,
+                  ∃ B₀,
+                    ∀ N ≥ 2,
+                      ∀ (T B : ℕ),
+                        B₀ ≤ B →
+                          B < N →
+                            PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                (PostTaoBridge.OddCLocalDescentAndCriticalExponentBase.tailExceedSet
+                                  (PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T) B)
+                                N ≤
+                              ε / ↑(B + 1)) →
+                ∀ (x : ℕ),
+                  1 ≤ x →
+                    ∃ i j,
+                      i < j ∧
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[i] x =
+                          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[j] x) ∧
+        PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 19 ∧
+          ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC 5 19 19 ∧
+            PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC 5 20 19
+'PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

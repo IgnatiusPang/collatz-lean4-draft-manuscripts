@@ -1,11 +1,11 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 214 `.lean` targets (208 library modules +
+1. Checks exact disk parity across all 218 `.lean` targets (212 library modules +
    `PostTaoCore.lean`, `OddCFrontier.lean`, `KernelVerification/Part1..Part3.lean`,
    and `KernelVerification.lean`).
 2. Supports three fast modes:
-   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`305/305`),
+   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`307/307`),
      updating `lean4/AXIOM_AUDIT_LOG.txt`.
    - `--active-only`: runs `lake build OddCFrontier KernelVerification.Part3` and audits only
      the active frontier (`Part3.lean`, `60` declarations) for rapid iteration.
@@ -236,6 +236,10 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCQuantShortIntervalAndArithProgCore.lean",
     "PostTaoBridge/OddCQuantDyadicShellAndDirichletDensityBase.lean",
     "PostTaoBridge/OddCQuantDyadicShellAndDirichletDensityCore.lean",
+    "PostTaoBridge/OddCLocalDescentAndCriticalExponentBase.lean",
+    "PostTaoBridge/OddCLocalDescentAndCriticalExponentCore.lean",
+    "PostTaoBridge/OddCCeilingAndEscapeBridgeBase.lean",
+    "PostTaoBridge/OddCCeilingAndEscapeBridgeCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -430,7 +434,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 305) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 307) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -487,10 +491,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=305)
+        audit_axiom_log(log_txt, expected_count=307)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=305)
+        audit_axiom_log(log_txt, expected_count=307)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -498,10 +502,10 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=305)
+        audit_axiom_log(log_txt, expected_count=307)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-27
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-28
