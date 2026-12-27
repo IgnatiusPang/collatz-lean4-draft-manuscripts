@@ -741,6 +741,16 @@
         "DE-0510"
       ],
       "kill_summary": "Wave 24 w24a-schur-pole-cw Q1_AUDIT_KILLED (q1-paper-gate 5/5 passed, exact SymPy/Fraction oracle all_exact_zero=true with max_pole_res_err=1.110e-16 and max_cw_direct_diff=1.110e-16, zero-crate rustc -O -D warnings parity 216 fixtures / 2664 checks max_err_nonsing=4.780e-14 int_mismatches=0 [6 exact ties <=5.551e-17]). Exact parameterised Bellman Schur-complement elimination of pole sets P of size k in {1,2,4,8} across E_{B-1} = P disjoint-union R (p=3 B=6..16, n=4,782,969; p=5 B=4..11, n=1,953,125; 7 Syracuse regimes + SB #677; wall 427s, sum CPU 1607.77s, peak RSS <=288.9 MB, bound_viols=0, nesting_viols=0, max_direct_cw_err=1.110e-16, max_direct_pole_err=1.110e-16, w23_max_rho_diff=0.0, w23_max_base_max_diff=0.0) yields 0/24 joint survivors and 0 g_R(1)>=1 survivors: (1) on p=3 (seed=h), eliminating -1/2 mod 3^{B-1} (mhalf:k1) lifts CW_lo identically onto DE-0479's A1_raw (m=1) ceiling (B=16: p3_a085 0.5262->0.7053, p3_a1 0.3803->0.5951, p3_a150 0.1328->0.3312, p3_a2 0.0469->0.1761; g_all=0.057, 0.015, 0.000, 0.000 << 1), and expanding to k=2,4,8 along {-1/2,-1/8,-1/32,...} or using m2/top_h/spike_diag gives 0.000000 further lift because argmin_v locks onto the alternating top-digit 3^{B-2} lift sibling v = -1/2 + (-1)^B * 3^{B-2} mod 3^{B-1} (11,957,422 at B=16; 797,161 at B=15); (2) on p=5 (seed=h, B=11), all 5 chains (m24, m2_3, s516461, top_h, spike_diag) at k=1..8 give exact zero lift over cw_h0 (0.382126/0.233164/0.164634), seed=ones gives exact zero lift everywhere, and SB #677 gives exact zero lift (0.000142/0.000252) with vp_star/v_B exploding to 473x..64,939x; (3) DE-0508 bulk res_rms is invariant (1.000x) everywhere and L^infty res_max drops only by a constant factor on p=3 (0.698x..0.845x, oracle spike_diag:k8 0.658x..0.807x) while retaining strictly positive tail-3 divergence slopes (+0.0803..+0.2740 p=3; +0.1388..+0.3951 p=5 spike_diag:k8); nonlinear g_R(1) matches linear M-matrix Schur complement g_R_lin(1) to 2.220e-16. 1 kill remaining before Pattern #18 retirement; collatz_conjecture_closed=false."
+    },
+    "W3-Q1-TypicalSlice-TwoPAdicOverlap-Covering": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "total_kills": 2,
+      "de_ids": [
+        "DE-0512",
+        "DE-0513"
+      ],
+      "kill_summary": "RETIRED (2/2 kills, DE-0512 + DE-0513): unconditioned typical-slice E_2 flips positive via mod 9 cutoff rotation (ord_9(2)=6); mod p^2 conditioned dead-p^2-shell-removed induction still hits tight loss c_0 = p(1-q)q^{d-1} < 1, closed mod 9 eigenvalue 3q^3/(1+q^2+q^4) < 1 (reproducing 2/7 and 4/91), Hensel exit, and max_{live} S_min > kappa*M."
     }
   }
 }

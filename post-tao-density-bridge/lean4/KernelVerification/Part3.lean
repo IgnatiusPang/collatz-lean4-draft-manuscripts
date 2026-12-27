@@ -66,6 +66,7 @@ import PostTaoBridge.OddCSection7StagePigeonholeBase
 import PostTaoBridge.OddCSection7StageTailCore
 import PostTaoBridge.OddCTwistedProposition71Base
 import PostTaoBridge.OddCTwistedProposition117Core
+import PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -93,7 +94,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#290`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#299`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -372,4 +373,8 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 #check @PostTaoBridge.OddCTwistedProposition117Core.odd_c_twisted_tao_remark_1_16_core
 #print axioms PostTaoBridge.OddCTwistedProposition117Core.odd_c_twisted_tao_remark_1_16_core
 
-/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-26 -/
+-- Unconditional Double-Exp Twisted Decay & Track A5 Critical L^2 Endpoint Bundle (#299)
+#check @PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore.odd_c_double_exp_and_critical_l2_endpoint_core
+#print axioms PostTaoBridge.OddCDoubleExpAndCriticalL2EndpointCore.odd_c_double_exp_and_critical_l2_endpoint_core
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-27 -/

@@ -9,9 +9,9 @@ description: >-
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-26 -->
+<!-- last_verified_date: 2026-12-27 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: "1.9.0" -->
+<!-- apaf_version: "1.10.0" -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Wall 1 Reusable Python & SymPy Lab (`collatz-wall1-lab`)
@@ -19,7 +19,7 @@ description: >-
 Use the unified 7-layer `collatz_cbr` + `wall1_lab` workbench ([tools/](../../../stern-brocot-delta2-cycles/tools/)) as the mandatory entry point for Wall 1/Wall 3 discovery, screening, and Lean 4 oracle verification. Verbatim historical pre-screen rules (`DE-0280..DE-0344`), full Living Capability Registry, and campaign changelog: [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 
 > [!NOTE]
-> **Live Verified Frontier (`2026-12-26`, Wave 5):** `948 = 676 (SB) + 272 (PT)` principal Lean `v4.36.0` declarations (`SB`: `848` files, `409,837`L, max `949`L, `0` oversized, `10` clones, `SB #676` `KrasikovSubexpMinToQ1Bridge.lean`; `PT`: `175` files, `91,289`L, max `799`L, `0` oversized/near-limit/clones, `PT #271..#272`), archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `131` `cbr.py lab` cmds, `97` `*Analyzer` in `wall1_lab/` (`100` total), `7`-model OOP preflight (`0` `matmul` warnings), `DE-0001..DE-0461`, `AF-0001..AF-0007`, `13 / 32` `Q1` `RETIRED` (`19` active: `18` at `1` kill, `W3-R20B` at `0`), `W1C-R15C`/`R16A` at `1` kill, `SB #672..#676` & `PT #265..#272` banked, `collatz_conjecture_closed = false`.
+> **Live Verified Frontier (`2026-12-27`, Wave L1, `v1.63.0`):** `983 = 684 (SB) + 299 (PT)` principal Lean `v4.36.0` declarations (`SB`: `0` oversized, `0` clones, `0` `maxHeartbeats`, `3` frozen near-limit only, `SB #684`; `PT`: `205` files, `0` oversized/near-limit/clones, `PT #299` `OddCDoubleExpAndCriticalL2EndpointCore.lean`), live `5/5`-kernel fast / archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `132` `cbr.py lab` cmds, `100 / 100` `*Analyzer` lock, `10`-model OOP preflight (`19/19` dual-interpreter tests OK), `DE-0001..DE-0514`, `AF-0001..AF-0007`, `14 / 76` `Q1` `RETIRED` (`62` active: `60` at `1` kill, `W3-R20B`/`W3-R35C` at `0`), `collatz_conjecture_closed = false`.
 
 ## 1. The Bidirectional Loop (`wall1_lab` <-> Lean 4)
 
@@ -42,7 +42,7 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 1. Run rapid pen-and-paper + Python/SymPy hypothesis cycles before opening Lean campaigns.
 2. **Two-Question Kill-in-5-Minutes Filter:** (a) Does it *provably fail* on `3x - 1`? (b) Does it avoid taking `|.|`, CS, or Parseval *before* using `+1`?
 3. Zoom into one minimal unsolved sub-wall: `000`-free pruned `mod 9` spikes past $\Gamma^* = 0$ (Baby A/C), signed cancellation on short-range lifts $|a| \le 15$ (Baby B, not full `2`-adic cosets `W1C-M2`), or global Regime-B carry rigidity (Baby A).
-4. Respect `W1C-M1..M3` and retired `W1C-B5A`/`W1C-B5B` (`DE-0418..DE-0421`) in `collatz-barrier-breaking-math` Section 3.1, plus `Pattern #18` (`13 / 30` Wall 3 `Q1` families and `W2-B6A` `RETIRED`, `17` active).
+4. Respect `W1C-M1..M3`, retired `W1C-B5A`/`W1C-B5B` (`DE-0418..DE-0421`), and `DE-0509`/`DE-0511` (Sumset-Avoidance `#615` Equipartition Lemma through `k = 10`) in `collatz-barrier-breaking-math` Section 3.1, plus `Pattern #18` (`13 / 75` Wall 3 `Q1` families and `W2-B6A` `RETIRED`, `62` active).
 
 ### 1.2 Scientific Calibration
 
@@ -56,18 +56,19 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 - **Shared Foundation Layer & Line Ceiling:** Import shared primitives from the `6` cohesive libraries (`grid2d.py`, `fourier_2adic.py`, `harmonic_barriers.py`, `three_adic_ops.py`, `spectral_operators.py`, `orbit_census.py`); target `< 600` lines for new modules (`< 1,000` hard cap); never cross-import `_`-prefixed private peer symbols.
 - **AST Zero-Loops Standard:** Zero `ast.For`, `ast.AsyncFor`, `ast.While`, loop-emulating recursion, and nested/multi-clause comprehensions in `wall1_lab/`. Use `map`, `filter`, `functools.reduce`, `itertools.accumulate`, `starmap`, and `chain.from_iterable`.
 - **Python `3.9.6` & Dual-Interpreter Discipline:** No `slots=True` dataclasses or `int.bit_count()`. Guard SymPy/NumPy with `HAS_SYMPY`/`HAS_NUMPY` (pure-stdlib `Fraction` fallback, zero `mpmath` requirement) so `/usr/bin/python3`, `.venv/bin/python`, and Anaconda Python all pass.
-- **Surgical SymPy & `7`-Model Wall 3 OOP Preflight:** Keep large-$L$ walks in native `int`/`numpy`; use SymPy for exact transfer matrices, rational identities, and cyclotomic syzygies. For Wall 3 `Q1` models, reuse all **`7`** `PadicTransferModel` subclasses (`disjoint_padic_transfer_base.py` incl. `ord_p_2`/`exact_h0_seed_frac`, `disjoint_odometer_ifs_models.py`, `disjoint_strictness_defect_model.py` incl. `S2-A`/`S2-B`, `disjoint_symbolic_elevation_model.py`, `disjoint_all_alpha_cf_model.py`, `disjoint_tropical_double_shift_model.py` `438`L, and `disjoint_conductor_cocycle_model.py` `438`L covering `SB #674` conductor-raising Fourier cocycle, `p=7` multi-orbit support, & 5-regime `neg_kp_entropy` separation):
+- **Surgical SymPy & `10`-Model Wall 3 OOP Preflight:** Keep large-$L$ walks in native `int`/`numpy`; use SymPy for exact transfer matrices, rational identities, and cyclotomic syzygies. For Wall 3 `Q1` models, reuse all **`10`** `PadicTransferModel` subclasses (including `disjoint_blocktype_carry_model.py` and `disjoint_entry_band_covering_model.py` covering `SB #678..#684` with `19/19` dual-interpreter tests OK):
   ```bash
   python3 stern-brocot-delta2-cycles/tools/cbr.py lab disjoint-padic-symbolic-preflight --json
   ```
-- **Presentation Boundary & Hard `*Analyzer` Lock:** Domain objects return typed records only; CLI formatting lives in `cli_lab_*.py` (`131` subcommands, `97 / 100` `*Analyzer` classes hard-locked at `100`). Do not add new `*Analyzer` classes when extending `wall1_lab/`.
+- **Presentation Boundary & Hard `*Analyzer` Lock:** Domain objects return typed records only; CLI formatting lives in `cli_lab_*.py` (`132` subcommands, `*Analyzer` hard-locked at `100 / 100`). Do not add new `*Analyzer` classes when extending `wall1_lab/`.
 
 ## 3. Active Pointers (Full Registry Archived)
 
 - **Wall 1 Capability Registry & `DE-0280..DE-0344` Pre-Screen Rules:** [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 - **Post-`#615` Baby Problems A to C, `W1C-M1..M3`, & Wall 2 `Seam2B` Guardrails:** [`collatz-barrier-breaking-math`](../collatz-barrier-breaking-math/SKILL.md).
-- **Wall 3 `Q1` Gate, `13 / 30` Sunset Ledger, & `7`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
-- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0461`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
+- **Wall 3 `Q1` Gate, `13 / 75` Sunset Ledger, & `10`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
+- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0514`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
+- **Remote GCP Continuous Loop Control (`collatz-prover-01`):** [`collatz-gcp-loop-control`](../collatz-gcp-loop-control/SKILL.md).
 
 ## 4. Co-Evolution Gate (Definition of Done)
 
@@ -78,4 +79,4 @@ Every change touching `collatz_cbr/wall1_lab/` or promoting a Wall 1/3 Lean theo
 4. Append sequential `DE-XXXX` entries identically to both `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` mirrors for every `KILLED` core probe.
 5. Keep `tools/README.md` accurate if public CLI commands or extras change.
 
-<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-26 -->
+<!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-27 -->
