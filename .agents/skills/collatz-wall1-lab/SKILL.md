@@ -19,7 +19,7 @@ description: >-
 Use the unified 7-layer `collatz_cbr` + `wall1_lab` workbench ([tools/](../../../stern-brocot-delta2-cycles/tools/)) as the mandatory entry point for Wall 1/Wall 3 discovery, screening, and Lean 4 oracle verification. Verbatim historical pre-screen rules (`DE-0280..DE-0344`), full Living Capability Registry, and campaign changelog: [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 
 > [!NOTE]
-> **Live Verified Frontier (`2026-12-27`, Wave L34, `v1.79.0`):** `1,013 = 709 (SB) + 304 (PT)` principal Lean `v4.36.0` declarations (`SB`: `931` files, `0` oversized/splittable/clones/`maxHeartbeats`, `SB #709`; `PT`: `212` files, `0` oversized/near-limit/clones, `PT #304`), live `5/5`-kernel fast / archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `132` `cbr.py lab` cmds, `100 / 100` `*Analyzer` lock, `10`-model OOP preflight (`84/84` dual-interpreter tests OK), `DE-0001..DE-0542`, `AF-0001..AF-0007`, `15 / 103` `Q1` `RETIRED` (`88` active: `86` at `1` kill, `W3-R20B`/`W3-R35C` at `0`), `collatz_conjecture_closed = false`.
+> **Live Verified Frontier (`2026-12-27`, Wave L36, `v1.80.0`):** `1,015 = 710 (SB) + 305 (PT)` principal Lean `v4.36.0` declarations (`SB`: `933` files, `0` oversized/splittable/clones/`maxHeartbeats`, `SB #710`; `PT`: `214` files, `0` oversized/near-limit/clones, `PT #305`), live `5/5`-kernel fast / archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `132` `cbr.py lab` cmds, `100 / 100` `*Analyzer` lock, `10`-model OOP preflight (`95/95` dual-interpreter tests OK), `DE-0001..DE-0544`, `AF-0001..AF-0007`, `15 / 105` `Q1` `RETIRED` (`90` active: `88` at `1` kill, `W3-R20B`/`W3-R35C` at `0`), `collatz_conjecture_closed = false`.
 
 ## 1. The Bidirectional Loop (`wall1_lab` <-> Lean 4)
 
@@ -42,7 +42,7 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 1. Run rapid pen-and-paper + Python/SymPy hypothesis cycles before opening Lean campaigns.
 2. **Two-Question Kill-in-5-Minutes Filter:** (a) Does it *provably fail* on `3x - 1`? (b) Does it avoid taking `|.|`, CS, or Parseval *before* using `+1`?
 3. Zoom into one minimal unsolved sub-wall: `000`-free pruned `mod 9` spikes past $\Gamma^* = 0$ (Baby A/C), signed cancellation on short-range lifts $|a| \le 15$ (Baby B, not full `2`-adic cosets `W1C-M2`), or global Regime-B carry rigidity (Baby A).
-4. Respect `W1C-M1..M3`, retired `W1C-B5A`/`W1C-B5B` (`DE-0418..DE-0421`), and `DE-0509`/`DE-0511` (Sumset-Avoidance `#615` Equipartition Lemma through `k = 10`) in `collatz-barrier-breaking-math` Section 3.1, plus `Pattern #18` (`15 / 103` Wall 3 `Q1` families and `W2-B6A` `RETIRED`, `88` active).
+4. Respect `W1C-M1..M3`, retired `W1C-B5A`/`W1C-B5B` (`DE-0418..DE-0421`), and `DE-0509`/`DE-0511` (Sumset-Avoidance `#615` Equipartition Lemma through `k = 10`) in `collatz-barrier-breaking-math` Section 3.1, plus `Pattern #18` (`15 / 105` Wall 3 `Q1` families and `W2-B6A` `RETIRED`, `90` active).
 
 ### 1.2 Scientific Calibration
 
@@ -66,8 +66,8 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 
 - **Wall 1 Capability Registry & `DE-0280..DE-0344` Pre-Screen Rules:** [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 - **Post-`#615` Baby Problems A to C, `W1C-M1..M3`, & Wall 2 `Seam2B` Guardrails:** [`collatz-barrier-breaking-math`](../collatz-barrier-breaking-math/SKILL.md).
-- **Wall 3 `Q1` Gate, `15 / 103` Sunset Ledger, & `10`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
-- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0542`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
+- **Wall 3 `Q1` Gate, `15 / 105` Sunset Ledger, & `10`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
+- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0544`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
 - **Remote GCP Continuous Loop Control (`collatz-prover-01`):** [`collatz-gcp-loop-control`](../collatz-gcp-loop-control/SKILL.md).
 
 ## 4. Co-Evolution Gate (Definition of Done)

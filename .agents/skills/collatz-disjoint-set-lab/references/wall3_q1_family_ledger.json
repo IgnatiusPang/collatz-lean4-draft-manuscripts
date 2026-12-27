@@ -995,6 +995,24 @@
         "DE-0542"
       ],
       "kill_summary": "Wave L32 Family #103 (l32-w3-fam103-gibbs, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): bridged-path entropy/energy decomposition d_M(u) = E_M(u) - h_path(u) and finite-memory adversarial hidden-digit backward Gibbs policy minimax dual tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..11, k=2..5; p=5 M=2..7, k=2..3; exact Fraction/Dec60 err <= 4.5e-58, 12/12 M=11 certificates 0 violations, ast_loop_count=0). Certifies rho_*(3,1) >= 0.80715 at k=5 (beating 2/7 and (176/343)^{1/3}), yet refuted for Q1 closure: (1) rho_cert(k) is the +1-level variational dual of finite-k Krasikov-Lagarias rho_KLpb(k+1) (0.77147 vs 0.77150 on p3_a1 k=4, corr(V_k, log H_k) -> 0.9892, TV -> 0.0552); (2) smooth scaling with diverging v_span (2.08->4.02) and zero 4-regime separation; (3) u_min(M) keeps positive bridged-path entropy h/E = 0.303 on p3_a1 (0.140 on p3_a2, vs 0 identically on SB #677). Yielded ApprovedForLean Side-A BridgedPathEntropyAndGibbsDualCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-ReversibleStationaryChain-CheegerConductance": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0543"
+      ],
+      "kill_summary": "Wave L35 Family #104 (l35-w3-fam104-revlap, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact finite-level forward Syracuse Markov chain Q_M, nu_M-reversible symmetrisation K_M = Q_M^* Q_M, L^2(nu_M) singular-value gap, and cold-sublevel Cheeger conductance tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..10, p=5 M=2..6; RSS <= 50.7 MB, ast_loop_count=0, 10/10 exact Fraction checks OK). Refuted for standalone Q1 closure: (1) gap_K = 1 - sigma_2(Q_M)^2 collapses as Theta(p^{-2M}) via k=1 doubling-cycle Fourier mode (r2_F1=0.929..0.995, corr(g_2, log H_M)->0.044..0.079; SB #677 disjoint fibres force gap_K=0 identically); (2) raw Phi_M(S_gamma) separation is volume-confounded and inverts at fixed quantiles (q=0.01: p3_a2 0.9976 > p3_a1 0.9832); (3) K_M(u_min,u_min) stays Theta(1) and Delta_warm_bwd is O(1) and larger on frozen/SB677. Yielded ApprovedForLean Side-A ReversibleStationaryChainCheegerCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-MultiStepForwardKernel-DoeblinReverseHypercontractivity": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0544"
+      ],
+      "kill_summary": "Wave L36 Family #105 (l36-w3-fam105-rhc, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): (M-d)-step forward Syracuse kernel Q_M^{M-d} (exact rank <= phi(p^d)), Gram-matrix chi^2 singular value sigma_2(Q_M^{M-d}), pointwise Doeblin minorisation delta_{M,d}, Hilbert oscillation osc_{M,d}, and MOS reverse-hypercontractive negative-moment ratios tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..12, p=5 M=2..6, d in {1,2}; exact Fraction 18/18 OK, float errs <= 8.88e-16, ast_loop_count=0). Refuted for Q1 closure: (1) positivity of Q_{d+1} forces 0 < delta_{d+1,d} <= delta_{M,d} <= 1 and sigma_2 < 1 universally on frozen p3_a2 and p5_a1 too (multiplicative ratio r_a/nu_M gives zero floor on nu_M); (2) delta_{M,1} saturates strictly < 1 (p3_a1 0.1494, p3_a2 0.00531), sigma_2 decays sub-exponentially, and r_1/nu_M decorrelates from log H_M; (3) E_{nu_M}[H_M^{-1}] = 1 trivially inverts MOS ratios; (4) fixed-quantile noise stability is phase-inverted. Yielded ApprovedForLean Side-A MultiStepForwardKernelDoeblinAndDataProcessingCore. collatz_conjecture_closed=false."
     }
   },
   "last_updated": "2026-12-27"

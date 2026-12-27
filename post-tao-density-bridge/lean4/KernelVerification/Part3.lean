@@ -74,6 +74,8 @@ import PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase
 import PostTaoBridge.OddCQuantCesaroAndMomentMinimaCore
 import PostTaoBridge.OddCQuantShortIntervalAndArithProgBase
 import PostTaoBridge.OddCQuantShortIntervalAndArithProgCore
+import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase
+import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -101,7 +103,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#304`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#305`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -403,5 +405,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Quantitative AP, Short-Interval, & Maximal-Gap Bounds Bundle (#304)
 #check @PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.odd_c_quant_short_interval_and_arith_prog_core
 #print axioms PostTaoBridge.OddCQuantShortIntervalAndArithProgCore.odd_c_quant_short_interval_and_arith_prog_core
+
+-- Unconditional Dyadic-Interval, Borel-Cantelli Tail, & Dirichlet-Density Bundle (#305)
+#check @PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.odd_c_quant_dyadic_shell_and_dirichlet_density_core
+#print axioms PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.odd_c_quant_dyadic_shell_and_dirichlet_density_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-27 -/

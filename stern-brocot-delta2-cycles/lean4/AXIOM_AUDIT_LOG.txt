@@ -33598,6 +33598,72 @@ CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore.projective_digit_e
 'CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore.projective_digit_erasure_general_base_mahler_and_covering_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core : (∀
+    (p M x : ℕ), 2 ≤ M → p * x + 1 ≡ p * (x % p ^ (M - 1)) + 1 [MOD p ^ M]) ∧
+  (∀ (p l : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (q : ℝ),
+      0 < q →
+        q < 1 →
+          CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.GeneratesUnits p (l + 2) hp2 →
+            have Q := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrQ p (l + 2) hp2 q;
+            have ν := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNu p hp2 q (l + 1);
+            have K := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.revSymKernel Q ν;
+            CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.IsStationaryChain Q ν ∧
+              (∀ (x y : (ZMod (p ^ (l + 2)))ˣ),
+                  Q x y =
+                    CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrQtilde p l hp2 q
+                      ((CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.unitProj p l) x) y) ∧
+                (∀ (x y : (ZMod (p ^ (l + 2)))ˣ),
+                    CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.matPow Q (l + 2) x y = ν y) ∧
+                  (∀ (y : (ZMod (p ^ (l + 1 + 1)))ˣ) (z : (ZMod (p ^ (l + 2)))ˣ), ν y * K y z = ν z * K z y) ∧
+                    (∀ (S : Finset (ZMod (p ^ (l + 2)))ˣ),
+                        CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.cheegerRatio
+                            (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.adjKernel Q ν) ν S =
+                          CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.cheegerRatio Q ν S) ∧
+                      (∀ (y : (ZMod (p ^ (l + 2)))ˣ),
+                          ∑ x,
+                              ν x *
+                                (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.adjKernel Q ν y x / ν x -
+                                    1) ^
+                                  2 =
+                            K y y / ν y - 1) ∧
+                        ∃ δ,
+                          0 < δ ∧
+                            ∀ (g : (ZMod (p ^ (l + 1 + 1)))ˣ → ℝ),
+                              CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2Mean ν g = 0 →
+                                CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2Inner ν
+                                    (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.matVec K g) g ≤
+                                  (1 - δ) * CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2NormSq ν g) ∧
+    (∀ (p l : ℕ) (hp : 2 ≤ p) (w : Fin p → Fin p → ℝ) (π : Fin p → ℝ),
+        (∀ (a d : Fin p), 0 < w a d) →
+          (∀ (a : Fin p), ∑ d, w a d = 1) →
+            (∀ (d : Fin p), 0 < π d) →
+              ∑ d, π d = 1 →
+                (∀ (d : Fin p), ∑ a, π a * w a d = π d) →
+                  ∃ g,
+                    CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2Mean
+                          (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (l + 1)) g =
+                        0 ∧
+                      0 <
+                          CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2NormSq
+                            (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (l + 1))
+                            g ∧
+                        CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2Inner
+                            (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (l + 1))
+                            (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.matVec
+                              (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.revSymKernel
+                                (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftQ p l ⋯ w)
+                                (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π
+                                  (l + 1)))
+                              g)
+                            g =
+                          CollatzAnalytic.KrasikovReversibleStationaryChainCheegerBase.l2NormSq
+                            (CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (l + 1))
+                            g) ∧
+      have this := ⋯;
+      CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.GeneratesUnits 3 2 ⋯
+'CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

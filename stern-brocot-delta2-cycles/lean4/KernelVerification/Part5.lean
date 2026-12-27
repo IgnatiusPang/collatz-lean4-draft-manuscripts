@@ -9,6 +9,7 @@ import CollatzAnalytic.MacroChainResolventKirchhoffCore
 import CollatzAnalytic.SyracuseStepAlgebraAndAltCentreChainCore
 import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
+import CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -20,7 +21,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#629` (`MacroChainResolventKirchhoffCore`),
 - `#630` (`SyracuseStepAlgebraAndAltCentreChainCore`),
 - `#631` (`PeriodicCrossPrimeAndMultiPairPillaiCore`), and
-- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`).
+- `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`), and
+- `#710` (`KrasikovReversibleStationaryChainCheegerCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -51,4 +53,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore.projective_digit_erasure_general_base_mahler_and_covering_core
 #print axioms CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore.projective_digit_erasure_general_base_mahler_and_covering_core
 
-/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-24 -/
+-- Standalone Pure-Finset Reversible Stationary Chain, Forward Syracuse Fibre Compression, Cheeger Symmetry, & SB #677 Spectral Gap Contrast (#710)
+#check @CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core
+#print axioms CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.krasikov_reversible_stationary_chain_cheeger_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-27 -/
