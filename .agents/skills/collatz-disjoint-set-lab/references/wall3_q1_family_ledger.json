@@ -1081,6 +1081,15 @@
         "DE-0546"
       ],
       "kill_summary": "Sub-heuristic of v2 Stage 1 D3 inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by Kill Gate K-3 (DE-0546): at b=13->14, coldest-1% parent persistence c1_in_c1 is HIGHER on unfrozen p3_a085 (0.8715) and p3_a1 (0.8322) than subcritical p3_a150 (0.7536), frozen p3_a2 (0.7001), and sb677_product (0.6252), with all Syracuse regimes locking argmin mod 9 = 7 and c1_in_c5 = 1.0000 (0.9987 p3_a2). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-FixedTauAndSuperBudgetScaleDHolder": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0551"
+      ],
+      "kill_summary": "Narrow sub-claim of v2 Stage 2 true scale-d SB #716 multi-window and shifted-carry Holder (K-W10-MW) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0551: exact DP scans across 44 (regime, b, d) rows (d=2..6, b+d<=14, max_h_abs_err=2.91e-11, Fraction oracle max_diff=4.44e-15) prove all four unsigned scale-d Holder bounds exceed 0.5 for d>=4 on p3_a1 at fixed tau in {0.10, 0.15, 0.25} and super-budget d/b in [0.167, 0.750] (at (8,6) base_0p1 q=1.50 tau=0.25: Holder_sw=4.342, Holder_mw(J0=1)=4.679, mw_sum(J0=0)=4.134, kappa_holder_unit=2.787), while exact shifted-carry P_cold,unit stays < 0.5 at tau=0.15 (0.499) and tau=0.10 (0.462). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-27"

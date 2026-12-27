@@ -18,6 +18,7 @@ import CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore
 import CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore
 import CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore
 import CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore
+import CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -38,7 +39,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`), and
 - `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`), and
 - `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`), and
-- `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`).
+- `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`), and
+- `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -104,5 +106,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Single-Sum Slice Alpha-Invariance, Parseval Carry-Energy Floor (-1 <= carryCovRatio), K-Atom Renyi-q Ceiling, (4/7, 2/7, 1/7) Geometric-Halving DE-0549 Spike Law, Pole-Excised Width-Floored Bulk Holder Escape, & lcp = b - 3 Diagonal Non-Wieferich Zero-Collision (#718)
 #check @CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core
 #print axioms CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core
+
+-- Standalone Reverse-Depth Carry Partition & k = 1 Same-Sum Vanishing, Multi-Shell Nested-Projection Convex Laws, Universal k-Term Cancellation, Sharpened lcp = b - 3 Positive-Entry Diagonal Bounds (T <= 55/56, 501/502, sharp T = 57), & Subexponential Deeply-Cold Threshold Calibration (#719)
+#check @CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core
+#print axioms CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

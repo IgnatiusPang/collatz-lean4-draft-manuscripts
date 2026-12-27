@@ -34301,6 +34301,109 @@ CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_s
 'CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core : (∀
+    {b : ℕ} {G : Type u_1} {H : Type u_2} (p d : ℕ) (W_I : Finset (Fin b → ℕ)) (w : (Fin b → ℕ) → ℝ)
+    (τ : (Fin b → ℕ) → G) (π : G → H),
+    CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.offDiagCarryCov p d W_I w τ π =
+        ∑ k ∈ Finset.Icc 1 b,
+          CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.revDepthCarryCov p d W_I w τ π k ∧
+      CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d W_I w τ π =
+        ∑ k ∈ Finset.Icc 1 b,
+          CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.revDepthCarryCovRatio p d W_I w τ π k) ∧
+  (∀ {b S : ℕ} {G : Type u_3} {H : Type u_4} (p d : ℕ) (W_S : Finset (Fin b → ℕ)),
+      (∀ u ∈ W_S, ∑ j, u j = S) →
+        ∀ (w : (Fin b → ℕ) → ℝ) (τ : (Fin b → ℕ) → G) (π : G → H),
+          CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.revDepthCarryCov p d W_S w τ π 1 = 0 ∧
+            CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.offDiagCarryCov p d W_S w τ π =
+                ∑ k ∈ Finset.Icc 2 b,
+                  CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.revDepthCarryCov p d W_S w τ π k ∧
+              CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d W_S w τ π =
+                ∑ k ∈ Finset.Icc 2 b,
+                  CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.revDepthCarryCovRatio p d W_S w τ
+                    π k) ∧
+    (∀ {W : Type u_5} {G₁ : Type u_6} {G₂ : Type u_7} {H : Type u_8} {p d₁ d₂ : ℕ},
+        2 ≤ p →
+          1 ≤ d₁ →
+            1 ≤ d₂ →
+              ∀ (W_I : Finset W) (w : W → ℝ) (τ : W → G₂) (π₁ : G₂ → G₁) (π₀ : G₁ → H),
+                (0 < CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.nestedWeightInner p d₁ d₂ ∧
+                    0 < CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.nestedWeightOuter p d₁ d₂ ∧
+                      CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.nestedWeightInner p d₁ d₂ +
+                          CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.nestedWeightOuter p d₁
+                            d₂ =
+                        1) ∧
+                  CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p (d₁ + d₂) W_I w
+                      τ (π₀ ∘ π₁) =
+                    CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.nestedWeightInner p d₁ d₂ *
+                        CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d₂ W_I w τ
+                          π₁ +
+                      CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdBase.nestedWeightOuter p d₁ d₂ *
+                        CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d₁ W_I w
+                          (π₁ ∘ τ) π₀) ∧
+      (∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) {b k e : ℕ} (hk2 : 2 ≤ k) (hkb : k ≤ b) {u v : Fin b → ℕ},
+          ∑ j, u j = ∑ j, v j →
+            (∀ (i : Fin b), ↑i < b - k → u i = v i) →
+              (CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b (b + e) u =
+                  CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2 b (b + e)
+                    v ↔
+                ↑p ^ (k + e) ∣
+                  ∑ t,
+                    ↑p ^ ↑t *
+                      (2 ^
+                          CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.suffixSum u
+                            ⟨b - k + ↑t, ⋯⟩ -
+                        2 ^
+                          CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.suffixSum v
+                            ⟨b - k + ↑t, ⋯⟩))) ∧
+        ((∀ {b e T A₁ A₂ a : ℕ} (hb : 3 ≤ b),
+              1 ≤ e →
+                T ≤ 56 →
+                  ∀ (u₀ : Fin b → ℕ),
+                    1 ≤ a →
+                      a < A₁ →
+                        A₁ < T →
+                          a < A₂ →
+                            A₂ < T →
+                              A₁ ≠ A₂ →
+                                have this := ⋯;
+                                CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes 3 ⋯
+                                    b (b + e)
+                                    (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word
+                                      hb u₀ T A₁ a) ≠
+                                  CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes 3
+                                    ⋯ b (b + e)
+                                    (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word
+                                      hb u₀ T A₂ a)) ∧
+            ∀ {b : ℕ} (hb : 3 ≤ b) (u₀ : Fin b → ℕ),
+              have this := ⋯;
+              CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes 3 ⋯ b (b + 1)
+                  (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word hb u₀ 57 2
+                    1) =
+                CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes 3 ⋯ b (b + 1)
+                  (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word hb u₀ 57 56
+                    1)) ∧
+          (∀ {p : ℕ} {α η0 : ℝ},
+              Nat.Prime p →
+                p % 2 = 1 →
+                  0 < α →
+                    (∀ᶠ (M : ℕ) in Filter.atTop,
+                        ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                          ↑p ^ (-η0 * ↑M) ≤
+                            CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α M r) →
+                      ↑p ^ (-η0) ≤ CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α) ∧
+            ∀ {p : ℕ} {α : ℝ} {η : ℕ → ℝ},
+              Nat.Prime p →
+                p % 2 = 1 →
+                  0 < α →
+                    Filter.Tendsto η Filter.atTop (nhds 0) →
+                      (∀ᶠ (M : ℕ) in Filter.atTop,
+                          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                            ↑p ^ (-η M * ↑M) ≤
+                              CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α M r) →
+                        CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1
+'CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

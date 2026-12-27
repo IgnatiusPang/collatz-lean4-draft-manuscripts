@@ -941,6 +941,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.lean",
     "CollatzAnalytic/KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.lean",
     "CollatzAnalytic/KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.lean",
+    "CollatzAnalytic/KrasikovReverseDepthPartitionAndSubexpThresholdBase.lean",
+    "CollatzAnalytic/KrasikovReverseDepthPartitionAndSubexpThresholdCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
