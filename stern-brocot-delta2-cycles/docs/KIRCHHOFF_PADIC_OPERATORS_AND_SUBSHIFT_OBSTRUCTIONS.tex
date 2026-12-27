@@ -93,7 +93,7 @@
 \small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
 \small Concept DOI: \texttt{10.5281/zenodo.24750297}\\
 \small \textit{MSC 2020:} 11B83, 11S82, 47B38, 37B10, 68V20}
-\date{December 24, 2026}
+\date{December 27, 2026}
 
 \begin{document}
 \maketitle
@@ -119,7 +119,7 @@ Weighting each backward edge by $2^{-sa}$ for a real exponent $s > 0$ yields a f
 Historically, finite-level Krasikov-style linear programmes stall when the $p$-adic precision $p^r$ overtakes an Archimedean cutoff $X$ \cite{applegate-lagarias2003,lagarias1985}. At the exact critical scaling exponent $s = 1$, where the average branching factor of $3x + 1$ equals $1$, the operator $K_{3,r}^{(c)}(1)$ exhibits a remarkable algebraic degeneracy: despite having dimension $\varphi(3^r) = 2 \cdot 3^{r-1}$, its $r$th power collapses identically to a rank-$1$ matrix. This paper develops the complete, unified theory of these operators across all odd primes $p \ge 3$, exponents $s > 0$, coprime offsets $c$, and truncation caps $A \ge 1$, as machine-checked in Lean \texttt{v4.36.0} across milestones \texttt{\#389}, \texttt{\#421}, and \texttt{\#623}--\texttt{\#628}.
 
 \begin{scopebox}[Trust Boundary and Non-Claim]
-Every theorem stated as unconditional below is kernel-verified in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{maxHeartbeats} overrides, and exact axiom footprint \texttt{[propext, Classical.choice, Quot.sound]} (verified inside the \texttt{628/628} declaration audit of \texttt{stern-brocot-delta2-cycles/lean4/}). Notably, milestones \texttt{\#625}, \texttt{\#627}, and \texttt{\#628} live in standalone Mathlib-only dependency cones. We do \textbf{not} claim a proof of the full Collatz conjecture (\texttt{collatz\_conjecture\_closed = false}), nor do we claim a resolution of the open Stage~1 lower-density bound ($\beta = 1$) on finite-cutoff integer backward trees.
+Every theorem stated as unconditional below is kernel-verified in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{maxHeartbeats} overrides, and exact axiom footprint \texttt{[propext, Classical.choice, Quot.sound]} (verified inside the \texttt{685/685} declaration audit of \texttt{stern-brocot-delta2-cycles/lean4/}; \texttt{985 = 685 + 300} combined across \texttt{1{,}090} tracked Lean \texttt{v4.36.0} files / \texttt{528{,}971} lines at release \texttt{v1.65.0}). Notably, milestones \texttt{\#625}, \texttt{\#627}, and \texttt{\#628} live in standalone Mathlib-only dependency cones. We do \textbf{not} claim a proof of the full Collatz conjecture (\texttt{collatz\_conjecture\_closed = false}), nor do we claim a resolution of the open Stage~1 lower-density bound ($\beta = 1$) on finite-cutoff integer backward trees.
 \end{scopebox}
 
 \subsection{Organisation of the Paper}
@@ -489,12 +489,13 @@ Four audited dead-end results recorded in the companion Barrier Atlas (\nolinkur
 
 \section{Conclusion and Verification}
 
-The eight machine-checked milestones \texttt{\#389}, \texttt{\#421}, and \texttt{\#623}--\texttt{\#628} provide a complete, exact algebraic and spectral classification of the backward $p$-adic Kirchhoff operators for every odd prime $p \ge 3$, precision $r \ge 1$, exponent $s > 0$, coprime offset $c$, and truncation cap $A \ge 1$. Universal $r$-step rank-$1$ nilpotency, $p \nmid c$ conjugacy, the $\operatorname{ord}_p(2)$ dead-coset and fidelity criteria, the $A \le p$ versus $A \ge p + 1$ critical-exponent dichotomy, the universal Kakutani corner-factor dichotomy converging to $s_{\mathrm{sing}}(p) = \log_2(p/(p-1))$, and the exact moment-phase identity are all formalised with zero \texttt{sorryAx} and zero \texttt{native\_decide}. All six principal theorems \texttt{\#623}--\texttt{\#628} are independently audited in the $15$-theorem multi-kernel \texttt{lake comparator} contract (\texttt{COMPARATOR\_AUDIT\_LOG.json}: $5/5$ local kernels accepted, \texttt{con-ron} retained in CI), and the full suite passes incremental kernel verification (\texttt{628/628} pass).
+The eight machine-checked milestones \texttt{\#389}, \texttt{\#421}, and \texttt{\#623}--\texttt{\#628} provide a complete, exact algebraic and spectral classification of the backward $p$-adic Kirchhoff operators for every odd prime $p \ge 3$, precision $r \ge 1$, exponent $s > 0$, coprime offset $c$, and truncation cap $A \ge 1$. Universal $r$-step rank-$1$ nilpotency, $p \nmid c$ conjugacy, the $\operatorname{ord}_p(2)$ dead-coset and fidelity criteria, the $A \le p$ versus $A \ge p + 1$ critical-exponent dichotomy, the universal Kakutani corner-factor dichotomy converging to $s_{\mathrm{sing}}(p) = \log_2(p/(p-1))$, and the exact moment-phase identity are all formalised with zero \texttt{sorryAx} and zero \texttt{native\_decide}.
+All six principal theorems \texttt{\#623}--\texttt{\#628} are independently audited in the $20$-theorem multi-kernel \texttt{lake comparator} contract (\texttt{COMPARATOR\_AUDIT\_LOG.json}: archived $6/6$-kernel Linux \texttt{bwrap} \texttt{--paranoid} PASS, $5/5$-kernel \texttt{fast} PASS in $304.48\,\mathrm{s}$), and the full suite passes incremental kernel verification (\texttt{685/685} SB pass; \texttt{985} combined with \texttt{PT} \texttt{300/300}; \texttt{collatz\_conjecture\_closed = false}).
 
 \textbf{Independent Verification Commands.} From the repository root:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
-  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{628/628} pass).
-  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier both --five-kernel --badge-md} (\texttt{15}-theorem comparator, \texttt{\#623}--\texttt{\#628} included).
+  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{685/685} pass; \texttt{985} combined at \texttt{v1.65.0}).
+  \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier both --five-kernel --badge-md} ($20$-theorem comparator, \texttt{\#623}--\texttt{\#628} included; archived $6/6$-kernel PASS, $5/5$-kernel \texttt{fast} PASS in $304.48\,\mathrm{s}$).
   \item \nolinkurl{python3 -m unittest stern-brocot-delta2-cycles/tools/tests/test_lean627_general_prime_truncated_kirchhoff_oracle.py stern-brocot-delta2-cycles/tools/tests/test_lean628_general_prime_kakutani_oracle.py} (\texttt{6/6} exact oracle checks).
   \item \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_manuscript_claims.py} (audits all Lean line anchors, \texttt{DE}/\texttt{AF} IDs, spelling, and em dashes).
 \end{itemize}

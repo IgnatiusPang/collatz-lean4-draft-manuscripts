@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\small\textcolor{BorderSlate}{Undergraduate Guide to the Collatz Lean 4 Formalisation}}
-\rhead{\small\textcolor{BorderSlate}{\texttt{615/615} Audited (\texttt{838} Combined)}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{685/685} SB (\texttt{985} Combined; \texttt{v1.65.0})}}
 \cfoot{\small\thepage}
 
 \newtcolorbox{intuitionbox}[1][Intuition]{
@@ -70,11 +70,11 @@
 \title{\vspace{-1.0cm}\textbf{\Large A Human Guide to the Collatz Lean 4 Proof So Far}\\
 \vspace{0.3em}
 \large From Coin-Flip Entropy and Pad\'e Approximants to the Aperiodic Ballot-Cone Target and \texttt{96.37\%} Mellin Bit-Clearance\\
-(\texttt{615/615} Kernel-Audited Declarations; \texttt{838} Combined Across \texttt{791} Files, Zero \texttt{sorryAx})}
+(\texttt{685/685} SB + \texttt{300/300} PT = \texttt{985} Combined Across \texttt{1{,}090} Tracked Files, Zero \texttt{sorryAx})}
 \author{Ignatius Pang \\
-\small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (\texttt{v1.34.1})\\
-\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enspace|\enspace \texttt{v1.34.1} DOI: \texttt{10.5281/zenodo.25463282}}
-\date{December 21, 2026}
+\small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (\texttt{v1.65.0})\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enspace|\enspace historical \texttt{v1.34.1} DOI: \texttt{10.5281/zenodo.25463282}}
+\date{December 27, 2026}
 
 \begin{document}
 \setlength{\emergencystretch}{2.5em}
@@ -84,7 +84,7 @@
 \begin{abstract}
 The Collatz conjecture has a notoriously deceptive reputation: its statement needs only primary-school arithmetic, yet a complete proof has resisted modern mathematics for nearly a century. Rather than claiming a premature solution, this project asks a disciplined question: \emph{how far can we push machine-checked mathematics unconditionally in Lean 4, and can we isolate the exact remaining walls in their cleanest possible form?}
 
-Across \texttt{690} Lean 4 files and \texttt{615/615} kernel-audited declarations in \nolinkurl{stern-brocot-delta2-cycles/lean4/} (combined with \texttt{101} files and \texttt{223/223} declarations in \nolinkurl{post-tao-density-bridge/lean4/}, for \texttt{838} total declarations across \texttt{791} Lean \texttt{v4.36.0} files; verified with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only the three standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), we prove strong unconditional theorems about cycles, divergent orbits, $p$-adic prime growth, $91.82\%/93.18\%$ (\texttt{\#593}) and $96.32\%/96.37\%$ (\texttt{\#595}) Mellin conductor-shell bit-clearance, positive-offset cycle ballot exit with a $3x + c$ residue multiplication dictionary (\texttt{\#594}), effective $2$-adic/$3$-adic Bugeaud--Laurent equidistribution directly on the actual strict-ballot tree (\texttt{\#605}--\texttt{\#615}), and Tao-style natural-density convergence, and we document every falsified turn in a \texttt{289}-entry Barrier Atlas (\texttt{DE-0001}--\texttt{DE-0289}). Written for a reader comfortable with undergraduate calculus, elementary modular arithmetic, and basic probability, this guide explains the big ideas in plain English and links every mathematical claim directly to its exact Lean 4 file and declaration line.
+Across \texttt{884} tracked Lean 4 files (\texttt{421{,}476} lines) and \texttt{685/685} kernel-audited declarations in \nolinkurl{stern-brocot-delta2-cycles/lean4/} (combined with \texttt{206} files, \texttt{107{,}495} lines, and \texttt{300/300} declarations in \nolinkurl{post-tao-density-bridge/lean4/}, for \texttt{985} total declarations across \texttt{1{,}090} tracked Lean \texttt{v4.36.0} files / \texttt{528{,}971} lines at release \texttt{v1.65.0}; verified with zero \texttt{sorryAx}, zero \texttt{native\_decide}, and only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, audited under the $20$-theorem multi-kernel \texttt{lake comparator} contract), we prove strong unconditional theorems about cycles, divergent orbits, $p$-adic prime growth, $91.82\%/93.18\%$ (\texttt{\#593}) and $96.32\%/96.37\%$ (\texttt{\#595}) Mellin conductor-shell bit-clearance, positive-offset cycle ballot exit (\texttt{\#594}), effective $2$-adic/$3$-adic Bugeaud--Laurent equidistribution (\texttt{\#605}--\texttt{\#615}), entry-band Bellman cone invariance, dual-measure minmax, Schur-complement elimination, and odometer-shell Hensel overlap (\texttt{SB \#682}--\texttt{\#685}, e.g.\ \leandeclline{CollatzAnalytic/KrasikovEntryBandBellmanConeInvarianceCore.lean}{699}{krasikov_entry_band_bellman_cone_invariance_core}, \leandeclline{CollatzAnalytic/KrasikovEntryBandSchurAndWrapStepCore.lean}{639}{krasikov_entry_band_schur_and_wrap_step_core}, \leandeclline{CollatzAnalytic/KrasikovOdometerShellAndHenselOverlapCore.lean}{673}{krasikov_odometer_shell_and_hensel_overlap_core}), zero-premise odd-$c$ Tao Remark~1.16 closure and poly-logarithmic subexponential natural-density rates (\texttt{PT \#291}--\texttt{\#300}), and document every falsified turn through \texttt{DE-0001}--\texttt{DE-0516} (\texttt{78} Wall~3 \texttt{Q1} families: \texttt{14} \texttt{RETIRED}, \texttt{64} \texttt{ACTIVE}; \texttt{collatz\_conjecture\_closed = false}). Written for a reader comfortable with undergraduate calculus, elementary modular arithmetic, and basic probability, this guide explains the big ideas in plain English and links every mathematical claim directly to its exact Lean 4 file and declaration line.
 \end{abstract}
 
 \tableofcontents
@@ -153,7 +153,7 @@ Historically, cycle exclusions and divergence exclusions were attacked with sepa
 \draw[arr,dashed,BorderRose] (twowall) -- (w1);
 \draw[arr,dashed,BorderRose] (twowall) -- (w2);
 \end{tikzpicture}
-\caption{Proof architecture at \texttt{615/615} kernel-audited declarations (\texttt{838} combined with \texttt{post-tao-density-bridge}, \texttt{v1.34.1}). Green boxes are complete unconditional pillars; blue boxes are our exact reductions; red dashed boxes show the remaining mathematical walls.}
+\caption{Core proof architecture (historical \texttt{v1.34.1} diagram; live \texttt{v1.65.0} snapshot stands at \texttt{685/685} SB + \texttt{300/300} PT = \texttt{985} combined declarations across \texttt{1{,}090} tracked files, \texttt{collatz\_conjecture\_closed = false}). Green boxes are complete unconditional pillars; blue boxes are our exact reductions; red dashed boxes show the remaining mathematical walls.}
 \label{fig:roadmap}
 \end{figure}
 
@@ -405,7 +405,7 @@ On Wall~2 (\texttt{Seam2B}), a hypothetical high-altitude cycle satisfies $(2^S 
 Because those theorems bound \textbf{fixed-dimension equations} (a fixed number of terms, such as $a + b = c$), whereas $C(w) = \sum_{j=0}^{m-1} 3^{m-1-j} 2^{A_j}$ has $m \asymp S \to \infty$ summands! In \texttt{DE-0168}, rational pseudo-cycles $C(w)/(2^S - 3^m) \in \mathbb{Z}[1/D]_+$ replicate every local congruence, smooth-$2$-adic, and Archimedean profile of an integer cycle while failing only global divisibility $(2^S - 3^m) \mid C(w)$. Separating an $m$-term exponential sum that merely \emph{is} divisible by $2^S - 3^m$ from one that has a small integer quotient remains completely open.
 \end{barrierbox}
 
-\subsection{What Changed in \texttt{\#595}--\texttt{\#615} and the \texttt{289}-Entry Barrier Atlas (\texttt{v1.34.1})}
+\subsection{What Changed in \texttt{\#595}--\texttt{\#615} and the Historical \texttt{289}-Entry Snapshot (\texttt{v1.34.1}; Live: \texttt{DE-0001}--\texttt{DE-0516})}
 
 After \texttt{\#594}, \texttt{21} further audited theorem packages (\texttt{\#595}--\texttt{\#615}) moved our unconditional results off idealised coin-flip models directly onto the \emph{actual} strict-ballot tree $\mathcal{C}_L$:
 \begin{itemize}[leftmargin=1.6em]
@@ -429,7 +429,7 @@ A key strategic insight from \texttt{DE-0247} is that using \texttt{\#550}'s \te
 \[
   \mu_{+1}(L) \;>\; \frac{C_9}{3}\,(L + 1)^{10} + 1 \qquad (\text{for all } L \ge L_0).
 \]
-For the complete technical preprint with four $300$-DPI figures and bibliography, see the companion PDF \texttt{WALL1\_UNCONDITIONAL\_MELLIN\_CLEARANCE\_AND\_BARRIER\_ATLAS.pdf} and Markdown syntheses \texttt{WALL1\_BARRIER\_ATLAS\_DE0001\_DE0247.md} and \texttt{WALL1\_POST615\_BARRIER\_ATLAS\_DE0248\_DE0289.md} in the same directory.
+For the complete technical preprint with four $300$-DPI figures and bibliography, see the companion PDF \nolinkurl{WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf} and Markdown syntheses \nolinkurl{WALL1_BARRIER_ATLAS_DE0001_DE0247.md} and \nolinkurl{WALL1_POST615_BARRIER_ATLAS_DE0248_DE0289.md} in the same directory.
 
 \subsection{Master Index of Key Lean 4 Files and Functions}
 

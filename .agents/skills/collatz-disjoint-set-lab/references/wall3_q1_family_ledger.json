@@ -769,6 +769,24 @@
         "DE-0516"
       ],
       "kill_summary": "Local Mac Wave L3 l3-w3-dmax-structure (q1-paper-gate 5/5 passed): cold-cone v_p>=2 exclusion fails to cure DE-0515 E_2; capped Gamma_{L,1}(1.0) tracks alpha-blind 3q^2/(1+q^2) with zero kink at alpha_KP; rising Gamma^{1/d} and concave R^2(log min H_M vs log M) both hold on proven-frozen p3_a2 and p5_a1 through M<=12. Yielded ApprovedForLean SB #687 blueprint."
+    },
+    "W3-Q1-ColdFibre-WordEntropy-CarrySeparation": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0517"
+      ],
+      "kill_summary": "Local Mac Wave L5 l5-w3-fibre-entropy: DE-0515 high E_2 on H_L<=0.25 comes from single-word dominance (r=0.87..0.92 with w_max^2), NOT multi-word carry collapse; however argmin H_L of proven-frozen p3_a2 (#650) and p5_a1 (#666) already has low w_max (0.089/0.298), high H_V/L (0.352/0.340), and near-uniform H_c/log p (0.964/0.906). Yielded ApprovedForLean SB #688 blueprint KrasikovFibreEntropyAndTailShiftCore (uniform d=1 unit survival without excluding u_L^*)."
+    },
+    "W3-Q1-REQ09-LogMOverM-AlphaKP-ZeroCrossing": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0518"
+      ],
+      "kill_summary": "Local Mac Wave L5b l5b-w3-kp-scaling: REQ-09 log(M)/M intercept zero-crossing at alpha_KP(3) is a finite-M window & prefactor-normalisation artefact (shifting H_M by C moves M=7..14 intercept by +0.0728 log C; raw C=1 crossing jumps 1.7469->1.4419 on p=3 and 0.7920->1.0432-> >1.25 on p=5; constant 3^{-0.3} gives negative intercept -0.0240). Clarified open strip s_*(p) <= alpha <= alpha_KP(p)."
     }
   }
 }

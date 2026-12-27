@@ -19,7 +19,7 @@ description: >-
 Use the unified 7-layer `collatz_cbr` + `wall1_lab` workbench ([tools/](../../../stern-brocot-delta2-cycles/tools/)) as the mandatory entry point for Wall 1/Wall 3 discovery, screening, and Lean 4 oracle verification. Verbatim historical pre-screen rules (`DE-0280..DE-0344`), full Living Capability Registry, and campaign changelog: [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 
 > [!NOTE]
-> **Live Verified Frontier (`2026-12-27`, Wave L3, `v1.65.0`):** `985 = 685 (SB) + 300 (PT)` principal Lean `v4.36.0` declarations (`SB`: `884` files, `0` oversized/clones/`maxHeartbeats`, `SB #685`; `PT`: `206` files, `0` oversized/near-limit/clones, `PT #300`), live `5/5`-kernel fast / archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `132` `cbr.py lab` cmds, `100 / 100` `*Analyzer` lock, `10`-model OOP preflight (`19/19` dual-interpreter tests OK), `DE-0001..DE-0516`, `AF-0001..AF-0007`, `14 / 78` `Q1` `RETIRED` (`64` active: `62` at `1` kill, `W3-R20B`/`W3-R35C` at `0`), `collatz_conjecture_closed = false`.
+> **Live Verified Frontier (`2026-12-27`, Wave L4, `v1.66.0`):** `986 = 686 (SB) + 300 (PT)` principal Lean `v4.36.0` declarations (`SB`: `885` files, `0` oversized/clones/`maxHeartbeats`, `SB #686`; `PT`: `206` files, `0` oversized/near-limit/clones, `PT #300`), live `5/5`-kernel fast / archived `6/6`-kernel `--paranoid` comparator `EXIT=0`, `132` `cbr.py lab` cmds, `100 / 100` `*Analyzer` lock, `10`-model OOP preflight (`19/19` dual-interpreter tests OK), `DE-0001..DE-0518`, `AF-0001..AF-0007`, `14 / 80` `Q1` `RETIRED` (`66` active: `64` at `1` kill, `W3-R20B`/`W3-R35C` at `0`), `collatz_conjecture_closed = false`.
 
 ## 1. The Bidirectional Loop (`wall1_lab` <-> Lean 4)
 
@@ -67,7 +67,7 @@ Every Wall 1 campaign follows one closed, reproducible loop:
 - **Wall 1 Capability Registry & `DE-0280..DE-0344` Pre-Screen Rules:** [wall1_capability_registry_and_prescreen_archive.md](./references/wall1_capability_registry_and_prescreen_archive.md).
 - **Post-`#615` Baby Problems A to C, `W1C-M1..M3`, & Wall 2 `Seam2B` Guardrails:** [`collatz-barrier-breaking-math`](../collatz-barrier-breaking-math/SKILL.md).
 - **Wall 3 `Q1` Gate, `13 / 75` Sunset Ledger, & `10`-Model OOP Index:** [`collatz-disjoint-set-lab`](../collatz-disjoint-set-lab/SKILL.md).
-- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0516`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
+- **Anti-Treadmill `Pattern #18`, `rust_sieve`, & Dead-End Chronicle (`DE-0001..DE-0518`):** [`collatz-anti-treadmill`](../collatz-anti-treadmill/SKILL.md).
 - **Remote GCP Continuous Loop Control (`collatz-prover-01`):** [`collatz-gcp-loop-control`](../collatz-gcp-loop-control/SKILL.md).
 
 ## 4. Co-Evolution Gate (Definition of Done)

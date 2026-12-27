@@ -30483,6 +30483,90 @@ CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_
 'CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore.krasikov_odometer_shell_and_hensel_overlap_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.krasikov_affine_carry_rotation_and_pole_nogo_core : (∀
+    {p L d u₀ y : ℕ} {q : ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        1 ≤ L →
+          1 ≤ d →
+            0 ≤ q →
+              q < 1 →
+                u₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p L →
+                  y < p ^ d →
+                    0 < CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrProb p q L u₀ →
+                      CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrDensity p q (L + d)
+                          (u₀ + p ^ L * y) =
+                        CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrDensity p q L u₀ *
+                            (↑p / (↑p - 1)) *
+                          ∑ c ∈ Finset.range (p ^ d),
+                            ∑
+                              r ∈
+                                Finset.range
+                                  (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.totientPPow p d),
+                              CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrJointProbAt p q L d u₀ c r /
+                                  CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrProb p q L u₀ *
+                                if ¬↑p ∣ ↑y - ↑c then
+                                  CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrDensity p q d
+                                    (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.rotZ p d y c r)
+                                else 0) ∧
+  (∀ {p L d invPM2 inv2L : ℕ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          1 ≤ L →
+            1 ≤ d →
+              (↑p - 2) * ↑invPM2 ≡ 1 [ZMOD ↑p ^ (L + d)] →
+                2 ^ L * ↑inv2L ≡ 1 [ZMOD ↑p ^ d] →
+                  ↑(CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrPrefixVal p (L + d) L
+                          (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleWord L)) ≡
+                      -↑invPM2 + ↑p ^ L * (↑invPM2 * ↑inv2L) [ZMOD ↑p ^ (L + d)] ∧
+                    CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes p L ∈
+                        CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p L ∧
+                      ∀ (kL : ℤ),
+                        -↑invPM2 ≡
+                            ↑(CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes p L) +
+                              ↑p ^ L * kL [ZMOD
+                            ↑p ^ (L + d)] →
+                          ↑(CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleCarry p L d) ≡
+                              kL + ↑invPM2 * ↑inv2L [ZMOD ↑p ^ d] ∧
+                            ∀ (y : ℕ),
+                              2 ^ L *
+                                  (↑y - ↑(CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleCarry p L d)) ≡
+                                2 ^ L * (↑y - kL) - ↑invPM2 [ZMOD ↑p ^ d]) ∧
+    (∀ {p L d : ℕ} {q c₀ : ℝ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            1 ≤ L →
+              0 ≤ q →
+                q < 1 →
+                  0 < c₀ →
+                    c₀ ≤ CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleAtomWeight p q L →
+                      have μ := fun c r =>
+                        CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrJointProbAt p q L d
+                            (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes p L) c r /
+                          CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrProb p q L
+                            (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes p L);
+                      CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.unitProb μ p d
+                            (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleCarry p L d) ≤
+                          1 - c₀ ∧
+                        ∀ (y : ℕ),
+                          ¬↑p ∣ ↑y - ↑(CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleCarry p L d) →
+                            c₀ ^ 2 * ↑(CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.totientPPow p d) ≤
+                              CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.condE2 μ p d y) ∧
+      (∀ {p L : ℕ} {q : ℝ},
+          Nat.Prime p →
+            1 ≤ L →
+              0 ≤ q →
+                q < 1 →
+                  (↑p - 1) / ↑p * (↑p * (1 - q)) ^ L ≤
+                    CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.syrDensity p q L
+                      (CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes p L)) ∧
+        CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes 3 2 = 8 ∧
+          CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleCarry 3 2 1 = 0 ∧
+            CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleRes 5 4 = 208 ∧
+              CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.poleCarry 5 4 2 = 20
+'CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore.krasikov_affine_carry_rotation_and_pole_nogo_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →
