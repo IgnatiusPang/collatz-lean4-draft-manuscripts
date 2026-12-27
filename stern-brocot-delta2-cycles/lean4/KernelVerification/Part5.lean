@@ -12,6 +12,7 @@ import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 import CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore
 import CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore
 import CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore
+import CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -25,8 +26,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#631` (`PeriodicCrossPrimeAndMultiPairPillaiCore`), and
 - `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`),
 - `#710` (`KrasikovReversibleStationaryChainCheegerCore`),
-- `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`), and
-- `#712` (`KrasikovSingleSpeedHolderReductionCore`).
+- `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`),
+- `#712` (`KrasikovSingleSpeedHolderReductionCore`), and
+- `#713` (`KrasikovConditionalSumTiltingAndCarryCapacityCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -68,5 +70,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Pure-Finset Single-Speed Holder Carry-Escape Reduction, Halving Containment, Renyi-q Capacity Boundary, & SB #677 Zero-Carry Contrast (#712)
 #check @CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core
 #print axioms CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core
+
+-- Standalone Pure-Finset Conditional Sum Tilting, Typical-Parent Window Concentration, Carry Renyi-q Capacity Ceiling, Windowed q=2 Slack Recovery, Two-Map L^q Recursion & Phase Dichotomy, & SB #677 Contrast (#713)
+#check @CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core
+#print axioms CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

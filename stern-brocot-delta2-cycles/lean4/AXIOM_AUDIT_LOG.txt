@@ -33850,6 +33850,67 @@ CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_hol
 'CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core : (∀
+    (q0 t : ℝ) (K b : ℕ) (F : Finset (Fin b → Fin K)),
+    0 < q0 →
+      q0 < 1 →
+        q0 * Real.exp t < 1 →
+          1 ≤ K →
+            CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.condWordExpTilt q0 K F t =
+              CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.truncNegBinMGF q0 K b t *
+                (CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.fibreProb (q0 * Real.exp t) K F /
+                  CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.fibreProb q0 K F)) ∧
+  (∀ (K b : ℕ),
+      1 ≤ K →
+        (CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.globalVar
+            (CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.geomWordProb (1 / 2) K) fun w =>
+            ↑(CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.wordSum w)) ≤
+          2 * ↑b) ∧
+    (∀ (u v q : ℝ), 0 ≤ u → 0 ≤ v → 1 < q → q ≤ 2 → (u + v) ^ q ≤ u ^ q + v ^ q + q * u ^ (q - 1) * v) ∧
+      (∀ (p K b : ℕ),
+          2 ≤ p →
+            1 ≤ K →
+              ∀ (α q : ℝ),
+                0 < α →
+                  1 < q →
+                    (↑p ^ (-(q - 1) * CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.renyiCap p α q)) ^ b ≤
+                      ∑ w,
+                        CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.geomWordProb (2 ^ (-α)) K w ^
+                          q) ∧
+        (∀ (K b : ℕ),
+            1 ≤ K →
+              ∀ (J : ℝ),
+                ∑ w with 2 * ↑b - J ≤ ↑(CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.wordSum w),
+                      (2 ^ (-↑(CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityBase.wordSum w))) ^ 2 ≤
+                    2 ^ J * (1 / 4) ^ b ∧
+                  1 < Real.log 4 / Real.log 3) ∧
+          (∀ (p : ℕ),
+              2 ≤ p →
+                ∀ (α q : ℝ),
+                  0 < α →
+                    1 < q →
+                      (↑p ^ (q - 1) * ((1 - 2 ^ (-α)) ^ q / (1 - (2 ^ (-α)) ^ q)) < 1 ↔
+                        1 < CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.renyiCap p α q)) ∧
+            (have c := fun p α q =>
+                have q0 := 2 ^ (-α);
+                ↑p ^ (q - 1) * ((1 - q0) ^ q / (1 - q0 ^ q));
+              c 3 1 (3 / 2) < 1 ∧ c 3 1 2 = 1 ∧ c 3 2 (3 / 2) = 9 / 7 ∧ 1 < c 5 1 (3 / 2)) ∧
+              ∀ (p d0 k : ℕ) (hp : 2 ≤ p) (w : Fin p → Fin p → ℝ) (π : Fin p → ℝ),
+                (∀ (a d : Fin p), 0 < w a d) →
+                  (∀ (a : Fin p), ∑ d, w a d = 1) →
+                    (∀ (d : Fin p), 0 < π d) →
+                      have x := ⋯;
+                      have x_1 := ⋯;
+                      have νd := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π d0;
+                      have νM :=
+                        CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (d0 + k + 1);
+                      have r := fun a y =>
+                        CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.treeShiftR p ⋯ w d0 a (k + 1) y;
+                      CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq νd νM r = 1 ∧
+                        CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor νM r = 0
+'CollatzAnalytic.KrasikovConditionalSumTiltingAndCarryCapacityCore.krasikov_conditional_sum_tilting_and_carry_capacity_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
