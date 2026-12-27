@@ -66,6 +66,7 @@ import CollatzAnalytic.KrasikovAffineCarryRotationAndPoleNoGoCore
 import CollatzAnalytic.KrasikovCappedRatioAndHotPoleStepExclusionCore
 import CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore
 import CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore
+import CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -135,7 +136,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#686` (`KrasikovAffineCarryRotationAndPoleNoGoCore`), and
 - `#687` (`KrasikovCappedRatioAndHotPoleStepExclusionCore`), and
 - `#688` (`KrasikovFibreEntropyAndTailShiftCore`), and
-- `#689` (`KrasikovOpenStripMomentsAndSubUnitNoGoCore`).
+- `#689` (`KrasikovOpenStripMomentsAndSubUnitNoGoCore`), and
+- `#690` (`KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -389,5 +391,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Open-Strip Moments, r_crit Bifurcation, & Multi-Step Sub-Unit L^q No-Go (#689)
 #check @CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.krasikov_open_strip_moments_and_sub_unit_nogo_core
 #print axioms CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore.krasikov_open_strip_moments_and_sub_unit_nogo_core
+
+-- Relative-Fibre Ratio Monotonicity, Mod p^2 Prefix Tax, & REQ-06 Disjointness (#690)
+#check @CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.syracuseRelFibreMonoAndModP2Tax_core
+#print axioms CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.syracuseRelFibreMonoAndModP2Tax_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

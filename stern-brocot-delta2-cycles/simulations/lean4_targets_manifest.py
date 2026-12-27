@@ -881,6 +881,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovFibreEntropyAndTailShiftCore.lean",
     "CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoBase.lean",
     "CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean",
+    "CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxBase.lean",
+    "CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

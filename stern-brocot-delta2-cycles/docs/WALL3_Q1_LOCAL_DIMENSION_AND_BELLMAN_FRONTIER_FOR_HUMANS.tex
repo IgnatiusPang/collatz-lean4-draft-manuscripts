@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=TealLink,citecolor=NavyBlue,bookmarksopen=true]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{12355B}
+\definecolor{TealLink}{HTML}{0E6E78}
+\definecolor{SoftIce}{HTML}{EEF5FA}
+\definecolor{SoftMint}{HTML}{EEF8F4}
+\definecolor{SoftRose}{HTML}{FDF2F2}
+\definecolor{BorderSlate}{HTML}{5C7388}
+\definecolor{BorderMint}{HTML}{2B7A5B}
+\definecolor{BorderRose}{HTML}{9E3A3A}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+\newcommand{\repoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/stern-brocot-delta2-cycles/lean4}
+\newcommand{\ptRepoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/post-tao-density-bridge/lean4}
+\newcommand{\leanfile}[1]{\href{\repoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\leandeclline}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+\newcommand{\ptfile}[1]{\href{\ptRepoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\ptdeclline}[3]{\href{\ptRepoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{BorderSlate}{Wall 3 $Q_1$: Local Dimension \& Bellman Frontier}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{690/690} SB + \texttt{302/302} PT (\texttt{992} Combined; \texttt{v1.69.0})}}
+\cfoot{\small\thepage}
+
+\newtcolorbox{intuitionbox}[1][Intuition]{
+  enhanced,breakable,
+  colback=SoftIce,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{leanbox}[1][Lean 4 Formal Anchor]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{barrierbox}[1][Open Cliff Face]{
+  enhanced,breakable,
+  colback=SoftRose,colframe=BorderRose,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{\vspace{-1.0cm}\textbf{\Large Wall 3 \texorpdfstring{$Q_1$}{Q1} for Humans: Local Dimension, the Open Strip, and the Bellman Frontier}\\
+\vspace{0.3em}
+\large From Krasikov--Lagarias Spectral Collapse to Relative-Fibre Monotonicity, \texttt{DE-0524} Underflow Pitfalls, and Exact Remaining Barriers\\
+(\texttt{690/690} SB + \texttt{302/302} PT = \texttt{992} Combined Lean \texttt{v4.36.0} Declarations, Zero \texttt{sorryAx})}
+\author{Ignatius Pang \\
+\small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (Concept DOI: \texttt{10.5281/zenodo.24750297})}
+\date{December 27, 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{2.5em}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+One of the cleanest ways to attack the Collatz conjecture through $p$-adic analysis is \textbf{Wall~3}, which tracks how probability mass spreads across the $3$-adic integers $\mathbb{Z}_3$ under repeated backward Syracuse steps. Within Wall~3, a single sharp quantitative question, \textbf{Open Problem~$Q_1$}, asks whether the Krasikov--Lagarias Bellman spectral radius satisfies $\rho_*(3, 1) = 1$, or equivalently whether the maximum local dimension of the stationary Syracuse measure obeys $d_{\max}(\nu_{3, 1}) = 1$.
+
+This standalone guide explains $Q_1$ in accessible, sober British English for mathematicians and informed readers who want the geometric story without wading through 992 Lean~4 declarations. Across \texttt{1{,}099} tracked Lean \texttt{v4.36.0} files (\texttt{535{,}068} lines; \texttt{690/690} in \nolinkurl{stern-brocot-delta2-cycles/lean4/} and \texttt{302/302} in \nolinkurl{post-tao-density-bridge/lean4/}, release \texttt{v1.69.0}, audited with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and only standard axioms), we map the unconditional ladder from \texttt{SB \#638} and \texttt{\#650} through \texttt{SB \#668}--\texttt{\#690}. We explain why the abstract $L^2$-bounded Mandelbrot cascade (\texttt{SB \#677}) rules out generic martingale, BMO, or Frostman proofs, how the four-regime open strip $s_*(p) \le \alpha \le \alpha_{\mathrm{KP}}(p)$ governs positive moments and $r_{\mathrm{crit}}$ bifurcation (\texttt{SB \#689}), and what the empirical diagnostics \texttt{REQ-01}--\texttt{REQ-13} and barrier entries \texttt{DE-0512}--\texttt{DE-0525} revealed, including the \texttt{mod 9}/\texttt{mod 27} prefix-tax turnover of \texttt{REQ-06} (\texttt{SB \#690}), the \texttt{f64} subnormal underflow bug behind \texttt{REQ-12}'s spurious $B = 11 \to 12$ jump (\texttt{DE-0524}), and the linear truncation penalty of \texttt{REQ-13}. The Collatz conjecture remains \textbf{open} (\texttt{collatz\_conjecture\_closed = false}); across \texttt{87} tracked Wall~3 $Q_1$ families (\texttt{14} \texttt{RETIRED}, \texttt{73} active) and \texttt{DE-0001}--\texttt{DE-0525} (\texttt{AF-0001}--\texttt{AF-0007}), no mechanism yet closes the global bulk saddle ratio needed to prove $\rho_*(3, 1) = 1$.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{What Is \texorpdfstring{$Q_1$}{Q1} in Plain English?}
+\label{sec:q1_plain}
+
+Forget trees of forward orbits for two minutes and run the Collatz map \emph{backwards} in the $3$-adic integers $\mathbb{Z}_3$. Given an odd prime $p \ge 3$ and a tilting exponent $\alpha > 0$, each backward step assigns geometric weight $q = 2^{-\alpha}$ to a halving chain of length $k \ge 1$. For the classical Collatz case ($p = 3$, $\alpha = 1$, $q = 1/2$), the parametric Kirchhoff eigenvalue is
+\begin{equation}
+  \lambda_p(\alpha) \;=\; \frac{p^{\alpha - 1}}{2^\alpha - 1},
+\end{equation}
+defined in \leandeclline{CollatzAnalytic/KrasikovTelescopingLiftBase.lean}{29}{kirchhoffLamP}. Notice that $\lambda_3(1) = 3^0 / (2^1 - 1) = 1$ sits exactly at the critical balance point.
+
+At precision $M$ (meaning modulo $p^M$), iterating the normalised backward transfer operator from the flat starting vector $g_0 \equiv 1$ yields a positive density $H_M(u) > 0$ on the active residue classes modulo $p^M$ whose average value is exactly $1$. You can think of $H_M(u)$ as measuring how crowded the $p$-adic neighbourhood of $u$ is after $M$ backward steps:
+\begin{itemize}[leftmargin=1.8em]
+  \item $H_M(u) = 1$ means perfectly uniform (Haar-like) spread.
+  \item $H_M(u) \gg 1$ means a \emph{hot spike}: extra backward paths pile up near $u$.
+  \item $H_M(u) \ll 1$ means a \emph{cold trough}: very few short backward paths reach $u$.
+\end{itemize}
+
+\begin{intuitionbox}[Why the Coldest Point Controls Everything]
+In the Krasikov--Lagarias inequality, a hypothetical small seed escaping backward reach corresponds to a \emph{cold trough} where $H_M(u)$ shrinks exponentially fast with $M$. We measure the worst cold trough at depth $M$ by its \textbf{finite-level upper local dimension}
+\[
+  d_M(p, \alpha) \;=\; 1 - \frac{\ln\!\bigl(\min_u H_M(u)\bigr)}{M \ln p},
+\]
+and take the limit $d_{\max}(\nu_{p,\alpha}) = \lim_{M \to \infty} d_M(p, \alpha)$. If $H_M$ stays subexponentially away from $0$, then $d_{\max} = 1$. If the coldest trough shrinks like $p^{-\gamma M}$ with $\gamma > 0$, then $d_{\max} = 1 + \gamma > 1$.
+\end{intuitionbox}
+
+\textbf{Open Problem $Q_1$} asks whether the classical Collatz parameter $(p, \alpha) = (3, 1)$ avoids exponential cold troughs completely. By the machine-checked Fekete spectral collapse (\texttt{SB \#638}, \leandeclline{CollatzAnalytic/KrasikovFeketeSpectralCollapseCore.lean}{664}{krasikov_fekete_spectral_collapse_and_jensen_escape_core}) and the odometer-shell equivalence (\texttt{SB \#685}, \leandeclline{CollatzAnalytic/KrasikovOdometerShellAndHenselOverlapCore.lean}{612}{dMaxDensity_eq_and_one_iff}), the Krasikov--Lagarias Bellman spectral radius $\rho_*(p, \alpha) \in (0, 1]$ satisfies the exact identity
+\begin{equation}
+  d_{\max}(\nu_{p, \alpha}) \;=\; 1 - \frac{\ln \rho_*(p, \alpha)}{\ln p},
+  \qquad\text{so that}\qquad
+  \rho_*(3, 1) = 1 \;\Longleftrightarrow\; d_{\max}(\nu_{3, 1}) = 1.
+\end{equation}
+Equivalently, $\rho_*(p, \alpha)$ is the exponential survival rate of the minimum density: if there were any exponent $r < 1$ such that $\min_u H_M(u) \ge c\,r^M$ for all $M$, then $\rho_*(p, \alpha) \ge r$. Proving $\rho_*(3, 1) = 1$ means proving that for every $\varepsilon > 0$, the coldest residue class at level $M$ never falls below $C_\varepsilon (1 - \varepsilon)^M$.
+
+\begin{remark}[Honest Calibration Against Frozen Controls]
+Not every $(p, \alpha)$ satisfies $\rho_*(p, \alpha) = 1$! When $\alpha$ is large enough, the stationary measure $\nu_{p,\alpha}$ \emph{freezes} (becomes mutually singular with $p$-adic Haar measure) and $\rho_*(p, \alpha)$ drops strictly below $1$. Throughout this project we compare four canonical test regimes:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \textbf{Unfrozen target:} \texttt{p3\_a1} ($p = 3$, $\alpha = 1$, $q = 1/2$; exact $Q_1$ target) and \texttt{p5\_twin} ($p = 5$, $\alpha = s_*(5) \approx 0.6509$; the $p = 5$ critical twin).
+  \item \textbf{Frozen controls:} \texttt{p3\_a2} ($p = 3$, $\alpha = 2$, $q = 1/4$) and \texttt{p5\_a1} ($p = 5$, $\alpha = 1$, $q = 1/2$).
+\end{itemize}
+Any claimed proof of $Q_1$ that fails to distinguish \texttt{p3\_a1} and \texttt{p5\_twin} from \texttt{p3\_a2} and \texttt{p5\_a1} (and from the martingale counterexample \texttt{SB \#677} in Section~\ref{sec:sb677}) is automatically disqualified.
+\end{remark}
+
+\section{The Four-Regime Open Strip and \texorpdfstring{$r_{\mathrm{crit}}$}{r\_crit} Bifurcation}
+\label{sec:open_strip}
+
+Before attacking $Q_1$ directly, it helps to see where $(p, \alpha) = (3, 1)$ sits inside the exact phase diagram for general odd primes $p \ge 3$ and exponents $\alpha > 0$. Three analytic thresholds divide $(0, \infty)$ into four distinct regimes, plotted side by side in Figure~\ref{fig:w3_open_strip}A:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Kakutani singularity threshold} $s_{\mathrm{sing}}(p) = \log_2\!\bigl(p / (p - 1)\bigr)$: below this value, even the hottest corner weight stays bounded.
+  \item \textbf{Kirchhoff unit-eigenvalue root} $s_*(p)$: the unique solution of $\lambda_p(\alpha) = 1$, i.e.\ $p^{\alpha - 1} = 2^\alpha - 1$. At $p = 3$, $s_*(3) = 1$ exactly; at $p = 5$, $s_*(5) \approx 0.6509$; at $p = 7$, $s_*(7) \approx 0.3735$.
+  \item \textbf{Kahane--Peyri\`ere (KP) freezing threshold} $\alpha_{\mathrm{KP}}(p)$: the unique root where the similarity dimension $s_{\mathrm{sim}}(p, \alpha)$ drops to $1$, defined formally in \leandeclline{CollatzAnalytic/KrasikovRank1PullbackJensenNoGoAndKPDualityCore.lean}{590}{kpFreeEnergy}. Above $\alpha_{\mathrm{KP}}(p)$, the measure freezes unconditionally ($\rho_*(p, \alpha) < 1$; \texttt{SB \#650}).
+\end{enumerate}
+
+A fourth threshold, the exact \textbf{$L^2$-criticality root}
+\[
+  s_{f2}(p) \;=\; \log_2\!\left(\frac{p + 1}{p - 1}\right),
+\]
+formalised in \leandeclline{CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean}{59}{sF2P}, marks where the Kahane--Peyri\`ere free energy $f_{p,\alpha}(s) = s \ln(2^\alpha - 1) - \ln(2^{\alpha s} - 1) - (1 - s)\ln p$ vanishes at $s = 2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_w3_1_open_strip_and_local_dim_barrier.png}
+\caption{\textbf{Wall~3 $Q_1$ Open-Strip Phase Map, $r_{\mathrm{crit}}(p, \alpha)$ Bifurcation, and Abstract-Martingale Blindness.} \textbf{(A)} Horizontal stacked phase map across exponent $\alpha \in [0, 1.62]$ (linear scale, ticks every $0.2$, dimensionless) for odd primes $p = 3$ (top row), $p = 5$ (middle row), and $p = 7$ (bottom row). Grey bars denote the sub-singular regime $\alpha < s_{\mathrm{sing}}(p)$ (black circles: $0.5850, 0.3219, 0.2224$); light-blue bars denote the supercritical regime $(s_{\mathrm{sing}}(p), s_*(p))$ (blue squares: $1.0000, 0.6509, 0.3735$); hatched gold bars denote the open strip $[s_*(p), \alpha_{\mathrm{KP}}(p)]$ (orange triangles: $1.3551, 0.7942, 0.5638$); solid orange bars denote the unconditionally KP-frozen regime $\alpha > \alpha_{\mathrm{KP}}(p)$ (\texttt{SB \#650}). Teal diamonds mark the $L^2$ root $s_{f2}(p) = \log_2((p+1)/(p-1))$ ($1.0000, 0.5850, 0.4150$). For $p = 3$, $s_{f2}(3) = s_*(3) = 1$; for $p = 5$, $s_{f2}(5) < s_*(5)$; and for $p = 7$, $s_{f2}(7) = 0.4150$ splits the open strip strictly in two ($s_*(7) < s_{f2}(7) < \alpha_{\mathrm{KP}}(7)$). \textbf{(B)} Exact analytic bifurcation curves of the unique right root $r_{\mathrm{crit}}(p, \alpha) > 1$ of $f_{p,\alpha}(r) = 0$ (\texttt{SB \#689}) versus exponent $\alpha \in [0.30, 1.42]$ (ticks every $0.2$) and moment order $r_{\mathrm{crit}} \in [0.92, 3.05]$ (ticks at $1.0, 1.5, 2.0, 2.5, 3.0$; linear scales, dimensionless). Curves show $p = 3$ (solid blue), $p = 5$ (dashed teal), and $p = 7$ (dash-dotted purple), with filled circles marking $(s_*(p), r_{\mathrm{crit}}(p, s_*(p)))$, a horizontal dotted orange line at $L^2$-criticality $r = 2$, a shaded gold band for $r \in (1, 2)$, and a teal diamond at $(s_{f2}(7), 2) = (0.4150, 2)$. This confirms that $r_{\mathrm{crit}} \in (1, 2)$ holds on the entire open strip $(s_*(p), \alpha_{\mathrm{KP}}(p))$ for $p = 3$ and $p = 5$, whereas $p = 7$ crosses $r = 2$ strictly inside the strip. \textbf{(C)} Finite-depth upper local dimension $d_M = 1 - \ln(\min_u H_M(u))/(M \ln 3)$ (vertical axis, linear scale, ticks at $1, 2, 3, 4, 5$, dimensionless) versus tree depth $M \in \{1, \dots, 10\}$ (horizontal axis, integer ticks). The dash-dotted orange curve with squares tracks the frozen control \texttt{p3\_a2} ($\alpha = 2$, dropping from $3.84$ to $2.04$); the solid blue curve with circles tracks the unfrozen $Q_1$ target \texttt{p3\_a1} ($\alpha = 1$, drifting from $2.14$ to $1.30$ toward the dotted teal $Q_1$ target $d_{\max} = 1$); and the dashed purple curve with triangles plots the \texttt{SB \#677} $L^2$-bounded unit-mean Mandelbrot cascade ($w_{\mathrm{hi}} = 101/100$, $\mathbb{E}[W^2] = 10099/10000 = 1.0099 < 3$), which sits completely flat at $d_M = 1 + \ln 100 / \ln 3 = 5.1918$. Ground-truth takeaway: abstract $L^2$-boundedness never prevents an exponentially deep cold trough, so any valid proof of $Q_1$ must exploit arithmetic $(2, p)$ overlap.}
+\label{fig:w3_open_strip}
+\end{figure}
+
+Figure~\ref{fig:w3_open_strip}A makes a striking number-theoretic distinction visible immediately:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item For $p = 3$, the $L^2$ threshold coincides with $s_*(3) = 1.0000$, and the open strip stretches across $[1.0000, 1.3551]$.
+  \item For $p = 5$, $s_{f2}(5) = 0.5850$ lies strictly \emph{to the left} of the open strip $[0.6509, 0.7942]$.
+  \item For $p = 7$, the ordering flips: $s_*(7) = 0.3735 < s_{f2}(7) = 0.4150 < \alpha_{\mathrm{KP}}(7) = 0.5638$, so $s_{f2}(7)$ splits the open strip strictly in two!
+\end{itemize}
+
+In Figure~\ref{fig:w3_open_strip}B, we plot the exact right root $r_{\mathrm{crit}}(p, \alpha) > 1$ satisfying $f_{p,\alpha}(r_{\mathrm{crit}}) = 0$. Theorem \leandeclline{CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean}{300}{open_strip_rcrit_bifurcation} (\texttt{SB \#689}) proves unconditionally that inside the open strip, $f_{p,\alpha}(r) < 0$ for all $1 < r < r_{\mathrm{crit}}$ and $f_{p,\alpha}(r) > 0$ for all $r > r_{\mathrm{crit}}$, with $r_{\mathrm{crit}} < 2 \iff s_{f2}(p) < \alpha$. On $p = 3$ and $p = 5$, the entire open strip lies strictly inside the gold band $r_{\mathrm{crit}} \in (1, 2)$ (for instance, at $p = 5, \alpha = s_*(5)$, $r_{\mathrm{crit}} \approx 1.5363$), whereas for $p = 7$ the purple curve pierces the dotted $r = 2$ line at $s_{f2}(7) = 0.4150$ strictly inside the strip.
+
+\begin{leanbox}[Why Sub-Unit $L^q$ Bounds Cannot Tighten $\alpha_{\mathrm{KP}}(p)$ (\texttt{SB \#689})]
+Inside the open strip, H\"older's inequality forces $\mathbb{E}[H^q] \ge \mathbb{E}[H^r]^{-(1-q)/(r-1)}$ for every $0 < q < 1 < r$ whenever $\mathbb{E}[H] = 1$. Whenever a uniform $L^r$ moment bound exists (as proved unconditionally for \texttt{p3\_a1}), no sub-unit $L^q$ moment-decay argument of any depth can force $\rho_*(p, \alpha) < 1$ (\leandeclline{CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean}{440}{holder_lq_lower_bound_and_p3_a1_nogo}). Moreover, even multi-step $k$-grouped coalesced $L^q$ bounds lose their finite-$m_{\mathrm{in}}$ wrap overlap as $m_{\mathrm{in}} \to \infty$ and converge monotonically back up to $\exp(k f_{p,\alpha}(q))$ (\leandeclline{CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean}{499}{fixed_k_odometer_col_qsum_liminf_ge_exp_kf}).
+\end{leanbox}
+
+\section{Why Abstract Martingales Fail (\texorpdfstring{\texttt{SB \#677}}{SB \#677})}
+\label{sec:sb677}
+
+A very natural first instinct on hearing ``$H_M$ is a positive unit-mean martingale bounded in $L^2$'' is to reach for classical probability: Doob's maximal inequality, BMO/Muckenhoupt $A_p$ weights, or Frostman energy. Theorem \texttt{SB \#677} (\leandeclline{CollatzAnalytic/KrasikovSpineTiltInvarianceAndBulkDecouplingCore.lean}{271}{krasikov_spine_tilt_invariance_and_bulk_decoupling_core}) puts an exact, machine-checked stop sign in front of that instinct.
+
+Consider a simple $p$-adic branching (Mandelbrot) cascade on a ternary tree where every child multiplies its parent's density independently by either a tiny cold weight $c = 1/100$ (with probability $p_{\mathrm{bad}} = 1/100$) or a mild compensating weight
+\[
+  w_{\mathrm{hi}} \;=\; \frac{1 - p_{\mathrm{bad}} c}{1 - p_{\mathrm{bad}}} \;=\; \frac{101}{100}
+\]
+(with probability $99/100$). It satisfies every abstract hypothesis people try to use:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item Exact unit mean: $\mathbb{E}[W] = 1$.
+  \item Uniform $L^2$-boundedness: $\mathbb{E}[W^2] = 10099/10000 = 1.0099 < 3$, so $\sup_M \mathbb{E}[H_M^2] \le 20198/19901 \approx 1.0149$.
+  \item Exact spine-tilt renewal invariance, matching the abstract projection structure of $H_M$.
+\end{itemize}
+Yet following the single cold branch ($W = 1/100$ at every step) gives $\min H_M = 100^{-M}$. As Figure~\ref{fig:w3_open_strip}C demonstrates, its finite-level local dimension sits completely flat at
+\[
+  d_M \;=\; 1 + \frac{\ln 100}{\ln 3} \;=\; 5.1918
+\]
+for every depth $M \ge 1$! By contrast, the unfrozen Collatz target \texttt{p3\_a1} drops smoothly from $d_1 = 2.14$ to $d_{10} = 1.30$ toward the dotted teal line $d_{\max} = 1$, while the frozen control \texttt{p3\_a2} remains elevated ($d_1 = 3.84$ to $d_{10} = 2.04$). Because an $L^2$-bounded cascade can hide an exponentially cold branch inside a measure-zero set of leaves, \textbf{no abstract martingale, BMO, or Frostman theorem can prove $Q_1$}. A successful proof must use genuine \emph{arithmetic $(2, p)$ overlap} between distinct backward branches.
+
+\section{The Unconditional Lean 4 Ladder (\texorpdfstring{\texttt{SB \#638}--\texttt{\#690}}{SB \#638--\#690})}
+\label{sec:lean_ladder}
+
+Every positive structural theorem we rely on is machine-checked in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{maxHeartbeats} overrides. Table~\ref{tab:w3_ladder} summarises the Wall~3 $Q_1$ ladder from \texttt{SB \#638} through Wave~L9's \texttt{SB \#690}, giving the exact theorem line numbers on disk.
+
+\renewcommand{\arraystretch}{1.20}
+\small
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}p{6.75cm} @{}}
+\toprule
+\textbf{Milestone} & \textbf{Principal Declaration (Exact Line)} & \textbf{Unconditional Content} \\
+\midrule
+\endhead
+\texttt{SB \#638} & \leandeclline{CollatzAnalytic/KrasikovFeketeSpectralCollapseCore.lean}{664}{krasikov_fekete_spectral_collapse_and_jensen_escape_core} & Exact 4-way Fekete Krasikov spectral collapse and log-Jensen $q$-escape lower bound. \\
+\texttt{SB \#650} & \leandeclline{CollatzAnalytic/KrasikovHaarMutualSingularityCore.lean}{169}{krasikov_kahane_peyriere_kl_rigidity_and_mutual_singularity_core} & Kahane--Peyri\`ere KL rigidity, mutual singularity for $\alpha > \alpha_{\mathrm{KP}}(p)$, and $\mu_3 = 1$ characterisation. \\
+\texttt{SB \#670} & \leandeclline{CollatzAnalytic/KrasikovRank1PullbackJensenNoGoAndKPDualityCore.lean}{690}{krasikov_rank1_odometer_pullback_jensen_nogo_and_kp_duality} & Rank-1 odometer pullback, pure-Jensen negative-moment no-go, and exact KP duality. \\
+\texttt{SB \#677} & \leandeclline{CollatzAnalytic/KrasikovSpineTiltInvarianceAndBulkDecouplingCore.lean}{271}{krasikov_spine_tilt_invariance_and_bulk_decoupling_core} & Spine-tilt renewal invariance and $L^2$-bounded Mandelbrot cascade counterexample ($d_{\max} = 5.1918$). \\
+\texttt{SB \#681} & \leandeclline{CollatzAnalytic/KrasikovCoveringEntropyAndMinSumShiftCore.lean}{634}{krasikov_covering_entropy_and_min_sum_shift_core} & Covering-entropy floor and minimum-sum shift representation of $H_M(u)$. \\
+\texttt{SB \#682} & \leandeclline{CollatzAnalytic/KrasikovEntryBandBellmanConeInvarianceCore.lean}{699}{krasikov_entry_band_bellman_cone_invariance_core} & Entry-band Bellman cone invariance and exact level-1 radii ($2/7$ on $p=3$, $2206/13981$ on $p=5$). \\
+\texttt{SB \#683} & \leandeclline{CollatzAnalytic/KrasikovEntryBandDualMeasureAndMinmaxCore.lean}{489}{krasikov_entry_band_dual_measure_and_minmax_core} & Dual-measure Collatz--Wielandt minmax duality and Doob invariance on the entry band. \\
+\texttt{SB \#684} & \leandeclline{CollatzAnalytic/KrasikovEntryBandSchurAndWrapStepCore.lean}{639}{krasikov_entry_band_schur_and_wrap_step_core} & Schur-complement pole elimination, wrap-step ratios, and parent-fibre log-Lipschitz bounds. \\
+\texttt{SB \#685} & \leandeclline{CollatzAnalytic/KrasikovOdometerShellAndHenselOverlapCore.lean}{673}{krasikov_odometer_shell_and_hensel_overlap_core} & Exact $d_{\max} = 1 \iff \rho_* = 1$ bridge and dead-$p^2$-shell-removed Hensel overlap bound. \\
+\texttt{SB \#686} & \leandeclline{CollatzAnalytic/KrasikovAffineCarryRotationAndPoleNoGoCore.lean}{705}{krasikov_affine_carry_rotation_and_pole_nogo_core} & Joint affine carry-rotation bounds and Kakutani pole conditional-law no-go. \\
+\texttt{SB \#687} & \leandeclline{CollatzAnalytic/KrasikovCappedRatioAndHotPoleStepExclusionCore.lean}{647}{krasikov_capped_ratio_and_hot_pole_step_exclusion_core} & Subexponential capped-ratio criterion implying $Q_1$ and hot-pole step exclusion. \\
+\texttt{SB \#688} & \leandeclline{CollatzAnalytic/KrasikovFibreEntropyAndTailShiftCore.lean}{669}{krasikov_fibre_entropy_and_tail_shift_core} & Cold-fibre entropy floors and non-Wieferich tail-shift carry bounds for $p = 3, 5$. \\
+\texttt{SB \#689} & \leandeclline{CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean}{612}{krasikov_open_strip_moments_and_sub_unit_nogo_core} & Open-strip $r_{\mathrm{crit}}$ bifurcation, H\"older $L^r \to L^q$ no-go, and fixed-$k$ odometer $L^q$ liminf. \\
+\texttt{SB \#690} & \leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean}{702}{syracuseRelFibreMonoAndModP2Tax_core} & Relative-fibre monotonicity $r_d(m) \le r_d(m+1)$, $r_d(m_0)^{1/d} \le \rho_*$, and \texttt{REQ-06} \texttt{mod 9}/\texttt{mod 27} prefix tax. \\
+\bottomrule
+\caption{\textbf{Unconditional Wall~3 $Q_1$ Lean \texttt{v4.36.0} Ladder (\texttt{SB \#638}--\texttt{\#690}).} Every cited theorem compiles with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{maxHeartbeats} overrides.}
+\label{tab:w3_ladder}
+\end{longtable}
+\normalsize
+
+Two highlights from Wave~L9 (\texttt{SB \#690}) deserve special explanation. First, the \textbf{relative-fibre ratio} compares $H_{m+d}(u)$ to its own ancestor $H_m(u \bmod p^m)$: its minimum $r_d(m) = \min_u H_{m+d}(u) / H_m(u \bmod p^m)$ is provably \emph{monotonically non-decreasing} in $m$ ($r_d(m) \le r_d(m + 1)$), while the maximum $R_d(m)$ is non-increasing, yielding the unconditional telescoping floor
+\[
+  r_d(m_0)^{1/d} \;\le\; \rho_*(p, \alpha)
+\]
+(\leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean}{164}{relFibreMin_rpow_le_feketeKrasikovFloor_and_dMax}). Certified rational witnesses establish $r_1(1) = 2/7 < r_1(2) = 5240/15257$ for \texttt{p3\_a1} (\leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean}{407}{p3_a1_relFibre_witness}), $r_1(1) = 4/91 < r_1(2) = 53493568/1146723055$ for \texttt{p3\_a2} (\leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean}{503}{p3_a2_relFibre_witness}), and $r_1(1) = 2206/13981$ for \texttt{p5\_a1} (\leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean}{600}{p5_a1_relFibre_witness}).
+
+Second, \texttt{SB \#690} explains the striking rotating lock observed in \texttt{REQ-06} via exact arithmetic modulo $9$ and $27$ (\leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxBase.lean}{614}{mod27_double_prefix_tax_p3}, \leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxBase.lean}{643}{req06_mod9_consecutive_levels_disjoint}). Every prime $p$ carries a dead class modulo $p^2$ forcing $k_1 \ge 2 \operatorname{ord}_p(2)$ ($k_1 \ge 4$ on $v \equiv 7 \pmod 9$ for $p = 3$; $k_1 \ge 8$ on $v \equiv 11 \pmod{25}$ for $p = 5$).
+
+\section{What \texorpdfstring{\texttt{REQ-01}--\texttt{REQ-13}}{REQ-01--REQ-13} and \texorpdfstring{\texttt{DE-0512}--\texttt{DE-0525}}{DE-0512--DE-0525} Taught Us}
+\label{sec:req_de_lessons}
+
+Figure~\ref{fig:w3_prefix_tax} brings together the three sharpest quantitative lessons from our Waves~L8--L9 investigation of the colleague diagnostics \texttt{REQ-06}, \texttt{REQ-12}, and \texttt{REQ-13}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_w3_2_prefix_tax_and_rel_fibre_bounds.png}
+\caption{\textbf{\texttt{REQ-06} Prefix-Tax Turnover, \texttt{SB \#690} Relative-Fibre Monotonicity, and \texttt{DE-0524} Numerical Verification Pitfall.} \textbf{(A)} Uncovered hole count on the slice $S = 2M + 3$ (left vertical axis, linear scale, ticks every $200$, exact count) versus step count $M \in [8, 22]$ (horizontal axis, integer ticks every $2$). Solid blue circles with shaded area show exact streaming-DP counts for $M = 8$--$19$ ($22, 48, 90, 175, 335, 565, 831, 1{,}029, 1{,}182, 1{,}110, 770, 430$); hollow blue diamonds with dashed connector show the \texttt{DE-0497} continuation points for $M = 20$--$22$ ($183, 43, 12$). The dotted teal curve with squares (right vertical axis, linear scale, ticks at $88, 92, 96, 100\%$) tracks the share of holes locked onto the rotating dead class $w \equiv 2^{S-2} \pmod 9$, reaching exactly $100\%$ for $M = 16$--$19$, with zero surviving parents ($\mathrm{surv}(M-1 \to M) = 0$) across all $M = 9$--$19$ (\texttt{SB \#690}). \textbf{(B)} Comparison of the \texttt{SB \#690} relative-fibre monotonicity ladder $r_1(m)$ (horizontal axis: level $m = 1$--$10$) against finite-$B$ entry-band Bellman radii $\rho_B(3, \alpha)$ from \texttt{REQ-13} (horizontal axis: truncation $B = 3$--$14$; ticks every $2$; vertical axis: linear scale from $0.0$ to $1.05$, ticks every $0.2$, dimensionless). Solid blue circles show $\rho_B(3, 1)$ ($0.5759 \to 0.9249$, satisfying $B(1 - \rho_B) \approx 1.05$ at $B = 14$); dashed orange squares show frozen $\rho_B(3, 2)$ ($0.1759 \to 0.5743$); solid teal triangles show $r_1(m)$ for \texttt{p3\_a1} ($2/7 = 0.2857 \to 5240/15257 = 0.3434 \to 0.3796$); dash-dotted slate inverted triangles show $r_1(m)$ for \texttt{p3\_a2} ($4/91 = 0.0440 \to 53493568/1146723055 = 0.0466 \to 0.0469$); and the dotted purple horizontal line marks the multi-step \texttt{SB \#684} benchmark $r_7(8)^{1/7} = 0.7314 > 1/2$. \textbf{(C)} Exact diagnosis of the \texttt{DE-0524} \texttt{f64} subnormal underflow bug at $p = 3, K = 4$ versus truncation level $B \in \{3, \dots, 12\}$ (integer ticks; vertical axis: spectral radius from $0.0$ to $0.78$, ticks every $0.2$, dimensionless). Solid orange circles (\texttt{p3\_a1}) and solid purple triangles (\texttt{p3\_a2}) reproduce the spurious \texttt{REQ-12} jump at $B = 11 \to 12$ ($0.200 \to 0.300 \to 0.690$ and $0.0353 \to 0.141 \to 0.360$), while dashed blue squares and dotted teal inverted triangles show the dead-flat exact global upper bound $\rho_{\mathrm{lo}} \le w_4$ ($0.2000$ and $0.0353$). The shaded orange band highlights $B = 11$--$12$, where IEEE-754 underflow silently drops $Z(11) = 2{,}499$ and $Z(12) = 2{,}074$ zero-closure states; the upper-left callout records \texttt{REQ-13}'s linear $K = 5$ truncation penalty $\Delta[B(1 - \rho_B)] \approx +0.031 B$ ($0.087$ at $B = 4$ to $0.421$ at $B = 14$). Ground-truth takeaway: neither \texttt{REQ-06} hole turnover nor finite-$K$ Bellman jumps yield a non-circular closure of $Q_1$.}
+\label{fig:w3_prefix_tax}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{\texttt{REQ-06} turnover is an exact prefix-tax recursion (Figure~\ref{fig:w3_prefix_tax}A, \texttt{DE-0523}):} The dramatic rise and fall of uncovered holes on $S = 2M + 3$ (peaking at $1{,}182$ at $M = 16$, then collapsing to $1{,}110, 770, 430$ at $M = 17$--$19$, with \texttt{DE-0497} continuation $183, 43, 12$ at $M = 20$--$22$) looks tantalisingly like covering closure. In fact, $100\%$ of holes at $M = 16$--$19$ sit on the rotating dead class $w \equiv 2^{S-2} \pmod 9$. Because $2^{2M+1}/2^{2M-1} = 4 \not\equiv 1 \pmod 9$, zero parents can ever survive into the next level ($\mathrm{surv}(M-1 \to M) = 0$). Yet the exact same prefix tax holds verbatim on frozen slices, and every recursive step drops the covering budget $\delta$ by $2$ (for $p = 3$) or $4$ (for $p = 5$).
+  \item \textbf{Relative-fibre monotonicity still leaves a finite-$B$ gap (Figure~\ref{fig:w3_prefix_tax}B, \texttt{DE-0523}):} Although $r_1(m)$ climbs cleanly on \texttt{p3\_a1} ($0.2857 \to 0.3796$) and beats \texttt{p3\_a2} ($0.0440 \to 0.0469$) by an order of magnitude, single-step $r_1(m)$ plateaus near $0.38$, while the multi-step \texttt{SB \#684} witness $r_7(8)^{1/7} = 0.7314$ still falls short of $1$. Meanwhile, the true untruncated Bellman radii $\rho_B(3, 1)$ climb as $1 - 1.05 / B$ ($0.576$ at $B = 3$ to $0.925$ at $B = 14$), leaving the crucial question of whether $B(1 - \rho_B)$ stays bounded or slowly escapes completely open.
+  \item \textbf{How \texttt{f64} underflow fooled \texttt{REQ-12} (Figure~\ref{fig:w3_prefix_tax}C, \texttt{DE-0524}):} At $p = 3, K = 4$, the $1$-branch rational fixed point $u_* = 1/13$ forces the exact global Bellman radius to remain $\le w_4$ ($0.2000$ at $\alpha = 1$; $0.0353$ at $\alpha = 2$) for \emph{every} $B \ge 2$. Yet in \texttt{req12\_engine.rs}, normalising by the mean and skipping zero entries allowed $v(u_*)$ to decay into IEEE-754 subnormals once the live bulk component percolated at $B = 11$, silently dropping $Z(11) = 2{,}499$ and $Z(12) = 2{,}074$ states and producing spurious jumps to $0.300 \to 0.690$ (\texttt{p3\_a1}) and $0.141 \to 0.360$ (\texttt{p3\_a2})! Exact rational and log-space support tracking must always guard finite-$K$ Bellman experiments. Moreover, \texttt{REQ-13}'s comparison of $K = 5$ against $K = \infty$ on \texttt{p3\_a1} reveals a clean linear truncation penalty $\Delta[B(1 - \rho_B)] \approx +0.031 B$ ($0.087$ at $B = 4$ to $0.421$ at $B = 14$).
+\end{itemize}
+
+Table~\ref{tab:de_512_525} catalogues the complete Waves~L1--L9b barrier sequence \texttt{DE-0512}--\texttt{DE-0525} (excluding Wall~1 entry \texttt{DE-0514}) so readers can verify at a glance which mechanisms have already been ruled out.
+
+\renewcommand{\arraystretch}{1.16}
+\small
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{1.65cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{9.1cm} @{}}
+\toprule
+\textbf{ID} & \textbf{Attack Family / Diagnostic} & \textbf{Core Refutation / Lesson} \\
+\midrule
+\endhead
+\texttt{DE-0512} & Typical-slice $E_2$ excess & Raw second-moment excess and \texttt{mod $p^2$} cutoff rotation fail in the pre-covering $p = 5$ gap. \\
+\texttt{DE-0513} & Conditioned Hensel overlap & Dead-$p^2$-shell-removed recursion yields exact identities (\texttt{SB \#685}) but no contraction past $1$. \\
+\texttt{DE-0515} & Affine carry rotation & Joint $Z = 2^{S_L}(y - c_L) \bmod p^d$ small-ball avoidance stalls on pole chains (\texttt{SB \#686}). \\
+\texttt{DE-0516} & Cold-cone $v_p$-shell avoidance & Ancestor-tree multiplicative budgets yield conditional \texttt{SB \#687} criteria, not an unconditional cap. \\
+\texttt{DE-0517} & Cold-fibre word entropy & Short-sum dominance and non-Wieferich tail shifts formalise \texttt{SB \#688} without closing $Q_1$. \\
+\texttt{DE-0518} & \texttt{REQ-09} $\log(M)/M$ intercept & Zero-crossing occurs at $\alpha_{\mathrm{KP}}(p)$, confirming KP freezing rather than $s_*(p)$. \\
+\texttt{DE-0519} & Open-strip $L^q$ / $L^r$ moments & Fixed-$k$ coalesced $L^q$ loses wrap overlap; H\"older blocks $L^q$ proofs (\texttt{SB \#689}). \\
+\texttt{DE-0520} & \texttt{REQ-10} convergent jumps & Synchronised $p = 3$ dips stem from path-multiplicity surges at constant $\Delta S_{\min} = +2$, not Diophantine resonance. \\
+\texttt{DE-0521} & Near-min-sum local swaps & Zero Hamming-2 $S$-preserving swaps exist; fixed-$j$ shells lose mass linearly as $\mathrm{mean}_j$ drifts at $+0.313/M$. \\
+\texttt{DE-0522} & Bulk saddle character spectrum & Fixed-sum multiplicative character projections fail to close the global saddle ratio. \\
+\texttt{DE-0523} & \texttt{REQ-06} \texttt{mod 9/27} turnover & Exact prefix-tax recursion mirrors frozen slices; relative-fibre ratio tracks $d_{\mathrm{full}}$ (\texttt{SB \#690}). \\
+\texttt{DE-0524} & \texttt{REQ-12} $K = 4, 5$ Bellman jump & Zero-closure percolation + \texttt{f64} underflow dropped $Z(11)=2{,}499$, $Z(12)=2{,}074$; \texttt{REQ-13} adds $+0.031 B$ at $K = 5$. \\
+\texttt{DE-0525} & Strip periodic orbits & Single-word cycle means give lower bounds only; $0/337$ ($p=3,5$) and $0/336$ ($p=7$) orbits match $\arg\min H_M$. \\
+\bottomrule
+\caption{\textbf{Waves~L1--L9b Wall~3 $Q_1$ Barrier Summary (\texttt{DE-0512}--\texttt{DE-0525}, excluding Wall~1 \texttt{DE-0514}).} Live repository catalogue spans \texttt{DE-0001}--\texttt{DE-0525} and \texttt{AF-0001}--\texttt{AF-0007} across \texttt{87} Wall~3 $Q_1$ families (\texttt{14} \texttt{RETIRED}, \texttt{73} active).}
+\label{tab:de_512_525}
+\end{longtable}
+\normalsize
+
+\section{The Exact Remaining Open Cliff Face}
+\label{sec:open_cliff}
+
+\begin{barrierbox}[What It Would Actually Take to Prove $Q_1$ (\texttt{collatz\_conjecture\_closed = false})]
+Pulling together \texttt{SB \#677}, \texttt{SB \#681}, \texttt{SB \#689}, \texttt{SB \#690}, and \texttt{DE-0521}--\texttt{DE-0525} leaves the true mathematical obstacle sharply exposed. Any genuine proof of $\rho_*(3, 1) = 1$ must simultaneously:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item Beat the \texttt{SB \#677} $L^2$-bounded Mandelbrot cascade ($d_{\max} = 5.1918$) using explicit \textbf{arithmetic $(2, p)$ overlap} rather than abstract martingale or Frostman bounds.
+  \item Control the \textbf{global bulk saddle ratio} $N_M(u_M^*, S) / \mathbb{E}_u[N_M(\cdot, S)]$ at $S = s_*(\alpha) M + O(\sqrt{M})$ across full-length paths (with Hamming spread $\approx 0.68 M$), because fixed-$j$ shells lose mass linearly (\texttt{DE-0521}) and bounded-depth local swaps have Haar probability $p^{-(L+r)}$.
+  \item Separate unfrozen \texttt{p3\_a1} and \texttt{p5\_twin} sharply from frozen \texttt{p3\_a2} and \texttt{p5\_a1} without relying on truncated $K < K_0(p)$ artefacts (\texttt{DE-0524}).
+\end{enumerate}
+\end{barrierbox}
+
+\textbf{Companion Manuscripts in This Repository.} For readers exploring the adjacent pillars of the same \texttt{992}-declaration (\texttt{690} SB + \texttt{302} PT) Lean \texttt{v4.36.0} release (\texttt{v1.69.0}):
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \nolinkurl{COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf}: Undergraduate overview of the full formalisation, strict-ballot reduction, and \texttt{96.37\%} Mellin bit-clearance.
+  \item \nolinkurl{KIRCHHOFF_PADIC_OPERATORS_AND_SUBSHIFT_OBSTRUCTIONS.pdf}: Technical monograph on exact $p$-adic Kirchhoff operators (\texttt{\#389}, \texttt{\#421}, \texttt{\#623}--\texttt{\#628}) and the Wave~L9 update (\texttt{SB \#686}--\texttt{\#690}).
+  \item \nolinkurl{WALL1_UNCONDITIONAL_MELLIN_CLEARANCE_AND_BARRIER_ATLAS.pdf}: Full Wall~1 preprint with four $300$-DPI figures and bibliography.
+  \item \nolinkurl{STRICT_BALLOT_PHASE_TRANSITIONS_AND_ZERO_AXIOM_BLOCKCOUNT_EXCLUSION.pdf}: Sharp $k_{00}$ and 2D $(k_{00}, k_{000})$ phase transitions (\texttt{\#620}--\texttt{\#622}).
+  \item \nolinkurl{../../post-tao-density-bridge/docs/POST_TAO_NATURAL_DENSITY_FINITE_N_AND_ODDC_TRANSFER.pdf}: Standalone Paper~I covering Tao Remark~1.16 closure, finite-$N$ ergodic stopping-time bounds, \texttt{PT \#301}'s slow-growth quantitative natural-density rates (\ptdeclline{PostTaoBridge/OddCSlowGrowthQuantNatDensityRateCore.lean}{623}{odd_c_slow_growth_quant_nat_density_rate_core}), and \texttt{PT \#302}'s all-$\tau \in (0, 1)$ stretched-exponential rates (\ptdeclline{PostTaoBridge/OddCAllTauStretchedExpNatDensityRateCore.lean}{593}{odd_c_all_tau_stretched_exp_nat_density_rate_core}).
+\end{itemize}
+
+\paragraph{Independent Verification Commands.} Run from the repository root:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \nolinkurl{nice -n 15 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 stern-brocot-delta2-cycles/simulations/generate_wall3_manuscript_figures.py} (regenerates Figures~\ref{fig:w3_open_strip} and~\ref{fig:w3_prefix_tax} at $300\times 300$ DPI, AST $0$ loops).
+  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{690/690} pass).
+  \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build OddCFrontier && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{302/302} pass).
+\end{itemize}
+
+\paragraph{AI-Assistance Disclosure.} This guide and its companion figures were developed with AI assistance and verified against the Lean \texttt{v4.36.0} kernel (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}) and exact Python receipts.
+
+\end{document}

@@ -8028,3 +8028,54 @@ PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore.odd_c_slow_growth_quant_nat_
 'PostTaoBridge.OddCSlowGrowthQuantNatDensityRateCore.odd_c_slow_growth_quant_nat_density_rate_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.odd_c_all_tau_stretched_exp_nat_density_rate_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ {τ : ℝ},
+          0 < τ →
+            τ < 1 →
+              have f := fun n => Real.exp (Real.log ↑n ^ τ);
+              have E := PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c f;
+              have K₀ := PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ;
+              16 ≤ K₀ ∧
+                (∀ (K : ℕ),
+                    K₀ ≤ K → PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity E K ≤ 2 ^ (-↑K ^ (τ / 2))) ∧
+                  PostTaoBridge.DyadicShellNaturalDensity.HasDyadicShellDecay E ∧
+                    PostTaoBridge.DyadicShellNaturalDensity.HasNaturalDensityZero E ∧
+                      (PostTaoBridge.CondEntropyCarryFlattening.HasNatDensityOne fun n =>
+                          ¬(1 ≤ n ∧ f n < ↑(PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC c n))) ∧
+                        ∀ (N : ℕ),
+                          2 ^ (2 * K₀) ≤ N →
+                            PostTaoBridge.DyadicShellNaturalDensity.natDensity E N ≤
+                              3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2))) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          have K₀ := PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c (1 / 4);
+          16 ≤ K₀ ∧
+            ∀ (N : ℕ),
+              2 ^ (2 * K₀) ≤ N →
+                PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                      Real.exp (Real.log ↑n ^ (1 / 4)))
+                    N ≤
+                  3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (1 / 8))) ∧
+    (∀ {τ : ℝ},
+        0 < τ →
+          ∀ᶠ (n : ℕ) in Filter.atTop, Real.exp (2 ^ 30 * Real.log (Real.log ↑n) ^ 2) ≤ Real.exp (Real.log ↑n ^ τ)) ∧
+      (∀ {τ : ℝ},
+          0 < τ →
+            ∀ᶠ (N : ℕ) in Filter.atTop,
+              3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2)) ≤ 3 * 2 ^ (-↑(Nat.log 2 (Nat.log 2 N) ^ 2))) ∧
+        (∀ {τ C_eff η : ℝ},
+            0 < τ →
+              0 < C_eff →
+                0 < η → ∀ᶠ (N : ℕ) in Filter.atTop, 3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2)) ≤ C_eff / Real.log ↑N ^ η) ∧
+          ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[3] 1 = 1 ∧
+              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[2] 5 = 5 ∧
+                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.odd_c_all_tau_stretched_exp_nat_density_rate_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
