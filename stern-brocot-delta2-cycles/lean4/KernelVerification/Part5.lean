@@ -19,11 +19,12 @@ import CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore
 import CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore
 import CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore
 import CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore
+import CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
 
-Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~17`-file cone):
+Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~18`-file cone):
 - `#625` (`GeneralPrimeKirchhoffOperatorCore`),
 - `#627` (`GeneralPrimeTruncatedSubshiftKirchhoffCore`),
 - `#628` (`GeneralPrimeKakutaniCornerCore`),
@@ -40,7 +41,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`), and
 - `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`), and
 - `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`), and
-- `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`).
+- `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`), and
+- `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -110,5 +112,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Reverse-Depth Carry Partition & k = 1 Same-Sum Vanishing, Multi-Shell Nested-Projection Convex Laws, Universal k-Term Cancellation, Sharpened lcp = b - 3 Positive-Entry Diagonal Bounds (T <= 55/56, 501/502, sharp T = 57), & Subexponential Deeply-Cold Threshold Calibration (#719)
 #check @CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core
 #print axioms CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core
+
+-- Standalone Renyi-q Aspect-Ratio Ceiling & Scale-d Unsigned Holder Dichotomy, 3-Adic 7 mod 9 Backward-Lift Annihilation & 1/40 (565 mod 729) Two-Branch Deflection Confluence, & Length-k Prefix-Invariance of Reverse-Depth Collisions and Deficit D_k(T) (#720)
+#check @CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core
+#print axioms CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

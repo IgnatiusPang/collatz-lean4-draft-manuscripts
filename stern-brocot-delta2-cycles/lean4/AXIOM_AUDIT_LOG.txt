@@ -34404,6 +34404,80 @@ CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_rev
 'CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore.krasikov_reverse_depth_partition_and_subexp_threshold_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core : (∀
+    {W : Type u_1} {X : Type u_2} {G : Type u_3} [inst : Fintype W] [inst_1 : Fintype X] [inst_2 : Fintype G] {p : ℕ},
+    2 ≤ p →
+      ∀ {q Cq b d sq γ : ℝ},
+        1 < q →
+          0 < Cq →
+            ∀ {pW : W → ℝ},
+              (∀ (w : W), 0 ≤ pW w) →
+                ∀ (τ : W → X) (ψ : W → G),
+                  ↑p ^ (-(q - 1) * sq * b) ≤ ∑ w, pW w ^ q →
+                    ∑ x, (∑ w with τ w = x, pW w) ^ q ≤ Cq * ↑p ^ (-(q - 1) * b) →
+                      (∀ (x : X),
+                          have νx := ∑ w with τ w = x, pW w;
+                          0 < νx → ∑ g, ((∑ w with τ w = x ∧ ψ w = g, pW w) / νx) ^ q ≤ ↑p ^ (-(q - 1) * (1 - γ) * d)) →
+                        (1 - γ) * d ≤ (sq - 1) * b + Real.log Cq / ((q - 1) * Real.log ↑p)) ∧
+  (∀ {p : ℕ},
+      2 ≤ p →
+        ∀ {q CB σ γ sq b d : ℝ},
+          1 < q →
+            0 < CB →
+              σ < 1 →
+                0 < b →
+                  0 < d →
+                    ((q - 1) / q * (γ - σ) * d < 0 ↔ γ < σ) ∧
+                      (γ < σ → (1 - γ) * d ≤ (sq - 1) * b → d / b < (sq - 1) / (1 - σ))) ∧
+    (∀ (l : ℕ) {q : ℝ},
+        0 < q →
+          q < 1 →
+            ∀ (y : (ZMod (3 ^ (l + 2)))ˣ),
+              (↑y).val % 9 = 7 →
+                have this := ⋯;
+                have u2 := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit 3 (l + 2) ⋯;
+                (∀ (k : ℕ),
+                    k % 2 = 1 ∨ k % 6 = 2 →
+                      ∀ (v : (ZMod (3 ^ (l + 1)))ˣ),
+                        u2 ^ k * y ≠ CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrNextLift 3 l v) ∧
+                  CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q (l + 1) y =
+                    q ^ 3 * CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH 3 ⋯ q (l + 1) (u2 ^ 3 * y)) ∧
+      (∀ (M : ℕ),
+          2 ≤ M →
+            ∀ {y x₄ x₆ x₆₁ : ℤ},
+              3 * x₄ + 1 ≡ 16 * y [ZMOD 3 ^ (M + 2)] →
+                3 * x₆ + 1 ≡ 64 * y [ZMOD 3 ^ (M + 2)] →
+                  3 * x₆₁ + 1 ≡ 2 * x₆ [ZMOD 3 ^ (M + 1)] → (x₄ ≡ x₆₁ [ZMOD 3 ^ M] ↔ 40 * y ≡ 1 [ZMOD 3 ^ (M + 2)])) ∧
+        ((40 * 565 = 1 ∧ ∀ (y : ZMod 729), y.val % 243 = 79 → 40 * y = 1 → y = 565) ∧
+            (3 * 3013 + 1 = 16 * 565 ∧ 3013 % 243 = 97 ∧ 97 % 81 = 16 ∧ -5 * 16 = 1) ∧
+              3 * 12053 + 1 = 64 * 565 ∧ 12053 % 243 = 146 ∧ 146 % 81 = 65 ∧ 5 * 65 = 1) ∧
+          ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) {b k e S T : ℕ},
+            2 ≤ k →
+              ∀ (hkb : k ≤ b),
+                1 ≤ e →
+                  ∀ (Pref : Finset (Fin (b - k) → ℕ)),
+                    Pref.Nonempty →
+                      (∀ u ∈ Pref, ∑ i, u i = S - T) →
+                        ∀ (Suff : Finset (Fin k → ℕ)),
+                          (∀ s ∈ Suff, ∑ t, s t = T) →
+                            ↑(CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.prefixSliceCollTriples
+                                        p hp2 hkb e Pref Suff).card /
+                                  ↑(CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.prefixSliceCollTriples
+                                        p hp2 hkb 0 Pref Suff).card =
+                                ↑(CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.suffixCollPairs
+                                        p hp2 e Suff).card /
+                                  ↑(CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.suffixCollPairs
+                                        p hp2 0 Suff).card ∧
+                              1 / ↑p ^ e -
+                                  ↑(CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.prefixSliceCollTriples
+                                          p hp2 hkb e Pref Suff).card /
+                                    ↑(CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.prefixSliceCollTriples
+                                          p hp2 hkb 0 Pref Suff).card =
+                                CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.suffixFineCarryDeficit
+                                  p hp2 e Suff
+'CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore.krasikov_aspect_ratio_ceiling_cold_deflection_and_prefix_invariance_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
