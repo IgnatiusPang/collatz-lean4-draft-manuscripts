@@ -177,7 +177,7 @@ private lemma one_add_mul_pow_p_mod {p k a : ℕ} (hp : p.Prime) (hp_odd : p % 2
   rw [hbin]; rcases hdvd with ⟨q, hq⟩; rw [hq]
   exact Int.natCast_modEq_iff.mp (Int.modEq_iff_dvd.mpr ⟨-(q : ℤ), by push_cast; ring⟩)
 
-private lemma cancel_mul_p_modEq {p k a b : ℕ} (hp : p.Prime)
+lemma cancel_mul_p_modEq {p k a b : ℕ} (hp : p.Prime)
     (h : p * a + 1 ≡ p * b + 1 [MOD p ^ (k + 1)]) : a ≡ b [MOD p ^ k] := by
   have hz : ((p * a + 1 : ℕ) : ℤ) ≡ ((p * b + 1 : ℕ) : ℤ) [ZMOD ((p ^ (k + 1) : ℕ) : ℤ)] := by exact_mod_cast h
   rcases Int.modEq_iff_dvd.mp hz with ⟨q, hq⟩
@@ -186,7 +186,7 @@ private lemma cancel_mul_p_modEq {p k a b : ℕ} (hp : p.Prime)
       push_cast at hq ⊢; rw [show (p : ℤ) * ((p : ℤ) ^ k * q) = (p : ℤ) ^ (k + 1) * q by rw [pow_succ']; ring]; linarith)
   exact Int.natCast_modEq_iff.mp (Int.modEq_iff_dvd.mpr ⟨q, hsub⟩)
 
-private lemma cancel_mul_pow_modEq {p k m a b : ℕ} (hp : p.Prime)
+lemma cancel_mul_pow_modEq {p k m a b : ℕ} (hp : p.Prime)
     (h : a * p ^ k ≡ b * p ^ k [MOD p ^ (k + m)]) : a ≡ b [MOD p ^ m] := by
   have hz : ((a * p ^ k : ℕ) : ℤ) ≡ ((b * p ^ k : ℕ) : ℤ) [ZMOD ((p ^ (k + m) : ℕ) : ℤ)] := by exact_mod_cast h
   rcases Int.modEq_iff_dvd.mp hz with ⟨q, hq⟩

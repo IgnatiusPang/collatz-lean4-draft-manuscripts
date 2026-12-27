@@ -4,7 +4,7 @@ Loop-free automated manuscript-to-Lean, Python, figure, and style auditor.
 
 Audits all consolidated manuscripts and suite overviews against live disk truth:
 1. Exact `.lean` paths and `\\leandeclline` / `\\ptdeclline` declaration line numbers.
-2. Principal `#print axioms` counts (`696 + 302 = 998`) across both Lean v4.36.0 suites.
+2. Principal `#print axioms` counts (`698 + 302 = 1000`) across both Lean v4.36.0 suites.
 3. Registered `cbr.py lab <sprint>` subcommands.
 4. `DE-XXXX` / `AF-XXXX` IDs against the master catalogues.
 5. `\\includegraphics` PNG existence, 300 DPI metadata, and `(A)/(B)/(C)` panel references.
@@ -53,6 +53,7 @@ AUDITED_FILES: Tuple[pathlib.Path, ...] = (
 NEW_PY_FILES: Tuple[pathlib.Path, ...] = (
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "generate_wall1_manuscript_figures.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "generate_wall3_manuscript_figures.py",
+    REPO_ROOT / "post-tao-density-bridge" / "simulations" / "generate_posttao_manuscript_figures.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "verify_manuscript_claims.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "lean4_targets_manifest.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "verify_lean4_kernel.py",
@@ -245,8 +246,8 @@ def main() -> int:
     sb_ax = _axiom_count(SB_LEAN)
     pt_ax = _axiom_count(PT_LEAN)
     ax_errs = ()
-    if (sb_ax, pt_ax) != (696, 302):
-        ax_errs = (f"Axiom count mismatch: expected (696, 302), got ({sb_ax}, {pt_ax})",)
+    if (sb_ax, pt_ax) != (698, 302):
+        ax_errs = (f"Axiom count mismatch: expected (698, 302), got ({sb_ax}, {pt_ax})",)
 
     def _audit_one(p: pathlib.Path) -> Tuple[str, ...]:
         if not p.exists():

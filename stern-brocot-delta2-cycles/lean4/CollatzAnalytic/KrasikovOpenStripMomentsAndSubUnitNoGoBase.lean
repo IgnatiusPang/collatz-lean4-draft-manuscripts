@@ -24,23 +24,7 @@ open CollatzAnalytic.KrasikovMdpLiftDualityCore
 open CollatzAnalytic.KrasikovHenselAndPositivityBase
 open CollatzAnalytic.KrasikovRank1OdometerPullbackBase
 
-/-! ## 1. Modular Cancellation & Preimage Existence -/
-
-private lemma cancel_mul_p_modEq' {p k a b : ℕ} (hp : p.Prime)
-    (h : p * a + 1 ≡ p * b + 1 [MOD p ^ (k + 1)]) : a ≡ b [MOD p ^ k] := by
-  have hz : ((p * a + 1 : ℕ) : ℤ) ≡ ((p * b + 1 : ℕ) : ℤ) [ZMOD ((p ^ (k + 1) : ℕ) : ℤ)] := by exact_mod_cast h
-  rcases Int.modEq_iff_dvd.mp hz with ⟨q, hq⟩
-  refine Int.natCast_modEq_iff.mp (Int.modEq_iff_dvd.mpr ⟨q, ?_⟩)
-  exact mul_left_cancel₀ (by exact_mod_cast hp.pos.ne' : (p : ℤ) ≠ 0) (by
-    push_cast at hq ⊢; rw [show (p : ℤ) * ((p : ℤ) ^ k * q) = (p : ℤ) ^ (k + 1) * q by rw [pow_succ']; ring]; linarith)
-
-private lemma cancel_mul_pow_modEq' {p k m a b : ℕ} (hp : p.Prime)
-    (h : a * p ^ k ≡ b * p ^ k [MOD p ^ (k + m)]) : a ≡ b [MOD p ^ m] := by
-  have hz : ((a * p ^ k : ℕ) : ℤ) ≡ ((b * p ^ k : ℕ) : ℤ) [ZMOD ((p ^ (k + m) : ℕ) : ℤ)] := by exact_mod_cast h
-  rcases Int.modEq_iff_dvd.mp hz with ⟨q, hq⟩
-  refine Int.natCast_modEq_iff.mp (Int.modEq_iff_dvd.mpr ⟨q, ?_⟩)
-  exact mul_right_cancel₀ (by exact_mod_cast (pow_pos hp.pos k).ne' : ((p ^ k : ℕ) : ℤ) ≠ 0) (by
-    push_cast at hq ⊢; rw [show (p : ℤ) ^ m * q * (p : ℤ) ^ k = (p : ℤ) ^ (k + m) * q by rw [pow_add]; ring]; linarith)
+/-! ## 1. Preimage Existence -/
 
 lemma odoStep_shift_back_add {N v m : ℕ} (hv : v < N) :
     ((v + N - m % N) % N + m) % N = v := by
@@ -98,7 +82,7 @@ lemma odoGMap_exists_preimage {p M r₀ w : ℕ} (hp : p.Prime) (hp_odd : p % 2 
     rw [show (p - 1) * p ^ M - (p - 1) = (p - 1) * (p ^ M - 1) by rw [Nat.mul_sub_left_distrib, mul_one],
         pow_mul, show 2 ^ (p - 1) = odoBase p from rfl, ← pow_add, show p ^ M - 1 + v = v + p ^ M - 1 by omega]
   have hgam_eq : odoGamma p M v' = x := by
-    have hm := cancel_mul_p_modEq' hp (by
+    have hm := cancel_mul_p_modEq hp (by
       change _ % _ = _ % _; rw [odoGamma_mul_p_add_one hp hp_odd, hbv, Nat.mod_eq_of_lt hlt_t] :
       p * odoGamma p M v' + 1 ≡ p * x + 1 [MOD p ^ (M + 1)])
     change odoGamma p M v' % p ^ M = x % p ^ M at hm
@@ -349,7 +333,7 @@ private lemma odoBase_pow_eq_imp_dvd {p t w₁ w₂ : ℕ} (hp : p.Prime) (hp_od
     have hbm := odoBase_pow_mul_prime_pow_mod (j := j) hp hp_odd s
     rw [mul_comm s, ← hs] at hbm
     have hsp : s * odoKap p ≡ 0 [MOD p] := by
-      simpa [pow_one] using cancel_mul_pow_modEq' hp (Nat.ModEq.add_left_cancel' 1
+      simpa [pow_one] using cancel_mul_pow_modEq hp (Nat.ModEq.add_left_cancel' 1
         (by simpa using hbm.symm.trans (h1.of_dvd (Nat.pow_dvd_pow p hjt)) : 1 + s * odoKap p * p ^ (j + 1) ≡ 1 + 0 * p ^ (j + 1) [MOD p ^ ((j + 1) + 1)]))
     rcases hp.dvd_mul.mp (Nat.dvd_of_mod_eq_zero hsp) with h1s | h2k
     · exact hs_nd h1s

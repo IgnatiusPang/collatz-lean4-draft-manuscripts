@@ -73,6 +73,8 @@ import CollatzAnalytic.KrasikovTruncationTailShiftAndSandwichCore
 import CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore
 import CollatzAnalytic.KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore
 import CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore
+import CollatzAnalytic.KrasikovConstantPolicyFixedPointRigidityCore
+import CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -149,7 +151,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#693` (`KrasikovTruncationTailShiftAndSandwichCore`), and
 - `#694` (`KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore`), and
 - `#695` (`KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore`), and
-- `#696` (`SumsetAvoidanceEquipartitionAndCarryWordCollapseCore`).
+- `#696` (`SumsetAvoidanceEquipartitionAndCarryWordCollapseCore`), and
+- `#697` (`KrasikovConstantPolicyFixedPointRigidityCore`), and
+- `#698` (`KrasikovDoobDVKSAndModP2RowSumCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -431,5 +435,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Sumset-Avoidance #615 Equipartition, Carry-Word Collapse & Delayed k=7 u_y1 (#696)
 #check @CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.sumset_avoidance_equipartition_and_carry_word_collapse_core
 #print axioms CollatzAnalytic.SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.sumset_avoidance_equipartition_and_carry_word_collapse_core
+
+-- Constant-Policy Fixed-Point Rigidity, Fermat All-1 Lower Bound & p=3 3-Cycle (#697)
+#check @CollatzAnalytic.KrasikovConstantPolicyFixedPointRigidityCore.krasikov_constant_policy_fixed_point_rigidity_core
+#print axioms CollatzAnalytic.KrasikovConstantPolicyFixedPointRigidityCore.krasikov_constant_policy_fixed_point_rigidity_core
+
+-- Doob Gibbs/DV/KS/EP Identities & Policy-Independent mod p^2 Entry-Band Row Sums (#698)
+#check @CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.krasikov_doob_dv_ks_and_mod_p2_rowsum_core
+#print axioms CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.krasikov_doob_dv_ks_and_mod_p2_rowsum_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

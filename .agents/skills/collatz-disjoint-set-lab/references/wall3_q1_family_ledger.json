@@ -904,6 +904,25 @@
         "DE-0531"
       ],
       "kill_summary": "Wave L16 (l16-w3-coarse-dv, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact 2-substep coarse-to-fine mod-p^k KL chain rule verified to <=2.80e-14 across p=3 (B=4..10) and p=5 (B=4..7), with policy-independent B-invariant P_raw^{(k+1->k)} (err <=1.64e-13 / 4.44e-16). Refuted as Q1 closure: pi_Doob(u mod p^2) is nearly alpha-blind (p=3 B=10: [0.45..0.47, 0.36..0.37, 0.17..0.18]; p=5 B=7 TV to Haar 0.057..0.064), dkl_raw_sym(2) is nearly flat across regimes, d_k decays exponentially at ~0.38..0.50 (p=3) / ~0.10..0.19 (p=5) identically across all 6 Syracuse regimes (SB #677 has d_k=0 under P_raw), and Delta_coarse(k; B) remains circular in pi_Doob and Q_bar. Discovered exact non-closing Side-A theorem (Fraction-verified error 0, ApprovedForLean): L_unif^T(1_{u=r mod p^2}) = (S_{p,alpha}(r)/p)*1, so P_unif_row is exact doubly stochastic (h_row = Haar) and pi_unif(u=r mod p^2) = S_{p,alpha}(r)/p for all B>=3. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-DelayedControl-FeynmanKac-Percolation": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0532"
+      ],
+      "kill_summary": "Wave L17 (l17-w3-delay-fk, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact (B-2)-step delayed-control shift u_{B-2}^{(t0)} == u_{B-2}^{(0)} + t0*p*2^{-sum j} mod p^2 (210/210 exact paths), intermediate-policy independence of C_B (err <= 1.3e-15), Bellman tower degeneracy k <= B-2, and exact uniform-lift Feynman-Kac CGF Lambda_{unif,B}(beta) = log E_Haar[S^beta] (err <= 8.9e-16) forcing Lambda_B(beta) <= log E_Haar[S^beta] and beta_*(B) >= 1 unconditionally. Refuted as Q1 closure: smooth beta_*(B) decay across all 6 Syracuse regimes (p3_a1 7.92->2.68, p3_a2 18.50->6.26; p5_twin 13.84->5.56, p5_a1 14.98->7.54), concave policy-switching kinks (curv_min = -0.63..-2.70), and smooth alpha-drift in TV_raw(mean) / TV_fk(max) / dElogS_fk(max) / Hmin(B-1) (separates Syracuse from zero-delay linear SB #677, not unfrozen from frozen). Yielded ApprovedForLean Side-A blueprint DelayedControlPercolationAndFeynmanKacCGFCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-HochmanGarsia-SelfConvFlattening": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0533"
+      ],
+      "kill_summary": "Wave L18 (l18-w3-hochman-garsia, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact additive (Z/p^M Z) and multiplicative (R_M) self-convolution flattening and Hochman cold-ball porosity tested across all 6 Syracuse regimes + SB #677 (p=3 M=2..8, p=5 M=2..5; peak_rss <= 34.25 MB, ast_loop_count=0). Refuted as Q1 closure: (1) SB #677 collapses d_max(nu_M^{*2}) even better than unfrozen Syracuse (sb677_iid 1.9129->1.0368/0.9558 vs p3_a1 1.2946->1.1772/1.0274; sb677_det1 p=5 3.2614->1.0394/0.9989 vs p5_twin 1.1128/1.0509); (2) Delta H_add and Delta H_mul are strictly phase-inverted; (3) cold-10% and coldest-parent-fibre porosity gains are flat/phase-inverted and beaten by SB #677; (4) Garsia overlap excess drifts smoothly in alpha while sb677_iid beats Syracuse on inc_h_norm (0.9889/0.9948) yet fails d_max. Yielded ApprovedForLean Side-A blueprint SelfConvProjectionAndCharFactorisationCore. collatz_conjecture_closed=false."
     }
-  }
+  },
+  "last_updated": "2026-12-27"
 }

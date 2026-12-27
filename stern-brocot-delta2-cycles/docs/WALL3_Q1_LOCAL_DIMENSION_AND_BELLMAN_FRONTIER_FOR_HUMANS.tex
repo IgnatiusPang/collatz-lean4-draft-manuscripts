@@ -37,7 +37,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\small\textcolor{BorderSlate}{Wall 3 $Q_1$: Local Dimension \& Bellman Frontier}}
-\rhead{\small\textcolor{BorderSlate}{\texttt{690/690} SB + \texttt{302/302} PT (\texttt{992} Combined; \texttt{v1.69.0})}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{698/698} SB + \texttt{302/302} PT (\texttt{1{,}000} Decls)}}
 \cfoot{\small\thepage}
 
 \newtcolorbox{intuitionbox}[1][Intuition]{
@@ -69,7 +69,7 @@
 \title{\vspace{-1.0cm}\textbf{\Large Wall 3 \texorpdfstring{$Q_1$}{Q1} for Humans: Local Dimension, the Open Strip, and the Bellman Frontier}\\
 \vspace{0.3em}
 \large From Krasikov--Lagarias Spectral Collapse to Relative-Fibre Monotonicity, \texttt{DE-0524} Underflow Pitfalls, and Exact Remaining Barriers\\
-(\texttt{690/690} SB + \texttt{302/302} PT = \texttt{992} Combined Lean \texttt{v4.36.0} Declarations, Zero \texttt{sorryAx})}
+(\texttt{698/698} SB + \texttt{302/302} PT = \texttt{1{,}000} Combined Lean \texttt{v4.36.0} Declarations, Zero \texttt{sorryAx})}
 \author{Ignatius Pang \\
 \small Companion Guide to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (Concept DOI: \texttt{10.5281/zenodo.24750297})}
 \date{December 27, 2026}
@@ -82,7 +82,7 @@
 \begin{abstract}
 One of the cleanest ways to attack the Collatz conjecture through $p$-adic analysis is \textbf{Wall~3}, which tracks how probability mass spreads across the $3$-adic integers $\mathbb{Z}_3$ under repeated backward Syracuse steps. Within Wall~3, a single sharp quantitative question, \textbf{Open Problem~$Q_1$}, asks whether the Krasikov--Lagarias Bellman spectral radius satisfies $\rho_*(3, 1) = 1$, or equivalently whether the maximum local dimension of the stationary Syracuse measure obeys $d_{\max}(\nu_{3, 1}) = 1$.
 
-This standalone guide explains $Q_1$ in accessible, sober British English for mathematicians and informed readers who want the geometric story without wading through 992 Lean~4 declarations. Across \texttt{1{,}099} tracked Lean \texttt{v4.36.0} files (\texttt{535{,}068} lines; \texttt{690/690} in \nolinkurl{stern-brocot-delta2-cycles/lean4/} and \texttt{302/302} in \nolinkurl{post-tao-density-bridge/lean4/}, release \texttt{v1.69.0}, audited with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and only standard axioms), we map the unconditional ladder from \texttt{SB \#638} and \texttt{\#650} through \texttt{SB \#668}--\texttt{\#690}. We explain why the abstract $L^2$-bounded Mandelbrot cascade (\texttt{SB \#677}) rules out generic martingale, BMO, or Frostman proofs, how the four-regime open strip $s_*(p) \le \alpha \le \alpha_{\mathrm{KP}}(p)$ governs positive moments and $r_{\mathrm{crit}}$ bifurcation (\texttt{SB \#689}), and what the empirical diagnostics \texttt{REQ-01}--\texttt{REQ-13} and barrier entries \texttt{DE-0512}--\texttt{DE-0525} revealed, including the \texttt{mod 9}/\texttt{mod 27} prefix-tax turnover of \texttt{REQ-06} (\texttt{SB \#690}), the \texttt{f64} subnormal underflow bug behind \texttt{REQ-12}'s spurious $B = 11 \to 12$ jump (\texttt{DE-0524}), and the linear truncation penalty of \texttt{REQ-13}. The Collatz conjecture remains \textbf{open} (\texttt{collatz\_conjecture\_closed = false}); across \texttt{87} tracked Wall~3 $Q_1$ families (\texttt{14} \texttt{RETIRED}, \texttt{73} active) and \texttt{DE-0001}--\texttt{DE-0525} (\texttt{AF-0001}--\texttt{AF-0007}), no mechanism yet closes the global bulk saddle ratio needed to prove $\rho_*(3, 1) = 1$.
+This standalone guide explains $Q_1$ in accessible, sober British English for mathematicians and informed readers who want the geometric story without wading through \texttt{1{,}000} Lean~4 declarations. Across \texttt{1{,}115} tracked Lean \texttt{v4.36.0} files (\texttt{907} SB + \texttt{208} PT; \texttt{698/698} in \nolinkurl{stern-brocot-delta2-cycles/lean4/} and \texttt{302/302} in \nolinkurl{post-tao-density-bridge/lean4/}, audited with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{maxHeartbeats} overrides, \texttt{0} oversized, \texttt{0} splittable near-limit, \texttt{0} private helper clones, and only standard axioms), we map the unconditional ladder from \texttt{SB \#638} and \texttt{\#650} through \texttt{SB \#668}--\texttt{\#698}. We explain why the abstract $L^2$-bounded Mandelbrot cascade (\texttt{SB \#677}) rules out generic martingale, BMO, or Frostman proofs, how the four-regime open strip $s_*(p) \le \alpha \le \alpha_{\mathrm{KP}}(p)$ governs positive moments and $r_{\mathrm{crit}}$ bifurcation (\texttt{SB \#689}), and what the empirical diagnostics \texttt{REQ-01}--\texttt{REQ-13} and barrier entries \texttt{DE-0512}--\texttt{DE-0533} revealed, including the \texttt{mod 9}/\texttt{mod 27} prefix-tax turnover of \texttt{REQ-06} (\texttt{SB \#690}), the \texttt{f64} subnormal underflow bug behind \texttt{REQ-12}'s spurious $B = 11 \to 12$ jump (\texttt{DE-0524}), the doubly-stochastic row law (\texttt{DE-0531}), the delayed-control Feynman--Kac CGF envelope (\texttt{DE-0532}), and the Hochman--Garsia self-convolution \texttt{SB \#677} collapse (\texttt{DE-0533}). The Collatz conjecture remains \textbf{open} (\texttt{collatz\_conjecture\_closed = false}); across \texttt{95} tracked Wall~3 $Q_1$ families (\texttt{14} \texttt{RETIRED}, \texttt{81} active) and \texttt{DE-0001}--\texttt{DE-0533} (\texttt{AF-0001}--\texttt{AF-0007}), no mechanism yet closes the global bulk saddle ratio needed to prove $\rho_*(3, 1) = 1$.
 \end{abstract}
 
 \tableofcontents
@@ -186,10 +186,10 @@ Yet following the single cold branch ($W = 1/100$ at every step) gives $\min H_M
 \]
 for every depth $M \ge 1$! By contrast, the unfrozen Collatz target \texttt{p3\_a1} drops smoothly from $d_1 = 2.14$ to $d_{10} = 1.30$ toward the dotted teal line $d_{\max} = 1$, while the frozen control \texttt{p3\_a2} remains elevated ($d_1 = 3.84$ to $d_{10} = 2.04$). Because an $L^2$-bounded cascade can hide an exponentially cold branch inside a measure-zero set of leaves, \textbf{no abstract martingale, BMO, or Frostman theorem can prove $Q_1$}. A successful proof must use genuine \emph{arithmetic $(2, p)$ overlap} between distinct backward branches.
 
-\section{The Unconditional Lean 4 Ladder (\texorpdfstring{\texttt{SB \#638}--\texttt{\#690}}{SB \#638--\#690})}
+\section{The Unconditional Lean 4 Ladder (\texorpdfstring{\texttt{SB \#638}--\texttt{\#698}}{SB \#638--\#698})}
 \label{sec:lean_ladder}
 
-Every positive structural theorem we rely on is machine-checked in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{maxHeartbeats} overrides. Table~\ref{tab:w3_ladder} summarises the Wall~3 $Q_1$ ladder from \texttt{SB \#638} through Wave~L9's \texttt{SB \#690}, giving the exact theorem line numbers on disk.
+Every positive structural theorem we rely on is machine-checked in Lean \texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{maxHeartbeats} overrides. Table~\ref{tab:w3_ladder} summarises the Wall~3 $Q_1$ ladder from \texttt{SB \#638} through the landmark \texttt{1{,}000}-declaration milestone \texttt{SB \#698}, giving the exact theorem line numbers on disk (with \texttt{SB \#694} cited by module name during its parallel modularity split).
 
 \renewcommand{\arraystretch}{1.20}
 \small
@@ -212,8 +212,16 @@ Every positive structural theorem we rely on is machine-checked in Lean \texttt{
 \texttt{SB \#688} & \leandeclline{CollatzAnalytic/KrasikovFibreEntropyAndTailShiftCore.lean}{669}{krasikov_fibre_entropy_and_tail_shift_core} & Cold-fibre entropy floors and non-Wieferich tail-shift carry bounds for $p = 3, 5$. \\
 \texttt{SB \#689} & \leandeclline{CollatzAnalytic/KrasikovOpenStripMomentsAndSubUnitNoGoCore.lean}{612}{krasikov_open_strip_moments_and_sub_unit_nogo_core} & Open-strip $r_{\mathrm{crit}}$ bifurcation, H\"older $L^r \to L^q$ no-go, and fixed-$k$ odometer $L^q$ liminf. \\
 \texttt{SB \#690} & \leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.lean}{702}{syracuseRelFibreMonoAndModP2Tax_core} & Relative-fibre monotonicity $r_d(m) \le r_d(m+1)$, $r_d(m_0)^{1/d} \le \rho_*$, and \texttt{REQ-06} \texttt{mod 9}/\texttt{mod 27} prefix tax. \\
+\texttt{SB \#691} & \leandeclline{CollatzAnalytic/SyracuseLocalSwapCongruenceAndMultShellIdentityCore.lean}{441}{syracuse_local_swap_congruence_and_mult_shell_identity_core} & Local-swap linear congruence, Hamming-2 emptiness, and exact $H_M(u)$ multiplicity-shell factorisation. \\
+\texttt{SB \#692} & \leandeclline{CollatzAnalytic/FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.lean}{586}{fixed_sum_suffix_convolution_and_char_spectrum_nogo_core} & Fixed-sum suffix convolution, $L^2$ criticality, and \texttt{SB \#677} uniform-character $L^2$-blindness (\nolinkurl{detPosUnitRatio}). \\
+\texttt{SB \#693} & \leandeclline{CollatzAnalytic/KrasikovTruncationTailShiftAndSandwichCore.lean}{559}{krasikov_truncation_tail_shift_and_sandwich_core} & Truncation-tail shift, $\operatorname{ord}_{p^2}(2)$ row-sum periodicity, and Hellmann--Feynman sandwich. \\
+\texttt{SB \#694} & \nolinkurl{krasikov_unit_group_additive_energy_and_ball_coincidence_core} & Unit-group additive/multiplicative energy $1 + 1/(p - 1)^3$ ($9/8, 65/64, 217/216$) and $p$-adic ball coincidence. \\
+\texttt{SB \#695} & \leandeclline{CollatzAnalytic/KrasikovTruncatedBellmanZeroClosureAndFixedPointCapCore.lean}{605}{krasikov_truncated_bellman_zero_closure_and_fixed_point_cap_core} & Knaster--Tarski Bellman zero-closure, all-$B$ 1-branch fixed-point global $\rho$-caps, and $K = 4, 5$ dichotomy. \\
+\texttt{SB \#696} & \leandeclline{CollatzAnalytic/SumsetAvoidanceEquipartitionAndCarryWordCollapseCore.lean}{602}{sumset_avoidance_equipartition_and_carry_word_collapse_core} & Wall~1C sumset-avoidance \texttt{\#615} Re/Im Parseval equipartition and non-covariant LSB carry word collapse. \\
+\texttt{SB \#697} & \leandeclline{CollatzAnalytic/KrasikovConstantPolicyFixedPointRigidityCore.lean}{619}{krasikov_constant_policy_fixed_point_rigidity_core} & Constant-policy fixed-point rigidity, Fermat-prime all-\texttt{1} lower bounds, and $\{8/7, 11/7, 2/7\}$ witness. \\
+\texttt{SB \#698} & \leandeclline{CollatzAnalytic/KrasikovDoobDVKSAndModP2RowSumCore.lean}{640}{krasikov_doob_dv_ks_and_mod_p2_rowsum_core} & Finite-state Doob Gibbs/DV/KS/EP and universal $B \ge 3$ $\bmod\,p^2$ row-sum law $\{8/7, 11/7, 2/7\}$. \\
 \bottomrule
-\caption{\textbf{Unconditional Wall~3 $Q_1$ Lean \texttt{v4.36.0} Ladder (\texttt{SB \#638}--\texttt{\#690}).} Every cited theorem compiles with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{maxHeartbeats} overrides.}
+\caption{\textbf{Unconditional Wall~3 $Q_1$ Lean \texttt{v4.36.0} Ladder (\texttt{SB \#638}--\texttt{\#698}).} Every cited theorem compiles with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{maxHeartbeats} overrides. Module \texttt{SB \#694} is cited by theorem name pending its parallel \texttt{Base}/\texttt{Core} split.}
 \label{tab:w3_ladder}
 \end{longtable}
 \normalsize
@@ -226,7 +234,19 @@ Two highlights from Wave~L9 (\texttt{SB \#690}) deserve special explanation. Fir
 
 Second, \texttt{SB \#690} explains the striking rotating lock observed in \texttt{REQ-06} via exact arithmetic modulo $9$ and $27$ (\leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxBase.lean}{614}{mod27_double_prefix_tax_p3}, \leandeclline{CollatzAnalytic/KrasikovRelFibreMonotonicityAndModP2PrefixTaxBase.lean}{643}{req06_mod9_consecutive_levels_disjoint}). Every prime $p$ carries a dead class modulo $p^2$ forcing $k_1 \ge 2 \operatorname{ord}_p(2)$ ($k_1 \ge 4$ on $v \equiv 7 \pmod 9$ for $p = 3$; $k_1 \ge 8$ on $v \equiv 11 \pmod{25}$ for $p = 5$).
 
-\section{What \texorpdfstring{\texttt{REQ-01}--\texttt{REQ-13}}{REQ-01--REQ-13} and \texorpdfstring{\texttt{DE-0512}--\texttt{DE-0525}}{DE-0512--DE-0525} Taught Us}
+Third, milestones \texttt{SB \#691}--\texttt{\#698} bank eight exact, non-closing structural pillars that close the bookkeeping across local swaps, suffix convolution, truncation taxes, unit-group energies, zero-closure fixed points, sumset avoidance, constant policies, and Doob variational entropy:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{\texttt{SB \#691} (Local-Swap Congruence):} Derives the universal linear swap congruence $(2^{S'} - 2^S) n \equiv C' - C \pmod{p^{L+r}}$, characterises Hamming-2 $S$-preserving swaps via $\operatorname{ord}_{p^{M-i}}(2) \mid d$, and factors $H_M(u)$ exactly over multiplicity shells.
+  \item \textbf{\texttt{SB \#692} (Fixed-Sum Suffix Convolution \& \texttt{\#677} Blindness):} Establishes shifted Chu--Vandermonde prefix splitting, negative-binomial scaling limits, and the universal \texttt{SB \#677} uniform-character blindness witness \nolinkurl{detPosUnitRatio} ($L^2 \to 0$ yet $\min R = c^M \to 0$).
+  \item \textbf{\texttt{SB \#693} (Truncation-Tail Shift \& Periodicity):} Proves exact $\operatorname{ord}_{p^2}(2)$ row-sum periodicity and a two-sided non-perturbative Bellman truncation sandwich together with the Hellmann--Feynman derivative formula.
+  \item \textbf{\texttt{SB \#694} (Unit-Group Energy \& Ball Coincidence):} Computes the exact normalised additive and multiplicative energies of $(\mathbb{Z}/p^M\mathbb{Z})^\times$ as $1 + 1/(p - 1)^3$ ($9/8$ at $p = 3$, $65/64$ at $p = 5$, $217/216$ at $p = 7$) and proves exact coincidence of additive and multiplicative $p$-adic balls in the linearised regime.
+  \item \textbf{\texttt{SB \#695} (Knaster--Tarski Zero-Closure \& Fixed-Point Caps):} Formalises $\alpha$-independent \nolinkurl{zeroClosure} / \nolinkurl{aliveSet} lattices, certifies all-$B$ 1-branch rational fixed-point caps on $\rho$ ($1/5$ at $(3, K=4, \alpha=1)$, $3/85$ at $(3, K=4, \alpha=2)$, $8/51$ and $160/1023$ at $(5, K=8, 10)$), and resolves the $K = 5$ return-step folding dichotomy ($9/31$ vs.\ $6/31$).
+  \item \textbf{\texttt{SB \#696} (Wall~1C Sumset Avoidance \& Carry Collapse):} Extends \texttt{\#615}'s $50/50$ Re/Im Parseval equipartition to general $p$-adic zero-avoiding sumsets and proves non-covariant LSB carry word identities plus universal delayed $k = 7$ odd-frequency equipartition for all $L$ and odd $c$.
+  \item \textbf{\texttt{SB \#697} (Constant-Policy \& Fermat-Prime Rigidity):} Establishes universal $k = 1$ fixed-point lift compatibility (periods $1, 2, 4$ for $p = 3, 5, 7$), Fermat-prime $p = 2^m + 1$ all-\texttt{1} constant-policy lower bounds strictly exceeding $1$ at $\alpha = 1$, and certified rational cycle $\{10, 76, 175\} \subset E_5$.
+  \item \textbf{\texttt{SB \#698} (Doob Gibbs/DV/KS/EP \& Universal $\bmod\,p^2$ Row Sums):} Proves exact finite-state Doob Gibbs--KS, Donsker--Varadhan variational, and coboundary-free entropy-production identities alongside the universal $B \ge 3$ policy-independent $\bmod\,p^2$ row-sum law (\leandeclline{CollatzAnalytic/KrasikovDoobDVKSAndModP2RowSumCore.lean}{570}{entryBand_rowSum_p3_alpha1_exact}: $\{8/7, 11/7, 2/7\}$ at $p = 3, \alpha = 1$; $\{64/91, 205/91, 4/91\}$ at $p = 3, \alpha = 2$; and five exact fractions over $13{,}981$ at $p = 5, \alpha = 1$).
+\end{itemize}
+
+\section{What \texorpdfstring{\texttt{REQ-01}--\texttt{REQ-13}}{REQ-01--REQ-13} and \texorpdfstring{\texttt{DE-0512}--\texttt{DE-0533}}{DE-0512--DE-0533} Taught Us}
 \label{sec:req_de_lessons}
 
 Figure~\ref{fig:w3_prefix_tax} brings together the three sharpest quantitative lessons from our Waves~L8--L9 investigation of the colleague diagnostics \texttt{REQ-06}, \texttt{REQ-12}, and \texttt{REQ-13}.
@@ -244,7 +264,7 @@ Figure~\ref{fig:w3_prefix_tax} brings together the three sharpest quantitative l
   \item \textbf{How \texttt{f64} underflow fooled \texttt{REQ-12} (Figure~\ref{fig:w3_prefix_tax}C, \texttt{DE-0524}):} At $p = 3, K = 4$, the $1$-branch rational fixed point $u_* = 1/13$ forces the exact global Bellman radius to remain $\le w_4$ ($0.2000$ at $\alpha = 1$; $0.0353$ at $\alpha = 2$) for \emph{every} $B \ge 2$. Yet in \texttt{req12\_engine.rs}, normalising by the mean and skipping zero entries allowed $v(u_*)$ to decay into IEEE-754 subnormals once the live bulk component percolated at $B = 11$, silently dropping $Z(11) = 2{,}499$ and $Z(12) = 2{,}074$ states and producing spurious jumps to $0.300 \to 0.690$ (\texttt{p3\_a1}) and $0.141 \to 0.360$ (\texttt{p3\_a2})! Exact rational and log-space support tracking must always guard finite-$K$ Bellman experiments. Moreover, \texttt{REQ-13}'s comparison of $K = 5$ against $K = \infty$ on \texttt{p3\_a1} reveals a clean linear truncation penalty $\Delta[B(1 - \rho_B)] \approx +0.031 B$ ($0.087$ at $B = 4$ to $0.421$ at $B = 14$).
 \end{itemize}
 
-Table~\ref{tab:de_512_525} catalogues the complete Waves~L1--L9b barrier sequence \texttt{DE-0512}--\texttt{DE-0525} (excluding Wall~1 entry \texttt{DE-0514}) so readers can verify at a glance which mechanisms have already been ruled out.
+Table~\ref{tab:de_512_525} catalogues the complete Waves~L1--L18 barrier sequence \texttt{DE-0512}--\texttt{DE-0533} (excluding Wall~1 entry \texttt{DE-0514}) so readers can verify at a glance which mechanisms have already been ruled out.
 
 \renewcommand{\arraystretch}{1.16}
 \small
@@ -266,8 +286,16 @@ Table~\ref{tab:de_512_525} catalogues the complete Waves~L1--L9b barrier sequenc
 \texttt{DE-0523} & \texttt{REQ-06} \texttt{mod 9/27} turnover & Exact prefix-tax recursion mirrors frozen slices; relative-fibre ratio tracks $d_{\mathrm{full}}$ (\texttt{SB \#690}). \\
 \texttt{DE-0524} & \texttt{REQ-12} $K = 4, 5$ Bellman jump & Zero-closure percolation + \texttt{f64} underflow dropped $Z(11)=2{,}499$, $Z(12)=2{,}074$; \texttt{REQ-13} adds $+0.031 B$ at $K = 5$. \\
 \texttt{DE-0525} & Strip periodic orbits & Single-word cycle means give lower bounds only; $0/337$ ($p=3,5$) and $0/336$ ($p=7$) orbits match $\arg\min H_M$. \\
+\texttt{DE-0526} & Truncation-tax HF escape & Exact HF identity reproduces \texttt{REQ-13}, but $m_{\mathrm{HF}}/q^K > 1$ globally with $\operatorname{ord}_{p^2}(2)$ sawteeth (\texttt{SB \#693}). \\
+\texttt{DE-0527} & Cold-ray worst-child healing & Separates Syracuse from \texttt{SB \#677}, but \texttt{heal\_g} is phase-inverted on $p = 3$ ($4.318$ vs.\ $1.919$). \\
+\texttt{DE-0528} & Cold sublevel add/mul energy & \texttt{SB \#677} beats all Syracuse regimes ($3.484$ vs.\ $1.377$--$1.572$); approaches $1 + 1/(p - 1)^3$ (\texttt{SB \#694}). \\
+\texttt{DE-0529} & Local-policy complexity & Optimal policy entropy $H(\sigma_B^* \mid u \bmod p^r)/\log p \to 1$ identically across phases (\texttt{SB \#697}). \\
+\texttt{DE-0530} & Doob DV / KS / biorthogonal & $h_{\mathrm{KS}} \in [0.324, 0.608]$ is smooth in $\alpha$; bare EP blows up as $p^B$; yields $\bmod\,p^2$ law (\texttt{SB \#698}). \\
+\texttt{DE-0531} & Coarse $\bmod\,p^k$ DV chain rule & Exact 2-substep chain rule; discovers doubly-stochastic \nolinkurl{P_unif_row} ($h_{\mathrm{row}} = \mathrm{Haar}$, $\pi_{\mathrm{unif}}(r) = S_{p,\alpha}(r)/p$). \\
+\texttt{DE-0532} & Delayed-control Feynman--Kac & Exact $(B-2)$-step shift and CGF envelope $\Lambda_B(\beta) \le \log \mathbb{E}_{\mathrm{Haar}}[S^\beta]$ ($\beta_*(B) \ge 1$), smooth across phase. \\
+\texttt{DE-0533} & Hochman--Garsia self-conv. & \texttt{SB \#677} collapses $d_{\max}(\nu_M^{*2})$ better than unfrozen Syracuse; $\Delta H_{\mathrm{add}}, \Delta H_{\mathrm{mul}}$ phase-inverted. \\
 \bottomrule
-\caption{\textbf{Waves~L1--L9b Wall~3 $Q_1$ Barrier Summary (\texttt{DE-0512}--\texttt{DE-0525}, excluding Wall~1 \texttt{DE-0514}).} Live repository catalogue spans \texttt{DE-0001}--\texttt{DE-0525} and \texttt{AF-0001}--\texttt{AF-0007} across \texttt{87} Wall~3 $Q_1$ families (\texttt{14} \texttt{RETIRED}, \texttt{73} active).}
+\caption{\textbf{Waves~L1--L18 Wall~3 $Q_1$ Barrier Summary (\texttt{DE-0512}--\texttt{DE-0533}, excluding Wall~1 \texttt{DE-0514}).} Live repository catalogue spans \texttt{DE-0001}--\texttt{DE-0533} and \texttt{AF-0001}--\texttt{AF-0007} across \texttt{95} Wall~3 $Q_1$ families (\texttt{14} \texttt{RETIRED}, \texttt{81} active).}
 \label{tab:de_512_525}
 \end{longtable}
 \normalsize
@@ -276,7 +304,7 @@ Table~\ref{tab:de_512_525} catalogues the complete Waves~L1--L9b barrier sequenc
 \label{sec:open_cliff}
 
 \begin{barrierbox}[What It Would Actually Take to Prove $Q_1$ (\texttt{collatz\_conjecture\_closed = false})]
-Pulling together \texttt{SB \#677}, \texttt{SB \#681}, \texttt{SB \#689}, \texttt{SB \#690}, and \texttt{DE-0521}--\texttt{DE-0525} leaves the true mathematical obstacle sharply exposed. Any genuine proof of $\rho_*(3, 1) = 1$ must simultaneously:
+Pulling together \texttt{SB \#677}, \texttt{SB \#681}, \texttt{SB \#689}--\texttt{\#698}, and \texttt{DE-0521}--\texttt{DE-0533} leaves the true mathematical obstacle sharply exposed. Any genuine proof of $\rho_*(3, 1) = 1$ must simultaneously:
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
   \item Beat the \texttt{SB \#677} $L^2$-bounded Mandelbrot cascade ($d_{\max} = 5.1918$) using explicit \textbf{arithmetic $(2, p)$ overlap} rather than abstract martingale or Frostman bounds.
   \item Control the \textbf{global bulk saddle ratio} $N_M(u_M^*, S) / \mathbb{E}_u[N_M(\cdot, S)]$ at $S = s_*(\alpha) M + O(\sqrt{M})$ across full-length paths (with Hamming spread $\approx 0.68 M$), because fixed-$j$ shells lose mass linearly (\texttt{DE-0521}) and bounded-depth local swaps have Haar probability $p^{-(L+r)}$.
@@ -284,7 +312,7 @@ Pulling together \texttt{SB \#677}, \texttt{SB \#681}, \texttt{SB \#689}, \textt
 \end{enumerate}
 \end{barrierbox}
 
-\textbf{Companion Manuscripts in This Repository.} For readers exploring the adjacent pillars of the same \texttt{992}-declaration (\texttt{690} SB + \texttt{302} PT) Lean \texttt{v4.36.0} release (\texttt{v1.69.0}):
+\textbf{Companion Manuscripts in This Repository.} For readers exploring the adjacent pillars of the same \texttt{1{,}000}-declaration (\texttt{698} SB + \texttt{302} PT) Lean \texttt{v4.36.0} frontier (\texttt{1{,}115} tracked files):
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
   \item \nolinkurl{COLLATZ_PROOF_GUIDE_FOR_HUMANS.pdf}: Undergraduate overview of the full formalisation, strict-ballot reduction, and \texttt{96.37\%} Mellin bit-clearance.
   \item \nolinkurl{KIRCHHOFF_PADIC_OPERATORS_AND_SUBSHIFT_OBSTRUCTIONS.pdf}: Technical monograph on exact $p$-adic Kirchhoff operators (\texttt{\#389}, \texttt{\#421}, \texttt{\#623}--\texttt{\#628}) and the Wave~L9 update (\texttt{SB \#686}--\texttt{\#690}).
@@ -296,7 +324,7 @@ Pulling together \texttt{SB \#677}, \texttt{SB \#681}, \texttt{SB \#689}, \textt
 \paragraph{Independent Verification Commands.} Run from the repository root:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
   \item \nolinkurl{nice -n 15 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 python3 stern-brocot-delta2-cycles/simulations/generate_wall3_manuscript_figures.py} (regenerates Figures~\ref{fig:w3_open_strip} and~\ref{fig:w3_prefix_tax} at $300\times 300$ DPI, AST $0$ loops).
-  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{690/690} pass).
+  \item \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{698/698} pass).
   \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build OddCFrontier && python3 ../simulations/verify_lean4_kernel.py --incremental} (\texttt{302/302} pass).
 \end{itemize}
 
