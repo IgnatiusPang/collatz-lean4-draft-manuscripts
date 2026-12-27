@@ -61,6 +61,7 @@ import CollatzAnalytic.KrasikovCoveringEntropyAndMinSumShiftCore
 import CollatzAnalytic.KrasikovEntryBandBellmanConeInvarianceCore
 import CollatzAnalytic.KrasikovEntryBandDualMeasureAndMinmaxCore
 import CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore
+import CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -125,7 +126,8 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#681` (`KrasikovCoveringEntropyAndMinSumShiftCore`), and
 - `#682` (`KrasikovEntryBandBellmanConeInvarianceCore`), and
 - `#683` (`KrasikovEntryBandDualMeasureAndMinmaxCore`), and
-- `#684` (`KrasikovEntryBandSchurAndWrapStepCore`).
+- `#684` (`KrasikovEntryBandSchurAndWrapStepCore`), and
+- `#685` (`KrasikovOdometerShellAndHenselOverlapCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -359,5 +361,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Entry-Band Finite-Set & Single-Pole Schur Reduction & Wrap-Step Lift-Branch Ratio Identity (#684)
 #check @CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_and_wrap_step_core
 #print axioms CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_and_wrap_step_core
+
+-- Odometer-Shell Exclusion, Hensel d-Shift Overlap, S_min Lipschitz & Upper Local Dimension (#685)
+#check @CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore.krasikov_odometer_shell_and_hensel_overlap_core
+#print axioms CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore.krasikov_odometer_shell_and_hensel_overlap_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

@@ -30480,6 +30480,9 @@ CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_
 'CollatzAnalytic.KrasikovEntryBandSchurAndWrapStepCore.krasikov_entry_band_schur_and_wrap_step_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'CollatzAnalytic.KrasikovOdometerShellAndHenselOverlapCore.krasikov_odometer_shell_and_hensel_overlap_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

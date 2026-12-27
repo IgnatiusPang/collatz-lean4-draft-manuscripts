@@ -874,6 +874,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovEntryBandDualMeasureAndMinmaxCore.lean",
     "CollatzAnalytic/KrasikovEntryBandSchurAndWrapStepBase.lean",
     "CollatzAnalytic/KrasikovEntryBandSchurAndWrapStepCore.lean",
+    "CollatzAnalytic/KrasikovOdometerShellAndHenselOverlapBase.lean",
+    "CollatzAnalytic/KrasikovOdometerShellAndHenselOverlapCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
