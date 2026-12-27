@@ -77,6 +77,8 @@ import CollatzAnalytic.KrasikovConstantPolicyFixedPointRigidityCore
 import CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore
 import CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore
 import CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore
+import CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore
+import CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -157,7 +159,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#697` (`KrasikovConstantPolicyFixedPointRigidityCore`), and
 - `#698` (`KrasikovDoobDVKSAndModP2RowSumCore`), and
 - `#699` (`KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore`), and
-- `#700` (`KrasikovDelayedControlPercolationAndFeynmanKacCGFCore`).
+- `#700` (`KrasikovDelayedControlPercolationAndFeynmanKacCGFCore`), and
+- `#701` (`KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore`), and
+- `#702` (`KrasikovSelfConvProjectionAndCharFactorisationCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -455,5 +459,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- (B - 2)-Step Delayed-Control Percolation & Uniform-Lift Feynman-Kac CGF Bound (#700)
 #check @CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core
 #print axioms CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core
+
+-- Universal Twisted Rank-1 Nilpotency, Spectrum, Untilted DV/Jensen & SB #677 Contrast (#701)
+#check @CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.krasikov_uniform_twisted_nilpotency_and_untilted_jensen_core
+#print axioms CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.krasikov_uniform_twisted_nilpotency_and_untilted_jensen_core
+
+-- Self-Convolution Projection, Character Factorisation & Garsia Entropy (#702)
+#check @CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core
+#print axioms CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

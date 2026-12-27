@@ -940,6 +940,15 @@
         "DE-0535"
       ],
       "kill_summary": "Wave L21 (l21-w3-kneser-carry, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): pure-cardinality pigeonhole / Kneser sumset covering Phi_pig = (min|C(u0)| + |G_{L2}|)/p^{L2} > 1.0 refuted: (1) Mode 1 collapses < 1.0 as L2 grows (p3_a1 L1=5 L2=1..4: t=0.10 1.67->1.22->0.96->0.85; p5_twin L1=3 L2=1..3: t=0.01 1.80->1.20->0.98); (2) NOT pole-immune: universal Fermat-prime Kakutani carry-atom c_* = 2^{-m L1} - 1 mod p^{L2} pins 69.2% (p3_a1) / 67.6% (p5_twin) mass on one carry atom (coldest 11 mod 25 holds 68.3%); (3) sb677_iid falsely triggers Phi_pig = 1 + p^{-L2} > 1.0; (4) Mode 2 exact combinatorial typical-slice gives min_c_frac = 0.0000 across all 108 rows. Yielded ApprovedForLean Side-A CarrySplitConvolutionAndPigeonholeCeilingCore. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-MultifractalColdSublevel-BranchingExtinction": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0536"
+      ],
+      "kill_summary": "Wave L23 (l23-w3-multifractal, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): cold-sublevel spectrum f_M(gamma) = log N_M(gamma)/(M log p), cold-tree Galton-Watson branching b_cond, worst-parent c_max, and negative-moment Legendre gap f_Leg - f_M refuted (peak_rss <= 37.6 MB, ast_loop_count=0): (1) S_M(gamma)=empty is Pattern #8-circular with d_max(M)<gamma, while below d_max f_M stays high/rising (0.81..0.91 on p3_a1, 0.76..0.92 on p5_twin); (2) b_cond is supercritical (1.995..2.837 on p3_a1, 2.372..4.488 on p5_twin, c_max=p) everywhere below the terminal cliff and sb677_iid falsely drops <1; (3) gap_leg shrinks monotonically with M and is matched by SB #677 above d_typ. Yielded ApprovedForLean Side-A ColdSublevelLegendreAndSB677BinomialCore. collatz_conjecture_closed=false."
     }
   },
   "last_updated": "2026-12-27"

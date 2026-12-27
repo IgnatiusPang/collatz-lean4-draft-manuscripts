@@ -6,7 +6,8 @@ open-strip bifurcation, prefix-tax turnover, and relative-fibre Bellman frontier
 All plotted curves and diagnostics are computed analytically from the exact Lean 4
 definitions (SB #650, SB #677, SB #684, SB #689, SB #690) and loaded directly from
 the audited JSON receipts (`req06_data.json`, `req12_data.json`, `req13_data.json`,
-and Wave L8's `l8_followup_p3.json`).
+`req17_data.json`, Wave L8's `l8_followup_p3.json`, Wave L16's `coarse_dv_p3.json`,
+and Wave L17's `delay_fk_p3.json`).
 
 Run under macOS laptop-safety caps:
     nice -n 15 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \\
@@ -34,6 +35,14 @@ REQ_DIR = REPO_ROOT / "plot_code" / "req_figures"
 L8_P3_JSON = pathlib.Path(
     "/Users/ignatiuspang/.gemini/antigravity/brain/"
     "8e926596-e510-43a2-b8de-78f19e56b7df/scratch/local_loop/l8_w3/l8_followup_p3.json"
+)
+L16_P3_JSON = pathlib.Path(
+    "/Users/ignatiuspang/.gemini/antigravity/brain/"
+    "8e926596-e510-43a2-b8de-78f19e56b7df/scratch/local_loop/l16_w3/coarse_dv_p3.json"
+)
+L17_P3_JSON = pathlib.Path(
+    "/Users/ignatiuspang/.gemini/antigravity/brain/"
+    "8e926596-e510-43a2-b8de-78f19e56b7df/scratch/local_loop/l17_w3/delay_fk_p3.json"
 )
 
 # Okabe-Ito CVD-safe light publication palette
@@ -622,10 +631,333 @@ def _build_fig2() -> pathlib.Path:
     return out
 
 
+def _build_fig3() -> pathlib.Path:
+    fig, axes = plt.subplots(1, 3, figsize=(15.6, 5.30))
+    fig.subplots_adjust(wspace=0.33, bottom=0.27, top=0.81)
+
+    l16_data = json.loads(L16_P3_JSON.read_text(encoding="utf-8"))
+    l16_b10 = dict(
+        map(
+            lambda r: (r["regime"], r),
+            filter(lambda r: int(r["b"]) == 10, l16_data["syracuse"]),
+        )
+    )
+    l17_data = json.loads(L17_P3_JSON.read_text(encoding="utf-8"))
+    l17_b9 = dict(
+        map(
+            lambda r: (r["regime"], r),
+            filter(lambda r: int(r["b"]) == 9, l17_data["syracuse"]),
+        )
+    )
+    r17_data = json.loads((REQ_DIR / "req17_data.json").read_text(encoding="utf-8"))
+    r17_p3 = tuple(filter(lambda x: int(x["p"]) == 3, r17_data["primes"]))[0]["series"]
+    r17_b13_roots = dict(
+        map(
+            lambda s: (round(float(s["alpha"]), 3), float(s["beta_star"][-1]["beta_star"])),
+            r17_p3,
+        )
+    )
+
+    # Panel (A): Policy-independent mod 9 row-sum law & doubly-stochastic marginals (SB #698, #699)
+    ax = axes[0]
+    x = np.arange(3, dtype=float)
+    w = 0.195
+    pi_unif = np.array(l16_b10["p3_a1"]["pi_unif_p2"], dtype=float)
+    h_row = np.array(l16_b10["p3_a1"]["hrow_p2"], dtype=float)
+    pi_a1 = np.array(l16_b10["p3_a1"]["pi_p2"], dtype=float)
+    pi_a2 = np.array(l16_b10["p3_a2"]["pi_p2"], dtype=float)
+
+    bar_specs = (
+        (-1.5 * w, pi_unif, OI_BLUE, "", r"$\pi_{\mathrm{unif}}(r) = S_{3,1}(r)/3$"),
+        (-0.5 * w, h_row, OI_TEAL, "", r"$h_{\mathrm{row}} = \mathrm{Haar}$ ($1/3$)"),
+        (0.5 * w, pi_a1, OI_GOLD, "//", r"$\pi_{\mathrm{Doob}}$ p3_a1 ($B = 10$)"),
+        (1.5 * w, pi_a2, OI_ORANGE, "", r"$\pi_{\mathrm{Doob}}$ p3_a2 ($B = 10$)"),
+    )
+
+    def _draw_bar_group(spec: Tuple[float, np.ndarray, str, str, str]) -> None:
+        off, vals, col, hch, lbl = spec
+        ax.bar(
+            x + off,
+            vals,
+            width=w,
+            color=col,
+            alpha=0.86,
+            hatch=hch,
+            edgecolor=OI_BLACK,
+            lw=0.65,
+            label=lbl,
+            zorder=3,
+        )
+        tuple(
+            map(
+                lambda i: ax.text(
+                    float(x[i]) + off,
+                    float(vals[i]) + 0.011,
+                    f"{float(vals[i]):.3f}",
+                    ha="center",
+                    va="bottom",
+                    rotation=90,
+                    fontsize=5.8,
+                    fontweight="bold",
+                    color=OI_BLACK,
+                    zorder=5,
+                ),
+                range(3),
+            )
+        )
+
+    tuple(map(_draw_bar_group, bar_specs))
+    ax.axhline(1.0 / 3.0, color=OI_TEAL, ls="--", lw=1.2, alpha=0.85, zorder=2)
+    ax.text(
+        0.97,
+        0.95,
+        "Universal for all $B \\geq 3$, all $\\sigma$:\n"
+        r"$S_{3,1} = (8/7,\, 11/7,\, 2/7)$" "\n"
+        r"$\pi_{\mathrm{Doob}}$ nearly $\alpha$-blind (DE-0531)",
+        transform=ax.transAxes,
+        ha="right",
+        va="top",
+        fontsize=6.1,
+        color=OI_BLACK,
+        bbox={"boxstyle": "round,pad=0.28", "facecolor": "white", "edgecolor": OI_SLATE, "alpha": 0.94},
+    )
+    ax.set_xticks(x)
+    ax.set_xticklabels(["r = 1\n(S = 8/7)", "r = 4\n(S = 11/7)", "r = 7\n(S = 2/7)"], fontsize=8.3, fontweight="bold")
+    ax.set_xlim(-0.56, 2.56)
+    ax.set_ylim(0.0, 0.72)
+    ax.set_yticks([0.0, 0.15, 0.30, 0.45, 0.60])
+    ax.set_xlabel(r"Entry-band residue $u\ \mathrm{mod}\ 9$ ($p = 3$)")
+    ax.set_ylabel("Probability mass (exact / stationary)")
+    ax.set_title("Mod 9 Row-Sum Law & Marginals (SB #698, #699)", pad=10)
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.48, -0.21),
+        ncol=2,
+        fontsize=6.3,
+        frameon=True,
+        framealpha=0.95,
+    )
+    ax.text(-0.14, 1.09, "(A)", transform=ax.transAxes, fontsize=12, fontweight="bold", color=OI_BLACK, va="bottom", ha="left")
+
+    # Panel (B): 1-parameter Feynman-Kac CGF envelope vs. Bellman curve (SB #700, DE-0532, REQ-17)
+    ax = axes[1]
+    s31 = np.array(l17_b9["p3_a1"]["S_p2"], dtype=float)
+    beta_dense = np.linspace(0.0, 1.5, 151)
+    env_dense = np.array(
+        tuple(map(lambda b: math.log(float(np.mean(np.power(s31, b)))), beta_dense)),
+        dtype=float,
+    )
+    beta_pts = np.array(tuple(map(lambda pt: float(pt["beta"]), l17_b9["p3_a1"]["curve"])), dtype=float)
+    lam_a1 = np.array(tuple(map(lambda pt: float(pt["lam"]), l17_b9["p3_a1"]["curve"])), dtype=float)
+    lam_a150 = np.array(tuple(map(lambda pt: float(pt["lam"]), l17_b9["p3_a150"]["curve"])), dtype=float)
+    lam_a2 = np.array(tuple(map(lambda pt: float(pt["lam"]), l17_b9["p3_a2"]["curve"])), dtype=float)
+    sb_slope = float(l17_b9["p3_a1"]["lam_at_1"])
+
+    ax.axvspan(0.0, 1.0, color=OI_SKY, alpha=0.06, zorder=1)
+    ax.axhline(0.0, color=OI_BLACK, lw=0.9, alpha=0.65, zorder=2)
+    ax.axvline(1.0, color=OI_TEAL, ls=":", lw=1.4, alpha=0.9, zorder=2)
+
+    ax.plot(beta_dense, env_dense, color=OI_BLACK, lw=2.3, ls="-", label=r"Haar env. $\Lambda_{\mathrm{unif}}(\beta)=\log \mathbb{E}[S_{3,1}^\beta]$ (SB #700)", zorder=5)
+    ax.plot(beta_pts, lam_a1, color=OI_BLUE, lw=2.1, marker="o", ms=3.5, label=r"$\Lambda_9(\beta)$ p3_a1 ($\beta_*(9)=2.68$)", zorder=4)
+    ax.plot(beta_pts, lam_a150, color=OI_GOLD, lw=2.0, ls="--", marker="^", ms=3.5, label=r"$\Lambda_9(\beta)$ p3_a150 ($\beta_*(9)=4.47$)", zorder=4)
+    ax.plot(beta_pts, lam_a2, color=OI_ORANGE, lw=2.0, ls="-.", marker="s", ms=3.2, label=r"$\Lambda_9(\beta)$ p3_a2 ($\beta_*(9)=6.26$)", zorder=4)
+    ax.plot(beta_dense, sb_slope * beta_dense, color=OI_PURPLE, lw=1.9, ls=":", label=r"SB #677 linear ($\beta \log \rho_{\mathrm{SB}}$)", zorder=3)
+
+    env_min_idx = int(np.argmin(env_dense))
+    ax.scatter([float(beta_dense[env_min_idx])], [float(env_dense[env_min_idx])], color=OI_BLACK, s=26, zorder=6)
+    ax.annotate(
+        f"Env. min\n({beta_dense[env_min_idx]:.2f}, {env_dense[env_min_idx]:.3f})",
+        xy=(float(beta_dense[env_min_idx]), float(env_dense[env_min_idx])),
+        xytext=(0.14, 0.08),
+        fontsize=5.8,
+        fontweight="bold",
+        color=OI_BLACK,
+        arrowprops={"arrowstyle": "->", "color": OI_BLACK, "lw": 0.8},
+    )
+    ax.scatter([1.0], [0.0], color=OI_TEAL, marker="D", edgecolor=OI_BLACK, s=46, zorder=7)
+    ax.annotate(
+        r"$Q_1$: $\Lambda_\infty$ kisses $(1, 0)$" "\n" r"($\beta_*(B) \geq 1$ for all $B$)",
+        xy=(1.0, 0.0),
+        xytext=(0.94, 0.125),
+        ha="center",
+        va="bottom",
+        fontsize=5.9,
+        fontweight="bold",
+        color=OI_TEAL,
+        arrowprops={"arrowstyle": "->", "color": OI_TEAL, "lw": 0.9},
+        bbox={"boxstyle": "round,pad=0.2", "facecolor": "white", "edgecolor": OI_TEAL, "alpha": 0.94},
+    )
+    ax.text(
+        0.03,
+        0.05,
+        "REQ-17 ($p = 3, B = 13$) roots:\n"
+        f"p3_a1: $\\beta_* = {r17_b13_roots[1.0]:.2f}$\n"
+        f"p3_a150: $\\beta_* = {r17_b13_roots[1.5]:.2f}$\n"
+        f"p3_a2: $\\beta_* = {r17_b13_roots[2.0]:.2f}$",
+        transform=ax.transAxes,
+        ha="left",
+        va="bottom",
+        fontsize=5.9,
+        color=OI_BLACK,
+        bbox={"boxstyle": "round,pad=0.26", "facecolor": "white", "edgecolor": OI_SLATE, "alpha": 0.94},
+    )
+    ax.set_xlim(-0.04, 1.54)
+    ax.set_ylim(-1.05, 0.30)
+    ax.set_xticks([0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5])
+    ax.set_yticks([-1.0, -0.75, -0.5, -0.25, 0.0, 0.2])
+    ax.set_xlabel(r"Tilt exponent $\beta$ (dimensionless)")
+    ax.set_ylabel(r"Feynman-Kac CGF $\Lambda(\beta)$")
+    ax.set_title("Feynman-Kac CGF vs. Bellman (SB #700)", pad=10)
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.48, -0.21),
+        ncol=1,
+        fontsize=6.0,
+        frameon=True,
+        framealpha=0.95,
+    )
+    ax.text(-0.14, 1.09, "(B)", transform=ax.transAxes, fontsize=12, fontweight="bold", color=OI_BLACK, va="bottom", ha="left")
+
+    # Panel (C): Truncated Bellman zero-closure (SB #695) & Fermat-prime constant-policy floor (SB #697)
+    ax = axes[2]
+    ax_r = ax.twinx()
+    ax_r.spines["top"].set_visible(False)
+
+    bx_left = np.array([0.0, 1.0, 2.0, 3.0])
+    depths = np.array([2, 5, 7, 11], dtype=float)
+    ax.bar(
+        bx_left,
+        depths,
+        width=0.58,
+        color=OI_BLUE,
+        alpha=0.84,
+        edgecolor=OI_BLACK,
+        lw=0.7,
+        label=r"SB #695: $p=3, K=4$ collapse depth (steps)",
+        zorder=3,
+    )
+    tuple(
+        map(
+            lambda i: ax.text(
+                float(bx_left[i]),
+                float(depths[i]) + 0.30,
+                f"{int(depths[i])}",
+                ha="center",
+                va="bottom",
+                fontsize=7.3,
+                fontweight="bold",
+                color=OI_BLUE,
+            ),
+            range(4),
+        )
+    )
+
+    bx_right = np.array([4.45, 5.45, 6.45])
+    fermat_vals = np.array([1.5, 1.25, 17.0 / 16.0], dtype=float)
+    fermat_lbls = ("3/2\n(1.500)", "5/4\n(1.250)", "17/16\n(1.063)")
+    ax_r.bar(
+        bx_right,
+        fermat_vals,
+        width=0.58,
+        color=OI_ORANGE,
+        alpha=0.82,
+        hatch="//",
+        edgecolor=OI_BLACK,
+        lw=0.7,
+        label=r"SB #697: Fermat floor $1 + 2^{-m}$ ($\alpha = 1$)",
+        zorder=3,
+    )
+    tuple(
+        map(
+            lambda i: ax_r.text(
+                float(bx_right[i]),
+                float(fermat_vals[i]) + 0.025,
+                fermat_lbls[i],
+                ha="center",
+                va="bottom",
+                fontsize=6.1,
+                fontweight="bold",
+                color=OI_ORANGE,
+            ),
+            range(3),
+        )
+    )
+    ax_r.plot([3.95, 6.92], [1.0, 1.0], color=OI_TEAL, ls="--", lw=1.6, zorder=4, label=r"Critical threshold $\rho = 1$")
+    ax.axvline(3.72, color=OI_SLATE, ls=":", lw=1.3, alpha=0.85)
+
+    ax.text(
+        0.03,
+        0.96,
+        "SB #695 all-$B$ 1-branch caps:\n"
+        r"$K=4$: $1/5$ ($\alpha=1$), $3/85$ ($\alpha=2$)" "\n"
+        r"$K=5$: fold $9/31$ vs. pre-halv. $6/31$",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=5.8,
+        color=OI_BLACK,
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": "white", "edgecolor": OI_BLUE, "alpha": 0.94},
+    )
+    ax_r.text(
+        0.97,
+        0.96,
+        r"$\sigma \equiv 1$ floor $> 1$" "\n"
+        r"(never certifies $\rho_* < 1$)",
+        transform=ax.transAxes,
+        ha="right",
+        va="top",
+        fontsize=5.8,
+        color=OI_ORANGE,
+        fontweight="bold",
+        bbox={"boxstyle": "round,pad=0.24", "facecolor": "white", "edgecolor": OI_ORANGE, "alpha": 0.94},
+    )
+
+    ax.set_xticks(np.concatenate([bx_left, bx_right]))
+    ax.set_xticklabels(["B=3", "B=4", "B=5", "B=6", "p=3\nm=1", "p=5\nm=2", "p=17\nm=4"], fontsize=7.6, fontweight="bold")
+    ax.set_xlim(-0.55, 7.00)
+    ax.set_ylim(0.0, 15.2)
+    ax.set_yticks([0, 3, 6, 9, 12])
+    ax.set_xlabel(r"Left: truncation $B$ ($K=4$)  |  Right: Fermat prime $p = 2^m + 1$")
+    ax.set_ylabel(r"Alive$=\emptyset$ collapse depth (steps)", color=OI_BLUE)
+    ax.tick_params(axis="y", labelcolor=OI_BLUE)
+
+    ax_r.set_ylim(0.80, 1.88)
+    ax_r.set_yticks([0.9, 1.0, 1.2, 1.4, 1.6])
+    ax_r.set_ylabel(r"Constant-policy floor ($\alpha = 1$)", color=OI_ORANGE, fontsize=8.8)
+    ax_r.tick_params(axis="y", labelcolor=OI_ORANGE, labelsize=8.0)
+    ax_r.grid(False)
+
+    ax.set_title("Zero-Closure & Fermat Rigidity (SB #695, #697)", pad=10)
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax_r.get_legend_handles_labels()
+    ax.legend(
+        h1 + h2,
+        l1 + l2,
+        loc="upper center",
+        bbox_to_anchor=(0.48, -0.21),
+        ncol=1,
+        fontsize=6.1,
+        frameon=True,
+        framealpha=0.95,
+    )
+    ax.text(-0.14, 1.09, "(C)", transform=ax.transAxes, fontsize=12, fontweight="bold", color=OI_BLACK, va="bottom", ha="left")
+
+    fig.suptitle(
+        "Doob mod 9 Marginals, Feynman-Kac CGF Envelope, and Truncated/Constant-Policy Rigidity",
+        fontsize=12.0,
+        fontweight="bold",
+        y=0.985,
+    )
+    out = FIG_DIR / "fig_w3_3_doob_dv_and_feynman_kac_envelope.png"
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.14)
+    plt.close(fig)
+    return out
+
+
 def main() -> int:
     _configure_style()
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    outputs = (_build_fig1(), _build_fig2())
+    outputs = (_build_fig1(), _build_fig2(), _build_fig3())
     print(f"Generated {len(outputs)} Wall 3 publication figures:")
     tuple(map(lambda p: print(f"  - {p.relative_to(REPO_ROOT)} ({p.stat().st_size:,} bytes)"), outputs))
     return 0

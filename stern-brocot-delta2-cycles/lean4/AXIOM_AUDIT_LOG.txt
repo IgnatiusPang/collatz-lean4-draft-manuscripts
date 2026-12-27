@@ -31995,6 +31995,225 @@ CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_d
 'CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.krasikov_delayed_control_percolation_and_feynman_kac_cgf_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.krasikov_uniform_twisted_nilpotency_and_untilted_jensen_core : (∀
+    {p B : ℕ} {w_e : ℝ} (w : Fin p → ℝ) (hp : Nat.Prime p),
+    p % 2 = 1 →
+      orderOf 2 = p - 1 →
+        2 ^ (p - 1) % p ^ 2 ≠ 1 →
+          3 ≤ B →
+            0 < w_e →
+              w_e < 1 →
+                (∀ (r : Fin p), 0 < w r) →
+                  have M :=
+                    CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedUnifMat p B ⋯ w_e w;
+                  have MC := M.map ⇑(algebraMap ℝ ℂ);
+                  have μ := CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.haarMeanW p w;
+                  have vw :=
+                    CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedRightVec p B ⋯ w_e w;
+                  have N := ↑(p ^ (B - 2));
+                  (∀ (u' : Fin (p ^ (B - 2))),
+                      ∑ u,
+                          CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedUnifOp p B ⋯ w_e
+                            w u u' =
+                        μ) ∧
+                    (∀ (k : ℕ),
+                        1 ≤ k →
+                          k ≤ B - 2 →
+                            ∀ (g : Fin (p ^ (B - 2)) → ℝ),
+                              CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.IsCoarseEntry p B
+                                  (k + 1) g →
+                                CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.IsCoarseEntry p B
+                                  k
+                                  (CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.applyMwT p B ⋯
+                                    w_e w g)) ∧
+                      (∀ (v : Fin (p ^ (B - 2)) → ℝ) (u : Fin (p ^ (B - 2))),
+                          (M ^ (B - 2)).mulVec v u = μ ^ (B - 2) * vw u * (N⁻¹ * ∑ u', v u')) ∧
+                        (M - μ • 1) * M ^ (B - 2) = 0 ∧
+                          (∀ (m : ℕ), 1 ≤ m → (M ^ m).trace = μ ^ m) ∧
+                            M.charpoly = (Polynomial.X - Polynomial.C μ) * Polynomial.X ^ (p ^ (B - 2) - 1) ∧
+                              (∀ (z : ℝ), (1 - z • M).det = 1 - μ * z) ∧
+                                (∀ (z : ℂ), (1 - z • MC).det = 1 - ↑μ * z) ∧
+                                  (∀ (lam : ℝ), (∃ x, x ≠ 0 ∧ M.mulVec x = lam • x) → lam = 0 ∨ lam = μ) ∧
+                                    ∀ (lam : ℂ), (∃ x, x ≠ 0 ∧ MC.mulVec x = lam • x) → lam = 0 ∨ lam = ↑μ) ∧
+  (∀ {p B : ℕ} {w_e β : ℝ} (hp : Nat.Prime p),
+      p % 2 = 1 →
+        orderOf 2 = p - 1 →
+          2 ^ (p - 1) % p ^ 2 ≠ 1 →
+            3 ≤ B →
+              0 < w_e →
+                w_e < 1 →
+                  (∀ (u u' : Fin (p ^ (B - 2))),
+                      CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedUnifOp p B ⋯ w_e
+                            (fun x => 1) u u' =
+                          CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.pUnifRow p B ⋯ w_e u
+                            u' ∧
+                        CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedUnifOp p B ⋯ w_e
+                              (CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e) u u' =
+                            CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.entryKernelUnif p B
+                              w_e u u' ∧
+                          CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedUnifOp p B ⋯ w_e
+                              (fun r => CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e r ^ β) u
+                              u' =
+                            CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFCore.tiltedUnifOp p B ⋯ w_e
+                              β u u') ∧
+                    ∀ (u u' : Fin (p ^ (B - 2))),
+                      ((CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenBase.twistedUnifMat p B ⋯ w_e
+                              fun x => 1) ^
+                            (B - 2))
+                          u u' =
+                        (↑(p ^ (B - 2)))⁻¹) ∧
+    (∀ {n : ℕ} {P : Fin n → Fin n → ℝ} {S mu v : Fin n → ℝ} {rho : ℝ},
+        (∀ (i j : Fin n), 0 < P i j) →
+          (∀ (i : Fin n), ∑ j, P i j = 1) →
+            (∀ (i : Fin n), 0 ≤ mu i) →
+              ∑ i, mu i = 1 →
+                (∀ (j : Fin n), ∑ i, mu i * P i j = mu j) →
+                  (∀ (i : Fin n), 0 < S i) →
+                    0 < rho →
+                      (∀ (i : Fin n), 0 < v i) →
+                        (∀ (i : Fin n), ∑ j, S i * P i j * v j = rho * v i) →
+                          ∑ i, mu i * Real.log (S i) ≤ Real.log rho) ∧
+      (∀ {p B : ℕ} {w_e rho : ℝ} (hp : Nat.Prime p),
+          p % 2 = 1 →
+            orderOf 2 = p - 1 →
+              2 ^ (p - 1) % p ^ 2 ≠ 1 →
+                3 ≤ B →
+                  0 < w_e →
+                    w_e < 1 →
+                      ∀ (σ : Fin (p ^ (B - 2)) → Fin p) (mu v : Fin (p ^ (B - 2)) → ℝ),
+                        (∀ (u : Fin (p ^ (B - 2))), 0 ≤ mu u) →
+                          ∑ u, mu u = 1 →
+                            (∀ (u' : Fin (p ^ (B - 2))),
+                                ∑ u,
+                                    mu u *
+                                      CollatzAnalytic.KrasikovDelayedControlPercolationAndFeynmanKacCGFBase.pPolicyRow p
+                                        B ⋯ w_e σ u u' =
+                                  mu u') →
+                              0 < rho →
+                                (∀ (u : Fin (p ^ (B - 2))), 0 < v u) →
+                                  (∀ (u : Fin (p ^ (B - 2))),
+                                      ∑ u',
+                                          CollatzAnalytic.KrasikovDoublyStochasticUnifRowAndCoarseKLChainRuleCore.entryKernelPolicy
+                                              p B w_e σ u u' *
+                                            v u' =
+                                        rho * v u) →
+                                    ∑ u,
+                                        mu u *
+                                          Real.log
+                                            (CollatzAnalytic.KrasikovDoobDVKSAndModP2RowSumCore.modP2RowSum p w_e
+                                              ⟨↑u % p, ⋯⟩) ≤
+                                      Real.log rho) ∧
+        (CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.sb677Det1LUnifMat (1 / 100) ^ 2) 0 0 *
+                (CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.sb677Det1LUnifMat (1 / 100) ^ 2)
+                  3 1 -
+              (CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.sb677Det1LUnifMat (1 / 100) ^ 2) 0
+                  1 *
+                (CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.sb677Det1LUnifMat (1 / 100) ^ 2)
+                  3 0 =
+            -11 / 60000 ∧
+          ¬∃ f g,
+              ∀ (u u' : Fin 9),
+                (CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.sb677Det1LUnifMat (1 / 100) ^ 2)
+                    u u' =
+                  f u * g u'
+'CollatzAnalytic.KrasikovUniformTwistedNilpotencyAndUntiltedJensenCore.krasikov_uniform_twisted_nilpotency_and_untilted_jensen_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core : ∀
+  {p : ℕ} [inst : NeZero p] (hp : Nat.Prime p) (hp3 : 3 ≤ p) {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (M : ℕ) (χ : (ZMod (p ^ (M + 2)))ˣ →* ℂ),
+        ‖χ (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.twoUnit hp ⋯ (M + 2))‖ = 1 →
+          have νM := CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNu hp ⋯ M q;
+          have νM1 := CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNu hp ⋯ (M + 1) q;
+          have ν1 := CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNu hp ⋯ 0 q;
+          have νM1U := CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNuU hp ⋯ (M + 1) q;
+          have x := CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.poleFixedPt hp ⋯ (M + 2);
+          have halfX :=
+            (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.twoUnit hp ⋯ (M + 2))⁻¹ * x;
+          (∀ (h : ZMod (p ^ (M + 1))),
+              CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addPushR
+                  (CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.modProj p (M + 2) (M + 1)
+                      ⋯).toAddMonoidHom
+                  νM1 h =
+                νM h) ∧
+            (∀ (h : ZMod (p ^ 1)),
+                CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addPushR
+                    (CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.modProj p (M + 2) 1
+                        ⋯).toAddMonoidHom
+                    (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR (p ^ (M + 2)) νM1 νM1)
+                    h =
+                  CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR (p ^ 1) ν1 ν1 h) ∧
+              (have cHalf :=
+                  CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR (3 ^ 1)
+                    (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNu ⋯ ⋯ 0 (1 / 2))
+                    (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNu ⋯ ⋯ 0 (1 / 2));
+                cHalf 0 = 4 / 9 ∧ cHalf 1 = 4 / 9 ∧ cHalf 2 = 1 / 9) ∧
+                ∑ z,
+                      CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR (p ^ (M + 2)) νM1 νM1
+                          z ^
+                        2 =
+                    ∑ d,
+                      CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR (p ^ (M + 2)) νM1
+                          (fun y => νM1 (-y)) d ^
+                        2 ∧
+                  ∑ z,
+                        CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.mulConvU (p ^ (M + 2)) νM1U
+                            νM1U z ^
+                          2 =
+                      ∑ d,
+                        CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.mulConvU (p ^ (M + 2)) νM1U
+                            (fun y => νM1U y⁻¹) d ^
+                          2 ∧
+                    (Finset.univ.inf' ⋯ νM1U ≤
+                          Finset.univ.inf' ⋯
+                            (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.mulConvU (p ^ (M + 2))
+                              νM1U νM1U) ∧
+                        Finset.univ.sup' ⋯
+                            (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.mulConvU (p ^ (M + 2))
+                              νM1U νM1U) ≤
+                          Finset.univ.sup' ⋯ νM1U) ∧
+                      (∀ (m : ℝ) (s : ZMod (p ^ (M + 2))),
+                          0 ≤ m →
+                            (∀
+                                u ∈
+                                  CollatzAnalytic.KrasikovUnitGroupAdditiveEnergyAndBallCoincidenceCore.unitGroupFinset
+                                    p (M + 2),
+                                m ≤ νM1 u) →
+                              ↑(p - 2) * ↑p ^ (M + 1) * m ^ 2 ≤
+                                CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR
+                                  (p ^ (M + 2)) νM1 νM1 s) ∧
+                        ∑ z, ↑(νM1U z) * χ z =
+                            ↑(1 - q) *
+                                  (χ
+                                      (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.twoUnit hp
+                                        ⋯ (M + 2)))⁻¹ /
+                                (1 -
+                                  ↑q *
+                                    (χ
+                                        (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.twoUnit
+                                          hp ⋯ (M + 2)))⁻¹) *
+                              ∑ u,
+                                ↑(CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.syracuseNuU hp ⋯
+                                      M q u) *
+                                  χ
+                                    (CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationMeasure.oneAddPMulUnit
+                                      hp M ↑u) ∧
+                          (νM1 ↑x ^ 2 ≤
+                                CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR
+                                  (p ^ (M + 2)) νM1 νM1 (2 * ↑x) ∧
+                              νM1 ↑halfX ^ 2 ≤
+                                  CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.addConvR
+                                    (p ^ (M + 2)) νM1 νM1 ↑x ∧
+                                νM1U x ^ 2 ≤
+                                  CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationBase.mulConvU
+                                    (p ^ (M + 2)) νM1U νM1U (x ^ 2)) ∧
+                            HasSum (fun k => -((1 - q) * q ^ k) * Real.log ((1 - q) * q ^ k))
+                              ((-(1 - q) * Real.log (1 - q) - q * Real.log q) / (1 - q))
+'CollatzAnalytic.KrasikovSelfConvProjectionAndCharFactorisationCore.krasikov_self_conv_projection_and_char_factorisation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →
