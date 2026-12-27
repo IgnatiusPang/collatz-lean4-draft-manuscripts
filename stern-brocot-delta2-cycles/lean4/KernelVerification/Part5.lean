@@ -17,6 +17,7 @@ import CollatzAnalytic.KrasikovWindowedParsevalCarryShellCore
 import CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore
 import CollatzAnalytic.KrasikovMultiWindowHolderAndLastStepAntiCollisionCore
 import CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore
+import CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -36,7 +37,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#714` (`KrasikovWindowedParsevalCarryShellCore`), and
 - `#715` (`KrasikovOffDiagCarryCovarianceAndHalvingInvarianceCore`), and
 - `#716` (`KrasikovMultiWindowHolderAndLastStepAntiCollisionCore`), and
-- `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`).
+- `#717` (`KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore`), and
+- `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -98,5 +100,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Cleared-Denominator Same-Sum Injectivity, Sharp Archimedean Sandwich & Zero-Exclusion Anti-Collision, Exact lcp = b - 2 Delta_S = 0 Non-Wieferich Anti-Collision (All T, p = 3 & p = 5), & Bimodal Pigeonhole Bulk-Mode Holder Escape (#717)
 #check @CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core
 #print axioms CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core
+
+-- Standalone Single-Sum Slice Alpha-Invariance, Parseval Carry-Energy Floor (-1 <= carryCovRatio), K-Atom Renyi-q Ceiling, (4/7, 2/7, 1/7) Geometric-Halving DE-0549 Spike Law, Pole-Excised Width-Floored Bulk Holder Escape, & lcp = b - 3 Diagonal Non-Wieferich Zero-Collision (#718)
+#check @CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core
+#print axioms CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

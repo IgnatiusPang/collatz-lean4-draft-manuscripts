@@ -34217,6 +34217,90 @@ CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasik
 'CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionCore.krasikov_same_sum_injectivity_and_archimedean_anti_collision_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core : (∀
+    {b p d S : ℕ} {G : Type u_1} {H : Type u_2} (W_S : Finset (Fin b → ℕ)),
+    (∀ u ∈ W_S, ∑ j, u j = S) →
+      ∀ {c₁ c₂ α₁ α₂ : ℝ},
+        c₁ ≠ 0 →
+          c₂ ≠ 0 →
+            ∀ (τ : (Fin b → ℕ) → G) (π : G → H),
+              CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d W_S
+                  (fun u => c₁ * (2 ^ (-α₁)) ^ ∑ j, u j) τ π =
+                CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d W_S
+                  (fun u => c₂ * (2 ^ (-α₂)) ^ ∑ j, u j) τ π) ∧
+  (∀ {W : Type u_3} {p b d : ℕ},
+      2 ≤ p →
+        1 ≤ d →
+          ∀ [NeZero (p ^ (b + d))] [NeZero (p ^ b)] (W_I : Finset W) (w : W → ℝ) (τ : W → ZMod (p ^ (b + d))),
+            0 < CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.diagEnergy W_I w →
+              -1 ≤
+                CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.carryCovRatio p d W_I w τ
+                  ⇑(CollatzAnalytic.KrasikovWindowedParsevalCarryShellBase.addProj p b d)) ∧
+    (∀ {ι : Type u_4} [inst : Fintype ι] {p d : ℕ},
+        2 ≤ p →
+          1 ≤ d →
+            ∀ {q : ℝ},
+              1 < q →
+                ∀ {μ : ι → ℝ},
+                  (∀ (i : ι), 0 ≤ μ i) →
+                    ∑ i, μ i = 1 →
+                      ∀ (S : Finset ι),
+                        (∀ i ∉ S, μ i = 0) →
+                          1 ≤ S.card →
+                            1 - Real.log ↑S.card / (↑d * Real.log ↑p) ≤
+                              CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.renyiExcessExp p d q
+                                μ) ∧
+      (∀ {ι : Type u_5} [inst : Fintype ι] {p : ℕ},
+          2 ≤ p →
+            ∀ {q γ d : ℝ},
+              1 < q →
+                ∀ {μ : ι → ℝ},
+                  (∀ (i : ι), 0 ≤ μ i) →
+                    ∑ i, μ i = 1 →
+                      ∀ (S : Finset ι),
+                        (∀ i ∉ S, μ i = 0) →
+                          1 ≤ S.card → ∑ i, μ i ^ q ≤ ↑p ^ (-(q - 1) * (1 - γ) * d) → ↑p ^ ((1 - γ) * d) ≤ ↑S.card) ∧
+        (∑ k, CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.halvingThreePMF k ^ 2 = 3 / 7 ∧
+            ∑ k, CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.halvingThreePMF k ^ (3 / 2) =
+                (9 + 2 * √2) / (7 * √7) ∧
+              ∀ (d : ℕ),
+                1 ≤ d →
+                  1 - 0.82 / ↑d <
+                    CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.renyiExcessExp 3 d (3 / 2)
+                      CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingBase.halvingThreePMF) ∧
+          (∀ (p : ℕ) {b : ℕ} (hb : 3 ≤ b) (u₀ : Fin b → ℕ) {T A₁ a₁ A₂ a₂ : ℕ},
+              a₁ ≤ A₁ →
+                A₁ ≤ T →
+                  a₂ ≤ A₂ →
+                    A₂ ≤ T →
+                      ↑(CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.syrWordInt p
+                              (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word hb
+                                u₀ T A₁ a₁)) -
+                          ↑(CollatzAnalytic.KrasikovSameSumInjectivityAndArchimedeanAntiCollisionBase.syrWordInt p
+                              (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word hb
+                                u₀ T A₂ a₂)) =
+                        ↑p ^ (b - 3) * (2 ^ A₁ - 2 ^ A₂ + ↑p * (2 ^ a₁ - 2 ^ a₂))) ∧
+            ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) {b r e T A₁ A₂ a : ℕ} (hb : 3 ≤ b),
+              1 ≤ r →
+                orderOf 2 = r →
+                  ¬p ^ 2 ∣ 2 ^ r - 1 →
+                    ∀ (u₀ : Fin b → ℕ),
+                      a ≤ A₁ →
+                        A₁ ≤ T →
+                          a ≤ A₂ →
+                            A₂ ≤ T →
+                              (CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p hp2
+                                    b (b + e)
+                                    (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word
+                                      hb u₀ T A₁ a) =
+                                  CollatzAnalytic.KrasikovOffDiagCarryCovarianceAndHalvingInvarianceBase.syrPrefixRes p
+                                    hp2 b (b + e)
+                                    (CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.sameSumLast3Word
+                                      hb u₀ T A₂ a) ↔
+                                r * p ^ (2 + e) ∣ (↑A₂ - ↑A₁).natAbs)
+'CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore.krasikov_single_sum_carry_floor_and_halving_spike_ceiling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

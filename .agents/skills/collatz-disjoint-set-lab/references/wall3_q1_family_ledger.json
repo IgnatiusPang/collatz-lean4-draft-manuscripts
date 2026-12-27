@@ -1064,6 +1064,15 @@
       ],
       "kill_summary": "Sub-claim of v2 Stage 2 coupled (W_bulk) + (R_bulk) (K-W7-BULK) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0549: exhaustive zero-truncation scans across all 14 (b, d) pairs with b + d <= 14 show critical Collatz p3_a1 spikes on J_bulk = 1..2 sparse-support pole-halving parents near H_b <= 0.1 (exact (4/7, 2/7, 1/7) 3-atom spike, gamma_bulk(q=1.5) = 1 - 0.81623/d -> 1; observed max_cold 0.5989, 0.7509, 0.7959 for c_0=1/3 and 0.5114, 0.7279, 0.6834 for c_0=1/2 at (12,2), (11,3), (10,4)), while frozen p3_a150/p3_a2 hit 1.0000 identically. Parent family remains ACTIVE (0 kills) via deeply-cold H_b <= 3^{-eta b} / pole-excised bulk windows (p3_a1 median 0.2860 -> 0.0578 at d=2) and T0-L2 single-sum slice anti-collision (K-W7-SLICE PASS 135/135 slices). collatz_conjecture_closed = false."
     },
+    "W3-Q1-LowSPoleExcisionAndConstWidthBulkRenyi": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0550"
+      ],
+      "kill_summary": "Narrow sub-claim of v2 Stage 2 Post-DE-0549 Escape 2a/2b (K-W8-BULK) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0550: exhaustive zero-truncation scans across 16 (b, d) pairs through M=15 show low-S excision (S >= ceil(1.5b) and S >= 2b-2) is a 100% no-op on p3_a085, p3_a1, and p3_a150 (min_rem_mass=1.0000, frac_below_c0=0.0000) because worst p3_a1 3-atom halving spikes sit above 2b-2 (e.g. (13,2) x_0=124,495 I_raw=[25,27]); constant width floors W_min in {5,7,9} attenuate spikes (0.5919->0.3965/0.3460 at (13,2)) yet still creep upward with b (W7 d=2: 0.2418->0.3965) with Holder_cold > 1. Parent family remains ACTIVE (0 kills) via Escape 1 deeply-cold filtering (H_b <= 3^{-eta b}, eta >= 0.18) and T0-L2 single-sum anti-collision (p=3 (15,1) S=42, rho_off_diag=-0.463051). collatz_conjecture_closed = false."
+    },
     "W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic": {
       "status": "RETIRED",
       "consecutive_kills": 1,
