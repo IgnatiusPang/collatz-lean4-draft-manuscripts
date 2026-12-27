@@ -1029,6 +1029,22 @@
         "DE-0545"
       ],
       "kill_summary": "Sub-claim Lemma A2 inside W3-Q1-SubUnitCarryEscape-GeometricScale retired (DE-0545): both full-ring uniform Renyi-2 flattening (R2_max/phi = 0.710..0.837 p3_a1, 0.817..0.892 p5_twin; exact p3_a1 b=5 x_0=205 witness puts 88.29% mass on hot pole v=-1 mod 9 at d=2 and 87.99% at d=4) and cold-restricted Renyi-2 (H_d<=1 / B_d(0.10) spikes 90.7%..99.3% through p=3 b+d=13, p=5 b+d=8) are refuted. Parent observable esc1_sub(b, d, eps) remains ACTIVE (K_P1_SURVIVED). collatz_conjecture_closed=false."
+    },
+    "W3-Q1-SingleSpeedHolder-ColdFibreRenyi": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [],
+      "kill_summary": "Wave 2 status: SB #712 banked (KrasikovSingleSpeedHolderReductionCore, non-equivalent Side-A Theorem 6.1 Single-Speed Holder Reduction + Lemma 4.4 halving law with exact 2^{-alpha} factor). D1 (W) window scaling: conditional survival (slow O(b^{-1/2}) decay, log-log exp 0.5263 nu_avg / 0.6536 global_worst). D2 (R) carry fibre Renyi-q: T0 (nu_avg 0.793->0.843->0.879) and cold-mean (0.927->0.949->0.966) survive strongly excluding hot pole (global_min ~0.68/d pinned by hot pole). D3 coldest-spine persistence heuristic KILLED -> DE-0546 (W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic). D4 diagnostic survival (min ratio 2.0210 raw / 1.7008 detrended). P-OBS exact on H_B / vanishing on q_B (eta^2 0.004/0.001 at B=10). Track V2-B M=15 no disproof (m_15=2.9409e-2, alpha_max(15)=1.2140, g=-0.0400). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-ColdestSpinePersistence-NonPersistenceHeuristic": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0546"
+      ],
+      "kill_summary": "Sub-heuristic of v2 Stage 1 D3 inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by Kill Gate K-3 (DE-0546): at b=13->14, coldest-1% parent persistence c1_in_c1 is HIGHER on unfrozen p3_a085 (0.8715) and p3_a1 (0.8322) than subcritical p3_a150 (0.7536), frozen p3_a2 (0.7001), and sb677_product (0.6252), with all Syracuse regimes locking argmin mod 9 = 7 and c1_in_c5 = 1.0000 (0.9987 p3_a2). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-27"

@@ -11,6 +11,7 @@ import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 import CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore
 import CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore
+import CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -23,8 +24,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#630` (`SyracuseStepAlgebraAndAltCentreChainCore`),
 - `#631` (`PeriodicCrossPrimeAndMultiPairPillaiCore`), and
 - `#642` (`MahlerAndCongruenceCoveringInstantiationsCore`),
-- `#710` (`KrasikovReversibleStationaryChainCheegerCore`), and
-- `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`).
+- `#710` (`KrasikovReversibleStationaryChainCheegerCore`),
+- `#711` (`KrasikovMultiStepForwardKernelDoeblinCore`), and
+- `#712` (`KrasikovSingleSpeedHolderReductionCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -63,4 +65,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core
 #print axioms CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core
 
-/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-27 -/
+-- Standalone Pure-Finset Single-Speed Holder Carry-Escape Reduction, Halving Containment, Renyi-q Capacity Boundary, & SB #677 Zero-Carry Contrast (#712)
+#check @CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core
+#print axioms CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

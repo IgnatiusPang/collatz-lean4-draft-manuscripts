@@ -927,6 +927,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovReversibleStationaryChainCheegerCore.lean",
     "CollatzAnalytic/KrasikovMultiStepForwardKernelDoeblinBase.lean",
     "CollatzAnalytic/KrasikovMultiStepForwardKernelDoeblinCore.lean",
+    "CollatzAnalytic/KrasikovSingleSpeedHolderReductionBase.lean",
+    "CollatzAnalytic/KrasikovSingleSpeedHolderReductionCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

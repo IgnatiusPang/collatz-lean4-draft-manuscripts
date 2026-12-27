@@ -33745,6 +33745,111 @@ CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_for
 'CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.krasikov_multistep_forward_kernel_doeblin_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core : (∀ (p l m : ℕ)
+    [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (α τ : ℝ),
+    0 < α →
+      have q := 2 ^ (-α);
+      (∀ (y : (ZMod (p ^ (l + 2)))ˣ),
+          q * CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH p hp2 q (l + 1) y ≤
+            CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH p hp2 q (l + 1)
+              ((CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit p (l + 2) hp2)⁻¹ * y)) ∧
+        Finset.image
+            (fun u => CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit p (l + 2) hp2 ^ m * u)
+            (CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.syrColdSet p hp2 q (l + 1) τ) ⊆
+          CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.syrColdSet p hp2 q (l + 1) (2 ^ (↑m * α) * τ)) ∧
+  (∀ (p M : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (a : ZMod (p ^ M)) (sTop : ℕ) (B : Finset (ZMod (p ^ M))ˣ),
+      (CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.singleSpeedBadSet p M hp2 a sTop B).card = B.card) ∧
+    (∀ (p l : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (q τ : ℝ),
+        0 < q →
+          q < 1 →
+            0 ≤ τ →
+              ∀ (a c : ZMod (p ^ (l + 2))) (sRef sW J : ℕ),
+                sRef ≤ sW →
+                  sW ≤ sRef + J →
+                    ∀ (u : (ZMod (p ^ (l + 2)))ˣ),
+                      ↑u =
+                          ↑(CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.twoUnit p (l + 2) hp2 ^ sW) *
+                            (a - c) →
+                        u ∈ CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.syrColdSet p hp2 q (l + 1) τ →
+                          c ∈
+                            CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.singleSpeedBadSet p (l + 2) hp2 a
+                              (sRef + J)
+                              (CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.syrColdSet p hp2 q (l + 1)
+                                (q⁻¹ ^ J * τ))) ∧
+      (2 / 7 / (3 / 2 * (4 / 3)) = 1 / 7 ∧ 1 / 28 < 1 / 7) ∧
+        (∀ (p l : ℕ) [inst : Fact (Nat.Prime p)] (hp2 : p ≠ 2) (q : ℝ),
+            0 < q →
+              q < 1 →
+                ∀ (c : ZMod (p ^ (l + 1))) (s : (ZMod (p ^ (l + 1)))ˣ),
+                  have Hext := fun z =>
+                    if hz : IsUnit z then
+                      CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.syrH p hp2 q l hz.unit
+                    else 0;
+                  (↑(CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.syrD p (l + 1)))⁻¹ *
+                      ∑ a, Hext (↑s * (a - c)) =
+                    1) ∧
+          (CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.renyiCap 3 1 2 = 1 ∧
+              1 < CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.renyiCap 3 1 (3 / 2) ∧
+                CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.renyiCap 3 2 2 < 1 ∧
+                  CollatzAnalytic.KrasikovSingleSpeedHolderReductionBase.renyiCap 5 1 2 < 1) ∧
+            (∀ (ι : Type u_1) [inst : Fintype ι] (p : ℕ),
+                1 ≤ p →
+                  ∀ (q q' ε γ qStar d cSb : ℝ),
+                    1 < q →
+                      q' = q / (q - 1) →
+                        0 < cSb →
+                          0 ≤ d →
+                            γ ≤ qStar * ε / 4 →
+                              ∀ (μ : ι → ℝ),
+                                (∀ (i : ι), 0 ≤ μ i) →
+                                  ∀ (E : Finset ι),
+                                    ∑ i, μ i ^ q ≤ ↑p ^ (-(q - 1) * (1 - γ) * d) →
+                                      ↑E.card ≤ cSb * ↑p ^ ((1 - qStar * ε / 2) * d) →
+                                        ∑ i ∈ E, μ i ≤ cSb ^ (1 / q') * ↑p ^ (-(qStar * ε / (4 * q')) * d)) ∧
+              (∀ (p : ℕ),
+                  1 < p →
+                    ∀ (m : ℕ → ℝ) (η : ℝ),
+                      (∀ (M : ℕ), 0 < m M) →
+                        0 < η →
+                          η ≤ 1 →
+                            (∀ (M : ℕ), η * m M ≤ m (M + 1)) →
+                              (∀ (M : ℕ), m M ≤ 1) →
+                                (∀ (σ : ℝ),
+                                    0 < σ →
+                                      ∃ ε θ cEsc δ0 r b,
+                                        0 ≤ ε ∧
+                                          0 ≤ θ ∧
+                                            0 < cEsc ∧
+                                              cEsc ≤ 1 ∧
+                                                0 < δ0 ∧
+                                                  δ0 ≤ 1 ∧
+                                                    1 < r ∧
+                                                      1 ≤ b 0 ∧
+                                                        (∀ (k : ℕ), b k < b (k + 1)) ∧
+                                                          (∀ (k : ℕ), r ^ k * ↑(b 0) ≤ ↑(b k)) ∧
+                                                            (∀ (k : ℕ), ↑(b (k + 1) - b k) ≤ θ * ↑(b k) + 1) ∧
+                                                              ε * Real.log ↑p + θ * -Real.log η < σ ∧
+                                                                ∀ (k : ℕ),
+                                                                  cEsc * ↑p ^ (-(ε * ↑(b (k + 1) - b k))) *
+                                                                      min (m (b k)) δ0 ≤
+                                                                    m (b (k + 1))) →
+                                  Filter.Tendsto (fun M => m M ^ (1 / ↑M)) Filter.atTop (nhds 1)) ∧
+                ∀ (p d0 k : ℕ) (hp : 2 ≤ p) (w : Fin p → Fin p → ℝ) (π : Fin p → ℝ),
+                  (∀ (a d : Fin p), 0 < w a d) →
+                    (∀ (a : Fin p), ∑ d, w a d = 1) →
+                      (∀ (d : Fin p), 0 < π d) →
+                        have x := ⋯;
+                        have x_1 := ⋯;
+                        have νd := CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π d0;
+                        have νM :=
+                          CollatzAnalytic.KrasikovReversibleStationaryChainCheegerCore.treeShiftNu p ⋯ w π (d0 + k + 1);
+                        have r := fun a y =>
+                          CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinCore.treeShiftR p ⋯ w d0 a (k + 1) y;
+                        CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.sigma2Sq νd νM r = 1 ∧
+                          CollatzAnalytic.KrasikovMultiStepForwardKernelDoeblinBase.doeblinFloor νM r = 0
+'CollatzAnalytic.KrasikovSingleSpeedHolderReductionCore.krasikov_single_speed_holder_reduction_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
