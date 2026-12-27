@@ -67,6 +67,8 @@ import CollatzAnalytic.KrasikovCappedRatioAndHotPoleStepExclusionCore
 import CollatzAnalytic.KrasikovFibreEntropyAndTailShiftCore
 import CollatzAnalytic.KrasikovOpenStripMomentsAndSubUnitNoGoCore
 import CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore
+import CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore
+import CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part4`)
@@ -137,7 +139,9 @@ MDP lift duality / `mod 2^b` collapse declarations:
 - `#687` (`KrasikovCappedRatioAndHotPoleStepExclusionCore`), and
 - `#688` (`KrasikovFibreEntropyAndTailShiftCore`), and
 - `#689` (`KrasikovOpenStripMomentsAndSubUnitNoGoCore`), and
-- `#690` (`KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore`).
+- `#690` (`KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore`), and
+- `#691` (`SyracuseLocalSwapCongruenceAndMultShellIdentityCore`), and
+- `#692` (`FixedSumSuffixConvolutionAndCharSpectrumNoGoCore`).
 -/
 
 -- Sharp Two-Sided k_00 Phase Transition (#620)
@@ -395,5 +399,13 @@ MDP lift duality / `mod 2^b` collapse declarations:
 -- Relative-Fibre Ratio Monotonicity, Mod p^2 Prefix Tax, & REQ-06 Disjointness (#690)
 #check @CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.syracuseRelFibreMonoAndModP2Tax_core
 #print axioms CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.syracuseRelFibreMonoAndModP2Tax_core
+
+-- Syracuse Local-Swap Congruence, Hamming-2 Criterion & Multiplicity-Shell Identity (#691)
+#check @CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.syracuse_local_swap_congruence_and_mult_shell_identity_core
+#print axioms CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.syracuse_local_swap_congruence_and_mult_shell_identity_core
+
+-- Fixed-Sum Suffix Convolution, Scaling Limit & Character-Spectrum No-Go (#692)
+#check @CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.fixed_sum_suffix_convolution_and_char_spectrum_nogo_core
+#print axioms CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.fixed_sum_suffix_convolution_and_char_spectrum_nogo_core
 
 /- APAF Bioinformatics | Part4.lean | Approved | 2026-12-27 -/

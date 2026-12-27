@@ -30931,6 +30931,223 @@ CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.syracuseRelFib
 'CollatzAnalytic.KrasikovRelFibreMonotonicityAndModP2PrefixTaxCore.syracuseRelFibreMonoAndModP2Tax_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.syracuse_local_swap_congruence_and_mult_shell_identity_core : (∀
+    {p L r : ℕ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        2 ≤ L →
+          ∀ {n nL nL' : ℤ} {v v' : Fin L → ℕ},
+            ↑p ^ L * nL =
+                2 ^ CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum v * n -
+                  ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrConst p v) →
+              ↑p ^ L * nL' =
+                  2 ^ CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum v' * n -
+                    ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrConst p v') →
+                (nL' ≡ nL [ZMOD ↑p ^ r] ↔
+                  (2 ^ CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum v' -
+                        2 ^ CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum v) *
+                      n ≡
+                    ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrConst p v') -
+                      ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrConst p v) [ZMOD
+                    ↑p ^ (L + r)])) ∧
+  (∀ {r : ℕ} {n nL nL' : ℤ},
+      9 * nL = 16 * n - 7 → 9 * nL' = 32 * n - 5 → (nL' ≡ nL [ZMOD 3 ^ r] ↔ 8 * n + 1 ≡ 0 [ZMOD 3 ^ (r + 2)])) ∧
+    (∀ {p M : ℕ},
+        Nat.Prime p →
+          p % 2 = 1 →
+            ∀ {v v' : Fin M → ℕ} {i j : Fin M} {d : ℕ},
+              i < j →
+                v i = v' i + d →
+                  v' j = v j + d →
+                    (∀ (k : Fin M), k ≠ i → k ≠ j → v k = v' k) →
+                      (CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod p M v =
+                          CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod p M v' ↔
+                        orderOf 2 ∣ d)) ∧
+      (∀ {p M : ℕ},
+          Nat.Prime p →
+            p % 2 = 1 →
+              ∀ {v v' : Fin M → ℕ} {i j : Fin M} {d : ℕ},
+                i < j →
+                  0 < d →
+                    CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum v < orderOf 2 →
+                      v i = v' i + d →
+                        v' j = v j + d →
+                          (∀ (k : Fin M), k ≠ i → k ≠ j → v k = v' k) →
+                            CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod p M v ≠
+                              CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod p M
+                                v') ∧
+        ((CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.hamDist ![1, 7] ![7, 1] = 2 ∧
+              CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum ![1, 7] =
+                  CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum ![7, 1] ∧
+                CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod 3 2 ![1, 7] =
+                  CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod 3 2 ![7, 1]) ∧
+            CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.hamDist ![1, 21] ![21, 1] = 2 ∧
+              CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum ![1, 21] =
+                  CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum ![21, 1] ∧
+                CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod 5 2 ![1, 21] =
+                  CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.syrResidueMod 5 2 ![21, 1]) ∧
+          (∀ {p M S : ℕ} [inst : NeZero (p ^ M)],
+              Nat.Prime p →
+                p % 2 = 1 →
+                  1 ≤ M →
+                    M ≤ S →
+                      (∑ u ∈ CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.unitsModPPow p M,
+                            ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.shellCount p M S u)) /
+                          ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.unitsModPPow p M).card =
+                        ↑((S - 1).choose (M - 1)) / ↑((p - 1) * p ^ (M - 1))) ∧
+            (∀ {s α : ℝ},
+                1 < s →
+                  0 < α →
+                    CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.tiltedFreeEnergy s α ≤ 0 ∧
+                      (CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.tiltedFreeEnergy s α = 0 ↔
+                        s = CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.sStar α)) ∧
+              (∀ {p : ℕ} {γ α : ℝ},
+                  1 < γ →
+                    0 < α →
+                      CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.binomEnt γ = Real.log ↑p →
+                        (CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.sStar α = γ ↔
+                            α = Real.log (γ / (γ - 1)) / Real.log 2) ∧
+                          (Real.log (γ / (γ - 1)) / Real.log 2 < α →
+                            CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.tiltedFreeEnergy γ α <
+                              0)) ∧
+                (∀ {p : ℕ},
+                    Nat.Prime p →
+                      p % 2 = 1 →
+                        ∀ {u : ℤ},
+                          2 ^ orderOf 2 * u ≡ 1 [ZMOD ↑p ^ 2] →
+                            (↑p ∣ 2 ^ orderOf 2 * u - 1 ∧ (2 ^ orderOf 2 * u - 1) / ↑p ≡ 0 [ZMOD ↑p]) ∧
+                              ∀ (v₀ : ℕ),
+                                1 ≤ v₀ →
+                                  ↑p ∣ 2 ^ v₀ * u - 1 →
+                                    ¬↑p ^ 2 ∣ 2 ^ v₀ * u - 1 → orderOf 2 ∣ v₀ ∧ 2 * orderOf 2 ≤ v₀) ∧
+                  (87316 % 9 = 7 ∧
+                      64 * 1846 - 46 = 54 * 3 ^ 7 ∧
+                        CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrRun 3 [4, 1, 1]
+                              1846 ≡
+                            1 [ZMOD 81] ∧
+                          CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrRun 3 [2, 2, 3]
+                              1846 ≡
+                            1 [ZMOD 81]) ∧
+                    64511 % 25 = 11 ∧
+                      CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum ![5, 5, 1, 6] = 17 ∧
+                        CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.wordSum ![13, 2, 1, 1] =
+                            17 ∧
+                          ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrConst 5
+                                    ![13, 2, 1, 1]) -
+                                ↑(CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrConst 5
+                                    ![5, 5, 1, 6]) =
+                              -2 * 5 ^ 5 ∧
+                            CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrRun 5
+                                  [5, 5, 1, 6] 1463 ≡
+                                3 [ZMOD 5] ∧
+                              CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityBase.backSyrRun 5
+                                  [13, 2, 1, 1] 1463 ≡
+                                3 [ZMOD 5]
+'CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.syracuse_local_swap_congruence_and_mult_shell_identity_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.fixed_sum_suffix_convolution_and_char_spectrum_nogo_core : (∀
+    {p k M S : ℕ} [inst : NeZero (p ^ M)] [inst_1 : NeZero (p ^ k)],
+    Nat.Prime p →
+      p % 2 = 1 →
+        1 ≤ k →
+          ∀ (hkM : k < M),
+            M ≤ S →
+              ∑ T ∈ Finset.Icc k (S - (M - k)),
+                    CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.negHypergeomWeight M k S T =
+                  1 ∧
+                (∀ (u : ZMod (p ^ k)),
+                    CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.condBulkSaddleRatio p M k S ⋯ u =
+                      ∑ T ∈ Finset.Icc k (S - (M - k)),
+                        CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.negHypergeomWeight M k S T *
+                          CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.bulkSaddleRatio p k T u) ∧
+                  ∀ (χ_k : DirichletCharacter ℂ (p ^ k)),
+                    CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.normCharSum p M S
+                        ((DirichletCharacter.changeLevel ⋯) χ_k) =
+                      ∑ T ∈ Finset.Icc k (S - (M - k)),
+                        ↑(CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.negHypergeomWeight M k S T) *
+                          CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.normCharSum p k T χ_k) ∧
+  (∀ {p k : ℕ} [inst : NeZero (p ^ k)] {s : ℝ} {S : ℕ → ℕ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          1 ≤ k →
+            1 < s →
+              Filter.Tendsto (fun M => ↑(S M) / ↑M) Filter.atTop (nhds s) →
+                HasSum
+                    (fun j =>
+                      CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.negBinomWeight k (1 - 1 / s)
+                        (k + j))
+                    1 ∧
+                  ∀ (χ_k : DirichletCharacter ℂ (p ^ k)),
+                    Filter.Tendsto
+                      (fun M =>
+                        ∑ T ∈ Finset.Icc k (S M - (M - k)),
+                          ↑(CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.negHypergeomWeight M k
+                                (S M) T) *
+                            CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.normCharSum p k T χ_k)
+                      Filter.atTop
+                      (nhds
+                        (∑' (j : ℕ),
+                          ↑(CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.negBinomWeight k
+                                (1 - 1 / s) (k + j)) *
+                            CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.normCharSum p k (k + j)
+                              χ_k))) ∧
+    (∀ {n : ℕ} [inst : NeZero n] (f : ZMod n → ℝ),
+        (↑n.totient)⁻¹ * ∑ u with IsUnit u, ↑(f u) = 1 →
+          (↑n.totient)⁻¹ * ∑ u with IsUnit u, ‖↑(f u) - 1‖ ^ 2 =
+              ∑ χ ∈ Finset.univ.erase 1,
+                ‖CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.fourierCoeffUnits (fun x => ↑(f x))
+                      χ‖ ^
+                  2 ∧
+            ∀ {u : ZMod n} {ε : ℝ},
+              IsUnit u →
+                f u ≤ ε →
+                  1 - ε ≤
+                    ∑ χ ∈ Finset.univ.erase 1,
+                      ‖CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.fourierCoeffUnits
+                          (fun x => ↑(f x)) χ‖) ∧
+      (CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.l2CritFactor 3 1 = 1 ∧
+          CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.l2CritFactor 5 1 = 5 / 3 ∧
+            ∀ (α : ℝ),
+              3 / 2 < 2 ^ α → 1 < CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.l2CritFactor 5 α) ∧
+        (CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.binomEnt 2 < 2 * Real.log 3 ∧
+            CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.binomEnt 2 < 2 * Real.log 5 ∧
+              CollatzAnalytic.SyracuseLocalSwapCongruenceAndMultShellIdentityCore.binomEnt 3 < 2 * Real.log 5) ∧
+          ∀ {p : ℕ} {c : ℝ} (hp : Nat.Prime p),
+            p % 2 = 1 →
+              0 < c →
+                c < 1 →
+                  (∀ (M : ℕ),
+                      1 ≤ M →
+                        (∀ (χ : DirichletCharacter ℂ (p ^ M)),
+                            χ ≠ 1 →
+                              ‖CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.fourierCoeffUnits
+                                    (fun u =>
+                                      ↑(CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.detPosUnitRatio
+                                          p M c u))
+                                    χ‖ =
+                                (1 - c ^ M) / (↑(p ^ M).totient - 1)) ∧
+                          ∑ χ ∈ Finset.univ.erase 1,
+                                ‖CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.fourierCoeffUnits
+                                      (fun u =>
+                                        ↑(CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.detPosUnitRatio
+                                            p M c u))
+                                      χ‖ ^
+                                  2 =
+                              (1 - c ^ M) ^ 2 / (↑(p ^ M).totient - 1) ∧
+                            ∑ χ ∈ Finset.univ.erase 1,
+                                ‖CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoBase.fourierCoeffUnits
+                                    (fun u =>
+                                      ↑(CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.detPosUnitRatio
+                                          p M c u))
+                                    χ‖ =
+                              1 - c ^ M) ∧
+                    Filter.Tendsto (fun M => (1 - c ^ M) ^ 2 / (↑(p ^ M).totient - 1)) Filter.atTop (nhds 0) ∧
+                      Filter.Tendsto (fun M => 1 - c ^ M) Filter.atTop (nhds 1) ∧
+                        Filter.Tendsto (fun M => c ^ M) Filter.atTop (nhds 0)
+'CollatzAnalytic.FixedSumSuffixConvolutionAndCharSpectrumNoGoCore.fixed_sum_suffix_convolution_and_char_spectrum_nogo_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 CollatzAnalytic.GeneralPrimeKirchhoffOperatorCore.general_prime_kirchhoff_universal_nilpotency_dead_cosets_and_slope_dichotomy_core : (∀
     (p : ℕ),
     Nat.Prime p →

@@ -850,6 +850,24 @@
         "DE-0525"
       ],
       "kill_summary": "Local Mac Wave L9b l9b-w3-strip-cycles (q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): short p-adic rational periodic orbits (r=1..6, 337 orbits on p=3,5 and 336 on p=7, plus 1/(2^k-p) k=1..20) neither refute Q1 (rho_*(3,1)<1) nor tighten SB #650 inside [s_*(p), alpha_KP(p)]. Single-word W_r^{1/r} gives only a lower bound on H_{nr}(x_0); SB #682 1-step exact R_1^entry (2/7 at p=3, 2206/13981 at p=5, 92/42799 at p=7) trivially bounds all G_r from below; winning-policy sigma_B^* cycles (r=2,4 at p=3 B=4,5, sqrt(9/32)=0.530330) stay strictly below rho_B; 0/337 orbits match argmin H_9 on p=3 (r4:[3,3,4,4] drops at M=10), 0/336 match on p=7 (M=3), and p=5 1/216=5136 splits at M=6 (67636 vs 64511 mod 78125). Confirmed SB #689 s_*(7)=0.3735 < s_f2(7)=0.4150 < alpha_KP(7)=0.5638. collatz_conjecture_closed=false."
+    },
+    "W3-Q1-TruncTax-HellmannFeynman-DualEscape": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0526"
+      ],
+      "kill_summary": "Wave L11 (l11-w3-trunc-tax-and-q1, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact log-space SB #682 analysis reproduces REQ-13 Panel C linearly (A_B(3,1,5)~0.97 => 0.0303 B; A_B(5,0.651,12)~5.00 => 0.0223 B) via exact Hellmann-Feynman identity HF_B = rho_inf*(m_HF/q^K - 1). However, m_HF/q^K > 1 across all 4 regimes, eff_beta/alpha is practically identical across unfrozen and frozen controls (p=3 B=9: 0.9663 vs 0.9695; p=5 B=6: 1.1030 vs 1.0543), the dramatic K=10->11 and K=18->19 drops are pure ord_{p^2}(2) forbidden-gap 2^{+alpha} sawteeth (raw_frac/q^K = 1.0000 at K=6,12,20), and SB #677 has exact zero truncation tax (A_B=0, m_HF/q^K=1.0). Non-closing Side-A blueprint SB693_TRUNC_TAX_CONTINUITY_BLUEPRINT.md passed rust_sieve treadmill-audit (ApprovedForLean). collatz_conjecture_closed=false."
+    },
+    "W3-Q1-ColdRayJump-ConditionalWorstChildHealing": {
+      "status": "ACTIVE",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0527"
+      ],
+      "kill_summary": "Wave L12b (l12b-w3-cold-ray, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact midrank Spearman and conditional r-step worst-child audit (p=3 M=2..11, p=5 M=2..7, ru_maxrss<=62.781 MB, AST 0/0) reveals genuine arithmetic cold-trough self-healing separating all 6 Syracuse regimes from 3 SB #677 cascades (pe_log in [-0.361,-0.546], sp_fib in [-0.420,-0.638], heal_g>1 for M>=3 vs SB #677 pe_log~0, heal_g=1.000). However, it fails Q1 phase separation: heal_g is phase-inverted on p=3 (4.318 p3_a2 vs 1.919 p3_a1 at r=1; 11.871 vs 2.529 at r=2, driven by hot-pole r_glob ~ 3q^3/(1-q^6)), pe_log and beta_heal are more negative on frozen controls (|beta_heal|~C/M), ray-jumping v_p(u_M-u_{M-1}) is alpha-blind (p=3 5/9 pinned matching sb677_iid; p=5 4/5 identical), and r_cold5_min varies smoothly across alpha_KP. collatz_conjecture_closed=false."
     }
   }
 }
