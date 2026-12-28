@@ -10027,3 +10027,120 @@ PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_a
 'PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core : (∀
+    (p : ℕ),
+    p % 2 = 1 →
+      3 ≤ p →
+        1 < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p ∧
+          PostTaoBridge.OddCWienerHopfSpitzerBase.rhoStarP p < 1 ∧
+            (p = 3 → 0 < PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p) ∧
+              (5 ≤ p → PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p < 0) ∧
+                ∀ (s : ℝ),
+                  0 < s →
+                    s < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                      ∃ θ1 θ2,
+                        -1 < θ1 ∧
+                          θ1 < PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p ∧
+                            PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p < θ2 ∧
+                              PostTaoBridge.OddCWienerHopfBase.hChar p s θ1 = 0 ∧
+                                PostTaoBridge.OddCWienerHopfBase.hChar p s θ2 = 0) ∧
+  (PostTaoBridge.OddCWienerHopfSpitzerBase.rhoStarP 3 < 18 / 19 ∧
+      19 / 18 < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 3 ∧
+        228 ^ 2 * 3 = 155952 ∧
+          395 ^ 2 = 156025 ∧
+            2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP 3) - 1 = Real.log 2 / Real.log (3 / 2)) ∧
+    (∀ (β : ℝ) (D : ℕ),
+        -1 < β →
+          PostTaoBridge.OddCWienerHopfSpitzerBase.truncGeom0Mgf β D =
+            (1 + (1 - 2 ^ (-β)) * 2 ^ (-(β + 1) * ↑D)) / (2 - 2 ^ (-β))) ∧
+      (∀ (p : ℕ) (s β : ℝ),
+          3 ≤ p →
+            0 < s →
+              s < 1 →
+                -1 < β →
+                  PostTaoBridge.OddCWienerHopfSpitzerBase.jointTauOvershootGF p s β =
+                      PostTaoBridge.OddCWienerHopfSpitzerBase.tauGFInf p s / (2 - 2 ^ (-β)) ∧
+                    2 ^ (-PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) *
+                            (2 - 2 ^ PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) /
+                          (2 - 2 ^ (-β)) ≤
+                        PostTaoBridge.OddCWienerHopfSpitzerBase.jointTauOvershootGF p s β ∧
+                      PostTaoBridge.OddCWienerHopfSpitzerBase.jointTauOvershootGF p s β ≤
+                        (2 - 2 ^ PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) / (2 - 2 ^ (-β))) ∧
+        (∀ (c K M : ℕ) (s : ℝ),
+            c % 2 = 1 →
+              1 ≤ M →
+                1 ≤ s →
+                  s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 3 →
+                    3 ^ K ≤ 2 ^ (M - 1) →
+                      PostTaoBridge.OddCWienerHopfSpitzerMoments.shellTauGF 3 c K M s ≤ Real.log 2 / Real.log (3 / 2)) ∧
+          (∀ (p c K M : ℕ) (s : ℝ),
+              p % 2 = 1 →
+                5 ≤ p →
+                  c % 2 = 1 →
+                    1 ≤ M →
+                      1 ≤ s →
+                        s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                          ↑p ^ K ≤ 2 ^ (M - 1) →
+                            PostTaoBridge.OddCWienerHopfSpitzerMoments.shellTauGF p c K M s < 1 ∧
+                              1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ≤
+                                  PostTaoBridge.OddCWienerHopfSpitzerMoments.shellSurvProb p c K M ∧
+                                0 < 1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ∧
+            (∀ (c K M k : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    1 ≤ k →
+                      3 ^ K ≤ 2 ^ (M - 1) →
+                        PostTaoBridge.OddCWienerHopfSpitzerMoments.shellTauMoment 3 c K M k ≤
+                          ↑k.factorial / (1 - 18 / 19) ^ k) ∧
+              (12 / 5 < PostTaoBridge.OddCWienerHopfSpitzerWald.waldMeanTau3 ∧
+                  PostTaoBridge.OddCWienerHopfSpitzerWald.waldMeanTau3 < 5 ∧
+                    PostTaoBridge.OddCWienerHopfSpitzerWald.waldSecondMomentTau3 < 375 / 4 ∧
+                      PostTaoBridge.OddCWienerHopfSpitzerWald.waldVarTau3 < 88) ∧
+                (∀ (c M K k : ℕ),
+                    c % 2 = 1 →
+                      1 ≤ M →
+                        1 ≤ k →
+                          2 * ↑c * (3 / 2) ^ K ≤ 2 ^ M →
+                            3 ^ K ≤ 2 ^ (M - 1) →
+                              PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.shellActualDropMoment 3 c M K k ≤
+                                2 ^ PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP 3 * ↑k.factorial /
+                                  (1 - 18 / 19) ^ k) ∧
+                  (∀ (p c M K : ℕ),
+                      p % 2 = 1 →
+                        5 ≤ p →
+                          c % 2 = 1 →
+                            1 ≤ M →
+                              ↑p ^ K ≤ 2 ^ (M - 1) →
+                                1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ≤
+                                    ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                            ∀ (t : ℕ),
+                                              1 ≤ t →
+                                                t ≤ K →
+                                                  ↑x <
+                                                    ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t]
+                                                        x)}.card /
+                                      ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ∧
+                                  0 < 1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ∧
+                    (∀ (c M K T : ℕ) (lam : ℝ),
+                        c % 2 = 1 →
+                          max 13 (2 * Nat.log 2 c + 6) ≤ M →
+                            K ≤ M / 2 + 1 →
+                              1 < lam →
+                                PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.shellJointPeakDurProb 3 c M K T lam ≤
+                                  min (72 / (73 * lam)) (PostTaoBridge.OddCWienerHopfSpitzerBase.rhoStarP 3 ^ T)) ∧
+                      (∀ (K : ℕ),
+                          PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                              PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31 5 K =
+                            0) ∧
+                        (∀ (K : ℕ),
+                            PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 13 K =
+                              0) ∧
+                          (∀ (K : ℕ),
+                              PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                  (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 17 K =
+                                0) ∧
+                            3 ^ 7 ≤ 2 ^ 12 ∧ 2 * 5 * 3 ^ 5 ≤ 2 ^ 13 ∧ 5 ^ 3 ≤ 2 ^ 7 ∧ 7 ^ 2 ≤ 2 ^ 6
+'PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -4,7 +4,7 @@ Loop-free automated manuscript-to-Lean, Python, figure, and style auditor.
 
 Audits all consolidated manuscripts and suite overviews against live disk truth:
 1. Exact `.lean` paths and `\\leandeclline` / `\\ptdeclline` declaration line numbers.
-2. Principal `#print axioms` counts (`727 + 319 = 1046`) across both Lean v4.36.0 suites.
+2. Principal `#print axioms` counts (`727 + 320 = 1047`) across both Lean v4.36.0 suites.
 3. Registered `cbr.py lab <sprint>` subcommands.
 4. `DE-XXXX` / `AF-XXXX` IDs against the master catalogues.
 5. `\\includegraphics` PNG existence, 300 DPI metadata, and `(A)/(B)/(C)` panel references.
@@ -247,8 +247,8 @@ def main() -> int:
     sb_ax = _axiom_count(SB_LEAN)
     pt_ax = _axiom_count(PT_LEAN)
     ax_errs = ()
-    if (sb_ax, pt_ax) != (727, 319):
-        ax_errs = (f"Axiom count mismatch: expected (727, 319), got ({sb_ax}, {pt_ax})",)
+    if (sb_ax, pt_ax) != (727, 320):
+        ax_errs = (f"Axiom count mismatch: expected (727, 320), got ({sb_ax}, {pt_ax})",)
 
     def _audit_one(p: pathlib.Path) -> Tuple[str, ...]:
         if not p.exists():

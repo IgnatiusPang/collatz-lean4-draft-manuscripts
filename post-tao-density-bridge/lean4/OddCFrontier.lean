@@ -135,12 +135,16 @@ import PostTaoBridge.OddCWienerHopfDownwardSharpening
 import PostTaoBridge.OddCWienerHopfP3Renewal
 import PostTaoBridge.OddCWienerHopfPge5Renewal
 import PostTaoBridge.OddCWienerHopfRecordRenewalCore
+import PostTaoBridge.OddCWienerHopfSpitzerBase
+import PostTaoBridge.OddCWienerHopfSpitzerMoments
+import PostTaoBridge.OddCWienerHopfSpitzerWald
+import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#319`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#320`).
 -/
 
 /- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-28 -/

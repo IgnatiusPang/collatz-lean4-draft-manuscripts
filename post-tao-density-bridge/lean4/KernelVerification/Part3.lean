@@ -90,6 +90,7 @@ import PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore
 import PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore
 import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
 import PostTaoBridge.OddCWienerHopfRecordRenewalCore
+import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -117,7 +118,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#318`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#320`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -479,5 +480,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Wiener-Hopf Discounted Factorisation, Doob h-Transform Kernels, Cramer-Lundberg Sharpening (72/73 on p = 3 & Closed-Form uDownP p on p >= 5), Record-Epoch Renewal Phase Dichotomy, dyadicOddShell M Actual-Orbit Carry Transfers, and Dual 3x - 1 / 5x + 1 Foil Separation (#319)
 #check @PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core
 #print axioms PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Branching Singularity s_*(p) > 1, Joint (tau_-, w_{tau_-}) Wiener-Hopf GF Factorisation, Finite-Shell Super-Unit GF Bounds (log 2 / log(3/2) on p = 3 vs < 1 & Defective Survival on p >= 5), All-Order Moment Hierarchy (k! / (1 - 18/19)^k), Exact p = 3 Wald Mean/Second-Moment/Variance Brackets (12/5 < E[tau_-] < 5, E[tau_-^2] < 375/4, Var < 88), Actual-Orbit dyadicOddShell M Carry Transfers, Peak-Duration Excursion Couplings, and Dual 3x - 1 / 5x + 1 Foil Separation (#320)
+#check @PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core
+#print axioms PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
