@@ -34770,6 +34770,145 @@ CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_pol
 'CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core : (∀
+    {p B k : ℕ} {c : ℤ} {α c_lo c_hi : ℝ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          1 ≤ B →
+            1 ≤ k →
+              0 < α →
+                (∀ w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (B + k),
+                    c_lo *
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (B - 1)
+                            (w % p ^ B) ≤
+                        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (B + k - 1) w ∧
+                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (B + k - 1) w ≤
+                        c_hi *
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (B - 1)
+                            (w % p ^ B)) →
+                  ∀ (M : ℕ),
+                    B ≤ M →
+                      ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (M + k),
+                        c_lo *
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M - 1)
+                                (r % p ^ M) ≤
+                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + k - 1)
+                              r ∧
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + k - 1)
+                              r ≤
+                            c_hi *
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M - 1)
+                                (r % p ^ M)) ∧
+  (∀ {p B k : ℕ} {α c_lo : ℝ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          1 ≤ B →
+            1 ≤ k →
+              0 < α →
+                0 < c_lo →
+                  (∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p B,
+                      0 < CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α (B - 1) r) →
+                    (∀ w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (B + k),
+                        c_lo *
+                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α (B - 1)
+                              (w % p ^ B) ≤
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α (B + k - 1)
+                            w) →
+                      c_lo ^ (1 / ↑k) ≤ CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α) ∧
+    (∀ {c : ℤ} {α : ℝ},
+        ¬3 ∣ c →
+          0 < α →
+            α ≤ 1 →
+              (5240 / 15257 ≤
+                  (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 3).inf' ⋯ fun r =>
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α 2 r /
+                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α 1 (r % 9)) ∧
+                (1598 / 9709 ≤
+                    (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 3).inf' ⋯ fun r =>
+                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α 2 r /
+                        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c α 0 (r % 3)) ∧
+                  1 - Real.log (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 α) / Real.log 3 ≤
+                      1 - Real.log (1598 / 9709) / (2 * Real.log 3) ∧
+                    1 - Real.log (1598 / 9709) / (2 * Real.log 3) < 2) ∧
+      (∀ {p M : ℕ} {c : ℤ} {α β c_lo c_hi : ℝ},
+          Nat.Prime p →
+            p % 2 = 1 →
+              ¬↑p ∣ c →
+                0 < α →
+                  0 < β →
+                    0 < c_lo →
+                      (∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                          0 < CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M r) →
+                        (∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + (M + 1)),
+                            c_lo *
+                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                    (r % p ^ (1 + M)) ≤
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                                  r ∧
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                                  r ≤
+                                c_hi *
+                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                    (r % p ^ (1 + M))) →
+                          c_hi ^ (-(β + 2)) * (β * (β + 1) / 2) *
+                                CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.vTilted p c α M β ≤
+                              CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta p c α M β ∧
+                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta p c α M β ≤
+                              c_lo ^ (-(β + 2)) * (β * (β + 1) / 2) *
+                                CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.vTilted p c α M β) ∧
+        ∀ {c : ℤ},
+          ¬3 ∣ c →
+            (∀ (β B : ℝ),
+                0 < β →
+                  0 < B →
+                    ∀ (A : ℕ),
+                      1 ≤ A →
+                        ∃ C,
+                          0 < C ∧
+                            ∀ (M : ℕ),
+                              1 ≤ M →
+                                CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.warmGibbsChi2 3 c 1 M β
+                                    B ≤
+                                  C / ↑(M + 1) ^ A) ∧
+              (∀ (β q₀ C₀ : ℝ),
+                  0 < β →
+                    β < q₀ →
+                      0 < C₀ →
+                        (∀ (M : ℕ),
+                            1 ≤ M →
+                              CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 c 1 M q₀ ≤ C₀) →
+                          ∀ (A : ℕ),
+                            1 ≤ A →
+                              ∃ C,
+                                0 < C ∧
+                                  ∀ (M : ℕ),
+                                    1 ≤ M →
+                                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M
+                                          β ≤
+                                        C / ↑(M + 1) ^ A) ∧
+                ∀ (β B : ℝ),
+                  0 < β →
+                    0 < B →
+                      ∀ (a : ℕ → ℝ),
+                        (∀ (M : ℕ), 0 ≤ a M) →
+                          Summable a →
+                            (∀ (M : ℕ),
+                                1 ≤ M →
+                                  CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.coldGibbsChi2 3 c 1 M β
+                                      B ≤
+                                    a M *
+                                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.coldGibbsZ 3 c 1 M β
+                                        B) →
+                              ∃ C_Z,
+                                0 < C_Z ∧
+                                  ∀ (M : ℕ),
+                                    1 ≤ M →
+                                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 c 1 M β ≤
+                                        C_Z
+'CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

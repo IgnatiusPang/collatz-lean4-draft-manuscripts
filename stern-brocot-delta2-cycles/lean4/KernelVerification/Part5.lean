@@ -24,6 +24,7 @@ import CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubB
 import CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore
 import CollatzAnalytic.KrasikovT0PrefixFlatteningCore
 import CollatzAnalytic.KrasikovSubBudgetMprefLqCore
+import CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -50,7 +51,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`), and
 - `#722` (`KrasikovRawCarryMartingaleFlatteningCore`), and
 - `#723` (`KrasikovT0PrefixFlatteningCore`), and
-- `#724` (`KrasikovSubBudgetMprefLqCore`).
+- `#724` (`KrasikovSubBudgetMprefLqCore`), and
+- `#725` (`KrasikovMultistepTreeDoublingAndWarmGibbsCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -140,5 +142,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Unconditional Sub-Budget ExactPrefixGood L^{q'} Bound, Polynomial-Block (d <= c_0 b^{9/16}) T0-prefix-unshifted Upgrade, Sharp Shifted CLT Barrier, & Wieferich p = 1093 Q2 Refutation (#724)
 #check @CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core
 #print axioms CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core
+
+-- Standalone Universal All-Odd-Prime Multi-Step Tree-Doubling Monotonicity, Bernstein-Certified Mod-27 All-Alpha in (0, 1] alpha_max < 2 Bound, Two-Sided Gibbs Taylor-Tree-Doubling Equivalence, & Superpolynomial Warm-Region Truncation Reduction (#725)
+#check @CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core
+#print axioms CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
