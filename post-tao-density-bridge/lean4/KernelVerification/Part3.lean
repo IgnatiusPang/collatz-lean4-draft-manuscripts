@@ -83,6 +83,7 @@ import PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore
 import PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore
 import PostTaoBridge.OddCIncTreeSlopeSeparationCore
 import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
+import PostTaoBridge.OddCUniversalPAndLogDensityCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -444,5 +445,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional General Odd-p Prefix-Stopping Cylinder Bijection, 5x+c Forward Power-Law Escape & Bounded-Step Full-Basin O((B+1) N^{24/25}), and 3x+c vs 5x+c Forward Slope-Foil Dichotomy (#312)
 #check @PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core
 #print axioms PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core
+
+-- Unconditional Universal Odd-p >= 5 Forward Escape, p >= 9 Fast-Decay N^{12/13}, Mod-ord_p(2) Bounded-Step Full-Basin Decay, Sharp p = 3 Phase Transition, and Intrinsic-Horizon k(x) = floor(log_2 x / 3) Convergent Reciprocal Sums & All-sigma Density-1 (#313)
+#check @PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core
+#print axioms PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

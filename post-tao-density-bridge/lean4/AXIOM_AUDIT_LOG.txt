@@ -9121,3 +9121,71 @@ PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_de
 'PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core : (∀ (p c N : ℕ),
+    p % 2 = 1 →
+      5 ≤ p →
+        c % 2 = 1 →
+          1 ≤ c →
+            16 ≤ N →
+              have k := Nat.log 2 N / 3;
+              ↑{x ∈ Finset.Icc 1 N |
+                      x % 2 = 1 ∧
+                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k] x) ≤
+                          2 / ↑p * ↑x * ↑N ^ PostTaoBridge.OddCUniversalPAndLogDensityBase.epsEscP p}.card ≤
+                2 * ↑N ^ (191 / 192)) ∧
+  (∀ (p c N : ℕ),
+      p % 2 = 1 →
+        9 ≤ p →
+          c % 2 = 1 →
+            1 ≤ c →
+              16 ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k] x) ≤
+                            1 / ↑p * ↑x * ↑N ^ ((Real.log ↑p / Real.log 2 - 3) / 3)}.card ≤
+                  ↑N ^ (12 / 13)) ∧
+    (∀ (p c B N : ℕ),
+        p % 2 = 1 →
+          5 ≤ p →
+            c % 2 = 1 →
+              1 ≤ c →
+                p.Coprime c →
+                  1 ≤ B →
+                    16 ≤ N →
+                      have k := Nat.log 2 N / 3;
+                      ↑{x ∈ Finset.Icc 1 N |
+                              x % 2 = 1 ∧
+                                ∃ t ≤ k, (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x ≤ B}.card ≤
+                        max ↑B ↑c * ↑(k + 1) * ↑N ^ PostTaoBridge.OddCUniversalPAndLogDensityCore.alphaSharpP p) ∧
+      (PostTaoBridge.OddCUniversalPAndLogDensityCore.alphaSharpP 3 = 1 ∧
+          Filter.Tendsto (fun n => PostTaoBridge.OddCUniversalPAndLogDensityCore.deltaMonoP (2 * n + 5)) Filter.atTop
+            (nhds (1 / 3))) ∧
+        ∀ (p c B : ℕ),
+          p % 2 = 1 →
+            5 ≤ p →
+              c % 2 = 1 →
+                1 ≤ c →
+                  p.Coprime c →
+                    1 ≤ B →
+                      (∑' (x : ℕ),
+                            if x ∈ (PostTaoBridge.OddCUniversalPAndLogDensityCore.S3DropSet c)ᶜ then (↑x)⁻¹ else 0) ≤
+                          59040 ∧
+                        (∑' (x : ℕ),
+                              if x ∈ (PostTaoBridge.OddCUniversalPAndLogDensityCore.SpEscSet p c)ᶜ then (↑x)⁻¹ else 0) ≤
+                            1536 ∧
+                          (∑' (x : ℕ),
+                                if x ∈ (PostTaoBridge.OddCUniversalPAndLogDensityCore.SpAvoidSet p c B)ᶜ then (↑x)⁻¹
+                                else 0) ≤
+                              684 * max ↑B ↑c ∧
+                            (∑' (x : ℕ),
+                                if
+                                    x ∈
+                                      (PostTaoBridge.OddCUniversalPAndLogDensityCore.S3DropSet c)ᶜ ∪
+                                        (PostTaoBridge.OddCUniversalPAndLogDensityCore.SpEscSet p c)ᶜ then
+                                  (↑x)⁻¹
+                                else 0) ≤
+                              151296
+'PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
