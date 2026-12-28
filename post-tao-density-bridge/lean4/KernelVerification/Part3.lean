@@ -87,6 +87,8 @@ import PostTaoBridge.OddCUniversalPAndLogDensityCore
 import PostTaoBridge.OddCKorecOptimalScalingCore
 import PostTaoBridge.OddCTrajectoryTubeAndTerrasCore
 import PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore
+import PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore
+import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -114,7 +116,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#316`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#318`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -464,5 +466,13 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Finite-N Stopping-Time Everett-Terras Large-Deviation Concentration, L^r Moment Convergence O((log(M+2)/M)^{r/2}), Convergent Reciprocal Sum, O(1/log(N+1)) Tao Log Density, All-sigma in [0, 1) Density-1, Permanent Escape and Min Altitude >= x^{1-eps} for Odd p >= 5, and Slope-Foil Separation (#316)
 #check @PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core
 #print axioms PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Cramer-Lundberg Ruin Inequalities, Maximal-Excursion L^r Phase Transition at r = 1, Optimal theta_+(3) = 1, All-Odd p >= 5 Downward-Dip Root theta_-(p) & Wall 1/Wall 3 Duality (1 - theta_-(5) = s_*(5)), and Slope-Foil Separation (#317)
+#check @PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.odd_c_lundberg_ruin_and_excursion_duality_core
+#print axioms PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.odd_c_lundberg_ruin_and_excursion_duality_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Two-Barrier Gambler's Ruin, Discrete Overshoot Identities (Infinite & Finite Depth), Lundberg Overshoot Sharpening (p/2)^(-theta_-(p)), Wald Expected Exit-Time Bounds, Uniform Geometric Last-Exit & Occupation Laws on dyadicOddShell M, and 3x - 1 Oscillation Foil Separation (#318)
+#check @PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core
+#print axioms PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
