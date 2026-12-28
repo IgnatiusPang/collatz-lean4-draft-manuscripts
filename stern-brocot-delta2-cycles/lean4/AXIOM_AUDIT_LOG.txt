@@ -35446,6 +35446,221 @@ CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_
 'CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.stageK_mdiv_lower_bound : ∀ {M_div N : ℕ},
+  16 ≤ M_div →
+    1 ≤ N →
+      2 ^ ((M_div - 7) * (Nat.log 2 N / M_div)) ≤ CollatzAnalytic.stageK N (Nat.log 2 N / M_div) ∧
+        ↑N ^ (1 - 7 / ↑M_div) / 2 ^ (M_div - 7) ≤ ↑(CollatzAnalytic.stageK N (Nat.log 2 N / M_div))
+CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp_subgap_mdiv : ∀ (M_div : ℕ),
+  16 ≤ M_div →
+    ∃ c₀,
+      0 < c₀ ∧
+        ∀ (A : ℕ),
+          1 ≤ A →
+            ∀ (N m : ℕ),
+              1 ≤ N →
+                N - m ≤ CollatzAnalytic.stageK N (Nat.log 2 N / M_div) →
+                  ∀ (ξ : ZMod (3 ^ N)),
+                    ¬3 ∣ ξ.val →
+                      ∀ (θ : ℝ),
+                        ‖CollatzAnalytic.syracTwistedCharAt θ N m ξ‖ ≤ Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)
+CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell.p3_a1_pref_high_shell_twisted_l1_subdouble_exp_mdiv : ∀
+  (M_div : ℕ),
+  16 ≤ M_div →
+    ∃ c₁,
+      0 < c₁ ∧
+        ∀ (p_deg : ℕ),
+          1 ≤ p_deg →
+            ∀ (b d : ℕ),
+              60 ≤ b →
+                (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                  ∀ (θ : ℝ),
+                    ∑ w,
+                        ‖CollatzAnalytic.KrasikovT0PrefixFlatteningHighShell.highShellProj b d
+                            (CollatzAnalytic.KrasikovT0PrefixFlatteningBase.p3TwistedDist 1 b d θ) w‖ ≤
+                      Real.exp (c₁ * ↑p_deg ^ (5 / 2)) / ↑b ^ p_deg
+CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell.p3_a1_pref_high_shell_twisted_l1_stretched_log_mdiv : ∀
+  (M_div : ℕ),
+  16 ≤ M_div →
+    ∃ C c,
+      0 < C ∧
+        0 < c ∧
+          ∀ (b d : ℕ),
+            60 ≤ b →
+              (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                ∀ (θ : ℝ),
+                  ∑ w,
+                      ‖CollatzAnalytic.KrasikovT0PrefixFlatteningHighShell.highShellProj b d
+                          (CollatzAnalytic.KrasikovT0PrefixFlatteningBase.p3TwistedDist 1 b d θ) w‖ ≤
+                    C * Real.exp (-c * Real.log ↑b ^ (5 / 3))
+@CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_subdouble_exp_sublinear : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q ε : ℝ},
+      1 ≤ q →
+        q < 2 →
+          0 < ε →
+            have M_div := max 16 ⌈7 / ε⌉₊;
+            ∃ c_exp C_unif,
+              0 < c_exp ∧
+                0 < C_unif ∧
+                  (∀ (A : ℕ),
+                      1 ≤ A →
+                        ∀ (b d : ℕ) (hb : 1 ≤ b),
+                          (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                            (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                                  CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                                    CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                                Real.exp (c_exp * ↑A ^ (5 / 2)) / ↑(b + 1) ^ A ∧
+                              (1 < q →
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                    (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b) fun x =>
+                                    ↑d *
+                                      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b)
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb)
+                                          x)) ≤
+                                  q / ((q - 1) * Real.log 3) * Real.exp (c_exp * ↑A ^ (5 / 2)) / ↑(b + 1) ^ A)) ∧
+                    ∀ (b d : ℕ) (hb : 1 ≤ b),
+                      (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                        CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                            (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) ≤
+                          C_unif
+@CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_stretched_log_sublinear : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q ε : ℝ},
+      1 ≤ q →
+        q < 2 →
+          0 < ε →
+            ∃ c_ε C_q c_q C_unif,
+              0 < c_ε ∧
+                0 < C_q ∧
+                  0 < c_q ∧
+                    0 < C_unif ∧
+                      ∀ (b d : ℕ) (hb : 2 ≤ b),
+                        ↑d ≤ c_ε * ↑b ^ (1 - ε) →
+                          (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                                CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d ⋯ y -
+                                  CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                              C_q * Real.exp (-c_q * Real.log ↑b ^ (5 / 3)) ∧
+                            CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d ⋯) ≤
+                                C_unif ∧
+                              (1 < q →
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                    (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b) fun x =>
+                                    ↑d *
+                                      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b)
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d ⋯)
+                                          x)) ≤
+                                  C_q * Real.exp (-c_q * Real.log ↑b ^ (5 / 3)))
+CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_stretched_log_nonvacuity_witness : ¬3 ∣
+      1 ∧
+  (∃ b d, 60 ≤ b ∧ 1 ≤ d ∧ (2 ^ (16 - 7) * d) ^ 16 ≤ (b / 20) ^ (16 - 7)) ∧
+    ∃ b d, 60 ≤ b ∧ 1 ≤ d ∧ (2 ^ (20 - 7) * d) ^ 20 ≤ (b / 20) ^ (20 - 7)
+CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core : (∀
+    (M_div N : ℕ),
+    16 ≤ M_div →
+      1 ≤ N →
+        2 ^ ((M_div - 7) * (Nat.log 2 N / M_div)) ≤ CollatzAnalytic.stageK N (Nat.log 2 N / M_div) ∧
+          ↑N ^ (1 - 7 / ↑M_div) / 2 ^ (M_div - 7) ≤ ↑(CollatzAnalytic.stageK N (Nat.log 2 N / M_div))) ∧
+  (∀ (M_div : ℕ),
+      16 ≤ M_div →
+        ∃ c₀,
+          0 < c₀ ∧
+            ∀ (A : ℕ),
+              1 ≤ A →
+                ∀ (N m : ℕ),
+                  1 ≤ N →
+                    N - m ≤ CollatzAnalytic.stageK N (Nat.log 2 N / M_div) →
+                      ∀ (ξ : ZMod (3 ^ N)),
+                        ¬3 ∣ ξ.val →
+                          ∀ (θ : ℝ),
+                            ‖CollatzAnalytic.syracTwistedCharAt θ N m ξ‖ ≤ Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
+    (∀ (M_div : ℕ),
+        16 ≤ M_div →
+          ∃ C c,
+            0 < C ∧
+              0 < c ∧
+                ∀ (b d : ℕ),
+                  60 ≤ b →
+                    (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                      ∀ (θ : ℝ),
+                        ∑ w,
+                            ‖CollatzAnalytic.KrasikovT0PrefixFlatteningHighShell.highShellProj b d
+                                (CollatzAnalytic.KrasikovT0PrefixFlatteningBase.p3TwistedDist 1 b d θ) w‖ ≤
+                          C * Real.exp (-c * Real.log ↑b ^ (5 / 3))) ∧
+      (∀ {c : ℤ} {q ε : ℝ},
+          ¬3 ∣ c →
+            1 ≤ q →
+              q < 2 →
+                0 < ε →
+                  have M_div := max 16 ⌈7 / ε⌉₊;
+                  ∃ c_exp C_unif,
+                    0 < c_exp ∧
+                      0 < C_unif ∧
+                        (∀ (A : ℕ),
+                            1 ≤ A →
+                              ∀ (b d : ℕ) (hb : 1 ≤ b),
+                                (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                                      Real.exp (c_exp * ↑A ^ (5 / 2)) / ↑(b + 1) ^ A ∧
+                                    (1 < q →
+                                      (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b) fun x =>
+                                          ↑d *
+                                            CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                              (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                                (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b)
+                                                (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d
+                                                  hb)
+                                                x)) ≤
+                                        q / ((q - 1) * Real.log 3) * Real.exp (c_exp * ↑A ^ (5 / 2)) / ↑(b + 1) ^ A)) ∧
+                          ∀ (b d : ℕ) (hb : 1 ≤ b),
+                            (2 ^ (M_div - 7) * d) ^ M_div ≤ (b / 20) ^ (M_div - 7) →
+                              CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) ≤
+                                C_unif) ∧
+        (∀ {c : ℤ} {q ε : ℝ},
+            ¬3 ∣ c →
+              1 ≤ q →
+                q < 2 →
+                  0 < ε →
+                    ∃ c_ε C_q c_q C_unif,
+                      0 < c_ε ∧
+                        0 < C_q ∧
+                          0 < c_q ∧
+                            0 < C_unif ∧
+                              ∀ (b d : ℕ) (hb : 2 ≤ b),
+                                ↑d ≤ c_ε * ↑b ^ (1 - ε) →
+                                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d ⋯ y -
+                                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                                      C_q * Real.exp (-c_q * Real.log ↑b ^ (5 / 3)) ∧
+                                    CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d ⋯) ≤
+                                        C_unif ∧
+                                      (1 < q →
+                                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                            (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b) fun x =>
+                                            ↑d *
+                                              CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b)
+                                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b
+                                                    d ⋯)
+                                                  x)) ≤
+                                          C_q * Real.exp (-c_q * Real.log ↑b ^ (5 / 3)))) ∧
+          ¬3 ∣ 1 ∧
+            (∃ b d, 60 ≤ b ∧ 1 ≤ d ∧ (2 ^ (16 - 7) * d) ^ 16 ≤ (b / 20) ^ (16 - 7)) ∧
+              ∃ b d, 60 ≤ b ∧ 1 ≤ d ∧ (2 ^ (20 - 7) * d) ^ 20 ≤ (b / 20) ^ (20 - 7)
+'CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

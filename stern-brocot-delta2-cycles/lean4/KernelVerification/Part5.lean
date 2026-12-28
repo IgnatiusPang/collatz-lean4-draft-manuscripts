@@ -27,6 +27,9 @@ import CollatzAnalytic.KrasikovSubBudgetMprefLqCore
 import CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore
 import CollatzSynthesis.SubDoubleExpStationaryChi2
 import CollatzSynthesis.UntruncatedStationaryChi2Core
+import CollatzAnalytic.Section7SubDoubleExpMDiv
+import CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell
+import CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -56,7 +59,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#724` (`KrasikovSubBudgetMprefLqCore`), and
 - `#725` (`KrasikovMultistepTreeDoublingAndWarmGibbsCore`), and
 - `#726` (`SubDoubleExpStationaryChi2`), and
-- `#727` (`UntruncatedStationaryChi2Core`).
+- `#727` (`UntruncatedStationaryChi2Core`), and
+- `#728` (`Section7SubDoubleExpMDiv`, `KrasikovT0PrefixStretchedLogHighShell`, `KrasikovT0PrefixStretchedLogUnshifted`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -183,5 +187,16 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzSynthesis.UntruncatedStationaryChi2Core.beta_ge_q0_tilted_chi2_foil_witness
 #check @CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_core
 #print axioms CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_core
+
+-- Standalone Unconditional General-M_div >= 16 Sub-Doubly-Exponential Twisted Proposition 1.17, High-Shell Stretched-Log Decay (exp(-c*(log b)^(5/3))), and Arbitrary Sublinear d <= c_eps * b^(1 - eps) T0-Prefix-Unshifted Flattening (#728)
+#check @CollatzAnalytic.stageK_mdiv_lower_bound
+#check @CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp_subgap_mdiv
+#check @CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell.p3_a1_pref_high_shell_twisted_l1_subdouble_exp_mdiv
+#check @CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell.p3_a1_pref_high_shell_twisted_l1_stretched_log_mdiv
+#check @CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_subdouble_exp_sublinear
+#check @CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_stretched_log_sublinear
+#check @CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_stretched_log_nonvacuity_witness
+#check @CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core
+#print axioms CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
