@@ -89,6 +89,7 @@ import PostTaoBridge.OddCTrajectoryTubeAndTerrasCore
 import PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore
 import PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore
 import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
+import PostTaoBridge.OddCWienerHopfRecordRenewalCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -474,5 +475,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Two-Barrier Gambler's Ruin, Discrete Overshoot Identities (Infinite & Finite Depth), Lundberg Overshoot Sharpening (p/2)^(-theta_-(p)), Wald Expected Exit-Time Bounds, Uniform Geometric Last-Exit & Occupation Laws on dyadicOddShell M, and 3x - 1 Oscillation Foil Separation (#318)
 #check @PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core
 #print axioms PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Wiener-Hopf Discounted Factorisation, Doob h-Transform Kernels, Cramer-Lundberg Sharpening (72/73 on p = 3 & Closed-Form uDownP p on p >= 5), Record-Epoch Renewal Phase Dichotomy, dyadicOddShell M Actual-Orbit Carry Transfers, and Dual 3x - 1 / 5x + 1 Foil Separation (#319)
+#check @PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core
+#print axioms PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
