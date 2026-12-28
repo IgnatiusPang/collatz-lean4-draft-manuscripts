@@ -85,6 +85,7 @@ import PostTaoBridge.OddCIncTreeSlopeSeparationCore
 import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
 import PostTaoBridge.OddCUniversalPAndLogDensityCore
 import PostTaoBridge.OddCKorecOptimalScalingCore
+import PostTaoBridge.OddCTrajectoryTubeAndTerrasCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -112,7 +113,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#311`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#315`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -454,5 +455,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Optimal Single-Shot 2-Adic Korec Two-Sided Scaling (log_4 p), Concrete 3x + c -> 2 x^{4/5} + 6 c x^{1/20} (3^250 <= 2^397, C_harm = 117129936000), Strict Korec Barrier (> x^{log_4 3 + eta/13}), Phase Transition & Ratio Separation, and All-Odd p >= 5 Full-Horizon No-Dip (#314)
 #check @PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core
 #print axioms PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Multi-Stage 2-Adic Affine Bijection & Bit-Conservation Barrier, Unified Everett-Terras KL Rate & Prefactor-1 Finite-N Exponential Tails, Simultaneous Full-Path Trajectory Tube (C_harm_tube = 192/eta^2 + 768/eta^4 + 18432/eta^6), Dynamical 3x + c Stopping-Time Tail, Ratio Tube & Critical-Slope Dichotomy, and Multi-Prime Foil Witnesses (#315)
+#check @PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core
+#print axioms PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
