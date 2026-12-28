@@ -22,6 +22,7 @@ import CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore
 import CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore
 import CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore
 import CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore
+import CollatzAnalytic.KrasikovT0PrefixFlatteningCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -46,7 +47,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`), and
 - `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`), and
 - `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`), and
-- `#722` (`KrasikovRawCarryMartingaleFlatteningCore`).
+- `#722` (`KrasikovRawCarryMartingaleFlatteningCore`), and
+- `#723` (`KrasikovT0PrefixFlatteningCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -128,5 +130,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Unconditional Raw-Carry Martingale KL/TV/L^q Flattening (T0-raw), 2-Uniform Convexity, SB #677 & Frozen Separations, and SB #671 Finite alpha_max Upper Bound (#722)
 #check @CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.krasikov_raw_carry_martingale_flattening_core
 #print axioms CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.krasikov_raw_carry_martingale_flattening_core
+
+-- Standalone Unconditional T0-prefix-unshifted & T0-prefix-shifted Flattening (p = 3, all 3 nmid c, alpha = 1, 1 <= q < 2, fixed d >= 1), Ramanujan d >= 2 Annihilation, & SB #677 det1 Separation (#723)
+#check @CollatzAnalytic.KrasikovT0PrefixFlatteningCore.krasikov_t0_prefix_unshifted_and_shifted_flattening_core
+#print axioms CollatzAnalytic.KrasikovT0PrefixFlatteningCore.krasikov_t0_prefix_unshifted_and_shifted_flattening_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

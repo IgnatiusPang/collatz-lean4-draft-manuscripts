@@ -79,6 +79,7 @@ import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore
 import PostTaoBridge.OddCLocalDescentAndCriticalExponentCore
 import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
 import PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore
+import PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -106,7 +107,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#307`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#309`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -424,5 +425,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Odd-c 3∤b Entry-Atom Fix, 2/5-Power Backward Tree, Dirichlet Fixed-Ceiling Bridge, & Multi-Orbit Escape (#308)
 #check @PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core
 #print axioms PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core
+
+-- Unconditional Odd-c Macro-Step (a, 1^k) Backward Tree, 5/9-Power Entry Atom (K_pos = 20000 / 2200), & Multi-Orbit Escape (#309)
+#check @PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core
+#print axioms PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

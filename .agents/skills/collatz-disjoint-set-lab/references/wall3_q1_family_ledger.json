@@ -1117,6 +1117,42 @@
         "DE-0554"
       ],
       "kill_summary": "Narrow proof routes retired by DE-0554 (Flight 20261229 Wave 3, K-F3-FOURIER-RENEWAL, pure-stdlib Fraction oracle parity 3.553e-15 < 1e-12): (1) naive average-over-s Ramanujan deconvolution from SB #722 T0-raw for d >= 2 is refuted identically by nu_d_bar(eta) = c_{p^d}(eta)/phi(p^d) = 0 on all p^{d-1} nmid eta (verified <= 1.19e-16; coupling residual accounts for 79.2%-95.5% of e_nu_raw_exc2 at d=3; explicit p=3, d=2 zero-coupling counterexample gives mu = Unif_2 to 1.388e-17 with TV=0.31993, gamma15=0.16612); (2) unweighted Haar-L^2 contraction of prefix differences and character-twisted densities H_{b,d}^{(chi_j)} on critical p3_a1 (s_2 = 1, Lambda_2 = 1) is refuted (raw_l2_inc flat 0.3077->0.3135, raw_shells [0.3116, 0.3121, 0.3126], chi_hi_l2_sq rising 1.0903->1.3605 [d=1], 5.6302->5.8403 [d=2], 17.6277->17.7919 [d=3], top 3.52% Haar bin H_b >= 4 carries 92.05% of pref_l2_inc). Subcritical 1 <= q < 2 unconditional T0-prefix-unshifted and T0-prefix-shifted succeed and are queued as SB #723. collatz_conjecture_closed = false."
+    },
+    "W3-Q1-SingleRayArgminD1InductionAndFixedC050RawMax": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0555"
+      ],
+      "kill_summary": "Narrow post-T0 shortcuts retired by DE-0555 (Flight 20261229 Wave 4, K-F4-POST-T0-FRONTIER, integrated Wave 6): frequent p-adic argmin ray-jumping occurs in all 4 Syracuse regimes (6/14 p3_a1, 7/14 p3_a2, 3/9 p5_twin, 2/9 p5_a1; shared_padic_depth drops to 5), so single-ray d=1 raw carry flattening at argmin_u suffers survivor bias and fails even on proven-frozen p3_a2 (M=14 min_child_ratio=0.8540 yet m_15/m_14=0.6643); fixed-threshold cold_050 raw_gamma15_max stalls at 0.0786 on p3_a1; and exact diagonal floor D_{b,d,q} (510/510, min slack 3.50e-6) forces phi(3^d) blow-up at q=2 on p3_a1. Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-GlobalWorstCaseBackmixAndArgminOrMaxChildShortcuts": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0556"
+      ],
+      "kill_summary": "Narrow backward-mixing shortcuts retired by DE-0556 (Flight 20261229 Wave 5, K-F5-BACKWARD-MIXING-KERNEL, dual-interpreter Fraction oracle 1.221e-15 < 1e-12, integrated Wave 6): global worst-case gamma_full_max_15 on p3_a1 stalls flat past r/b=12.0 (0.4436 at b=1, 0.6726 at b=2, 0.7692 at b=3) due to hot spikes (H_r=126.40); argmin_parent conditioning drops 0.4950->0.0871 even on frozen p3_a2 (survivor bias); and max_cold_children = p persists at every level M=3..15 (p=3) and M=3..10 (p=5). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-UniversalSubadditiveCollisionAndShiftedPolyBlock": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0557"
+      ],
+      "kill_summary": "Narrow sub-budget proof routes retired by DE-0557 (Flight 20261229 Wave 5, K-F5-SUBBUDGET-MPREF-LQ-Q1-Q2, integrated Wave 6): exact Wieferich counterexample at p=1093, b=1, d=1 (ord_{1093}(2)=ord_{1093^2}(2)=364) gives Off_{1,1}/Off_{1,0}=1093 for all q0 in (0,1) and violates E_Haar[(H_{1,1}^{pref})^q] <= D_{1,1,q} + E_Haar[H_1^q] at q0=999/1000 (+2715.0510 at q=2.0, +32.7222 at q=1.5); exact shifted CLT lower bound ||H_{b,d}^{(chi_1)}||_{L^q} >= |tau(pi/3^{d-1})|^b refutes polynomial-block T0-prefix-shifted (SB #723 d <= (1-delta) log_9 b is asymptotically sharp). Direct smooth/diagonal L^{q'} bypass for T0-prefix-unshifted is queued as SB #724. collatz_conjecture_closed = false."
+    },
+    "W3-Q1-NonBoundaryMultistepMaxChildrenAndQ10BackmixShortcuts": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0558"
+      ],
+      "kill_summary": "Narrow cold-basin shortcuts retired by DE-0558 (Flight 20261229 Wave 6, K-F6-COLD-BASIN-EXTINCTION, 738 backmix + 630 branching rows, dual-interpreter Fraction oracle 1.776e-15 < 1e-12): non-boundary max_k_children < p^k and cold_row_sum_max_b025 < 1 fail at k in {1, 2, 3} on p3_a1 (eta=0.20 holds 3/3, 9/9, 27/27 and Mrow >= 1.0000 at every interior level until the M=12->15 extinction boundary where eta_star_15=0.2140->0.20); q10% cold-quantile backmix plateaus (0.23..0.27 at b=1, r=6..12) and eta=0.25 at r=12 (0.0152, n=6) is depletion-assisted. Non-emptying q1% (0.0897 vs p3_a2 0.6553) and q0.1% (0.0476 vs p3_a2 0.5868) confirm genuine cold-tail mixing; parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-28"
