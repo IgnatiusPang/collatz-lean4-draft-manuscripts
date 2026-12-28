@@ -84,6 +84,7 @@ import PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore
 import PostTaoBridge.OddCIncTreeSlopeSeparationCore
 import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
 import PostTaoBridge.OddCUniversalPAndLogDensityCore
+import PostTaoBridge.OddCKorecOptimalScalingCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -449,5 +450,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal Odd-p >= 5 Forward Escape, p >= 9 Fast-Decay N^{12/13}, Mod-ord_p(2) Bounded-Step Full-Basin Decay, Sharp p = 3 Phase Transition, and Intrinsic-Horizon k(x) = floor(log_2 x / 3) Convergent Reciprocal Sums & All-sigma Density-1 (#313)
 #check @PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core
 #print axioms PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Optimal Single-Shot 2-Adic Korec Two-Sided Scaling (log_4 p), Concrete 3x + c -> 2 x^{4/5} + 6 c x^{1/20} (3^250 <= 2^397, C_harm = 117129936000), Strict Korec Barrier (> x^{log_4 3 + eta/13}), Phase Transition & Ratio Separation, and All-Odd p >= 5 Full-Horizon No-Dip (#314)
+#check @PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core
+#print axioms PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
