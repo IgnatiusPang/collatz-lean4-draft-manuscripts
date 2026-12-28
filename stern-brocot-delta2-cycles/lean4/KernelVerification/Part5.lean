@@ -23,6 +23,7 @@ import CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarian
 import CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore
 import CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore
 import CollatzAnalytic.KrasikovT0PrefixFlatteningCore
+import CollatzAnalytic.KrasikovSubBudgetMprefLqCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -48,7 +49,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`), and
 - `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`), and
 - `#722` (`KrasikovRawCarryMartingaleFlatteningCore`), and
-- `#723` (`KrasikovT0PrefixFlatteningCore`).
+- `#723` (`KrasikovT0PrefixFlatteningCore`), and
+- `#724` (`KrasikovSubBudgetMprefLqCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -134,5 +136,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Unconditional T0-prefix-unshifted & T0-prefix-shifted Flattening (p = 3, all 3 nmid c, alpha = 1, 1 <= q < 2, fixed d >= 1), Ramanujan d >= 2 Annihilation, & SB #677 det1 Separation (#723)
 #check @CollatzAnalytic.KrasikovT0PrefixFlatteningCore.krasikov_t0_prefix_unshifted_and_shifted_flattening_core
 #print axioms CollatzAnalytic.KrasikovT0PrefixFlatteningCore.krasikov_t0_prefix_unshifted_and_shifted_flattening_core
+
+-- Standalone Unconditional Sub-Budget ExactPrefixGood L^{q'} Bound, Polynomial-Block (d <= c_0 b^{9/16}) T0-prefix-unshifted Upgrade, Sharp Shifted CLT Barrier, & Wieferich p = 1093 Q2 Refutation (#724)
+#check @CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core
+#print axioms CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

@@ -34707,6 +34707,69 @@ CollatzAnalytic.KrasikovT0PrefixFlatteningCore.krasikov_t0_prefix_unshifted_and_
 'CollatzAnalytic.KrasikovT0PrefixFlatteningCore.krasikov_t0_prefix_unshifted_and_shifted_flattening_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core : (∀ {c : ℤ}
+    {q' : ℝ},
+    ¬3 ∣ c →
+      1 < q' →
+        q' < 2 →
+          ∃ C_sub,
+            0 < C_sub ∧
+              ∀ (b d : ℕ) (hb : 1 ≤ b),
+                3 ^ ((q' - 1) * ↑(b + d)) ≤ (2 ^ q' - 1) ^ b →
+                  CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q'
+                      (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) ≤
+                    C_sub * ↑(b + 1) ^ 2) ∧
+  (∀ {c : ℤ} {q : ℝ},
+      ¬3 ∣ c →
+        1 ≤ q →
+          q < 2 →
+            ∀ (A : ℕ),
+              1 ≤ A →
+                ∃ C₁ C_unif,
+                  0 < C₁ ∧
+                    0 < C_unif ∧
+                      ∀ (b d : ℕ) (hb : 1 ≤ b),
+                        (512 * d) ^ 16 ≤ (b / 20) ^ 9 →
+                          (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                                CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                                  CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                              C₁ / ↑(b + 1) ^ A ∧
+                            CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) ≤
+                                C_unif ∧
+                              (1 < q →
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                    (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b) fun x =>
+                                    ↑d *
+                                      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b)
+                                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb)
+                                          x)) ≤
+                                  q / ((q - 1) * Real.log 3) * C₁ / ↑(b + 1) ^ A)) ∧
+    (∀ {c : ℤ} {q : ℝ},
+        ¬3 ∣ c →
+          1 ≤ q →
+            ∀ (b d : ℕ),
+              1 ≤ b →
+                1 ≤ d →
+                  ‖CollatzSynthesis.Tier3BClosure.twistedStepChar (Real.pi / 3 ^ (d - 1))‖ ^ b ≤
+                    CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun w =>
+                      ‖CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3TwistedDensityOnUnit c b d (Real.pi / 3 ^ (d - 1))
+                          w‖) ∧
+      have p := 1093;
+      have G := 364;
+      have q0 := 999 / 1000;
+      orderOf 2 = G ∧
+        orderOf 2 = G ∧
+          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.offDiagCollisionB1 p 1 q0 =
+              ↑p * CollatzAnalytic.KrasikovSubBudgetMprefLqBase.offDiagCollisionB1 p 0 q0 ∧
+            CollatzAnalytic.KrasikovSubBudgetMprefLqBase.diagCollisionB1 p 1 q0 +
+                CollatzAnalytic.KrasikovSubBudgetMprefLqBase.exactSecondMomentB1 p 0 q0 <
+              CollatzAnalytic.KrasikovSubBudgetMprefLqBase.exactSecondMomentB1 p 1 q0
+'CollatzAnalytic.KrasikovSubBudgetMprefLqCore.krasikov_subbudget_mpref_lq_and_polyblock_t0_prefix_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

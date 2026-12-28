@@ -8860,3 +8860,148 @@ PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_
 'PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core : (∀
+    {S : Set ℕ} {α c₀ : ℝ} {N₀ N : ℕ},
+    0 < α →
+      α ≤ 1 →
+        0 ≤ c₀ →
+          1 ≤ N₀ →
+            N₀ ≤ N →
+              (∀ (n : ℕ), N₀ ≤ n → n ≤ N → c₀ * ↑n ^ α ≤ ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount S n)) →
+                c₀ * (1 + α / 2 * Real.log (↑(N + 1) / ↑(N₀ + 1))) ≤
+                  PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight S α N) ∧
+  (∀ {S : Set ℕ} {α σ c₀ : ℝ} {N₀ N : ℕ},
+      0 < α →
+        α ≤ 1 →
+          0 < σ →
+            σ < α →
+              0 ≤ c₀ →
+                1 ≤ N₀ →
+                  N₀ ≤ N →
+                    (∀ (n : ℕ),
+                        N₀ ≤ n → n ≤ N → c₀ * ↑n ^ α ≤ ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount S n)) →
+                      c₀ * (↑N ^ (α - σ) + σ / (2 * (α - σ)) * (↑(N + 1) ^ (α - σ) - ↑(N₀ + 1) ^ (α - σ))) ≤
+                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight S σ N) ∧
+    (∀ {c b : ℕ} {σ : ℝ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+              b % 3 ≠ 0 →
+                c ≤ b →
+                  0 ≤ σ →
+                    σ ≤ 5 / 9 →
+                      Filter.Tendsto
+                        (fun N =>
+                          PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                            {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y} σ N)
+                        Filter.atTop Filter.atTop) ∧
+      (∀ {c b : ℕ} {σ : ℝ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+                0 ≤ σ →
+                  σ ≤ 5 / 9 →
+                    (3 ∣ b →
+                        ∀ (N : ℕ),
+                          b ≤ N →
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                                {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y} σ
+                                N =
+                              ↑b ^ (-σ)) ∧
+                      (b % 3 ≠ 0 →
+                        c ≤ b →
+                          Filter.Tendsto
+                            (fun N =>
+                              PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                                {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y} σ
+                                N)
+                            Filter.atTop Filter.atTop)) ∧
+        (∀ {c r B k N T : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (xs : Fin r → ℕ),
+                  (∀ (i : Fin r), xs i % 2 = 1) →
+                    (∀ (i : Fin r), 1 ≤ xs i) →
+                      (∀ (i : Fin r), max (xs i) c ≤ B) →
+                        (∀ (i : Fin r) (s t : ℕ),
+                            (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                              s = t) →
+                          (∀ (i j : Fin r),
+                              i ≠ j →
+                                ∀ (s t : ℕ),
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                            B * 2 ^ k ≤ N →
+                              ↑r * ↑k * (1 + 5 / 18 * Real.log (↑(N + 1) / ↑(B * 2 ^ k + 1))) ≤
+                                20000 *
+                                  ∑ y ∈ Finset.Ico 1 (N + 1),
+                                    ↑(PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T y) ^ (5 / 9) /
+                                      ↑y ^ (5 / 9)) ∧
+          (∀ {c r B k N : ℕ} {τ : ℝ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  0 < τ →
+                    τ < 1 →
+                      Real.exp (Real.log ↑N ^ τ) ≤ ↑B →
+                        ∀ (xs : Fin r → ℕ),
+                          (∀ (i : Fin r), xs i % 2 = 1) →
+                            (∀ (i : Fin r), 1 ≤ xs i) →
+                              (∀ (i : Fin r), max (xs i) c ≤ B) →
+                                (∀ (i : Fin r) (s t : ℕ),
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                        (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                                      s = t) →
+                                  (∀ (i j : Fin r),
+                                      i ≠ j →
+                                        ∀ (s t : ℕ),
+                                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                            (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                                    B * 2 ^ k ≤ N →
+                                      ↑r * ↑k * (1 + 5 / 18 * Real.log (↑(N + 1) / ↑(B * 2 ^ k + 1))) ≤
+                                        45000 *
+                                                max 6
+                                                  (Real.exp
+                                                    (PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.c1Rate
+                                                        τ *
+                                                      Real.log
+                                                          ↑(2 ^
+                                                              (2 *
+                                                                PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.dirichletShellThreshold
+                                                                  c τ (5 / 9))) ^
+                                                        (τ / 2))) *
+                                              ↑N ^ (4 / 9) *
+                                            ↑(B * 2 ^ k) ^ (5 / 9) *
+                                          Real.exp
+                                            (-PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.c1Rate τ *
+                                              Real.log ↑N ^ (τ / 2))) ∧
+            ((PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 23 ∧
+                  23 % 3 ≠ 0 ∧
+                    4 * 5 < 23 ∧
+                      Filter.Tendsto
+                          (fun N =>
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                              {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 23 y}
+                              (1 / 2) N)
+                          Filter.atTop Filter.atTop ∧
+                        Filter.Tendsto
+                          (fun N =>
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                              {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 23 y}
+                              (5 / 9) N)
+                          Filter.atTop Filter.atTop) ∧
+                (¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 1 3 ∧
+                    ∀ (σ : ℝ) (N : ℕ),
+                      PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                          {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 1 3 y} σ N =
+                        0) ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 3 3 ∧
+                    ∀ (σ : ℝ) (N : ℕ),
+                      15 ≤ N →
+                        3 ^ (-σ) <
+                          PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                            {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 3 3 y} σ N) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

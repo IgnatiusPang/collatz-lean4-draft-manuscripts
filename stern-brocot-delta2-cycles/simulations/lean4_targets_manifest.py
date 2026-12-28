@@ -954,6 +954,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KrasikovT0PrefixFlatteningShifted.lean",
     "CollatzAnalytic/KrasikovT0PrefixFlatteningUnshifted.lean",
     "CollatzAnalytic/KrasikovT0PrefixFlatteningCore.lean",
+    "CollatzAnalytic/KrasikovSubBudgetMprefLqBase.lean",
+    "CollatzAnalytic/KrasikovSubBudgetMprefLqCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

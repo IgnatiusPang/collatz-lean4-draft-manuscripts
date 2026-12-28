@@ -1153,6 +1153,15 @@
         "DE-0558"
       ],
       "kill_summary": "Narrow cold-basin shortcuts retired by DE-0558 (Flight 20261229 Wave 6, K-F6-COLD-BASIN-EXTINCTION, 738 backmix + 630 branching rows, dual-interpreter Fraction oracle 1.776e-15 < 1e-12): non-boundary max_k_children < p^k and cold_row_sum_max_b025 < 1 fail at k in {1, 2, 3} on p3_a1 (eta=0.20 holds 3/3, 9/9, 27/27 and Mrow >= 1.0000 at every interior level until the M=12->15 extinction boundary where eta_star_15=0.2140->0.20); q10% cold-quantile backmix plateaus (0.23..0.27 at b=1, r=6..12) and eta=0.25 at r=12 (0.0152, n=6) is depletion-assisted. Non-emptying q1% (0.0897 vs p3_a2 0.6553) and q0.1% (0.0476 vs p3_a2 0.5868) confirm genuine cold-tail mixing; parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-BackmixConvolutionAttributionAndGlobalKStepRminToOne": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0560"
+      ],
+      "kill_summary": "Narrow scenery/floor subcases retired by DE-0560 (Flight 20261229 Wave 7, K-F7-COLD-SCENERY-TRANSFER, 656 scenery + 230 gibbs + 126 kstep rows, dual-interpreter Fraction oracle 7.974e-15 < 1e-12): (1) Wave 5/6 cold-tail backward-mixing flatness is driven primarily by p-adic tangent smoothness of tau_{r,b,x0} rather than backward-mixing convolution (p3_a1 q1pct b=1,r=12: tang=0.0212 vs shift_tv=0.0782 and backmix=0.0897; argmin b=3,r=10: tang=0.0020 vs shift_tv=0.3992; top1pct high backmix 0.4436..0.7692 is shift-driven); (2) global k-step worst-child floor r_min_all(M, k) hits top1pct in 39/39 rows on both p3_a1 and p3_a2, plateauing near 0.380 for k=1 (refuting global r_min_all -> 1 even while implied Fekete 1.8801/1.6215/1.4754 beats SB #722 log_3(21/2)=2.140314). Non-circular zero-threshold Gibbs delta_M(beta) decays faster than M^{-2} across beta in {0.25..4.00} on p3_a1 (slopes 2.120..2.493 vs frozen p3_a2 0.593..0.960); parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-28"
