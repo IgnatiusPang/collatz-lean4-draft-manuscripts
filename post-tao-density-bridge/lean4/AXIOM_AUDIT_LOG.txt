@@ -9005,3 +9005,62 @@ PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_diric
 'PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core : (∀ {c b N : ℕ},
+    c % 2 = 1 →
+      c % 5 ≠ 0 →
+        b % 2 = 1 →
+          b % 5 ≠ 0 →
+            c < 3 * b →
+              b ≤ N →
+                ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c b N).card ≤
+                  78 * ((↑N - ↑c / 3) / (↑b - ↑c / 3)) ^ (11 / 20)) ∧
+  (∀ {c b N : ℕ},
+      c % 2 = 1 →
+        c % 5 ≠ 0 →
+          b % 2 = 1 →
+            b % 5 ≠ 0 →
+              c < 3 * b →
+                b ≤ N →
+                  ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c b N).card ≤
+                    209 * ((↑N - ↑c / 3) / (↑b - ↑c / 3)) ^ (7 / 20)) ∧
+    (∀ {c b N : ℕ},
+        c % 2 = 1 →
+          c % 5 ≠ 0 →
+            b % 2 = 1 →
+              b % 5 ≠ 0 →
+                c < 3 * b →
+                  b ≤ N →
+                    ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c b N).card ≤
+                      29 * ((↑N - ↑c / 3) / (↑b - ↑c / 3)) ^ (2 / 5)) ∧
+      (∀ {c3 b3 c5 b5 N : ℕ},
+          c3 % 2 = 1 →
+            c3 % 3 ≠ 0 →
+              b3 % 2 = 1 →
+                b3 % 3 ≠ 0 →
+                  c3 < b3 →
+                    c5 % 2 = 1 →
+                      c5 % 5 ≠ 0 →
+                        b5 % 2 = 1 →
+                          b5 % 5 ≠ 0 →
+                            c5 < 3 * b5 →
+                              max b3 b5 ≤ N →
+                                ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c5 b5 N).card *
+                                    ↑N ^ (1 / 20) ≤
+                                  209 * 600 * (↑b3 ^ (2 / 5) / (↑b5 - ↑c5 / 3) ^ (7 / 20)) *
+                                    ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 3 c3 b3 N).card) ∧
+        (∀ (m : ℕ),
+            have K := 4 * m + 1;
+            have y := fun j => (2 ^ (j + 1) * 5 ^ (K - j) - 1) / 3;
+            (∀ j ≤ K, 3 * y j + 1 = 2 ^ (j + 1) * 5 ^ (K - j) ∧ y j % 2 = 1 ∧ y j % 5 ≠ 0) ∧
+              ∀ j < K, 5 * y (j + 1) + 1 = 2 * y j) ∧
+          (3 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 1 1 19 ∧
+              19 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 1 1 19) ∧
+            (89 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 3 7 89 ∧
+                17 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 3 5 7 17) ∧
+              ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 3 7 89).card * 89 ^ (1 / 20) ≤
+                  209 * 600 * (7 ^ (2 / 5) / (7 - 3 / 3) ^ (7 / 20)) *
+                    ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 3 5 7 89).card ∧
+                5 * 833 + 1 = 2 * 2083 ∧ 5 * 21 + 1 = 2 * 53
+'PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

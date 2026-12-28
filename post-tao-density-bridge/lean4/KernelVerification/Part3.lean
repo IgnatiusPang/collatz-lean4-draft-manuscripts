@@ -81,6 +81,7 @@ import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
 import PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore
 import PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore
 import PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore
+import PostTaoBridge.OddCIncTreeSlopeSeparationCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -108,7 +109,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#310`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#311`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -434,5 +435,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Alpha-Power Abel Summation, sigma <= 5/9 Basin Divergence, 3 | b Dichotomy, & PT #305 Escape Bridge (#310)
 #check @PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core
 #print axioms PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core
+
+-- Unconditional c-Independent 5x+c Strictly-Increasing Backward-Tree Upper Bounds (11/20, 7/20, 2/5), 3x+c vs 5x+c O(N^{-1/20}) Separation, & Descending a=1 Obstruction (#311)
+#check @PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core
+#print axioms PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
