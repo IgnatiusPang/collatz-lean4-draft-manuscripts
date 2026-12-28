@@ -82,6 +82,7 @@ import PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore
 import PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore
 import PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore
 import PostTaoBridge.OddCIncTreeSlopeSeparationCore
+import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -439,5 +440,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional c-Independent 5x+c Strictly-Increasing Backward-Tree Upper Bounds (11/20, 7/20, 2/5), 3x+c vs 5x+c O(N^{-1/20}) Separation, & Descending a=1 Obstruction (#311)
 #check @PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core
 #print axioms PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core
+
+-- Unconditional General Odd-p Prefix-Stopping Cylinder Bijection, 5x+c Forward Power-Law Escape & Bounded-Step Full-Basin O((B+1) N^{24/25}), and 3x+c vs 5x+c Forward Slope-Foil Dichotomy (#312)
+#check @PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core
+#print axioms PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

@@ -9064,3 +9064,60 @@ PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_cor
 'PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core : (∀
+    (p c k x : ℕ),
+    p % 2 = 1 →
+      c % 2 = 1 →
+        x % 2 = 1 →
+          2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x k *
+              (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k] x =
+            p ^ k * x + PostTaoBridge.OddCForwardLargeDeviationBase.syrTupleCP p c x k) ∧
+  (∀ (p c k S0 : ℕ),
+      p % 2 = 1 →
+        c % 2 = 1 →
+          1 ≤ k →
+            k ≤ S0 →
+              {i ∈ Finset.range (2 ^ (S0 - 1)) |
+                    S0 ≤ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (2 * i + 1) k}.card =
+                ∑ j ∈ Finset.range k, (S0 - 1).choose j) ∧
+    (∀ (c N : ℕ),
+        c % 2 = 1 →
+          16 ≤ N →
+            have k := Nat.log 2 N / 3;
+            ↑{x ∈ Finset.Icc 1 N |
+                    x % 2 = 1 ∧
+                      ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 c)^[k] x) ≤
+                        1 / 4 * ↑x * ↑N ^ (1 / 48)}.card ≤
+              2 * ↑N ^ (191 / 192)) ∧
+      (∀ (c B N : ℕ),
+          c % 2 = 1 →
+            1 ≤ B →
+              max 16 (4 * B ^ 2) ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          ∃ t ≤ k, (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 c)^[t] x ≤ B}.card ≤
+                  (↑B + 1) * ↑N ^ (24 / 25)) ∧
+        (∀ (c N : ℕ),
+            c % 2 = 1 →
+              16 ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          2 * ↑x * ↑N ^ (-1 / 20) + 3 * ↑c * ↑N ^ (1 / 40) <
+                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[k] x)}.card ≤
+                  3 * ↑N ^ (119 / 120) + ↑k * ↑N ^ (99 / 100)) ∧
+          ∀ (c N : ℕ),
+            c % 2 = 1 →
+              16 ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          3 * ↑c * ↑N ^ (3 / 40) ≤ ↑x ∧
+                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 c)^[k] x) ≤
+                              1 / 12 * ↑N ^ (17 / 240) *
+                                ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[k] x)}.card ≤
+                  2 * ↑N ^ (191 / 192) + (3 * ↑N ^ (119 / 120) + ↑k * ↑N ^ (99 / 100))
+'PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
