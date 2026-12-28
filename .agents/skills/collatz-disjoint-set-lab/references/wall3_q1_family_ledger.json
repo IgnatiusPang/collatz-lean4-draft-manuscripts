@@ -1475,6 +1475,15 @@
         "DE-0604"
       ],
       "kill_summary": "Wave 40 Lane 2 (read-only treadmill-audit BlockedFiniteHorizonTreadmill): direct single-step a=1 fails (2/3 < 1); universal odd-c strictly-above-bottom (> b, u > 4c) macro-step mod 9 saturates at 0.539971 < 5/9 (lambda_max=0.962521 at K_tail=2,3); PT #309's exact existing 18-state mod-27 K_tail=2 729-lift table reaches 0.571923 (lambda_min=1.041630 at 5/9, 1.001226 at 4/7; K_tail=3 2187-lift gives 0.589171). Rejected under Constitution Rule 1(ii) (sb_analytic_consumers=0, pt_external_consumers=0) and Anti-Treadmill Rule 4 (constant-shaving finite-table bump below SB #646 81/100 ReachesSeedC). collatz_conjecture_closed=false, wall3_q1_closed=false."
+    },
+    "W3-P5Twin-PrunedOffDiagL2-And-ShmerkinSB729-Hybrid": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0605"
+      ],
+      "kill_summary": "Wave 41 Lane 3 (W41_P5_PRUNED_OFFDIAG_L2_AND_SHMERKIN_ANALYSIS.md, verify_w41_p5_offdiag_theory.py SHA-256 fd140289f9548e7f06ece91d63980adfa2be23e1fac89c7d6bce1a153ff67c5b, checks JSON SHA-256 69420968870e4fa6d4a83d477e387ccb2702d8d265debfba23e9a4be7ebd6ff2, ast_loops=0, ast_comprehensions=0, forbidden_ctx_refs=0, localcontext(prec=90), all_passed=true on python3 and /usr/bin/python3; cross-checked against Wave 41 Lane 1 K-F41A with 7/7 parity max_err=4.792833e-13; q1-paper-gate Q1_PAPER_GATE_BLOCKED, read-only treadmill-audit BlockedBarrierCataloguing): fixed-length rational injectivity (variable-length fails at p=3: 19/32), sharp linear-depth p-adic separation v_p < N + (S-N)log_p 2 - log_p(p-2), and exact Prefix-Branching Off-Diagonal identity E2_marg = D + sum Off_ell (0/1 Fraction error, Lane 1 max_branching_sum_err=2.002e-16) invert the branching profile under pruning on p5_twin (mu, K=0, M=6: diag_sh=0.2202, l=0: 0.2877 vs unpruned l=5: 0.1653, diag_sh=0.4197), isolating shallow Off_0 shifted-tail L^2 equilibration as circular. Decoupled SB #729 hybrid exhibits exact phase gap eps_max(mu) = 1 - 1/s_1 = 0.108010 < eps_sep(mu) = 0.430313 (gap 0.322303; B_diag(alpha)*5^{(alpha-1)log_5 2} >= 2.444649 > 1 for all alpha >= log_2 5; Lane 1 E2_norm rises 1.5714->3.5498 as j1=1..5 at M=6). SB #729 decay exp(-c(log log_5 Q)^{5/3}) fails against Shmerkin (2014) polynomial requirement Q^{-sigma} and every 5^{eps M} Frostman deficit (Salem energy integral diverges for all s > 0). Homogeneous 5-adic IFS g_a(x)=2^{-a}(5x+1) gives s_1(p5_twin)=1.121089 > 1 (s_1(7)=1.007006) vs frozen p5_a1=0.861353 < 1 (s_q > 1 iff Phi_5(q) < 1 iff q < 1.536290), but variable Z_5^x unit rotations, countable alphabet, non-Euclidean Q_5 metric, ultrametric cylinder overlap, lack of formalised inverse theorems, and Q1 non-closure (SB #677/DE-0600) block SB #730 promotion. collatz_conjecture_closed=false, wall3_q1_closed=false."
     }
   },
   "last_updated": "2026-12-28"
