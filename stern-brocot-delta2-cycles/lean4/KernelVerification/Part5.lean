@@ -30,6 +30,7 @@ import CollatzSynthesis.UntruncatedStationaryChi2Core
 import CollatzAnalytic.Section7SubDoubleExpMDiv
 import CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell
 import CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted
+import CollatzAnalytic.Section7P5SubDoubleExpProp117
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -198,5 +199,16 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.p3_a1_t0_prefix_unshifted_stretched_log_nonvacuity_witness
 #check @CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core
 #print axioms CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core
+
+-- Standalone Unconditional p = 5 General-q_0 (q_0 in [163/256, 327/512] Containing p5_twin) Sub-Doubly-Exponential Twisted Proposition 1.17 for All M_div >= 16, Plus Rational-Bracket IVT Twin-Root Non-Vacuity Witness (#729)
+#check @CollatzAnalytic.tao_twisted_proposition_1_17_p5_twin_interval_nonvacuity_witness
+#check @CollatzAnalytic.tao_lemma_7_7_p5_stop
+#check @CollatzAnalytic.tao_lemma_7_9_p5_vertical
+#check @CollatzAnalytic.tao_lemma_7_10_p5_large_triangles
+#check @CollatzAnalytic.stage_whiteCount_prob_bound_p5_gen
+#check @CollatzAnalytic.stageKDiv_mdiv_lower_bound
+#check @CollatzAnalytic.tao_twisted_proposition_1_17_p5_subdouble_exp_subgap
+#check @CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core
+#print axioms CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

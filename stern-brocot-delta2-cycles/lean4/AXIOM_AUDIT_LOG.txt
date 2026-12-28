@@ -35661,6 +35661,136 @@ CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretch
 'CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted.krasikov_t0_prefix_stretched_log_and_sublinear_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.tao_twisted_proposition_1_17_p5_twin_interval_nonvacuity_witness : ∃ a_star,
+  0 < a_star ∧ a_star < 1 ∧ 2 ^ a_star - 1 = 5 ^ (a_star - 1) ∧ 163 / 256 ≤ 2 ^ (-a_star) ∧ 2 ^ (-a_star) ≤ 327 / 512
+@CollatzAnalytic.tao_lemma_7_7_p5_stop : ∀ {q₀ : ℝ},
+  163 / 256 ≤ q₀ →
+    q₀ ≤ 327 / 512 →
+      ∃ c C,
+        0 < c ∧
+          0 < C ∧
+            (∀ (r : ℕ) (v : Fin 2 → ℤ),
+                CollatzAnalytic.stopAtQ0 q₀ r v ≤
+                  C * max (↑r) 1 ^ (-(1 / 2)) * CollatzAnalytic.taoG r (c * |↑(v 1) - 2 / (1 - q₀) * ↑r|) *
+                    Real.exp (-c * |↑(v 0) - ↑r|)) ∧
+              ∀ (r : ℕ) (lam : ℝ),
+                0 ≤ lam →
+                  (∑' (v : Fin 2 → ℤ),
+                      if lam ≤ |↑(v 1) - 2 / (1 - q₀) * ↑r| then CollatzAnalytic.stopAtQ0 q₀ r v else 0) ≤
+                    C * CollatzAnalytic.taoG r (c * lam)
+@CollatzAnalytic.tao_lemma_7_9_p5_vertical : ∀ {q₀ : ℝ},
+  163 / 256 ≤ q₀ →
+    q₀ ≤ 327 / 512 →
+      ∀ (n t L m R₀ K₀ B : ℕ),
+        t + 2 * m + 11 ≤ n →
+          2 + 2 * R₀ + B ≤ K₀ →
+            ∀ {ξ : ZMod (5 ^ n)},
+              ¬5 ∣ ξ.val →
+                (CollatzAnalytic.geomPairTupleExpectQ0 q₀ m fun cs =>
+                    if
+                        CollatzAnalytic.whiteCountP5 n t L ξ cs < R₀ ∧
+                          K₀ ≤ CollatzAnalytic.triangleExitCountP5 n t L ξ cs then
+                      1
+                    else 0) ≤
+                  (1 / 2) ^ B
+@CollatzAnalytic.tao_lemma_7_10_p5_large_triangles : ∀ {q₀ : ℝ},
+  163 / 256 ≤ q₀ →
+    q₀ ≤ 327 / 512 →
+      ∃ K_c C₁,
+        1 ≤ K_c ∧
+          0 < C₁ ∧
+            ∀ {n k_x l_x T C_max D_y L_cut m_rem : ℕ} {ξ : ZMod (5 ^ n)},
+              k_x ≤ n →
+                2 * m_rem + 11 ≤ k_x →
+                  ¬5 ∣ ξ.val →
+                    CollatzAnalytic.isBlackP5 n k_x l_x ξ →
+                      1 ≤ T →
+                        2 ≤ C_max →
+                          2 * T ≤ D_y →
+                            12 ≤ D_y →
+                              1 ≤ L_cut →
+                                10 * (K_c * L_cut * ((CollatzAnalytic.pointVal2P5 n k_x l_x ξ + 1).sqrt + 1)) + 10 * T ≤
+                                    CollatzAnalytic.pointVal2P5 n k_x l_x ξ →
+                                  (CollatzAnalytic.geomPairTupleExpectQ0 q₀ m_rem fun rem =>
+                                      if CollatzAnalytic.HitLargeTriangleP5 n k_x l_x T C_max D_y m_rem ξ rem then 1
+                                      else 0) ≤
+                                    C₁ * ↑(T * (C_max + 1)) *
+                                        (1 / √(↑(CollatzAnalytic.pointVal2P5 n k_x l_x ξ) + 1) + ↑L_cut / ↑D_y) +
+                                      C₁ * ↑((CollatzAnalytic.pointVal2P5 n k_x l_x ξ + 1) * T) * Real.exp (-↑L_cut ^ 2)
+@CollatzAnalytic.stage_whiteCount_prob_bound_p5_gen : ∀ {q₀ : ℝ} (hlo : 163 / 256 ≤ q₀) (hhi : q₀ ≤ 327 / 512)
+  {N t_s L₀ m_s k_s R_stage B_skip C_max S_log L₂ u_star K_ep B : ℕ} {ξ : ZMod (5 ^ N)},
+  ¬5 ∣ ξ.val →
+    t_s + k_s = N →
+      m_s = 99 * k_s / 200 →
+        20000 ≤ k_s →
+          1 ≤ R_stage →
+            1 ≤ B_skip →
+              L₂ = Nat.log 2 k_s + 3 →
+                max 1000 (CollatzAnalytic.kc710P5 q₀ hlo hhi) ≤ L₂ →
+                  C_max = 8 * L₂ →
+                    max 5 (CollatzAnalytic.kc710P5 q₀ hlo hhi) ≤ S_log →
+                      K_ep = 4 + 4 * R_stage + B_skip →
+                        B = 16 * K_ep * C_max * S_log →
+                          32 * K_ep < u_star ^ 2 →
+                            K_ep * (CollatzAnalytic.treeThresh B u_star ^ 2 + 1) ≤ m_s / 200 →
+                              ↑m_s.sqrt * ↑L₂ + (↑C_max + 6) * ↑L₂ ^ 3 ≤ ↑k_s / 100 →
+                                (CollatzAnalytic.geomPairTupleExpectQ0 q₀ m_s fun cs =>
+                                    if CollatzAnalytic.whiteCountP5 N t_s L₀ ξ cs < R_stage then 1 else 0) ≤
+                                  ↑m_s * (7 * (4 / 5) ^ C_max) + 2 * ↑m_s ^ 2 * Real.exp (-↑L₂ ^ 2 / 1280) +
+                                      (1 / 2) ^ B_skip +
+                                    ↑K_ep ^ 2 * ↑L₂ ^ 2 *
+                                      (4 * CollatzAnalytic.c1_710P5 q₀ hlo hhi * (↑L₂ * ↑C_max) / ↑S_log +
+                                        CollatzAnalytic.c1_710P5 q₀ hlo hhi * 2 ^ (2 * L₂) * Real.exp (-↑L₂ ^ 2))
+@CollatzAnalytic.stageKDiv_mdiv_lower_bound : ∀ {M_div N : ℕ},
+  16 ≤ M_div →
+    1 ≤ N →
+      2 ^ ((M_div - 7) * (Nat.log 2 N / M_div)) ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) ∧
+        ↑N ^ (1 - 7 / ↑M_div) / 2 ^ (M_div - 7) ≤ ↑(CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div))
+@CollatzAnalytic.tao_twisted_proposition_1_17_p5_subdouble_exp_subgap : ∀ {q₀ : ℝ},
+  163 / 256 ≤ q₀ →
+    q₀ ≤ 327 / 512 →
+      ∀ (M_div : ℕ),
+        16 ≤ M_div →
+          ∃ c₀,
+            0 < c₀ ∧
+              ∀ (A : ℕ),
+                1 ≤ A →
+                  ∀ (N m : ℕ),
+                    1 ≤ N →
+                      N - m ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) →
+                        ∀ (ξ : ZMod (5 ^ N)),
+                          ¬5 ∣ ξ.val →
+                            ∀ (θ : ℝ),
+                              ‖CollatzAnalytic.syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
+                                Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)
+CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core : (∀ {q₀ : ℝ},
+    163 / 256 ≤ q₀ →
+      q₀ ≤ 327 / 512 →
+        ∀ (M_div : ℕ),
+          16 ≤ M_div →
+            ∃ c₀,
+              0 < c₀ ∧
+                ∀ (A : ℕ),
+                  1 ≤ A →
+                    ∀ (N m : ℕ),
+                      1 ≤ N →
+                        N - m ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) →
+                          ∀ (ξ : ZMod (5 ^ N)),
+                            ¬5 ∣ ξ.val →
+                              ∀ (θ : ℝ),
+                                ‖CollatzAnalytic.syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
+                                  Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
+  (∀ {M_div N : ℕ},
+      16 ≤ M_div →
+        1 ≤ N →
+          2 ^ ((M_div - 7) * (Nat.log 2 N / M_div)) ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) ∧
+            ↑N ^ (1 - 7 / ↑M_div) / 2 ^ (M_div - 7) ≤ ↑(CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div))) ∧
+    ∃ a_star,
+      0 < a_star ∧
+        a_star < 1 ∧ 2 ^ a_star - 1 = 5 ^ (a_star - 1) ∧ 163 / 256 ≤ 2 ^ (-a_star) ∧ 2 ^ (-a_star) ≤ 327 / 512
+'CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
