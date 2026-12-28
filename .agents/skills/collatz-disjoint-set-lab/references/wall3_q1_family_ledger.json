@@ -1035,7 +1035,7 @@
       "consecutive_kills": 0,
       "total_kills": 0,
       "de_ids": [],
-      "kill_summary": "Flight 20261229 Wave 2 status: SB #722 kernel-formalised unconditional T0-raw flattening and SB #671 finite alpha_max <= log_3(21/2); narrow sub-claims retired as DE-0552 (fixed-c050 worst-parent Holder) and DE-0553 (restricted {1,2}-step covering |S_s| <= 2^M and super-budget d/b > s_q - 1 M-PREF-Lq). Parent remains ACTIVE (0 kills) strictly for (i) fixed-d and sub-budget (d/b < s_q - 1) M-PREF-Lq (p3_a1 d=1 b=2..12: ratio(1.5) 1.1903 -> 1.0197, kt_exc2 0.4798 -> 0.0363), (ii) T0-prefix-shifted decoupling (p3_a1 max_a exc2 0.5951 -> 0.1144, coupling_ratio plateaus ~2.75 at d=1, ~1.19 at d=2, ~1.08 at d=3; frozen p3_a2/p5_a1 stall), and (iii) shrinking-cutoff deeply-cold tails with explicit volume control. collatz_conjecture_closed = false."
+      "kill_summary": "Flight 20261229 Wave 3 status: SB #722 kernel-formalised T0-raw flattening and SB #671 finite alpha_max <= log_3(21/2); Wave 3 Lane 2 proved BOTH T0-prefix-unshifted and T0-prefix-shifted unconditionally on p=3, all 3 nmid c, alpha=1, 1 <= q < 2, all fixed d >= 1 (and d = O(log b)) via sub-gap Tao twisted Prop 1.17 + character-twisted L^1 telescoping + ExactPrefixGood L^2 interpolation (queued as SB #723 for Wave 4; q1-paper-gate PASSED 5/5, treadmill-audit ApprovedForLean). Narrow sub-claims retired as DE-0552 (fixed-c050 worst-parent Holder), DE-0553 (restricted {1,2}-step covering and super-budget d/b > s_q - 1 M-PREF-Lq), and DE-0554 (naive d >= 2 Ramanujan mean-symbol deconvolution and unweighted Haar-L^2 character/prefix contraction on critical p3_a1). Parent remains ACTIVE (0 kills) for subcritical 1 <= q < 2 T0-prefix (SB #723) and shrinking-cutoff tails. collatz_conjecture_closed = false."
     },
     "W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt": {
       "status": "RETIRED",
@@ -1108,6 +1108,15 @@
         "DE-0553"
       ],
       "kill_summary": "Narrow sub-claims retired by DE-0553 (Flight 20261229 Wave 2, K-F2-MPREF, pure-stdlib Fraction oracle parity 1.776e-15 < 1e-12): (1) restricted {1,2}-step Syracuse support covering s_cover_k12 / M <= 2 + o(1) is strictly refuted for all p=3, M>=2 and p=5, M>=1 by finite-window cap |S_s| <= 2^M < phi(p^M) (exact |S_s| = 2^M across M=1..11 on p=3 [1.73% at 3^11] and M=1..7 on p=5 [0.20% at 5^7]; exact non-Wieferich minimal covering alphabet is K_min(p) = 2(p - 1)); (2) bounded M-PREF-Lq ratio along super-budget proportional d/b > s_q(p, alpha) - 1 is strictly refuted by the Renyi data-processing floor ((p-1)/p)^{q-1} p^{(q-1)(d - (s_q - 1)b)} (p3_a1 theta=1/2 q=1.5 diverges 1.1903 -> 3.1313, hugging LB to 1.0332x). Fixed-d / sub-budget M-PREF-Lq and shifted-carry decoupling on p3_a1 survive cleanly. collatz_conjecture_closed = false."
+    },
+    "W3-Q1-RamanujanD2MeanDeconvAndCriticalL2Flattening": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0554"
+      ],
+      "kill_summary": "Narrow proof routes retired by DE-0554 (Flight 20261229 Wave 3, K-F3-FOURIER-RENEWAL, pure-stdlib Fraction oracle parity 3.553e-15 < 1e-12): (1) naive average-over-s Ramanujan deconvolution from SB #722 T0-raw for d >= 2 is refuted identically by nu_d_bar(eta) = c_{p^d}(eta)/phi(p^d) = 0 on all p^{d-1} nmid eta (verified <= 1.19e-16; coupling residual accounts for 79.2%-95.5% of e_nu_raw_exc2 at d=3; explicit p=3, d=2 zero-coupling counterexample gives mu = Unif_2 to 1.388e-17 with TV=0.31993, gamma15=0.16612); (2) unweighted Haar-L^2 contraction of prefix differences and character-twisted densities H_{b,d}^{(chi_j)} on critical p3_a1 (s_2 = 1, Lambda_2 = 1) is refuted (raw_l2_inc flat 0.3077->0.3135, raw_shells [0.3116, 0.3121, 0.3126], chi_hi_l2_sq rising 1.0903->1.3605 [d=1], 5.6302->5.8403 [d=2], 17.6277->17.7919 [d=3], top 3.52% Haar bin H_b >= 4 carries 92.05% of pref_l2_inc). Subcritical 1 <= q < 2 unconditional T0-prefix-unshifted and T0-prefix-shifted succeed and are queued as SB #723. collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-28"
