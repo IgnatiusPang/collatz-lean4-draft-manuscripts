@@ -34909,6 +34909,243 @@ CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep
 'CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.stage_whiteCount_prob_bound_gen : ∀ {N t_s L₀ m_s k_s R_stage B_skip C_max S_log L₂ u_star K_ep B : ℕ}
+  {ξ : ZMod (3 ^ N)},
+  ¬3 ∣ ξ.val →
+    t_s + k_s = N →
+      m_s = 99 * k_s / 200 →
+        20000 ≤ k_s →
+          1 ≤ R_stage →
+            1 ≤ B_skip →
+              L₂ = Nat.log 2 k_s + 2 →
+                max 1000 CollatzAnalytic.kc710 ≤ L₂ →
+                  C_max = 8 * L₂ →
+                    max 2 CollatzAnalytic.kc710 ≤ S_log →
+                      K_ep = 4 + 4 * R_stage + B_skip →
+                        B = 16 * K_ep * C_max * S_log →
+                          32 * K_ep < u_star ^ 2 →
+                            K_ep * (CollatzAnalytic.treeThresh B u_star ^ 2 + 1) ≤ m_s / 200 →
+                              ↑m_s.sqrt * ↑L₂ + (↑C_max + 4) * ↑L₂ ^ 3 ≤ ↑k_s / 100 →
+                                (CollatzAnalytic.geomPairTupleExpect m_s fun cs =>
+                                    if CollatzAnalytic.whiteCount N t_s L₀ ξ cs < R_stage then 1 else 0) ≤
+                                  ↑m_s * (4 * (4 / 5) ^ C_max) + 2 * ↑m_s ^ 2 * Real.exp (-↑L₂ ^ 2 / 800) +
+                                      (1 / 2) ^ B_skip +
+                                    ↑K_ep ^ 2 * ↑L₂ ^ 2 *
+                                      (4 * CollatzAnalytic.c1_710 * (↑L₂ * ↑C_max) / ↑S_log +
+                                        CollatzAnalytic.c1_710 * 2 ^ (2 * L₂) * Real.exp (-↑L₂ ^ 2))
+CollatzAnalytic.SubDoubleExpTwistedFourierDecay : Prop
+CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp_subgap : ∃ c₀,
+  0 < c₀ ∧
+    ∀ (A : ℕ),
+      1 ≤ A →
+        ∀ (N m : ℕ),
+          1 ≤ N →
+            N - m ≤ CollatzAnalytic.stageK N (Nat.log 2 N / 16) →
+              ∀ (ξ : ZMod (3 ^ N)),
+                ¬3 ∣ ξ.val →
+                  ∀ (θ : ℝ), ‖CollatzAnalytic.syracTwistedCharAt θ N m ξ‖ ≤ Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)
+CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp : CollatzAnalytic.SubDoubleExpTwistedFourierDecay
+CollatzSynthesis.SubDoubleExpStepAbsorption.twisted_liftDiffC_l1_subdouble_exp_decay_aux : CollatzAnalytic.SubDoubleExpTwistedFourierDecay →
+  ∃ c₁,
+    0 < c₁ ∧
+      ∀ (p_deg : ℕ),
+        1 ≤ p_deg →
+          ∀ (θ : ℝ) (j : ℕ),
+            ∑ w,
+                ‖CollatzSynthesis.Tier3BClosure.syrTwistedDist (j + 1) θ w -
+                    1 / 3 * CollatzSynthesis.Tier3BClosure.twistedStepChar θ *
+                      CollatzSynthesis.Tier3BClosure.syrTwistedDist j θ ((CollatzAnalytic.projMod3Pow (j + 1) j ⋯) w)‖ ≤
+              Real.exp (c₁ * ↑p_deg ^ (5 / 2)) / ↑(j + 1) ^ p_deg
+CollatzSynthesis.SubDoubleExpStationaryChi2.twisted_liftDiffC_l1_subdouble_exp_decay : CollatzAnalytic.SubDoubleExpTwistedFourierDecay →
+  ∃ c₁,
+    0 < c₁ ∧
+      ∀ (p_deg : ℕ),
+        1 ≤ p_deg →
+          ∀ (θ : ℝ) (j : ℕ),
+            ∑ w,
+                ‖CollatzSynthesis.Tier3BClosure.syrTwistedDist (j + 1) θ w -
+                    1 / 3 * CollatzSynthesis.Tier3BClosure.twistedStepChar θ *
+                      CollatzSynthesis.Tier3BClosure.syrTwistedDist j θ ((CollatzAnalytic.projMod3Pow (j + 1) j ⋯) w)‖ ≤
+              Real.exp (c₁ * ↑p_deg ^ (5 / 2)) / ↑(j + 1) ^ p_deg
+@CollatzSynthesis.SubDoubleExpStationaryChi2.p3_a1_l1_and_nu_chi2_stretched_log_decay : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∃ C c_s,
+      0 < C ∧
+        0 < c_s ∧
+          ∀ (M : ℕ),
+            (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                    ∑ j ∈ Finset.range 3,
+                      |CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 (M + 1)
+                            (x₀ + j * 3 ^ (1 + M)) -
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M x₀|) /
+                  ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + (M + 1))).card ≤
+                C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3)) ∧
+              (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M x₀ *
+                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c 1 M x₀) /
+                  ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                5 / 7 * C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))
+@CollatzSynthesis.SubDoubleExpStationaryChi2.p3_a1_warm_gibbs_chi2_and_delta_stretched_log_decay : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    (∀ (β B : ℝ),
+        0 ≤ β →
+          0 < B →
+            ∃ C c_s,
+              0 < C ∧
+                0 < c_s ∧
+                  ∀ (M : ℕ),
+                    1 ≤ M →
+                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.warmGibbsChi2 3 c 1 M β B ≤
+                        C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+      (∀ (β q₀ C₀ : ℝ),
+          0 < β →
+            β < q₀ →
+              0 < C₀ →
+                (∀ (M : ℕ),
+                    1 ≤ M → CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 c 1 M q₀ ≤ C₀) →
+                  ∃ C c_s,
+                    0 < C ∧
+                      0 < c_s ∧
+                        ∀ (M : ℕ),
+                          1 ≤ M →
+                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M β ≤
+                              C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+        ∀ (B : ℝ),
+          0 < B →
+            ∃ C c_s,
+              0 < C ∧
+                0 < c_s ∧
+                  ∀ (M : ℕ),
+                    1 ≤ M →
+                      (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c 1 M x₀) /
+                          ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                        C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3)) +
+                          25 / 49 *
+                              ↑(CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.coldSet 3 c 1 M B).card /
+                            ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card
+CollatzSynthesis.SubDoubleExpStationaryChi2.untruncated_haar_chi2_foil_witness : ∀ (ε : ℝ),
+  0 < ε →
+    ε < 1 →
+      have h := fun i => if i = 0 then ε else (6 - ε) / 5;
+      have r := fun i j =>
+        if i = 0 then
+          match j with
+          | ⟨0, isLt⟩ => 2 / 7
+          | ⟨1, isLt⟩ => 10 / 7
+          | ⟨2, isLt⟩ => 9 / 7
+        else 1;
+      have chi2 := fun i => (∑ j, (r i j - 1) ^ 2) / 3;
+      have e_haar_l1 := (∑ i, (∑ j, |h i * (r i j - 1)|) / 3) / 6;
+      have e_nu_chi2 := (∑ i, h i * chi2 i) / 6;
+      have e_haar_chi2 := (∑ i, chi2 i) / 6;
+      (∑ i, h i) / 6 = 1 ∧
+        (∀ (i : Fin 6), (∑ j, h i * r i j) / 3 = h i) ∧
+          (∀ (i : Fin 6) (j : Fin 3), 2 / 7 ≤ r i j ∧ r i j ≤ 11 / 7) ∧
+            e_haar_l1 = 5 / 63 * ε ∧ e_nu_chi2 = 19 / 441 * ε ∧ e_haar_chi2 = 19 / 441
+CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_nonvacuity_and_scope_witness : (¬3 ∣ 1 ∧ ¬3 ∣ -1 ∧ ¬3 ∣ 5) ∧
+  (∃ C c_s,
+      0 < C ∧
+        0 < c_s ∧
+          ∀ (M : ℕ),
+            (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                    ∑ j ∈ Finset.range 3,
+                      |CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 (M + 1)
+                            (x₀ + j * 3 ^ (1 + M)) -
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 M x₀|) /
+                  ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + (M + 1))).card ≤
+                C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3)) ∧
+              (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 M x₀ *
+                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 1 1 M x₀) /
+                  ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                5 / 7 * C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+    ∀ (δ : ℝ), 0 < δ → ∃ ε, 0 < ε ∧ ε < 1 ∧ 5 / 63 * ε < δ ∧ 19 / 441 * ε < δ
+CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_chi2_core : (∃ c₀,
+    0 < c₀ ∧
+      ∀ (A : ℕ),
+        1 ≤ A →
+          ∀ (N m : ℕ),
+            1 ≤ N →
+              N - m ≤ CollatzAnalytic.stageK N (Nat.log 2 N / 16) →
+                ∀ (ξ : ZMod (3 ^ N)),
+                  ¬3 ∣ ξ.val →
+                    ∀ (θ : ℝ),
+                      ‖CollatzAnalytic.syracTwistedCharAt θ N m ξ‖ ≤ Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
+  (∃ c₁,
+      0 < c₁ ∧
+        ∀ (p_deg : ℕ),
+          1 ≤ p_deg →
+            ∀ (θ : ℝ) (j : ℕ),
+              ∑ w,
+                  ‖CollatzSynthesis.Tier3BClosure.syrTwistedDist (j + 1) θ w -
+                      1 / 3 * CollatzSynthesis.Tier3BClosure.twistedStepChar θ *
+                        CollatzSynthesis.Tier3BClosure.syrTwistedDist j θ
+                          ((CollatzAnalytic.projMod3Pow (j + 1) j ⋯) w)‖ ≤
+                Real.exp (c₁ * ↑p_deg ^ (5 / 2)) / ↑(j + 1) ^ p_deg) ∧
+    (∀ {c : ℤ},
+        ¬3 ∣ c →
+          ∃ C c_s,
+            0 < C ∧
+              0 < c_s ∧
+                ∀ (M : ℕ),
+                  (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                          ∑ j ∈ Finset.range 3,
+                            |CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 (M + 1)
+                                  (x₀ + j * 3 ^ (1 + M)) -
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M x₀|) /
+                        ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + (M + 1))).card ≤
+                      C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3)) ∧
+                    (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M x₀ *
+                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c 1 M x₀) /
+                        ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                      5 / 7 * C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+      ∀ {c : ℤ},
+        ¬3 ∣ c →
+          (∀ (β B : ℝ),
+              0 ≤ β →
+                0 < B →
+                  ∃ C c_s,
+                    0 < C ∧
+                      0 < c_s ∧
+                        ∀ (M : ℕ),
+                          1 ≤ M →
+                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.warmGibbsChi2 3 c 1 M β B ≤
+                              C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+            (∀ (β q₀ C₀ : ℝ),
+                0 < β →
+                  β < q₀ →
+                    0 < C₀ →
+                      (∀ (M : ℕ),
+                          1 ≤ M →
+                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 c 1 M q₀ ≤ C₀) →
+                        ∃ C c_s,
+                          0 < C ∧
+                            0 < c_s ∧
+                              ∀ (M : ℕ),
+                                1 ≤ M →
+                                  CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M β ≤
+                                    C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+              ∀ (B : ℝ),
+                0 < B →
+                  ∃ C c_s,
+                    0 < C ∧
+                      0 < c_s ∧
+                        ∀ (M : ℕ),
+                          1 ≤ M →
+                            (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                                  CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c 1 M
+                                    x₀) /
+                                ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                              C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3)) +
+                                25 / 49 *
+                                    ↑(CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.coldSet 3 c 1 M
+                                          B).card /
+                                  ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card
+'CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_chi2_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

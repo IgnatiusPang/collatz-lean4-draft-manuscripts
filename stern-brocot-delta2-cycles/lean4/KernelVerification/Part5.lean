@@ -25,6 +25,7 @@ import CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore
 import CollatzAnalytic.KrasikovT0PrefixFlatteningCore
 import CollatzAnalytic.KrasikovSubBudgetMprefLqCore
 import CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore
+import CollatzSynthesis.SubDoubleExpStationaryChi2
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -52,7 +53,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#722` (`KrasikovRawCarryMartingaleFlatteningCore`), and
 - `#723` (`KrasikovT0PrefixFlatteningCore`), and
 - `#724` (`KrasikovSubBudgetMprefLqCore`), and
-- `#725` (`KrasikovMultistepTreeDoublingAndWarmGibbsCore`).
+- `#725` (`KrasikovMultistepTreeDoublingAndWarmGibbsCore`), and
+- `#726` (`SubDoubleExpStationaryChi2`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -146,5 +148,19 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Universal All-Odd-Prime Multi-Step Tree-Doubling Monotonicity, Bernstein-Certified Mod-27 All-Alpha in (0, 1] alpha_max < 2 Bound, Two-Sided Gibbs Taylor-Tree-Doubling Equivalence, & Superpolynomial Warm-Region Truncation Reduction (#725)
 #check @CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core
 #print axioms CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.krasikov_multistep_tree_doubling_and_warm_gibbs_core
+
+-- Standalone Unconditional Sub-Doubly-Exponential Twisted Proposition 1.17 (exp(c_0 A^{5/2})), Slack-Free Log-Domain L^1 Step Absorption (Retiring 40^9 + 205), Stretched-Logarithmic Decay (exp(-c_s (log(M + 2))^{5/3})) for L^1 Step, nu_M-Weighted chi^2, Warm-Region Gibbs chi^2, and Gibbs delta_M, Plus Untruncated E_Haar[chi^2_M] Foil Witness (#726)
+#check @CollatzAnalytic.stage_whiteCount_prob_bound_gen
+#check @CollatzAnalytic.SubDoubleExpTwistedFourierDecay
+#check @CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp_subgap
+#check @CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp
+#check @CollatzSynthesis.SubDoubleExpStepAbsorption.twisted_liftDiffC_l1_subdouble_exp_decay_aux
+#check @CollatzSynthesis.SubDoubleExpStationaryChi2.twisted_liftDiffC_l1_subdouble_exp_decay
+#check @CollatzSynthesis.SubDoubleExpStationaryChi2.p3_a1_l1_and_nu_chi2_stretched_log_decay
+#check @CollatzSynthesis.SubDoubleExpStationaryChi2.p3_a1_warm_gibbs_chi2_and_delta_stretched_log_decay
+#check @CollatzSynthesis.SubDoubleExpStationaryChi2.untruncated_haar_chi2_foil_witness
+#check @CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_nonvacuity_and_scope_witness
+#check @CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_chi2_core
+#print axioms CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_chi2_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
