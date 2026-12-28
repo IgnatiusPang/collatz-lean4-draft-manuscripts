@@ -92,6 +92,7 @@ import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
 import PostTaoBridge.OddCWienerHopfRecordRenewalCore
 import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
 import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
+import PostTaoBridge.OddCCycleNonreturnAndDualCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -119,7 +120,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#321`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#322`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -489,5 +490,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Multi-Record Ladder Super-Unit Generating Functions, 2-Adic Chernoff Tail, Dual Exponential Record Concentration, NegBin(r, 1/2) Overshoot MGF, and Actual-Orbit Geometric Descent (#321)
 #check @PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core
 #print axioms PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Two-Sided 2-Adic Chernoff Bounds, Running-Maximum Drawup Dichotomy, Occupation & Last-Visit Tails/Moments, Simultaneous Two-Sided Tube, and Finite-Shell Cycle-Return Exclusion Fraction (#322)
+#check @PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core
+#print axioms PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
