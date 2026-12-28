@@ -86,6 +86,7 @@ import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
 import PostTaoBridge.OddCUniversalPAndLogDensityCore
 import PostTaoBridge.OddCKorecOptimalScalingCore
 import PostTaoBridge.OddCTrajectoryTubeAndTerrasCore
+import PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -113,7 +114,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#315`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#316`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -459,5 +460,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Multi-Stage 2-Adic Affine Bijection & Bit-Conservation Barrier, Unified Everett-Terras KL Rate & Prefactor-1 Finite-N Exponential Tails, Simultaneous Full-Path Trajectory Tube (C_harm_tube = 192/eta^2 + 768/eta^4 + 18432/eta^6), Dynamical 3x + c Stopping-Time Tail, Ratio Tube & Critical-Slope Dichotomy, and Multi-Prime Foil Witnesses (#315)
 #check @PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core
 #print axioms PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Finite-N Stopping-Time Everett-Terras Large-Deviation Concentration, L^r Moment Convergence O((log(M+2)/M)^{r/2}), Convergent Reciprocal Sum, O(1/log(N+1)) Tao Log Density, All-sigma in [0, 1) Density-1, Permanent Escape and Min Altitude >= x^{1-eps} for Odd p >= 5, and Slope-Foil Separation (#316)
+#check @PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core
+#print axioms PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

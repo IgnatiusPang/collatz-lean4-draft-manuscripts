@@ -9463,3 +9463,167 @@ PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_c
 'PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core : (∀ {δ : ℝ},
+    0 < δ →
+      δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP 3 →
+        PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ
+              (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3) =
+            0 ∧
+          StrictAntiOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ)
+              (Set.Ioo 0 (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3)) ∧
+            StrictMonoOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ)
+                (Set.Ici (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3)) ∧
+              ∀ α ∈ Set.Ioc 0 (1 / 2),
+                (α - δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3) ^ 2 /
+                    (6 * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3 ^ 2) ≤
+                  PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ α) ∧
+  (∀ {p : ℕ} {δ : ℝ},
+      5 ≤ p →
+        0 < δ →
+          δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP p →
+            PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ
+                  (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p) =
+                0 ∧
+              StrictAntiOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ)
+                  (Set.Ioo (δ / (Real.logb 2 ↑p - 1))
+                    (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p)) ∧
+                StrictMonoOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ)
+                    (Set.Ici (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p)) ∧
+                  ∀ α ∈ Set.Ioc (δ / (Real.logb 2 ↑p - 1)) (1 / 2),
+                    (α - δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p) ^ 2 /
+                        (6 * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p *
+                          max (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p) 1) ≤
+                      PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ α) ∧
+    (∀ {c M t : ℕ} {δ : ℝ},
+        c % 2 = 1 →
+          1 ≤ c →
+            0 < δ →
+              δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP 3 →
+                (1 ≤ t →
+                    ↑t < δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3 * ↑M →
+                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                              PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x ≤ t}.card ≤
+                        4 * ↑t * ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card *
+                          Real.exp (-↑M * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ (↑t / ↑M))) ∧
+                  (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3 * ↑M < ↑t →
+                    2 * t ≤ M →
+                      PostTaoBridge.OddCStopTimeDropLD.M0DropC c δ ≤ M →
+                        ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                t < PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x}.card ≤
+                          64 * ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card *
+                            Real.exp
+                              (-↑M * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ (↑t / ↑M)))) ∧
+      (∀ {c : ℕ} {δ r η : ℝ},
+          c % 2 = 1 →
+            1 ≤ c →
+              0 < δ →
+                δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP 3 →
+                  0 < r →
+                    0 < η →
+                      (∃ C > 0,
+                          ∀ (M : ℕ),
+                            2 ≤ M →
+                              (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                    |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x) / Real.logb 2 ↑x -
+                                          δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3| ^
+                                      r) /
+                                  ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                C * (Real.log ↑(M + 2) / ↑M) ^ (r / 2)) ∧
+                        let S :=
+                          {x |
+                            x % 2 = 1 →
+                              |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x) / Real.logb 2 ↑x -
+                                    δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3| ≤
+                                η};
+                        ∃ C_harm > 0,
+                          (Summable fun x => if x ∈ Sᶜ then (↑x)⁻¹ else 0) ∧
+                            (∀ (N : ℕ),
+                                2 ≤ N →
+                                  PostTaoBridge.DyadicShellNaturalDensity.logDensityAt Sᶜ N ≤
+                                    C_harm / Real.log ↑(N + 1)) ∧
+                              ∀ (σ : ℝ),
+                                0 ≤ σ →
+                                  σ < 1 →
+                                    Filter.Tendsto
+                                      (fun N =>
+                                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt S σ
+                                          N)
+                                      Filter.atTop (nhds 1)) ∧
+        (∀ {p c : ℕ} {δ r ε η : ℝ},
+            p % 2 = 1 →
+              5 ≤ p →
+                c % 2 = 1 →
+                  1 ≤ c →
+                    0 < δ →
+                      δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP p →
+                        0 < r →
+                          0 < ε →
+                            0 < η →
+                              (∃ C > 0,
+                                  ∀ (M : ℕ),
+                                    2 ≤ M →
+                                      (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                            |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauEscP p c δ x) /
+                                                    Real.logb 2 ↑x -
+                                                  δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p| ^
+                                              r) /
+                                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                        C * (Real.log ↑(M + 2) / ↑M) ^ (r / 2)) ∧
+                                ∃ ε_tube > 0,
+                                  ∃ S_esc,
+                                    ∃ C_harm > 0,
+                                      ε_tube ≤ ε ∧
+                                        (∀ x ∈ S_esc,
+                                            max 2 (PostTaoBridge.OddCKorecOptimalScalingBase.X0Korec p c ε_tube) ≤ x →
+                                              x % 2 = 1 →
+                                                |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauEscP p c δ x) /
+                                                          Real.logb 2 ↑x -
+                                                        δ *
+                                                          PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP
+                                                            p| ≤
+                                                    η ∧
+                                                  (∀
+                                                      t ≤
+                                                        PostTaoBridge.OddCKorecOptimalScalingBase.kEta
+                                                          (PostTaoBridge.OddCKorecOptimalScalingBase.etaOfPEps p ε_tube)
+                                                          x,
+                                                      ↑x ^ (1 - ε) ≤
+                                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p
+                                                                c)^[t]
+                                                            x)) ∧
+                                                    ∀ (t : ℕ),
+                                                      (δ *
+                                                                PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP
+                                                                  p +
+                                                              η) *
+                                                            Real.logb 2 ↑x ≤
+                                                          ↑t →
+                                                        t ≤
+                                                            PostTaoBridge.OddCKorecOptimalScalingBase.kEta
+                                                              (PostTaoBridge.OddCKorecOptimalScalingBase.etaOfPEps p
+                                                                ε_tube)
+                                                              x →
+                                                          ↑x ^ (1 + δ) <
+                                                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p
+                                                                    c)^[t]
+                                                                x)) ∧
+                                          (Summable fun x => if x ∈ S_escᶜ then (↑x)⁻¹ else 0) ∧
+                                            (∀ (N : ℕ),
+                                                2 ≤ N →
+                                                  PostTaoBridge.DyadicShellNaturalDensity.logDensityAt S_escᶜ N ≤
+                                                    C_harm / Real.log ↑(N + 1)) ∧
+                                              ∀ (σ : ℝ),
+                                                0 ≤ σ →
+                                                  σ < 1 →
+                                                    Filter.Tendsto
+                                                      (fun N =>
+                                                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                                          S_esc σ N)
+                                                      Filter.atTop (nhds 1)) ∧
+          2 ^ 8 > 3 ^ 5 ∧
+            5 ^ 4 > 2 ^ 9 ∧
+              24 ^ 4 > 2 ^ 9 * 5 ^ 4 ∧
+                (3 * 5 - 1 = 2 ^ 1 * 7 ∧ 3 * 7 - 1 = 2 ^ 2 * 5) ∧ Real.logb 2 3 - 2 < 0 ∧ 0 < Real.logb 2 5 - 2
+'PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

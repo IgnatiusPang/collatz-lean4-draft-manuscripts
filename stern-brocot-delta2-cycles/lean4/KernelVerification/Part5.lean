@@ -26,6 +26,7 @@ import CollatzAnalytic.KrasikovT0PrefixFlatteningCore
 import CollatzAnalytic.KrasikovSubBudgetMprefLqCore
 import CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore
 import CollatzSynthesis.SubDoubleExpStationaryChi2
+import CollatzSynthesis.UntruncatedStationaryChi2Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -54,7 +55,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#723` (`KrasikovT0PrefixFlatteningCore`), and
 - `#724` (`KrasikovSubBudgetMprefLqCore`), and
 - `#725` (`KrasikovMultistepTreeDoublingAndWarmGibbsCore`), and
-- `#726` (`SubDoubleExpStationaryChi2`).
+- `#726` (`SubDoubleExpStationaryChi2`), and
+- `#727` (`UntruncatedStationaryChi2Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -162,5 +164,24 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_nonvacuity_and_scope_witness
 #check @CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_chi2_core
 #print axioms CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_chi2_core
+
+-- Standalone Unconditional Reverse-Minkowski Operator, Exact Eigenpairs, Compact k = 2/3 Certificates, DE-0578 Strict Barrier, and Untruncated Stationary Chi-Squared Stretched-Log Closure (#727)
+#check @CollatzAnalytic.ReverseMinkowskiOperatorBase.rmLiftOp_global_mean_conservation
+#check @CollatzAnalytic.ReverseMinkowskiOperatorBase.rmLiftOp_lift_compat
+#check @CollatzAnalytic.ReverseMinkowskiOperatorBase.rmLiftOp_rmOp_le_rmOp_rmLiftOp
+#check @CollatzAnalytic.ReverseMinkowskiInductionAndBarrier.rm_subeig_induction_neg_moment
+#check @CollatzAnalytic.ReverseMinkowskiInductionAndBarrier.rm_subeig_induction_inf
+#check @CollatzAnalytic.ReverseMinkowskiInductionAndBarrier.rm_operator_strict_barrier
+#check @CollatzAnalytic.ReverseMinkowskiCertificates.p3_k1_rm_inf_exact_eigenpair
+#check @CollatzAnalytic.ReverseMinkowskiCertificates.p5_k1_a1_exact_and_four_regime_separation
+#check @CollatzAnalytic.ReverseMinkowskiCertificates.rm_local_res_sound_p3_a1
+#check @CollatzAnalytic.ReverseMinkowskiCertificates.p3_a1_k3_rm_certificates
+#check @CollatzSynthesis.UntruncatedStationaryChi2Core.p3_all_c_uniform_gibbsZ_q0
+#check @CollatzSynthesis.UntruncatedStationaryChi2Core.markov_coldSet_le_of_gibbsZ
+#check @CollatzSynthesis.UntruncatedStationaryChi2Core.p3_a1_untruncated_chi2_and_sub_q0_tilted_interp
+#check @CollatzSynthesis.UntruncatedStationaryChi2Core.p3_a1_untruncated_haar_chi2_stretched_log_closure
+#check @CollatzSynthesis.UntruncatedStationaryChi2Core.beta_ge_q0_tilted_chi2_foil_witness
+#check @CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_core
+#print axioms CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
