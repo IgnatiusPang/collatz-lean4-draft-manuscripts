@@ -870,13 +870,14 @@
       "kill_summary": "Wave L12b (l12b-w3-cold-ray, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): exact midrank Spearman and conditional r-step worst-child audit (p=3 M=2..11, p=5 M=2..7, ru_maxrss<=62.781 MB, AST 0/0) reveals genuine arithmetic cold-trough self-healing separating all 6 Syracuse regimes from 3 SB #677 cascades (pe_log in [-0.361,-0.546], sp_fib in [-0.420,-0.638], heal_g>1 for M>=3 vs SB #677 pe_log~0, heal_g=1.000). However, it fails Q1 phase separation: heal_g is phase-inverted on p=3 (4.318 p3_a2 vs 1.919 p3_a1 at r=1; 11.871 vs 2.529 at r=2, driven by hot-pole r_glob ~ 3q^3/(1-q^6)), pe_log and beta_heal are more negative on frozen controls (|beta_heal|~C/M), ray-jumping v_p(u_M-u_{M-1}) is alpha-blind (p=3 5/9 pinned matching sb677_iid; p=5 4/5 identical), and r_cold5_min varies smoothly across alpha_KP. collatz_conjecture_closed=false."
     },
     "W3-Q1-ColdSublevel-SumProduct-AddMultEnergy": {
-      "status": "ACTIVE",
-      "consecutive_kills": 1,
-      "total_kills": 1,
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "total_kills": 2,
       "de_ids": [
-        "DE-0528"
+        "DE-0528",
+        "DE-0598"
       ],
-      "kill_summary": "Wave L13 (l13-w3-cold-addenergy, q1-paper-gate 5/5 passed, q1-audit Q1_AUDIT_KILLED): Coset-stripped E+od and Exod agree to 3 decimals (p-adic log isometry); SB #677 (iid/dense) strictly exceeds all Syracuse regimes (3.484/3.482 vs 1.377..1.572); smooth alpha interpolation with no phase transition; absolute tau merely approaches exact full-unit-group identity p(p^2-3p+3)/(p-1)^3 (9/8 at p=3, 65/64 at p=5); ov_carry grows strongly while coset-preserving ovM1 is sub-random (< 1.0x) on all regimes including SB #677. collatz_conjecture_closed=false."
+      "kill_summary": "Retired at kill 2/2 under Pattern #18 (Wave L13 DE-0528 + Wave 37 Lane 3 DE-0598; q1-paper-gate Q1_PAPER_GATE_BLOCKED, read-only treadmill-audit BlockedBarrierCataloguing; verify_w37_theory.py dual-interpreter SHA-256 307fca7c21f947b92dc754f02a6738c5a87c8876c58c2eeefa3cba8479fac5a5, max_syr_mean_err=2.1000e-88, exact_sb677_mean_err=0): (1) exact p-adic ball counterexamples 7 + 3^k Z/3^M Z ((M,k)=(6,3),(7,4),(8,5), |B|=27) achieve K+=Kx=1.0000 and E+=Ex=|B|^3 simultaneously via 3-adic log isometry; (2) on exponentially cold sublevels C_M(0.35) (M=4..9), SB #677 ball-trapped cascade (min H_M = 5^(-(M-2)) -> 0, Q1 fails) reproduces 100% 7 mod 9 trapping, ovS1=ovS2=0, and comparable/higher energies (M=6: E+od=8.626, Exod=5.573 vs p3_a1 8.786, 5.878; M=7: 10.571, 6.293); (3) ovS1=ovS2=0 on p3_a1 is a trivial mod-9 artefact (2^(-1)*22==2, 2^(-2)*22==1 mod 9), |C_M(0.35)|=0 at M=8..9 is Pattern #8-circular with rho_*(3,1)=1, and coset-stripped K+==Kx identically on p3_a1 (3.5238 at M=6, 4.8182 at M=7), p3_a2, and sb677_iid. collatz_conjecture_closed=false."
     },
     "W3-Q1-LocalPolicy-FiniteMemory-BellmanComplexity": {
       "status": "ACTIVE",
@@ -1405,6 +1406,15 @@
         "DE-0596"
       ],
       "kill_summary": "Direct cloning of SB #724 T0-prefix-unshifted L^q onto p5_twin via composition-sharp fiber counting or L^2 Parseval retired by Wave 36 Lane 3 (W36_P5_TWIN_FIBER_AND_PROP117_ANALYSIS.md, verify_w36_p5_fiber_theory.py, ast_loops=0, ast_comprehensions=0, getcontext_refs=0, 90-digit localcontext, byte-identical SHA-256 f80ad5d30fd665e4c1b6765681fa8d6f41dec95b60ceb9b0ceba0e5cbe42fa7b on python3 and /usr/bin/python3; cross-checked against Wave 36 Lane 1 w36_p5_fiber_subbudget_results.json; q1-paper-gate Q1_PAPER_GATE_BLOCKED, read-only treadmill-audit BlockedBarrierCataloguing): (1) unconditional 1^k suffix pigeonhole corner refutes pointwise composition-sharp fiber bound without ExactPrefixGood (p5_twin x=0.562 gives max_w C >= 1.478998^b = 1.217111^b * avg_comp; p3_a1 x=0.500 gives 1.500000^b = 1.125000^b * avg_comp; matches Lane 1 max_count=10, comp_sharp_excess=6.4694 at p=5, b=8, d=0, S=23 and argmax_w mod 25 = 8); (2) naive sb_fiber_card_bound A_D sum blows up for every q'>1 with phi'(1+)=ln(1.1101717353428240)>0 (1.011990^b at q'=1.10, 1.057875^b at q'=1+lam_CL); (3) even a hypothetical composition-sharp ExactPrefixGood(D) fiber bound still caps A_D at 1+lam_CL=2-a_star=1.3490813601020250 < q_crit(5)=1.5362903114231603 due to 2^D slack vs Cramer-Lundberg root z0=2^(-lam_CL)=0.785084; (4) L^2 Parseval bypass fails unconditionally because ||H_{b,d}^{pref}||_{L^2}^2 >= (4/5)*5^d*(1.1092032809710255)^b -> +inf (vs 1.000000 on p3_a1). Independent positive milestone SB #729 (p=5 general-q0 > 1 - 1/log2(5) sub-doubly-exponential twisted Prop 1.17, zero sb_fiber_card_bound dependency) cleared Q1_PAPER_GATE_PASSED + ApprovedForLean."
+    },
+    "W3-P5Twin-TruncL2-HY-AffineShift-Bypass": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0597"
+      ],
+      "kill_summary": "Wave 37 Lane 3 (W37_P5_TRUNC_L2_HY_AND_COLD_SUMPRODUCT_ANALYSIS.md, verify_w37_theory.py, ast_loops=0, ast_comprehensions=0, getcontext_refs=0, 90-digit localcontext, byte-identical SHA-256 307fca7c21f947b92dc754f02a6738c5a87c8876c58c2eeefa3cba8479fac5a5 on python3 and /usr/bin/python3; cross-checked against Wave 37 Lane 1 w37_p5_epg_hy_results.json; q1-paper-gate Q1_PAPER_GATE_BLOCKED, read-only treadmill-audit BlockedBarrierCataloguing): (1) exact identity (1-q0)*q0^(alpha-1)*2^alpha == (2^alpha/5)^(1-a_star) (max_err=1.1910e-86) crosses 1 at alpha=log2(5)=2.321928 and hits 1.110172 at mu=2.753870 (1.298040 at alpha=3.40), blowing up SB #724 A_D and SuperOrliczStepDecay goodS_liftDiffC_l1_bound_param on any window capturing non-vanishing mass; (2) truncated L^2 removes diagonal blowup (0.977860^b at log2(5)) yet lacks any non-circular off-diagonal proof (off_diag/mass^2 grows 0.443->1.118 at b=2..5, D=-1; 0.443->0.965 at D=0); (3) multi-factor Hausdorff-Young (r < q_crit(5)) incurs affine-shift kernel penalty 5^(j0*(2-r)/(2*r)) vanishing only at r=2, and single-factor Holder l^{r'}->l^1 loses 5^(N*(1/r-1/2)) leaving product >= 1.052704 across all r in (1, 2] in Lane 1 data; (4) ExactSuffixGood(D) admits 1^k suffixes of length D/(log2(5)-1) giving exact excess 2^(gamma*D) with gamma=1.264070 > 1 (vs 1.000000 on p3_a1), tightening the hypothetical composition-sharp A_D ceiling to q'_max(5)=1.276157 < 1.349081 < q_crit(5)=1.536290. SB #729 remains unaffected; collatz_conjecture_closed=false."
     }
   },
   "last_updated": "2026-12-28"
