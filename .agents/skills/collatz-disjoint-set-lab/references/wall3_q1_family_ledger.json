@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "collatz_conjecture_closed": false,
   "lean_668_status": "VERIFIED_NON_CLOSING",
   "lean_669_status": "VERIFIED_NON_CLOSING",
@@ -1035,7 +1035,7 @@
       "consecutive_kills": 0,
       "total_kills": 0,
       "de_ids": [],
-      "kill_summary": "Wave 6 status: SB #712, SB #715, and SB #716 banked (KrasikovMultiWindowHolderAndLastStepAntiCollisionCore, 716/716 kernel-verified, 1021 total). Module A (K-W6-T1 split pass, b=6..14): W_bulk(c_0 <= 1/2) escapes DE-0547 cleanly (b=14 max_cold J_bulk(1/2) = 4 on p3_a085, 3 on p3_a1; J_bulk(1/3)/b strictly monotone 0.200 -> 0.143), whereas W_2/W_3(1/28) and W_bulk(2/3) are retired as DE-0548 (inter-peak bridge > 1/28 mass). Deeply-cold H_b <= 3^{-0.22 b} collapses p3_a1 bimodality to 5.9% (1/17). Module B: 0/72 birthday FFT rows positive even at p3_a085 (15,1) fixed_J2 (OffDiag_coarse/Diag = 468.0x, rho_off_diag = -0.74811 vs SB #677 +3.22); word-pair stratification through (9,1) finds same_sum (Delta_S = 0) drives negativity while Delta_S > 0 in lcp <= b - 5 drifts slightly > 1/3 (0.3334..0.3409). Parent remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+      "kill_summary": "Flight 20261229 Wave 1 status: fixed-cutoff c050 worst-parent sub-claim retired as DE-0552 (W3-Q1-FixedC050WorstParentSingleSpeedHolder: (15,3) breach 0.5227 > 0.50 on x0=3164182 == 79 mod 243; d=2 rebound 0.3060 -> 0.3742). Parent remains ACTIVE (0 kills) strictly for (i) average-over-parents T0 flattening (median gamma excess above uniform log(3/2)/(d log 3) decays exponentially at d=2 and d=3; unconditional T0-raw gated for SB #722; T0-prefix isolated to M-PREF-Lq) and (ii) shrinking-cutoff deeply-cold tails (dc020 drops 0.5459 -> 0.2064 at d=3 and 0.5308 -> 0.2432 at d=2, with sample-exhaustion caveat n_dc020=1013 at b=15). collatz_conjecture_closed = false."
     },
     "W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt": {
       "status": "RETIRED",
@@ -1090,7 +1090,16 @@
         "DE-0551"
       ],
       "kill_summary": "Narrow sub-claim of v2 Stage 2 true scale-d SB #716 multi-window and shifted-carry Holder (K-W10-MW) inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0551: exact DP scans across 44 (regime, b, d) rows (d=2..6, b+d<=14, max_h_abs_err=2.91e-11, Fraction oracle max_diff=4.44e-15) prove all four unsigned scale-d Holder bounds exceed 0.5 for d>=4 on p3_a1 at fixed tau in {0.10, 0.15, 0.25} and super-budget d/b in [0.167, 0.750] (at (8,6) base_0p1 q=1.50 tau=0.25: Holder_sw=4.342, Holder_mw(J0=1)=4.679, mw_sum(J0=0)=4.134, kappa_holder_unit=2.787), while exact shifted-carry P_cold,unit stays < 0.5 at tau=0.15 (0.499) and tau=0.10 (0.462). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills). collatz_conjecture_closed = false."
+    },
+    "W3-Q1-FixedC050WorstParentSingleSpeedHolder": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0552"
+      ],
+      "kill_summary": "Narrow sub-claim of fixed-cutoff (H_b <= 0.05, c050) worst-parent single-speed Holder inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0552 (Flight 20261229 Wave 1, K-F1-ASPECT): exhaustive zero-truncation Rust scans (38 rows across 4 regimes + SB #677, max_h_abs_err=8.384e-14, Fraction oracle overall_max_diff=4.39e-15 < 1e-12) show p3_a1 all_c050 max_gamma_unit(1.50) rises monotonically at d=3 (b=11..15: 0.3282 -> 0.4094, OLS +0.0585, R2=0.890) and breaches 0.50 at (15,3) (max_k_holder(0.15,1.50)=0.5227, K(3^{-0.20d},1.50)=0.9998 on x0=3164182 == 79 mod 243, n=47827), and turns upward at d=2 (b=10..15: 0.3382 -> 0.3060 -> 0.3742 on the same x0=3164182). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills) via shrinking-cutoff dc020 (with sample-exhaustion caveat) and average-over-parents T0 flattening. collatz_conjecture_closed = false."
     }
   },
-  "last_updated": "2026-12-27"
+  "last_updated": "2026-12-28"
 }
