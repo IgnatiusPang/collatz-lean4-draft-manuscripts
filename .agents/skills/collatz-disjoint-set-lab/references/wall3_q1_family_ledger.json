@@ -1035,7 +1035,7 @@
       "consecutive_kills": 0,
       "total_kills": 0,
       "de_ids": [],
-      "kill_summary": "Flight 20261229 Wave 1 status: fixed-cutoff c050 worst-parent sub-claim retired as DE-0552 (W3-Q1-FixedC050WorstParentSingleSpeedHolder: (15,3) breach 0.5227 > 0.50 on x0=3164182 == 79 mod 243; d=2 rebound 0.3060 -> 0.3742). Parent remains ACTIVE (0 kills) strictly for (i) average-over-parents T0 flattening (median gamma excess above uniform log(3/2)/(d log 3) decays exponentially at d=2 and d=3; unconditional T0-raw gated for SB #722; T0-prefix isolated to M-PREF-Lq) and (ii) shrinking-cutoff deeply-cold tails (dc020 drops 0.5459 -> 0.2064 at d=3 and 0.5308 -> 0.2432 at d=2, with sample-exhaustion caveat n_dc020=1013 at b=15). collatz_conjecture_closed = false."
+      "kill_summary": "Flight 20261229 Wave 2 status: SB #722 kernel-formalised unconditional T0-raw flattening and SB #671 finite alpha_max <= log_3(21/2); narrow sub-claims retired as DE-0552 (fixed-c050 worst-parent Holder) and DE-0553 (restricted {1,2}-step covering |S_s| <= 2^M and super-budget d/b > s_q - 1 M-PREF-Lq). Parent remains ACTIVE (0 kills) strictly for (i) fixed-d and sub-budget (d/b < s_q - 1) M-PREF-Lq (p3_a1 d=1 b=2..12: ratio(1.5) 1.1903 -> 1.0197, kt_exc2 0.4798 -> 0.0363), (ii) T0-prefix-shifted decoupling (p3_a1 max_a exc2 0.5951 -> 0.1144, coupling_ratio plateaus ~2.75 at d=1, ~1.19 at d=2, ~1.08 at d=3; frozen p3_a2/p5_a1 stall), and (iii) shrinking-cutoff deeply-cold tails with explicit volume control. collatz_conjecture_closed = false."
     },
     "W3-Q1-SingleWindowUniformT1-PointwiseVarianceAndJopt": {
       "status": "RETIRED",
@@ -1099,6 +1099,15 @@
         "DE-0552"
       ],
       "kill_summary": "Narrow sub-claim of fixed-cutoff (H_b <= 0.05, c050) worst-parent single-speed Holder inside W3-Q1-SingleSpeedHolder-ColdFibreRenyi retired by DE-0552 (Flight 20261229 Wave 1, K-F1-ASPECT): exhaustive zero-truncation Rust scans (38 rows across 4 regimes + SB #677, max_h_abs_err=8.384e-14, Fraction oracle overall_max_diff=4.39e-15 < 1e-12) show p3_a1 all_c050 max_gamma_unit(1.50) rises monotonically at d=3 (b=11..15: 0.3282 -> 0.4094, OLS +0.0585, R2=0.890) and breaches 0.50 at (15,3) (max_k_holder(0.15,1.50)=0.5227, K(3^{-0.20d},1.50)=0.9998 on x0=3164182 == 79 mod 243, n=47827), and turns upward at d=2 (b=10..15: 0.3382 -> 0.3060 -> 0.3742 on the same x0=3164182). Parent family W3-Q1-SingleSpeedHolder-ColdFibreRenyi remains ACTIVE (0 kills) via shrinking-cutoff dc020 (with sample-exhaustion caveat) and average-over-parents T0 flattening. collatz_conjecture_closed = false."
+    },
+    "W3-Q1-RestrictedK12CoveringAndSuperBudgetMPref": {
+      "status": "RETIRED",
+      "consecutive_kills": 1,
+      "total_kills": 1,
+      "de_ids": [
+        "DE-0553"
+      ],
+      "kill_summary": "Narrow sub-claims retired by DE-0553 (Flight 20261229 Wave 2, K-F2-MPREF, pure-stdlib Fraction oracle parity 1.776e-15 < 1e-12): (1) restricted {1,2}-step Syracuse support covering s_cover_k12 / M <= 2 + o(1) is strictly refuted for all p=3, M>=2 and p=5, M>=1 by finite-window cap |S_s| <= 2^M < phi(p^M) (exact |S_s| = 2^M across M=1..11 on p=3 [1.73% at 3^11] and M=1..7 on p=5 [0.20% at 5^7]; exact non-Wieferich minimal covering alphabet is K_min(p) = 2(p - 1)); (2) bounded M-PREF-Lq ratio along super-budget proportional d/b > s_q(p, alpha) - 1 is strictly refuted by the Renyi data-processing floor ((p-1)/p)^{q-1} p^{(q-1)(d - (s_q - 1)b)} (p3_a1 theta=1/2 q=1.5 diverges 1.1903 -> 3.1313, hugging LB to 1.0332x). Fixed-d / sub-budget M-PREF-Lq and shifted-carry decoupling on p3_a1 survive cleanly. collatz_conjecture_closed = false."
     }
   },
   "last_updated": "2026-12-28"

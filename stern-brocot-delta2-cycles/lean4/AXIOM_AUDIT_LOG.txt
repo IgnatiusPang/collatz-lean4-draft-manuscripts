@@ -34569,6 +34569,66 @@ CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetCo
 'CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.krasikov_raw_carry_martingale_flattening_core : (∀ {c : ℤ}
+    {q : ℝ},
+    ¬3 ∣ c →
+      1 < q →
+        q < 2 →
+          (∀ (ε : ℝ),
+              0 < ε →
+                ∃ B₀,
+                  1 ≤ B₀ ∧
+                    ∀ b ≥ B₀,
+                      ∀ d ≥ 1,
+                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                              (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1)) fun x =>
+                              CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condKL
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1))
+                                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hbd c (b - 1) d) x)) <
+                            ε ∧
+                          (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1)) fun x =>
+                                CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condTV
+                                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                    (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1))
+                                    (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hbd c (b - 1) d) x)) <
+                              ε ∧
+                            (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1)) fun x =>
+                                ↑d *
+                                  CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                    (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                      (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1))
+                                      (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hbd c (b - 1) d) x)) <
+                              ε) ∧
+            ∃ Kq K2,
+              0 < Kq ∧
+                0 < K2 ∧
+                  ∀ b ≥ 1,
+                    ∀ d ≥ 1,
+                      (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                            (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1)) fun x =>
+                            CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                              (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1))
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hbd c (b - 1) d) x)) ≤
+                          Kq / ↑d ∧
+                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                            (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1)) fun x =>
+                            CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d 2
+                              (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hb c (b - 1))
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.p3Hbd c (b - 1) d) x)) ≤
+                          K2 * Real.log ↑(b + d + 2) / ↑d) ∧
+  (2 / 7 ≤ CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 ∧
+      1 - Real.log (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1) / Real.log 3 ≤
+        Real.log (21 / 2) / Real.log 3) ∧
+    0 < CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.det1StepKL 3 (1 / 3) ∧
+      0 < CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.det1StepGamma 3 (1 / 3) (3 / 2)
+'CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.krasikov_raw_carry_martingale_flattening_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

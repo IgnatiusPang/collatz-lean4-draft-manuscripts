@@ -8704,3 +8704,78 @@ PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_cor
 'PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core : (∀
+    {c K_pos C_scale b : ℕ},
+    c % 3 ≠ 0 →
+      PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+        3 ∣ b → ¬PostTaoBridge.OddCCeilingAndEscapeBridgeCore.OddCEntryAtom c K_pos C_scale) ∧
+  (∀ {c : ℕ}, c % 2 = 1 → c % 3 ≠ 0 → PostTaoBridge.OddCAboveMinBackwardTreeBase.OddCEntryAtomPow c (2 / 5) 600 1) ∧
+    (∀ {S : Set ℕ} {σ δ : ℝ} {N₀ N : ℕ},
+        0 ≤ σ →
+          0 ≤ δ →
+            1 ≤ N₀ →
+              N₀ ≤ N →
+                (∀ (n : ℕ), N₀ ≤ n → n ≤ N → δ * ↑n ≤ ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount S n)) →
+                  δ *
+                      (1 -
+                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletNorm σ (N₀ - 1) /
+                          PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletNorm σ N) ≤
+                    PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt S σ N) ∧
+      (∀ {σ : ℝ},
+          0 ≤ σ →
+            σ ≤ 1 →
+              Filter.Tendsto (PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletNorm σ) Filter.atTop
+                Filter.atTop) ∧
+        (∀ {c K_pos C_scale M : ℕ} {σ : ℝ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                0 ≤ σ →
+                  σ ≤ 1 →
+                    PostTaoBridge.OddCAboveMinBackwardTreeBase.OddCEntryAtomCoprime3 c K_pos C_scale →
+                      Filter.Tendsto
+                          (fun N =>
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                              {y | PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y} σ N)
+                          Filter.atTop (nhds 1) →
+                        ∀ (x : ℕ), 1 ≤ x → PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M x) ∧
+          (∀ {c r B k N T : ℕ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  ∀ (xs : Fin r → ℕ),
+                    (∀ (i : Fin r), xs i % 2 = 1) →
+                      (∀ (i : Fin r), 1 ≤ xs i) →
+                        (∀ (i : Fin r), max (xs i) c ≤ B) →
+                          (∀ (i : Fin r) (s t : ℕ),
+                              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                                s = t) →
+                            (∀ (i j : Fin r),
+                                i ≠ j →
+                                  ∀ (s t : ℕ),
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                              B * 2 ^ k ≤ N →
+                                ↑r * ↑k * ↑N ^ (2 / 5) ≤
+                                  600 *
+                                    ∑ y ∈ Finset.Ico 1 (N + 1),
+                                      ↑(PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T y) ^ (2 / 5)) ∧
+            ((∀ (m : ℕ),
+                  PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 (5 * m) =
+                    5 * PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 1 m) ∧
+                PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 5 ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 5 5 ∧
+                    PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 5 25) ∧
+              ((∀ (m : ℕ),
+                    PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 3 (3 * m) =
+                      3 * PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 1 m) ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 3 3 ∧
+                    2 ≤
+                      {y ∈ Finset.Ico 1 16 |
+                          y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 3 3 y}.card) ∧
+                ((1 < 5 / 4 ∧ 0 < 1 / 2 * Real.log (5 / 4)) ∧
+                    PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[5] 1 = 1 ∧
+                      PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[7] 13 = 13) ∧
+                  ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

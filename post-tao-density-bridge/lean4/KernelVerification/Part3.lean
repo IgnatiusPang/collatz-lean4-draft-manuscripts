@@ -78,6 +78,7 @@ import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase
 import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore
 import PostTaoBridge.OddCLocalDescentAndCriticalExponentCore
 import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
+import PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -419,5 +420,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Odd-c Ceiling, Octave Bottoms, Cost-of-Escape, & Critical-Exponent Bridge (#307)
 #check @PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core
 #print axioms PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core
+
+-- Unconditional Odd-c 3∤b Entry-Atom Fix, 2/5-Power Backward Tree, Dirichlet Fixed-Ceiling Bridge, & Multi-Orbit Escape (#308)
+#check @PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core
+#print axioms PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

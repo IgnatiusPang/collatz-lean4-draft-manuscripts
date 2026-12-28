@@ -21,6 +21,7 @@ import CollatzAnalytic.KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore
 import CollatzAnalytic.KrasikovReverseDepthPartitionAndSubexpThresholdCore
 import CollatzAnalytic.KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore
 import CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore
+import CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -44,7 +45,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#718` (`KrasikovSingleSumCarryFloorAndHalvingSpikeCeilingCore`), and
 - `#719` (`KrasikovReverseDepthPartitionAndSubexpThresholdCore`), and
 - `#720` (`KrasikovAspectRatioCeilingColdDeflectionAndPrefixInvarianceCore`), and
-- `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`).
+- `#721` (`KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore`), and
+- `#722` (`KrasikovRawCarryMartingaleFlatteningCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -122,5 +124,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone 4 mod 9 Active k = 2 Hot-Lift Escape & 2-Step 1/40 Deflection Termination (Plus 5/119 Fixed Point), Prime-General Valuation-Stratified Top-Digit Annihilation, & Sub-Budget Shrinking-tau Holder Converse and Unit-Ring Sigma Offset (#721)
 #check @CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core
 #print axioms CollatzAnalytic.KrasikovDeflectionTerminationValuationCancellationAndSubBudgetConverseCore.krasikov_deflection_termination_valuation_cancellation_and_subbudget_converse_core
+
+-- Standalone Unconditional Raw-Carry Martingale KL/TV/L^q Flattening (T0-raw), 2-Uniform Convexity, SB #677 & Frozen Separations, and SB #671 Finite alpha_max Upper Bound (#722)
+#check @CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.krasikov_raw_carry_martingale_flattening_core
+#print axioms CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningCore.krasikov_raw_carry_martingale_flattening_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
