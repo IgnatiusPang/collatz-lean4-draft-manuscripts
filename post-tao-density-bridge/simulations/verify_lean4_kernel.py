@@ -280,6 +280,12 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCWienerHopfSpitzerMoments.lean",
     "PostTaoBridge/OddCWienerHopfSpitzerWald.lean",
     "PostTaoBridge/OddCWienerHopfSpitzerCouplingCore.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderBase.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderP3GF.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderPge5GF.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderConc.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderOvershoot.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderDescentCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -474,7 +480,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 320) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 321) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -531,10 +537,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=320)
+        audit_axiom_log(log_txt, expected_count=321)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=320)
+        audit_axiom_log(log_txt, expected_count=321)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -542,7 +548,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=320)
+        audit_axiom_log(log_txt, expected_count=321)
 
 
 if __name__ == "__main__":

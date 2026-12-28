@@ -10144,3 +10144,149 @@ PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_genera
 'PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core : (∀
+    (p c K R x0 a : ℕ),
+    p % 2 = 1 →
+      3 ≤ p →
+        c % 2 = 1 →
+          x0 % 2 = 1 →
+            a % 2 = 1 →
+              ↑{j ∈ Finset.range (2 ^ R) |
+                        R < PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (x0 + 2 * a * j) K}.card /
+                  2 ^ R ≤
+                2 ^ K * (3 / 4) ^ R) ∧
+  (∀ (p c x r K : ℕ) (lam : ℝ),
+      1 ≤ p →
+        1 ≤ r →
+          (1 ≤ PostTaoBridge.OddCWienerHopfMultiLadderBase.rthDescStep p c x r lam K ↔
+              r ≤ PostTaoBridge.OddCWienerHopfP3Renewal.descRecFrom p c x lam K) ∧
+            (1 ≤ PostTaoBridge.OddCWienerHopfMultiLadderBase.rthAscStep p c x r lam K ↔
+              r ≤ PostTaoBridge.OddCWienerHopfP3Renewal.ascRecFrom p c x lam K)) ∧
+    (2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP 3) - 1 < 12 / 7 ∧
+        50 / 49 < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 5 ∧ 2 ^ 7 * 2 ^ 12 = 524288 ∧ 3 ^ 12 = 531441) ∧
+      (∀ (c K R x0 a r : ℕ) (lam s : ℝ),
+          c % 2 = 1 →
+            x0 % 2 = 1 →
+              a % 2 = 1 →
+                0 < lam →
+                  lam ≤ 1 →
+                    1 ≤ s →
+                      s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 3 →
+                        PostTaoBridge.OddCWienerHopfMultiLadderP3GF.cylDescRthTruncGF 3 c K R x0 a r lam s ≤
+                          (2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P 3 s) - 1) ^ r *
+                            lam ^ (-PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P 3 s)) ∧
+        (∀ (p c K R x0 a r : ℕ) (lam s : ℝ),
+            p % 2 = 1 →
+              5 ≤ p →
+                c % 2 = 1 →
+                  x0 % 2 = 1 →
+                    a % 2 = 1 →
+                      1 ≤ r →
+                        1 ≤ lam →
+                          1 ≤ s →
+                            s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                              ↑p ^ K ≤ lam * 2 ^ R →
+                                PostTaoBridge.OddCWienerHopfMultiLadderPge5GF.cylAscRthGF p c K R x0 a r lam s ≤
+                                  (↑p / 2) ^ (-↑r * PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P p s) *
+                                    lam ^ (-PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P p s)) ∧
+          (∀ (c M K r : ℕ),
+              c % 2 = 1 →
+                1 ≤ M →
+                  3 * K ≤ M - 1 →
+                    (1 ≤ r →
+                        r ≤ K / 16 →
+                          ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                    PostTaoBridge.OddCWienerHopfP3Renewal.numDescRec 3 c x K < r}.card /
+                              ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                            2 * (49 / 50) ^ K) ∧
+                      ↑K / 32 - 35 / 32 ≤
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                            ↑(PostTaoBridge.OddCWienerHopfP3Renewal.numDescRec 3 c x K)) /
+                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card) ∧
+            (∀ (c M K k : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    1 ≤ k →
+                      3 ^ K ≤ 2 ^ (M - 1) →
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                              ↑(PostTaoBridge.OddCWienerHopfP3Renewal.numAscRec 3 c x K) ^ k) /
+                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                          ↑k.factorial / (1 - 107 / 146) ^ k) ∧
+              (∀ (p : ℕ), p % 2 = 1 → 5 ≤ p → 0 < PostTaoBridge.OddCWienerHopfMultiLadderConc.deltaPlusP p) ∧
+                (∀ (p c M K r : ℕ) (s : ℝ),
+                    p % 2 = 1 →
+                      5 ≤ p →
+                        c % 2 = 1 →
+                          1 ≤ M →
+                            1 ≤ r →
+                              1 ≤ s →
+                                s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                                  ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                            PostTaoBridge.OddCWienerHopfP3Renewal.numAscRec p c x K < r}.card /
+                                      ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                    (↑p / 2) ^ (-↑r * PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P p s) * s ^ (-↑K) +
+                                      2 ^ K * (3 / 4) ^ (M - 1)) ∧
+                  (∀ (p c M K k : ℕ) (α : ℝ),
+                      p % 2 = 1 →
+                        5 ≤ p →
+                          c % 2 = 1 →
+                            1 ≤ M →
+                              1 ≤ k →
+                                0 < α →
+                                  α < 1 →
+                                    ↑p ^ K ≤ α * 2 ^ (M - 1) →
+                                      PostTaoBridge.OddCWienerHopfMultiLadderConc.shellDescRecMomentCond p c M K k α ≤
+                                        ↑k.factorial /
+                                          (1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ^ k) ∧
+                    (∀ (c M K r k : ℕ),
+                        c % 2 = 1 →
+                          1 ≤ M →
+                            1 ≤ r →
+                              1 ≤ k →
+                                3 * K ≤ M - 1 →
+                                  PostTaoBridge.OddCWienerHopfMultiLadderOvershoot.shellDescRthMoment 3 c M K r k ≤
+                                    ((2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P 3 (19 / 18)) - 1) ^ r +
+                                          1) *
+                                        ↑k.factorial *
+                                      19 ^ k) ∧
+                      (∀ (c K R x0 a r : ℕ) (β : ℝ),
+                          c % 2 = 1 →
+                            x0 % 2 = 1 →
+                              a % 2 = 1 →
+                                0 < β →
+                                  PostTaoBridge.OddCWienerHopfMultiLadderOvershoot.cylMinRatioPowCond 3 c K R x0 a r β ≤
+                                    (1 / (2 - 2 ^ (-β))) ^ r) ∧
+                        (∀ (c M K : ℕ),
+                            c % 2 = 1 →
+                              1 ≤ M →
+                                1 ≤ K →
+                                  3 * K ≤ M - 1 →
+                                    2 * ↑c * (3 / 2) ^ K * 2 ^ (↑K / 32) ≤ 2 ^ M →
+                                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                                ∀ (t : ℕ),
+                                                  1 ≤ t →
+                                                    t ≤ K →
+                                                      2 ^ (-↑K / 32) * ↑x <
+                                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3
+                                                                c)^[t]
+                                                            x)}.card /
+                                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                        (49 / 50) ^ K + 3 * (8 / 9) ^ (↑K / 32)) ∧
+                          (∀ (K : ℕ),
+                              PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                  PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31 5 K =
+                                0) ∧
+                            (∀ (K : ℕ),
+                                PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                    (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 13 K =
+                                  0) ∧
+                              (∀ (K : ℕ),
+                                  PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                      (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 17 K =
+                                    0) ∧
+                                3 * 5 ≤ 15 ∧
+                                  3 * 4 ≤ 12 ∧
+                                    2 * 1 * 3 ^ 5 ≤ 2 ^ 16 ∧ 2 * 5 * 3 ^ 4 ≤ 2 ^ 13 ∧ 5 ^ 3 ≤ 2 ^ 7 ∧ 7 ^ 2 ≤ 2 ^ 6
+'PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

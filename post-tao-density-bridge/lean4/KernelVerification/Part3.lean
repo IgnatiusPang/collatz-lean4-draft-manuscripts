@@ -91,6 +91,7 @@ import PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore
 import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
 import PostTaoBridge.OddCWienerHopfRecordRenewalCore
 import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
+import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -118,7 +119,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#320`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#321`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -484,5 +485,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Branching Singularity s_*(p) > 1, Joint (tau_-, w_{tau_-}) Wiener-Hopf GF Factorisation, Finite-Shell Super-Unit GF Bounds (log 2 / log(3/2) on p = 3 vs < 1 & Defective Survival on p >= 5), All-Order Moment Hierarchy (k! / (1 - 18/19)^k), Exact p = 3 Wald Mean/Second-Moment/Variance Brackets (12/5 < E[tau_-] < 5, E[tau_-^2] < 375/4, Var < 88), Actual-Orbit dyadicOddShell M Carry Transfers, Peak-Duration Excursion Couplings, and Dual 3x - 1 / 5x + 1 Foil Separation (#320)
 #check @PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core
 #print axioms PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Multi-Record Ladder Super-Unit Generating Functions, 2-Adic Chernoff Tail, Dual Exponential Record Concentration, NegBin(r, 1/2) Overshoot MGF, and Actual-Orbit Geometric Descent (#321)
+#check @PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core
+#print axioms PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
