@@ -39369,6 +39369,640 @@ CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCor
 'CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore.additive_fourier_diagonal_annihilation_toeplitz_ell1_and_sb738_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.sb741_nonvacuity_witness_p3_k2_k3_k4 : (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12
+        2 (1 / 2) =
+      CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK 2 (1 / 2) *
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 1 (1 / 2) ∧
+    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 2 (1 / 2) =
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 2 (1 / 2) +
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3RemK 2 (1 / 2) ∧
+      CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 3 (1 / 2) =
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK 3 (1 / 2) *
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 2 (1 / 2) ∧
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 3 (1 / 2) =
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 3 (1 / 2) +
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3RemK 3 (1 / 2) ∧
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 4 (1 / 4) =
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK 4 (1 / 4) *
+                CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 3 (1 / 4) ∧
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 4 (1 / 4) =
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 4 (1 / 4) +
+                CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3RemK 4 (1 / 4)) ∧
+  (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 2 8 5
+          (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 2) 1) =
+        1 / 2 *
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 2 4 5
+            (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 2) 1) ∧
+      CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 2 8 5
+            (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 2) 1) =
+          (1 / 2) ^ 2 *
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 2 8 10
+              (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 2) 1) ∧
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 3 8 5
+              (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 2) 2) =
+            1 / 2 *
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 3 4 5
+                (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 2) 2) ∧
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 4 8 5
+              (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 4) 3) =
+            1 / 4 *
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr 4 4 5
+                (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq (1 / 4) 3)) ∧
+    (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+            (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2)) =
+          20 / 21 ∧
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 3
+              (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g23Real3 (1 / 2)) =
+            53300 / 67963 ∧
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.g12KpReal3 (1 / 2)) =
+              20 / 63 ∧
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 3
+                (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.g23KpReal3 (1 / 2)) =
+              62740 / 203889) ∧
+      (¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+              (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (1 / 2))
+              (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (1 / 2))
+              |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 2) /
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                    (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2))| ∧
+          ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+                (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (2 / 3))
+                (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (2 / 3))
+                |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (2 / 3) /
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                      (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (2 / 3))| ∧
+            ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+                (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (3 / 4))
+                (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (3 / 4))
+                |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (3 / 4) /
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                      (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (3 / 4))|) ∧
+        CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+            (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (1 / 4))
+            (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (1 / 4))
+            |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 4) /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                  (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 4))| ∧
+          CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 4) < 1 ∧
+            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 2) < 1
+CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.sb741_nonvacuity_witness_p5_m4_whalf : have
+  g1 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 0;
+have g2 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1;
+have g3 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 2;
+have g4 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 3;
+have k3g1 := CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 0 3 g1;
+(CollatzAnalytic.PadicMellinFactorisationBase.inVM 5 1 g1 ∧
+    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g1 = 23 / 45 ∧
+      CollatzAnalytic.PadicMellinFactorisationBase.inVM 5 2 g2 ∧
+        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g2 = 12512 / 11439) ∧
+  (CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 ≠ g2 ∧
+      (CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq fun z =>
+          g2 z - CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 z) =
+        4505 / 13981) ∧
+    g3 = CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 2 ⋯ ⋯ ⋯ (1 / 2) g2 ∧
+      g4 = CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 1 2 g2 ∧
+        CollatzAnalytic.PadicMellinFactorisationBase.haarInner g4
+              (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp 5 1 4
+                (1 * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) g4) =
+            CollatzAnalytic.PadicMellinFactorisationBase.haarInner g2
+              (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.qLagPullbackOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 1 2 1
+                g2) ∧
+          CollatzAnalytic.PadicMellinFactorisationBase.haarInner k3g1
+              (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp 5 1 4
+                (1 * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) k3g1) =
+            CollatzAnalytic.PadicMellinFactorisationBase.haarInner g1
+              (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.qLagPullbackOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 0 3 1
+                g1)
+CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.sb741_nonvacuity_witness_de0646a_q78 : (∃
+    oPre,
+    0 < oPre 9 ∧
+      0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 8 oPre ∧
+        0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 9 oPre ∧
+          0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (7 / 8) 4 10 oPre ∧
+            446 / 100 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 8 oPre ∧
+              CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 9 oPre <
+                -475 / 100) ∧
+  ∃ oPre,
+    0 < oPre 9 ∧
+      0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (4 / 5) 4 9 oPre ∧
+        449799 / 10 ^ 10 <
+          CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (4 / 5) 4 10 oPre
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.orderOf_two_mod_three_pow : ∀ {m : ℕ},
+  1 ≤ m → orderOf 2 = 2 * 3 ^ (m - 1)
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq_doubling_eq_inv_q_mul : ∀ {k : ℕ},
+  1 ≤ k →
+    ∀ {q : ℝ},
+      q ≠ 0 →
+        ∀ {y : ℕ},
+          y % 3 = 1 →
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q k (2 * y % 3 ^ (k + 1)) =
+              q⁻¹ * CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q k y
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12_eq_lambda_mul_lag1_prev : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {q : ℝ},
+      q ≠ 0 →
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 k q =
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q *
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 (k - 1) q
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1_eq_term12_add_rem : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {q : ℝ},
+      0 < q →
+        q < 1 →
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 k q =
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 k q +
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3RemK k q
+CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem_div_lambda_eq_closed_form : ∀ (k : ℕ)
+  {q : ℝ},
+  0 < q →
+    q < 1 →
+      CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q =
+        q * (((1 - q ^ (2 * 3 ^ k)) / (1 - q ^ 2)) ^ 2 - 1)
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem_div_lambda_pos_and_strictMono_q : ∀
+  {k : ℕ},
+  1 ≤ k →
+    (∀ q ∈ Set.Ioo 0 1,
+        0 <
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q) ∧
+      StrictMonoOn
+        (fun q =>
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q)
+        (Set.Ioo 0 1)
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem_div_lambda_tendsto_asymp : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      Filter.Tendsto
+        (fun k =>
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q)
+        Filter.atTop (nhds (q ^ 3 * (2 - q ^ 2) / (1 - q ^ 2) ^ 2))
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3_corr14_eq_q_mul_shift_m1 : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {q : ℝ},
+      q ≠ 0 →
+        have N := 3 ^ k;
+        have a := (N + 1) / 2;
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k a a
+            (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) =
+          q *
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 1 (N - 1)
+              (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1))
+@CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3_corr32_eq_doubling_4z5_and_8z10 : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {q : ℝ},
+      q ≠ 0 →
+        CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 8 5
+              (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) =
+            q *
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 4 5
+                (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) ∧
+          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 8 5
+              (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) =
+            q ^ 2 *
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 8 10
+                (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1))
+CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3_g12_seed_vs_primShell_distinction_q_half : CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3
+      2 (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2)) =
+    20 / 21 ∧
+  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 3
+        (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g23Real3 (1 / 2)) =
+      53300 / 67963 ∧
+    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+          (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.g12KpReal3 (1 / 2)) =
+        20 / 63 ∧
+      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 3
+          (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.g23KpReal3 (1 / 2)) =
+        62740 / 203889
+@CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0647c_hcs_iff_w_rem_ratio_lt_abs_rho1 : ∀
+  {wRem lam normSq lagPrev : ℝ},
+  0 < normSq → 0 < lam → (wRem * normSq < |lam * lagPrev| ↔ wRem / lam < |lagPrev / normSq|)
+@CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0647c_hcs_fails_of_abs_rho1_le_w_rem_ratio : ∀
+  {wRem lam normSq lagPrev : ℝ},
+  0 < normSq →
+    0 < lam →
+      |lagPrev / normSq| ≤ wRem / lam →
+        ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp wRem lam |lagPrev / normSq| ∧
+          ¬wRem * normSq < |lam * lagPrev|
+@CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0647c_hcs_asymptotic_failure_of_tendsto_zero : ∀
+  {rho1 wRem lam : ℕ → ℝ} {L : ℝ},
+  0 < L →
+    (∀ᶠ (k : ℕ) in Filter.atTop, 0 < lam k) →
+      Filter.Tendsto (fun k => |rho1 k|) Filter.atTop (nhds 0) →
+        Filter.Tendsto (fun k => wRem k / lam k) Filter.atTop (nhds L) →
+          ∀ᶠ (k : ℕ) in Filter.atTop,
+            ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp (wRem k) (lam k) |rho1 k|
+CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0647c_hcs_failure_witnesses_k2_q_half_23_34 : (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3
+        2 (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2)) =
+      20 / 21 ∧
+    CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 2) = -44 / 147 ∧
+      |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 2) /
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2))| <
+          CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (1 / 2) /
+            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (1 / 2) ∧
+        ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+            (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (1 / 2))
+            (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (1 / 2))
+            |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 2) /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                  (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2))|) ∧
+  (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+          (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (2 / 3)) =
+        52 / 133 ∧
+      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (2 / 3) = -2892 / 17689 ∧
+        |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (2 / 3) /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                  (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (2 / 3))| <
+            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (2 / 3) /
+              CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (2 / 3) ∧
+          ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+              (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (2 / 3))
+              (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (2 / 3))
+              |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (2 / 3) /
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                    (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (2 / 3))|) ∧
+    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+          (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (3 / 4)) =
+        100 / 481 ∧
+      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (3 / 4) = -21912 / 231361 ∧
+        |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (3 / 4) /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                  (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (3 / 4))| <
+            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (3 / 4) /
+              CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (3 / 4) ∧
+          ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+              (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (3 / 4))
+              (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (3 / 4))
+              |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (3 / 4) /
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+                    (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (3 / 4))|
+CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hrel_nonvacuity_pass_witnesses_k2_q_quarter_half : (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+      (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (1 / 4))
+      (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (1 / 4))
+      |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 4) /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+            (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 4))| ∧
+    15708 / 1000000 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 4) ∧
+      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 4) < 15709 / 1000000 ∧
+        CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 4) < 1) ∧
+  ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp
+        (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2WRem (1 / 2))
+        (CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lambda2 (1 / 2))
+        |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2Lag1Prev (1 / 2) /
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.haarNormSq3 2
+              (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.g12Real3 (1 / 2))| ∧
+    271602 / 1000000 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 2) ∧
+      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 2) < 271603 / 1000000 ∧
+        CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.p3K2HRelRatio (1 / 2) < 1
+CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1_eq_gPre_add_base : ∀ (q : ℝ) {k sLo : ℕ},
+  k < sLo →
+    ∀ (oPre : ℕ → ℝ),
+      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 q k sLo oPre =
+        (1 - q) * CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre q k (sLo - 1) oPre +
+          q ^ (sLo - k) * oPre k
+@CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0646a_rSpike_sign_flip_and_abs : ∀ {q : ℝ} {k m : ℕ}
+  (oPre : ℕ → ℝ),
+  0 < q →
+    0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre q k (m - 1) oPre →
+      0 < oPre m →
+        CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike q k m oPre < 0 ∧
+          |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike q k m oPre| =
+            oPre m / (q * CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre q k (m - 1) oPre)
+@CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.intervalDpOAvgEll1_sound : ∀ {q : ℝ} {k sLo S : ℕ},
+  k < sLo →
+    0 ≤ q →
+      q ≤ 1 →
+        ∀ (lo : ℕ → ℤ) (oPre : ℕ → ℝ),
+          (∀ (m : ℕ), k ≤ m → m < sLo → ↑(lo m) / ↑S ≤ oPre m) →
+            0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.intervalDpOAvgEll1 q k sLo S lo →
+              0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 q k sLo oPre
+CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0646a_causal_ell1_pos_witness_k4_d2_slo10_q78 : ∀
+  (oPre : ℕ → ℝ),
+  (∀ (m : ℕ),
+      4 ≤ m →
+        m < 10 → ↑(CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.lo78✝ m) / ↑(10 ^ 12) ≤ oPre m) →
+    (∀ (m : ℕ),
+        4 ≤ m →
+          m < 10 → oPre m ≤ ↑(CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hi78✝ m) / ↑(10 ^ 12)) →
+      0 < oPre 9 ∧
+        CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 7 oPre < 0 ∧
+          0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 8 oPre ∧
+            0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 9 oPre ∧
+              225208 / 10 ^ 12 <
+                  CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (7 / 8) 4 10 oPre ∧
+                CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (7 / 8) 4 10 oPre <
+                    490229 / 10 ^ 12 ∧
+                  0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (7 / 8) 4 10 oPre ∧
+                    1 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 8 oPre ∧
+                      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 9 oPre <
+                          -431 / 100 ∧
+                        431 / 100 <
+                          |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 9
+                              oPre|
+CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0646a_w79_rspike_witness_k4_d2_slo10_q78 : ∀
+  (oPre : ℕ → ℝ),
+  (∀ (m : ℕ),
+      4 ≤ m →
+        m < 10 →
+          ↑(CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.lo78Tight✝ m) / ↑(10 ^ 12) ≤ oPre m) →
+    (∀ (m : ℕ),
+        4 ≤ m →
+          m < 10 →
+            oPre m ≤ ↑(CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hi78Tight✝ m) / ↑(10 ^ 12)) →
+      0 < oPre 9 ∧
+        0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 8 oPre ∧
+          0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (7 / 8) 4 9 oPre ∧
+            0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (7 / 8) 4 10 oPre ∧
+              446 / 100 <
+                  CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 8 oPre ∧
+                CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 9 oPre <
+                    -475 / 100 ∧
+                  475 / 100 <
+                    |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike (7 / 8) 4 9 oPre|
+CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.de0646a_causal_ell1_pos_witness_k4_d2_slo10_q45 : ∀
+  (oPre : ℕ → ℝ),
+  (∀ (m : ℕ),
+      4 ≤ m →
+        m < 10 → ↑(CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.lo45✝ m) / ↑(10 ^ 10) ≤ oPre m) →
+    (∀ (m : ℕ),
+        4 ≤ m →
+          m < 10 → oPre m ≤ ↑(CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hi45✝ m) / ↑(10 ^ 10)) →
+      0 < oPre 9 ∧
+        0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre (4 / 5) 4 9 oPre ∧
+          449799 / 10 ^ 10 <
+              CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (4 / 5) 4 10 oPre ∧
+            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (4 / 5) 4 10 oPre <
+                623996 / 10 ^ 10 ∧
+              0 < CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 (4 / 5) 4 10 oPre
+@CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.haarInner_kpIterOp_eq_kpAdjIterOp : ∀ {p : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) (m₀ k : ℕ),
+  have x := ⋯;
+  have x_1 := ⋯;
+  ∀ (f : (ZMod (p ^ (m₀ + 1)))ˣ → ℂ) (g : (ZMod (p ^ (m₀ + k + 1)))ˣ → ℂ),
+    CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+        (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c hp hp_odd hc w m₀ k f) g =
+      CollatzAnalytic.PadicMellinFactorisationBase.haarInner f
+        (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpAdjIterOp p c hp hp_odd hc w m₀ k g)
+@CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.haarInner_projVM_left_of_inVM : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ {m : ℕ} [inst : NeZero (p ^ (m + 1))] {f g : (ZMod (p ^ (m + 1)))ˣ → ℂ},
+      CollatzAnalytic.PadicMellinFactorisationBase.inVM p (m + 1) f →
+        CollatzAnalytic.PadicMellinFactorisationBase.haarInner f
+            (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.projVM p m g) =
+          CollatzAnalytic.PadicMellinFactorisationBase.haarInner f g
+@CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.haarInner_kpIter_shift_eq_qLagPullback : ∀ {p : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) (m₀ k r : ℕ),
+  have x := ⋯;
+  have x_1 := ⋯;
+  have x_2 := ⋯;
+  ∀ {f : (ZMod (p ^ (m₀ + 1)))ˣ → ℂ},
+    CollatzAnalytic.PadicMellinFactorisationBase.inVM p (m₀ + 1) f →
+      CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+          (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c hp hp_odd hc w m₀ k f)
+          (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c (m₀ + k + 1)
+            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd)
+            (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c hp hp_odd hc w m₀ k f)) =
+        CollatzAnalytic.PadicMellinFactorisationBase.haarInner f
+          (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.qLagPullbackOp p c hp hp_odd hc w m₀ k r
+            f)
+@CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.statH_primShell_eq_kpIter_of_ge_two : ∀ {p : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (j k : ℕ),
+        CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (j + 1 + k) =
+          CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c hp hp_odd hc w (j + 1) k
+            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (j + 1))
+CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.p5_m2_kp_g1_ne_g2_witness : have g1 :=
+  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 0;
+have g2 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1;
+have diff := fun z => g2 z - CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 z;
+(∃ r, (↑r).val = 13 ∧ diff r = -↑(27496 / 13981) ∧ ‖diff r‖ = 27496 / 13981) ∧
+  (∀ (r : (ZMod (5 ^ 2))ˣ), ‖diff r‖ ≤ 27496 / 13981) ∧
+    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq diff = 4505 / 13981 ∧
+      CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 ≠ g2
+CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.p5_m4_whalf_exact_g1_g2_norm2_witness : have g1 :=
+  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 0;
+have g2 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1;
+CollatzAnalytic.PadicMellinFactorisationBase.inVM 5 1 g1 ∧
+  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g1 = 23 / 45 ∧
+    CollatzAnalytic.PadicMellinFactorisationBase.inVM 5 2 g2 ∧
+      CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g2 = 12512 / 11439
+CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.p5_m4_whalf_exact_q2_q3_pullback_witnesses : have
+  g1 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 0;
+have g2 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1;
+have g3 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 2;
+have g4 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 3;
+have k3g1 := CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 0 3 g1;
+g3 = CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 2 ⋯ ⋯ ⋯ (1 / 2) g2 ∧
+  g4 = CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 1 2 g2 ∧
+    CollatzAnalytic.PadicMellinFactorisationBase.haarInner g4
+          (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp 5 1 4
+            (1 * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) g4) =
+        CollatzAnalytic.PadicMellinFactorisationBase.haarInner g2
+          (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.qLagPullbackOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 1 2 1
+            g2) ∧
+      CollatzAnalytic.PadicMellinFactorisationBase.haarInner k3g1
+          (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp 5 1 4
+            (1 * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) k3g1) =
+        CollatzAnalytic.PadicMellinFactorisationBase.haarInner g1
+          (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.qLagPullbackOp 5 1 ⋯ ⋯ ⋯ (1 / 2) 0 3 1 g1)
+CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.de0647b_multilag_tail_budget_formula_and_p7_p23_framing : (∀
+    (p rMin d₁ dCod : ℕ) (w : ℝ) (etaR : ℕ → ℝ),
+    CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.multiLagTailBudget rMin d₁ dCod w etaR <
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin p w ↔
+      ∑ r ∈ Finset.Icc 1 rMin, etaR r <
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin p w -
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound rMin d₁ dCod w) ∧
+  (∀ (w : ℝ),
+      2 ^ (-(76 / 200)) ≤ w →
+        w ≤ 2 ^ (-(74 / 200)) →
+          0 <
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w -
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 4 (orderOf 2) (orderOf 2) w) ∧
+    (∀ (w : ℝ),
+        2 ^ (-(79 / 1000)) ≤ w →
+          w ≤ 2 ^ (-(77 / 1000)) →
+            0 <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w -
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 3 (orderOf 2) (orderOf 2)
+                  w) ∧
+      have mu7 := 1097648089262264 / 10000000000000000;
+      have mu23 := 6098176573552943 / 10000000000000000;
+      (mu7 < 33851868247065319 / 100000000000000000 ∧ mu7 < 42818124373242063 / 100000000000000000) ∧
+        (mu7 < 47586852815132860 / 100000000000000000 ∧ mu7 < 56636904961759167 / 100000000000000000) ∧
+          (mu7 < 59822216319684849 / 100000000000000000 ∧ mu7 < 68326165652244497 / 100000000000000000) ∧
+            (mu7 < 69537462167740110 / 100000000000000000 ∧ mu7 < 77357937017623339 / 100000000000000000) ∧
+              mu23 < 62349417856602549 / 100000000000000000 ∧ mu23 < 68361217266709079 / 100000000000000000
+CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.p3_term12_self_similarity_remainder_doubling_and_de0647_barriers_core : (∀
+    {k : ℕ},
+    1 ≤ k →
+      ∀ {q : ℝ},
+        q ≠ 0 →
+          ∀ {y : ℕ},
+            y % 3 = 1 →
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q k (2 * y % 3 ^ (k + 1)) =
+                q⁻¹ * CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q k y) ∧
+  (∀ {k : ℕ},
+      2 ≤ k →
+        ∀ {q : ℝ},
+          0 < q →
+            q < 1 →
+              CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 k q =
+                  CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q *
+                    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 (k - 1) q ∧
+                CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Lag1 k q =
+                  CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3Term12 k q +
+                    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3RemK k q) ∧
+    (∀ (k : ℕ) {q : ℝ},
+        0 < q →
+          q < 1 →
+            CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+                CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q =
+              q * (((1 - q ^ (2 * 3 ^ k)) / (1 - q ^ 2)) ^ 2 - 1)) ∧
+      (∀ {k : ℕ},
+          1 ≤ k →
+            (∀ q ∈ Set.Ioo 0 1,
+                0 <
+                  CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+                    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q) ∧
+              StrictMonoOn
+                (fun q =>
+                  CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+                    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q)
+                (Set.Ioo 0 1)) ∧
+        (∀ {q : ℝ},
+            0 < q →
+              q < 1 →
+                Filter.Tendsto
+                  (fun k =>
+                    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3WRem k q /
+                      CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3LambdaK k q)
+                  Filter.atTop (nhds (q ^ 3 * (2 - q ^ 2) / (1 - q ^ 2) ^ 2))) ∧
+          (∀ {k : ℕ},
+              2 ≤ k →
+                ∀ {q : ℝ},
+                  q ≠ 0 →
+                    CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 8 5
+                          (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) =
+                        q *
+                          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 4 5
+                            (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) ∧
+                      CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 8 5
+                          (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1)) =
+                        q ^ 2 *
+                          CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.p3AffineCorr k 8 10
+                            (CollatzAnalytic.SyracuseP3Term12SelfSimilarityAndRemainderDoublingBase.gP3Seq q (k - 1))) ∧
+            (∀ {wRem lam normSq lagPrev : ℝ},
+                0 < normSq →
+                  0 < lam →
+                    (wRem * normSq < |lam * lagPrev| ↔
+                      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp wRem lam
+                        |lagPrev / normSq|)) ∧
+              (∀ {rho1 wRem lam : ℕ → ℝ} {L : ℝ},
+                  0 < L →
+                    (∀ᶠ (k : ℕ) in Filter.atTop, 0 < lam k) →
+                      Filter.Tendsto (fun k => |rho1 k|) Filter.atTop (nhds 0) →
+                        Filter.Tendsto (fun k => wRem k / lam k) Filter.atTop (nhds L) →
+                          ∀ᶠ (k : ℕ) in Filter.atTop,
+                            ¬CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.hcsClosureProp (wRem k)
+                                (lam k) |rho1 k|) ∧
+                (∀ (q : ℝ) {k sLo : ℕ},
+                    k < sLo →
+                      ∀ (oPre : ℕ → ℝ),
+                        CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 q k sLo oPre =
+                          (1 - q) *
+                              CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre q k (sLo - 1)
+                                oPre +
+                            q ^ (sLo - k) * oPre k) ∧
+                  (∀ {q : ℝ} {k m : ℕ} (oPre : ℕ → ℝ),
+                      0 < q →
+                        0 <
+                            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre q k (m - 1)
+                              oPre →
+                          0 < oPre m →
+                            CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike q k m oPre <
+                                0 ∧
+                              |CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalRSpike q k m
+                                    oPre| =
+                                oPre m /
+                                  (q *
+                                    CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalGPre q k
+                                      (m - 1) oPre)) ∧
+                    (∀ {q : ℝ} {k sLo S : ℕ},
+                        k < sLo →
+                          0 ≤ q →
+                            q ≤ 1 →
+                              ∀ (lo : ℕ → ℤ) (oPre : ℕ → ℝ),
+                                (∀ (m : ℕ), k ≤ m → m < sLo → ↑(lo m) / ↑S ≤ oPre m) →
+                                  0 <
+                                      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.intervalDpOAvgEll1
+                                        q k sLo S lo →
+                                    0 <
+                                      CollatzAnalytic.SyracuseDE0646CausalEll1AndDE0647HCSBarrierBase.causalOAvgEll1 q k
+                                        sLo oPre) ∧
+                      (∀ {p : ℕ},
+                          Nat.Prime p →
+                            ∀ {m : ℕ} [inst : NeZero (p ^ (m + 1))] {f g : (ZMod (p ^ (m + 1)))ˣ → ℂ},
+                              CollatzAnalytic.PadicMellinFactorisationBase.inVM p (m + 1) f →
+                                CollatzAnalytic.PadicMellinFactorisationBase.haarInner f
+                                    (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.projVM p m g) =
+                                  CollatzAnalytic.PadicMellinFactorisationBase.haarInner f g) ∧
+                        (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) (m₀ k r : ℕ),
+                            have x := ⋯;
+                            have x_1 := ⋯;
+                            have x_2 := ⋯;
+                            ∀ {f : (ZMod (p ^ (m₀ + 1)))ˣ → ℂ},
+                              CollatzAnalytic.PadicMellinFactorisationBase.inVM p (m₀ + 1) f →
+                                CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                                    (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c hp
+                                      hp_odd hc w m₀ k f)
+                                    (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c (m₀ + k + 1)
+                                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd)
+                                      (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c
+                                        hp hp_odd hc w m₀ k f)) =
+                                  CollatzAnalytic.PadicMellinFactorisationBase.haarInner f
+                                    (CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.qLagPullbackOp p
+                                      c hp hp_odd hc w m₀ k r f)) ∧
+                          (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+                              0 < w →
+                                w < 1 →
+                                  ∀ (j k : ℕ),
+                                    CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c
+                                        hp hp_odd hc w (j + 1 + k) =
+                                      CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.kpIterOp p c hp
+                                        hp_odd hc w (j + 1) k
+                                        (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell
+                                          p c hp hp_odd hc w (j + 1))) ∧
+                            (∀ (p rMin d₁ dCod : ℕ) (w : ℝ) (etaR : ℕ → ℝ),
+                                CollatzAnalytic.PadicQ2Q3ProjectionIdentityAndP5M4ExactWitnessBase.multiLagTailBudget
+                                      rMin d₁ dCod w etaR <
+                                    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin p w ↔
+                                  ∑ r ∈ Finset.Icc 1 rMin, etaR r <
+                                    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin p w -
+                                      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound rMin d₁
+                                        dCod w) ∧
+                              (∀ (w : ℝ),
+                                  2 ^ (-(76 / 200)) ≤ w →
+                                    w ≤ 2 ^ (-(74 / 200)) →
+                                      0 <
+                                        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w -
+                                          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 4
+                                            (orderOf 2) (orderOf 2) w) ∧
+                                ∀ (w : ℝ),
+                                  2 ^ (-(79 / 1000)) ≤ w →
+                                    w ≤ 2 ^ (-(77 / 1000)) →
+                                      0 <
+                                        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w -
+                                          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 3
+                                            (orderOf 2) (orderOf 2) w
+'CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.p3_term12_self_similarity_remainder_doubling_and_de0647_barriers_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

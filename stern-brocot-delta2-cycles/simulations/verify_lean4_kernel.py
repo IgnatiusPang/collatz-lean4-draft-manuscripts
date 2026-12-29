@@ -6,7 +6,7 @@ Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST)
    and confirms `Solution.lean` contains zero `sorry` and zero `native_decide`.
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification/Part1..Part5.lean`.
-3. Asserts that ALL 740 principal declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 741 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -248,7 +248,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 740) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 741) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -305,10 +305,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=740)
+        audit_axiom_log(log_txt, expected_count=741)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=740)
+        audit_axiom_log(log_txt, expected_count=741)
     elif args.active_only:
         part5_txt = (lean4_dir / "KernelVerification" / "Part5.lean").read_text(encoding="utf-8")
         expected_p5 = len(re.findall(r"^#print axioms\s+", part5_txt, re.M))
@@ -316,7 +316,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p5)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=740)
+        audit_axiom_log(log_txt, expected_count=741)
 
 
 if __name__ == "__main__":
