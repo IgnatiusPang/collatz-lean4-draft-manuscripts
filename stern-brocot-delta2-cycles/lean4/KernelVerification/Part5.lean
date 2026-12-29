@@ -34,6 +34,7 @@ import CollatzAnalytic.Section7P5SubDoubleExpProp117
 import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
 import CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore
 import CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore
+import CollatzAnalytic.PadicMellinAndSaddleSharpnessCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -254,5 +255,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_nonvacuity_witness
 #check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core
 #print axioms CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core
+
+-- Standalone Odd-Prime p-Adic Mellin Factorisation, Complete M >= 2 Flat Isometry, Half-Exponent Saddle Separation, & Closed-Form MSB Kernel (#733, 4 files < 780L each, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core
+#print axioms CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/

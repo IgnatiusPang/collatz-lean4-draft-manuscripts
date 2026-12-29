@@ -36298,6 +36298,51 @@ CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phas
 'CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core : (∀ {p m : ℕ} {c : ℤ}
+    (hp : Nat.Prime p),
+    p % 2 = 1 →
+      ∀ (hc : ¬↑p ∣ c),
+        1 ≤ m →
+          ∀ [inst : NeZero (p ^ m)] [inst_1 : NeZero (p ^ (m + 1))] {χ : DirichletCharacter ℂ (p ^ (m + 1))},
+            χ ∈ CollatzAnalytic.PadicMellinFactorisationBase.primChars p (m + 1) →
+              ∀ {ψ : DirichletCharacter ℂ (p ^ m)},
+                ψ ∈ CollatzAnalytic.PadicMellinFlatIsometryAuxBase.domainChars p m →
+                  ‖CollatzAnalytic.PadicMellinFlatIsometryAuxBase.transferSum p c m hp hc χ ψ‖ ^ 2 = ↑p ^ m ∧
+                    ‖CollatzAnalytic.PadicMellinFlatIsometryAuxBase.transferEntry p c m hp hc χ ψ‖ ^ 2 =
+                      (↑(CollatzAnalytic.PadicMellinFactorisationBase.primChars p (m + 1)).card)⁻¹) ∧
+  (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hc : ¬↑p ∣ c),
+      1 ≤ m →
+        ∀ [inst : NeZero (p ^ m)] [inst_1 : NeZero (p ^ (m + 1))] {ψ₁ ψ₂ : DirichletCharacter ℂ (p ^ m)},
+          ψ₁ ∈ CollatzAnalytic.PadicMellinFlatIsometryAuxBase.domainChars p m →
+            ψ₂ ∈ CollatzAnalytic.PadicMellinFlatIsometryAuxBase.domainChars p m →
+              ∑ χ ∈ CollatzAnalytic.PadicMellinFactorisationBase.primChars p (m + 1),
+                  star (CollatzAnalytic.PadicMellinFlatIsometryAuxBase.transferEntry p c m hp hc χ ψ₁) *
+                    CollatzAnalytic.PadicMellinFlatIsometryAuxBase.transferEntry p c m hp hc χ ψ₂ =
+                if ψ₁ = ψ₂ then 1 else 0) ∧
+    (∀ {p α₀ : ℝ},
+        0 < α₀ →
+          CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag p (α₀ / 2) 2 /
+              CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.tLin α₀ (α₀ / 2) =
+            CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.tTwo p α₀) ∧
+      (CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.tTwo 3 1 =
+            3 ^ (-CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus) ∧
+          CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.tTwo 3 1 < 1 ∧
+            1 < CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.tTwo 5 1 ∧
+              1 < CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.tTwo 3 2) ∧
+        (∀ (r : ℕ),
+            2 ≤ r →
+              CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.msbKappaDiag r =
+                  -(2 ^ (3 ^ (r - 1)).totient + 2) / ((2 ^ (3 ^ (r - 1)).totient) ^ 2 + 2 ^ (3 ^ (r - 1)).totient + 1) ∧
+                |CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.msbKappaDiag r| ≤ 2 / 2 ^ (3 ^ (r - 1)).totient) ∧
+          (∀ (r : ℕ), 1 ≤ r → orderOf 2 = (3 ^ r).totient) ∧
+            (∀ u ∈ Set.Ioo (1 / 2) 1, 16 * u ^ 2 * (1 - u ^ 2) ^ 2 ≤ 64 / 27) ∧
+              ∀ (γ : ℝ),
+                1 < γ →
+                  1 ≤ CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.concreteKernelT1 γ ∧
+                    (CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.concreteKernelT1 γ = 1 ↔ γ = 2)
+'CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
