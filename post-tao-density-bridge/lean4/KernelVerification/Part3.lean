@@ -96,6 +96,7 @@ import PostTaoBridge.OddCCycleNonreturnAndDualCore
 import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
 import PostTaoBridge.OddCFixedBarrierPowerSavingCore
 import PostTaoBridge.OddCShaikFixedBarrierCore
+import PostTaoBridge.OddCShaikMazurTwoPieceStitchCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -509,5 +510,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Odd-c Shaik Linear-in-M Fixed-Barrier Re-Certification Bound (Stage 1 of Two-Piece Odd-c Nashida Bridge, Zero PT #298, Zero MeasureTheory) (#325)
 #check @PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core
 #print axioms PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core
+
+-- Conditional Odd-c Shaik and Mazur Two-Piece Stitching Bridge (Stage 2A of Two-Piece Odd-c Nashida Bridge, Zero PT #298, Zero MeasureTheory) (#326)
+#check @PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core
+#print axioms PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

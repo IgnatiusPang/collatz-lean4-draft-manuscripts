@@ -159,12 +159,13 @@ import PostTaoBridge.OddCShaikEnvelopeBase
 import PostTaoBridge.OddCShaikLossTransportBase
 import PostTaoBridge.OddCShaikRecertificationBase
 import PostTaoBridge.OddCShaikFixedBarrierCore
+import PostTaoBridge.OddCShaikMazurTwoPieceStitchCore
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#325`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#326`).
 -/
 
 /- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-28 -/

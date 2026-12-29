@@ -10693,3 +10693,76 @@ PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_cor
 'PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core : PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 =
+    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.cB_odd_c / (160 * Real.log 2) ∧
+  0 < PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 ∧
+    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 < 1 ∧
+      (∀ (Mth rate : ℝ),
+          0 < rate →
+            PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.logStartupGuard Mth rate ≤ ⌈2 * max 1 Mth / rate⌉₊) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (pWin : ℕ → ℝ → ℝ) {Cs cs Xs Kt x0 : ℝ},
+                  PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCMazurOneStepContract c pWin Cs cs Xs →
+                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCNDM2BoundsContract c pWin Kt x0 →
+                      cs = 1 / 40 →
+                        ∃ K,
+                          PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformFixedBarrierUpperBound c K
+                            PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2) ∧
+          (∀ {c : ℕ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  ∀ (pWin : ℕ → ℝ → ℝ) {Cs cs Xs Kt x0 : ℝ},
+                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCMazurOneStepContract c pWin Cs cs Xs →
+                      PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCNDM2BoundsContract c pWin Kt x0 →
+                        cs = 1 / 40 →
+                          ∃ K,
+                            0 < K ∧
+                              ∀ (M : ℕ),
+                                1 ≤ M →
+                                  Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop
+                                      (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                        {y | ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y}) ∧
+                                    Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop
+                                        (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                          {y | ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y}) ∧
+                                      Filter.limsup
+                                          (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                            {y | ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y})
+                                          Filter.atTop ≤
+                                        K * ↑M ^ (-PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2)) ∧
+            (∀ {c N₀ : ℕ},
+                c % 2 = 1 →
+                  c % 3 ≠ 0 →
+                    ∀ (pWin : ℕ → ℝ → ℝ) {c₀ Cs cs Xs Kt x0 : ℝ},
+                      PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+                        PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCMazurOneStepContract c pWin Cs cs Xs →
+                          PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCNDM2BoundsContract c pWin Kt x0 →
+                            cs = 1 / 40 →
+                              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c N₀ →
+                                2 ≤ N₀ →
+                                  ∃ K,
+                                    0 < K ∧
+                                      c₀ / (2 * ↑N₀) ≤
+                                          K *
+                                            ↑(N₀ - 1) ^
+                                              (-PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2) ∧
+                                        (1 < PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 →
+                                          ↑N₀ ≤
+                                            1 +
+                                              (2 * K / c₀) ^
+                                                (1 /
+                                                  (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 -
+                                                    1)))) ∧
+              (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 19 ∧
+                  PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 23 ∧
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+                        0 < PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 ∧
+                          PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 < 1 ∧
+                            ∃ pWin, PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCWindowDyadicDominance 5 pWin) ∧
+                ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
