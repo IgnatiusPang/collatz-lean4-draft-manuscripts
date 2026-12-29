@@ -36,6 +36,7 @@ import CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore
 import CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore
 import CollatzAnalytic.PadicMellinAndSaddleSharpnessCore
 import CollatzAnalytic.TwinRootOpNormBarrierCore
+import CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -271,5 +272,22 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy_n3_boundary_exact
 #check @CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core
 #print axioms CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core
+
+-- Standalone Exact H_1-Coset Rank-1 Tensor Factorisation, G_0 Elimination, All-M p = 3 & p = 7 Closed Forms, H_1-hat Block Orthogonality, and Amenable Metabelian Aff(Z_p) Two-Step Barrier (#735, 4 files <= 650/600/650/300L, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.topDigitEquivariantLift_mem_l2PrimH1
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p3
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p5
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p7
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p11
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p13
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF_gt_one_of_pos
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuum_k_step_recurrence_and_v_inf
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.aff_zmod_prime_pow_metabelian_commutator_eq_id
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.zero_holonomy_equivariant_top_digit_lift_inner
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2_projection_delta_norm_sq_exact
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2_projection_rayleigh_loss_wc_bound
+#check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.mu_am_minus_l_h2_wc_p_ge_threshold_gt_one_witnesses
+#check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core
+#print axioms CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/

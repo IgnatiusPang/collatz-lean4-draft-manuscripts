@@ -581,7 +581,7 @@ theorem mellin_u1_orbit_avg_prim_max_le_bound_d1 {p m : ℕ} (hp : p.Prime) (hp_
 /-! ## 5. Concrete Non-Vacuity Witnesses (`p = 3, c = 1, m = 1` and `p = 5, c = -1, m = 1`) -/
 private lemma unit_val_ne_zero {n : ℕ} [NeZero n] [Nontrivial (ZMod n)] (u : (ZMod n)ˣ) : u.val.val ≠ 0 :=
   fun h0 => not_isUnit_zero (ZMod.val_injective n (h0.trans (ZMod.val_zero (n := n)).symm) ▸ u.isUnit)
-private lemma ordTwoModPow_eq_of_Ioo {p e d : ℕ} [NeZero (p ^ e)] [Fact (1 < p ^ e)]
+lemma ordTwoModPow_eq_of_Ioo {p e d : ℕ} [NeZero (p ^ e)] [Fact (1 < p ^ e)]
     (hp_odd : p % 2 = 1) (hd : 0 < d) (h1 : 2 ^ d % p ^ e = 1) (hlt : ∀ m ∈ Finset.Ioo 0 d, 2 ^ m % p ^ e ≠ 1) :
     ordTwoModPow p e hp_odd = d := by
   have hpow : ∀ k : ℕ, twoUnit p e hp_odd ^ k = 1 ↔ 2 ^ k % p ^ e = 1 := fun k => by

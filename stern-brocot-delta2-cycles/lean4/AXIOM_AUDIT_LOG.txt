@@ -36577,6 +36577,306 @@ CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barri
 'CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.topDigitEquivariantLift_mem_l2PrimH1 : ∀ {p M : ℕ},
+  Nat.Prime p →
+    2 ≤ M →
+      ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ (M - 1))] [inst_2 : NeZero (p ^ (M - 2))] [inst_3 : NeZero (p ^ M)]
+        (fBase : ZMod (p ^ (M - 2)) → ℂ) (phase : ZMod (p ^ (M - 2)) → (ZMod p)ˣ),
+        CollatzAnalytic.PadicH1CosetTensorEliminationBase.l2PrimH1 p M fun u =>
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.topDigitEquivariantLift p M fBase phase
+            (CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.h1Coord p M u)
+CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p3 : CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow
+      3 1 ⋯ =
+    2 ∧
+  (∀ {r : ℕ}, ¬3 ∣ r → ∀ (w : ℝ), CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset 3 r ⋯ w = w / (1 + w ^ 2)) ∧
+    (∀ {w : ℝ},
+        0 < w →
+          w < 1 →
+            ∃ f,
+              CollatzAnalytic.PadicMellinFactorisationBase.inVM 3 2 f ∧
+                0 <
+                    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                      (CollatzAnalytic.PadicMellinFactorisationBase.kpOp 3 1 2 ⋯ ⋯ ⋯ w f) ∧
+                  CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho 3 1 3 2
+                      (CollatzAnalytic.PadicMellinFactorisationBase.kpOp 3 1 2 ⋯ ⋯ ⋯ w f) =
+                    ↑(w / (1 + w ^ 2))) ∧
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) = 9 / 7 ∧
+        CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) -
+              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 3 (1 / 2)
+                (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2)) =
+            27 / 34 ∧
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) -
+              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 3 (1 / 2)
+                (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2)) <
+            1
+CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p5 : 1 <
+    CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 5 ⋯
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5) -
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 5
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)
+        (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 5 ⋯
+          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)) ∧
+  CollatzAnalytic.TwinRootElementaryBoundsBase.cothHalfOverTwo <
+      CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD 5
+        (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) ∧
+    1 + 1 / 5 ≤ CollatzAnalytic.TwinRootElementaryBoundsBase.twinU 5
+CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p7 : CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow
+      7 1 ⋯ =
+    3 ∧
+  (∀ (w : ℝ), CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset 7 1 ⋯ w = w ^ 3 / (1 + w ^ 2 + w ^ 4)) ∧
+    (∀ (w : ℝ), CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset 7 2 ⋯ w = w / (1 + w ^ 2 + w ^ 4)) ∧
+      (∀ (w : ℝ), CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset 7 3 ⋯ w = w ^ 2 / (1 + w ^ 2 + w ^ 4)) ∧
+        CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 7
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 7) <
+          1
+CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p11 : 1 <
+    CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 11 ⋯
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11) -
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 11
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11)
+        (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 11 ⋯
+          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11)) ∧
+  CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 11
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11) <
+      1 ∧
+    1 + 1 / 11 ≤ CollatzAnalytic.TwinRootElementaryBoundsBase.twinU 11
+CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.sb735_nonvacuity_witness_p13 : 1 <
+    CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 13 ⋯
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13) -
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 13
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13)
+        (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 13 ⋯
+          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13)) ∧
+  CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 13
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13) <
+      1 ∧
+    1 + 1 / 13 ≤ CollatzAnalytic.TwinRootElementaryBoundsBase.twinU 13
+@CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF_gt_one_of_pos : ∀ {u : ℝ},
+  0 < u → 1 < CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF u
+CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuum_k_step_recurrence_and_v_inf : CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq
+      1 =
+    1 ∧
+  CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq 2 =
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF 1 ∧
+    (∀ {k : ℕ},
+        1 ≤ k →
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) =
+              1 + CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k / 2 - Real.tanh (1 / 2) ∧
+            0 < CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k ∧
+              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k <
+                  CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVInf ∧
+                1 <
+                    CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) /
+                      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k ∧
+                  CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) /
+                      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k =
+                    1 / 2 + 2 / ((Real.exp 1 + 1) * CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k)) ∧
+      Filter.Tendsto CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq Filter.atTop
+          (nhds CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVInf) ∧
+        Filter.Tendsto
+          (fun k =>
+            CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) /
+              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k)
+          Filter.atTop (nhds 1)
+@CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.aff_zmod_prime_pow_metabelian_commutator_eq_id : ∀ {p M : ℕ},
+  Nat.Prime p →
+    2 ≤ M →
+      ∀ [inst : NeZero (p ^ (M - 1))]
+        (g₁ g₂ g₃ : CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.AffZMod (p ^ (M - 1))),
+        (g₁.comm g₂).comm (g₁.comm g₃) = CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.AffZMod.idMap
+@CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.zero_holonomy_equivariant_top_digit_lift_inner : ∀ {p M : ℕ},
+  Nat.Prime p →
+    ∀ (hM : 2 ≤ M) [inst : NeZero p] [inst_1 : NeZero (p ^ (M - 1))] [inst_2 : NeZero (p ^ (M - 2))]
+      (fBase : ZMod (p ^ (M - 2)) → ℂ) (phase : ZMod (p ^ (M - 2)) → (ZMod p)ˣ)
+      (g : CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.AffZMod (p ^ (M - 1))),
+      ∑ zb,
+          ∑ t,
+            star
+                (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.topDigitEquivariantLift p M fBase phase
+                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.combineCoord p M zb t)) *
+              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.topDigitEquivariantLift p M fBase phase
+                (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.combineCoord p M
+                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.affBaseAct hM g zb)
+                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.affAModP hM g * t)) =
+        ∑ zb,
+          star (fBase zb) * fBase (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.affBaseAct hM g zb) *
+            if
+                ↑(phase (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.affBaseAct hM g zb)) *
+                    CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.affAModP hM g =
+                  ↑(phase zb) then
+              1
+            else 0
+@CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2_projection_delta_norm_sq_exact : ∀ {p d₁ : ℕ},
+  1 ≤ p →
+    1 ≤ d₁ →
+      ∀ {w : ℝ},
+        0 < w →
+          w < 1 →
+            have q := w ^ d₁;
+            have phi := fun x => (√↑p)⁻¹;
+            have deltaPhi := fun j => (1 - q) / (1 - q ^ p) * (√↑p)⁻¹ * q ^ ↑j;
+            ∑ j, deltaPhi j ^ 2 = CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.deltaSqTh p d₁ w ∧
+              ∑ j, phi j * deltaPhi j = 1 / ↑p ∧
+                ∑ j, (phi j - deltaPhi j) ^ 2 = CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.normTildeSqTh p d₁ w
+@CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2_projection_rayleigh_loss_wc_bound : ∀ {n p d₁ : ℕ},
+  3 ≤ p →
+    1 ≤ d₁ →
+      ∀ {w muAm : ℝ},
+        0 < w →
+          w < 1 →
+            0 ≤ muAm →
+              ∀ (A : Matrix (Fin n) (Fin n) ℂ),
+                A.IsHermitian →
+                  (∀ (v : Fin n → ℂ), 0 ≤ (star v ⬝ᵥ A.mulVec v).re) →
+                    ∀ (Φ ΔΦ : Fin n → ℂ),
+                      (star Φ ⬝ᵥ Φ).re = 1 →
+                        (star Φ ⬝ᵥ ΔΦ).re = 1 / ↑p →
+                          (star ΔΦ ⬝ᵥ ΔΦ).re = CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.deltaSqTh p d₁ w →
+                            A.mulVec Φ = ↑muAm • Φ →
+                              have Φt := Φ - ΔΦ;
+                              muAm - CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWCGen p d₁ w muAm ≤
+                                (star Φt ⬝ᵥ A.mulVec Φt).re / (star Φt ⬝ᵥ Φt).re
+CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.mu_am_minus_l_h2_wc_p_ge_threshold_gt_one_witnesses : (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1
+        3 ⋯ (1 / 2) =
+      9 / 7 ∧
+    CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) -
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 3 (1 / 2)
+            (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2)) =
+        27 / 34 ∧
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) -
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 3 (1 / 2)
+            (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2)) <
+        1) ∧
+  1 <
+      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 5 ⋯
+          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5) -
+        CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 5
+          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)
+          (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 5 ⋯
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)) ∧
+    1 <
+        CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 11 ⋯
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11) -
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 11
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11)
+            (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 11 ⋯
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11)) ∧
+      1 <
+        CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 13 ⋯
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13) -
+          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 13
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13)
+            (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 13 ⋯
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13))
+CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core : CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF
+      0 =
+    1 ∧
+  (∀ (u : ℝ),
+      HasDerivAt CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF (1 / 2 * Real.tanh (u / 2) ^ 2) u) ∧
+    (∀ {u : ℝ}, 0 < u → 1 < CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF u) ∧
+      (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF 1 = (Real.exp 1 + 5) / (2 * (Real.exp 1 + 1)) ∧
+          1 < CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF 1) ∧
+        (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq 1 = 1 ∧
+            CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq 2 =
+                CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amenableBarrierF 1 ∧
+              ∀ {k : ℕ},
+                1 ≤ k →
+                  CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) =
+                      1 + CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k / 2 - Real.tanh (1 / 2) ∧
+                    0 < CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k ∧
+                      CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k <
+                          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVInf ∧
+                        1 <
+                            CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) /
+                              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k ∧
+                          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq (k + 1) /
+                              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k =
+                            1 / 2 +
+                              2 /
+                                ((Real.exp 1 + 1) * CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.continuumVSeq k)) ∧
+          (∀ {p M : ℕ},
+              Nat.Prime p →
+                2 ≤ M →
+                  ∀ [inst : NeZero (p ^ (M - 1))]
+                    (g₁ g₂ g₃ : CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.AffZMod (p ^ (M - 1))),
+                    (g₁.comm g₂).comm (g₁.comm g₃) = CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.AffZMod.idMap) ∧
+            (∀ {p M : ℕ},
+                Nat.Prime p →
+                  2 ≤ M →
+                    ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ (M - 1))] [inst_2 : NeZero (p ^ (M - 2))]
+                      [inst_3 : NeZero (p ^ M)] (fBase : ZMod (p ^ (M - 2)) → ℂ)
+                      (phase : ZMod (p ^ (M - 2)) → (ZMod p)ˣ),
+                      CollatzAnalytic.PadicH1CosetTensorEliminationBase.l2PrimH1 p M fun u =>
+                        CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.topDigitEquivariantLift p M fBase phase
+                          (CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.h1Coord p M u)) ∧
+              (∀ {p d₁ : ℕ},
+                  1 ≤ p →
+                    1 ≤ d₁ →
+                      ∀ {w : ℝ},
+                        0 < w →
+                          w < 1 →
+                            have q := w ^ d₁;
+                            have phi := fun x => (√↑p)⁻¹;
+                            have deltaPhi := fun j => (1 - q) / (1 - q ^ p) * (√↑p)⁻¹ * q ^ ↑j;
+                            ∑ j, deltaPhi j ^ 2 = CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.deltaSqTh p d₁ w ∧
+                              ∑ j, phi j * deltaPhi j = 1 / ↑p ∧
+                                ∑ j, (phi j - deltaPhi j) ^ 2 =
+                                  CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.normTildeSqTh p d₁ w) ∧
+                (∀ {p m : ℕ} [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)]
+                    [inst_3 : NeZero (p ^ (m + 1))] (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc1 : ¬↑p ∣ 1) (r : ℕ)
+                    {w : ℝ},
+                    0 < w →
+                      ∀ (f : (ZMod (p ^ m))ˣ → ℂ),
+                        0 <
+                            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                              (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p 1 m hp hp_odd hc1 w f) →
+                          ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p 1 (m + 1)
+                                (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd)
+                                (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p 1 m hp hp_odd hc1 w f)‖ ≤
+                            CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset p r hp_odd w) ∧
+                  (∀ {r : ℕ},
+                      ¬3 ∣ r →
+                        ∀ (w : ℝ), CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset 3 r ⋯ w = w / (1 + w ^ 2)) ∧
+                    (∀ {r : ℕ},
+                        ¬7 ∣ r →
+                          ∀ {w : ℝ},
+                            0 < w →
+                              w ≤ 1 →
+                                CollatzAnalytic.PadicH1CosetTensorEliminationBase.bCoset 7 r ⋯ w ≤
+                                  w / (1 + w ^ 2 + w ^ 4)) ∧
+                      (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) = 9 / 7 ∧
+                          CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) -
+                                CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 3 (1 / 2)
+                                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2)) =
+                              27 / 34 ∧
+                            CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2) -
+                                CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 3 (1 / 2)
+                                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 3 ⋯ (1 / 2)) <
+                              1) ∧
+                        1 <
+                            CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 5 ⋯
+                                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5) -
+                              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 5
+                                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)
+                                (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 5 ⋯
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)) ∧
+                          1 <
+                              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 11 ⋯
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11) -
+                                CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 11
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11)
+                                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 11 ⋯
+                                    (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 11)) ∧
+                            1 <
+                              CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 13 ⋯
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13) -
+                                CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.h2ProjLossWC 13
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13)
+                                  (CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.amMuH1 13 ⋯
+                                    (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 13))
+'CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
