@@ -10633,3 +10633,63 @@ PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_c
 'PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core : 0 <
+    PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate ∧
+  (∀ {c : ℕ}, c % 2 = 1 → ∀ (M : ℕ), Function.Bijective (PostTaoBridge.OddCShaikParityAndAffineBase.parityCodeC c M)) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∃ C,
+              0 < C ∧
+                ∃ L0,
+                  ∀ (L M : ℕ),
+                    L0 ≤ L →
+                      L ≤ M →
+                        ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                ∀ k ≤ 8 * M,
+                                  2 ^ L ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                          C * 2 ^ M * (↑M + 1) *
+                            Real.exp (-(PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate * ↑L))) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∃ C,
+                0 < C ∧
+                  ∃ L0,
+                    ∀ (L M : ℕ),
+                      L0 ≤ L →
+                        L ≤ M →
+                          ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                  ∀ (k : ℕ),
+                                    2 ^ L ≤
+                                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                            C * 2 ^ M * (↑M + 1) *
+                              Real.exp (-(PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate * ↑L))) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∃ C,
+                  0 < C ∧
+                    ∃ L0,
+                      ∀ (L M : ℕ),
+                        L0 ≤ L →
+                          L ≤ M →
+                            ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                    ∀ (k : ℕ),
+                                      2 ^ L ≤
+                                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                              C * 2 ^ M * (↑M + 1) * (↑L + 1) *
+                                Real.exp (-(PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate * ↑L))) ∧
+          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 187 = 187 ∧
+                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 347 = 347 ∧
+                  (∀ (n : ℕ),
+                      PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                        3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+                    3 % 3 = 0 ∧
+                      (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                        (fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2)^[7] 13 = 13
+'PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

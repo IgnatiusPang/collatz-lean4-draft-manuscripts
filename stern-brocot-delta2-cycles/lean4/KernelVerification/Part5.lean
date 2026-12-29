@@ -32,6 +32,7 @@ import CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell
 import CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted
 import CollatzAnalytic.Section7P5SubDoubleExpProp117
 import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
+import CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -63,8 +64,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#726` (`SubDoubleExpStationaryChi2`), and
 - `#727` (`UntruncatedStationaryChi2Core`), and
 - `#728` (`Section7SubDoubleExpMDiv`, `KrasikovT0PrefixStretchedLogHighShell`, `KrasikovT0PrefixStretchedLogUnshifted`),
-- `#729` (`Section7P5SubDoubleExpProp117`), and
-- `#730` (`KirchhoffHolderJacobianDichotomyAndP5TwinCore`).
+- `#729` (`Section7P5SubDoubleExpProp117`),
+- `#730` (`KirchhoffHolderJacobianDichotomyAndP5TwinCore`), and
+- `#731` (`OddPrimeLqCollisionTrichotomyBase`, `OddPrimeLqCollisionTrichotomyCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -217,5 +219,20 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Odd-Prime Syracuse Word Injectivity, Holder-L^q Jacobian-Mismatch Dichotomy, & p = 5 Twin Structure (#730)
 #check @CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core
 #print axioms CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core
+
+-- Standalone Odd-Prime L^q-Collision Threshold, Unique p = 5 L^2 Supercriticality, and T_m Affine-Shift Parseval Decomposition (#731, Base 443L + Core 542L)
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.sum_rpow_le_rpow_sum
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.periodic_geom_rpow_sum_ge
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_lq_superadditive
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.statSyracuseDensity_lq_exp_lower_bound
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.cq_twin_threshold_trichotomy
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.l2_unique_p5_supercritical_trichotomy
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_l2_two_map_energy_identity_standalone
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_l2_affine_shift_tm_identity
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_l2_cs_upper_bound_eq_p
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.uniform_l2_bounded_of_shift_corr_bound
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.four_regime_nonvacuity_witnesses
+#check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core
+#print axioms CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

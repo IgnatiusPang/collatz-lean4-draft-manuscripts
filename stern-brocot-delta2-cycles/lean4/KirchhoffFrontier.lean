@@ -12,6 +12,8 @@ import CollatzAnalytic.ProjectiveDigitErasureAlgebraBase
 import CollatzAnalytic.GeneralBaseDisjointForestAndKirchhoffBase
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
 import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
+import CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase
+import CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore
 
 /-!
 # Standalone Kirchhoff & Step-Algebra Frontier (`KirchhoffFrontier`)

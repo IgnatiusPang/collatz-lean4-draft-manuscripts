@@ -95,6 +95,7 @@ import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
 import PostTaoBridge.OddCCycleNonreturnAndDualCore
 import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
 import PostTaoBridge.OddCFixedBarrierPowerSavingCore
+import PostTaoBridge.OddCShaikFixedBarrierCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -122,7 +123,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#324`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#325`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -504,5 +505,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Un-Scooped Odd-c Fixed-Barrier Power-Saving Natural-Density Bounds (Nashida Generalisation, Zero PT #298, Track E2) (#324)
 #check @PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core
 #print axioms PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core
+
+-- Odd-c Shaik Linear-in-M Fixed-Barrier Re-Certification Bound (Stage 1 of Two-Piece Odd-c Nashida Bridge, Zero PT #298, Zero MeasureTheory) (#325)
+#check @PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core
+#print axioms PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

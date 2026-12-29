@@ -35868,6 +35868,214 @@ CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_j
 'CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.sum_rpow_le_rpow_sum : ∀ {ι : Type u_1} (s : Finset ι) (x : ι → ℝ)
+  (q : ℝ), 1 ≤ q → (∀ i ∈ s, 0 ≤ x i) → ∑ i ∈ s, x i ^ q ≤ (∑ i ∈ s, x i) ^ q
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.periodic_geom_rpow_sum_ge : ∀ {D : ℕ} {α q : ℝ},
+  1 ≤ D →
+    0 < α →
+      1 ≤ q →
+        (2 ^ α - 1) ^ q / (2 ^ (q * α) - 1) ≤
+          ∑ j ∈ Finset.range D, CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.periodicGeomWt D j α ^ q
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.klCycleSum_lq_superadditive : ∀ {p k : ℕ} {c : ℤ} {α q : ℝ}
+  {f : ℕ → ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬↑p ∣ c →
+        2 ≤ k →
+          0 < α →
+            1 ≤ q →
+              (∀ w ∈ CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeModP p (k - 1), 0 ≤ f w) →
+                (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q *
+                    CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w => f w ^ q) ≤
+                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p k fun r =>
+                    (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.klCycleSum p c k α f r /
+                        CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α) ^
+                      q
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.statSyracuseDensity_lq_exp_lower_bound : ∀ {p : ℕ} {c : ℤ} {α q : ℝ}
+  {M : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬↑p ∣ c →
+        0 < α →
+          1 ≤ q →
+            1 ≤ M →
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q ^ (M - 1) ≤
+                CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p M fun r =>
+                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.statSyracuseDensity p c α (M - 1) r ^ q
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.cq_twin_threshold_trichotomy : ∀ {p : ℕ} {α q : ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      0 < α →
+        CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α = 1 →
+          p = 3 ∧ α = 1 ∨ 5 ≤ p ∧ α < 1 →
+            1 ≤ q →
+              have qStar := if p = 3 then 2 else 1 / α;
+              (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q = 1 ↔ q = 1 ∨ q = qStar) ∧
+                (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q < 1 ↔ 1 < q ∧ q < qStar) ∧
+                  (1 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q ↔ qStar < q)
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.l2_unique_p5_supercritical_trichotomy : ∀ {p : ℕ} {α : ℝ},
+  Nat.Prime p →
+    5 ≤ p →
+      0 < α →
+        α < 1 →
+          2 ^ α - 1 = ↑p ^ (α - 1) →
+            CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 = ↑p ^ α / (2 ^ α + 1) ∧
+              (1 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 ↔ p = 5) ∧
+                (p = 5 → 11 / 10 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 5 α 2)
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_l2_two_map_energy_identity_standalone : ∀ {p k : ℕ}
+  {c : ℤ} {α : ℝ} {f : ℕ → ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬↑p ∣ c →
+        2 ≤ k →
+          0 < α →
+            have g := fun r =>
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.klCycleSum p c k α f r /
+                CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α;
+            (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p k fun r => g r ^ 2) =
+              (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 *
+                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w => f w ^ 2) +
+                2 / (2 ^ α + 1) *
+                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w =>
+                    g
+                        (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.mul2ModP p k
+                          (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.oddChildModP p c k w)) *
+                      f w
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_l2_affine_shift_tm_identity : ∀ {p k : ℕ} {c : ℤ} {α : ℝ}
+  {f : ℕ → ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬↑p ∣ c →
+        2 ≤ k →
+          0 < α →
+            have D := (p ^ k).totient;
+            have d1 := CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.orderOfTwoModP p;
+            have g := fun r =>
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.klCycleSum p c k α f r /
+                CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α;
+            (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p k fun r => g r ^ 2) =
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 *
+                ((CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w => f w ^ 2) +
+                  2 / (1 - 2 ^ (-↑D * α)) *
+                    ∑ m ∈ Finset.Icc 1 (D / d1),
+                      2 ^ (-(↑(m * d1) * α)) *
+                        CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w =>
+                          CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeEval p (k - 1) f
+                              (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.affineShiftTm p c k m w) *
+                            f w)
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.klCycleSum_l2_cs_upper_bound_eq_p : ∀ {p k : ℕ} {c : ℤ} {α : ℝ}
+  {f : ℕ → ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬↑p ∣ c →
+        2 ≤ k →
+          0 < α →
+            have g := fun r =>
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.klCycleSum p c k α f r /
+                CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α;
+            (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p k fun r => g r ^ 2) ≤
+              ↑p * CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w => f w ^ 2
+@CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.uniform_l2_bounded_of_shift_corr_bound : ∀ {C2 r ρmax Δ0 E0 : ℝ}
+  {Kseq : ℕ → ℕ} {Δ : ℕ → ℝ} {corr : ℕ → ℕ → ℝ} {M0 : ℕ},
+  0 < C2 →
+    C2 < 1 →
+      0 < r →
+        r < 1 →
+          0 ≤ ρmax →
+            ρmax < (1 - C2) / (2 * C2) * ((1 - r) / r) →
+              (∀ (M : ℕ), M0 ≤ M → 0 ≤ Δ M) →
+                Δ M0 ≤ Δ0 →
+                  (∀ (M : ℕ), M0 ≤ M → 1 ≤ Kseq M) →
+                    (∀ (M : ℕ),
+                        M0 ≤ M → 2 * C2 * r ^ Kseq M / (1 - r ^ Kseq M) ≤ (1 - C2 * (1 + 2 * ρmax * r / (1 - r))) / 2) →
+                      (∀ (M : ℕ),
+                          M0 ≤ M →
+                            Δ (M + 1) =
+                              C2 *
+                                (Δ M +
+                                  2 / (1 - r ^ Kseq M) *
+                                    (∑ m ∈ Finset.Icc 1 (Kseq M - 1), r ^ m * corr M m + r ^ Kseq M * Δ M))) →
+                        (∀ (M : ℕ), M0 ≤ M → ∀ m ∈ Finset.Icc 1 (Kseq M - 1), corr M m ≤ ρmax * Δ M) →
+                          ∃ γ < 1,
+                            0 < γ ∧
+                              (∀ (M : ℕ), M0 ≤ M → Δ (M + 1) ≤ γ * Δ M) ∧
+                                ∀ (n : ℕ), E0 + ∑ j ∈ Finset.range n, Δ (M0 + j) ≤ E0 + Δ0 / (1 - γ)
+CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.four_regime_nonvacuity_witnesses : CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag
+      3 1 2 =
+    1 ∧
+  (∃ α5,
+      0 < α5 ∧
+        α5 < 1 ∧
+          2 ^ α5 - 1 = 5 ^ (α5 - 1) ∧ 11 / 10 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 5 α5 2) ∧
+    CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 3 2 2 = 9 / 5 ∧
+      CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 5 1 2 = 5 / 3
+CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core : (∀ (p : ℕ) (c : ℤ) (α q : ℝ)
+    (M : ℕ),
+    Nat.Prime p →
+      p % 2 = 1 →
+        ¬↑p ∣ c →
+          0 < α →
+            1 ≤ q →
+              1 ≤ M →
+                CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q ^ (M - 1) ≤
+                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p M fun r =>
+                    CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.statSyracuseDensity p c α (M - 1) r ^ q) ∧
+  (∀ (p : ℕ) (α q : ℝ),
+      Nat.Prime p →
+        p % 2 = 1 →
+          0 < α →
+            CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α = 1 →
+              p = 3 ∧ α = 1 ∨ 5 ≤ p ∧ α < 1 →
+                1 ≤ q →
+                  have qStar := if p = 3 then 2 else 1 / α;
+                  (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q = 1 ↔ q = 1 ∨ q = qStar) ∧
+                    (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q < 1 ↔ 1 < q ∧ q < qStar) ∧
+                      (1 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α q ↔ qStar < q)) ∧
+    (∀ (p : ℕ) (α : ℝ),
+        Nat.Prime p →
+          5 ≤ p →
+            0 < α →
+              α < 1 →
+                2 ^ α - 1 = ↑p ^ (α - 1) →
+                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 = ↑p ^ α / (2 ^ α + 1) ∧
+                    (1 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 ↔ p = 5) ∧
+                      (p = 5 → 11 / 10 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 5 α 2)) ∧
+      (∀ (p k : ℕ) (c : ℤ) (α : ℝ) (f : ℕ → ℝ),
+          Nat.Prime p →
+            p % 2 = 1 →
+              ¬↑p ∣ c →
+                2 ≤ k →
+                  0 < α →
+                    have D := (p ^ k).totient;
+                    have d1 := CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.orderOfTwoModP p;
+                    have g := fun r =>
+                      CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.klCycleSum p c k α f r /
+                        CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.kirchhoffLamP p α;
+                    (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p k fun r => g r ^ 2) =
+                        CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag (↑p) α 2 *
+                          ((CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w =>
+                              f w ^ 2) +
+                            2 / (1 - 2 ^ (-↑D * α)) *
+                              ∑ m ∈ Finset.Icc 1 (D / d1),
+                                2 ^ (-(↑(m * d1) * α)) *
+                                  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w =>
+                                    CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeEval p (k - 1) f
+                                        (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.affineShiftTm p c k m w) *
+                                      f w) ∧
+                      (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p k fun r => g r ^ 2) ≤
+                        ↑p *
+                          CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.primeHaarMean p (k - 1) fun w => f w ^ 2) ∧
+        CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 3 1 2 = 1 ∧
+          (∃ α5,
+              0 < α5 ∧
+                α5 < 1 ∧
+                  2 ^ α5 - 1 = 5 ^ (α5 - 1) ∧
+                    11 / 10 < CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 5 α5 2) ∧
+            CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 3 2 2 = 9 / 5 ∧
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.cQDiag 5 1 2 = 5 / 3
+'CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
