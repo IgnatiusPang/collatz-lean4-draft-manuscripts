@@ -93,6 +93,7 @@ import PostTaoBridge.OddCWienerHopfRecordRenewalCore
 import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
 import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
 import PostTaoBridge.OddCCycleNonreturnAndDualCore
+import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -120,7 +121,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#322`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#323`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -494,5 +495,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Two-Sided 2-Adic Chernoff Bounds, Running-Maximum Drawup Dichotomy, Occupation & Last-Visit Tails/Moments, Simultaneous Two-Sided Tube, and Finite-Shell Cycle-Return Exclusion Fraction (#322)
 #check @PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core
 #print axioms PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core
+
+-- Conditional Odd-c Basin-Density Closure Bridge & Two-Pincer Lundberg Threshold (El Jaouhari / Nashida Contracts, Track W1C-T1) (#323)
+#check @PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core
+#print axioms PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

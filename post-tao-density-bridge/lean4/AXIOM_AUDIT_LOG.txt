@@ -10516,3 +10516,69 @@ PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_a
 'PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core : (∀ {c m_C : ℕ}
+    {c₀ : ℝ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+          PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c m_C →
+            m_C % 3 ≠ 0 ∧
+              Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop
+                  (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                    (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC c m_C)) ∧
+                Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop
+                    (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                      (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC c m_C)) ∧
+                  c₀ / ↑m_C ≤
+                    Filter.liminf
+                      (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                        (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC c m_C))
+                      Filter.atTop) ∧
+  (∀ {c : ℕ} {c₀ : ℝ},
+      c % 3 ≠ 0 →
+        PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+          ∀ (S : Finset ℕ),
+            (∀ m ∈ S, PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c m) →
+              ∑ m ∈ S, 1 / ↑m ≤ 1 / c₀) ∧
+    (∀ {c₀ : ℝ},
+        PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor 1 c₀ →
+          Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop
+              (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 1 1)) →
+            Filter.limsup
+                  (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                    (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 1 1))
+                  Filter.atTop =
+                1 →
+              (∀ (m : ℕ), PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 1 m → m = 1) ∧
+                PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC 1 = ∅ ∧
+                  ∀ (x : ℕ), 1 ≤ x → x ∈ PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 1 1) ∧
+      (∀ {c : ℕ} {c₀ : ℝ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+                Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop
+                    (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                      (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC c)) →
+                  Filter.liminf
+                        (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                          (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC c))
+                        Filter.atTop =
+                      0 →
+                    PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC c = ∅) ∧
+        (∀ {c N₀ : ℕ} {c₀ K c' : ℝ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+                  PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformFixedBarrierUpperBound c K c' →
+                    PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c N₀ →
+                      2 ≤ N₀ →
+                        c₀ / (2 * ↑N₀) ≤ K * ↑(N₀ - 1) ^ (-c') ∧ (1 < c' → ↑N₀ ≤ 1 + (2 * K / c₀) ^ (1 / (c' - 1)))) ∧
+          (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 19 ∧
+              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 23 ∧
+                Disjoint (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 5 19)
+                  (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 5 23)) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
