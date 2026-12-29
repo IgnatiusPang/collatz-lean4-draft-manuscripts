@@ -37987,6 +37987,692 @@ CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.kp_sector_transit
 'CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.kp_sector_transition_ell_suf_and_prime_separation_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.sb739_nonvacuity_witness_p3 : (1 / 2) ^ 3 *
+          (1 - 1 / 2) ^ 3 *
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 (1 / 2) /
+      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly (1 / 2) <
+    0 ∧
+  (1 / 2) ^ 3 * (1 - 1 / 2) ^ 3 *
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 (1 / 2) /
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly (1 / 2) <
+      0 ∧
+    (1 / 2) ^ 3 * (1 - 1 / 2) ^ 5 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 (1 / 2) /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly (1 / 2) <
+        0 ∧
+      ↑(CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 (1 / 2)) = -34280 / 203889 ∧
+        (have uDiff := fun m x0 [NeZero (3 ^ m)] =>
+            have δ := fun z => if (↑z).val = x0 then 1 else 0;
+            (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM 3 1 m ⋯ ⋯ ⋯ (1 / 2))^[m - 1] δ
+                1 -
+              (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM 3 1 m ⋯ ⋯ ⋯ (1 / 2))^[m - 1]
+                δ (CollatzAnalytic.PadicMellinFactorisationBase.twoUnit 3 m ⋯);
+          uDiff 1 1 = 1 ∧ uDiff 2 2 = 8 / 21 ∧ uDiff 3 17 = 302 / 1533 ∧ uDiff 4 26 = 166685101496 / 1672180312771) ∧
+          (have v := fun r =>
+              (if r = 1 then 1 else 0) -
+                if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit 3 2 ⋯ then 1 else 0;
+            ∑ r, v r = 0 ∧
+              (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM 3 1 2 ⋯ ⋯ ⋯ (1 / 4))^[1] v ≠
+                0) ∧
+            (have x := ⋯;
+              have x_1 := ⋯;
+              CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 3 1 ⋯ ⋯ ⋯ (1 / 2) 2 =
+                CollatzAnalytic.PadicMellinFactorisationBase.kpOp 3 1 2 ⋯ ⋯ ⋯ (1 / 2)
+                  (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 3 1 ⋯ ⋯ ⋯ (1 / 2)
+                    1)) ∧
+              have x := ⋯;
+              (CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq fun r =>
+                  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH 3 1 ⋯ ⋯ ⋯ (1 / 2) 2 r -
+                    1) =
+                ∑ k ∈ Finset.range 3,
+                  have x := ⋯;
+                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                    (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 3 1 ⋯ ⋯ ⋯ (1 / 2) k)
+CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.sb739_nonvacuity_witness_p5 : ∀
+  (u : (ZMod (5 ^ 2))ˣ → ℂ),
+  (have h1 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH1 5 1 ⋯ ⋯ ⋯ (1 / 2);
+    have g1 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 0;
+    have g2 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1;
+    have k5_1 := CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) fun x => 1;
+    have diff := fun z =>
+      k5_1 z - CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback 5 1 h1 z;
+    (∀ (z : (ZMod (5 ^ (1 + 1)))ˣ),
+        g2 z - CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 z = diff z) ∧
+      (∃ r, (↑r).val = 13 ∧ diff r = -↑(27496 / 13981) ∧ ‖diff r‖ = 27496 / 13981) ∧
+        (∀ (r : (ZMod (5 ^ 2))ˣ), ‖diff r‖ ≤ 27496 / 13981) ∧
+          CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq diff = 4505 / 13981) ∧
+    (∀ (k : ℕ),
+        CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯ ∣ k →
+          CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+              (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj ⋯ ⋯ 1 u)
+              (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp 5 1 2 k
+                (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj ⋯ ⋯ 2 u)) =
+            0) ∧
+      (have v := fun r =>
+          (if r = 1 then 1 else 0) - if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit 5 2 ⋯ then 1 else 0;
+        (∀ (z : (ZMod (5 ^ 2))ˣ → ℝ),
+            ∑ r, z r = 0 →
+              (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM 5 1 2 ⋯ ⋯ ⋯ (1 / 2))^[2] z =
+                0) ∧
+          (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM 5 1 2 ⋯ ⋯ ⋯ (1 / 2))^[1] v ≠ 0) ∧
+        have x := ⋯;
+        have x_1 := ⋯;
+        CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 2 =
+          CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 2 ⋯ ⋯ ⋯ (1 / 2)
+            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1)
+CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.sb739_nonvacuity_witness_p7 : ∀
+  (u : (ZMod (7 ^ 2))ˣ → ℂ),
+  (∀ (k : ℕ),
+      CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 7 1 ⋯ ∣ k →
+        CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+            (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj ⋯ ⋯ 1 u)
+            (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp 7 2 2 k
+              (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj ⋯ ⋯ 2 u)) =
+          0) ∧
+    (have v := fun r =>
+        (if r = 1 then 1 else 0) - if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit 7 2 ⋯ then 1 else 0;
+      (∀ (z : (ZMod (7 ^ 2))ˣ → ℝ),
+          ∑ r, z r = 0 →
+            (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM 7 2 2 ⋯ ⋯ ⋯ (2 / 5))^[2] z =
+              0) ∧
+        (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM 7 2 2 ⋯ ⋯ ⋯ (2 / 5))^[1] v ≠ 0) ∧
+      (have x := ⋯;
+        have x_1 := ⋯;
+        CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 7 2 ⋯ ⋯ ⋯ (2 / 5) 2 =
+          CollatzAnalytic.PadicMellinFactorisationBase.kpOp 7 2 2 ⋯ ⋯ ⋯ (2 / 5)
+            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 7 2 ⋯ ⋯ ⋯ (2 / 5) 1)) ∧
+        have x := ⋯;
+        (CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq fun r =>
+            CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH 7 2 ⋯ ⋯ ⋯ (2 / 5) 1 r - 1) =
+          ∑ k ∈ Finset.range 2,
+            have x := ⋯;
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+              (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 7 2 ⋯ ⋯ ⋯ (2 / 5) k)
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList_eq_bernstein_mobius : ∀ {K : Type u_1} [inst : Field K]
+  (cs : List ℤ) (q : K),
+  q ≠ 1 →
+    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList cs q =
+      (1 - q) ^ (cs.length - 1) *
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+          (CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.toBernsteinScaled cs) (q / (1 - q))
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList_neg_of_bernstein_neg : ∀ {cs : List ℤ},
+  cs ≠ [] →
+    ((CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.toBernsteinScaled cs).all fun b => decide (b < 0)) = true →
+      ∀ {q : ℝ}, 0 < q → q < 1 → CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList cs q < 0
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly_pos : ∀ {q : ℝ},
+  0 < q → q < 1 → 0 < CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly_pos : ∀ {q : ℝ},
+  0 < q → q < 1 → 0 < CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.p3_k2_d1_all_q_neg : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      q ^ 3 * (1 - q) ^ 3 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q <
+        0
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.p3_k2_d2_all_q_neg : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      q ^ 3 * (1 - q) ^ 3 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 q /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q <
+        0
+@CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.p3_k3_d1_all_q_neg : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      q ^ 3 * (1 - q) ^ 5 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 q /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q <
+        0
+CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.p3_bernstein_q_half_exact_values : (1 / 2) ^ 3 * (1 - 1 / 2) ^ 3 *
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 (1 / 2) /
+      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly (1 / 2) =
+    -34280 / 203889 ∧
+  (1 / 2) ^ 3 * (1 - 1 / 2) ^ 3 *
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 (1 / 2) /
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly (1 / 2) =
+      -1436361215449050080 / 6477844264020761961 ∧
+    (1 / 2) ^ 3 * (1 - 1 / 2) ^ 5 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 (1 / 2) /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly (1 / 2) =
+        -238913910653905160 / 2159281421340253987 ∧
+      ↑(CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 (1 / 2)) = -34280 / 203889
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.orbit_rayleigh_exact_identity : ∀ {p : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (j k : ℕ) [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ (1 + j + k))] [inst_2 : NeZero (p ^ (1 + j + k + 1))],
+        CollatzAnalytic.PadicMellinFactorisationBase.inVM p (1 + j + k)
+            (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j k) →
+          0 <
+              CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j k) →
+            have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+            have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (1 + j + k + 1) hp_odd;
+            have g := CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j k;
+            have gNext :=
+              CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j (k + 1);
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq gNext /
+                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g =
+              CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                (1 +
+                  2 / (1 - w ^ dCod) *
+                    ∑ r ∈ Finset.Icc 1 (dCod / d₁),
+                      w ^ (r * d₁) *
+                        (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (1 + j + k) (r * d₁) g).re)
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.orbit_rayleigh_eq_sb734_lag_energy : ∀ {p : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (j k : ℕ) [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ (1 + j + k))] [inst_2 : NeZero (p ^ (1 + j + k + 1))],
+        CollatzAnalytic.PadicMellinFactorisationBase.inVM p (1 + j + k)
+            (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j k) →
+          0 <
+              CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j k) →
+            have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+            have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (1 + j + k + 1) hp_odd;
+            have qCod := dCod / d₁;
+            have g := CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j k;
+            have gNext :=
+              CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j (k + 1);
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq gNext -
+                  CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g =
+                2 * CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                      CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g /
+                    (1 - w ^ dCod) *
+                  ∑ r ∈ Finset.Icc 1 qCod,
+                    w ^ (r * d₁) *
+                      (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (1 + j + k) (r * d₁) g).re ∧
+              |CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq gNext -
+                    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                        ((1 + w ^ dCod) / (1 - w ^ dCod)) *
+                      CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g| ≤
+                2 * CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g /
+                      (1 - w ^ dCod) *
+                    √(w ^ (2 * d₁) * (1 - w ^ (2 * (qCod - 1) * d₁)) / (1 - w ^ (2 * d₁))) *
+                  √(∑ r ∈ Finset.Ico 1 qCod,
+                      ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (1 + j + k) (r * d₁) g‖ ^ 2)
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM_preserves_constMod_step : ∀ {p m k : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero (p ^ m)],
+  k + 1 ≤ m →
+    ∀ {f : (ZMod (p ^ m))ˣ → ℝ},
+      CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.dependsModPow p m (k + 1) f →
+        CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.dependsModPow p m k
+          (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM p c m hp hp_odd hc w f)
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM_pow_m_const : ∀ {p m : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero (p ^ m)] (f : (ZMod (p ^ m))ˣ → ℝ),
+  ∃ a,
+    (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM p c m hp hp_odd hc w)^[m] f =
+      CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.constMod p m a
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM_pow_m_zero_on_zero_sum : ∀ {p m : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero (p ^ m)]
+  {v : (ZMod (p ^ m))ˣ → ℝ},
+  ∑ r, v r = 0 →
+    (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c m hp hp_odd hc w)^[m] v = 0
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM_pow_m_sub_1_nonzero_geom_tail : ∀ {p m : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+  1 ≤ m →
+    ∀ {w : ℝ},
+      0 < w →
+        w < 1 →
+          1 / 2 < (1 - w) ^ (m - 1) →
+            ∀ [inst : NeZero (p ^ m)],
+              have v := fun r =>
+                (if r = 1 then 1 else 0) -
+                  if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p m hp_odd then 1 else 0;
+              ∑ r, v r = 0 ∧
+                (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c m hp hp_odd hc
+                        w)^[m - 1]
+                    v ≠
+                  0
+@CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModP2_exact_index_two_all_w : ∀ {p : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ [inst : NeZero (p ^ 2)],
+        have v := fun r =>
+          (if r = 1 then 1 else 0) -
+            if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p 2 hp_odd then 1 else 0;
+        (∀ (z : (ZMod (p ^ 2))ˣ → ℝ),
+            ∑ r, z r = 0 →
+              (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c 2 hp hp_odd hc w)^[2] z =
+                0) ∧
+          (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c 2 hp hp_odd hc w)^[1] v ≠ 0
+CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovMod3_exact_index_m_1to4_at_half : have uDiff :=
+  fun m x0 [NeZero (3 ^ m)] =>
+  have δ := fun z => if (↑z).val = x0 then 1 else 0;
+  (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM 3 1 m ⋯ ⋯ ⋯ (1 / 2))^[m - 1] δ 1 -
+    (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM 3 1 m ⋯ ⋯ ⋯ (1 / 2))^[m - 1] δ
+      (CollatzAnalytic.PadicMellinFactorisationBase.twoUnit 3 m ⋯);
+uDiff 1 1 = 1 ∧ uDiff 2 2 = 8 / 21 ∧ uDiff 3 17 = 302 / 1533 ∧ uDiff 4 26 = 166685101496 / 1672180312771
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.kpOp_comm_fibrePullback_of_ge_two : ∀ {p m : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+  1 ≤ m →
+    ∀ (hc : ¬↑p ∣ c) {w : ℝ},
+      0 < w →
+        w < 1 →
+          ∀ [inst : NeZero (p ^ m)] [inst_1 : NeZero (p ^ (m + 1))] [inst_2 : NeZero (p ^ (m + 2))]
+            (v : (ZMod (p ^ m))ˣ → ℂ) (z : (ZMod (p ^ (m + 2)))ˣ),
+            CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c (m + 1) hp hp_odd hc w
+                (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback p m v) z =
+              CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback p (m + 1)
+                (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w v) z
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell_recursion_eq_kpOp_of_ge_three : ∀
+  {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (M : ℕ),
+        have x := ⋯;
+        have x_1 := ⋯;
+        CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (M + 2) =
+          CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c (M + 2) hp hp_odd hc w
+            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (M + 1))
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibreAvg_statH_eq_prev : ∀ {p : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (M : ℕ),
+        have x := ⋯;
+        have x_1 := ⋯;
+        CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibreAvg p (M + 1)
+            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH p c hp hp_odd hc w (M + 1)) =
+          CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH p c hp hp_odd hc w M
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH_haarNormSq_eq_sum_primShell : ∀ {p : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (M : ℕ),
+        have x := ⋯;
+        (CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq fun r =>
+            CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH p c hp hp_odd hc w M r - 1) =
+          ∑ k ∈ Finset.range (M + 1),
+            have x := ⋯;
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+              (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w k)
+CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.m2_discrepancy_p5_whalf_c1_exact : have h1 :=
+  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH1 5 1 ⋯ ⋯ ⋯ (1 / 2);
+have g1 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 0;
+have g2 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 1;
+have k5_1 := CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) fun x => 1;
+have diff := fun z =>
+  k5_1 z - CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback 5 1 h1 z;
+(∀ (z : (ZMod (5 ^ (1 + 1)))ˣ),
+    g2 z - CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 z = diff z) ∧
+  (∃ r, (↑r).val = 13 ∧ diff r = -↑(27496 / 13981) ∧ ‖diff r‖ = 27496 / 13981) ∧
+    (∀ (r : (ZMod (5 ^ 2))ˣ), ‖diff r‖ ≤ 27496 / 13981) ∧
+      CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq diff = 4505 / 13981
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.shiftArg_addTopDigit_comm_of_dvd : ∀ {p m k : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)]
+  [inst_2 : NeZero (p ^ m)],
+  CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+    ∀ (y : (ZMod (p ^ m))ˣ) (j : ZMod p),
+      CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m k
+          (CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.addTopDigit hp hm y j) =
+        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m k y + ↑(j.val * p ^ (m - 1))
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.topDigitFT_shiftedTildeOp_eq : ∀ {p m k : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)]
+  [inst_2 : NeZero (p ^ m)],
+  CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+    ∀ (g : (ZMod (p ^ m))ˣ → ℂ) (y : (ZMod (p ^ m))ˣ) (mode : ZMod p),
+      CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp hm
+          (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c m k g) y mode =
+        if h : IsUnit (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m k y) then
+          CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp hm g h.unit mode
+        else 0
+@CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.sb734_sector_lag_offdiag_eq_zero : ∀ {p m : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)]
+  [inst_2 : NeZero (p ^ m)] [inst_3 : NeZero (p ^ (m + 1))] {k₁ k₂ : ℕ},
+  k₁ ∈ Finset.Icc 1 ((p - 1) / 2) →
+    k₂ ∈ Finset.Icc 1 ((p - 1) / 2) →
+      k₁ ≠ k₂ →
+        ∀ (w : ℝ) (u : (ZMod (p ^ m))ˣ → ℂ),
+          (∀ (k : ℕ),
+              CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+                CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                    (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp hm k₁ u)
+                    (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c m k
+                      (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp hm k₂ u)) =
+                  0) ∧
+            have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+            have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (m + 1) hp_odd;
+            2 * CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w / (1 - w ^ dCod) *
+                ∑ r ∈ Finset.Icc 1 (dCod / d₁),
+                  w ^ (r * d₁) *
+                    ((CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                            (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp hm k₁ u)
+                            (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c m (r * d₁)
+                              (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp hm k₂
+                                u)) +
+                          CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                            (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp hm k₂ u)
+                            (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c m (r * d₁)
+                              (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp hm k₁
+                                u))).re /
+                      2) =
+              0
+CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.p3_all_q_bernstein_orbit_rayleigh_and_primitive_shell_core : (∀
+    {q : ℝ},
+    0 < q →
+      q < 1 →
+        q ^ 3 * (1 - q) ^ 3 *
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q /
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q <
+          0) ∧
+  (∀ {q : ℝ},
+      0 < q →
+        q < 1 →
+          q ^ 3 * (1 - q) ^ 3 *
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 q /
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q <
+            0) ∧
+    (∀ {q : ℝ},
+        0 < q →
+          q < 1 →
+            q ^ 3 * (1 - q) ^ 5 *
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 q /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q <
+              0) ∧
+      ((1 / 2) ^ 3 * (1 - 1 / 2) ^ 3 *
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 (1 / 2) /
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly (1 / 2) =
+            -34280 / 203889 ∧
+          (1 / 2) ^ 3 * (1 - 1 / 2) ^ 3 *
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 (1 / 2) /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly (1 / 2) =
+              -1436361215449050080 / 6477844264020761961 ∧
+            (1 / 2) ^ 3 * (1 - 1 / 2) ^ 5 *
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 (1 / 2) /
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly (1 / 2) =
+                -238913910653905160 / 2159281421340253987 ∧
+              ↑(CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 (1 / 2)) =
+                -34280 / 203889) ∧
+        (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+            0 < w →
+              w < 1 →
+                ∀ (j k : ℕ) [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ (1 + j + k))]
+                  [inst_2 : NeZero (p ^ (1 + j + k + 1))],
+                  CollatzAnalytic.PadicMellinFactorisationBase.inVM p (1 + j + k)
+                      (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j
+                        k) →
+                    0 <
+                        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                          (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w
+                            j k) →
+                      have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                      have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (1 + j + k + 1) hp_odd;
+                      have g :=
+                        CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j
+                          k;
+                      have gNext :=
+                        CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j
+                          (k + 1);
+                      CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq gNext /
+                          CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g =
+                        CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                          (1 +
+                            2 / (1 - w ^ dCod) *
+                              ∑ r ∈ Finset.Icc 1 (dCod / d₁),
+                                w ^ (r * d₁) *
+                                  (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (1 + j + k)
+                                      (r * d₁) g).re)) ∧
+          (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+              0 < w →
+                w < 1 →
+                  ∀ (j k : ℕ) [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ (1 + j + k))]
+                    [inst_2 : NeZero (p ^ (1 + j + k + 1))],
+                    CollatzAnalytic.PadicMellinFactorisationBase.inVM p (1 + j + k)
+                        (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w j
+                          k) →
+                      0 <
+                          CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                            (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc
+                              w j k) →
+                        have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                        have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (1 + j + k + 1) hp_odd;
+                        have qCod := dCod / d₁;
+                        have g :=
+                          CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w
+                            j k;
+                        have gNext :=
+                          CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.primOrbitG p c hp hp_odd hc w
+                            j (k + 1);
+                        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq gNext -
+                              CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g =
+                            2 * CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g /
+                                (1 - w ^ dCod) *
+                              ∑ r ∈ Finset.Icc 1 qCod,
+                                w ^ (r * d₁) *
+                                  (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (1 + j + k)
+                                      (r * d₁) g).re ∧
+                          |CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq gNext -
+                                CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                                    ((1 + w ^ dCod) / (1 - w ^ dCod)) *
+                                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g| ≤
+                            2 * CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p w *
+                                    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq g /
+                                  (1 - w ^ dCod) *
+                                √(w ^ (2 * d₁) * (1 - w ^ (2 * (qCod - 1) * d₁)) / (1 - w ^ (2 * d₁))) *
+                              √(∑ r ∈ Finset.Ico 1 qCod,
+                                  ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (1 + j + k)
+                                        (r * d₁) g‖ ^
+                                    2)) ∧
+            (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero (p ^ m)]
+                (f : (ZMod (p ^ m))ˣ → ℝ),
+                ∃ a,
+                  (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM p c m hp hp_odd hc
+                          w)^[m]
+                      f =
+                    CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.constMod p m a) ∧
+              (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ)
+                  [inst : NeZero (p ^ m)] {v : (ZMod (p ^ m))ˣ → ℝ},
+                  ∑ r, v r = 0 →
+                    (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c m hp hp_odd hc
+                            w)^[m]
+                        v =
+                      0) ∧
+                (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+                    1 ≤ m →
+                      ∀ {w : ℝ},
+                        0 < w →
+                          w < 1 →
+                            1 / 2 < (1 - w) ^ (m - 1) →
+                              ∀ [inst : NeZero (p ^ m)],
+                                have v := fun r =>
+                                  (if r = 1 then 1 else 0) -
+                                    if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p m hp_odd then 1
+                                    else 0;
+                                ∑ r, v r = 0 ∧
+                                  (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c m hp
+                                          hp_odd hc w)^[m - 1]
+                                      v ≠
+                                    0) ∧
+                  (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+                      0 < w →
+                        w < 1 →
+                          ∀ [inst : NeZero (p ^ 2)],
+                            have v := fun r =>
+                              (if r = 1 then 1 else 0) -
+                                if r = CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p 2 hp_odd then 1 else 0;
+                            (∀ (z : (ZMod (p ^ 2))ˣ → ℝ),
+                                ∑ r, z r = 0 →
+                                  (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c 2 hp
+                                          hp_odd hc w)^[2]
+                                      z =
+                                    0) ∧
+                              (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.markovModPM p c 2 hp
+                                      hp_odd hc w)^[1]
+                                  v ≠
+                                0) ∧
+                    (have uDiff := fun m x0 [NeZero (3 ^ m)] =>
+                        have δ := fun z => if (↑z).val = x0 then 1 else 0;
+                        (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM 3 1 m ⋯ ⋯ ⋯
+                                (1 / 2))^[m - 1]
+                            δ 1 -
+                          (CollatzAnalytic.SyracuseOrbitRayleighAndTransientNilpotencyBase.koopmanModPM 3 1 m ⋯ ⋯ ⋯
+                                (1 / 2))^[m - 1]
+                            δ (CollatzAnalytic.PadicMellinFactorisationBase.twoUnit 3 m ⋯);
+                      uDiff 1 1 = 1 ∧
+                        uDiff 2 2 = 8 / 21 ∧ uDiff 3 17 = 302 / 1533 ∧ uDiff 4 26 = 166685101496 / 1672180312771) ∧
+                      (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+                          1 ≤ m →
+                            ∀ (hc : ¬↑p ∣ c) {w : ℝ},
+                              0 < w →
+                                w < 1 →
+                                  ∀ [inst : NeZero (p ^ m)] [inst_1 : NeZero (p ^ (m + 1))]
+                                    [inst_2 : NeZero (p ^ (m + 2))] (v : (ZMod (p ^ m))ˣ → ℂ)
+                                    (z : (ZMod (p ^ (m + 2)))ˣ),
+                                    CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c (m + 1) hp hp_odd hc w
+                                        (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback
+                                          p m v)
+                                        z =
+                                      CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback
+                                        p (m + 1)
+                                        (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w v) z) ∧
+                        (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+                            0 < w →
+                              w < 1 →
+                                ∀ (M : ℕ),
+                                  have x := ⋯;
+                                  have x_1 := ⋯;
+                                  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp
+                                      hp_odd hc w (M + 2) =
+                                    CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c (M + 2) hp hp_odd hc w
+                                      (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p
+                                        c hp hp_odd hc w (M + 1))) ∧
+                          (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+                              0 < w →
+                                w < 1 →
+                                  ∀ (M : ℕ),
+                                    have x := ⋯;
+                                    have x_1 := ⋯;
+                                    CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibreAvg p
+                                        (M + 1)
+                                        (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH p c
+                                          hp hp_odd hc w (M + 1)) =
+                                      CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH p c hp
+                                        hp_odd hc w M) ∧
+                            (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+                                0 < w →
+                                  w < 1 →
+                                    ∀ (M : ℕ),
+                                      have x := ⋯;
+                                      (CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq fun r =>
+                                          CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH p c
+                                              hp hp_odd hc w M r -
+                                            1) =
+                                        ∑ k ∈ Finset.range (M + 1),
+                                          have x := ⋯;
+                                          CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                                            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell
+                                              p c hp hp_odd hc w k)) ∧
+                              (have h1 :=
+                                  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.statH1 5 1 ⋯ ⋯ ⋯
+                                    (1 / 2);
+                                have g1 :=
+                                  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯
+                                    ⋯ (1 / 2) 0;
+                                have g2 :=
+                                  CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯
+                                    ⋯ (1 / 2) 1;
+                                have k5_1 :=
+                                  CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) fun x => 1;
+                                have diff := fun z =>
+                                  k5_1 z -
+                                    CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.fibrePullback 5
+                                      1 h1 z;
+                                (∀ (z : (ZMod (5 ^ (1 + 1)))ˣ),
+                                    g2 z - CollatzAnalytic.PadicMellinFactorisationBase.kpOp 5 1 1 ⋯ ⋯ ⋯ (1 / 2) g1 z =
+                                      diff z) ∧
+                                  (∃ r, (↑r).val = 13 ∧ diff r = -↑(27496 / 13981) ∧ ‖diff r‖ = 27496 / 13981) ∧
+                                    (∀ (r : (ZMod (5 ^ 2))ˣ), ‖diff r‖ ≤ 27496 / 13981) ∧
+                                      CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq diff = 4505 / 13981) ∧
+                                (∀ {p m k : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m)
+                                    [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)],
+                                    CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+                                      ∀ (y : (ZMod (p ^ m))ˣ) (j : ZMod p),
+                                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m k
+                                            (CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.addTopDigit hp hm y j) =
+                                          CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m k y +
+                                            ↑(j.val * p ^ (m - 1))) ∧
+                                  (∀ {p m k : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m)
+                                      [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)],
+                                      CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+                                        ∀ (g : (ZMod (p ^ m))ˣ → ℂ) (y : (ZMod (p ^ m))ˣ) (mode : ZMod p),
+                                          CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp hm
+                                              (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c m k g) y
+                                              mode =
+                                            if h :
+                                                IsUnit
+                                                  (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m k y) then
+                                              CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp hm g
+                                                h.unit mode
+                                            else 0) ∧
+                                    ∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m)
+                                      [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)]
+                                      [inst_3 : NeZero (p ^ (m + 1))] {k₁ k₂ : ℕ},
+                                      k₁ ∈ Finset.Icc 1 ((p - 1) / 2) →
+                                        k₂ ∈ Finset.Icc 1 ((p - 1) / 2) →
+                                          k₁ ≠ k₂ →
+                                            ∀ (w : ℝ) (u : (ZMod (p ^ m))ˣ → ℂ),
+                                              (∀ (k : ℕ),
+                                                  CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣
+                                                      k →
+                                                    CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                                                        (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj
+                                                          hp hm k₁ u)
+                                                        (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c
+                                                          m k
+                                                          (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj
+                                                            hp hm k₂ u)) =
+                                                      0) ∧
+                                                have d₁ :=
+                                                  CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                                                have dCod :=
+                                                  CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (m + 1)
+                                                    hp_odd;
+                                                2 * CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w /
+                                                      (1 - w ^ dCod) *
+                                                    ∑ r ∈ Finset.Icc 1 (dCod / d₁),
+                                                      w ^ (r * d₁) *
+                                                        ((CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                                                                (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj
+                                                                  hp hm k₁ u)
+                                                                (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp
+                                                                  p c m (r * d₁)
+                                                                  (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj
+                                                                    hp hm k₂ u)) +
+                                                              CollatzAnalytic.PadicMellinFactorisationBase.haarInner
+                                                                (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj
+                                                                  hp hm k₂ u)
+                                                                (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp
+                                                                  p c m (r * d₁)
+                                                                  (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj
+                                                                    hp hm k₁ u))).re /
+                                                          2) =
+                                                  0
+'CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.p3_all_q_bernstein_orbit_rayleigh_and_primitive_shell_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
