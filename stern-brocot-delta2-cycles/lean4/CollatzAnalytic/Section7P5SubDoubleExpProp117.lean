@@ -541,7 +541,7 @@ private lemma p5_lcut_bound (kc : ℕ) (c1 : ℝ) (M_div K1 A : ℕ) (hA1 : 1 �
 theorem tao_twisted_proposition_1_17_p5_subdouble_exp_subgap
     {q₀ : ℝ} (hq_lo : 163 / 256 ≤ q₀) (hq_hi : q₀ ≤ 327 / 512) (M_div : ℕ) (hM : 16 ≤ M_div) :
     ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℕ, 1 ≤ A → ∀ N m : ℕ, 1 ≤ N →
-      N - m ≤ stageKDiv 99 200 N ((Nat.log 2 N) / M_div) →
+      m ≤ N → N - m ≤ stageKDiv 99 200 N ((Nat.log 2 N) / M_div) →
       ∀ ξ : ZMod (5 ^ N), ¬ 5 ∣ ξ.val → ∀ θ : ℝ,
         ‖syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
           Real.exp (c₀ * (A : ℝ) ^ ((5 : ℝ) / 2)) * (N : ℝ) ^ (-(A : ℝ)) := by
@@ -558,7 +558,7 @@ theorem tao_twisted_proposition_1_17_p5_subdouble_exp_subgap
   let c_L : ℝ := max (max 5120 (max (c_K : ℝ) ((Nat.ceil c1 + 2 : ℕ) : ℝ))) (c_r * (c_E : ℝ))
   let c₀ : ℝ := (M_div : ℝ) * c_L + 4 * (M_div : ℝ) + 2
   have hcL_pos : 0 < c_L := lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans (le_max_left _ _))
-  refine ⟨c₀, by dsimp [c₀]; positivity, fun A hA1 N m hN1 hNm ξ hξ θ => ?_⟩
+  refine ⟨c₀, by dsimp [c₀]; positivity, fun A hA1 N m hN1 _hm hNm ξ hξ θ => ?_⟩
   let R_stage : ℕ := 8 * M_div * K1 * (A + 1) + 1; let P_exp : ℕ := 2 * M_div * (A + 1)
   let B_skip : ℕ := P_exp + 3; let K_ep : ℕ := 4 + 4 * R_stage + B_skip
   let r : ℕ := 4 * (Nat.sqrt (32 * K_ep) + 2); let L_cut : ℕ := p5LCut kc c1 K_ep P_exp r
@@ -689,7 +689,7 @@ theorem tao_twisted_proposition_1_17_p5_subdouble_exp_subgap
 theorem tao_twisted_proposition_1_17_p5_general_q0_core :
     (∀ {q₀ : ℝ}, 163 / 256 ≤ q₀ → q₀ ≤ 327 / 512 → ∀ M_div : ℕ, 16 ≤ M_div →
       ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℕ, 1 ≤ A → ∀ N m : ℕ, 1 ≤ N →
-        N - m ≤ stageKDiv 99 200 N ((Nat.log 2 N) / M_div) →
+        m ≤ N → N - m ≤ stageKDiv 99 200 N ((Nat.log 2 N) / M_div) →
         ∀ ξ : ZMod (5 ^ N), ¬ 5 ∣ ξ.val → ∀ θ : ℝ,
           ‖syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
             Real.exp (c₀ * (A : ℝ) ^ ((5 : ℝ) / 2)) * (N : ℝ) ^ (-(A : ℝ))) ∧

@@ -544,8 +544,10 @@ private lemma cert_b1_bound {k : ℕ} (hk : 1 ≤ k) (wInt fInt : List ℤ) {ln 
     (hln : 0 < ln) (hld : 0 < ld)
     (hres : checkResInt k wInt fInt = true)
     (hfib : checkFibreB1 k wInt fInt ln ld = true) :
-    Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
-      -Real.log ((ln : ℝ) / (ld : ℝ)) / Real.log 3 := by
+    (Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+        (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) ∧
+      Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
+        -Real.log ((ln : ℝ) / (ld : ℝ)) / Real.log 3) := by
   have ⟨hf_pos, hfg⟩ := cert_res_implies_rmLift_ge hk wInt fInt hres
   let w : ℕ → ℝ := fun r => (wInt.getD (r - 1 - r / 3) 0 : ℝ) / (scaleW : ℝ)
   have hw_pos : ∀ r ∈ coprimeModP 3 k, 0 < w r := fun r hr => by
@@ -611,8 +613,10 @@ private lemma cert_b2_bound {k : ℕ} (hk : 1 ≤ k) (wInt fInt : List ℤ) {ln 
     (hln : 0 < ln) (hld : 0 < ld)
     (hres : checkResInt k wInt fInt = true)
     (hfib : checkFibreB2 k wInt fInt ln ld = true) :
-    Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
-      -2 * Real.log ((ln : ℝ) / (ld : ℝ)) / Real.log 3 := by
+    (Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+        (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) ∧
+      Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
+        -2 * Real.log ((ln : ℝ) / (ld : ℝ)) / Real.log 3) := by
   have ⟨hf_pos, hfg⟩ := cert_res_implies_rmLift_ge hk wInt fInt hres
   let w : ℕ → ℝ := fun r => (wInt.getD (r - 1 - r / 3) 0 : ℝ) / (scaleW : ℝ)
   have hw_pos : ∀ r ∈ coprimeModP 3 k, 0 < w r := fun r hr => by
@@ -695,17 +699,65 @@ private lemma cert_b2_bound {k : ℕ} (hk : 1 ≤ k) (wInt fInt : List ℤ) {ln 
       simpa only [zero_mul, one_mul, add_zero] using hr').2
   simpa using hres_b
 
+private lemma log_one_add_div_one_sub_bounds {x : ℝ} (hx0 : 0 ≤ x) (hx1 : x < 1) :
+    2 * (x + x ^ 3 / 3 + x ^ 5 / 5 + x ^ 7 / 7 + x ^ 9 / 9) ≤ Real.log ((1 + x) / (1 - x)) ∧
+    Real.log ((1 + x) / (1 - x)) ≤
+      2 * (x + x ^ 3 / 3 + x ^ 5 / 5 + x ^ 7 / 7 + x ^ 9 / (9 * (1 - x ^ 2))) := by
+  let gLog : ℝ → ℝ := fun t => Real.log ((1 + t) / (1 - t))
+  let p : ℝ → ℝ := fun t => 2 * (t + t ^ 3 / 3 + t ^ 5 / 5 + t ^ 7 / 7)
+  have hgLog_d : ∀ t : ℝ, 0 ≤ t → t < 1 → HasDerivAt gLog (2 / (1 - t ^ 2)) t := fun t ht0 ht1 => by
+    have h1p : 0 < 1 + t := by linarith
+    have h1m : 0 < 1 - t := by linarith
+    exact (((hasDerivAt_id t).const_add 1 |>.div ((hasDerivAt_id t).const_sub 1) h1m.ne').log
+      (div_pos h1p h1m).ne').congr_deriv (by
+        have h1m2 : 1 - t ^ 2 ≠ 0 := by nlinarith
+        dsimp only [Pi.div_apply, id_eq]; field_simp [h1p.ne', h1m.ne', h1m2]; ring)
+  have hp_d : ∀ t : ℝ, HasDerivAt p (2 * (1 + t ^ 2 + t ^ 4 + t ^ 6)) t := fun t =>
+    ((((hasDerivAt_id t).add ((hasDerivAt_pow 3 t).div_const 3)).add
+      ((hasDerivAt_pow 5 t).div_const 5)).add ((hasDerivAt_pow 7 t).div_const 7)).const_mul 2
+      |>.congr_deriv (by ring)
+  have hmono_zero : ∀ (f f' : ℝ → ℝ), (∀ t, 0 ≤ t → t < 1 → HasDerivAt f (f' t) t) →
+      (∀ t, 0 ≤ t → t < 1 → 0 ≤ f' t) → f 0 = 0 → 0 ≤ f x := fun f f' hfd hnn h0 => by
+    have hm : MonotoneOn f (Set.Ico 0 1) := monotoneOn_of_deriv_nonneg (convex_Ico 0 1)
+      (fun t ht => (hfd t ht.1 ht.2).continuousAt.continuousWithinAt)
+      (fun t ht => let ht' := Set.mem_Ico.mp (mem_of_mem_nhds (mem_interior_iff_mem_nhds.mp ht))
+        (hfd t ht'.1 ht'.2).differentiableAt.differentiableWithinAt)
+      (fun t ht => let ht' := Set.mem_Ico.mp (mem_of_mem_nhds (mem_interior_iff_mem_nhds.mp ht))
+        by rw [(hfd t ht'.1 ht'.2).deriv]; exact hnn t ht'.1 ht'.2)
+    simpa [h0] using hm ⟨le_rfl, by norm_num⟩ ⟨hx0, hx1⟩ hx0
+  refine ⟨?_, ?_⟩
+  · have h := hmono_zero (fun t => gLog t - (p t + 2 * (t ^ 9 / 9))) (fun t => 2 * t ^ 10 / (1 - t ^ 2))
+      (fun t ht0 ht1 => ((hgLog_d t ht0 ht1).sub ((hp_d t).add (((hasDerivAt_pow 9 t).div_const 9).const_mul 2))).congr_deriv (by
+        have h1m2 : 1 - t ^ 2 ≠ 0 := by nlinarith
+        field_simp [h1m2]; ring))
+      (fun t ht0 ht1 => div_nonneg (by positivity) (by nlinarith)) (by simp [gLog, p])
+    dsimp only [gLog, p] at h; linarith
+  · have h := hmono_zero (fun t => p t + 2 * (t ^ 9 / (9 * (1 - t ^ 2))) - gLog t)
+      (fun t => 4 * t ^ 10 / (9 * (1 - t ^ 2) ^ 2))
+      (fun t ht0 ht1 => by
+        have h1m2 : 0 < 1 - t ^ 2 := by nlinarith
+        have hden : HasDerivAt (fun s : ℝ => 9 * (1 - s ^ 2)) (-18 * t) t :=
+          ((hasDerivAt_pow 2 t).const_sub 1 |>.const_mul 9).congr_deriv (by ring)
+        exact (((hp_d t).add (((hasDerivAt_pow 9 t).div hden (by positivity)).const_mul 2)).sub
+          (hgLog_d t ht0 ht1)).congr_deriv (by field_simp [h1m2.ne']; ring))
+      (fun t _ _ => by positivity) (by simp [gLog, p])
+    dsimp only [gLog, p] at h; linarith
+
 /-- **Compact `k = 2` and `k = 3` Certified Bounds (`p = 3, α = 1`, pure kernel `decide`).** -/
 theorem p3_a1_k3_rm_certificates :
     (1 - Real.log (feketeKrasikovFloor 3 1) / Real.log 3 ≤
       1 - Real.log (23 / 40 : ℝ) / Real.log 3) ∧
     (1 - Real.log (feketeKrasikovFloor 3 1) / Real.log 3 ≤
       1 - Real.log (89 / 125 : ℝ) / Real.log 3) ∧
-    (1 - Real.log (89 / 125 : ℝ) / Real.log 3 < 1821173 / 1000000) ∧
-    (Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
-      -Real.log (881 / 1000 : ℝ) / Real.log 3) ∧
-    (Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
-      -2 * Real.log (851 / 1000 : ℝ) / Real.log 3) := by
+    (1 - Real.log (89 / 125 : ℝ) / Real.log 3 < 1309189 / 1000000) ∧
+    (Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+        (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) ∧
+      Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
+        -Real.log (881 / 1000 : ℝ) / Real.log 3) ∧
+    (Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+        (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) ∧
+      Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
+        -2 * Real.log (851 / 1000 : ℝ) / Real.log 3) := by
   have hk2 := (cert_inf_bound (k := 2) (by decide) certK2InfW certK2InfF (by decide) (by decide)
     cert_k2_inf_ok.1 cert_k2_inf_ok.2).2
   have hk3 := (cert_inf_bound (k := 3) (by decide) certK3InfW certK3InfF (by decide) (by decide)
@@ -714,16 +766,27 @@ theorem p3_a1_k3_rm_certificates :
     cert_k3_b1_ok.1 cert_k3_b1_ok.2
   have hb2 := cert_b2_bound (k := 3) (by decide) certK3B2W certK3B2F (by decide) (by decide)
     cert_k3_b2_ok.1 cert_k3_b2_ok.2
-  have hbeat : 1 - Real.log (89 / 125 : ℝ) / Real.log 3 < 1821173 / 1000000 := by
-    have hlog3 : 0 < Real.log (3 : ℝ) := Real.log_pos (by norm_num)
-    -- Sufficient: (125/89)^5 < 3^2 <=> 30517578125 < 9 * 5584059449 = 50256535041, so log(125/89)/log 3 < 0.4 < 0.821173!
-    have hpow : ((125 / 89 : ℝ) ^ 5) < (3 : ℝ) ^ 2 := by norm_num
-    have hl := Real.log_lt_log (by positivity) hpow
-    rw [Real.log_pow, Real.log_pow,
-        show Real.log (125 / 89 : ℝ) = -Real.log (89 / 125 : ℝ) by rw [← Real.log_inv]; norm_num] at hl
-    push_cast at hl
-    have hd : -Real.log (89 / 125 : ℝ) / Real.log 3 < 2 / 5 := (div_lt_iff₀ hlog3).mpr (by linarith)
-    rw [neg_div] at hd; linarith
+  have hbeat : 1 - Real.log (89 / 125 : ℝ) / Real.log 3 < 1309189 / 1000000 := by
+    have hlog3_pos : 0 < Real.log (3 : ℝ) := Real.log_pos (by norm_num)
+    have h32 := (log_one_add_div_one_sub_bounds (x := 1 / 5) (by norm_num) (by norm_num)).1
+    rw [show (1 + (1 / 5 : ℝ)) / (1 - 1 / 5) = 3 / 2 by norm_num] at h32
+    have hlog3_lb : (1098612284 : ℝ) / 1000000000 < Real.log 3 := by
+      have h2 := Real.log_two_gt_d9
+      have hsplit : Real.log (3 : ℝ) = Real.log 2 + Real.log (3 / 2) := by
+        rw [← Real.log_mul (by norm_num) (by norm_num)]; norm_num
+      linarith
+    have h125 := (log_one_add_div_one_sub_bounds (x := 18 / 107) (by norm_num) (by norm_num)).2
+    rw [show (1 + (18 / 107 : ℝ)) / (1 - 18 / 107) = 125 / 89 by norm_num] at h125
+    have hlog125_ub : Real.log (125 / 89 : ℝ) < (339677368 : ℝ) / 1000000000 := by
+      linarith [show 2 * ((18 / 107 : ℝ) + (18 / 107) ^ 3 / 3 + (18 / 107) ^ 5 / 5 +
+        (18 / 107) ^ 7 / 7 + (18 / 107) ^ 9 / (9 * (1 - (18 / 107) ^ 2))) <
+        339677368 / 1000000000 by norm_num]
+    have hinv : Real.log (89 / 125 : ℝ) = -Real.log (125 / 89 : ℝ) := by
+      rw [← Real.log_inv]; norm_num
+    rw [hinv, neg_div]
+    have hratio : Real.log (125 / 89 : ℝ) / Real.log 3 < 309189 / 1000000 :=
+      (div_lt_iff₀ hlog3_pos).mpr (by linarith)
+    linarith
   exact ⟨by simpa using hk2, by simpa using hk3, hbeat, by simpa using hb1, by simpa using hb2⟩
 
 end

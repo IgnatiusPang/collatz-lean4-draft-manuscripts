@@ -441,7 +441,7 @@ and exact conditional reduction of untruncated `E_Haar[χ²_M]` to `Haar(coldSet
 Scope limit: `collatz_conjecture_closed = false`, `wall3_q1_closed = false`. -/
 theorem subdoubleexp_prop117_and_stationary_chi2_core :
     (∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℕ, 1 ≤ A → ∀ N m : ℕ, 1 ≤ N →
-      N - m ≤ stageK N ((Nat.log 2 N) / 16) →
+      m ≤ N → N - m ≤ stageK N ((Nat.log 2 N) / 16) →
       ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val → ∀ θ : ℝ,
         ‖syracTwistedCharAt θ N m ξ‖ ≤
           Real.exp (c₀ * (A : ℝ) ^ ((5 : ℝ) / 2)) * (N : ℝ) ^ (-(A : ℝ))) ∧
@@ -476,7 +476,8 @@ theorem subdoubleexp_prop117_and_stationary_chi2_core :
           ((coprimeModP 3 (1 + M)).card : ℝ) ≤
           C * Real.exp (-c_s * (Real.log ((M + 2 : ℕ) : ℝ)) ^ ((5 : ℝ) / 3)) +
           (25 / 49 : ℝ) * ((coldSet 3 c 1 M B).card : ℝ) / ((coprimeModP 3 (1 + M)).card : ℝ))) :=
-  ⟨CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp_subgap,
+  ⟨by obtain ⟨c₀, hc₀, h⟩ := CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp_subgap
+      exact ⟨c₀, hc₀, fun A hA N m hN _hm hNm ξ hξ θ => h A hA N m hN hNm ξ hξ θ⟩,
    twisted_liftDiffC_l1_subdouble_exp_decay CollatzAnalytic.tao_twisted_proposition_1_17_subdouble_exp,
    fun hc => p3_a1_l1_and_nu_chi2_stretched_log_decay hc,
    fun hc => p3_a1_warm_gibbs_chi2_and_delta_stretched_log_decay hc⟩

@@ -86,6 +86,8 @@ theorem rm_subeig_induction_neg_moment {p k : ℕ} {c : ℤ} {α β lam : ℝ} {
     (hstat_pos : ∀ r ∈ coprimeModP p k, 0 < statSyracuseDensity p c α (k - 1) r)
     (hsub : ∀ r ∈ coprimeModP p k, lam * w r ≤ rmOp p c k α β w r) :
     (∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, gibbsZ p c α (k - 1 + n) β ≤ C * lam ^ (-β * (n : ℝ))) ∧
+    Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+      (fun M : ℕ => Real.log (gibbsZ p c α M β) / ((M : ℝ) * Real.log (p : Real))) ∧
     Filter.limsup (fun M : ℕ => Real.log (gibbsZ p c α M β) / ((M : ℝ) * Real.log (p : Real)))
       Filter.atTop ≤ -β * Real.log lam / Real.log (p : Real) := by
   have hne := coprimeModP_nonempty hp hk
@@ -205,7 +207,13 @@ theorem rm_subeig_induction_neg_moment {p k : ℕ} {c : ℤ} {α β lam : ℝ} {
       rw [← Finset.sum_div, statSyracuseDensity_avg_eq_one hp hp_odd hc hα M,
           div_self hcard_pos.ne', Real.one_rpow] at hj
       unfold gibbsZ; rwa [Finset.sum_div])
-  exact (Filter.limsup_le_limsup hev hcob hlim_rhs.isBoundedUnder_le).trans_eq hlim_rhs.limsup_eq
+  have hbdd_le : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+      (fun M : ℕ => Real.log (gibbsZ p c α M β) / ((M : ℝ) * Real.log (p : Real))) := by
+    rcases hlim_rhs.isBoundedUnder_le with ⟨b, hb⟩
+    refine ⟨b, Filter.eventually_map.mpr ?_⟩
+    filter_upwards [hev, Filter.eventually_map.mp hb] with M h1 h2
+    exact h1.trans h2
+  exact ⟨hbdd_le, (Filter.limsup_le_limsup hev hcob hlim_rhs.isBoundedUnder_le).trans_eq hlim_rhs.limsup_eq⟩
 
 /-- **Universal `β = ∞` Reverse-Minkowski Sub-Eigenvector Induction.** -/
 theorem rm_subeig_induction_inf {p k : ℕ} {α lam : ℝ} {w : ℕ → ℝ}

@@ -35067,11 +35067,12 @@ CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_
         1 ≤ A →
           ∀ (N m : ℕ),
             1 ≤ N →
-              N - m ≤ CollatzAnalytic.stageK N (Nat.log 2 N / 16) →
-                ∀ (ξ : ZMod (3 ^ N)),
-                  ¬3 ∣ ξ.val →
-                    ∀ (θ : ℝ),
-                      ‖CollatzAnalytic.syracTwistedCharAt θ N m ξ‖ ≤ Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
+              m ≤ N →
+                N - m ≤ CollatzAnalytic.stageK N (Nat.log 2 N / 16) →
+                  ∀ (ξ : ZMod (3 ^ N)),
+                    ¬3 ∣ ξ.val →
+                      ∀ (θ : ℝ),
+                        ‖CollatzAnalytic.syracTwistedCharAt θ N m ξ‖ ≤ Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
   (∃ c₁,
       0 < c₁ ∧
         ∀ (p_deg : ℕ),
@@ -35203,13 +35204,17 @@ CollatzSynthesis.SubDoubleExpStationaryChi2.subdoubleexp_prop117_and_stationary_
                                 CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ p c α (k - 1 + n)
                                     β ≤
                                   C * lam ^ (-β * ↑n)) ∧
-                          Filter.limsup
-                              (fun M =>
-                                Real.log
-                                    (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ p c α M β) /
-                                  (↑M * Real.log ↑p))
-                              Filter.atTop ≤
-                            -β * Real.log lam / Real.log ↑p
+                          (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun M =>
+                              Real.log
+                                  (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ p c α M β) /
+                                (↑M * Real.log ↑p)) ∧
+                            Filter.limsup
+                                (fun M =>
+                                  Real.log
+                                      (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ p c α M β) /
+                                    (↑M * Real.log ↑p))
+                                Filter.atTop ≤
+                              -β * Real.log lam / Real.log ↑p
 @CollatzAnalytic.ReverseMinkowskiInductionAndBarrier.rm_subeig_induction_inf : ∀ {p k : ℕ} {α lam : ℝ} {w : ℕ → ℝ},
   Nat.Prime p →
     p % 2 = 1 →
@@ -35270,19 +35275,25 @@ CollatzAnalytic.ReverseMinkowskiCertificates.p3_a1_k3_rm_certificates : 1 -
     1 - Real.log (23 / 40) / Real.log 3 ∧
   1 - Real.log (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1) / Real.log 3 ≤
       1 - Real.log (89 / 125) / Real.log 3 ∧
-    1 - Real.log (89 / 125) / Real.log 3 < 1821173 / 1000000 ∧
-      Filter.limsup
-            (fun M =>
-              Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 1) /
-                (↑M * Real.log 3))
-            Filter.atTop ≤
-          -Real.log (881 / 1000) / Real.log 3 ∧
-        Filter.limsup
-            (fun M =>
-              Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 2) /
-                (↑M * Real.log 3))
-            Filter.atTop ≤
-          -2 * Real.log (851 / 1000) / Real.log 3
+    1 - Real.log (89 / 125) / Real.log 3 < 1309189 / 1000000 ∧
+      ((Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun M =>
+            Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 1) /
+              (↑M * Real.log 3)) ∧
+          Filter.limsup
+              (fun M =>
+                Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 1) /
+                  (↑M * Real.log 3))
+              Filter.atTop ≤
+            -Real.log (881 / 1000) / Real.log 3) ∧
+        (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun M =>
+            Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 2) /
+              (↑M * Real.log 3)) ∧
+          Filter.limsup
+              (fun M =>
+                Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 2) /
+                  (↑M * Real.log 3))
+              Filter.atTop ≤
+            -2 * Real.log (851 / 1000) / Real.log 3
 CollatzSynthesis.UntruncatedStationaryChi2Core.p3_all_c_uniform_gibbsZ_q0 : ∃ q₀ C₀,
   0 < q₀ ∧
     0 < C₀ ∧
@@ -35321,33 +35332,31 @@ CollatzSynthesis.UntruncatedStationaryChi2Core.p3_all_c_uniform_gibbsZ_q0 : ∃ 
                   (5 / 7 + 25 / 49 * C₀) * L_M ^ ((q₀ - β) / (1 + q₀))
 @CollatzSynthesis.UntruncatedStationaryChi2Core.p3_a1_untruncated_haar_chi2_stretched_log_closure : ∀ {c : ℤ},
   ¬3 ∣ c →
-    ∃ q₀ C₀,
+    ∃ q₀,
       0 < q₀ ∧
-        0 < C₀ ∧
-          (∀ (β : ℝ),
-              0 ≤ β →
-                β < q₀ →
-                  ∃ C' c'_s,
-                    0 < C' ∧
-                      0 < c'_s ∧
-                        ∀ (M : ℕ),
-                          (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
-                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M x₀ ^
-                                    (-β) *
-                                  CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c 1 M
-                                    x₀) /
-                              ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
-                            C' * Real.exp (-c'_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
-            ∀ (β : ℝ),
-              0 < β →
-                β < q₀ →
-                  ∃ C c_s,
-                    0 < C ∧
-                      0 < c_s ∧
-                        ∀ (M : ℕ),
-                          1 ≤ M →
-                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M β ≤
-                              C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))
+        (∀ (β : ℝ),
+            0 ≤ β →
+              β < q₀ →
+                ∃ C' c'_s,
+                  0 < C' ∧
+                    0 < c'_s ∧
+                      ∀ (M : ℕ),
+                        (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M x₀ ^
+                                  (-β) *
+                                CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c 1 M x₀) /
+                            ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                          C' * Real.exp (-c'_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+          ∀ (β : ℝ),
+            0 < β →
+              β < q₀ →
+                ∃ C c_s,
+                  0 < C ∧
+                    0 < c_s ∧
+                      ∀ (M : ℕ),
+                        1 ≤ M →
+                          CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M β ≤
+                            C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))
 CollatzSynthesis.UntruncatedStationaryChi2Core.beta_ge_q0_tilted_chi2_foil_witness : ∀ (m : ℕ),
   2 ≤ m →
     have hc_v := 1 / ↑m ^ 2;
@@ -35398,50 +35407,54 @@ CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_
     (∀ {c : ℤ} {α : ℝ}, ¬3 ∣ c → 0 < α → 3 * (2 ^ (-α)) ^ 3 / (1 + (2 ^ (-α)) ^ 2 + (2 ^ (-α)) ^ 4) < 1) ∧
       (1 - Real.log (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1) / Real.log 3 ≤
             1 - Real.log (89 / 125) / Real.log 3 ∧
-          1 - Real.log (89 / 125) / Real.log 3 < 1821173 / 1000000 ∧
-            Filter.limsup
-                  (fun M =>
-                    Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 1) /
-                      (↑M * Real.log 3))
-                  Filter.atTop ≤
-                -Real.log (881 / 1000) / Real.log 3 ∧
-              Filter.limsup
-                  (fun M =>
-                    Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 2) /
-                      (↑M * Real.log 3))
-                  Filter.atTop ≤
-                -2 * Real.log (851 / 1000) / Real.log 3) ∧
+          1 - Real.log (89 / 125) / Real.log 3 < 1309189 / 1000000 ∧
+            ((Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun M =>
+                  Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 1) /
+                    (↑M * Real.log 3)) ∧
+                Filter.limsup
+                    (fun M =>
+                      Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 1) /
+                        (↑M * Real.log 3))
+                    Filter.atTop ≤
+                  -Real.log (881 / 1000) / Real.log 3) ∧
+              (Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop fun M =>
+                  Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 2) /
+                    (↑M * Real.log 3)) ∧
+                Filter.limsup
+                    (fun M =>
+                      Real.log (CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsZ 3 1 1 M 2) /
+                        (↑M * Real.log 3))
+                    Filter.atTop ≤
+                  -2 * Real.log (851 / 1000) / Real.log 3) ∧
         (∀ {c : ℤ},
             ¬3 ∣ c →
-              ∃ q₀ C₀,
+              ∃ q₀,
                 0 < q₀ ∧
-                  0 < C₀ ∧
-                    (∀ (β : ℝ),
-                        0 ≤ β →
-                          β < q₀ →
-                            ∃ C' c'_s,
-                              0 < C' ∧
-                                0 < c'_s ∧
-                                  ∀ (M : ℕ),
-                                    (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
-                                          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c
-                                                1 M x₀ ^
-                                              (-β) *
-                                            CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3
-                                              c 1 M x₀) /
-                                        ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
-                                      C' * Real.exp (-c'_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
-                      ∀ (β : ℝ),
-                        0 < β →
-                          β < q₀ →
-                            ∃ C c_s,
-                              0 < C ∧
-                                0 < c_s ∧
-                                  ∀ (M : ℕ),
-                                    1 ≤ M →
-                                      CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M
-                                          β ≤
-                                        C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+                  (∀ (β : ℝ),
+                      0 ≤ β →
+                        β < q₀ →
+                          ∃ C' c'_s,
+                            0 < C' ∧
+                              0 < c'_s ∧
+                                ∀ (M : ℕ),
+                                  (∑ x₀ ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M),
+                                        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1
+                                              M x₀ ^
+                                            (-β) *
+                                          CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.tangentChi2 3 c
+                                            1 M x₀) /
+                                      ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M)).card ≤
+                                    C' * Real.exp (-c'_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
+                    ∀ (β : ℝ),
+                      0 < β →
+                        β < q₀ →
+                          ∃ C c_s,
+                            0 < C ∧
+                              0 < c_s ∧
+                                ∀ (M : ℕ),
+                                  1 ≤ M →
+                                    CollatzAnalytic.KrasikovMultistepTreeDoublingAndWarmGibbsCore.gibbsDelta 3 c 1 M β ≤
+                                      C * Real.exp (-c_s * Real.log ↑(M + 2) ^ (5 / 3))) ∧
           ∀ (m : ℕ), 2 ≤ m → (1 / ↑m ^ 2) ^ (-(1 / 2)) * (38 / 147) / ↑m = 38 / 147
 'CollatzSynthesis.UntruncatedStationaryChi2Core.rm_operator_and_untruncated_chi2_core' depends on axioms: [propext,
  Classical.choice,
@@ -35757,12 +35770,13 @@ CollatzAnalytic.tao_twisted_proposition_1_17_p5_twin_interval_nonvacuity_witness
                 1 ≤ A →
                   ∀ (N m : ℕ),
                     1 ≤ N →
-                      N - m ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) →
-                        ∀ (ξ : ZMod (5 ^ N)),
-                          ¬5 ∣ ξ.val →
-                            ∀ (θ : ℝ),
-                              ‖CollatzAnalytic.syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
-                                Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)
+                      m ≤ N →
+                        N - m ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) →
+                          ∀ (ξ : ZMod (5 ^ N)),
+                            ¬5 ∣ ξ.val →
+                              ∀ (θ : ℝ),
+                                ‖CollatzAnalytic.syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
+                                  Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)
 CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core : (∀ {q₀ : ℝ},
     163 / 256 ≤ q₀ →
       q₀ ≤ 327 / 512 →
@@ -35774,12 +35788,13 @@ CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core : (∀ {q₀ : �
                   1 ≤ A →
                     ∀ (N m : ℕ),
                       1 ≤ N →
-                        N - m ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) →
-                          ∀ (ξ : ZMod (5 ^ N)),
-                            ¬5 ∣ ξ.val →
-                              ∀ (θ : ℝ),
-                                ‖CollatzAnalytic.syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
-                                  Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
+                        m ≤ N →
+                          N - m ≤ CollatzAnalytic.stageKDiv 99 200 N (Nat.log 2 N / M_div) →
+                            ∀ (ξ : ZMod (5 ^ N)),
+                              ¬5 ∣ ξ.val →
+                                ∀ (θ : ℝ),
+                                  ‖CollatzAnalytic.syracTwistedCharAtP5 q₀ θ N m ξ‖ ≤
+                                    Real.exp (c₀ * ↑A ^ (5 / 2)) * ↑N ^ (-↑A)) ∧
   (∀ {M_div N : ℕ},
       16 ≤ M_div →
         1 ≤ N →

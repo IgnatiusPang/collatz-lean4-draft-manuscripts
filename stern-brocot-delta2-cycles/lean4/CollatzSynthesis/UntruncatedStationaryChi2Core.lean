@@ -250,7 +250,7 @@ Completely removes `SB #726`'s conditional `coldSet` and `gibbsZ ≤ C₀` hypot
 1. Untruncated `E_Haar[H_M^{-β} χ²_M]` for all `0 ≤ β < q₀` (including `β = 0`, `E_Haar[χ²_M]`).
 2. Unconditional `gibbsDelta 3 c 1 M β` for all `0 < β < q₀`. -/
 theorem p3_a1_untruncated_haar_chi2_stretched_log_closure {c : ℤ} (hc : ¬ ((3 : ℤ) ∣ c)) :
-    ∃ q₀ C₀ : ℝ, 0 < q₀ ∧ 0 < C₀ ∧
+    ∃ q₀ : ℝ, 0 < q₀ ∧
       (∀ β : ℝ, 0 ≤ β → β < q₀ → ∃ C' c'_s : ℝ, 0 < C' ∧ 0 < c'_s ∧ ∀ M : ℕ,
         (∑ x₀ ∈ coprimeModP 3 (1 + M), (statSyracuseDensity 3 c 1 M x₀) ^ (-β) * tangentChi2 3 c 1 M x₀) /
           ((coprimeModP 3 (1 + M)).card : ℝ) ≤
@@ -261,7 +261,7 @@ theorem p3_a1_untruncated_haar_chi2_stretched_log_closure {c : ℤ} (hc : ¬ ((3
   obtain ⟨q₀, C₀, hq₀, hC₀, hZ_all⟩ := p3_all_c_uniform_gibbsZ_q0
   have hZ := hZ_all hc
   obtain ⟨C_l1, c_s, hCl1, hc_s, hl1⟩ := p3_a1_l1_and_nu_chi2_stretched_log_decay hc
-  refine ⟨q₀, C₀, hq₀, hC₀, ?_, ?_⟩
+  refine ⟨q₀, hq₀, ?_, ?_⟩
   · intro β hβ0 hβq
     set θ : ℝ := (q₀ - β) / (1 + q₀)
     have hθ_pos : 0 < θ := div_pos (sub_pos.mpr hβq) (by linarith)
@@ -362,13 +362,17 @@ theorem rm_operator_and_untruncated_chi2_core :
       3 * ((2 : ℝ) ^ (-α)) ^ 3 / (1 + ((2 : ℝ) ^ (-α)) ^ 2 + ((2 : ℝ) ^ (-α)) ^ 4) < 1) ∧
     (1 - Real.log (feketeKrasikovFloor 3 1) / Real.log 3 ≤
       1 - Real.log (89 / 125 : ℝ) / Real.log 3 ∧
-      1 - Real.log (89 / 125 : ℝ) / Real.log 3 < 1821173 / 1000000 ∧
-      Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
-        -Real.log (881 / 1000 : ℝ) / Real.log 3 ∧
-      Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
-        -2 * Real.log (851 / 1000 : ℝ) / Real.log 3) ∧
+      1 - Real.log (89 / 125 : ℝ) / Real.log 3 < 1309189 / 1000000 ∧
+      (Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+          (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) ∧
+        Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 1) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
+          -Real.log (881 / 1000 : ℝ) / Real.log 3) ∧
+      (Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+          (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) ∧
+        Filter.limsup (fun M : ℕ => Real.log (gibbsZ 3 1 1 M 2) / ((M : ℝ) * Real.log 3)) Filter.atTop ≤
+          -2 * Real.log (851 / 1000 : ℝ) / Real.log 3)) ∧
     (∀ {c : ℤ}, ¬ ((3 : ℤ) ∣ c) →
-      ∃ q₀ C₀ : ℝ, 0 < q₀ ∧ 0 < C₀ ∧
+      ∃ q₀ : ℝ, 0 < q₀ ∧
         (∀ β : ℝ, 0 ≤ β → β < q₀ → ∃ C' c'_s : ℝ, 0 < C' ∧ 0 < c'_s ∧ ∀ M : ℕ,
           (∑ x₀ ∈ coprimeModP 3 (1 + M), (statSyracuseDensity 3 c 1 M x₀) ^ (-β) * tangentChi2 3 c 1 M x₀) /
             ((coprimeModP 3 (1 + M)).card : ℝ) ≤
