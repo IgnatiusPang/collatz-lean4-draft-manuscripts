@@ -37,6 +37,7 @@ import CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore
 import CollatzAnalytic.PadicMellinAndSaddleSharpnessCore
 import CollatzAnalytic.TwinRootOpNormBarrierCore
 import CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore
+import CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -71,7 +72,11 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#729` (`Section7P5SubDoubleExpProp117`),
 - `#730` (`KirchhoffHolderJacobianDichotomyAndP5TwinCore`),
 - `#731` (`OddPrimeLqCollisionTrichotomyBase`, `OddPrimeLqCollisionTrichotomyCore`), and
-- `#732` (`KrasikovSharpThetaQPhaseBoundaryCore`).
+- `#732` (`KrasikovSharpThetaQPhaseBoundaryCore`),
+- `#733` (`PadicMellinAndSaddleSharpnessCore`),
+- `#734` (`TwinRootOpNormBarrierCore`),
+- `#735` (`PadicCosetTensorAndAmenableBarrierCore`), and
+- `#736` (`PostAmenableIdentitiesAndParityRuleCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -289,5 +294,26 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.AmenableAffZpTwoStepBarrierBase.mu_am_minus_l_h2_wc_p_ge_threshold_gt_one_witnesses
 #check @CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core
 #print axioms CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core
+
+-- Standalone Post-Amenable Full-Space Identity, All-w p = 3 Level-1 Formula, Cauchy-Schwarz Lag-Energy Bounds, Finite-Level Chi-Squared Surrogate Barrier, & Mod-p a_1 Parity Selection Rule (#736, 4 files <= 650/600/600/300L, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p3
+#check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p5
+#check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p7
+#check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p11
+#check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p13
+#check @CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpOp_eq_klCycleSum_div_kirchhoffLamP
+#check @CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter_eq_statSyracuseDensity
+#check @CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpOp_three_v1_to_v2_norm_sq_exact
+#check @CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpOp_lag_energy_cauchy_schwarz_exact_bound
+#check @CollatzAnalytic.FiniteLevelChiSqSurrogateBarrierBase.chi_sq_martingale_energy_identity
+#check @CollatzAnalytic.FiniteLevelChiSqSurrogateBarrierBase.statSyracuseDensity_chi_sq_witness_p3_exact
+#check @CollatzAnalytic.FiniteLevelChiSqSurrogateBarrierBase.statSyracuseDensity_chi_sq_witnesses_p5_p11_p13
+#check @CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ramanujan_sum_prime_pow_eq_zero_of_not_dvd
+#check @CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.nonmatch_total_primitive_sum_eq_zero
+#check @CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.modp_one_step_a1_unique_vanishing_class
+#check @CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.p3_a1_even_vanishes_identically
+#check @CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.p5_twin_a1_three_mod_four_vanishes_identically
+#check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core
+#print axioms CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/

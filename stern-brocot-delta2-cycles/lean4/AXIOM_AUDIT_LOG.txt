@@ -36877,6 +36877,343 @@ CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_am
 'CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore.padic_coset_tensor_and_amenable_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p3 : (have x := ⋯;
+  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+      (CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter 3 1 ⋯ ⋯ ⋯ (2 ^ (-1)) 0) =
+    10 / 9) ∧
+  (have x := ⋯;
+    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+        (CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter 3 1 ⋯ ⋯ ⋯ (2 ^ (-1)) 1) =
+      10 / 7) ∧
+    (have x := ⋯;
+      ∃ f,
+        CollatzAnalytic.PadicMellinFactorisationBase.inVM 3 1 f ∧
+          0 < CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f ∧
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                  (CollatzAnalytic.PadicMellinFactorisationBase.kpOp 3 1 1 ⋯ ⋯ ⋯ (1 / 2) f) /
+                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f =
+              5 / 7) ∧
+      (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 2,
+              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 1 r ^ 2 /
+                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 0 (r % 3 ^ 1)) /
+            ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 2).card =
+          9 / 7 ∧
+        (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 3,
+                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 2 r ^ 2 /
+                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 1 (r % 3 ^ 2)) /
+              ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 3).card =
+            128897 / 106799 ∧
+          ∀ (a₁ : ℕ), ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' 3 ⋯ 1 1 a₁ ↔ a₁ % 2 = 0
+CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p5 : 1 <
+    (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 2,
+        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 5 1
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 1 r ^
+            2 /
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 5 1
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 0 (r % 5 ^ 1)) /
+      ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 2).card ∧
+  (∀ (a₁ : ℕ), ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' 5 ⋯ 3 4 a₁ ↔ a₁ % 4 = 3) ∧
+    ∀ (a₁ : ℕ), ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' 5 ⋯ 3 1 a₁ ↔ a₁ % 4 = 0
+CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p7 : (have x := ⋯;
+  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+      (CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter 7 1 ⋯ ⋯ ⋯ (2 ^ (-1)) 0) =
+    (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1,
+        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 7 1 1 0 r ^ 2) /
+      ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1).card) ∧
+  ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs 7 2,
+      CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow 7 2
+        (↑ξ.val * ↑(CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.shiftedPairDiff 7 2 ⋯ 1 1 0 0).val) =
+    0
+CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p11 : (∀ (p : ℕ),
+    p = 11 →
+      1 <
+        (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2,
+            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 1 r ^
+                2 /
+              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 0 (r % p ^ 1)) /
+          ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2).card) ∧
+  ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs 11 2,
+      CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow 11 2 (↑ξ.val * 1) =
+    0
+CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.sb736_nonvacuity_witness_p13 : (∀ (p : ℕ),
+    p = 13 →
+      1 <
+        (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2,
+            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 1 r ^
+                2 /
+              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 0 (r % p ^ 1)) /
+          ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2).card) ∧
+  ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs 13 2,
+      CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow 13 2 (↑ξ.val * 1) =
+    0
+@CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpOp_eq_klCycleSum_div_kirchhoffLamP : ∀ {p m : ℕ} {c : ℤ}
+  {α : ℝ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+  1 ≤ m →
+    0 < α →
+      ∀ [inst : NeZero (p ^ m)] [inst_1 : NeZero (p ^ (m + 1))] (f : ℕ → ℝ) (r : (ZMod (p ^ (m + 1)))ˣ),
+        CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc (2 ^ (-α)) (fun y => ↑(f (↑y).val)) r =
+          ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum p c (m + 1) α f (↑r).val /
+              CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p α)
+@CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter_eq_statSyracuseDensity : ∀ {p : ℕ} {c : ℤ} {α : ℝ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+  0 < α →
+    ∀ (M : ℕ) (r : (ZMod (p ^ (1 + M)))ˣ),
+      CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter p c hp hp_odd hc (2 ^ (-α)) M r =
+        ↑(CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M (↑r).val)
+@CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpOp_three_v1_to_v2_norm_sq_exact : ∀ {c : ℤ} (hc : ¬3 ∣ c)
+  {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ {f : (ZMod (3 ^ 1))ˣ → ℂ},
+        CollatzAnalytic.PadicMellinFactorisationBase.inVM 3 1 f →
+          0 < CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f →
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                (CollatzAnalytic.PadicMellinFactorisationBase.kpOp 3 c 1 ⋯ ⋯ hc w f) =
+              3 * (1 - w) ^ 2 * (1 + w ^ 2) / (1 + w ^ 2 + w ^ 4) *
+                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f
+@CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpOp_lag_energy_cauchy_schwarz_exact_bound : ∀ {p m : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+  1 ≤ m →
+    ∀ {w : ℝ},
+      0 < w →
+        w < 1 →
+          ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))] {f : (ZMod (p ^ m))ˣ → ℂ},
+            CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+              0 < CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f →
+                have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (m + 1) hp_odd;
+                have qCod := dCod / d₁;
+                |CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                        (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w f) -
+                      CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w * ((1 + w ^ dCod) / (1 - w ^ dCod)) *
+                        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f| ≤
+                  2 * CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w *
+                          CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f /
+                        (1 - w ^ dCod) *
+                      √(w ^ (2 * d₁) * (1 - w ^ (2 * (qCod - 1) * d₁)) / (1 - w ^ (2 * d₁))) *
+                    √(∑ r ∈ Finset.Ico 1 qCod,
+                        ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c m (r * d₁) f‖ ^ 2)
+@CollatzAnalytic.FiniteLevelChiSqSurrogateBarrierBase.chi_sq_martingale_energy_identity : ∀ {Ω₀ : Type u_1}
+  {Ω : Type u_2} [inst : Fintype Ω₀] [inst_1 : Fintype Ω] (π : Ω → Ω₀) (p : Ω → ℝ) (H₀ : Ω₀ → ℝ) (H₁ : Ω → ℝ),
+  (∀ (x : Ω₀), 0 < H₀ x) →
+    ∑ x, H₀ x * ∑ y with π y = x, p y = 1 →
+      (∀ (x : Ω₀), ∑ y with π y = x, p y * H₁ y = H₀ x * ∑ y with π y = x, p y) →
+        ∑ y, p y * (H₁ y ^ 2 / H₀ (π y)) = 1 + ∑ y, p y * ((H₁ y - H₀ (π y)) ^ 2 / H₀ (π y))
+CollatzAnalytic.FiniteLevelChiSqSurrogateBarrierBase.statSyracuseDensity_chi_sq_witness_p3_exact : (∑
+        r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 2,
+        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 1 r ^ 2 /
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 0 (r % 3 ^ 1)) /
+      ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 2).card =
+    9 / 7 ∧
+  (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 3,
+        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 2 r ^ 2 /
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 1 (r % 3 ^ 2)) /
+      ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 3).card =
+    128897 / 106799
+CollatzAnalytic.FiniteLevelChiSqSurrogateBarrierBase.statSyracuseDensity_chi_sq_witnesses_p5_p11_p13 : ∀
+  p ∈ {5, 11, 13},
+  1 <
+    (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2,
+        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 1 r ^
+            2 /
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 0 (r % p ^ 1)) /
+      ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2).card
+@CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ramanujan_sum_prime_pow_eq_zero_of_not_dvd : ∀ {p k : ℕ},
+  Nat.Prime p →
+    2 ≤ k →
+      ∀ {u : ℤ},
+        ¬↑p ∣ u →
+          ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs p k,
+              CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow p k (↑ξ.val * u) =
+            0
+@CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.nonmatch_total_primitive_sum_eq_zero : ∀ {p k : ℕ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1),
+      2 ≤ k →
+        ∀ (c : ℤ) (Δ : ℕ) (S : Finset (ℕ × ℕ)) (wt : ℕ × ℕ → ℂ),
+          (∀ pair ∈ S,
+              CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.isNonMatchModP p hp_odd c Δ pair.1 pair.2) →
+            ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs p k,
+                ∑ pair ∈ S,
+                  wt pair *
+                    CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow p k
+                      (↑ξ.val *
+                        ↑(CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.shiftedPairDiff p k hp_odd c Δ pair.1
+                              pair.2).val) =
+              0
+@CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.modp_one_step_a1_unique_vanishing_class : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1),
+      orderOf (CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.twoUnitModP p hp_odd) = p - 1 →
+        ∀ (c : ℤ),
+          ↑c ≠ 0 →
+            ∀ (Δ : ℕ),
+              ∃! r₀,
+                r₀ < p - 1 ∧
+                  ∀ (a₁ : ℕ),
+                    ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' p hp_odd c Δ a₁ ↔
+                      a₁ % (p - 1) = r₀
+CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.p3_a1_even_vanishes_identically : (∀ (a₁ : ℕ),
+    ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' 3 ⋯ 1 1 a₁ ↔ a₁ % 2 = 0) ∧
+  ∀ (k : ℕ),
+    2 ≤ k →
+      ∀ (a₁ : ℕ),
+        a₁ % 2 = 0 →
+          ∀ (S' : Finset ℕ) (wt : ℕ → ℂ),
+            ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs 3 k,
+                ∑ a' ∈ S',
+                  wt a' *
+                    CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow 3 k
+                      (↑ξ.val *
+                        ↑(CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.shiftedPairDiff 3 k ⋯ 1 1 a₁
+                              a').val) =
+              0
+CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.p5_twin_a1_three_mod_four_vanishes_identically : (∀ (a₁ : ℕ),
+    ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' 5 ⋯ 3 4 a₁ ↔ a₁ % 4 = 3) ∧
+  ∀ (k : ℕ),
+    2 ≤ k →
+      ∀ (a₁ : ℕ),
+        a₁ % 4 = 3 →
+          ∀ (S' : Finset ℕ) (wt : ℕ → ℂ),
+            ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs 5 k,
+                ∑ a' ∈ S',
+                  wt a' *
+                    CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow 5 k
+                      (↑ξ.val *
+                        ↑(CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.shiftedPairDiff 5 k ⋯ 3 4 a₁
+                              a').val) =
+              0
+CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core : (∀
+    {p m : ℕ} {c : ℤ} {α : ℝ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+    1 ≤ m →
+      0 < α →
+        ∀ [inst : NeZero (p ^ m)] [inst_1 : NeZero (p ^ (m + 1))] (f : ℕ → ℝ) (r : (ZMod (p ^ (m + 1)))ˣ),
+          CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc (2 ^ (-α)) (fun y => ↑(f (↑y).val)) r =
+            ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum p c (m + 1) α f (↑r).val /
+                CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p α)) ∧
+  (∀ {p : ℕ} {c : ℤ} {α : ℝ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+      0 < α →
+        ∀ (M : ℕ) (r : (ZMod (p ^ (1 + M)))ˣ),
+          CollatzAnalytic.PostAmenableFullSpaceAndLagEnergyBase.kpFullIter p c hp hp_odd hc (2 ^ (-α)) M r =
+            ↑(CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M (↑r).val)) ∧
+    (∀ {c : ℤ} (hc : ¬3 ∣ c) {w : ℝ},
+        0 < w →
+          w < 1 →
+            ∀ {f : (ZMod (3 ^ 1))ˣ → ℂ},
+              CollatzAnalytic.PadicMellinFactorisationBase.inVM 3 1 f →
+                0 < CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f →
+                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                        (CollatzAnalytic.PadicMellinFactorisationBase.kpOp 3 c 1 ⋯ ⋯ hc w f) =
+                      3 * (1 - w) ^ 2 * (1 + w ^ 2) / (1 + w ^ 2 + w ^ 4) *
+                        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f ∧
+                    (1 - w ^ 4) / (1 + w ^ 2 + w ^ 4) < 1) ∧
+      (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+          1 ≤ m →
+            ∀ {w : ℝ},
+              0 < w →
+                w < 1 →
+                  ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))]
+                    {f : (ZMod (p ^ m))ˣ → ℂ},
+                    CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+                      0 < CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f →
+                        have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                        have dCod := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (m + 1) hp_odd;
+                        have qCod := dCod / d₁;
+                        |CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                                (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w f) -
+                              CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w *
+                                  ((1 + w ^ dCod) / (1 - w ^ dCod)) *
+                                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f| ≤
+                          2 * CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w *
+                                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f /
+                                (1 - w ^ dCod) *
+                              √(w ^ (2 * d₁) * (1 - w ^ (2 * (qCod - 1) * d₁)) / (1 - w ^ (2 * d₁))) *
+                            √(∑ r ∈ Finset.Ico 1 qCod,
+                                ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c m (r * d₁) f‖ ^ 2)) ∧
+        (∀ {p M : ℕ} {c : ℤ} {α : ℝ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                ¬↑p ∣ c →
+                  0 < α →
+                    (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                        0 < CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M u) →
+                      have N := ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1)).card;
+                      (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1),
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                                    r ^
+                                  2 /
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                  (r % p ^ (1 + M))) /
+                            N =
+                          1 +
+                            (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1),
+                                (CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                                        r -
+                                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                        (r % p ^ (1 + M))) ^
+                                    2 /
+                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                    (r % p ^ (1 + M))) /
+                              N ∧
+                        ((∃ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1),
+                            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1) r ≠
+                              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                (r % p ^ (1 + M))) →
+                          1 <
+                            (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M + 1),
+                                CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α (M + 1)
+                                      r ^
+                                    2 /
+                                  CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                                    (r % p ^ (1 + M))) /
+                              N)) ∧
+          (∀ {p k : ℕ},
+              Nat.Prime p →
+                ∀ (hp_odd : p % 2 = 1),
+                  2 ≤ k →
+                    ∀ (c : ℤ) (Δ : ℕ) (S : Finset (ℕ × ℕ)) (wt : ℕ × ℕ → ℂ),
+                      (∀ pair ∈ S,
+                          CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.isNonMatchModP p hp_odd c Δ pair.1
+                            pair.2) →
+                        ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs p k,
+                            ∑ pair ∈ S,
+                              wt pair *
+                                CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow p k
+                                  (↑ξ.val *
+                                    ↑(CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.shiftedPairDiff p k
+                                          hp_odd c Δ pair.1 pair.2).val) =
+                          0) ∧
+            (∀ {p : ℕ},
+                Nat.Prime p →
+                  ∀ (hp_odd : p % 2 = 1),
+                    orderOf (CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.twoUnitModP p hp_odd) = p - 1 →
+                      ∀ (c : ℤ),
+                        ↑c ≠ 0 →
+                          ∀ (Δ : ℕ),
+                            ∃! r₀,
+                              r₀ < p - 1 ∧
+                                ∀ (a₁ : ℕ),
+                                  ¬CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.hasMatchingA' p hp_odd c Δ
+                                        a₁ ↔
+                                    a₁ % (p - 1) = r₀) ∧
+              ∀ p ∈ {5, 11, 13},
+                1 <
+                  (∑ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2,
+                      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 1 r ^
+                          2 /
+                        CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1
+                          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p) 0 (r % p ^ 1)) /
+                    ↑(CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2).card
+'CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
