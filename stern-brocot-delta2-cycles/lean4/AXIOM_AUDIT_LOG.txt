@@ -36343,6 +36343,240 @@ CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpn
 'CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.TwinRootOpNormBarrierCore.twinRoot_opNorm_upper_bound_d1 : ∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p)
+  (hp_odd : p % 2 = 1),
+  5 ≤ p →
+    ∀ (hc : ¬↑p ∣ c),
+      1 ≤ m →
+        ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))] {f : (ZMod (p ^ m))ˣ → ℂ},
+          CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+            have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW p) f) ≤
+              CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p d₁ *
+                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f
+@CollatzAnalytic.TwinRootOpNormBarrierCore.twinRoot_u1_orbit_avg_prim_max_le_twinBoundD1 : ∀ {p m : ℕ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+  5 ≤ p →
+    ∀ (hm : 1 ≤ m) [NeZero p] [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))],
+      have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+      have hP := ⋯;
+      ((CollatzAnalytic.PadicMellinFactorisationBase.primChars p (m + 1)).sup' hP fun χ =>
+          (↑(p - 1))⁻¹ *
+            ∑ ψ,
+              ‖CollatzAnalytic.PadicMellinFactorisationBase.mellinLam p
+                    (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW p)
+                    (χ * (DirichletCharacter.changeLevel ⋯) ψ)‖ ^
+                2) ≤
+        CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p d₁
+@CollatzAnalytic.PadicMellinShiftAutocorrBase.mellin_shift_autocorr_d1_upper_bound : ∀ {p m : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+  1 ≤ m →
+    ∀ {w : ℝ},
+      0 < w →
+        w < 1 →
+          ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))] {f : (ZMod (p ^ m))ˣ → ℂ},
+            CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+              have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+              CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                  (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w f) ≤
+                CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p w * ((1 + w ^ d₁) / (1 - w ^ d₁)) *
+                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f
+@CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD1_gt_coth_half_all_odd_p_ge_five : ∀ {p : ℕ} (hp : Nat.Prime p)
+  (hp_odd : p % 2 = 1),
+  5 ≤ p →
+    have x := ⋯;
+    CollatzAnalytic.TwinRootElementaryBoundsBase.cothHalfOverTwo <
+      CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p
+        (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd)
+@CollatzAnalytic.TwinRootElementaryBoundsBase.nonWieferich_boundD2_lt_one_all_p_ge_seven : ∀ {p : ℕ} (hp : Nat.Prime p)
+  (hp_odd : p % 2 = 1),
+  7 ≤ p →
+    ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+      have x := ⋯;
+      CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p
+          (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 2 hp_odd) <
+        1
+@CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy_two_step_exact : ∀ {p n s : ℕ} {c : ℤ} (hp : Nat.Prime p),
+  p % 2 = 1 →
+    ∀ (hn : 4 ≤ n),
+      n ≤ s →
+        ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ (n - 2))] [inst_2 : NeZero (p ^ (n - 1))] [inst_3 : NeZero (p ^ n)]
+          (r₀ : (ZMod (p ^ n))ˣ) (j : ZMod p),
+          CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy p c hp n s
+              (CollatzAnalytic.SignedFixedTotalShellBase.unitFiberShift p n ⋯ hp r₀ j) =
+            ∑ t ∈ Finset.Icc (n - 2) (s - 2),
+              CollatzAnalytic.SignedFixedTotalShellBase.shellTwoStepBlock p c hp n s t r₀ j
+@CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy_n3_boundary_exact : ∀ {p s : ℕ} {c : ℤ} (hp : Nat.Prime p),
+  p % 2 = 1 →
+    ¬↑p ∣ c →
+      3 ≤ s →
+        ∀ [NeZero p] [inst : NeZero (p ^ 2)] [inst_1 : NeZero (p ^ 3)] (r₀ : (ZMod (p ^ 3))ˣ) (j : ZMod p),
+          CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy p c hp 3 s
+              (CollatzAnalytic.SignedFixedTotalShellBase.unitFiberShift p 3 ⋯ hp r₀ j) =
+            ∑ t ∈ Finset.Icc 1 (s - 2),
+              ∑ a₁ ∈ Finset.Icc 1 (s - t - 1),
+                match CollatzAnalytic.SignedFixedTotalShellBase.invSyrStep p c 3 (↑r₀) a₁ with
+                | some r1 =>
+                  match CollatzAnalytic.SignedFixedTotalShellBase.invSyrStepMod2Raw p c r1 (s - t - a₁) with
+                  | some u₀ => CollatzAnalytic.SignedFixedTotalShellBase.deltaTildeOne p c t (u₀ + 2 ^ (s - t) * j)
+                  | none => 0
+                | none => 0
+CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core : (∀ {p : ℕ}
+    [inst : NeZero (p ^ 1)] [NeZero p] (hp_odd : p % 2 = 1),
+    CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd =
+      CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.orderOfTwoModP p) ∧
+  (∀ {p m : ℕ} [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ (m + 1))] (hp_odd : p % 2 = 1),
+      CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣
+        CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (m + 1) hp_odd) ∧
+    (∀ {p m k : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+        1 ≤ m →
+          ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))] {f : (ZMod (p ^ m))ˣ → ℂ},
+            CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+              ¬CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+                ∑ χ ∈ CollatzAnalytic.PadicMellinFactorisationBase.primChars p (m + 1),
+                    ↑(‖CollatzAnalytic.PadicMellinFactorisationBase.mellinFT
+                              (CollatzAnalytic.PadicMellinFactorisationBase.ecOp p c m hp hc f) χ‖ ^
+                          2) *
+                      χ 2 ^ k =
+                  0) ∧
+      (∀ {p m k : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c),
+          1 ≤ m →
+            ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))]
+              {f : (ZMod (p ^ m))ˣ → ℂ},
+              CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+                CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd ∣ k →
+                  ∑ χ ∈ CollatzAnalytic.PadicMellinFactorisationBase.primChars p (m + 1),
+                      ↑(‖CollatzAnalytic.PadicMellinFactorisationBase.mellinFT
+                                  (CollatzAnalytic.PadicMellinFactorisationBase.ecOp p c m hp hc f) χ‖ ^
+                              2 /
+                            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f) *
+                        χ 2 ^ k =
+                    CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c m k f) ∧
+        (∀ {p m k : ℕ} {c : ℤ} (hp : Nat.Prime p) (hc : ¬↑p ∣ c) [inst : NeZero (p ^ m)] (f : (ZMod (p ^ m))ˣ → ℂ),
+            have cUnit := ⋯.unit;
+            (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c m k fun y => f (cUnit⁻¹ * y)) =
+              CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p 1 m k f) ∧
+          (∀ {p : ℕ},
+              5 ≤ p →
+                1 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinU p ∧
+                  1 + 1 / ↑p ≤ CollatzAnalytic.TwinRootElementaryBoundsBase.twinU p ∧
+                    CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p
+                        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW p) =
+                      ↑p ^ CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p /
+                        (2 ^ CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS p + 1)) ∧
+            (∀ {p : ℕ}, 11 ≤ p → CollatzAnalytic.TwinRootElementaryBoundsBase.twinU p < 2) ∧
+              Filter.Tendsto CollatzAnalytic.TwinRootElementaryBoundsBase.twinU Filter.atTop (nhds 1) ∧
+                (∀ {p : ℕ},
+                    Nat.Prime p →
+                      7 ≤ p →
+                        CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p
+                            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW p) <
+                          1) ∧
+                  Filter.Tendsto
+                      (fun p =>
+                        CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst p
+                          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW p))
+                      Filter.atTop (nhds (1 / 2)) ∧
+                    (∀ {p : ℕ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+                        5 ≤ p →
+                          have x := ⋯;
+                          CollatzAnalytic.TwinRootElementaryBoundsBase.cothHalfOverTwo <
+                            CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p
+                              (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd)) ∧
+                      Filter.Tendsto (fun p => CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p (p - 1))
+                          Filter.atTop (nhds CollatzAnalytic.TwinRootElementaryBoundsBase.cothHalfOverTwo) ∧
+                        (∀ {p : ℕ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+                            7 ≤ p →
+                              ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+                                have x := ⋯;
+                                CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p
+                                    (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 2 hp_odd) <
+                                  1) ∧
+                          (∀ {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+                              5 ≤ p →
+                                ∀ (hc : ¬↑p ∣ c),
+                                  1 ≤ m →
+                                    ∀ [inst : NeZero (p ^ 1)] [inst_1 : NeZero (p ^ m)] [inst_2 : NeZero (p ^ (m + 1))]
+                                      {f : (ZMod (p ^ m))ˣ → ℂ},
+                                      CollatzAnalytic.PadicMellinFactorisationBase.inVM p m f →
+                                        CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                                            (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc
+                                              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW p) f) ≤
+                                          CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD p
+                                              (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) *
+                                            CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq f) ∧
+                            (∀ {p n s : ℕ} {c : ℤ} (hp : Nat.Prime p),
+                                2 ≤ n →
+                                  ∀ [inst : NeZero (p ^ n)],
+                                    CollatzAnalytic.PadicMellinFactorisationBase.inVM p n fun r =>
+                                      ↑(CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy p c hp n s r)) ∧
+                              (∀ {p n s : ℕ} {c : ℤ} (hp : Nat.Prime p),
+                                  p % 2 = 1 →
+                                    ∀ (hn : 4 ≤ n),
+                                      n ≤ s →
+                                        ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ (n - 2))]
+                                          [inst_2 : NeZero (p ^ (n - 1))] [inst_3 : NeZero (p ^ n)]
+                                          (r₀ : (ZMod (p ^ n))ˣ) (j : ZMod p),
+                                          CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy p c hp n s
+                                              (CollatzAnalytic.SignedFixedTotalShellBase.unitFiberShift p n ⋯ hp r₀ j) =
+                                            ∑ t ∈ Finset.Icc (n - 2) (s - 2),
+                                              CollatzAnalytic.SignedFixedTotalShellBase.shellTwoStepBlock p c hp n s t
+                                                r₀ j) ∧
+                                (∀ {p n s : ℕ} {c : ℤ} (hp : Nat.Prime p),
+                                    p % 2 = 1 →
+                                      4 ≤ n →
+                                        n ≤ s →
+                                          ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ (n - 2))]
+                                            [inst_2 : NeZero (p ^ (n - 1))] [inst_3 : NeZero (p ^ n)],
+                                            (Finset.univ.sup fun r =>
+                                                  (CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy p c hp n s
+                                                      r).natAbs) ≤
+                                                CollatzAnalytic.SignedFixedTotalShellBase.t2StepSameT p c hp n s ∧
+                                              CollatzAnalytic.SignedFixedTotalShellBase.t2StepSameT p c hp n s ≤
+                                                CollatzAnalytic.SignedFixedTotalShellBase.t2StepTri p c hp n s) ∧
+                                  (∀ {p s : ℕ} {c : ℤ} (hp : Nat.Prime p),
+                                      p % 2 = 1 →
+                                        ¬↑p ∣ c →
+                                          3 ≤ s →
+                                            ∀ [NeZero p] [inst : NeZero (p ^ 2)] [inst_1 : NeZero (p ^ 3)]
+                                              (r₀ : (ZMod (p ^ 3))ˣ) (j : ZMod p),
+                                              CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy p c hp 3 s
+                                                  (CollatzAnalytic.SignedFixedTotalShellBase.unitFiberShift p 3 ⋯ hp r₀
+                                                    j) =
+                                                ∑ t ∈ Finset.Icc 1 (s - 2),
+                                                  ∑ a₁ ∈ Finset.Icc 1 (s - t - 1),
+                                                    match
+                                                      CollatzAnalytic.SignedFixedTotalShellBase.invSyrStep p c 3 (↑r₀)
+                                                        a₁ with
+                                                    | some r1 =>
+                                                      match
+                                                        CollatzAnalytic.SignedFixedTotalShellBase.invSyrStepMod2Raw p c
+                                                          r1 (s - t - a₁) with
+                                                      | some u₀ =>
+                                                        CollatzAnalytic.SignedFixedTotalShellBase.deltaTildeOne p c t
+                                                          (u₀ + 2 ^ (s - t) * j)
+                                                      | none => 0
+                                                    | none => 0) ∧
+                                    ∀ {p n : ℕ} {c : ℤ} {a₁ a₂ : ℕ+},
+                                      Nat.Prime p →
+                                        4 ≤ n →
+                                          ∀ [NeZero (p ^ (n - 2))] [inst : NeZero (p ^ (n - 1))]
+                                            [inst_1 : NeZero (p ^ n)] (r₀ : ZMod (p ^ n)) (r₁ : ZMod (p ^ (n - 1)))
+                                            (u : ZMod (p ^ (n - 2))),
+                                            CollatzAnalytic.SignedFixedTotalShellBase.invSyrStep p c n r₀ ↑a₁ =
+                                                some r₁ →
+                                              CollatzAnalytic.SignedFixedTotalShellBase.invSyrStep p c (n - 1) r₁ ↑a₂ =
+                                                  some u →
+                                                2 ^ (↑a₁ + ↑a₂) * r₀ =
+                                                  ↑c *
+                                                      ↑(CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.syrWordNum
+                                                          p [a₂, a₁]) +
+                                                    ↑p ^ 2 * ↑u.val
+'CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

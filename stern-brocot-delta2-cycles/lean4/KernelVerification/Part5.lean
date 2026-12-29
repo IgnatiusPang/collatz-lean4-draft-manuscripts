@@ -35,6 +35,7 @@ import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
 import CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore
 import CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore
 import CollatzAnalytic.PadicMellinAndSaddleSharpnessCore
+import CollatzAnalytic.TwinRootOpNormBarrierCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -259,5 +260,16 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 -- Standalone Odd-Prime p-Adic Mellin Factorisation, Complete M >= 2 Flat Isometry, Half-Exponent Saddle Separation, & Closed-Form MSB Kernel (#733, 4 files < 780L each, Zero MeasureTheory, Zero Legacy Hubs)
 #check @CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core
 #print axioms CollatzAnalytic.PadicMellinAndSaddleSharpnessCore.padic_mellin_and_saddle_sharpness_core
+
+-- Standalone General-c Physical 2^k-Shift Autocorrelation, Universal Twin-Root d_1 Barrier vs C_2 < 1 & Non-Wieferich d_2 Contraction, and Exact Signed 2-Step Fixed-Total Shell Expansion (#734, 4 files < 650L each, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.TwinRootOpNormBarrierCore.twinRoot_opNorm_upper_bound_d1
+#check @CollatzAnalytic.TwinRootOpNormBarrierCore.twinRoot_u1_orbit_avg_prim_max_le_twinBoundD1
+#check @CollatzAnalytic.PadicMellinShiftAutocorrBase.mellin_shift_autocorr_d1_upper_bound
+#check @CollatzAnalytic.TwinRootElementaryBoundsBase.twinBoundD1_gt_coth_half_all_odd_p_ge_five
+#check @CollatzAnalytic.TwinRootElementaryBoundsBase.nonWieferich_boundD2_lt_one_all_p_ge_seven
+#check @CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy_two_step_exact
+#check @CollatzAnalytic.SignedFixedTotalShellBase.shellDiscrepancy_n3_boundary_exact
+#check @CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core
+#print axioms CollatzAnalytic.TwinRootOpNormBarrierCore.padic_mellin_shift_autocorr_twin_barrier_and_signed_shell_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/
