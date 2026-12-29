@@ -94,6 +94,7 @@ import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
 import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
 import PostTaoBridge.OddCCycleNonreturnAndDualCore
 import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
+import PostTaoBridge.OddCFixedBarrierPowerSavingCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -121,7 +122,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#323`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#324`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -499,5 +500,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Conditional Odd-c Basin-Density Closure Bridge & Two-Pincer Lundberg Threshold (El Jaouhari / Nashida Contracts, Track W1C-T1) (#323)
 #check @PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core
 #print axioms PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core
+
+-- Un-Scooped Odd-c Fixed-Barrier Power-Saving Natural-Density Bounds (Nashida Generalisation, Zero PT #298, Track E2) (#324)
+#check @PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core
+#print axioms PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/

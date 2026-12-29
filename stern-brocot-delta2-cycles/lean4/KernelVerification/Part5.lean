@@ -31,6 +31,7 @@ import CollatzAnalytic.Section7SubDoubleExpMDiv
 import CollatzAnalytic.KrasikovT0PrefixStretchedLogHighShell
 import CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted
 import CollatzAnalytic.Section7P5SubDoubleExpProp117
+import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -61,7 +62,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#725` (`KrasikovMultistepTreeDoublingAndWarmGibbsCore`), and
 - `#726` (`SubDoubleExpStationaryChi2`), and
 - `#727` (`UntruncatedStationaryChi2Core`), and
-- `#728` (`Section7SubDoubleExpMDiv`, `KrasikovT0PrefixStretchedLogHighShell`, `KrasikovT0PrefixStretchedLogUnshifted`).
+- `#728` (`Section7SubDoubleExpMDiv`, `KrasikovT0PrefixStretchedLogHighShell`, `KrasikovT0PrefixStretchedLogUnshifted`),
+- `#729` (`Section7P5SubDoubleExpProp117`), and
+- `#730` (`KirchhoffHolderJacobianDichotomyAndP5TwinCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -210,5 +213,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.tao_twisted_proposition_1_17_p5_subdouble_exp_subgap
 #check @CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core
 #print axioms CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core
+
+-- Standalone Odd-Prime Syracuse Word Injectivity, Holder-L^q Jacobian-Mismatch Dichotomy, & p = 5 Twin Structure (#730)
+#check @CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core
+#print axioms CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/

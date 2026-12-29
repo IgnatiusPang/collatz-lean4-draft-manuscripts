@@ -10582,3 +10582,54 @@ PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_l
 'PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core : (∀ {c M : ℕ},
+    PostTaoBridge.OddCFixedBarrierPowerSavingCore.M0E2 c ≤ M →
+      M < 2 ^ PostTaoBridge.OddCFixedBarrierPowerSavingCore.kCutOfM M) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∀ {M N : ℕ},
+            1 ≤ M →
+              1 ≤ N →
+                (PostTaoBridge.OddCFixedBarrierPowerSavingCore.M0E2 c ≤ M →
+                    N < 2 ^ (PostTaoBridge.OddCFixedBarrierPowerSavingCore.kCutOfM M + 1)) →
+                  PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                      (PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC c M) N ≤
+                    PostTaoBridge.OddCFixedBarrierPowerSavingCore.KConstE2 c *
+                      ↑M ^ (-PostTaoBridge.OddCFixedBarrierPowerSavingCore.cPrimeE2)) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ {τ : ℝ},
+              0 < τ →
+                τ < 1 →
+                  ∀ (M : ℕ),
+                    1 ≤ M →
+                      ∀ (N : ℕ),
+                        2 ^ (2 * PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ) ≤ N →
+                          PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                              (PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC c M ∩
+                                PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                                  Real.exp (Real.log ↑n ^ τ))
+                              N ≤
+                            3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2))) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ {ε : ℕ → ℝ},
+                PostTaoBridge.OddCFixedBarrierPowerSavingCore.UniformPushforwardNonInflationC c
+                    (PostTaoBridge.OddCFixedBarrierPowerSavingCore.M0E2 c) ε →
+                  PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformFixedBarrierUpperBound c
+                    (PostTaoBridge.OddCFixedBarrierPowerSavingCore.KConstE2 c * Real.exp (∑' (m : ℕ), ε m))
+                    PostTaoBridge.OddCFixedBarrierPowerSavingCore.cPrimeE2) ∧
+        (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 19 ∧
+            PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 23 ∧
+              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 187 ∧
+                PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 347 ∧
+                  19 ∉ PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC 5 20 ∧
+                    23 ∉ PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC 5 24) ∧
+          ∃ collatz_conjecture_closed wall3_q1_closed_ours,
+            collatz_conjecture_closed = false ∧ wall3_q1_closed_ours = false
+'PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

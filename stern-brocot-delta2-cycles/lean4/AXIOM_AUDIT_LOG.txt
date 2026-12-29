@@ -35806,6 +35806,68 @@ CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core : (∀ {q₀ : �
 'CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core : (∀
+    {p : ℕ},
+    p % 2 = 1 →
+      ∀ (l₁ l₂ : List ℕ+),
+        l₁.length = l₂.length →
+          CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.wordTotal l₁ =
+              CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.wordTotal l₂ →
+            CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.syrWordNum p l₁ =
+                CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.syrWordNum p l₂ →
+              l₁ = l₂) ∧
+  (∀ {p : ℕ},
+      Nat.Prime p →
+        p % 2 = 1 → (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep (↑p) 1 < 1 ↔ p = 3)) ∧
+    (∀ {p : ℕ},
+        5 ≤ p →
+          ∃! α,
+            0 < α ∧
+              α < 1 ∧
+                2 ^ α - 1 = ↑p ^ (α - 1) ∧
+                  CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep (↑p) α < 1) ∧
+      (∀ {p : ℕ} {α : ℝ},
+          5 ≤ p →
+            0 < α →
+              α < 1 →
+                CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep (↑p) α < 1 →
+                  ∀ (q : ℝ),
+                    1 ≤ q →
+                      q <
+                          1 +
+                            α *
+                                -Real.log
+                                    (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep (↑p) α) /
+                              Real.log ↑p →
+                        (1 / α - 1) * Real.log ↑p ≤
+                          Real.log (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.holderJ1 (↑p) α q) /
+                              (q *
+                                -Real.log
+                                    (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.holderJ2 (↑p) α q)) *
+                            Real.log ↑p) ∧
+        (∃ α,
+            6509 / 10000 < α ∧
+              α < 6510 / 10000 ∧
+                2 ^ α - 1 = 5 ^ (α - 1) ∧
+                  1110 / 1000 < CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.holderJ1 5 α 1 ∧
+                    CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.holderJ1 5 α 1 < 1111 / 1000 ∧
+                      862 / 1000 < (1 / α - 1) * Real.log 5 ∧
+                        236 / 100 < 5 ^ (1 / α - 1) ∧
+                          Real.log (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep 5 α) < 0 ∧
+                            ∑' (k : ℕ),
+                                CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.geomStepProb α k *
+                                  (5 / 2 ^ (k + 1)) ^ (1 - α) =
+                              1) ∧
+          Real.log (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep 3 1) < 0 ∧
+            ∑' (k : ℕ),
+                  CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.geomStepProb 1 k *
+                    (3 / 2 ^ (k + 1)) ^ 1 =
+                1 ∧
+              0 < Real.log (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep 3 2) ∧
+                0 < Real.log (CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.omegaStep 5 1)
+'CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore.kirchhoff_holder_jacobian_dichotomy_and_p5_twin_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

@@ -11,6 +11,7 @@ import CollatzAnalytic.PeriodicCrossPrimeAndMultiPairPillaiCore
 import CollatzAnalytic.ProjectiveDigitErasureAlgebraBase
 import CollatzAnalytic.GeneralBaseDisjointForestAndKirchhoffBase
 import CollatzAnalytic.MahlerAndCongruenceCoveringInstantiationsCore
+import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
 
 /-!
 # Standalone Kirchhoff & Step-Algebra Frontier (`KirchhoffFrontier`)
