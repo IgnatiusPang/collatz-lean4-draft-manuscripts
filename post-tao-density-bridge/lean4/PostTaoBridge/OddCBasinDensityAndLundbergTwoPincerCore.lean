@@ -22,10 +22,19 @@ contract interfaces into the arbitrary odd-`c` (`c ≥ 1`, `3 ∤ c`) `PostTaoBr
    the `UniformFixedBarrierUpperBound` contract bounding the natural density of trajectories
    avoiding a fixed barrier `M ≥ 1` from above by `K * M ^ (-c')`.
 
-This module is strictly a **conditional bridge and threshold theorem**: it does **not** prove
-`UniformPositivePredecessorFloor` or `UniformFixedBarrierUpperBound` with `c' > 1`, does **not**
-close the Collatz conjecture (`collatz_conjecture_closed = false`), and does **not** close
-Wall 3 `Q1` (`wall3_q1_closed = false`).
+Category: **`conditional_reduction`** (NOT an unconditional theorem and NOT novel mathematics
+where covered by prior work). This module is strictly a conditional bridge and threshold reduction:
+it does **not** prove `UniformPositivePredecessorFloor` or `UniformFixedBarrierUpperBound` with
+`c' > 1`, does **not** close the Collatz conjecture (`collatz_conjecture_closed = false`), and
+does **not** close Wall 3 `Q1` (`wall3_q1_closed_ours = false`).
+
+External attribution: **Naoufal El Jaouhari** (`doi:10.5281/zenodo.23377671`,
+`doi:10.5281/zenodo.24143728`, `conditioned-residue-laws/`), **Hiroyuki Nashida**
+(`doi:10.5281/zenodo.22986670`, `doi:10.5281/zenodo.22986677`), **Idris Ali Shaik**
+(`SSRN 7290240`, `doi:10.2139/ssrn.7290240`, `aiXiv:2610.02411`), **Lech Mazur**
+(`aiXiv:2609.01706`, ProofAtlas / `Erdos1135`), **Jaan Allikvere** (`doi:10.5281/zenodo.21499244`),
+**Hexagon** (`2612.09277`), **`rStation` (`collatz_10`)**, and **Gonçalves, Greenfeld, & Madrid**
+(`arXiv:2111.06170`).
 
 Zero `sorryAx`, zero `Lean.ofReduceBool`, zero `maxHeartbeats` overrides, zero `PT #298`
 imports, zero legacy hub imports, and zero `MeasureTheory` imports.

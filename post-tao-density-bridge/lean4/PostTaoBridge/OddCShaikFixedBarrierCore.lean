@@ -20,9 +20,15 @@ failure bound from `c = 1` to every odd integer `c ≥ 1` with `3 ∤ c`.
   `q ≥ max 5 (24 * c)`, and transport multiplier scales to `K(c) = 1 + 48 * c / 7`.
 
 ## External Attribution
-- Idris Ali Shaik (`FirstPassageLinearTransport`, commit `7239f88`).
-- Hiroyuki Nashida (`doi:10.5281/zenodo.22986670`, `collatz-fixed-barrier-power-saving`, tag `r8`).
-- Naoufal El Jaouhari (`doi:10.5281/zenodo.24143728`).
+Honestly framed as a verified odd-`c` formalisation of existing fixed-barrier re-certification
+bounds (not novel mathematics where already covered by Shaik `7290240`, Nashida `22986677`, and
+GGM `2111.06170`).
+- Idris Ali Shaik (`SSRN 7290240`, `doi:10.2139/ssrn.7290240`, `aiXiv:2610.02411`, `FirstPassageLinearTransport`, commit `7239f88`).
+- Hiroyuki Nashida (`doi:10.5281/zenodo.22986670`, `doi:10.5281/zenodo.22986677`, `collatz-fixed-barrier-power-saving`, tag `r8`).
+- Felipe Gonçalves, Rachel Greenfeld, and José Madrid (`arXiv:2111.06170`).
+- Naoufal El Jaouhari (`doi:10.5281/zenodo.23377671`, `doi:10.5281/zenodo.24143728`).
+- Lech Mazur (`aiXiv:2609.01706`, ProofAtlas / `Erdos1135`).
+- Jaan Allikvere (`doi:10.5281/zenodo.21499244`), Hexagon (`2612.09277`), and `rStation` (`collatz_10`).
 - Maxwell Siegel and Rory O'Dwyer (`arXiv:2609.33018`).
 
 ## Scope & Closure Posture

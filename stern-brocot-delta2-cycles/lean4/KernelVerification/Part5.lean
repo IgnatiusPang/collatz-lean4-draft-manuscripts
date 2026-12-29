@@ -33,6 +33,7 @@ import CollatzAnalytic.KrasikovT0PrefixStretchedLogUnshifted
 import CollatzAnalytic.Section7P5SubDoubleExpProp117
 import CollatzAnalytic.KirchhoffHolderJacobianDichotomyAndP5TwinCore
 import CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore
+import CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -65,8 +66,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#727` (`UntruncatedStationaryChi2Core`), and
 - `#728` (`Section7SubDoubleExpMDiv`, `KrasikovT0PrefixStretchedLogHighShell`, `KrasikovT0PrefixStretchedLogUnshifted`),
 - `#729` (`Section7P5SubDoubleExpProp117`),
-- `#730` (`KirchhoffHolderJacobianDichotomyAndP5TwinCore`), and
-- `#731` (`OddPrimeLqCollisionTrichotomyBase`, `OddPrimeLqCollisionTrichotomyCore`).
+- `#730` (`KirchhoffHolderJacobianDichotomyAndP5TwinCore`),
+- `#731` (`OddPrimeLqCollisionTrichotomyBase`, `OddPrimeLqCollisionTrichotomyCore`), and
+- `#732` (`KrasikovSharpThetaQPhaseBoundaryCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -235,4 +237,22 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core
 #print axioms CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core
 
-/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-28 -/
+-- Standalone Sharp theta_q Phase Boundary, Exact Exponential Growth Limit, and Linear-d L^1 -> L^q Reduction (#732, 643L, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.budget_le_iff_le_thetaQ
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ_lt_thetaOnePlus
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus_bracket
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ_five_quarters_bracket
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ_three_halves_bracket
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.lpNorm_one_p3PrefDensityOnUnit_eq_one
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_pref_lpMean_sharp_lower_bound
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_pref_supercritical_blowup
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_pref_exact_growth_rate_limit
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_linear_d_poly_weighted_t0_reduction
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_uniform_lqp_l1_to_lq_reduction
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_nonvacuity_witness
+#check @CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core
+#print axioms CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/

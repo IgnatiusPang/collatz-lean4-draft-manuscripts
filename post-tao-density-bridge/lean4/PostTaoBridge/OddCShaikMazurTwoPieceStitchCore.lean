@@ -18,9 +18,14 @@ universal rate `fbFixedRate`) with named odd-`c` Mazur contracts (`OddCMazurOneS
 `UniformFixedBarrierUpperBound c K c_prime_full_e2` (`cB_odd_c / (160 * Real.log 2)`), `limsup`
 upper-density corollaries, an exact logarithmic startup guard, and pairing with `PT #323`.
 
-Attribution: Hiroyuki Nashida (`doi:10.5281/zenodo.22986670`, tag `r8`), Idris Ali Shaik
-(`FirstPassageLinearTransport`, commit `7239f88`), Lech Mazur (`Erdos1135`), and Naoufal El
-Jaouhari (`doi:10.5281/zenodo.24143728`).
+Category: **`conditional_reduction`** (`is_unconditional = false`; not novel mathematics where
+covered by Nashida `22986677`, Shaik `7290240`, Mazur `aiXiv:2609.01706`, and GGM `2111.06170`).
+Attribution: Hiroyuki Nashida (`doi:10.5281/zenodo.22986670`, `doi:10.5281/zenodo.22986677`,
+tag `r8`), Idris Ali Shaik (`SSRN 7290240`, `doi:10.2139/ssrn.7290240`, `aiXiv:2610.02411`,
+`FirstPassageLinearTransport`, commit `7239f88`), Lech Mazur (`aiXiv:2609.01706`, ProofAtlas /
+`Erdos1135`), Naoufal El Jaouhari (`doi:10.5281/zenodo.23377671`, `doi:10.5281/zenodo.24143728`),
+Felipe Gonçalves, Rachel Greenfeld, & José Madrid (`arXiv:2111.06170`), Jaan Allikvere
+(`doi:10.5281/zenodo.21499244`), Hexagon (`2612.09277`), and `rStation` (`collatz_10`).
 Scope: conditional (`is_unconditional = false`); Stage 2B remains separate,
 `c_prime_full_e2 < 1` lies below `PT #323`'s Lundberg threshold `c' > 1`, and
 `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = false`.

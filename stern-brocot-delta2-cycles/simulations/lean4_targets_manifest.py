@@ -983,6 +983,7 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/KirchhoffHolderJacobianDichotomyAndP5TwinCore.lean",
     "CollatzAnalytic/OddPrimeLqCollisionTrichotomyBase.lean",
     "CollatzAnalytic/OddPrimeLqCollisionTrichotomyCore.lean",
+    "CollatzAnalytic/KrasikovSharpThetaQPhaseBoundaryCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

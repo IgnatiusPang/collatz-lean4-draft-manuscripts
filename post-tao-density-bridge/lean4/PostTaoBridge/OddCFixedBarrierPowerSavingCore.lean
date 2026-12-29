@@ -13,13 +13,20 @@ import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
 /-!
 # Odd-`c` Fixed-Barrier Power-Saving Natural-Density Bounds (`PT #324`, Track `E2`)
 
-Un-scooped generalisation of Hiroyuki Nashida's uniform fixed-barrier power-saving natural-density
+Verified odd-`c` formalisation and generalisation of Hiroyuki Nashida's uniform fixed-barrier power-saving natural-density
 upper bound (`doi:10.5281/zenodo.22986670`, `c = 1`, `c' ≈ 3.5 × 10^-6`) to **all odd `c ≥ 1`
 with `3 ∤ c`**, with zero `PT #298` imports, zero `sorryAx`, zero `Lean.ofReduceBool`, zero
 `maxHeartbeats` overrides, and zero `MeasureTheory` imports.
 
-Attribution: **Hiroyuki Nashida** (`doi:10.5281/zenodo.22986670`), **Naoufal El Jaouhari**
-(`doi:10.5281/zenodo.24143728`), and **Maxwell Siegel & Rory O'Dwyer** (`arXiv:2609.33018`).
+Category: verified odd-`c` formalisation (honestly framed as an odd-`c` Lean 4 formalisation
+of existing fixed-barrier power-saving ideas, not novel mathematics where already covered by
+Nashida `22986677`, Shaik `7290240`, and GGM `2111.06170`).
+Attribution: **Hiroyuki Nashida** (`doi:10.5281/zenodo.22986670`, `doi:10.5281/zenodo.22986677`),
+**Idris Ali Shaik** (`SSRN 7290240`, `doi:10.2139/ssrn.7290240`, `aiXiv:2610.02411`),
+**Felipe Gonçalves, Rachel Greenfeld, & José Madrid** (`arXiv:2111.06170`), **Naoufal El Jaouhari**
+(`doi:10.5281/zenodo.23377671`, `doi:10.5281/zenodo.24143728`), **Lech Mazur** (`aiXiv:2609.01706`,
+ProofAtlas / `Erdos1135`), **Jaan Allikvere** (`doi:10.5281/zenodo.21499244`), **Hexagon** (`2612.09277`),
+**`rStation` (`collatz_10`)**, and **Maxwell Siegel & Rory O'Dwyer** (`arXiv:2609.33018`).
 Scope: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = false`.
 -/
 

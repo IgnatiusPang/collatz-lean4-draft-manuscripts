@@ -36076,6 +36076,228 @@ CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichot
 'CollatzAnalytic.OddPrimeLqCollisionTrichotomyCore.odd_prime_lq_collision_trichotomy_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ : ℝ → ℝ
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus : ℝ
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.budget_le_iff_le_thetaQ : ∀ {q : ℝ},
+  1 < q →
+    ∀ {b d : ℕ},
+      1 ≤ b →
+        (3 ^ ((q - 1) * ↑(b + d)) ≤ (2 ^ q - 1) ^ b ↔
+          ↑d ≤ CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q * ↑b)
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ_lt_thetaOnePlus : ∀ {q : ℝ},
+  1 < q →
+    CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q <
+      CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus_bracket : 2618 / 10000 <
+    CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus ∧
+  CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus < 2619 / 10000
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ_five_quarters_bracket : 168 / 1000 <
+    CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) ∧
+  CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) < 170 / 1000
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ_three_halves_bracket : 98 / 1000 <
+    CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) ∧
+  CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) < 99 / 1000
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.lpNorm_one_p3PrefDensityOnUnit_eq_one : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ (b d : ℕ) (hb : 1 ≤ b),
+      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1
+          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) =
+        1
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_pref_lpMean_sharp_lower_bound : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q : ℝ},
+      1 ≤ q →
+        ∀ (b d : ℕ) (hb : 1 ≤ b),
+          ↑(3 ^ (b + d)).totient ^ (q - 1) / (2 ^ q - 1) ^ b ≤
+            CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpMean q
+              (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb)
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_pref_supercritical_blowup : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q θ : ℝ},
+      1 < q →
+        CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q < θ →
+          ∀ (M : ℝ),
+            ∃ B₀,
+              ∀ (b : ℕ) (hb : 1 ≤ b),
+                B₀ ≤ b →
+                  ∀ (d : ℕ),
+                    θ * ↑b ≤ ↑d →
+                      M ≤
+                        CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                          (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb)
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_pref_exact_growth_rate_limit : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q θ : ℝ},
+      1 < q →
+        q < 2 →
+          0 ≤ θ →
+            θ ≤ 1 →
+              Filter.Tendsto
+                (fun b =>
+                  CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                      (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c (b + 1) ⌊θ * ↑(b + 1)⌋₊ ⋯) ^
+                    (1 / ↑(b + 1)))
+                Filter.atTop
+                (nhds (max 1 (3 ^ ((q - 1) / q * (θ - CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q)))))
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_linear_d_poly_weighted_t0_reduction : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q q' : ℝ},
+      1 < q →
+        q < q' →
+          q' < 2 →
+            ∀ {b d : ℕ} (hb : 1 ≤ b),
+              ↑d ≤ CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q' * ↑b →
+                ∀ {ε : ℝ},
+                  0 ≤ ε →
+                    (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1 fun y =>
+                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                            CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                        ε * ↑(b + 1) ^ (-(2 * q' * (q - 1) / (q' - q))) →
+                      have lam := (q' - q) / (q * (q' - 1));
+                      (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                            CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                              CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                          ε ^ lam * (2 * CollatzAnalytic.KrasikovSubBudgetMprefLqBase.subBudgetConst q') ^ (1 - lam) ∧
+                        (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.nuExpect
+                            (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b) fun x =>
+                            ↑d *
+                              CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.condGamma 3 d q
+                                (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.rawCarry
+                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b)
+                                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) x)) ≤
+                          q / ((q - 1) * Real.log 3) *
+                            (ε ^ lam * (2 * CollatzAnalytic.KrasikovSubBudgetMprefLqBase.subBudgetConst q') ^ (1 - lam))
+@CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.p3_a1_uniform_lqp_l1_to_lq_reduction : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    ∀ {q q' Mqp : ℝ},
+      1 < q →
+        q < q' →
+          0 < Mqp →
+            ∀ (d : ℕ → ℕ),
+              (∀ (b : ℕ),
+                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q' fun y =>
+                      CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c (b + 1) (d (b + 1)) ⋯ y -
+                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c (b + 1) y.1) ≤
+                    Mqp) →
+                Filter.Tendsto
+                    (fun b =>
+                      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1 fun y =>
+                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c (b + 1) (d (b + 1)) ⋯ y -
+                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c (b + 1) y.1)
+                    Filter.atTop (nhds 0) →
+                  Filter.Tendsto
+                    (fun b =>
+                      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c (b + 1) (d (b + 1)) ⋯ y -
+                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c (b + 1) y.1)
+                    Filter.atTop (nhds 0)
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_nonvacuity_witness : (¬3 ∣ 1 ∧ ¬3 ∣ 5) ∧
+  (1 < 5 / 4 ∧ 5 / 4 < 3 / 2 ∧ 3 / 2 < 2) ∧
+    (0 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) ∧
+        CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) <
+          CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus) ∧
+      (0 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) ∧
+          CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) <
+            CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus) ∧
+        (98 / 1000 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) ∧
+            CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) < 99 / 1000) ∧
+          (168 / 1000 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) ∧
+              CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) < 170 / 1000) ∧
+            (2618 / 10000 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus ∧
+                CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus < 2619 / 10000) ∧
+              CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1
+                    (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit 1 1 1 ⋯) =
+                  1 ∧
+                CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1
+                      (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit 5 1 1 ⋯) =
+                    1 ∧
+                  1 ≤
+                    CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm (3 / 2)
+                      (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit 1 1 1 ⋯)
+CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core : CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ
+      2 =
+    0 ∧
+  ((∀ {q : ℝ}, 1 < q → q < 2 → 0 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q) ∧
+      ∀ {q : ℝ},
+        1 < q →
+          CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q <
+            CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus) ∧
+    ((2618 / 10000 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus ∧
+          CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus < 2619 / 10000) ∧
+        (98 / 1000 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) ∧
+            CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (3 / 2) < 99 / 1000) ∧
+          168 / 1000 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) ∧
+            CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ (5 / 4) < 170 / 1000) ∧
+      (∀ {c : ℤ},
+          ¬3 ∣ c →
+            ∀ (b d : ℕ) (hb : 1 ≤ b),
+              CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1
+                  (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb) =
+                1) ∧
+        (∀ {c : ℤ},
+            ¬3 ∣ c →
+              ∀ {q : ℝ},
+                1 ≤ q →
+                  ∀ (b d : ℕ) (hb : 1 ≤ b),
+                    ↑(3 ^ (b + d)).totient ^ (q - 1) / (2 ^ q - 1) ^ b ≤
+                      CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpMean q
+                        (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb)) ∧
+          (∀ {c : ℤ},
+              ¬3 ∣ c →
+                ∀ {q θ : ℝ},
+                  1 < q →
+                    CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q < θ →
+                      ∀ (M : ℝ),
+                        ∃ B₀,
+                          ∀ (b : ℕ) (hb : 1 ≤ b),
+                            B₀ ≤ b →
+                              ∀ (d : ℕ),
+                                θ * ↑b ≤ ↑d →
+                                  M ≤
+                                    CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                                      (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb)) ∧
+            (∀ {c : ℤ},
+                ¬3 ∣ c →
+                  ∀ {q θ : ℝ},
+                    1 < q →
+                      q < 2 →
+                        0 ≤ θ →
+                          θ ≤ 1 →
+                            Filter.Tendsto
+                              (fun b =>
+                                CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q
+                                    (CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c (b + 1)
+                                      ⌊θ * ↑(b + 1)⌋₊ ⋯) ^
+                                  (1 / ↑(b + 1)))
+                              Filter.atTop
+                              (nhds
+                                (max 1
+                                  (3 ^
+                                    ((q - 1) / q *
+                                      (θ - CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q)))))) ∧
+              ∀ {c : ℤ},
+                ¬3 ∣ c →
+                  ∀ {q q' : ℝ},
+                    1 < q →
+                      q < q' →
+                        q' < 2 →
+                          ∀ {b d : ℕ} (hb : 1 ≤ b),
+                            ↑d ≤ CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaQ q' * ↑b →
+                              ∀ {ε : ℝ},
+                                0 ≤ ε →
+                                  (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm 1 fun y =>
+                                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                                      ε * ↑(b + 1) ^ (-(2 * q' * (q - 1) / (q' - q))) →
+                                    have lam := (q' - q) / (q * (q' - 1));
+                                    (CollatzAnalytic.KrasikovRawCarryMartingaleFlatteningBase.lpNorm q fun y =>
+                                        CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3PrefDensityOnUnit c b d hb y -
+                                          CollatzAnalytic.KrasikovSubBudgetMprefLqBase.p3HbOnUnit c b y.1) ≤
+                                      ε ^ lam *
+                                        (2 * CollatzAnalytic.KrasikovSubBudgetMprefLqBase.subBudgetConst q') ^ (1 - lam)
+'CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.krasikov_sharp_theta_q_phase_boundary_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
