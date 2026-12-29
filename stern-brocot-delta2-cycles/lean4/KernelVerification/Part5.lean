@@ -39,6 +39,7 @@ import CollatzAnalytic.TwinRootOpNormBarrierCore
 import CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore
 import CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore
 import CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore
+import CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -77,8 +78,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#733` (`PadicMellinAndSaddleSharpnessCore`),
 - `#734` (`TwinRootOpNormBarrierCore`),
 - `#735` (`PadicCosetTensorAndAmenableBarrierCore`),
-- `#736` (`PostAmenableIdentitiesAndParityRuleCore`), and
-- `#737` (`HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore`).
+- `#736` (`PostAmenableIdentitiesAndParityRuleCore`),
+- `#737` (`HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore`), and
+- `#738` (`KpSectorTransitionEllSufAndPrimeSeparationCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -345,5 +347,41 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.proliferation_family_offdiag_2a_plus1_2a_minus1_ceff
 #check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core
 #print axioms CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core
+
+-- Standalone Doubly-Stochastic K_p Sector Transition Matrix & Resonant-Fibre Congruence, General-R_2 Telescoping & ell_suf = b - 1 Closed Forms with (b, s_lo)-Invariance, & x_0 = 0 c-Invariance with p = 3 vs p = 5 k = 2 Prime Separation (#738, 4 files <= 650/600/600/300L, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p3
+#check @CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p5
+#check @CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p7
+#check @CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p11
+#check @CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p13
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_row_sum_one
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_col_sum_one
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_self_lt_one
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_self_lt_two_over_p_sub_one
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpOp_const_sector_energy_eq_transition_mul
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet_card_le_two
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet_diag_card_le_one
+#check @CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet_diag_empty_of_odd_ord
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2_peel_geometric_sum_eq
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFull_eq_r2_telescoping_sum
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ord_two_mod_prime_pow_eq_of_non_wieferich
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_closed_form
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_strictly_neg
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_p3_qhalf_d1_eq_neg_8_21
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_p3_qhalf_d2_eq
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_ratio_b_slo_invariant
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_ratio_p3_qhalf_d1_eq_neg_2_7
+#check @CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_ratio_p3_qhalf_d2_eq
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.syrWordRemX0_zero_eq_c_mul
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0_zero_c_invariant
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.x0_one_positivity_p3_cm1_b2_d1_W3_5
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.x0_one_positivity_p3_cm1_b2_d2_W4_8
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.x0_one_positivity_p3_cp1_b2_d2_W4_8
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2_p3_d1_mod18_eq_neg_34280_203889
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2_p5_d1_mod100_pos
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2_p5_d1_sh14_exact_num_pos
+#check @CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.p3_p5_k2_d1_prime_separation
+#check @CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.kp_sector_transition_ell_suf_and_prime_separation_core
+#print axioms CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.kp_sector_transition_ell_suf_and_prime_separation_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/

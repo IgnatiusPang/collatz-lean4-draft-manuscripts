@@ -37643,6 +37643,350 @@ CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_
 'CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p3 : CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0
+      3 1 (1 / 2) =
+    -8 / 21 ∧
+  CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 3 2 (1 / 2) = -12944 / 29127 ∧
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 3 1 (1 / 2) /
+          CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow 3 1 (1 / 2) =
+        -2 / 7 ∧
+      CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 3 2 (1 / 2) /
+            CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow 3 2 (1 / 2) =
+          -809 / 9709 ∧
+        CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) 2 0 2 1 {2, 3, 4, 5} =
+            CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) 1 0 2 1 {2, 3, 4, 5} ∧
+          CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 0 2 2 {3, 4, 5} =
+              CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) 1 0 2 2 {3, 4, 5} ∧
+            0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 1 2 1 {3, 4, 5} ∧
+              0 <
+                  CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 1 2 2
+                    {4, 5, 6, 7, 8} ∧
+                0 <
+                    CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) 1 1 2 2
+                      {4, 5, 6, 7, 8} ∧
+                  CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 (1 / 2) =
+                      -34280 / 203889 ∧
+                    (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet ⋯ 2 1 1 1).card ≤ 1
+CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p5 : CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow
+      5 1 ⋯ =
+    4 ∧
+  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry 5 ⋯ (1 / 2) 1 1 < 1 / 2 ∧
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 5 1 (1 / 2) < 0 ∧
+      CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 5 2 (1 / 2) < 0 ∧
+        0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 5 1 (1 / 2) ∧
+          (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet ⋯ 2 1 2 1).card ≤ 2
+CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p7 : CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow
+      7 1 ⋯ =
+    3 ∧
+  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry 7 ⋯ (1 / 2) 1 1 < 1 ∧
+    CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet ⋯ 2 1 1 1 = ∅ ∧
+      CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 7 1 (1 / 2) < 0
+CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p11 : CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow
+      11 1 ⋯ =
+    10 ∧
+  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry 11 ⋯ (1 / 2) 1 1 < 1 / 5 ∧
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 11 1 (1 / 2) < 0 ∧
+      (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet ⋯ 2 1 1 1).card ≤ 1
+CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.sb738_nonvacuity_witness_p13 : CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow
+      13 1 ⋯ =
+    12 ∧
+  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry 13 ⋯ (1 / 2) 1 1 < 1 / 6 ∧
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 13 1 (1 / 2) < 0 ∧
+      (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet ⋯ (-1) 1 1 1).card ≤ 1
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_row_sum_one : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] {w : ℝ},
+      0 < w →
+        w < 1 →
+          ∀ {k₀ : ℕ},
+            k₀ ∈ Finset.Icc 1 ((p - 1) / 2) →
+              ∑ k₀' ∈ Finset.Icc 1 ((p - 1) / 2),
+                  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀' =
+                1
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_col_sum_one : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] {w : ℝ},
+      0 < w →
+        w < 1 →
+          ∀ {k₀' : ℕ},
+            k₀' ∈ Finset.Icc 1 ((p - 1) / 2) →
+              ∑ k₀ ∈ Finset.Icc 1 ((p - 1) / 2),
+                  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀' =
+                1
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_self_lt_one : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] {w : ℝ},
+        0 < w →
+          w < 1 →
+            ∀ {k₀ : ℕ},
+              k₀ ∈ Finset.Icc 1 ((p - 1) / 2) →
+                CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀ < 1
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry_self_lt_two_over_p_sub_one : ∀ {p : ℕ},
+  Nat.Prime p →
+    5 ≤ p →
+      ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)],
+        CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd = p - 1 →
+          ∀ {w : ℝ},
+            0 < w →
+              w < 1 →
+                ∀ {k₀ : ℕ},
+                  k₀ ∈ Finset.Icc 1 ((p - 1) / 2) →
+                    CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀ <
+                      2 / (↑p - 1)
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpOp_const_sector_energy_eq_transition_mul : ∀ {p m : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) (hc : ¬↑p ∣ c) [inst : NeZero p]
+  [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)] [inst_3 : NeZero (p ^ (m + 1))] {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ {k₀ k₀' : ℕ},
+        k₀' ∈ Finset.Icc 1 ((p - 1) / 2) →
+          ∀ {u : (ZMod (p ^ m))ˣ → ℂ},
+            CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector hp hm (↑k₀) u →
+              CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                  (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp ⋯ k₀'
+                    (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u)) =
+                CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀' *
+                  CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                    (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u)
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet_card_le_two : ∀ {p r : ℕ} {c : ℤ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)],
+      ¬↑p ∣ c →
+        ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+          1 ≤ r →
+            r ≤ p - 1 →
+              ∀ {k₀ : ZMod p},
+                k₀ ≠ 0 →
+                  ∀ (k₀' : ZMod p),
+                    (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet hp_odd c k₀ k₀'
+                          r).card ≤
+                      2
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet_diag_card_le_one : ∀ {p r : ℕ} {c : ℤ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)],
+      ¬↑p ∣ c →
+        ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+          1 ≤ r →
+            r ≤ p - 1 →
+              ∀ {k₀ : ZMod p},
+                k₀ ≠ 0 →
+                  (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet hp_odd c k₀ k₀ r).card ≤
+                    1
+@CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet_diag_empty_of_odd_ord : ∀ {p r : ℕ}
+  {c : ℤ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)],
+      ¬↑p ∣ c →
+        ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+          Odd (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) →
+            1 ≤ r →
+              r ≤ p - 1 →
+                ∀ {k₀ : ZMod p},
+                  k₀ ≠ 0 →
+                    CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet hp_odd c k₀ k₀ r = ∅
+CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2_peel_geometric_sum_eq : ∀ (p S : ℕ) {q : ℝ},
+  0 < q →
+    q < 1 →
+      ↑p * ∑ s ∈ Finset.Icc 1 S, ((1 - q) * q ^ (s - 1)) ^ 2 =
+        CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p q * (1 - q ^ (2 * S))
+CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFull_eq_r2_telescoping_sum : ∀ (p : ℕ) (q : ℝ)
+  (OFull OZero : ℕ → ℝ),
+  OFull 0 = 0 →
+    (∀ (b : ℕ),
+        OFull (b + 1) =
+          OZero (b + 1) + CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p q * OFull b) →
+      ∀ (b : ℕ),
+        OFull b =
+          ∑ k ∈ Finset.Icc 1 b,
+            CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p q ^ (b - k) * OZero k
+@CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ord_two_mod_prime_pow_eq_of_non_wieferich : ∀ {p : ℕ},
+  Nat.Prime p → p % 2 = 1 → ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 → ∀ (d : ℕ), orderOf 2 = p ^ d * orderOf 2
+@CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_closed_form : ∀ {p d : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+        ∀ (q : ℝ),
+          CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 p d q =
+            2 * ((↑p - 1) / ↑p) * CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p q *
+              (↑p ^ d * q ^ (p ^ d * orderOf 2) / (1 - q ^ (p ^ d * orderOf 2)) - q ^ orderOf 2 / (1 - q ^ orderOf 2))
+@CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_strictly_neg : ∀ {p d : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+        1 ≤ d →
+          ∀ {q : ℝ}, 0 < q → q < 1 → CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 p d q < 0
+CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_p3_qhalf_d1_eq_neg_8_21 : CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0
+    3 1 (1 / 2) =
+  -8 / 21
+CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_p3_qhalf_d2_eq : CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0
+    3 2 (1 / 2) =
+  -12944 / 29127
+@CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_ratio_b_slo_invariant : ∀ {p d sLo : ℕ}
+  {q : ℝ} (S : Finset ℕ) (wS : ℕ → ℝ),
+  0 < ∑ s ∈ S, wS s * q ^ (2 * (max 1 (sLo - s) - 1)) →
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oTypEllSuf p d q sLo S wS /
+        ((∑ s ∈ S, wS s * q ^ (2 * (max 1 (sLo - s) - 1))) *
+          CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow p d q) =
+      CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 p d q /
+        CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow p d q
+CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_ratio_p3_qhalf_d1_eq_neg_2_7 : CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0
+      3 1 (1 / 2) /
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow 3 1 (1 / 2) =
+  -2 / 7
+CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.ell_suf_b_minus_1_ratio_p3_qhalf_d2_eq : CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0
+      3 2 (1 / 2) /
+    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow 3 2 (1 / 2) =
+  -809 / 9709
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.syrWordRemX0_zero_eq_c_mul : ∀ (p m : ℕ) (c : ZMod m)
+  (w : List ℕ),
+  CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.syrWordRemX0 p m c 0 w =
+    c * CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.syrWordRemX0 p m 1 0 w
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0_zero_c_invariant : ∀ (p : ℕ),
+  Nat.Prime p →
+    ∀ (q : ℚ) (c : ℤ),
+      c.natAbs.Coprime p →
+        ∀ (b d : ℕ),
+          1 ≤ b →
+            1 ≤ d →
+              ∀ (win : Finset ℕ),
+                CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 p q c 0 b d win =
+                  CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 p q 1 0 b d win
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.x0_one_positivity_p3_cm1_b2_d1_W3_5 : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0
+      3 (1 / 2) (-1) 1 2 1 {3, 4, 5} =
+    15 / 128 ∧
+  0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 1 2 1 {3, 4, 5}
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.x0_one_positivity_p3_cm1_b2_d2_W4_8 : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0
+      3 (1 / 2) (-1) 1 2 2 {4, 5, 6, 7, 8} =
+    1953 / 16384 ∧
+  0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 1 2 2 {4, 5, 6, 7, 8}
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.x0_one_positivity_p3_cp1_b2_d2_W4_8 : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0
+      3 (1 / 2) 1 1 2 2 {4, 5, 6, 7, 8} =
+    2061 / 16384 ∧
+  0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) 1 1 2 2 {4, 5, 6, 7, 8}
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2_p3_d1_mod18_eq_neg_34280_203889 : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO
+    3 1 (1 / 2) =
+  -34280 / 203889
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2_p5_d1_mod100_pos : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO
+      5 1 (1 / 2) =
+    7450671364286837230852381839200 / 141784184334327002098603260114783 ∧
+  0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 5 1 (1 / 2)
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2_p5_d1_sh14_exact_num_pos : have pairs :=
+  List.flatMap (fun i1 => List.map (fun i2 => (i1 + 1, i2 + 1)) (List.range (14 - (i1 + 1)))) (List.range 13);
+have fMod := fun m inv2 st => inv2 ^ st.2 * (1 + 5 * inv2 ^ st.1) % m;
+have bSq := fun xs =>
+  (List.map (fun kv => kv.2 ^ 2) (CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.bucketSum xs)).sum;
+have totF := bSq (List.map (fun st => (fMod 125 63 st, 2 ^ (14 - (st.1 + st.2)))) pairs);
+have totS := bSq (List.map (fun st => (fMod 25 13 st, 2 ^ (14 - (st.1 + st.2)))) pairs);
+have byS2F :=
+  (List.map
+      (fun i2 =>
+        bSq
+          (List.map (fun st => (fMod 125 63 st, 2 ^ (14 - (st.1 + st.2))))
+            (List.filter (fun st => decide (st.2 = i2 + 1)) pairs)))
+      (List.range 13)).sum;
+have byS2S :=
+  (List.map
+      (fun i2 =>
+        bSq
+          (List.map (fun st => (fMod 25 13 st, 2 ^ (14 - (st.1 + st.2))))
+            (List.filter (fun st => decide (st.2 = i2 + 1)) pairs)))
+      (List.range 13)).sum;
+have oFullNum := 4 * (25 * (↑totF - ↑byS2F) - 5 * (↑totS - ↑byS2S));
+oFullNum = 14342480 ∧ ↑oFullNum / 4 ^ 14 = 896405 / 16777216 ∧ 0 < ↑oFullNum / 4 ^ 14
+CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.p3_p5_k2_d1_prime_separation : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO
+      3 1 (1 / 2) <
+    0 ∧
+  0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 5 1 (1 / 2)
+CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.kp_sector_transition_ell_suf_and_prime_separation_core : (∀
+    {p m : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) (hc : ¬↑p ∣ c) [inst : NeZero p]
+    [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)] [inst_3 : NeZero (p ^ (m + 1))] {w : ℝ},
+    0 < w →
+      w < 1 →
+        ∀ {k₀ k₀' : ℕ},
+          k₀' ∈ Finset.Icc 1 ((p - 1) / 2) →
+            ∀ {u : (ZMod (p ^ m))ˣ → ℂ},
+              CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector hp hm (↑k₀) u →
+                CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                    (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.constSectorProj hp ⋯ k₀'
+                      (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u)) =
+                  CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀' *
+                    CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq
+                      (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u)) ∧
+  (∀ {p : ℕ},
+      Nat.Prime p →
+        5 ≤ p →
+          ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)],
+            CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd = p - 1 →
+              ∀ {w : ℝ},
+                0 < w →
+                  w < 1 →
+                    ∀ {k₀ : ℕ},
+                      k₀ ∈ Finset.Icc 1 ((p - 1) / 2) →
+                        CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.kpTransitionEntry p hp_odd w k₀ k₀ <
+                          2 / (↑p - 1)) ∧
+    (∀ {p r : ℕ} {c : ℤ},
+        Nat.Prime p →
+          ∀ (hp_odd : p % 2 = 1) [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)],
+            ¬↑p ∣ c →
+              ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+                1 ≤ r →
+                  r ≤ p - 1 →
+                    ∀ {k₀ : ZMod p},
+                      k₀ ≠ 0 →
+                        ∀ (k₀' : ZMod p),
+                          (CollatzAnalytic.PadicKpSectorTransitionAndResonantFibreBase.resonantFibreSet hp_odd c k₀ k₀'
+                                r).card ≤
+                            2) ∧
+      (∀ (p : ℕ) (q : ℝ) (OFull OZero : ℕ → ℝ),
+          OFull 0 = 0 →
+            (∀ (b : ℕ),
+                OFull (b + 1) =
+                  OZero (b + 1) + CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p q * OFull b) →
+              ∀ (b : ℕ),
+                OFull b =
+                  ∑ k ∈ Finset.Icc 1 b,
+                    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.r2Factor p q ^ (b - k) * OZero k) ∧
+        (∀ {p d : ℕ},
+            Nat.Prime p →
+              p % 2 = 1 →
+                ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+                  1 ≤ d →
+                    ∀ {q : ℝ},
+                      0 < q →
+                        q < 1 → CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 p d q < 0) ∧
+          (∀ {p d sLo : ℕ} {q : ℝ} (S : Finset ℕ) (wS : ℕ → ℝ),
+              0 < ∑ s ∈ S, wS s * q ^ (2 * (max 1 (sLo - s) - 1)) →
+                CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oTypEllSuf p d q sLo S wS /
+                    ((∑ s ∈ S, wS s * q ^ (2 * (max 1 (sLo - s) - 1))) *
+                      CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow p d q) =
+                  CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.oFullSuf0 p d q /
+                    CollatzAnalytic.SyracuseEllSufClosedFormAndR2TelescopingBase.dEffWindow p d q) ∧
+            (∀ (p : ℕ),
+                Nat.Prime p →
+                  ∀ (q : ℚ) (c : ℤ),
+                    c.natAbs.Coprime p →
+                      ∀ (b d : ℕ),
+                        1 ≤ b →
+                          1 ≤ d →
+                            ∀ (win : Finset ℕ),
+                              CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 p q c 0 b d win =
+                                CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 p q 1 0 b d
+                                  win) ∧
+              (CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 (1 / 2) < 0 ∧
+                  0 < CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 5 1 (1 / 2)) ∧
+                0 <
+                    CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 1 2 1
+                      {3, 4, 5} ∧
+                  0 <
+                      CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) (-1) 1 2 2
+                        {4, 5, 6, 7, 8} ∧
+                    0 <
+                      CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.oWindowX0 3 (1 / 2) 1 1 2 2
+                        {4, 5, 6, 7, 8}
+'CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore.kp_sector_transition_ell_suf_and_prime_separation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
