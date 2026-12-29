@@ -38673,6 +38673,702 @@ CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.p3_all_q_berns
 'CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore.p3_all_q_bernstein_orbit_rayleigh_and_primitive_shell_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore.sb740_nonvacuity_witness_p3 : CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO
+      3 1 (1 / 2) <
+    0 ∧
+  CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 2 (1 / 2) < 0 ∧
+    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.k3P3D1FoldedOReal (1 / 2) < 0 ∧
+      (have q := 2 / 3;
+        have op3 :=
+          -226852921273080178808867964204931328407350143338216008564222668893614484384226942024134720253802982752 /
+            2286762253858953356331046961803386506562580180748293667771962602215665118347163940000237437258160669485;
+        have op4 :=
+          -588152419951521675330087999193170894548433425925707343085172471345699083063719230269631974437893625376 /
+            6860286761576860068993140885410159519687740542244881003315887806646995355041491820000712311774482008455;
+        have op5 :=
+          -2832229990947111864905626798511190824623539256981499898987994782406757817130646091314572431857455203584 /
+            61742580854191740620938267968691435677189664880203929029842990259822958195373426380006410805970338076095;
+        have op6 :=
+          -108437707329181942202197306515081392373950930646471228105225252307478620684712695883346427739242636417024 /
+            5001149049189530990295999705464006289852362855296518251417282211045659613825247536780519275283597384163695;
+        have op7 :=
+          -53879431468527701543425525467585239786932013838168609018668233586276061371282285389863975430946757395456 /
+            45010341442705778912663997349176056608671265697668664262755539899410936524427227831024673477552376457473255;
+        have op8 :=
+          5395915806444818185929452269275454218643811399267527221283864514796223063126896328770728724366989962190848 /
+            1215279218953056030641927928427753528434124173837053935094399577284095286159535151437666183893914164351777885;
+        have g8 := q ^ 5 * op3 + q ^ 4 * op4 + q ^ 3 * op5 + q ^ 2 * op6 + q * op7 + op8;
+        0 < op8 ∧ g8 < 0 ∧ (1 - q) * g8 + q ^ 6 * op3 < 0) ∧
+        (CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced.length = 40 ∧
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced (1 / 2) =
+              (1 + 1 / 2) ^ 3 * CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly (1 / 2) *
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 (1 / 2)) ∧
+          CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.survivingCosetPairs0 3 1 ⋯ =
+              {(1, 0)} ∧
+            have g3 :=
+              CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 3 1 ⋯ ⋯ ⋯ (1 / 2) 2;
+            (∀ a < 2,
+                CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP ⋯ ⋯ 1 1 g3 a
+                    a =
+                  0) ∧
+              (∀ a < 2,
+                  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g3 a =
+                    (1 / 2) ^ (2 * a) *
+                      CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g3
+                        0) ∧
+                CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm 3 1 ⋯
+                    (1 / 2) =
+                  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csPairClosedForm 3 1 ⋯
+                      (1 / 2) *
+                    (3 / 5)
+CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore.sb740_nonvacuity_witness_p5 : have
+  g5 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 2;
+(∀ a < 4,
+    CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP ⋯ ⋯ 1 1 g5 a a = 0) ∧
+  (∀ (a₁ a₂ : ℕ),
+      a₁ < 4 →
+        a₂ < 4 →
+          a₁ ≠ a₂ →
+            CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.multCosetPairIP ⋯ ⋯ 1 1 g5 a₁ a₂ =
+              0) ∧
+    (∀ a < 4,
+        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g5 a =
+          (1 / 2) ^ (2 * a) *
+            CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g5 0) ∧
+      CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm 5 1 ⋯ (1 / 2) =
+        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csPairClosedForm 5 1 ⋯ (1 / 2) *
+          (15 / 17)
+CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore.sb740_nonvacuity_witness_p7_to_p29 : (2 ^
+          (74 / 200) -
+        1 <
+      7 ^ (74 / 200 - 1) ∧
+    7 ^ (76 / 200 - 1) < 2 ^ (76 / 200) - 1) ∧
+  (∀ (w : ℝ),
+      2 ^ (-(40 / 200)) ≤ w →
+        w ≤ 2 ^ (-(38 / 200)) →
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 1 (orderOf 2) (orderOf 2) w <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 11 w ∧
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 11 w <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 0 (orderOf 2) (orderOf 2) w) ∧
+    (∀ (w : ℝ),
+        2 ^ (-(79 / 1000)) ≤ w →
+          w ≤ 2 ^ (-(77 / 1000)) →
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 3 (orderOf 2) (orderOf 2) w <
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w ∧
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w <
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 2 (orderOf 2) (orderOf 2)
+                  w) ∧
+      (∀ (w : ℝ),
+          2 ^ (-(76 / 200)) ≤ w →
+            w ≤ 2 ^ (-(74 / 200)) →
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 4 (orderOf 2) (orderOf 2) w <
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w ∧
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 3 (orderOf 2) (orderOf 2)
+                    w) ∧
+        (∀ (w : ℝ),
+            2 ^ (-(374 / 1000)) ≤ w →
+              w ≤ 2 ^ (-(373 / 1000)) →
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+                    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound 7 3 (orderOf 2) ⋯ w ∧
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+                    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 7 3 (orderOf 2) ⋯
+                      w) ∧
+          (∀ (w : ℝ),
+              2 ^ (-(98 / 1000)) ≤ w →
+                w ≤ 2 ^ (-(97 / 1000)) →
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound 19 18 (orderOf 2) ⋯ w <
+                      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w ∧
+                    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w <
+                      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 19 18 (orderOf 2)
+                        ⋯ w) ∧
+            ∀ (w : ℝ),
+              2 ^ (-(78 / 1000)) ≤ w →
+                w ≤ 2 ^ (-(77 / 1000)) →
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound 23 11 (orderOf 2) ⋯ w <
+                      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w ∧
+                    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w <
+                      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 23 11 (orderOf 2)
+                        ⋯ w
+CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.gSum_sq_eq_eval_dlogConvSqPolyQ : ∀ (p M invN d1 L Mm : ℕ)
+  [NeZero M],
+  0 < L →
+    Nat.Coprime 2 M →
+      2 * invN % M = 1 % M →
+        ∀ (cs : List ℕ),
+          cs.length = Mm →
+            CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.checkDlogTable p M invN d1 L 0 cs = true →
+              orderOf 2 = L * d1 →
+                0 < d1 →
+                  invN ^ (L * d1) % M = 1 % M →
+                    ∀ (q : ℚ),
+                      ∑ z ∈ Finset.range M,
+                          (∑ u ∈ Finset.range L,
+                              ∑ j ∈ Finset.range Mm,
+                                if 2⁻¹ ^ (u * d1) * (1 + ↑p * 2⁻¹ ^ (j + 1)) = ↑z then q ^ (u * d1 + j) else 0) ^
+                            2 =
+                        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                          (CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.dlogConvSqPolyQ d1 L cs) q
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.k2ModMFoldedO_3_1_eq_core321_div_d18_all_q : ∀ {q : ℚ},
+  0 < q →
+    q < 1 →
+      CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 q =
+        q ^ 3 * (1 - q) ^ 3 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18PolyQ q
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.k2ModMFoldedO_3_1_neg_all_q : ∀ {q : ℚ},
+  0 < q → q < 1 → CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 q < 0
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.k2ModMFoldedO_3_2_eq_core322_div_d54_all_q : ∀ {q : ℚ},
+  0 < q →
+    q < 1 →
+      CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 2 q =
+        q ^ 3 * (1 - q) ^ 3 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 q /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54PolyQ q
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.k2ModMFoldedO_3_2_neg_all_q : ∀ {q : ℚ},
+  0 < q → q < 1 → CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 2 q < 0
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom_pos : ∀ {j r : ℕ} {q : ℝ},
+  1 ≤ r → 0 < q → q < 1 → 0 < CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j r q
+CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom_conv_geom_eq_succ : ∀ (j r : ℕ) (q : ℝ),
+  1 ≤ r →
+    ∑ i ∈ Finset.range (j + 1),
+        (1 - q) * q ^ i * CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom (j - i) (r - 1) q =
+      CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j r q
+CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom_partial_sum_add_tail_eq_one : ∀ (J r : ℕ) (q : ℝ),
+  1 ≤ r →
+    ∑ j ∈ Finset.range (J + 1), CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j r q +
+        ∑ m ∈ Finset.range r, ↑((J + r).choose m) * (1 - q) ^ m * q ^ (J + r - m) =
+      1
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.toeplitz_oAvg_ell_suf_nonpos_of_ell1_nonpos : ∀
+  {ellSuf sLo : ℕ} {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (oAvg1 : ℕ → ℝ),
+        (∀ (j : ℕ), oAvg1 (sLo + j) ≤ 0) →
+          ∑' (j : ℕ),
+              CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j (ellSuf - 1) q * oAvg1 (sLo + j) ≤
+            0
+@CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.toeplitz_oAvg_ell2_shift_recurrence : ∀ {s : ℕ} {q B : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (oAvg1 : ℕ → ℝ),
+        (∀ (j : ℕ), |oAvg1 (s + j)| ≤ B) →
+          ∑' (j : ℕ), CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j 1 q * oAvg1 (s + j) =
+            (1 - q) * oAvg1 s +
+              q *
+                ∑' (j : ℕ),
+                  CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j 1 q * oAvg1 (s + 1 + j)
+CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.spike_s9_k3_d2_q23_cancellation_witness : have q := 2 / 3;
+have op3 :=
+  -226852921273080178808867964204931328407350143338216008564222668893614484384226942024134720253802982752 /
+    2286762253858953356331046961803386506562580180748293667771962602215665118347163940000237437258160669485;
+have op4 :=
+  -588152419951521675330087999193170894548433425925707343085172471345699083063719230269631974437893625376 /
+    6860286761576860068993140885410159519687740542244881003315887806646995355041491820000712311774482008455;
+have op5 :=
+  -2832229990947111864905626798511190824623539256981499898987994782406757817130646091314572431857455203584 /
+    61742580854191740620938267968691435677189664880203929029842990259822958195373426380006410805970338076095;
+have op6 :=
+  -108437707329181942202197306515081392373950930646471228105225252307478620684712695883346427739242636417024 /
+    5001149049189530990295999705464006289852362855296518251417282211045659613825247536780519275283597384163695;
+have op7 :=
+  -53879431468527701543425525467585239786932013838168609018668233586276061371282285389863975430946757395456 /
+    45010341442705778912663997349176056608671265697668664262755539899410936524427227831024673477552376457473255;
+have op8 :=
+  5395915806444818185929452269275454218643811399267527221283864514796223063126896328770728724366989962190848 /
+    1215279218953056030641927928427753528434124173837053935094399577284095286159535151437666183893914164351777885;
+have g8 := q ^ 5 * op3 + q ^ 4 * op4 + q ^ 3 * op5 + q ^ 2 * op6 + q * op7 + op8;
+0 < op8 ∧ g8 < 0 ∧ (1 - q) * g8 + q ^ 6 * op3 < 0
+CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.cert_213_unreduced_core39_all_q_neg : CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced.length =
+    40 ∧
+  (∀ (q : ℝ),
+      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+          CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced q =
+        (1 + q) ^ 3 * CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q *
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q) ∧
+    (∀ {q : ℝ},
+        0 < q →
+          q < 1 →
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced q <
+              0) ∧
+      ∀ {q : ℝ},
+        0 < q →
+          q < 1 →
+            q ^ 3 * (1 - q) ^ 3 *
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                    CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced q /
+                ((1 + q) ^ 3 * CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q ^ 2) =
+              q ^ 3 * (1 - q) ^ 3 *
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q
+@CollatzAnalytic.SyracuseSB738K3AllQLinkageBase.evalPolyList_eq_of_abs_lt_eval_base_eq : ∀ {B : ℤ},
+  0 < B →
+    ∀ (xs ys : List ℤ),
+      CollatzAnalytic.SyracuseSB738K3AllQLinkageBase.polyL1 xs +
+            CollatzAnalytic.SyracuseSB738K3AllQLinkageBase.polyL1 ys <
+          B.toNat →
+        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList xs B =
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList ys B →
+          ∀ {R : Type u_1} [inst : CommRing R] (x : R),
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList xs x =
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList ys x
+@CollatzAnalytic.SyracuseSB738K3AllQLinkageBase.k3P3D1FoldedOReal_eq_core331_div_d54_all_q : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.k3P3D1FoldedOReal q =
+        q ^ 3 * (1 - q) ^ 5 *
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 q /
+          CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q
+failed to pretty print expression (use 'set_option pp.rawOnError true' for raw representation) : ∀ {q : ℝ},
+  0 < q → q < 1 → CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.k3P3D1FoldedOReal q < 0
+CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT_parseval_haar : ∀ (p M : ℕ)
+  [inst : NeZero (p ^ M)] (u : (ZMod (p ^ M))ˣ → ℂ),
+  ∑ ξ, ‖CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p M u ξ‖ ^ 2 =
+    ↑(p ^ M) * ↑(p ^ M).totient * CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq u
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT_primShell_eq_zero_of_dvd : ∀ {p : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (k : ℕ) [inst : NeZero (p ^ (k + 2))] (ξ : ZMod (p ^ (k + 2))),
+        p ∣ ξ.val →
+          CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p (k + 2)
+              (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w
+                (k + 1))
+              ξ =
+            0
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT_primShell_one_step_pullback : ∀ {p : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+  0 < w →
+    w < 1 →
+      ∀ (k : ℕ) [inst : NeZero (p ^ (k + 2))] [inst_1 : NeZero (p ^ (k + 3))] (ξ : ZMod (p ^ (k + 3))),
+        have d := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p (k + 3) hp_odd;
+        have t := CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p (k + 3) hp_odd;
+        have tLow := CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p (k + 2) hp_odd;
+        have ξLow := (ZMod.castHom ⋯ (ZMod (p ^ (k + 2)))) ξ;
+        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p (k + 3)
+            (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (k + 2))
+            ξ =
+          ↑(↑p * (1 - w) / (1 - w ^ d)) *
+            ∑ s ∈ Finset.range d,
+              ↑(w ^ s) *
+                  star
+                    (CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.eModP (p ^ (k + 3))
+                      (ξ * ↑c * ↑(t ^ (s + 1))⁻¹)) *
+                CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p (k + 2)
+                  (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w
+                    (k + 1))
+                  (ξLow * ↑(tLow ^ (s + 1))⁻¹)
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT_topDigit_selection_rule_eq : ∀ {p M : ℕ}
+  (hp : Nat.Prime p) (hM : 2 ≤ M) [inst : NeZero p] [inst_1 : NeZero (p ^ M)] (u : (ZMod (p ^ M))ˣ → ℂ)
+  (ξ : ZMod (p ^ M)),
+  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p M u ξ =
+    ∑ y,
+      star (CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.eModP (p ^ M) (ξ * ↑y)) *
+        CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp hM u y
+          ((CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast ⋯) ξ)
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affine_shift_diag_annihilation_of_non_wieferich : ∀
+  {p M r : ℕ} {c : ℤ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) (hM : 1 ≤ M),
+      ¬↑p ∣ c →
+        ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)] [inst_3 : NeZero (p ^ M)],
+          ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+            1 ≤ r →
+              r ≤ p - 1 →
+                ∀ (g : (ZMod (p ^ M))ˣ → ℂ),
+                  have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                  (∀ (a : ℕ),
+                      CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP hp_odd
+                          hM c r g a a =
+                        0) ∧
+                    ∀ (a₁ a₂ : ℕ),
+                      (2 ^ (a₂ + 1))⁻¹ - (2 ^ (a₁ + 1))⁻¹ ≠
+                          ↑(CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftQuot p 1 (r * d₁)).val →
+                        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP
+                            hp_odd hM c r g a₁ a₂ =
+                          0
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.mult_shift_offdiag_eq_zero_diag_lock : ∀
+  {p M r : ℕ} {c : ℤ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1) (hM : 1 ≤ M),
+      ¬↑p ∣ c →
+        ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ M)] (g : (ZMod (p ^ M))ˣ → ℂ),
+          have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+          (∀ (y : (ZMod (p ^ M))ˣ),
+              (CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast hM)
+                  ↑(CollatzAnalytic.PadicMellinFactorisationBase.twoUnit p M hp_odd ^ (r * d₁) * y) =
+                (CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast hM) ↑y) ∧
+            ∀ (a₁ a₂ : ℕ),
+              a₁ < d₁ →
+                a₂ < d₁ →
+                  a₁ ≠ a₂ →
+                    CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.multCosetPairIP hp_odd hM c
+                        r g a₁ a₂ =
+                      0
+CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.p3_r1_unique_surviving_coset_pair : CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.survivingCosetPairs0
+      3 1 ⋯ =
+    {(1, 0)} ∧
+  ∀ (a₁ a₂ : ℕ),
+    a₁ < 2 →
+      a₂ < 2 →
+        ((2 ^ (a₂ + 1))⁻¹ - (2 ^ (a₁ + 1))⁻¹ =
+            ↑(CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftQuot 3 1
+                  (1 * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 3 1 ⋯)).val ↔
+          (a₁, a₂) = (1, 0))
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.primShell_coset_norm_sq_scaling_all_m_ge_two : ∀
+  {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) (m : ℕ) [inst : NeZero p]
+  [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ (m + 2))] {a : ℕ},
+  a < CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd →
+    CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 hp_odd ⋯ c
+        (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (m + 1)) a =
+      w ^ (2 * a) *
+        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 hp_odd ⋯ c
+          (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp hp_odd hc w (m + 1)) 0
+@CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm_eq_csPair_mul_ratio : ∀
+  {p r : ℕ} [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] (hp_odd : p % 2 = 1) {w : ℝ},
+  0 < w →
+    w < 1 →
+      have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+      CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm p r hp_odd w =
+        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csPairClosedForm p r hp_odd w *
+          ((1 - w ^ d₁) / (1 + w ^ d₁))
+CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.exact_p3_p5_m3_whalf_diag_annihilation_witnesses : have
+  g3 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 3 1 ⋯ ⋯ ⋯ (1 / 2) 2;
+have g5 := CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell 5 1 ⋯ ⋯ ⋯ (1 / 2) 2;
+(∀ a < 2,
+    CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP ⋯ ⋯ 1 1 g3 a a = 0) ∧
+  (∀ (a₁ a₂ : ℕ),
+      a₁ < 2 →
+        a₂ < 2 →
+          a₁ ≠ a₂ →
+            CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.multCosetPairIP ⋯ ⋯ 1 1 g3 a₁ a₂ =
+              0) ∧
+    (∀ a < 2,
+        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g3 a =
+          (1 / 2) ^ (2 * a) *
+            CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g3 0) ∧
+      (∀ a < 4,
+          CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP ⋯ ⋯ 1 1 g5 a a =
+            0) ∧
+        (∀ (a₁ a₂ : ℕ),
+            a₁ < 4 →
+              a₂ < 4 →
+                a₁ ≠ a₂ →
+                  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.multCosetPairIP ⋯ ⋯ 1 1 g5 a₁
+                      a₂ =
+                    0) ∧
+          (∀ a < 4,
+              CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g5 a =
+                (1 / 2) ^ (2 * a) *
+                  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0 ⋯ ⋯ 1 g5 0) ∧
+            CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm 3 1 ⋯ (1 / 2) =
+                CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csPairClosedForm 3 1 ⋯
+                    (1 / 2) *
+                  (3 / 5) ∧
+              CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm 5 1 ⋯ (1 / 2) =
+                CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csPairClosedForm 5 1 ⋯
+                    (1 / 2) *
+                  (15 / 17)
+@CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin_strictMono_on_unit : ∀ {p : ℕ},
+  1 ≤ p → StrictMonoOn (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin p) (Set.Ioo 0 1)
+@CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound_strictMono_on_unit : ∀ {r d₁ dCod : ℕ},
+  1 ≤ d₁ →
+    1 ≤ dCod →
+      StrictMonoOn (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound r d₁ dCod) (Set.Ioo 0 1)
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twin_root_exact_nat_bracket_p7_to_p29 : CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝
+    7 74 76 200 ∧
+  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 11 38 40 200 ∧
+    CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 13 30 32 200 ∧
+      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 19 19 21 200 ∧
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 23 77 79 1000 ∧
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 29 59 61 1000
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.r_min_mu_triv1_lt_mu_p11_p13_p19_p29 : (∀ (w : ℝ),
+    2 ^ (-(40 / 200)) ≤ w →
+      w ≤ 2 ^ (-(38 / 200)) →
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 1 (orderOf 2) (orderOf 2) w <
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 11 w) ∧
+  (∀ (w : ℝ),
+      2 ^ (-(32 / 200)) ≤ w →
+        w ≤ 2 ^ (-(30 / 200)) →
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 1 (orderOf 2) (orderOf 2) w <
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 13 w) ∧
+    (∀ (w : ℝ),
+        2 ^ (-(21 / 200)) ≤ w →
+          w ≤ 2 ^ (-(19 / 200)) →
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 1 (orderOf 2) (orderOf 2) w <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w) ∧
+      ∀ (w : ℝ),
+        2 ^ (-(61 / 1000)) ≤ w →
+          w ≤ 2 ^ (-(59 / 1000)) →
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 1 (orderOf 2) (orderOf 2) w <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 29 w
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.r_min_mu_triv3_lt_mu_p23 : ∀ (w : ℝ),
+  2 ^ (-(79 / 1000)) ≤ w →
+    w ≤ 2 ^ (-(77 / 1000)) →
+      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 3 (orderOf 2) (orderOf 2) w <
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.r_min_mu_triv4_lt_mu_p7 : ∀ (w : ℝ),
+  2 ^ (-(76 / 200)) ≤ w →
+    w ≤ 2 ^ (-(74 / 200)) →
+      CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 4 (orderOf 2) (orderOf 2) w <
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.r_min_mu_sharp_prev_gt_mu_hi_all_six : (∀ (w : ℝ),
+    2 ^ (-(76 / 200)) ≤ w →
+      w ≤ 2 ^ (-(74 / 200)) →
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 3 (orderOf 2) (orderOf 2) w) ∧
+  (∀ (w : ℝ),
+      2 ^ (-(40 / 200)) ≤ w →
+        w ≤ 2 ^ (-(38 / 200)) →
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 11 w <
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 0 (orderOf 2) (orderOf 2) w) ∧
+    (∀ (w : ℝ),
+        2 ^ (-(32 / 200)) ≤ w →
+          w ≤ 2 ^ (-(30 / 200)) →
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 13 w <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 0 (orderOf 2) (orderOf 2) w) ∧
+      (∀ (w : ℝ),
+          2 ^ (-(21 / 200)) ≤ w →
+            w ≤ 2 ^ (-(19 / 200)) →
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w <
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 0 (orderOf 2) (orderOf 2)
+                  w) ∧
+        (∀ (w : ℝ),
+            2 ^ (-(79 / 1000)) ≤ w →
+              w ≤ 2 ^ (-(77 / 1000)) →
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w <
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 2 (orderOf 2) (orderOf 2)
+                    w) ∧
+          ∀ (w : ℝ),
+            2 ^ (-(61 / 1000)) ≤ w →
+              w ≤ 2 ^ (-(59 / 1000)) →
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 29 w <
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound 0 (orderOf 2) (orderOf 2) w
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.de0645_coset_cs_full_tail_gt_mu_p7_to_p23 : (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝
+      7 373 374 1000 ∧
+    ∀ (w : ℝ),
+      2 ^ (-(374 / 1000)) ≤ w →
+        w ≤ 2 ^ (-(373 / 1000)) →
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 7 3 (orderOf 2) ⋯ w) ∧
+  (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 11 195 196 1000 ∧
+      ∀ (w : ℝ),
+        2 ^ (-(196 / 1000)) ≤ w →
+          w ≤ 2 ^ (-(195 / 1000)) →
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 11 w <
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 11 10 (orderOf 2) ⋯ w) ∧
+    (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 13 157 158 1000 ∧
+        ∀ (w : ℝ),
+          2 ^ (-(158 / 1000)) ≤ w →
+            w ≤ 2 ^ (-(157 / 1000)) →
+              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 13 w <
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 13 12 (orderOf 2) ⋯ w) ∧
+      (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 19 97 98 1000 ∧
+          ∀ (w : ℝ),
+            2 ^ (-(98 / 1000)) ≤ w →
+              w ≤ 2 ^ (-(97 / 1000)) →
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w <
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 19 18 (orderOf 2) ⋯
+                    w) ∧
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.twinBracket✝ 23 77 78 1000 ∧
+          ∀ (w : ℝ),
+            2 ^ (-(78 / 1000)) ≤ w →
+              w ≤ 2 ^ (-(77 / 1000)) →
+                CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w <
+                  CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound 23 11 (orderOf 2) ⋯ w
+CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.de0645_coset_cs_r1_only_beats_mu_p19_p23 : (∀ (w : ℝ),
+    2 ^ (-(374 / 1000)) ≤ w →
+      w ≤ 2 ^ (-(373 / 1000)) →
+        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound 7 3 (orderOf 2) ⋯ w) ∧
+  (∀ (w : ℝ),
+      2 ^ (-(98 / 1000)) ≤ w →
+        w ≤ 2 ^ (-(97 / 1000)) →
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound 19 18 (orderOf 2) ⋯ w <
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w) ∧
+    ∀ (w : ℝ),
+      2 ^ (-(78 / 1000)) ≤ w →
+        w ≤ 2 ^ (-(77 / 1000)) →
+          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound 23 11 (orderOf 2) ⋯ w <
+            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w
+CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore.additive_fourier_diagonal_annihilation_toeplitz_ell1_and_sb738_bridge_core : (∀
+    {q : ℚ},
+    0 < q →
+      q < 1 →
+        CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 q =
+            q ^ 3 * (1 - q) ^ 3 *
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q /
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18PolyQ q ∧
+          CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 1 q < 0) ∧
+  (∀ {q : ℚ},
+      0 < q →
+        q < 1 →
+          CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 2 q =
+              q ^ 3 * (1 - q) ^ 3 *
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core322 q /
+                CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54PolyQ q ∧
+            CollatzAnalytic.SyracuseX0CInvarianceAndP3P5K2SeparationBase.k2ModMFoldedO 3 2 q < 0) ∧
+    (∀ {q : ℝ},
+        0 < q →
+          q < 1 →
+            CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.k3P3D1FoldedOReal q =
+                q ^ 3 * (1 - q) ^ 5 *
+                    CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core331 q /
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d54Poly q ∧
+              CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.k3P3D1FoldedOReal q < 0) ∧
+      (∀ {ellSuf sLo : ℕ} {q : ℝ},
+          0 < q →
+            q < 1 →
+              ∀ (oAvg1 : ℕ → ℝ),
+                (∀ (j : ℕ), oAvg1 (sLo + j) ≤ 0) →
+                  ∑' (j : ℕ),
+                      CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j (ellSuf - 1) q *
+                        oAvg1 (sLo + j) ≤
+                    0) ∧
+        (∀ {s : ℕ} {q B : ℝ},
+            0 < q →
+              q < 1 →
+                ∀ (oAvg1 : ℕ → ℝ),
+                  (∀ (j : ℕ), |oAvg1 (s + j)| ≤ B) →
+                    ∑' (j : ℕ),
+                        CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j 1 q * oAvg1 (s + j) =
+                      (1 - q) * oAvg1 s +
+                        q *
+                          ∑' (j : ℕ),
+                            CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j 1 q *
+                              oAvg1 (s + 1 + j)) ∧
+          (∀ (J r : ℕ) (q : ℝ),
+              1 ≤ r →
+                ∑ j ∈ Finset.range (J + 1), CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.pNegBinom j r q +
+                    ∑ m ∈ Finset.range r, ↑((J + r).choose m) * (1 - q) ^ m * q ^ (J + r - m) =
+                  1) ∧
+            (CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced.length = 40 ∧
+                ∀ (q : ℝ),
+                  CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                      CollatzAnalytic.SyracuseSB738AllQBridgeAndToeplitzEll1Base.core213Unreduced q =
+                    (1 + q) ^ 3 * CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.d18Poly q *
+                      CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.evalPolyList
+                        CollatzAnalytic.SyracuseP3AllQBernsteinCertBase.core321 q) ∧
+              (∀ (p M : ℕ) [inst : NeZero (p ^ M)] (u : (ZMod (p ^ M))ˣ → ℂ),
+                  ∑ ξ, ‖CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p M u ξ‖ ^ 2 =
+                    ↑(p ^ M) * ↑(p ^ M).totient * CollatzAnalytic.PadicMellinFactorisationBase.haarNormSq u) ∧
+                (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) {w : ℝ},
+                    0 < w →
+                      w < 1 →
+                        ∀ (k : ℕ) [inst : NeZero (p ^ (k + 2))] (ξ : ZMod (p ^ (k + 2))),
+                          p ∣ ξ.val →
+                            CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p (k + 2)
+                                (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp
+                                  hp_odd hc w (k + 1))
+                                ξ =
+                              0) ∧
+                  (∀ {p M : ℕ} (hp : Nat.Prime p) (hM : 2 ≤ M) [inst : NeZero p] [inst_1 : NeZero (p ^ M)]
+                      (u : (ZMod (p ^ M))ˣ → ℂ) (ξ : ZMod (p ^ M)),
+                      CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.addFT p M u ξ =
+                        ∑ y,
+                          star (CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.eModP (p ^ M) (ξ * ↑y)) *
+                            CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp hM u y
+                              ((CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast ⋯) ξ)) ∧
+                    (∀ {p M r : ℕ} {c : ℤ},
+                        Nat.Prime p →
+                          ∀ (hp_odd : p % 2 = 1) (hM : 1 ≤ M),
+                            ¬↑p ∣ c →
+                              ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)] [inst_3 : NeZero (p ^ M)],
+                                ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+                                  1 ≤ r →
+                                    r ≤ p - 1 →
+                                      ∀ (g : (ZMod (p ^ M))ˣ → ℂ) (a : ℕ),
+                                        CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.affineCosetPairIP
+                                            hp_odd hM c r g a a =
+                                          0) ∧
+                      (∀ {p M r : ℕ} {c : ℤ},
+                          Nat.Prime p →
+                            ∀ (hp_odd : p % 2 = 1) (hM : 1 ≤ M),
+                              ¬↑p ∣ c →
+                                ∀ [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ M)]
+                                  (g : (ZMod (p ^ M))ˣ → ℂ),
+                                  have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                                  ∀ (a₁ a₂ : ℕ),
+                                    a₁ < d₁ →
+                                      a₂ < d₁ →
+                                        a₁ ≠ a₂ →
+                                          CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.multCosetPairIP
+                                              hp_odd hM c r g a₁ a₂ =
+                                            0) ∧
+                        (∀ {p : ℕ} {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hc : ¬↑p ∣ c) (w : ℝ) (m : ℕ)
+                            [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ (m + 2))] {a : ℕ},
+                            a < CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd →
+                              CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0
+                                  hp_odd ⋯ c
+                                  (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c hp
+                                    hp_odd hc w (m + 1))
+                                  a =
+                                w ^ (2 * a) *
+                                  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.cosetNormSq0
+                                    hp_odd ⋯ c
+                                    (CollatzAnalytic.PadicPrimitiveShellRecursionAndSectorDiagonalityBase.primShell p c
+                                      hp hp_odd hc w (m + 1))
+                                    0) ∧
+                          (∀ {p r : ℕ} [inst : NeZero p] [inst_1 : NeZero (p ^ 1)] (hp_odd : p % 2 = 1) {w : ℝ},
+                              0 < w →
+                                w < 1 →
+                                  have d₁ := CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd;
+                                  CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csCosetClosedForm
+                                      p r hp_odd w =
+                                    CollatzAnalytic.PadicAdditiveFourierDiagonalAnnihilationAndCosetNormBase.csPairClosedForm
+                                        p r hp_odd w *
+                                      ((1 - w ^ d₁) / (1 + w ^ d₁))) ∧
+                            (∀ {p : ℕ},
+                                1 ≤ p →
+                                  StrictMonoOn (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin p)
+                                    (Set.Ioo 0 1)) ∧
+                              (∀ {r d₁ dCod : ℕ},
+                                  1 ≤ d₁ →
+                                    1 ≤ dCod →
+                                      StrictMonoOn
+                                        (CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.trivTailBound r d₁
+                                          dCod)
+                                        (Set.Ioo 0 1)) ∧
+                                (∀ (w : ℝ),
+                                    2 ^ (-(374 / 1000)) ≤ w →
+                                      w ≤ 2 ^ (-(373 / 1000)) →
+                                        CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 7 w <
+                                          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound
+                                            7 3 (orderOf 2) ⋯ w) ∧
+                                  (∀ (w : ℝ),
+                                      2 ^ (-(98 / 1000)) ≤ w →
+                                        w ≤ 2 ^ (-(97 / 1000)) →
+                                          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound
+                                                19 18 (orderOf 2) ⋯ w <
+                                              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19
+                                                w ∧
+                                            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 19 w <
+                                              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound
+                                                19 18 (orderOf 2) ⋯ w) ∧
+                                    ∀ (w : ℝ),
+                                      2 ^ (-(78 / 1000)) ≤ w →
+                                        w ≤ 2 ^ (-(77 / 1000)) →
+                                          CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetR1Bound
+                                                23 11 (orderOf 2) ⋯ w <
+                                              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23
+                                                w ∧
+                                            CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.muMargin 23 w <
+                                              CollatzAnalytic.PadicRMinMuTailBracketsAndCosetCSBarrierBase.etaCsCosetSumBound
+                                                23 11 (orderOf 2) ⋯ w
+'CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore.additive_fourier_diagonal_annihilation_toeplitz_ell1_and_sb738_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
