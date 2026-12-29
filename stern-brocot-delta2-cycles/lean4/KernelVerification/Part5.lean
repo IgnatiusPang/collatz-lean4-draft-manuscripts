@@ -38,6 +38,7 @@ import CollatzAnalytic.PadicMellinAndSaddleSharpnessCore
 import CollatzAnalytic.TwinRootOpNormBarrierCore
 import CollatzAnalytic.PadicCosetTensorAndAmenableBarrierCore
 import CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore
+import CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -75,8 +76,9 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#732` (`KrasikovSharpThetaQPhaseBoundaryCore`),
 - `#733` (`PadicMellinAndSaddleSharpnessCore`),
 - `#734` (`TwinRootOpNormBarrierCore`),
-- `#735` (`PadicCosetTensorAndAmenableBarrierCore`), and
-- `#736` (`PostAmenableIdentitiesAndParityRuleCore`).
+- `#735` (`PadicCosetTensorAndAmenableBarrierCore`),
+- `#736` (`PostAmenableIdentitiesAndParityRuleCore`), and
+- `#737` (`HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -315,5 +317,33 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.p5_twin_a1_three_mod_four_vanishes_identically
 #check @CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core
 #print axioms CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core
+
+-- Standalone Top-Digit Hyperbola Sectors & Odd-Order Coset Fibre Vanishing, Unconditional Shrinking-Margin Chernoff Diagonal-Tail Bound, & Universal All-Pair Peeled Recursion with c == 2 mod 3 Two-Scaling Symmetry (#737, 4 files <= 650/600/600/300L, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p3
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p5
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p7
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p11
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p13
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_theta_one_fifth_and_k5
+#check @CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.kpOp_maps_sector_to_c_mul_h1_and_hyperbola_modes
+#check @CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.kpOp_adjoint_comp_preserves_hyperbola_sector
+#check @CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.universal_zero_trace_non_wieferich
+#check @CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.odd_ord_coset_fibre_vanishing_all_r
+#check @CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.p7_exact_lag_energy_zero_all_sectors_and_m
+#check @CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf_at_two_mul_eq_half
+#check @CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.fixed_delta_zero_ubDiagTail_ge_one
+#check @CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf_shrinking_margin_le_rpow
+#check @CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.dEffUnnorm_elem_binomial_upper_bound
+#check @CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail_tendsto_zero_of_lt_thetaOnePlus
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.ramanujan_primFreqs_three_eq_primKernel
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.universal_all_pair_peeled_recursion_raw
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.universal_all_pair_peeled_recursion_normed
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.c_mod3_eq_two_forbids_a1_one_and_ap_one
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.s_k1_two_scaling_exact_of_c_mod3_eq_two
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.s_k1_two_scaling_sharpness_counterexample_c1
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.proliferation_family_diag_a_a_ceff
+#check @CollatzAnalytic.UniversalAllPairPeeledRecursionBase.proliferation_family_offdiag_2a_plus1_2a_minus1_ceff
+#check @CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core
+#print axioms CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/

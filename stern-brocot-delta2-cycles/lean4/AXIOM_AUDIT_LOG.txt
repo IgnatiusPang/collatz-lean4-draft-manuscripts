@@ -37214,6 +37214,435 @@ CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities
 'CollatzAnalytic.PostAmenableIdentitiesAndParityRuleCore.post_amenable_identities_chi2_barrier_and_modp_a1_parity_rule_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p3 : ¬3 ^ 2 ∣
+      2 ^ (3 - 1) - 1 ∧
+  (∀ (m r : ℕ) (c : ℤ),
+      1 ≤ m →
+        ¬3 ∣ c →
+          1 ≤ r →
+            r ≤ 2 →
+              (∀ (y : (ZMod (3 ^ m))ˣ),
+                  CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 3 c m
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 3 1 ⋯) y ≠
+                    ↑y) ∧
+                (∑ y,
+                    if
+                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 3 c m
+                            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 3 1 ⋯) y =
+                          ↑y then
+                      1
+                    else 0) =
+                  0) ∧
+    (∀ (k s_cap : ℕ) (c : ℤ) (w : ℚ),
+        2 ≤ k →
+          c % 3 = 2 →
+            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k 1 c w (s_cap + 1) =
+                w * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k 1 (2 * c) w s_cap ∧
+              CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k 1 c w (s_cap + 1) =
+                w * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k 1 (2 * c) w s_cap) ∧
+      CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 1 (1 / 2) 6 ≠
+        1 / 2 * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 2 (1 / 2) 5
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p5 : ¬5 ^ 2 ∣
+      2 ^ (5 - 1) - 1 ∧
+  ∀ (m r : ℕ) (c : ℤ),
+    1 ≤ m →
+      ¬5 ∣ c →
+        1 ≤ r →
+          r ≤ 4 →
+            ↑(CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftQuot 5 1
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯)).val ≠
+                0 ∧
+              (∀ (y : (ZMod (5 ^ m))ˣ),
+                  CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 5 c m
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) y ≠
+                    ↑y) ∧
+                (∑ y,
+                    if
+                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 5 c m
+                            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 5 1 ⋯) y =
+                          ↑y then
+                      1
+                    else 0) =
+                  0
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p7 : ¬7 ^ 2 ∣
+      2 ^ (7 - 1) - 1 ∧
+  Odd (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 7 1 ⋯) ∧
+    ∀ (m : ℕ) (c : ℤ) (hm : 2 ≤ m) (hc : ¬7 ∣ c) (w : ℝ) (k₀ : ZMod 7),
+      k₀ ≠ 0 →
+        ∀ (u : (ZMod (7 ^ m))ˣ → ℂ),
+          CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector ⋯ hm k₀ u →
+            have g := CollatzAnalytic.PadicMellinFactorisationBase.kpOp 7 c m ⋯ ⋯ hc w u;
+            (∀ r ∈ Finset.Ico 1 7,
+                ∀ (y : (ZMod (7 ^ (m + 1)))ˣ),
+                  CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.fibreShiftIP ⋯ ⋯ ⋯ g y r = 0) ∧
+              ∑ r ∈ Finset.Ico 1 7,
+                  ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho 7 c (m + 1)
+                        (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 7 1 ⋯) g‖ ^
+                    2 =
+                0
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p11 : ¬11 ^ 2 ∣
+      2 ^ (11 - 1) - 1 ∧
+  ∀ (m r : ℕ) (c : ℤ),
+    1 ≤ m →
+      ¬11 ∣ c →
+        1 ≤ r →
+          r ≤ 10 →
+            ↑(CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftQuot 11 1
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 11 1 ⋯)).val ≠
+                0 ∧
+              (∀ (y : (ZMod (11 ^ m))ˣ),
+                  CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 11 c m
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 11 1 ⋯) y ≠
+                    ↑y) ∧
+                (∑ y,
+                    if
+                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 11 c m
+                            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 11 1 ⋯) y =
+                          ↑y then
+                      1
+                    else 0) =
+                  0
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_p13 : ¬13 ^ 2 ∣
+      2 ^ (13 - 1) - 1 ∧
+  ∀ (m r : ℕ) (c : ℤ),
+    1 ≤ m →
+      ¬13 ∣ c →
+        1 ≤ r →
+          r ≤ 12 →
+            ↑(CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftQuot 13 1
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 13 1 ⋯)).val ≠
+                0 ∧
+              (∀ (y : (ZMod (13 ^ m))ˣ),
+                  CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 13 c m
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 13 1 ⋯) y ≠
+                    ↑y) ∧
+                (∑ y,
+                    if
+                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg 13 c m
+                            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 13 1 ⋯) y =
+                          ↑y then
+                      1
+                    else 0) =
+                  0
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.sb737_nonvacuity_witness_theta_one_fifth_and_k5 : 0 <
+    1 / 5 ∧
+  1 / 5 < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus ∧
+    Filter.Tendsto
+        (fun b =>
+          CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail (b + 1) ⌊1 / 5 * ↑(b + 1)⌋₊
+            ⌈2 * ↑(b + 1) - 1 * √(↑(b + 1) * Real.log ↑(b + 2))⌉₊)
+        Filter.atTop (nhds 0) ∧
+      1 ≤ CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail 5 1 10 ∧
+        CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff 4
+              (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff 5 1 1 1).val / 3)) 1 1 =
+            1 ∧
+          CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff 4
+                (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff 5 1 5 5).val / 3)) 5 5 =
+              11 ∧
+            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff 4
+                  (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff 5 1 3 1).val / 3)) 3 1 =
+                -1 ∧
+              CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff 4
+                  (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff 5 1 5 3).val / 3)) 5 3 =
+                -5
+@CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.kpOp_maps_sector_to_c_mul_h1_and_hyperbola_modes : ∀ {p m : ℕ}
+  {c : ℤ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero p]
+  [inst_1 : NeZero (p ^ 1)] [inst_2 : NeZero (p ^ m)] [inst_3 : NeZero (p ^ (m + 1))] (k₀ : ZMod p)
+  {u : (ZMod (p ^ m))ˣ → ℂ},
+  CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector hp hm k₀ u →
+    (∀ (v : (ZMod (p ^ (m + 1)))ˣ),
+        CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u v ≠ 0 →
+          CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inCMulH1 hp_odd c
+            ((CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast ⋯) ↑v)) ∧
+      ∀ (v : (ZMod (p ^ (m + 1)))ˣ) (k : ZMod p),
+        k ≠ k₀ * ↑c * ((CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast ⋯) ↑v)⁻¹ →
+          k ≠ -(k₀ * ↑c * ((CollatzAnalytic.PadicH1CosetTensorEliminationBase.modPCast ⋯) ↑v)⁻¹) →
+            CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.topDigitFT hp ⋯
+                (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u) v k =
+              0
+@CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.kpOp_adjoint_comp_preserves_hyperbola_sector : ∀ {p m : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero p] [NeZero (p ^ 1)]
+  [inst_2 : NeZero (p ^ m)] [inst_3 : NeZero (p ^ (m + 1))] (k₀ : ZMod p) {u : (ZMod (p ^ m))ˣ → ℂ},
+  CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector hp hm k₀ u →
+    CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector hp hm k₀
+      (CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.kpAdjOp p c m hp hp_odd hc w
+        (CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u))
+@CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.universal_zero_trace_non_wieferich : ∀ {p m r : ℕ} {c : ℤ},
+  Nat.Prime p →
+    ∀ (hp_odd : p % 2 = 1),
+      1 ≤ m →
+        ¬↑p ∣ c →
+          ∀ [NeZero p] [inst : NeZero (p ^ 1)] [NeZero (p ^ 2)] [inst_2 : NeZero (p ^ m)],
+            ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+              1 ≤ r →
+                r ≤ p - 1 →
+                  (∀ (y : (ZMod (p ^ m))ˣ),
+                      CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m
+                          (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) y ≠
+                        ↑y) ∧
+                    (∑ y,
+                        if
+                            CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m
+                                (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) y =
+                              ↑y then
+                          1
+                        else 0) =
+                      0
+@CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.odd_ord_coset_fibre_vanishing_all_r : ∀ {p m : ℕ} {c : ℤ}
+  (hp : Nat.Prime p) (hp_odd : p % 2 = 1) (hm : 2 ≤ m) (hc : ¬↑p ∣ c) (w : ℝ) [inst : NeZero p]
+  [inst_1 : NeZero (p ^ 1)] [NeZero (p ^ 2)] [inst_3 : NeZero (p ^ m)] [inst_4 : NeZero (p ^ (m + 1))],
+  ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+    Odd (CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) →
+      ∀ (k₀ : ZMod p),
+        k₀ ≠ 0 →
+          ∀ {u : (ZMod (p ^ m))ˣ → ℂ},
+            CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector hp hm k₀ u →
+              ∀ {r : ℕ},
+                1 ≤ r →
+                  r ≤ p - 1 →
+                    have g := CollatzAnalytic.PadicMellinFactorisationBase.kpOp p c m hp hp_odd hc w u;
+                    (∀ (y : (ZMod (p ^ (m + 1)))ˣ),
+                        CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.fibreShiftIP hp hp_odd ⋯ g y r = 0) ∧
+                      CollatzAnalytic.PadicMellinFactorisationBase.haarInner g
+                            (CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftedTildeOp p c (m + 1)
+                              (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) g) =
+                          0 ∧
+                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho p c (m + 1)
+                            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) g =
+                          0
+@CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.p7_exact_lag_energy_zero_all_sectors_and_m : ∀ {m : ℕ} {c : ℤ}
+  (hm : 2 ≤ m) (hc : ¬7 ∣ c) (w : ℝ) (k₀ : ZMod 7),
+  k₀ ≠ 0 →
+    ∀ {u : (ZMod (7 ^ m))ˣ → ℂ},
+      CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector ⋯ hm k₀ u →
+        have g := CollatzAnalytic.PadicMellinFactorisationBase.kpOp 7 c m ⋯ ⋯ hc w u;
+        (∀ r ∈ Finset.Ico 1 7,
+            ∀ (y : (ZMod (7 ^ (m + 1)))ˣ),
+              CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.fibreShiftIP ⋯ ⋯ ⋯ g y r = 0) ∧
+          ∑ r ∈ Finset.Ico 1 7,
+              ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho 7 c (m + 1)
+                    (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 7 1 ⋯) g‖ ^
+                2 =
+            0
+@CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf_at_two_mul_eq_half : ∀ {b : ℕ},
+  1 ≤ b → CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf b (2 * b) = 1 / 2
+@CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.fixed_delta_zero_ubDiagTail_ge_one : ∀ {b d : ℕ},
+  1 ≤ b → 1 ≤ CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail b d (2 * b)
+@CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf_shrinking_margin_le_rpow : ∀ {b : ℕ},
+  1 ≤ b →
+    ∀ {κ : ℝ},
+      0 < κ →
+        have s_lo := ⌈2 * ↑b - κ * √(↑b * Real.log ↑(b + 1))⌉₊;
+        CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf b s_lo ≤ ↑(b + 1) ^ (-(κ ^ 2 / 4))
+@CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.dEffUnnorm_elem_binomial_upper_bound : ∀ {b d s_lo : ℕ},
+  1 ≤ b →
+    3 * b ≤ 2 * s_lo →
+      CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.dEffUnnorm b d s_lo ≤
+        4 / 3 * (3 ^ (b + d) / 4 ^ b) * 2 ^ (2 * ↑b - ↑s_lo)
+@CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail_tendsto_zero_of_lt_thetaOnePlus : ∀ {θ κ : ℝ},
+  0 < θ →
+    θ < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus →
+      0 < κ →
+        Filter.Tendsto
+          (fun b =>
+            CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail (b + 1) ⌊θ * ↑(b + 1)⌋₊
+              ⌈2 * ↑(b + 1) - κ * √(↑(b + 1) * Real.log ↑(b + 2))⌉₊)
+          Filter.atTop (nhds 0)
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.ramanujan_primFreqs_three_eq_primKernel : ∀ {k : ℕ},
+  1 ≤ k →
+    ∀ (x : ZMod (3 ^ k)),
+      ∑ ξ ∈ CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.primFreqs 3 k,
+          CollatzAnalytic.ShiftedPrefixNonMatchAndA1ParityRuleBase.ePrimePow 3 k (↑ξ.val * ↑x.val) =
+        ↑(CollatzAnalytic.UniversalAllPairPeeledRecursionBase.primKernel k x)
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.universal_all_pair_peeled_recursion_raw : ∀ {k a₁ a' : ℕ},
+  1 ≤ k →
+    1 ≤ a₁ →
+      1 ≤ a' →
+        ∀ (c : ℤ) (w : ℚ) (s_cap : ℕ),
+          3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁ a').val →
+            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawPairQ k a₁ a' c w s_cap =
+              3 * w ^ min (a₁ - 1) a' *
+                CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k
+                  (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledNextShift a₁ a').natAbs
+                  (↑(CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                        (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁ a').val / 3)) a₁
+                        a').val)
+                  w (s_cap - 1 - min (a₁ - 1) a')
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.universal_all_pair_peeled_recursion_normed : ∀ {k a₁ a' : ℕ},
+  1 ≤ k →
+    1 ≤ a₁ →
+      1 ≤ a' →
+        ∀ (c : ℤ) (w : ℚ) (s_cap : ℕ),
+          3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁ a').val →
+            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedPairQ k a₁ a' c w s_cap =
+              (1 - w) * w ^ min (a₁ - 1) a' *
+                CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k
+                  (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledNextShift a₁ a').natAbs
+                  (↑(CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                        (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁ a').val / 3)) a₁
+                        a').val)
+                  w (s_cap - 1 - min (a₁ - 1) a')
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.c_mod3_eq_two_forbids_a1_one_and_ap_one : ∀ {k a₁ a' : ℕ},
+  1 ≤ k →
+    ∀ {c : ℤ},
+      c % 3 = 2 → 3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff k c a₁ a').val → a₁ ≠ 1 ∧ a' ≠ 1
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.s_k1_two_scaling_exact_of_c_mod3_eq_two : ∀ {k : ℕ},
+  2 ≤ k →
+    ∀ {c : ℤ},
+      c % 3 = 2 →
+        ∀ (w : ℚ) (s_cap : ℕ),
+          CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k 1 c w (s_cap + 1) =
+              w * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k 1 (2 * c) w s_cap ∧
+            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k 1 c w (s_cap + 1) =
+              w * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k 1 (2 * c) w s_cap
+CollatzAnalytic.UniversalAllPairPeeledRecursionBase.s_k1_two_scaling_sharpness_counterexample_c1 : CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS
+      2 1 1 (1 / 2) 6 =
+    -21 / 8 ∧
+  1 / 2 * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 2 (1 / 2) 5 = 3 / 8 ∧
+    CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 1 (1 / 2) 6 ≠
+        1 / 2 * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 2 (1 / 2) 5 ∧
+      CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS 2 1 1 (1 / 2) 6 ≠
+        1 / 2 * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS 2 1 2 (1 / 2) 5
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.proliferation_family_diag_a_a_ceff : ∀ {k a : ℕ},
+  1 ≤ k →
+    a % 6 = 1 ∨ a % 6 = 5 →
+      3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 a a).val ∧
+        ¬9 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 a a).val ∧
+          CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+              (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 a a).val / 3)) a a =
+            ↑((2 ^ a + 1) / 3)
+@CollatzAnalytic.UniversalAllPairPeeledRecursionBase.proliferation_family_offdiag_2a_plus1_2a_minus1_ceff : ∀ {k a : ℕ},
+  1 ≤ k →
+    1 ≤ a →
+      a % 3 = 1 ∨ a % 3 = 2 →
+        3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 (2 * a + 1) (2 * a - 1)).val ∧
+          ¬9 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 (2 * a + 1) (2 * a - 1)).val ∧
+            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 (2 * a + 1)
+                        (2 * a - 1)).val /
+                    3))
+                (2 * a + 1) (2 * a - 1) =
+              -↑((2 ^ (2 * a) - 1) / 3)
+CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core : (∀
+    (p m r : ℕ) (c : ℤ) (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+    1 ≤ m →
+      ¬↑p ∣ c →
+        ¬p ^ 2 ∣ 2 ^ (p - 1) - 1 →
+          1 ≤ r →
+            r ≤ p - 1 →
+              (∀ (y : (ZMod (p ^ m))ˣ),
+                  CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) y ≠
+                    ↑y) ∧
+                (∑ y,
+                    if
+                        CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftArg p c m
+                            (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow p 1 hp_odd) y =
+                          ↑y then
+                      1
+                    else 0) =
+                  0) ∧
+  (∀ (m : ℕ) (c : ℤ) (hm : 2 ≤ m) (hc : ¬7 ∣ c) (w : ℝ) (k₀ : ZMod 7),
+      k₀ ≠ 0 →
+        ∀ (u : (ZMod (7 ^ m))ˣ → ℂ),
+          CollatzAnalytic.PadicTopDigitHyperbolaSectorsBase.inHyperbolaSector ⋯ hm k₀ u →
+            have g := CollatzAnalytic.PadicMellinFactorisationBase.kpOp 7 c m ⋯ ⋯ hc w u;
+            ∑ r ∈ Finset.Ico 1 7,
+                ‖CollatzAnalytic.PadicMellinShiftAutocorrBase.shiftAutocorrRho 7 c (m + 1)
+                      (r * CollatzAnalytic.PadicMellinFactorisationBase.ordTwoModPow 7 1 ⋯) g‖ ^
+                  2 =
+              0) ∧
+    (∀ (b d : ℕ),
+        1 ≤ b →
+          CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf b (2 * b) = 1 / 2 ∧
+            1 ≤ CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail b d (2 * b)) ∧
+      (∀ (b : ℕ) (κ : ℝ),
+          1 ≤ b →
+            0 < κ →
+              CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.negBinTailHalf b
+                  ⌈2 * ↑b - κ * √(↑b * Real.log ↑(b + 1))⌉₊ ≤
+                ↑(b + 1) ^ (-(κ ^ 2 / 4))) ∧
+        (∀ (b d s_lo : ℕ),
+            1 ≤ b →
+              3 * b ≤ 2 * s_lo →
+                CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.dEffUnnorm b d s_lo ≤
+                  4 / 3 * (3 ^ (b + d) / 4 ^ b) * 2 ^ (2 * ↑b - ↑s_lo)) ∧
+          (∀ (θ κ : ℝ),
+              0 < θ →
+                θ < CollatzAnalytic.KrasikovSharpThetaQPhaseBoundaryCore.thetaOnePlus →
+                  0 < κ →
+                    Filter.Tendsto
+                      (fun b =>
+                        CollatzAnalytic.ShrinkingMarginChernoffDiagTailBase.ubDiagTail (b + 1) ⌊θ * ↑(b + 1)⌋₊
+                          ⌈2 * ↑(b + 1) - κ * √(↑(b + 1) * Real.log ↑(b + 2))⌉₊)
+                      Filter.atTop (nhds 0)) ∧
+            (∀ (k a₁ a' : ℕ),
+                1 ≤ k →
+                  1 ≤ a₁ →
+                    1 ≤ a' →
+                      ∀ (c : ℤ) (w : ℚ) (s_cap : ℕ),
+                        3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁ a').val →
+                          CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawPairQ k a₁ a' c w s_cap =
+                              3 * w ^ min (a₁ - 1) a' *
+                                CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k
+                                  (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledNextShift a₁ a').natAbs
+                                  (↑(CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                                        (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁
+                                                a').val /
+                                            3))
+                                        a₁ a').val)
+                                  w (s_cap - 1 - min (a₁ - 1) a') ∧
+                            CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedPairQ k a₁ a' c w s_cap =
+                              (1 - w) * w ^ min (a₁ - 1) a' *
+                                CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k
+                                  (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledNextShift a₁ a').natAbs
+                                  (↑(CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                                        (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) c a₁
+                                                a').val /
+                                            3))
+                                        a₁ a').val)
+                                  w (s_cap - 1 - min (a₁ - 1) a')) ∧
+              (∀ (k s_cap : ℕ) (c : ℤ) (w : ℚ),
+                  2 ≤ k →
+                    c % 3 = 2 →
+                      CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k 1 c w (s_cap + 1) =
+                          w * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS k 1 (2 * c) w s_cap ∧
+                        CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k 1 c w (s_cap + 1) =
+                          w * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.normedS k 1 (2 * c) w s_cap) ∧
+                (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 1 (1 / 2) 6 = -21 / 8 ∧
+                    1 / 2 * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 2 (1 / 2) 5 = 3 / 8 ∧
+                      CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 1 (1 / 2) 6 ≠
+                        1 / 2 * CollatzAnalytic.UniversalAllPairPeeledRecursionBase.rawS 2 1 2 (1 / 2) 5) ∧
+                  (∀ (k a : ℕ),
+                      1 ≤ k →
+                        a % 6 = 1 ∨ a % 6 = 5 →
+                          3 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 a a).val ∧
+                            ¬9 ∣ (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 a a).val ∧
+                              CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                                  (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 a
+                                          a).val /
+                                      3))
+                                  a a =
+                                ↑((2 ^ a + 1) / 3)) ∧
+                    ∀ (k a : ℕ),
+                      1 ≤ k →
+                        1 ≤ a →
+                          a % 3 = 1 ∨ a % 3 = 2 →
+                            3 ∣
+                                (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1 (2 * a + 1)
+                                    (2 * a - 1)).val ∧
+                              ¬9 ∣
+                                    (CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1
+                                        (2 * a + 1) (2 * a - 1)).val ∧
+                                CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledCEff k
+                                    (↑((CollatzAnalytic.UniversalAllPairPeeledRecursionBase.peeledDiff (k + 1) 1
+                                            (2 * a + 1) (2 * a - 1)).val /
+                                        3))
+                                    (2 * a + 1) (2 * a - 1) =
+                                  -↑((2 ^ (2 * a) - 1) / 3)
+'CollatzAnalytic.HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore.hyperbola_sectors_shrinking_margin_and_peeled_recursion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
