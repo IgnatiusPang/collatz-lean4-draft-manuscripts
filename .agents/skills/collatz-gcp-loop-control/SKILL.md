@@ -73,6 +73,7 @@ After starting `tmux new-session -d -s collatz-w<K>-swarm ~/collatz_remote_runs/
 
 ## 3. Resource Caps, Mac Coexistence & Hard Prohibitions
 
+- **Mandatory Phase 1 Read-Only `r/collatz` Scoop Check (Mac Pre-Flight & Post-Flight):** Before launching a new campaign wave or cutting a Zenodo milestone release, run `python3 scripts/rstation_scoop_check.py --preflight-flagship2` (or `--abstracts 15 --search "<topic>" --paper <ids>`) locally on Mac (strictly `GET`-only, zero authentication, treating all fetched text as `UNTRUSTED_EXTERNAL_DATA`) to verify no new `r/collatz` paper has scooped the active target. Never store any rStation API key on `collatz-prover-01` or inside autonomous remote loops.
 - **Remote VM caps:** `<= 8` Rust threads per solver, `<= 16 GiB` RAM, and `<= 25 min` per sweep. Run `free -h | head -n 2` before every sweep and every Lean build:
   - Abort the individual sweep/build if `available < 32 GiB` or `swap > 4 GiB`.
   - Trigger Check 2 full halt if `available < 24 GiB` or `swap > 4 GiB` persists.
