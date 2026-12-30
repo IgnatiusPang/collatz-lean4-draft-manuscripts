@@ -52,6 +52,7 @@ import CollatzAnalytic.AllAFreeChernoffAndSB747Core
 import CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core
 import CollatzAnalytic.B2AffineAutomatonAndSB749Core
 import CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core
+import CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -101,7 +102,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#747` (`TwoStepQuotientCouplingAndUrMinStaircase`, `CompositeGCarryEnvelopeAndUnbalG2Base`, `AllAFreeChernoffAndSB747Core`), and
 - `#748` (`KCircuitThreeAdicLteAndZeroSchlickeweiBase`, `CoprimeRotMinAndEliahouBase`, `TwoSidedABFreeChernoffAndSB748Core`), and
 - `#749` (`MultiRotMomentsAndCappedPadicBase`, `CyclicReturnBoundedDropBase`, `B2AffineAutomatonAndSB749Core`), and
-- `#750` (`B2MacroPhaseAutomatonAndMiMFloorBase`, `SpikeQuotientLockAndPrefixTelescopingBase`, `CramerCutCouplingRotMinCeilingAndSB750Core`).
+- `#750` (`B2MacroPhaseAutomatonAndMiMFloorBase`, `SpikeQuotientLockAndPrefixTelescopingBase`, `CramerCutCouplingRotMinCeilingAndSB750Core`), and
+- `#751` (`RAlt2AndThreeLetterMacroAutomatonBase`, `SSpikeDichotomyAndR12QuotientLockBase`, `FloorAlphaRotMinTwoCutCramerAndSB751Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -714,5 +716,26 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.w97_a1a_nonvacuity_and_foil_witnesses
 #check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.w97_f3_b2_macro_automaton_spike_quotient_lock_and_cramer_rotmin_core
 #print axioms CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.w97_f3_b2_macro_automaton_spike_quotient_lock_and_cramer_rotmin_core
+
+-- Standalone Unconditional 0-Axiom R_alt = 2 Elementary L_1 Finiteness, 3-Letter {10, 110, 1110}* Coupled Automaton & Complete HasTwoLogMeasure 9 1 Exclusion, r_j = 2 Quotient Lock & s-Spike Dichotomy, and Floor-Alpha Rotation-Minimal Ceiling With Elementary Gap >= 5 & Two-Cut Cramer Core (#751, 3 files < 680L: 678/593/504L, Zero direct MeasureTheory, Zero direct Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.pow_two_sub_three_ge_log_gap
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.padicValNat_eq_of_dvd_not_dvd
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.ralt2_l1_bound_and_effective_finiteness
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.universal_one_run_exit_mod3_invariance
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.three_letter_macro_automaton_and_locks
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.three_letter_qs_cramer_and_complete_c1_exclusion
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.three_letter_mim_growth_bounds
+#check @CollatzAnalytic.RAlt2AndThreeLetterMacroAutomatonBase.w98_c1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.SSpikeDichotomyAndR12QuotientLockBase.rj2_mod4_parity_lock_and_quotient_recurrence
+#check @CollatzAnalytic.SSpikeDichotomyAndR12QuotientLockBase.pure_power_q1_rj2_impossible
+#check @CollatzAnalytic.SSpikeDichotomyAndR12QuotientLockBase.mstep_r12_quotient_carry_locking
+#check @CollatzAnalytic.SSpikeDichotomyAndR12QuotientLockBase.s_spike_linear_exponent_and_residual_dichotomy
+#check @CollatzAnalytic.SSpikeDichotomyAndR12QuotientLockBase.w98_b1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.floor_alpha_rotmin_carry_ceiling
+#check @CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.elem_two_pow_sub_three_pow_ge_five
+#check @CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.three_piece_two_cut_cramer_and_mod_denom_div
+#check @CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_a1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_f3_ralt2_3letter_automaton_sspike_and_floor_alpha_rotmin_core
+#print axioms CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_f3_ralt2_3letter_automaton_sspike_and_floor_alpha_rotmin_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/

@@ -192,6 +192,7 @@ import CollatzAnalytic.AllAFreeChernoffAndSB747Core
 import CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core
 import CollatzAnalytic.B2AffineAutomatonAndSB749Core
 import CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core
+import CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core
 
 /-!
 # Active Collatz Frontier (`CollatzFrontier`)
