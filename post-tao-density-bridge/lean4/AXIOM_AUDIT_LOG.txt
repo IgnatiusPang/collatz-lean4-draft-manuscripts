@@ -10966,3 +10966,293 @@ PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step
 'PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base : PostTaoBridge.TwistedPrefixGoodInjectivity.AllLevelTwistedFourierDecay →
+  ∀ (p_deg : ℕ),
+    (∀ (Q S v : ℕ),
+        1 ≤ Q →
+          S < Q →
+            v < Q → PostTaoBridge.OddCTwistedFixedSumDFTBase.discreteDFTIndicator Q S v = if v = S then 1 else 0) ∧
+      (∃ C_osc,
+          0 < C_osc ∧
+            (∀ (θ : ℝ) (k_c m' : ℕ) (hkm : k_c ≤ m'),
+                have this := ⋯;
+                have this_1 := ⋯;
+                ∑ w,
+                    ‖PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist m' θ w -
+                        (1 / 3) ^ (m' - k_c) *
+                            PostTaoBridge.TwistedSyracuseCharacteristic.twistedStepChar θ ^ (m' - k_c) *
+                          PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist k_c θ
+                            ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow m' k_c hkm) w)‖ ≤
+                  C_osc * ↑(m' - k_c) / ↑(k_c + 1) ^ p_deg) ∧
+              ∀ (k_c m' Q S : ℕ) (hkm : k_c ≤ m'),
+                4 * m' + 1 ≤ Q →
+                  S < Q →
+                    have this := ⋯;
+                    have this_1 := ⋯;
+                    ∑ w,
+                        |PostTaoBridge.OddCTwistedFixedSumDFTBase.geomPairProb m' S w -
+                            (1 / 3) ^ (m' - k_c) *
+                              ∑ u ∈ Finset.range (S + 1),
+                                PostTaoBridge.OddCTwistedFixedSumDFTBase.negBinProb (m' - k_c) (S - u) *
+                                  PostTaoBridge.OddCTwistedFixedSumDFTBase.geomPairProb k_c u
+                                    ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow m' k_c hkm) w)| ≤
+                      C_osc * ↑(m' - k_c) / ↑(k_c + 1) ^ p_deg + 2 * (9 / 10) ^ Q) ∧
+        (∀ (M : ℕ) (D : ℝ),
+            ∑ m0 ∈ Finset.Icc 1 M,
+                ∑ d ∈ Finset.range (4 * M + 1) with
+                  D - 2 ≤ ↑d - ↑m0 * PostTaoBridge.OddCShaikEnvelopeBase.logTwoThree ∧
+                    ↑d - ↑m0 * PostTaoBridge.OddCShaikEnvelopeBase.logTwoThree < D + 1,
+                  PostTaoBridge.OddCTwistedFixedSumDFTBase.negBinProb m0 d ≤
+              48) ∧
+          PostTaoBridge.OddCTwistedFixedSumDFTBase.discreteDFTIndicator 5 2 2 = 1 ∧
+            PostTaoBridge.OddCTwistedFixedSumDFTBase.discreteDFTIndicator 5 2 3 = 0 ∧
+              PostTaoBridge.OddCTwistedFixedSumDFTBase.negBinProb 1 1 = 1 / 2
+'PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ (A : ℕ),
+          1 ≤ A →
+            ∃ X_t C_t C_m,
+              2 ≤ X_t ∧
+                0 < C_t ∧
+                  0 < C_m ∧
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ∀ (X : ℕ),
+                          X_t ≤ ↑X →
+                            PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.oddSyracuseBadRatioC c N0 ↑X ≤
+                              2 * ↑X ^ (-(1 / 51)) + C_t * Real.log ↑X ^ (-↑A) +
+                                C_m *
+                                  PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                    (↑X ^ (1 / PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab))) ∧
+  (1 % 2 = 1 ∧
+      1 % 3 ≠ 0 ∧
+        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+          PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23 ∧ 0 < Real.log (4 / 3)) ∧
+    ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core : (∃ K,
+    0 < K ∧
+      ∀ (N0 : ℕ),
+        1 ≤ N0 →
+          ∀ (X : ℕ),
+            1 ≤ X →
+              ↑{N ∈ Finset.Icc 1 X |
+                      ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                K * ↑N0 ^ (-PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete) * ↑X) ∧
+  (∃ K,
+      0 < K ∧
+        ∀ (N0 : ℕ),
+          1 ≤ N0 →
+            ∀ (X : ℕ),
+              1 ≤ X →
+                ↑{N ∈ Finset.Icc 1 X |
+                        ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                  K * ↑N0 ^ (-PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Rational) * ↑X) ∧
+    (∀ (eps : ℝ),
+        0 < eps →
+          ∃ K,
+            0 < K ∧
+              ∀ (N0 : ℕ),
+                1 ≤ N0 →
+                  ∀ (X : ℕ),
+                    1 ≤ X →
+                      ↑{N ∈ Finset.Icc 1 X |
+                              ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                        K * ↑N0 ^ (-(PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Limit - eps)) * ↑X) ∧
+      (∀ (c : ℕ),
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∃ K,
+                0 < K ∧
+                  ∀ (N0 : ℕ),
+                    1 ≤ N0 →
+                      ∀ (X : ℕ),
+                        1 ≤ X →
+                          ↑(Finset.filter (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.ExcShortcutC c N0)
+                                  (Finset.Icc 1 X)).card ≤
+                            K * ↑N0 ^ (-PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete) * ↑X) ∧
+        (∀ (n : ℕ),
+            PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep n = if n % 2 = 0 then n / 2 else 3 * n + 1) ∧
+          (1400 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Rational ∧
+              PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Rational <
+                  PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete ∧
+                1500 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                    PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete ∧
+                  PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete <
+                      PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Limit ∧
+                    PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Limit < 1) ∧
+            (PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 1 = 4 ∧
+                PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 4 = 2 ∧
+                  PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 2 = 1 ∧
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+                        (∀ (n : ℕ),
+                            PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                              3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+                          (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                            (fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2)^[7] 13 = 13) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core : (∃ K,
+    0 < K ∧
+      ∀ (N0 : ℕ),
+        1 ≤ N0 →
+          ∀ (X : ℕ),
+            1 ≤ X →
+              ↑{N ∈ Finset.Icc 1 X |
+                      ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                K * ↑N0 ^ (-PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete) * ↑X) ∧
+  (∃ K,
+      0 < K ∧
+        ∀ (N0 : ℕ),
+          1 ≤ N0 →
+            ∀ (X : ℕ),
+              1 ≤ X →
+                ↑{N ∈ Finset.Icc 1 X |
+                        ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                  K * ↑N0 ^ (-PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational) * ↑X) ∧
+    (∀ (eps : ℝ),
+        0 < eps →
+          ∃ K,
+            0 < K ∧
+              ∀ (N0 : ℕ),
+                1 ≤ N0 →
+                  ∀ (X : ℕ),
+                    1 ≤ X →
+                      ↑{N ∈ Finset.Icc 1 X |
+                              ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                        K *
+                            ↑N0 ^
+                              (-(PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2LimitFourNinths - eps)) *
+                          ↑X) ∧
+      (∀ (eps : ℝ),
+          0 < eps →
+            ∃ K,
+              0 < K ∧
+                ∀ (N0 : ℕ),
+                  1 ≤ N0 →
+                    ∀ (X : ℕ),
+                      1 ≤ X →
+                        ↑{N ∈ Finset.Icc 1 X |
+                                ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                          K * ↑N0 ^ (-(PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Supremum - eps)) *
+                            ↑X) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∃ K,
+                  0 < K ∧
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ∀ (X : ℕ),
+                          1 ≤ X →
+                            ↑(Finset.filter (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.ExcShortcutC c N0)
+                                    (Finset.Icc 1 X)).card ≤
+                              K * ↑N0 ^ (-PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete) * ↑X) ∧
+          (∀ (n : ℕ),
+              PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep n = if n % 2 = 0 then n / 2 else 3 * n + 1) ∧
+            (1 / 100 < PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational ∧
+                3990 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                    PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational ∧
+                  PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational <
+                      PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete ∧
+                    4150 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                        PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete ∧
+                      PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete <
+                          PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2LimitFourNinths ∧
+                        PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2LimitFourNinths <
+                            PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Supremum ∧
+                          PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Supremum < 1 / 51) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core : (∃ c_irr,
+    0 < c_irr ∧ ∀ (q : ℕ), 1 ≤ q → ∀ (p : ℤ), c_irr * ↑q ^ (-9) ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) ∧
+  (∃ c_irr, 0 < c_irr ∧ ∀ (q : ℤ), q ≠ 0 → ∀ (p : ℤ), c_irr * |↑q| ^ (-9) ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) ∧
+    (3 ^ 5 < 2 ^ 8 ∧ 2 ^ 19 < 3 ^ 12) ∧
+      2 / 5 ≤ |1 * (Real.log 3 / Real.log 2) - 2| ∧ 0 < |12 * (Real.log 3 / Real.log 2) - 19|
+'PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base : (∀ (ξ : ℝ),
+    1 ≤ ‖2 - Complex.exp (Complex.I * ↑ξ)‖ ∧
+      ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun ξ‖ = (1 + 8 * Real.sin (ξ / 2) ^ 2) ^ (-(1 / 2)) ∧
+        ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun ξ‖ ≤ 1) ∧
+  (∀ (s : ℝ),
+      -Real.pi ≤ s →
+        s ≤ Real.pi → 2 / (3 * Real.pi ^ 2) * s ^ 2 ≤ 1 - ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun s‖) ∧
+    (∀ (s : ℝ), |PostTaoBridge.OddCBSplineCharFuncBase.geomStepPhase s| ≤ |s|) ∧
+      (∀ (q : ℤ),
+          q ≠ 0 →
+            ∀ (s δ : ℝ),
+              -Real.pi ≤ s →
+                s ≤ Real.pi →
+                  0 ≤ δ →
+                    δ ≤ 1 / 2 →
+                      (∀ (p : ℤ), δ ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) →
+                        2 / 3 * δ ^ 2 ≤
+                          ‖1 - PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun (2 * Real.pi * ↑q + s)‖) ∧
+        (∀ (k : ℕ),
+            1 ≤ k →
+              ∀ (Δ ξ : ℝ),
+                0 < Δ →
+                  ξ ≠ 0 →
+                    ‖PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat k Δ ξ‖ ≤
+                      2 / |ξ| * min 1 (8 * ↑k / (|ξ| * Δ)) ^ k) ∧
+          (∀ (k : ℕ),
+              1 ≤ k →
+                ∀ (Δ : ℝ),
+                  0 < Δ →
+                    (∀ (x : ℝ),
+                        0 ≤ PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x ∧
+                          PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x ≤ 1) ∧
+                      (∀ (x : ℝ),
+                          x < Δ / 8 ∨ 7 * Δ / 8 < x →
+                            PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x = 0) ∧
+                        (∀ (x : ℝ),
+                            3 * Δ / 8 ≤ x →
+                              x ≤ 5 * Δ / 8 → PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x = 1) ∧
+                          ∫ (x : ℝ) in 0..Δ, PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x = Δ / 2) ∧
+            (∀ {μ c_irr A : ℝ},
+                0 < μ →
+                  0 < c_irr →
+                    0 ≤ A →
+                      ∀ {k : ℕ},
+                        A + 2 * μ + 3 ≤ ↑k →
+                          (∀ (q : ℤ), q ≠ 0 → ∀ (p : ℤ), c_irr * |↑q| ^ (-μ) ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) →
+                            ∃ C,
+                              0 < C ∧
+                                ∀ (Q : ℕ) (Δ : ℝ),
+                                  0 < Δ →
+                                    ∀ (s : ℝ),
+                                      -Real.pi ≤ s →
+                                        s ≤ Real.pi →
+                                          ∑ q ∈ Finset.Icc 1 Q,
+                                              (‖PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat k Δ
+                                                      (2 * Real.pi * ↑q + s)‖ /
+                                                  ‖1 -
+                                                      PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun
+                                                        (2 * Real.pi * ↑q + s)‖ +
+                                                ‖PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat k Δ
+                                                      (2 * Real.pi * -↑↑q + s)‖ /
+                                                  ‖1 -
+                                                      PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun
+                                                        (2 * Real.pi * -↑↑q + s)‖) ≤
+                                            C * Δ ^ (-↑k)) ∧
+              ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun Real.pi‖ = 1 / 3 ∧
+                PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline 2 8 4 = 1 ∧
+                  PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline 2 8 0 = 0 ∧
+                    PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat 2 8 0 = 4
+'PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

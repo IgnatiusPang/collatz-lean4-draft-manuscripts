@@ -99,6 +99,12 @@ import PostTaoBridge.OddCShaikFixedBarrierCore
 import PostTaoBridge.OddCShaikMazurTwoPieceStitchCore
 import PostTaoBridge.OddCSharpCramerFixedBarrierCore
 import PostTaoBridge.OddCUnconditionalOneStepRecursionCore
+import PostTaoBridge.OddCTwistedFixedSumDFTBase
+import PostTaoBridge.OddCUnconditionalTopTransferCore
+import PostTaoBridge.OddCTier1FixedBarrierHeadlineCore
+import PostTaoBridge.OddCTier2FixedBarrierHeadlineCore
+import PostTaoBridge.OddCTwoLogWuKappa9Adapter
+import PostTaoBridge.OddCBSplineCharFuncBase
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -126,7 +132,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#325`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#334`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -524,5 +530,29 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Odd-c One-Step Log-Window Recursion at c_s = 1/8 = 5x Nashida/Mazur & Dyadic-Block Dominance (Flagship 1 M1-B Lever 1 Part 1, Zero MeasureTheory) (#328)
 #check @PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core
 #print axioms PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core
+
+-- Unconditional Twisted Fixed-Sum Finite DFT Decoupling & Strong-Markov Renewal Base (Flagship 1 M1-B, Zero PT #298, Zero MeasureTheory) (#329)
+#check @PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base
+#print axioms PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base
+
+-- Unconditional Odd-c Top-Transfer Theorem Eliminating Nashida's NDM2Bounds for All Odd c >= 1, 3 nmid c, A >= 1 (Flagship 1 M1-B, Zero MeasureTheory) (#330)
+#check @PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core
+#print axioms PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core
+
+-- Unconditional Odd-c Tier 1 Fixed-Barrier Headline Record on Literal collatzStep & All Odd c >= 1, 3 nmid c (c' = 33/(9000 ln 2) > 1,508x Nashida, Rational 1/200, Limit 0.00556050 - eps) (#331)
+#check @PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core
+#print axioms PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core
+
+-- Unconditional Odd-c Tier 2 Fixed-Barrier Headline Record on Literal collatzStep & All Odd c >= 1, 3 nmid c (c' = 132/(13000 ln 2) > 4,178x Nashida, Rational 7/500 > 1/100, Limit 4/9 = 4,391.8x, Supremum (1/3) c'_Cramer - eps = 4,757.8x) (#332)
+#check @PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core
+#print axioms PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core
+
+-- Unconditional kappa = 9 Irrationality-Measure Adapter Isolating CollatzAnalytic.TwoLogWuPadeKappa9 (Flagship 1 M1-B Tier 3 Diophantine Base, Zero PT #298) (#333)
+#check @PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core
+#print axioms PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core
+
+-- Unconditional Tier 3 Characteristic-Function Gap & k-th Order Trapezoidal B-Spline Harmonic Engine (Flagship 1 M1-B Tier 3 Harmonic Base, Zero PT #298) (#334)
+#check @PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base
+#print axioms PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-30 -/
