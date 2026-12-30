@@ -105,6 +105,9 @@ import PostTaoBridge.OddCTier1FixedBarrierHeadlineCore
 import PostTaoBridge.OddCTier2FixedBarrierHeadlineCore
 import PostTaoBridge.OddCTwoLogWuKappa9Adapter
 import PostTaoBridge.OddCBSplineCharFuncBase
+import PostTaoBridge.OddCWidenedTopTransferCore
+import PostTaoBridge.OddCTier3CramerRationalBoundsBase
+import PostTaoBridge.OddCTier3SharpCramerHeadlineCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -132,7 +135,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#334`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#337`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -554,5 +557,17 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Tier 3 Characteristic-Function Gap & k-th Order Trapezoidal B-Spline Harmonic Engine (Flagship 1 M1-B Tier 3 Harmonic Base, Zero PT #298) (#334)
 #check @PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base
 #print axioms PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base
+
+-- Unconditional Odd-c Widened Top-Transfer Theorem (6-step (50/51)^6 < 9/10 annular telescoping reducing trivial low-n tail from 2 X^(-1/51) to 2 X^(-1/10), Flagship 1 M1-B Tier 3) (#335)
+#check @PostTaoBridge.OddCWidenedTopTransferCore.odd_c_widened_top_transfer_core
+#print axioms PostTaoBridge.OddCWidenedTopTransferCore.odd_c_widened_top_transfer_core
+
+-- Pure-Kernel Artanh Rational Bounds (cPrimeTier3Rational = 1/20 > 14,260x Nashida r8, cramerPowerSavingCeiling > 14,273x Nashida r8) & Parametric Tier 3 Master Stitch Engine (#336)
+#check @PostTaoBridge.OddCTier3CramerRationalBoundsBase.odd_c_tier3_cramer_rational_bounds_base
+#print axioms PostTaoBridge.OddCTier3CramerRationalBoundsBase.odd_c_tier3_cramer_rational_bounds_base
+
+-- Unconditional Target Tier 3 Sharp Cramer Power-Saving Headline on Literal collatzStep & All Odd c >= 1, 3 nmid c (c' = 1/20 > 14,260x Nashida r8 and forall eps > 0, c' = 1 - h_2(1/log_2 3) - eps > 14,273x Nashida r8) (#337)
+#check @PostTaoBridge.OddCTier3SharpCramerHeadlineCore.odd_c_tier3_sharp_cramer_headline_core
+#print axioms PostTaoBridge.OddCTier3SharpCramerHeadlineCore.odd_c_tier3_sharp_cramer_headline_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2026-12-30 -/
