@@ -10766,3 +10766,203 @@ PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitc
 'PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core : (0 <
+      PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling ∧
+    PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling < Real.log 2) ∧
+  (0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete ∧
+      PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete <
+          PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling ∧
+        80 * PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate <
+          PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ (r : ℚ),
+              PostTaoBridge.OddCShaikEnvelopeBase.a0 < ↑r →
+                ↑r < 1 →
+                  ∀ (eta : ℝ),
+                    0 < eta →
+                      eta < ↑r - PostTaoBridge.OddCShaikEnvelopeBase.a0 →
+                        ∀ (lambda : ℝ),
+                          0 < lambda →
+                            lambda < 1 →
+                              ∀ (b' : ℝ),
+                                0 < b' →
+                                  b' <
+                                      min
+                                        (PostTaoBridge.OddCShaikEntropyBarrierBase.binaryBarrierRate
+                                          (PostTaoBridge.OddCShaikEnvelopeBase.adjustableBarrierDisplacement lambda
+                                            eta))
+                                        (Real.log 2) →
+                                    ∃ C,
+                                      0 < C ∧
+                                        ∃ L0,
+                                          ∀ (L M : ℕ),
+                                            L0 ≤ L →
+                                              L ≤ M →
+                                                ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                                        ∀ (k : ℕ),
+                                                          2 ^ L ≤
+                                                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC
+                                                                  c)^[k]
+                                                              n}.card ≤
+                                                  C * 2 ^ M * (↑M + 1) * Real.exp (-(b' * ↑L))) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ (eps : ℝ),
+                0 < eps →
+                  eps < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling →
+                    ∃ C,
+                      0 < C ∧
+                        ∃ L0,
+                          ∀ (L M : ℕ),
+                            L0 ≤ L →
+                              L ≤ M →
+                                ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                        ∀ (k : ℕ),
+                                          2 ^ L ≤
+                                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k]
+                                              n}.card ≤
+                                  C * 2 ^ M * (↑M + 1) *
+                                    Real.exp
+                                      (-((PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling -
+                                            eps) *
+                                          ↑L))) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∃ C,
+                  0 < C ∧
+                    ∃ L0,
+                      ∀ (L M : ℕ),
+                        L0 ≤ L →
+                          L ≤ M →
+                            ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                    ∀ (k : ℕ),
+                                      2 ^ L ≤
+                                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                              C * 2 ^ M * (↑M + 1) *
+                                Real.exp (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete * ↑L))) ∧
+          (∃ C,
+              0 < C ∧
+                ∃ L0,
+                  ∀ (L M : ℕ),
+                    L0 ≤ L →
+                      L ≤ M →
+                        ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                ∀ (m : ℕ),
+                                  2 ^ L ≤ PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] n}.card ≤
+                          C * 2 ^ M * (↑M + 1) *
+                            Real.exp (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete * ↑L))) ∧
+            (∀ (c1 delta : ℝ),
+                0 < c1 →
+                  0 < delta →
+                    delta < 1 →
+                      ∃ C_delta,
+                        0 < C_delta ∧
+                          ∀ (N0 : ℕ),
+                            1 ≤ N0 →
+                              (↑(Nat.log 2 N0) + 1) * Real.exp (-(c1 * ↑(Nat.log 2 N0))) ≤
+                                C_delta * ↑N0 ^ (-((1 - delta) * c1 / Real.log 2))) ∧
+              PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 1 = 4 ∧
+                PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 4 = 2 ∧
+                  PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 2 = 1 ∧
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 1 = 1 ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+                          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 187 = 187 ∧
+                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 347 = 347 ∧
+                              (∀ (n : ℕ),
+                                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                                    3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+                                3 % 3 = 0 ∧
+                                  (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                                    (fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2)^[7] 13 = 13
+'PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      ∀ (N0 : ℕ),
+        1 ≤ N0 →
+          ∀ (y : ℝ),
+            PostTaoBridge.OddCUnconditionalOneStepRecursionCore.Y_dom_stab ≤ y →
+              ∀ (B : ℝ),
+                (∀
+                    ℓ ∈
+                      Finset.Icc (Nat.log 2 ⌈y⌉₊)
+                        (Nat.log 2 ⌈y ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab⌉₊),
+                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.eC c N0 (ℓ + 1) ≤ B) →
+                  PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                    PostTaoBridge.OddCUnconditionalOneStepRecursionCore.C_dom_stab * B) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∃ Cs Xs,
+            0 < Cs ∧
+              4 ≤ Xs ∧
+                ∀ (x : ℝ),
+                  Xs ≤ x →
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ↑N0 ≤ x →
+                          PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                              (x ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ^ 2) ≤
+                            PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                (x ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) +
+                              Cs * Real.log x ^ (-(1 / 8))) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∃ Cs Xs,
+              0 < Cs ∧
+                4 ≤ Xs ∧
+                  have K1 := 2 * Cs / (1 - PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ^ (-(1 / 8)));
+                  0 < K1 ∧
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ∀ (v : ℝ),
+                          0 < v →
+                            max PostTaoBridge.OddCUnconditionalOneStepRecursionCore.Y_dom_stab Xs ≤ Real.exp v →
+                              ↑N0 ≤ Real.exp v →
+                                ∀ (y : ℝ),
+                                  Real.exp v ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ≤ y →
+                                    ∃ x1,
+                                      Real.exp v ≤ x1 ∧
+                                        x1 < Real.exp v ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ∧
+                                          PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                                              PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                                  (x1 ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) +
+                                                K1 * Real.log x1 ^ (-(1 / 8)) ∧
+                                            PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                                                PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                                    (x1 ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) +
+                                                  K1 * v ^ (-(1 / 8)) ∧
+                                              ∀ (B : ℝ),
+                                                (∀
+                                                    ℓ ∈
+                                                      Finset.Icc
+                                                        (Nat.log 2
+                                                          ⌈x1 ^
+                                                              PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab⌉₊)
+                                                        (Nat.log 2
+                                                          ⌈(x1 ^
+                                                                PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) ^
+                                                              PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab⌉₊),
+                                                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.eC c N0 (ℓ + 1) ≤
+                                                      B) →
+                                                  PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                                                    PostTaoBridge.OddCUnconditionalOneStepRecursionCore.C_dom_stab * B +
+                                                      K1 * v ^ (-(1 / 8))) ∧
+      (1 % 2 = 1 ∧
+          1 % 3 ≠ 0 ∧
+            PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+              PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23 ∧
+                PostTaoBridge.OddCLogAveragingPassOptBase.passOptC 5 19 23 = none ∧
+                  PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.c_stab = 1 / 8 ∧
+                    5 * (1 / 40) = PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.c_stab) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

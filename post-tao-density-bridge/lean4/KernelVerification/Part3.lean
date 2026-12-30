@@ -97,6 +97,8 @@ import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
 import PostTaoBridge.OddCFixedBarrierPowerSavingCore
 import PostTaoBridge.OddCShaikFixedBarrierCore
 import PostTaoBridge.OddCShaikMazurTwoPieceStitchCore
+import PostTaoBridge.OddCSharpCramerFixedBarrierCore
+import PostTaoBridge.OddCUnconditionalOneStepRecursionCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -515,4 +517,12 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 #check @PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core
 #print axioms PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core
 
-/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
+-- Unconditional Odd-c Sharp Terras/Cramer Fixed-Barrier Base-Window Theorem (Flagship 1 M1-B Lever 2, cBSharpConcrete = 33/1000 > 80 * fbFixedRate, Zero PT #298, Zero MeasureTheory) (#327)
+#check @PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core
+#print axioms PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core
+
+-- Unconditional Odd-c One-Step Log-Window Recursion at c_s = 1/8 = 5x Nashida/Mazur & Dyadic-Block Dominance (Flagship 1 M1-B Lever 1 Part 1, Zero MeasureTheory) (#328)
+#check @PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core
+#print axioms PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-30 -/

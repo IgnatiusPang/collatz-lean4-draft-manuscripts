@@ -298,7 +298,7 @@ theorem syracIterDist_fine_scale_osc_decay (hdec_all : AllLevelTwistedFourierDec
   rcases Nat.exists_eq_add_of_le hk01 with ⟨d, rfl⟩
   simpa [Nat.add_sub_cancel_left] using hsum_d d
 
-private theorem projMod3Pow_mulOddCEquiv_symm {c k₀ k₁ : ℕ} (hc3 : c % 3 ≠ 0) (hk : k₀ ≤ k₁)
+theorem projMod3Pow_mulOddCEquiv_symm {c k₀ k₁ : ℕ} (hc3 : c % 3 ≠ 0) (hk : k₀ ≤ k₁)
     (u : ℕ) :
     have := neZero_three_pow k₁; have := neZero_three_pow k₀
     projMod3Pow k₁ k₀ hk ((mulOddCEquiv (c : ℤ) k₁ (by omega)).symm (u : ZMod (3 ^ k₁))) =
@@ -660,7 +660,7 @@ private theorem sumCoarseC_step6_le {c : ℕ} (hc_odd : c % 2 = 1) (hc3 : c % 3 
     _ = _ := by ring
 
 open Classical in
-private theorem sum_abs_passDistC_sub_K_coarseC_le (hdec_all : AllLevelTwistedFourierDecay)
+theorem sum_abs_passDistC_sub_K_coarseC_le (hdec_all : AllLevelTwistedFourierDecay)
     {c : ℕ} (hc_odd : c % 2 = 1) (hc3 : c % 3 ≠ 0) :
     ∃ C_some : ℝ, 0 < C_some ∧ ∀ x Y : ℝ, X₀_stab_c c ≤ x → x ^ α_stab ≤ Y → Y ≤ x ^ (α_stab ^ 2) →
       ∑ z ∈ Finset.Icc 0 ⌊x⌋₊,

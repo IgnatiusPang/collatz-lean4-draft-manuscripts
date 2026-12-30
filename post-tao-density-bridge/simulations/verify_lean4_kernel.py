@@ -301,6 +301,8 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCShaikRecertificationBase.lean",
     "PostTaoBridge/OddCShaikFixedBarrierCore.lean",
     "PostTaoBridge/OddCShaikMazurTwoPieceStitchCore.lean",
+    "PostTaoBridge/OddCSharpCramerFixedBarrierCore.lean",
+    "PostTaoBridge/OddCUnconditionalOneStepRecursionCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -495,7 +497,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 326) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 328) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -552,10 +554,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=326)
+        audit_axiom_log(log_txt, expected_count=328)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=326)
+        audit_axiom_log(log_txt, expected_count=328)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -563,10 +565,10 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=326)
+        audit_axiom_log(log_txt, expected_count=328)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-28
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-30
