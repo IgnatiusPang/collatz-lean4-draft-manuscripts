@@ -41789,6 +41789,334 @@ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_d
 'CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.log2_3_lt_301994_div_190537 : Real.log 3 / Real.log 2 <
+  301994 / 190537
+@CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.two_step_quotient_coupling_and_shift_sharpness : ∀
+  {u0 r0 u1 r1 q0 q1 x1 : ℕ},
+  1 ≤ u0 →
+    1 ≤ r0 →
+      1 ≤ u1 →
+        1 ≤ r1 →
+          Odd q0 →
+            Odd q1 →
+              2 ^ r0 * x1 = 3 ^ u0 * q0 - 1 →
+                x1 + 1 = 2 ^ u1 * q1 →
+                  2 ^ r1 ∣ 3 ^ u1 * q1 - 1 ∧ ¬2 ^ (r1 + 1) ∣ 3 ^ u1 * q1 - 1 →
+                    have E := r0 + u1 + r1;
+                    3 ^ u0 * ↑q0 - 2 ^ (r0 + u1) * ↑q1 = 1 - 2 ^ r0 ∧
+                      3 ^ u0 * ↑q0 ≡ 1 - 2 ^ r0 + 2 ^ (r0 + u1) [ZMOD 2 ^ (r0 + u1 + 1)] ∧
+                        (have q0' := q0 + 2 ^ E;
+                          have q1' := q1 + 3 ^ u0 * 2 ^ r1;
+                          Odd q0' ∧
+                            Odd q1' ∧
+                              2 ^ r0 ∣ 3 ^ u0 * q0' - 1 ∧
+                                ¬2 ^ (r0 + 1) ∣ 3 ^ u0 * q0' - 1 ∧
+                                  (3 ^ u0 * q0' - 1) / 2 ^ r0 + 1 = 2 ^ u1 * q1' ∧ 2 ^ (r1 + 1) ∣ 3 ^ u1 * q1' - 1) ∧
+                          (have q0s := q0 + 2 ^ (E - 1);
+                            (2 ≤ r1 →
+                                have q1s := q1 + 3 ^ u0 * 2 ^ (r1 - 1);
+                                Odd q0s ∧
+                                  Odd q1s ∧
+                                    (3 ^ u0 * q0s - 1) / 2 ^ r0 + 1 = 2 ^ u1 * q1s ∧
+                                      2 ^ (r1 - 1) ∣ 3 ^ u1 * q1s - 1 ∧ ¬2 ^ r1 ∣ 3 ^ u1 * q1s - 1) ∧
+                              (r1 = 1 → 2 ^ (u1 + 1) ∣ (3 ^ u0 * q0s - 1) / 2 ^ r0 + 1)) ∧
+                            have q0p := q0 + 2 ^ (E + 1);
+                            have q1p := q1 + 3 ^ u0 * 2 ^ (r1 + 1);
+                            Odd q0p ∧
+                              Odd q1p ∧
+                                (3 ^ u0 * q0p - 1) / 2 ^ r0 + 1 = 2 ^ u1 * q1p ∧
+                                  2 ^ r1 ∣ 3 ^ u1 * q1p - 1 ∧ ¬2 ^ (r1 + 1) ∣ 3 ^ u1 * q1p - 1
+CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.urmin_descent_delta_shift_and_cutoffs : (∀ {u r q x0 x1 : ℕ},
+    1 ≤ u →
+      1 ≤ r →
+        1 ≤ q →
+          x0 + 1 = 2 ^ u * q →
+            2 ^ r * x1 = 3 ^ u * q - 1 →
+              3 ^ u < 2 ^ (u + r) → x1 ≤ x0 ∧ (2 ^ r ≤ q * (2 ^ (u + r) - 3 ^ u) → x1 < x0)) ∧
+  (∀ (r : ℕ), 2 ≤ r → ∀ u ∈ [1, 2, 3], 3 ^ u < 2 ^ (u + r)) ∧
+    (∀ (r : ℕ), 3 ≤ r → ∀ u ∈ [1, 2, 3, 4, 5], 3 ^ u < 2 ^ (u + r)) ∧
+      (∀ {u r : ℕ} {q x0 x1 : ℚ},
+          1 ≤ u →
+            1 ≤ r →
+              2 ^ (u + r) < 3 ^ u →
+                x0 + 1 = 2 ^ u * q →
+                  2 ^ r * x1 = 3 ^ u * q - 1 →
+                    0 < CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.deltaShift u r ∧
+                      x1 + CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.deltaShift u r =
+                        3 ^ u / 2 ^ (u + r) *
+                          (x0 + CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.deltaShift u r)) ∧
+        ∀ pair ∈ [(1, 358872302), (2, 717744605), (3, 1076616907), (4, 1435489210), (5, 1794361512)],
+          ∀ (u : ℕ),
+            1 ≤ u →
+              (CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.gammaUr u pair.1 <
+                  CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ↔
+                u ≤ pair.2)
+CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.words_10_110_star_exact_count_and_rate_bound : (∀ (S U : ℕ),
+    S ≤ 2 * U →
+      3 * U ≤ 2 * S →
+        (CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.words10_110 (2 * S - 3 * U) (2 * U - S)).Nodup ∧
+          (CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.words10_110 (2 * S - 3 * U) (2 * U - S)).length =
+            (S - U).choose (2 * U - S)) ∧
+  (∀ {p q S U : ℕ},
+      S ≤ 2 * U →
+        3 * U ≤ 2 * S → p ^ (2 * U - S) * q ^ (2 * S - 3 * U) * (S - U).choose (2 * U - S) ≤ (p + q) ^ (S - U)) ∧
+    have ρ := Real.log 2 / Real.log 3;
+    have r22 := (1 - ρ) * (Real.log (31 / 9) / Real.log 2) - (2 * ρ - 1) * (Real.log (22 / 9) / Real.log 2);
+    r22 < 320852 / 1000000 ∧ r22 / 2 < 160426 / 1000000 ∧ r22 / 2 < 1 / 2
+CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.w94_a1a_nonvacuity_and_foil_witnesses : CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.deltaShift
+      4 2 =
+    65 / 17 ∧
+  ((CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.words10_110 1 1).length = 2 ∧
+      (5 - 3).choose (2 * 3 - 5) = 2) ∧
+    (2 ^ (4 + 2) < 3 ^ 4 ∧ 3 ^ 4 * 1 > 2 ^ (4 + 2) * 1 ∧ 3 * 5 - 1 = 2 * 7) ∧
+      have q0 := 3;
+      have q1 := 7;
+      have q0' := q0 + 2 ^ (1 + 1 + 2);
+      have q0s := q0 + 2 ^ (1 + 1 + 1);
+      2 ^ 1 * 13 = 3 ^ 2 * q0 - 1 ∧
+        13 + 1 = 2 ^ 1 * q1 ∧
+          2 ^ 2 ∣ 3 ^ 1 * q1 - 1 ∧
+            ¬2 ^ 3 ∣ 3 ^ 1 * q1 - 1 ∧
+              q0' = 19 ∧ q0s = 11 ∧ 2 ^ 3 ∣ 3 ^ 1 * (q1 + 3 ^ 2 * 2 ^ 2) - 1 ∧ ¬2 ^ 2 ∣ 3 ^ 1 * (q1 + 3 ^ 2 * 2 ^ 1) - 1
+CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.blockCarry_extremal_envelope_and_sharp_witnesses : (∀
+    (B : List Bool),
+    CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B) ≤
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B ≤
+        CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry B.length
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B)) ∧
+  ∀ (s m : ℕ),
+    m ≤ s →
+      have wMin := List.replicate m true ++ List.replicate (s - m) false;
+      have wMax := List.replicate (s - m) false ++ List.replicate m true;
+      wMin.length = s ∧
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes wMin = m ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry wMin =
+              CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry m ∧
+            wMax.length = s ∧
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes wMax = m ∧
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry wMax =
+                  CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry s m
+CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.unbalanced_g2_and_balanced_g_sum_of_carries_law : (∀
+    (B0 B1 : List Bool) (s0 m0 m0' m1' : ℕ),
+    B0.length = s0 →
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B0 = m0' →
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B1 = m1' →
+          m0' + m1' = 2 * m0 →
+            have Q2 := 2 ^ s0 + 3 ^ m0;
+            (m0 ≤ m0' →
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (B0 ++ B1) =
+                  Q2 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1 +
+                    3 ^ m1' *
+                      (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 -
+                        3 ^ (m0' - m0) * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1)) ∧
+              (m0' < m0 →
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (B0 ++ B1) =
+                  Q2 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1 +
+                    3 ^ m0 *
+                      (3 ^ (m0 - m0') * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 -
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1))) ∧
+  (∀ (s0 m0 : ℕ) (bs : List (List Bool)),
+      (∀ B ∈ bs, B.length = s0 ∧ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B = m0) →
+        1 ≤ bs.length →
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry bs.flatten ≡
+            3 ^ ((bs.length - 1) * m0) *
+              CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.blockListCarrySum bs [ZMOD
+            2 ^ s0 - 3 ^ m0]) ∧
+    (∀ (B : List Bool),
+        1 ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B →
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B % 3 ≠ 0) ∧
+      (∀ (B : List Bool) (s0 m0 : ℕ) (x0 x1 : ℤ),
+          B.head? = some true →
+            2 ^ s0 * x1 = 3 ^ m0 * x0 + CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B →
+              Odd x0 → Odd (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B)) ∧
+        [6, 6, 3].sum = 15 ∧
+          2 ^ 8 - 3 ^ 5 = 13 ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes
+                  [true, false, true, true, true, true, false, true] =
+                6 ∧
+              13 ∣ 13
+@CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.balanced_g2_sharpened_eliahou_carry_bound : ∀ {s0 m0 : ℕ}
+  {x0 x1 : ℤ},
+  1 ≤ m0 →
+    1 ≤ min x0 x1 →
+      3 ^ m0 < 2 ^ s0 →
+        2 ^ (2 * s0) * min x0 x1 ^ (2 * m0) ≤ (3 * min x0 x1 + 1) ^ (2 * m0) →
+          3 * (2 ^ s0 - 3 ^ m0) * (2 ^ s0 + 3 ^ m0) * min x0 x1 ≤ 2 * ↑m0 * 2 ^ (2 * s0)
+CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.balanced_g2_sharpened_k_bound_closures_low_rays : (∀
+    pair ∈ [(2, 1), (4, 2), (5, 3), (7, 4), (8, 5)],
+    ∀ (x0 x1 : ℤ),
+      1 ≤ x0 →
+        1 ≤ x1 →
+          Odd x0 →
+            x0 ≠ x1 →
+              3 * (2 ^ pair.1 - 3 ^ pair.2) * (2 ^ pair.1 + 3 ^ pair.2) * x0 ≤ 2 * ↑pair.2 * 2 ^ (2 * pair.1) →
+                CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry pair.2 ≤
+                    (2 ^ pair.1 - 3 ^ pair.2) * x0 - 2 ^ pair.1 * (x0 - x1) →
+                  (2 ^ pair.1 - 3 ^ pair.2) * x0 - 2 ^ pair.1 * (x0 - x1) ≤
+                      CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry pair.1 pair.2 →
+                    CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry pair.2 ≤
+                        (2 ^ pair.1 - 3 ^ pair.2) * x0 + 3 ^ pair.2 * (x0 - x1) →
+                      (2 ^ pair.1 - 3 ^ pair.2) * x0 + 3 ^ pair.2 * (x0 - x1) ≤
+                          CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry pair.1 pair.2 →
+                        False) ∧
+  (∀ (x0 x1 : ℤ),
+      1 ≤ x0 →
+        1 ≤ x1 →
+          Odd x0 →
+            x0 ≠ x1 →
+              3 * (2 ^ 7 - 3 ^ 4) * (2 ^ 7 + 3 ^ 4) * x0 ≤ 2 * 4 * 2 ^ (2 * 7) →
+                CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry 4 ≤
+                    (2 ^ 7 - 3 ^ 4) * x0 - 2 ^ 7 * (x0 - x1) →
+                  (2 ^ 7 - 3 ^ 4) * x0 - 2 ^ 7 * (x0 - x1) ≤
+                      CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry 7 4 →
+                    CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry 4 ≤
+                        (2 ^ 7 - 3 ^ 4) * x0 + 3 ^ 4 * (x0 - x1) →
+                      (2 ^ 7 - 3 ^ 4) * x0 + 3 ^ 4 * (x0 - x1) ≤
+                          CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry 7 4 →
+                        False) ∧
+    have D0 := 2 ^ 11 - 3 ^ 6;
+    have cmin := CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry 6;
+    have cmax := CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry 11 6;
+    have survNoMod := [-4, -3, -2, -1, 1];
+    survNoMod.length = 5 ∧
+      (∀ k ∈ survNoMod,
+          have c0 := D0 * 3 - 2 ^ 11 * k;
+          have c1 := D0 * 3 + 3 ^ 6 * k;
+          1 ≤ 3 - k ∧ cmin ≤ c0 ∧ c0 ≤ cmax ∧ cmin ≤ c1 ∧ c1 ≤ cmax ∧ c1 % 3 = 0) ∧
+        ∀ (x0 x1 : ℤ),
+          1 ≤ x0 →
+            1 ≤ x1 →
+              Odd x0 →
+                x0 ≠ x1 →
+                  3 * D0 * (2 ^ 11 + 3 ^ 6) * x0 ≤ 2 * 6 * 2 ^ (2 * 11) →
+                    cmin ≤ D0 * x0 - 2 ^ 11 * (x0 - x1) →
+                      D0 * x0 - 2 ^ 11 * (x0 - x1) ≤ cmax →
+                        cmin ≤ D0 * x0 + 3 ^ 6 * (x0 - x1) →
+                          D0 * x0 + 3 ^ 6 * (x0 - x1) ≤ cmax → (D0 * x0 + 3 ^ 6 * (x0 - x1)) % 3 ≠ 0 → False
+CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.w94_b1a_nonvacuity_and_foil_witnesses : (CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry
+        3 =
+      19 ∧
+    CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry 5 3 = 76 ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, true, false, false] = 19 ∧
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [false, false, true, true, true] = 76) ∧
+  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, false, true, true] % 3 ≠ 0 ∧
+    (have B0 := [true, true, true, false, false];
+      have B1 := [false, false, true, true, true];
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (B0 ++ B1) ≡
+        3 ^ 3 *
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 +
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1) [ZMOD
+        2 ^ 5 - 3 ^ 3]) ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+          ([true, false, true, true, true] ++ [true, true, false, false, false]) =
+        (2 ^ 5 + 3 ^ 3) * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, false, false, false] +
+          3 ^ 2 *
+            (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, false, true, true, true] -
+              3 ^ 1 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, false, false, false])
+CollatzAnalytic.AllAFreeChernoffAndSB747Core.wordsAFreeState_lengths : ∀ (A S U : ℕ) (i : Fin A),
+  (CollatzAnalytic.AllAFreeChernoffAndSB747Core.wordsAFreeState A S U i).length =
+    CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec A S U i
+CollatzAnalytic.AllAFreeChernoffAndSB747Core.wordsAFree_length_eq_nAFreeCount : ∀ (A S U : ℕ),
+  (CollatzAnalytic.AllAFreeChernoffAndSB747Core.wordsAFree A S U).length =
+    CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount A S U
+CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount_three_eq_n111Count : ∀ (S U : ℕ),
+  (CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec 3 S U 0 =
+        (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).1 ∧
+      CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec 3 S U 1 =
+          (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).2.1 ∧
+        CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec 3 S U 2 =
+          (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).2.2) ∧
+    CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount 3 S U =
+      CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U
+CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount_mono_A : ∀ (A : ℕ),
+  (∀ (S U : ℕ) (i : Fin A),
+      CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec A S U i ≤
+        CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec (A + 1) S U ⟨↑i, ⋯⟩) ∧
+    ∀ (S U : ℕ),
+      CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount A S U ≤
+        CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount (A + 1) S U
+@CollatzAnalytic.AllAFreeChernoffAndSB747Core.all_a_poly_eigenvector_identity_and_conservation : ∀ {A : ℕ},
+  2 ≤ A →
+    (∀ (t : ℝ),
+        have v := fun i => ∑ j ∈ Finset.range (A - i), t ^ j;
+        have lam := CollatzAnalytic.AllAFreeChernoffAndSB747Core.lamA A t;
+        have z := t * lam;
+        ∀ i < A, (v 0 + if i + 1 < A then z * v (i + 1) else 0) = lam * v i) ∧
+      ∀ (p q S : ℕ),
+        have P := CollatzAnalytic.AllAFreeChernoffAndSB747Core.polyEigP A p q;
+        ∑ U ∈ Finset.range (S + 1),
+            (q ^ A) ^ (S - U) * (p * P) ^ U *
+              ∑ i,
+                CollatzAnalytic.AllAFreeChernoffAndSB747Core.polyEigW A p q ↑i *
+                  CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeVec A S U i =
+          (q * P) ^ S * P
+@CollatzAnalytic.AllAFreeChernoffAndSB747Core.all_a_one_pow_a_free_chernoff_bound : ∀ {A p q S U : ℕ},
+  2 ≤ A →
+    1 ≤ p →
+      1 ≤ q →
+        U ≤ S →
+          p ^ U * (q ^ (A - 1)) ^ (S + 1 - U) * CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount A S U ≤
+            q ^ U * CollatzAnalytic.AllAFreeChernoffAndSB747Core.polyEigP A p q ^ (S + 1 - U)
+@CollatzAnalytic.AllAFreeChernoffAndSB747Core.mean1PowA_strictMono : ∀ {A : ℕ},
+  2 ≤ A → StrictMonoOn (CollatzAnalytic.AllAFreeChernoffAndSB747Core.mean1PowA A) (Set.Ioi 0)
+CollatzAnalytic.AllAFreeChernoffAndSB747Core.unique_sub_half_threshold_a_star_eq_3 : (∀ (t3 : ℝ),
+    0 < t3 →
+      CollatzAnalytic.AllAFreeChernoffAndSB747Core.mean1PowA 3 t3 =
+          Real.log 2 / Real.log 3 / (1 - Real.log 2 / Real.log 3) →
+        CollatzAnalytic.AllAFreeChernoffAndSB747Core.hRate1PowA 3 t3 < 359194 / 1000000 ∧
+          CollatzAnalytic.AllAFreeChernoffAndSB747Core.hRate1PowA 3 t3 < 1 / 2) ∧
+  ∃ t4,
+    148 / 125 < t4 ∧
+      t4 < 5921 / 5000 ∧
+        CollatzAnalytic.AllAFreeChernoffAndSB747Core.mean1PowA 4 t4 =
+            Real.log 2 / Real.log 3 / (1 - Real.log 2 / Real.log 3) ∧
+          (∀ (t : ℝ),
+              0 < t →
+                1 / 2 < CollatzAnalytic.AllAFreeChernoffAndSB747Core.hRate1PowA 4 t ∧
+                  728 / 1000 < CollatzAnalytic.AllAFreeChernoffAndSB747Core.hRate1PowA 4 t) ∧
+            ∀ (A : ℕ),
+              4 ≤ A →
+                ∀ (t : ℝ),
+                  0 < t →
+                    728 / 1000 < CollatzAnalytic.AllAFreeChernoffAndSB747Core.hRate1PowA A t ∧
+                      1 / 2 < CollatzAnalytic.AllAFreeChernoffAndSB747Core.hRate1PowA A t
+CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core : (∀
+    pair ∈ [(1, 358872302), (2, 717744605), (3, 1076616907), (4, 1435489210), (5, 1794361512)],
+    ∀ (u : ℕ),
+      1 ≤ u →
+        (CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.gammaUr u pair.1 <
+            CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ↔
+          u ≤ pair.2)) ∧
+  (∀ (S U : ℕ),
+      S ≤ 2 * U →
+        3 * U ≤ 2 * S →
+          (CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.words10_110 (2 * S - 3 * U) (2 * U - S)).length =
+            (S - U).choose (2 * U - S)) ∧
+    (∀ (B : List Bool),
+        CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMinCarry
+              (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B) ≤
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B ≤
+            CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.cMaxCarry B.length
+              (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B)) ∧
+      (∀ {A p q S U : ℕ},
+          2 ≤ A →
+            1 ≤ p →
+              1 ≤ q →
+                U ≤ S →
+                  p ^ U * (q ^ (A - 1)) ^ (S + 1 - U) * CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount A S U ≤
+                    q ^ U * CollatzAnalytic.AllAFreeChernoffAndSB747Core.polyEigP A p q ^ (S + 1 - U)) ∧
+        (∀ (S U : ℕ),
+            CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount 3 S U =
+              CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U) ∧
+          (∃ w94_a1b_b1b_c1b_side_b_excluded, w94_a1b_b1b_c1b_side_b_excluded = true) ∧
+            (∃ collatz_conjecture_closed, collatz_conjecture_closed = false) ∧
+              ∃ wall3_q1_closed_ours, wall3_q1_closed_ours = false
+'CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

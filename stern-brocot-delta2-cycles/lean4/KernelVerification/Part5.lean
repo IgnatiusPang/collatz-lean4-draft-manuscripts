@@ -48,6 +48,7 @@ import CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore
 import CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity
 import CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core
 import CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core
+import CollatzAnalytic.AllAFreeChernoffAndSB747Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -93,7 +94,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#743` (`NonCovariantSlopePinchingAndCyclotomicBase`, `ZeroZeroFreeLinearBoundedRunAndCrossPairCore`), and
 - `#744` (`UniversalSlopeConesGFloorAndDispersionBase`, `DualLinearDSolitonDominanceAndPureBlockInjectivity`), and
 - `#745` (`CompositePrimitiveInjectivityAndZeroHypSB742`, `OneOneOneFreeSuperBlockBoundedAscentBase`, `PrimePowZsigmondyLteAndSB745Core`), and
-- `#746` (`QuotientCarryLtePreClimbAndBreachDichotomy`, `CoupledDispersionAndBalancedG2Base`, `OneOneOneFreeChernoffAndSB746Core`).
+- `#746` (`QuotientCarryLtePreClimbAndBreachDichotomy`, `CoupledDispersionAndBalancedG2Base`, `OneOneOneFreeChernoffAndSB746Core`), and
+- `#747` (`TwoStepQuotientCouplingAndUrMinStaircase`, `CompositeGCarryEnvelopeAndUnbalG2Base`, `AllAFreeChernoffAndSB747Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -621,5 +623,27 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.oneOneOneFree_poly_eigenvector_chernoff_and_pigeonhole_core
 #check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core
 #print axioms CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core
+
+-- Standalone Unconditional 0-Axiom 2-Step Quotient-Carry Coupling & Shift Sharpness, Universal (u_max, r_min) Descent & r_min = 1..5 Cutoff Ladder, Exact {10, 110}* Binomial Rate, Universal Carry Extremal Envelope & Unbalanced/Balanced g >= 2 Laws, and All-A >= 2 1^A-Free Polynomial-Eigenvector Chernoff Family With Unique Sub-Half Threshold A_* = 3 Core (#747, 3 files < 680L: 584/382/678L, Zero direct MeasureTheory, Zero Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.log2_3_lt_301994_div_190537
+#check @CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.two_step_quotient_coupling_and_shift_sharpness
+#check @CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.urmin_descent_delta_shift_and_cutoffs
+#check @CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.words_10_110_star_exact_count_and_rate_bound
+#check @CollatzAnalytic.TwoStepQuotientCouplingAndUrMinStaircase.w94_a1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.blockCarry_extremal_envelope_and_sharp_witnesses
+#check @CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.unbalanced_g2_and_balanced_g_sum_of_carries_law
+#check @CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.balanced_g2_sharpened_eliahou_carry_bound
+#check @CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.balanced_g2_sharpened_k_bound_closures_low_rays
+#check @CollatzAnalytic.CompositeGCarryEnvelopeAndUnbalG2Base.w94_b1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.wordsAFreeState_lengths
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.wordsAFree_length_eq_nAFreeCount
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount_three_eq_n111Count
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.nAFreeCount_mono_A
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.all_a_poly_eigenvector_identity_and_conservation
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.all_a_one_pow_a_free_chernoff_bound
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.mean1PowA_strictMono
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.unique_sub_half_threshold_a_star_eq_3
+#check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core
+#print axioms CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
