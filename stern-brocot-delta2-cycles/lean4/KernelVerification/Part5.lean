@@ -50,6 +50,7 @@ import CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core
 import CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core
 import CollatzAnalytic.AllAFreeChernoffAndSB747Core
 import CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core
+import CollatzAnalytic.B2AffineAutomatonAndSB749Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -97,7 +98,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#745` (`CompositePrimitiveInjectivityAndZeroHypSB742`, `OneOneOneFreeSuperBlockBoundedAscentBase`, `PrimePowZsigmondyLteAndSB745Core`), and
 - `#746` (`QuotientCarryLtePreClimbAndBreachDichotomy`, `CoupledDispersionAndBalancedG2Base`, `OneOneOneFreeChernoffAndSB746Core`), and
 - `#747` (`TwoStepQuotientCouplingAndUrMinStaircase`, `CompositeGCarryEnvelopeAndUnbalG2Base`, `AllAFreeChernoffAndSB747Core`), and
-- `#748` (`KCircuitThreeAdicLteAndZeroSchlickeweiBase`, `CoprimeRotMinAndEliahouBase`, `TwoSidedABFreeChernoffAndSB748Core`).
+- `#748` (`KCircuitThreeAdicLteAndZeroSchlickeweiBase`, `CoprimeRotMinAndEliahouBase`, `TwoSidedABFreeChernoffAndSB748Core`), and
+- `#749` (`MultiRotMomentsAndCappedPadicBase`, `CyclicReturnBoundedDropBase`, `B2AffineAutomatonAndSB749Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -666,5 +668,26 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.two_sided_ab_free_complete_sub_half_classification
 #check @CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.w95_f3_kcircuit_3adic_lte_coprime_rotmin_and_abfree_chernoff_core
 #print axioms CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.w95_f3_kcircuit_3adic_lte_coprime_rotmin_and_abfree_chernoff_core
+
+-- Standalone Unconditional 0-Axiom Multi-Rotation Carry Moments, Capped p-Adic Invariance & Dual-End Peeling, Cyclic-Return Backward Bounds, Bounded-Drop 11-Coeff Linear Collapse & Balanced k = 3 Wu Crossover (S_min = 382), and Binary-Digit {1, 5} Carry Algebra With B = 2 Affine Transition Automaton Core (#749, 3 files < 680L: 616/550/668L, Zero direct MeasureTheory, Zero direct Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.MultiRotMomentsAndCappedPadicBase.subword_and_dual_prefix_suffix_elimination
+#check @CollatzAnalytic.MultiRotMomentsAndCappedPadicBase.multirot_moment_law_all_r
+#check @CollatzAnalytic.MultiRotMomentsAndCappedPadicBase.multirot_gcd_capped_vp_and_non_denom_divisor
+#check @CollatzAnalytic.MultiRotMomentsAndCappedPadicBase.dual_end_mod_peeling_congruences
+#check @CollatzAnalytic.MultiRotMomentsAndCappedPadicBase.w96_a1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.alpha_log2_three_bounds
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.cyclic_return_backward_bound
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.single_drop_necessity
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.bounded_drop_pure_int_collapse
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.three_adic_lte_u_next_slack
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.balanced_k3_wu_crossover_382
+#check @CollatzAnalytic.CyclicReturnBoundedDropBase.w96_b1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.binary_digit_15_swap_identity_and_b2_monotonicity
+#check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.b2_extrema_closed_form_and_uniqueness
+#check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.b2_affine_fixed_points_and_preceded_run_locks
+#check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.b2_c1_transition_automaton_and_peak_floor
+#check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.w96_c1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.w96_f3_multirot_moments_bidir_bounded_drop_and_b2_affine_automaton_core
+#print axioms CollatzAnalytic.B2AffineAutomatonAndSB749Core.w96_f3_multirot_moments_bidir_bounded_drop_and_b2_affine_automaton_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
