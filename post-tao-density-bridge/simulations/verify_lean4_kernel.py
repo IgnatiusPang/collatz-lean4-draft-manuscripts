@@ -1,14 +1,14 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 218 `.lean` targets (212 library modules +
+1. Checks exact disk parity across all 290 `.lean` targets (284 library modules +
    `PostTaoCore.lean`, `OddCFrontier.lean`, `KernelVerification/Part1..Part3.lean`,
    and `KernelVerification.lean`).
 2. Supports three fast modes:
-   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`307/307`),
+   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`334/334`),
      updating `lean4/AXIOM_AUDIT_LOG.txt`.
    - `--active-only`: runs `lake build OddCFrontier KernelVerification.Part3` and audits only
-     the active frontier (`Part3.lean`, `60` declarations) for rapid iteration.
+     the active frontier (`Part3.lean`, `89` declarations) for rapid iteration.
    - `--rebuild --jobs N`: compiles all targets from source in parallel topological DAG order
      writing `.olean`s, updating `lean4/AXIOM_AUDIT_LOG.txt`.
 3. Asserts that every audited declaration depends strictly on subsets of
@@ -240,6 +240,78 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCLocalDescentAndCriticalExponentCore.lean",
     "PostTaoBridge/OddCCeilingAndEscapeBridgeBase.lean",
     "PostTaoBridge/OddCCeilingAndEscapeBridgeCore.lean",
+    "PostTaoBridge/OddCAboveMinBackwardTreeBase.lean",
+    "PostTaoBridge/OddCEntryAtomPowAndDirichletCeilingCore.lean",
+    "PostTaoBridge/OddCMacroOneTailBackwardTreeCert.lean",
+    "PostTaoBridge/OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.lean",
+    "PostTaoBridge/OddCFiveNinthsDirichletAndEscapeBridgeCore.lean",
+    "PostTaoBridge/OddCIncTreeSlopeSeparationCert.lean",
+    "PostTaoBridge/OddCIncTreeSlopeSeparationCore.lean",
+    "PostTaoBridge/OddCForwardLargeDeviationBase.lean",
+    "PostTaoBridge/OddCForwardLargeDeviationSlopeDichotomyCore.lean",
+    "PostTaoBridge/OddCUniversalPAndLogDensityBase.lean",
+    "PostTaoBridge/OddCUniversalPAndLogDensityCore.lean",
+    "PostTaoBridge/OddCKorecOptimalScalingBase.lean",
+    "PostTaoBridge/OddCKorecOptimalScalingUniversal.lean",
+    "PostTaoBridge/OddCKorecOptimalScalingCore.lean",
+    "PostTaoBridge/OddCTrajectoryTubeAndTerrasBase.lean",
+    "PostTaoBridge/OddCTrajectoryTubeAndTerrasTube.lean",
+    "PostTaoBridge/OddCTrajectoryTubeAndTerrasCore.lean",
+    "PostTaoBridge/OddCStopTimeRateAndConcentrationBase.lean",
+    "PostTaoBridge/OddCStopTimeShellAndStoppingDefs.lean",
+    "PostTaoBridge/OddCStopTimeDropLD.lean",
+    "PostTaoBridge/OddCStopTimeEscapeLD.lean",
+    "PostTaoBridge/OddCStopTimeDropConcentration.lean",
+    "PostTaoBridge/OddCStopTimeConcentrationAndEscapeCore.lean",
+    "PostTaoBridge/OddCLundbergRuinBase.lean",
+    "PostTaoBridge/OddCLundbergRuinSharpness.lean",
+    "PostTaoBridge/OddCLundbergRuinAndExcursionDualityCore.lean",
+    "PostTaoBridge/OddCTwoBarrierOvershootBase.lean",
+    "PostTaoBridge/OddCTwoBarrierIterBase.lean",
+    "PostTaoBridge/OddCTwoBarrierRuinAndWald.lean",
+    "PostTaoBridge/OddCTwoBarrierRuinWaldAndOccupationCore.lean",
+    "PostTaoBridge/OddCWienerHopfBase.lean",
+    "PostTaoBridge/OddCWienerHopfCramerSharpening.lean",
+    "PostTaoBridge/OddCWienerHopfDownwardSharpening.lean",
+    "PostTaoBridge/OddCWienerHopfP3Renewal.lean",
+    "PostTaoBridge/OddCWienerHopfPge5Renewal.lean",
+    "PostTaoBridge/OddCWienerHopfRecordRenewalCore.lean",
+    "PostTaoBridge/OddCWienerHopfSpitzerBase.lean",
+    "PostTaoBridge/OddCWienerHopfSpitzerMoments.lean",
+    "PostTaoBridge/OddCWienerHopfSpitzerWald.lean",
+    "PostTaoBridge/OddCWienerHopfSpitzerCouplingCore.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderBase.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderP3GF.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderPge5GF.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderConc.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderOvershoot.lean",
+    "PostTaoBridge/OddCWienerHopfMultiLadderDescentCore.lean",
+    "PostTaoBridge/OddCDrawupChernoffBase.lean",
+    "PostTaoBridge/OddCMartingaleTruncBase.lean",
+    "PostTaoBridge/OddCDrawupDichotomy.lean",
+    "PostTaoBridge/OddCOccupationLastVisitMoments.lean",
+    "PostTaoBridge/OddCTwoSidedTubeEnvelope.lean",
+    "PostTaoBridge/OddCCycleNonreturnAndDualCore.lean",
+    "PostTaoBridge/OddCBasinDensityAndLundbergTwoPincerCore.lean",
+    "PostTaoBridge/OddCFixedBarrierPowerSavingCore.lean",
+    "PostTaoBridge/OddCShaikParityAndAffineBase.lean",
+    "PostTaoBridge/OddCShaikEntropyBarrierBase.lean",
+    "PostTaoBridge/OddCShaikEnvelopeBase.lean",
+    "PostTaoBridge/OddCShaikLossTransportBase.lean",
+    "PostTaoBridge/OddCShaikRecertificationBase.lean",
+    "PostTaoBridge/OddCShaikFixedBarrierCore.lean",
+    "PostTaoBridge/OddCShaikMazurTwoPieceStitchCore.lean",
+    "PostTaoBridge/OddCSharpCramerFixedBarrierCore.lean",
+    "PostTaoBridge/OddCUnconditionalOneStepRecursionCore.lean",
+    "PostTaoBridge/OddCTwistedFixedSumDFTBase.lean",
+    "PostTaoBridge/OddCUnconditionalTopTransferBase.lean",
+    "PostTaoBridge/OddCUnconditionalTopTransferShellBase.lean",
+    "PostTaoBridge/OddCUnconditionalTopTransferCore.lean",
+    "PostTaoBridge/OddCTier1FixedBarrierHeadlineCore.lean",
+    "PostTaoBridge/OddCTightHalfExponentRecursionBase.lean",
+    "PostTaoBridge/OddCTier2FixedBarrierHeadlineCore.lean",
+    "PostTaoBridge/OddCTwoLogWuKappa9Adapter.lean",
+    "PostTaoBridge/OddCBSplineCharFuncBase.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -434,7 +506,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 307) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 334) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -491,10 +563,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=307)
+        audit_axiom_log(log_txt, expected_count=334)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=307)
+        audit_axiom_log(log_txt, expected_count=334)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -502,10 +574,10 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=307)
+        audit_axiom_log(log_txt, expected_count=334)
 
 
 if __name__ == "__main__":
     main()
 
-# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-28
+# APAF Bioinformatics | verify_lean4_kernel.py | Approved | 2026-12-30

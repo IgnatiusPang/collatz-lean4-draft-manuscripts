@@ -101,12 +101,82 @@ import PostTaoBridge.OddCLocalDescentAndCriticalExponentBase
 import PostTaoBridge.OddCLocalDescentAndCriticalExponentCore
 import PostTaoBridge.OddCCeilingAndEscapeBridgeBase
 import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
+import PostTaoBridge.OddCAboveMinBackwardTreeBase
+import PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore
+import PostTaoBridge.OddCMacroOneTailBackwardTreeCert
+import PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore
+import PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore
+import PostTaoBridge.OddCIncTreeSlopeSeparationCore
+import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
+import PostTaoBridge.OddCUniversalPAndLogDensityBase
+import PostTaoBridge.OddCUniversalPAndLogDensityCore
+import PostTaoBridge.OddCKorecOptimalScalingBase
+import PostTaoBridge.OddCKorecOptimalScalingUniversal
+import PostTaoBridge.OddCKorecOptimalScalingCore
+import PostTaoBridge.OddCTrajectoryTubeAndTerrasBase
+import PostTaoBridge.OddCTrajectoryTubeAndTerrasTube
+import PostTaoBridge.OddCTrajectoryTubeAndTerrasCore
+import PostTaoBridge.OddCStopTimeRateAndConcentrationBase
+import PostTaoBridge.OddCStopTimeShellAndStoppingDefs
+import PostTaoBridge.OddCStopTimeDropLD
+import PostTaoBridge.OddCStopTimeEscapeLD
+import PostTaoBridge.OddCStopTimeDropConcentration
+import PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore
+import PostTaoBridge.OddCLundbergRuinBase
+import PostTaoBridge.OddCLundbergRuinSharpness
+import PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore
+import PostTaoBridge.OddCTwoBarrierOvershootBase
+import PostTaoBridge.OddCTwoBarrierIterBase
+import PostTaoBridge.OddCTwoBarrierRuinAndWald
+import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
+import PostTaoBridge.OddCWienerHopfBase
+import PostTaoBridge.OddCWienerHopfCramerSharpening
+import PostTaoBridge.OddCWienerHopfDownwardSharpening
+import PostTaoBridge.OddCWienerHopfP3Renewal
+import PostTaoBridge.OddCWienerHopfPge5Renewal
+import PostTaoBridge.OddCWienerHopfRecordRenewalCore
+import PostTaoBridge.OddCWienerHopfSpitzerBase
+import PostTaoBridge.OddCWienerHopfSpitzerMoments
+import PostTaoBridge.OddCWienerHopfSpitzerWald
+import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
+import PostTaoBridge.OddCWienerHopfMultiLadderBase
+import PostTaoBridge.OddCWienerHopfMultiLadderP3GF
+import PostTaoBridge.OddCWienerHopfMultiLadderPge5GF
+import PostTaoBridge.OddCWienerHopfMultiLadderConc
+import PostTaoBridge.OddCWienerHopfMultiLadderOvershoot
+import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
+import PostTaoBridge.OddCDrawupChernoffBase
+import PostTaoBridge.OddCMartingaleTruncBase
+import PostTaoBridge.OddCDrawupDichotomy
+import PostTaoBridge.OddCOccupationLastVisitMoments
+import PostTaoBridge.OddCTwoSidedTubeEnvelope
+import PostTaoBridge.OddCCycleNonreturnAndDualCore
+import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
+import PostTaoBridge.OddCFixedBarrierPowerSavingCore
+import PostTaoBridge.OddCShaikParityAndAffineBase
+import PostTaoBridge.OddCShaikEntropyBarrierBase
+import PostTaoBridge.OddCShaikEnvelopeBase
+import PostTaoBridge.OddCShaikLossTransportBase
+import PostTaoBridge.OddCShaikRecertificationBase
+import PostTaoBridge.OddCShaikFixedBarrierCore
+import PostTaoBridge.OddCShaikMazurTwoPieceStitchCore
+import PostTaoBridge.OddCSharpCramerFixedBarrierCore
+import PostTaoBridge.OddCUnconditionalOneStepRecursionCore
+import PostTaoBridge.OddCTwistedFixedSumDFTBase
+import PostTaoBridge.OddCUnconditionalTopTransferBase
+import PostTaoBridge.OddCUnconditionalTopTransferShellBase
+import PostTaoBridge.OddCUnconditionalTopTransferCore
+import PostTaoBridge.OddCTier1FixedBarrierHeadlineCore
+import PostTaoBridge.OddCTightHalfExponentRecursionBase
+import PostTaoBridge.OddCTier2FixedBarrierHeadlineCore
+import PostTaoBridge.OddCTwoLogWuKappa9Adapter
+import PostTaoBridge.OddCBSplineCharFuncBase
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#307`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#334`).
 -/
 
-/- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-28 -/
+/- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-30 -/

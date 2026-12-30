@@ -413,13 +413,15 @@ private lemma tao_twisted_proposition_1_17_explicit (K1 A : ℕ) (hK1_le : white
     let L_cut : ℕ := 2 * (T_req ^ 4 + 2)
     let N₀ : ℕ := 2 ^ (16 * L_cut + 64)
     let C_out : ℝ := max 1 ((N₀ : ℝ) ^ A + (2 : ℝ) ^ (32 * A + 1) + 2)
-    ∀ N m : ℕ, 1 ≤ N → N ≤ m → ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val → ∀ θ : ℝ,
-      ‖syracTwistedCharAt θ N m ξ‖ ≤ C_out * (N : ℝ) ^ (-(A : ℝ)) := by
+    ∀ N m : ℕ, 1 ≤ N → N - m ≤ stageK N ((Nat.log 2 N) / 16) →
+      ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val → ∀ θ : ℝ,
+        ‖syracTwistedCharAt θ N m ξ‖ ≤ C_out * (N : ℝ) ^ (-(A : ℝ)) := by
   intro R_stage P_exp T_req L_cut N₀ C_out N m hN1 hNm ξ hξ θ
-  have hred := syracTwistedCharAt_norm_le_shift θ hNm ξ
+  have hred : syracTwistedCharAt θ N m ξ = syracTwistedShiftChar θ N 0 0 m ξ := by
+    simp [syracTwistedCharAt, syracTwistedShiftChar]
   by_cases hN_small : N < N₀
-  · have h1 : ‖syracTwistedShiftChar θ N 0 0 N ξ‖ ≤ 1 :=
-      norm_syracTwistedShiftChar_le_one θ N 0 0 N ξ
+  · have h1 : ‖syracTwistedShiftChar θ N 0 0 m ξ‖ ≤ 1 :=
+      norm_syracTwistedShiftChar_le_one θ N 0 0 m ξ
     have hN_r : (N : ℝ) ≤ N₀ := by exact_mod_cast hN_small.le
     have hN_pos : (0 : ℝ) < N := Nat.cast_pos.mpr hN1
     have hpowA : (N : ℝ) ^ (A : ℝ) ≤ (N₀ : ℝ) ^ A := by
@@ -430,7 +432,7 @@ private lemma tao_twisted_proposition_1_17_explicit (K1 A : ℕ) (hK1_le : white
     have hmax : (N₀ : ℝ) ^ A ≤ C_out :=
       le_trans (by linarith [show (0 : ℝ) ≤ (2 : ℝ) ^ (32 * A + 1) + 2 by positivity])
         (le_max_right _ _)
-    calc ‖syracTwistedCharAt θ N m ξ‖ ≤ ‖syracTwistedShiftChar θ N 0 0 N ξ‖ := hred
+    calc ‖syracTwistedCharAt θ N m ξ‖ = ‖syracTwistedShiftChar θ N 0 0 m ξ‖ := by rw [hred]
       _ ≤ 1 := h1
       _ ≤ (N₀ : ℝ) ^ A * (N : ℝ) ^ (-(A : ℝ)) := hrpow
       _ ≤ C_out * (N : ℝ) ^ (-(A : ℝ)) :=
@@ -476,13 +478,19 @@ private lemma tao_twisted_proposition_1_17_explicit (K1 A : ℕ) (hK1_le : white
     let W : ℝ := (2 : ℝ) ^ P_exp
     have hW1 : 1 ≤ W := one_le_pow₀ (by norm_num)
     let m_tot : ℕ := stageSumM N q
-    let rem : ℕ := N - 2 * m_tot
+    let rem : ℕ := m - 2 * m_tot
     have hm_tot_le : 2 * m_tot ≤ N := by
       rw [← twProp_stageT_eq_two_mul_stageSumM N q]; have := twProp_stageT_add_stageK N q; omega
-    have hN_split : 2 * m_tot + rem = N := by omega
+    have hm_tot_le_m : 2 * m_tot ≤ m := by
+      have htk := twProp_stageT_add_stageK N q
+      rw [twProp_stageT_eq_two_mul_stageSumM N q] at htk
+      change 2 * m_tot + stageK N q = N at htk
+      have hgap : N - m ≤ stageK N q := hNm
+      omega
+    have hm_split : 2 * m_tot + rem = m := by omega
     let R_total : ℕ := ((q + 1) / 4) * R_stage
     have htri := tao_twisted_proposition_7_1 θ N 0 0 m_tot rem R_total (by omega) ξ
-    rw [hN_split] at htri
+    rw [hm_split] at htri
     have hexp_one : geomPairTupleExpect m_tot (stageProd N ξ R_stage W q) ≤ 1 :=
       twProp_stageProd_expect_le_one hN1 hξ (by omega) hstage_req
     let E_low : ℕ := A * (Nat.log 2 N + 1)
@@ -561,7 +569,7 @@ private lemma tao_twisted_proposition_1_17_explicit (K1 A : ℕ) (hK1_le : white
       exact le_trans (by linarith) (le_max_right _ _)
     have hN_pos : (0 : ℝ) < N := Nat.cast_pos.mpr hN1
     calc ‖syracTwistedCharAt θ N m ξ‖
-        ≤ ‖syracTwistedShiftChar θ N 0 0 N ξ‖ := hred
+        = ‖syracTwistedShiftChar θ N 0 0 m ξ‖ := by rw [hred]
       _ ≤ whiteBeta ^ R_total +
             geomPairTupleExpect m_tot
               (fun cs => if whiteCount N 0 0 ξ cs < R_total then (1 : ℝ) else 0) := htri
@@ -595,7 +603,8 @@ theorem tao_twisted_proposition_1_17 : AllLevelTwistedFourierDecay := by
       (Iic_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)) |>.exists_forall_of_atTop
   set K1 : ℕ := max 1 K_β
   have hK1_le : whiteBeta ^ K1 ≤ 1 / 2 := hK_β_le K1 (le_max_right _ _)
-  exact ⟨_, by positivity, tao_twisted_proposition_1_17_explicit K1 A hK1_le⟩
+  exact ⟨_, by positivity, fun N m hN1 hNm ξ hξ θ =>
+    tao_twisted_proposition_1_17_explicit K1 A hK1_le N m hN1 (by omega) ξ hξ θ⟩
 
 private lemma twProp_succ_le_two_pow : ∀ n : ℕ, n + 1 ≤ 2 ^ n
   | 0 => by norm_num
@@ -649,10 +658,40 @@ private lemma twProp_cout_double_exp_bound (A L_cut M D₀ : ℕ)
         have hlin : (4 * (32 + D₀) + 1) * A + 19 ≤ (4 * (32 + D₀) + 20) * A := by nlinarith
         exact_mod_cast hlin
 
-/-- **Double-Exponential Uniform Twisted Proposition 1.17 (`tao_twisted_proposition_1_17_double_exp`):**
-    Refines `tao_twisted_proposition_1_17` with the explicit prefactor `C_out(A) ≤ exp(exp(c₀ * A))`
-    obtained by fixing `K₁` once outside `A ≥ 1`. -/
-theorem tao_twisted_proposition_1_17_double_exp : DoubleExpTwistedFourierDecay := by
+/-- Pure-`Nat` and real lower bounds on `stageK N (⌊log₂ N / 16⌋)`. -/
+theorem twProp_stageK_lower_bound {N : ℕ} (hN1 : 1 ≤ N) :
+    2 ^ (9 * ((Nat.log 2 N) / 16)) ≤ stageK N ((Nat.log 2 N) / 16) ∧
+    (N : ℝ) ^ ((9 : ℝ) / 16) / 512 ≤ (stageK N ((Nat.log 2 N) / 16) : ℝ) := by
+  set q : ℕ := (Nat.log 2 N) / 16
+  have h1 : 2 ^ (16 * q) ≤ 2 ^ (7 * q) * stageK N q := by
+    calc 2 ^ (16 * q) ≤ 2 ^ Nat.log 2 N := Nat.pow_le_pow_right (by decide) (by omega)
+      _ ≤ N := Nat.pow_log_le_self 2 (by omega)
+      _ ≤ 100 ^ q * stageK N q := twProp_N_le_hundred_pow_mul_stageK N q
+      _ ≤ (2 ^ 7) ^ q * stageK N q := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (by decide) q)
+      _ = 2 ^ (7 * q) * stageK N q := by rw [← pow_mul]
+  have hnat : 2 ^ (9 * q) ≤ stageK N q :=
+    Nat.le_of_mul_le_mul_left ((by rw [← pow_add]; congr 1; omega : 2 ^ (16 * q) = 2 ^ (7 * q) * 2 ^ (9 * q)) ▸ h1)
+      (pow_pos (by decide) (7 * q))
+  refine ⟨hnat, ?_⟩
+  have hN_lt : (N : ℝ) ≤ (2 : ℝ) ^ (16 * (q + 1)) := by
+    exact_mod_cast (Nat.lt_pow_succ_log_self (by decide) N).le.trans (Nat.pow_le_pow_right (by decide) (by omega))
+  have hrpow : (N : ℝ) ^ ((9 : ℝ) / 16) ≤ 512 * (2 : ℝ) ^ (9 * q) := by
+    calc (N : ℝ) ^ ((9 : ℝ) / 16)
+        ≤ ((2 : ℝ) ^ (16 * (q + 1))) ^ ((9 : ℝ) / 16) := Real.rpow_le_rpow (Nat.cast_nonneg N) hN_lt (by norm_num)
+      _ = (2 : ℝ) ^ (((16 * (q + 1) : ℕ) : ℝ) * ((9 : ℝ) / 16)) := by rw [← Real.rpow_natCast (2 : ℝ), ← Real.rpow_mul (by norm_num)]
+      _ = (2 : ℝ) ^ (9 * q + 9) := by rw [show ((16 * (q + 1) : ℕ) : ℝ) * ((9 : ℝ) / 16) = ((9 * q + 9 : ℕ) : ℝ) by push_cast; ring, Real.rpow_natCast]
+      _ = 512 * (2 : ℝ) ^ (9 * q) := by rw [pow_add]; norm_num; ring
+  linarith [show (2 : ℝ) ^ (9 * q) ≤ (stageK N q : ℝ) by exact_mod_cast hnat]
+
+/-- **Sub-Gap Double-Exponential Twisted Proposition 1.17 (`tao_twisted_proposition_1_17_double_exp_subgap`):**
+    Extends `tao_twisted_proposition_1_17_double_exp` from `N ≤ m` to all
+    `N - m ≤ stageK N ((Nat.log 2 N) / 16)` with identical constant `c₀`. -/
+theorem tao_twisted_proposition_1_17_double_exp_subgap :
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∀ A : ℕ, 1 ≤ A → ∀ N m : ℕ, 1 ≤ N →
+      N - m ≤ stageK N ((Nat.log 2 N) / 16) →
+      ∀ ξ : ZMod (3 ^ N), ¬ 3 ∣ ξ.val → ∀ θ : ℝ,
+        ‖syracTwistedCharAt θ N m ξ‖ ≤
+          Real.exp (Real.exp (c₀ * (A : ℝ))) * (N : ℝ) ^ (-(A : ℝ)) := by
   obtain ⟨K_β, hK_β_le⟩ :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one whiteBeta_pos_lt_one.1.le
       whiteBeta_pos_lt_one.2).eventually
@@ -722,6 +761,13 @@ theorem tao_twisted_proposition_1_17_double_exp : DoubleExpTwistedFourierDecay :
   have hCout_ee : C_out ≤ Real.exp (Real.exp (c₀ * (A : ℝ))) :=
     twProp_cout_double_exp_bound A L_cut M D₀ hA1 (by dsimp [L_cut]; omega) h16L rfl
   exact h_ex.trans (mul_le_mul_of_nonneg_right hCout_ee (Real.rpow_nonneg (Nat.cast_nonneg N) _))
+
+/-- **Double-Exponential Uniform Twisted Proposition 1.17 (`tao_twisted_proposition_1_17_double_exp`):**
+    Refines `tao_twisted_proposition_1_17` with the explicit prefactor `C_out(A) ≤ exp(exp(c₀ * A))`
+    obtained by fixing `K₁` once outside `A ≥ 1`. -/
+theorem tao_twisted_proposition_1_17_double_exp : DoubleExpTwistedFourierDecay := by
+  obtain ⟨c₀, hc0, h⟩ := tao_twisted_proposition_1_17_double_exp_subgap
+  exact ⟨c₀, hc0, fun A hA N m hN hNm ξ hξ θ => h A hA N m hN (by omega) ξ hξ θ⟩
 
 end
 end CollatzAnalytic

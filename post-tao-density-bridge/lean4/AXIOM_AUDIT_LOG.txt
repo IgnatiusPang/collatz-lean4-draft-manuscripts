@@ -8704,3 +8704,2555 @@ PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_cor
 'PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core : (∀
+    {c K_pos C_scale b : ℕ},
+    c % 3 ≠ 0 →
+      PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+        3 ∣ b → ¬PostTaoBridge.OddCCeilingAndEscapeBridgeCore.OddCEntryAtom c K_pos C_scale) ∧
+  (∀ {c : ℕ}, c % 2 = 1 → c % 3 ≠ 0 → PostTaoBridge.OddCAboveMinBackwardTreeBase.OddCEntryAtomPow c (2 / 5) 600 1) ∧
+    (∀ {S : Set ℕ} {σ δ : ℝ} {N₀ N : ℕ},
+        0 ≤ σ →
+          0 ≤ δ →
+            1 ≤ N₀ →
+              N₀ ≤ N →
+                (∀ (n : ℕ), N₀ ≤ n → n ≤ N → δ * ↑n ≤ ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount S n)) →
+                  δ *
+                      (1 -
+                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletNorm σ (N₀ - 1) /
+                          PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletNorm σ N) ≤
+                    PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt S σ N) ∧
+      (∀ {σ : ℝ},
+          0 ≤ σ →
+            σ ≤ 1 →
+              Filter.Tendsto (PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletNorm σ) Filter.atTop
+                Filter.atTop) ∧
+        (∀ {c K_pos C_scale M : ℕ} {σ : ℝ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                0 ≤ σ →
+                  σ ≤ 1 →
+                    PostTaoBridge.OddCAboveMinBackwardTreeBase.OddCEntryAtomCoprime3 c K_pos C_scale →
+                      Filter.Tendsto
+                          (fun N =>
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                              {y | PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y} σ N)
+                          Filter.atTop (nhds 1) →
+                        ∀ (x : ℕ), 1 ≤ x → PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M x) ∧
+          (∀ {c r B k N T : ℕ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  ∀ (xs : Fin r → ℕ),
+                    (∀ (i : Fin r), xs i % 2 = 1) →
+                      (∀ (i : Fin r), 1 ≤ xs i) →
+                        (∀ (i : Fin r), max (xs i) c ≤ B) →
+                          (∀ (i : Fin r) (s t : ℕ),
+                              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                                s = t) →
+                            (∀ (i j : Fin r),
+                                i ≠ j →
+                                  ∀ (s t : ℕ),
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                              B * 2 ^ k ≤ N →
+                                ↑r * ↑k * ↑N ^ (2 / 5) ≤
+                                  600 *
+                                    ∑ y ∈ Finset.Ico 1 (N + 1),
+                                      ↑(PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T y) ^ (2 / 5)) ∧
+            ((∀ (m : ℕ),
+                  PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 (5 * m) =
+                    5 * PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 1 m) ∧
+                PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 5 ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 5 5 ∧
+                    PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 5 25) ∧
+              ((∀ (m : ℕ),
+                    PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 3 (3 * m) =
+                      3 * PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 1 m) ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 3 3 ∧
+                    2 ≤
+                      {y ∈ Finset.Ico 1 16 |
+                          y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 3 3 y}.card) ∧
+                ((1 < 5 / 4 ∧ 0 < 1 / 2 * Real.log (5 / 4)) ∧
+                    PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[5] 1 = 1 ∧
+                      PostTaoBridge.OddCQuantCesaroAndMomentMinimaBase.fiveShortcut^[7] 13 = 13) ∧
+                  ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core : (∀
+    u729 < 729,
+    u729 % 3 ≠ 0 →
+      PostTaoBridge.OddCMacroOneTailBackwardTreeCert.certMacroLam (u729 % 27) *
+          PostTaoBridge.OddCMacroOneTailBackwardTreeCert.certMacroScale ≤
+        PostTaoBridge.OddCMacroOneTailBackwardTreeCert.certMacroChildSum u729) ∧
+  (∀ {c b N : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          1 ≤ c →
+            PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+              b % 3 ≠ 0 →
+                4 * c < b →
+                  b ≤ N →
+                    ↑N ^ (5 / 9) ≤
+                      2200 * ↑b ^ (5 / 9) *
+                        ↑{y ∈ Finset.Ico 1 (N + 1) |
+                              y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y}.card) ∧
+    (∀ {c : ℕ}, c % 2 = 1 → c % 3 ≠ 0 → PostTaoBridge.OddCAboveMinBackwardTreeBase.OddCEntryAtomPow c (5 / 9) 20000 1) ∧
+      (∀ {c r B k N T : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ (xs : Fin r → ℕ),
+                (∀ (i : Fin r), xs i % 2 = 1) →
+                  (∀ (i : Fin r), 1 ≤ xs i) →
+                    (∀ (i : Fin r), max (xs i) c ≤ B) →
+                      (∀ (i : Fin r) (s t : ℕ),
+                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                            s = t) →
+                        (∀ (i j : Fin r),
+                            i ≠ j →
+                              ∀ (s t : ℕ),
+                                (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                          B * 2 ^ k ≤ N →
+                            ↑r * ↑k * ↑N ^ (5 / 9) ≤
+                              20000 *
+                                ∑ y ∈ Finset.Ico 1 (N + 1),
+                                  ↑(PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T y) ^ (5 / 9)) ∧
+        (∀ {c r B k N T : ℕ} {M : ℝ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                1 ≤ N →
+                  ∀ (xs : Fin r → ℕ),
+                    (∀ (i : Fin r), xs i % 2 = 1) →
+                      (∀ (i : Fin r), 1 ≤ xs i) →
+                        (∀ (i : Fin r), max (xs i) c ≤ B) →
+                          (∀ (i : Fin r) (s t : ℕ),
+                              (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                                s = t) →
+                            (∀ (i j : Fin r),
+                                i ≠ j →
+                                  ∀ (s t : ℕ),
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                      (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                              B * 2 ^ k ≤ N →
+                                ∑ y ∈ Finset.Ico 1 (N + 1),
+                                      ↑(PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T y) ^ (5 / 9) ≤
+                                    M * ↑N ^ (5 / 9) →
+                                  ↑r * ↑k ≤ 20000 * M) ∧
+          ((2 / 5 < 1 / 2 ∧ 1 / 2 < 5 / 9 ∧ 5 / 9 ≤ 1) ∧
+              PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 23 ∧ 23 % 3 ≠ 0 ∧ 4 * 5 < 23) ∧
+            ((∀ (m : ℕ),
+                  PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 5 (5 * m) =
+                    5 * PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 1 m) ∧
+                PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 5 ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 5 5 ∧
+                    PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 5 25) ∧
+              ((∀ (m : ℕ),
+                    PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 3 (3 * m) =
+                      3 * PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC 1 m) ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 3 3 ∧
+                    2 ≤
+                      {y ∈ Finset.Ico 1 16 |
+                          y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 3 3 y}.card) ∧
+                ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core : (∀
+    {S : Set ℕ} {α c₀ : ℝ} {N₀ N : ℕ},
+    0 < α →
+      α ≤ 1 →
+        0 ≤ c₀ →
+          1 ≤ N₀ →
+            N₀ ≤ N →
+              (∀ (n : ℕ), N₀ ≤ n → n ≤ N → c₀ * ↑n ^ α ≤ ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount S n)) →
+                c₀ * (1 + α / 2 * Real.log (↑(N + 1) / ↑(N₀ + 1))) ≤
+                  PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight S α N) ∧
+  (∀ {S : Set ℕ} {α σ c₀ : ℝ} {N₀ N : ℕ},
+      0 < α →
+        α ≤ 1 →
+          0 < σ →
+            σ < α →
+              0 ≤ c₀ →
+                1 ≤ N₀ →
+                  N₀ ≤ N →
+                    (∀ (n : ℕ),
+                        N₀ ≤ n → n ≤ N → c₀ * ↑n ^ α ≤ ↑(PostTaoBridge.DyadicShellNaturalDensity.natCount S n)) →
+                      c₀ * (↑N ^ (α - σ) + σ / (2 * (α - σ)) * (↑(N + 1) ^ (α - σ) - ↑(N₀ + 1) ^ (α - σ))) ≤
+                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight S σ N) ∧
+    (∀ {c b : ℕ} {σ : ℝ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+              b % 3 ≠ 0 →
+                c ≤ b →
+                  0 ≤ σ →
+                    σ ≤ 5 / 9 →
+                      Filter.Tendsto
+                        (fun N =>
+                          PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                            {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y} σ N)
+                        Filter.atTop Filter.atTop) ∧
+      (∀ {c b : ℕ} {σ : ℝ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC c b →
+                0 ≤ σ →
+                  σ ≤ 5 / 9 →
+                    (3 ∣ b →
+                        ∀ (N : ℕ),
+                          b ≤ N →
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                                {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y} σ
+                                N =
+                              ↑b ^ (-σ)) ∧
+                      (b % 3 ≠ 0 →
+                        c ≤ b →
+                          Filter.Tendsto
+                            (fun N =>
+                              PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                                {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC c b y} σ
+                                N)
+                            Filter.atTop Filter.atTop)) ∧
+        (∀ {c r B k N T : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (xs : Fin r → ℕ),
+                  (∀ (i : Fin r), xs i % 2 = 1) →
+                    (∀ (i : Fin r), 1 ≤ xs i) →
+                      (∀ (i : Fin r), max (xs i) c ≤ B) →
+                        (∀ (i : Fin r) (s t : ℕ),
+                            (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                              s = t) →
+                          (∀ (i j : Fin r),
+                              i ≠ j →
+                                ∀ (s t : ℕ),
+                                  (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                            B * 2 ^ k ≤ N →
+                              ↑r * ↑k * (1 + 5 / 18 * Real.log (↑(N + 1) / ↑(B * 2 ^ k + 1))) ≤
+                                20000 *
+                                  ∑ y ∈ Finset.Ico 1 (N + 1),
+                                    ↑(PostTaoBridge.OddCCeilingAndEscapeBridgeCore.finiteOrbitMinC c T y) ^ (5 / 9) /
+                                      ↑y ^ (5 / 9)) ∧
+          (∀ {c r B k N : ℕ} {τ : ℝ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  0 < τ →
+                    τ < 1 →
+                      Real.exp (Real.log ↑N ^ τ) ≤ ↑B →
+                        ∀ (xs : Fin r → ℕ),
+                          (∀ (i : Fin r), xs i % 2 = 1) →
+                            (∀ (i : Fin r), 1 ≤ xs i) →
+                              (∀ (i : Fin r), max (xs i) c ≤ B) →
+                                (∀ (i : Fin r) (s t : ℕ),
+                                    (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) =
+                                        (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs i) →
+                                      s = t) →
+                                  (∀ (i j : Fin r),
+                                      i ≠ j →
+                                        ∀ (s t : ℕ),
+                                          (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[s] (xs i) ≠
+                                            (PostTaoBridge.OddCHalvingTupleTransferBase.syrOddStepC c)^[t] (xs j)) →
+                                    B * 2 ^ k ≤ N →
+                                      ↑r * ↑k * (1 + 5 / 18 * Real.log (↑(N + 1) / ↑(B * 2 ^ k + 1))) ≤
+                                        45000 *
+                                                max 6
+                                                  (Real.exp
+                                                    (PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.c1Rate
+                                                        τ *
+                                                      Real.log
+                                                          ↑(2 ^
+                                                              (2 *
+                                                                PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.dirichletShellThreshold
+                                                                  c τ (5 / 9))) ^
+                                                        (τ / 2))) *
+                                              ↑N ^ (4 / 9) *
+                                            ↑(B * 2 ^ k) ^ (5 / 9) *
+                                          Real.exp
+                                            (-PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore.c1Rate τ *
+                                              Real.log ↑N ^ (τ / 2))) ∧
+            ((PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 5 23 ∧
+                  23 % 3 ≠ 0 ∧
+                    4 * 5 < 23 ∧
+                      Filter.Tendsto
+                          (fun N =>
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                              {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 23 y}
+                              (1 / 2) N)
+                          Filter.atTop Filter.atTop ∧
+                        Filter.Tendsto
+                          (fun N =>
+                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                              {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 5 23 y}
+                              (5 / 9) N)
+                          Filter.atTop Filter.atTop) ∧
+                (¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 1 3 ∧
+                    ∀ (σ : ℝ) (N : ℕ),
+                      PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                          {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 1 3 y} σ N =
+                        0) ∧
+                  PostTaoBridge.OddCCeilingAndEscapeBridgeBase.IsSyrBottomC 3 3 ∧
+                    ∀ (σ : ℝ) (N : ℕ),
+                      15 ≤ N →
+                        3 ^ (-σ) <
+                          PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletWeight
+                            {y | y % 2 = 1 ∧ PostTaoBridge.OddCCeilingAndEscapeBridgeBase.SyrReachesAsMinC 3 3 y} σ N) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core : (∀ {c b N : ℕ},
+    c % 2 = 1 →
+      c % 5 ≠ 0 →
+        b % 2 = 1 →
+          b % 5 ≠ 0 →
+            c < 3 * b →
+              b ≤ N →
+                ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c b N).card ≤
+                  78 * ((↑N - ↑c / 3) / (↑b - ↑c / 3)) ^ (11 / 20)) ∧
+  (∀ {c b N : ℕ},
+      c % 2 = 1 →
+        c % 5 ≠ 0 →
+          b % 2 = 1 →
+            b % 5 ≠ 0 →
+              c < 3 * b →
+                b ≤ N →
+                  ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c b N).card ≤
+                    209 * ((↑N - ↑c / 3) / (↑b - ↑c / 3)) ^ (7 / 20)) ∧
+    (∀ {c b N : ℕ},
+        c % 2 = 1 →
+          c % 5 ≠ 0 →
+            b % 2 = 1 →
+              b % 5 ≠ 0 →
+                c < 3 * b →
+                  b ≤ N →
+                    ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c b N).card ≤
+                      29 * ((↑N - ↑c / 3) / (↑b - ↑c / 3)) ^ (2 / 5)) ∧
+      (∀ {c3 b3 c5 b5 N : ℕ},
+          c3 % 2 = 1 →
+            c3 % 3 ≠ 0 →
+              b3 % 2 = 1 →
+                b3 % 3 ≠ 0 →
+                  c3 < b3 →
+                    c5 % 2 = 1 →
+                      c5 % 5 ≠ 0 →
+                        b5 % 2 = 1 →
+                          b5 % 5 ≠ 0 →
+                            c5 < 3 * b5 →
+                              max b3 b5 ≤ N →
+                                ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 c5 b5 N).card *
+                                    ↑N ^ (1 / 20) ≤
+                                  209 * 600 * (↑b3 ^ (2 / 5) / (↑b5 - ↑c5 / 3) ^ (7 / 20)) *
+                                    ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 3 c3 b3 N).card) ∧
+        (∀ (m : ℕ),
+            have K := 4 * m + 1;
+            have y := fun j => (2 ^ (j + 1) * 5 ^ (K - j) - 1) / 3;
+            (∀ j ≤ K, 3 * y j + 1 = 2 ^ (j + 1) * 5 ^ (K - j) ∧ y j % 2 = 1 ∧ y j % 5 ≠ 0) ∧
+              ∀ j < K, 5 * y (j + 1) + 1 = 2 * y j) ∧
+          (3 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 1 1 19 ∧
+              19 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 1 1 19) ∧
+            (89 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 3 7 89 ∧
+                17 ∈ PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 3 5 7 17) ∧
+              ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 5 3 7 89).card * 89 ^ (1 / 20) ≤
+                  209 * 600 * (7 ^ (2 / 5) / (7 - 3 / 3) ^ (7 / 20)) *
+                    ↑(PostTaoBridge.OddCIncTreeSlopeSeparationCert.incTreeP 3 5 7 89).card ∧
+                5 * 833 + 1 = 2 * 2083 ∧ 5 * 21 + 1 = 2 * 53
+'PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core : (∀
+    (p c k x : ℕ),
+    p % 2 = 1 →
+      c % 2 = 1 →
+        x % 2 = 1 →
+          2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x k *
+              (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k] x =
+            p ^ k * x + PostTaoBridge.OddCForwardLargeDeviationBase.syrTupleCP p c x k) ∧
+  (∀ (p c k S0 : ℕ),
+      p % 2 = 1 →
+        c % 2 = 1 →
+          1 ≤ k →
+            k ≤ S0 →
+              {i ∈ Finset.range (2 ^ (S0 - 1)) |
+                    S0 ≤ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (2 * i + 1) k}.card =
+                ∑ j ∈ Finset.range k, (S0 - 1).choose j) ∧
+    (∀ (c N : ℕ),
+        c % 2 = 1 →
+          16 ≤ N →
+            have k := Nat.log 2 N / 3;
+            ↑{x ∈ Finset.Icc 1 N |
+                    x % 2 = 1 ∧
+                      ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 c)^[k] x) ≤
+                        1 / 4 * ↑x * ↑N ^ (1 / 48)}.card ≤
+              2 * ↑N ^ (191 / 192)) ∧
+      (∀ (c B N : ℕ),
+          c % 2 = 1 →
+            1 ≤ B →
+              max 16 (4 * B ^ 2) ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          ∃ t ≤ k, (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 c)^[t] x ≤ B}.card ≤
+                  (↑B + 1) * ↑N ^ (24 / 25)) ∧
+        (∀ (c N : ℕ),
+            c % 2 = 1 →
+              16 ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          2 * ↑x * ↑N ^ (-1 / 20) + 3 * ↑c * ↑N ^ (1 / 40) <
+                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[k] x)}.card ≤
+                  3 * ↑N ^ (119 / 120) + ↑k * ↑N ^ (99 / 100)) ∧
+          ∀ (c N : ℕ),
+            c % 2 = 1 →
+              16 ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          3 * ↑c * ↑N ^ (3 / 40) ≤ ↑x ∧
+                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 c)^[k] x) ≤
+                              1 / 12 * ↑N ^ (17 / 240) *
+                                ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[k] x)}.card ≤
+                  2 * ↑N ^ (191 / 192) + (3 * ↑N ^ (119 / 120) + ↑k * ↑N ^ (99 / 100))
+'PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core : (∀ (p c N : ℕ),
+    p % 2 = 1 →
+      5 ≤ p →
+        c % 2 = 1 →
+          1 ≤ c →
+            16 ≤ N →
+              have k := Nat.log 2 N / 3;
+              ↑{x ∈ Finset.Icc 1 N |
+                      x % 2 = 1 ∧
+                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k] x) ≤
+                          2 / ↑p * ↑x * ↑N ^ PostTaoBridge.OddCUniversalPAndLogDensityBase.epsEscP p}.card ≤
+                2 * ↑N ^ (191 / 192)) ∧
+  (∀ (p c N : ℕ),
+      p % 2 = 1 →
+        9 ≤ p →
+          c % 2 = 1 →
+            1 ≤ c →
+              16 ≤ N →
+                have k := Nat.log 2 N / 3;
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧
+                          ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k] x) ≤
+                            1 / ↑p * ↑x * ↑N ^ ((Real.log ↑p / Real.log 2 - 3) / 3)}.card ≤
+                  ↑N ^ (12 / 13)) ∧
+    (∀ (p c B N : ℕ),
+        p % 2 = 1 →
+          5 ≤ p →
+            c % 2 = 1 →
+              1 ≤ c →
+                p.Coprime c →
+                  1 ≤ B →
+                    16 ≤ N →
+                      have k := Nat.log 2 N / 3;
+                      ↑{x ∈ Finset.Icc 1 N |
+                              x % 2 = 1 ∧
+                                ∃ t ≤ k, (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x ≤ B}.card ≤
+                        max ↑B ↑c * ↑(k + 1) * ↑N ^ PostTaoBridge.OddCUniversalPAndLogDensityCore.alphaSharpP p) ∧
+      (PostTaoBridge.OddCUniversalPAndLogDensityCore.alphaSharpP 3 = 1 ∧
+          Filter.Tendsto (fun n => PostTaoBridge.OddCUniversalPAndLogDensityCore.deltaMonoP (2 * n + 5)) Filter.atTop
+            (nhds (1 / 3))) ∧
+        ∀ (p c B : ℕ),
+          p % 2 = 1 →
+            5 ≤ p →
+              c % 2 = 1 →
+                1 ≤ c →
+                  p.Coprime c →
+                    1 ≤ B →
+                      (∑' (x : ℕ),
+                            if x ∈ (PostTaoBridge.OddCUniversalPAndLogDensityCore.S3DropSet c)ᶜ then (↑x)⁻¹ else 0) ≤
+                          59040 ∧
+                        (∑' (x : ℕ),
+                              if x ∈ (PostTaoBridge.OddCUniversalPAndLogDensityCore.SpEscSet p c)ᶜ then (↑x)⁻¹ else 0) ≤
+                            1536 ∧
+                          (∑' (x : ℕ),
+                                if x ∈ (PostTaoBridge.OddCUniversalPAndLogDensityCore.SpAvoidSet p c B)ᶜ then (↑x)⁻¹
+                                else 0) ≤
+                              684 * max ↑B ↑c ∧
+                            (∑' (x : ℕ),
+                                if
+                                    x ∈
+                                      (PostTaoBridge.OddCUniversalPAndLogDensityCore.S3DropSet c)ᶜ ∪
+                                        (PostTaoBridge.OddCUniversalPAndLogDensityCore.SpEscSet p c)ᶜ then
+                                  (↑x)⁻¹
+                                else 0) ≤
+                              151296
+'PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core : (∀ {δ : ℝ},
+    0 ≤ δ → δ ≤ 1 / 4 → (2 + δ) * Real.log ((2 + δ) / 2) - (1 + δ) * Real.log (1 + δ) ≤ -δ ^ 2 / 6) ∧
+  (∀ {δ : ℝ}, 0 ≤ δ → δ < 1 → (2 - δ) * Real.log ((2 - δ) / 2) - (1 - δ) * Real.log (1 - δ) ≤ -δ ^ 2 / 4) ∧
+    (∀ {p c : ℕ} {ε : ℝ},
+        p % 2 = 1 →
+          3 ≤ p →
+            c % 2 = 1 →
+              1 ≤ c →
+                0 < ε →
+                  have η := PostTaoBridge.OddCKorecOptimalScalingBase.etaOfPEps p ε;
+                  (∀ (M : ℕ),
+                      PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                          (PostTaoBridge.OddCKorecOptimalScalingBase.SKorecSet p c ε)ᶜ M ≤
+                        (8 + 2 * ↑M) * 2 ^ (-↑M * (η ^ 2 / 24))) ∧
+                    (Summable fun x =>
+                        if x ∈ (PostTaoBridge.OddCKorecOptimalScalingBase.SKorecSet p c ε)ᶜ then (↑x)⁻¹ else 0) ∧
+                      (∑' (x : ℕ),
+                            if x ∈ (PostTaoBridge.OddCKorecOptimalScalingBase.SKorecSet p c ε)ᶜ then (↑x)⁻¹ else 0) ≤
+                          384 / η ^ 2 + 4608 / η ^ 4 ∧
+                        (∀ (N : ℕ),
+                            2 ≤ N →
+                              PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                                  (PostTaoBridge.OddCKorecOptimalScalingBase.SKorecSet p c ε)ᶜ N ≤
+                                (384 / η ^ 2 + 4608 / η ^ 4) / Real.log ↑(N + 1)) ∧
+                          ∀ (σ : ℝ),
+                            0 ≤ σ →
+                              σ < 1 →
+                                Filter.Tendsto
+                                  (fun N =>
+                                    PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                      (PostTaoBridge.OddCKorecOptimalScalingBase.SKorecSet p c ε) σ N)
+                                  Filter.atTop (nhds 1)) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            1 ≤ c →
+              (∀ (M : ℕ),
+                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                      (PostTaoBridge.OddCKorecOptimalScalingCore.S3DropFourFifthsSet c)ᶜ M ≤
+                    (8 + 2 * ↑M) * 2 ^ (-↑M * (1 / 121000))) ∧
+                (∑' (x : ℕ),
+                      if x ∈ (PostTaoBridge.OddCKorecOptimalScalingCore.S3DropFourFifthsSet c)ᶜ then (↑x)⁻¹ else 0) ≤
+                    117129936000 ∧
+                  (∀ (N : ℕ),
+                      2 ≤ N →
+                        PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                            (PostTaoBridge.OddCKorecOptimalScalingCore.S3DropFourFifthsSet c)ᶜ N ≤
+                          117129936000 / Real.log ↑(N + 1)) ∧
+                    ∀ (σ : ℝ),
+                      0 ≤ σ →
+                        σ < 1 →
+                          Filter.Tendsto
+                            (fun N =>
+                              PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                (PostTaoBridge.OddCKorecOptimalScalingCore.S3DropFourFifthsSet c) σ N)
+                            Filter.atTop (nhds 1)) ∧
+        (∀ {c : ℕ} {η : ℝ},
+            c % 2 = 1 →
+              1 ≤ c →
+                0 < η →
+                  η ≤ 1 / 4 →
+                    3 ^ 13 < 2 ^ 21 ∧
+                      (∀ (M : ℕ),
+                          PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                              (PostTaoBridge.OddCKorecOptimalScalingCore.S3StrictAboveKorecSet c η)ᶜ M ≤
+                            (8 + 2 * ↑M) * 2 ^ (-↑M * (η ^ 2 / 384))) ∧
+                        (Summable fun x =>
+                            if x ∈ (PostTaoBridge.OddCKorecOptimalScalingCore.S3StrictAboveKorecSet c η)ᶜ then (↑x)⁻¹
+                            else 0) ∧
+                          ∀ (σ : ℝ),
+                            0 ≤ σ →
+                              σ < 1 →
+                                Filter.Tendsto
+                                  (fun N =>
+                                    PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                      (PostTaoBridge.OddCKorecOptimalScalingCore.S3StrictAboveKorecSet c η) σ N)
+                                  Filter.atTop (nhds 1)) ∧
+          (∀ {p c : ℕ} {η β : ℝ},
+              p % 2 = 1 →
+                5 ≤ p →
+                  c % 2 = 1 →
+                    1 ≤ c →
+                      0 < η →
+                        η ≤ 1 / 4 →
+                          0 < β →
+                            β ≤ 1 →
+                              have δsh := min (η ^ 2 / 24) (2 * η * β / 5);
+                              (∀ (M : ℕ),
+                                  PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                                      (PostTaoBridge.OddCKorecOptimalScalingCore.SNoDipSet p c η β)ᶜ M ≤
+                                    (8 + 2 * ↑M) * 2 ^ (-↑M * δsh)) ∧
+                                (Summable fun x =>
+                                    if x ∈ (PostTaoBridge.OddCKorecOptimalScalingCore.SNoDipSet p c η β)ᶜ then (↑x)⁻¹
+                                    else 0) ∧
+                                  ∀ (σ : ℝ),
+                                    0 ≤ σ →
+                                      σ < 1 →
+                                        Filter.Tendsto
+                                          (fun N =>
+                                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                              (PostTaoBridge.OddCKorecOptimalScalingCore.SNoDipSet p c η β) σ N)
+                                          Filter.atTop (nhds 1)) ∧
+            (∀ {p c : ℕ} {ε : ℝ},
+                p % 2 = 1 →
+                  5 ≤ p →
+                    c % 2 = 1 →
+                      1 ≤ c →
+                        0 < ε →
+                          Real.log 3 / Real.log 4 < 1 ∧
+                            1 < Real.log ↑p / Real.log 4 ∧
+                              3 ^ 4 < 2 ^ 7 ∧
+                                2 ^ 4 < 3 ^ 3 ∧
+                                  3 ^ 4 * 2 * 10 ^ 4 < 9 ^ 4 * 4 ^ 4 ∧
+                                    5 ^ 4 > 2 ^ 9 ∧ 3 ^ 13 < 2 ^ 21 ∧ 3 ^ 250 ≤ 2 ^ 397) ∧
+              PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 1 1 = 1 ∧
+                PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 5 5 = 5 ∧
+                  PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 3 1 = 1 ∧
+                    (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1)^[3] 13 = 13 ∧
+                      PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 7 1 1 = 1 ∧
+                        PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 11 5 1 = 1 ∧
+                          PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 13 3 1 = 1 ∧
+                            PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 (3 * 1) (3 * 1) =
+                                3 * PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 1 1 ∧
+                              PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 (5 * 1) (5 * 3) =
+                                  5 * PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1 3 ∧
+                                ∃ x,
+                                  16 ≤ x ∧
+                                    x % 2 = 1 ∧ x ∈ PostTaoBridge.OddCKorecOptimalScalingCore.S3DropFourFifthsSet 1
+'PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core : (∀ {p c x0 k1 S2 : ℕ},
+    p % 2 = 1 →
+      c % 2 = 1 →
+        x0 % 2 = 1 →
+          have S1 := PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x0 k1;
+          have y0 := (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k1] x0;
+          (∀ (m : ℕ),
+              PostTaoBridge.OddCForwardLargeDeviationBase.valVecP p c (x0 + 2 ^ (S1 + 1) * m) k1 =
+                  PostTaoBridge.OddCForwardLargeDeviationBase.valVecP p c x0 k1 ∧
+                (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[k1] (x0 + 2 ^ (S1 + 1) * m) =
+                  y0 + 2 * p ^ k1 * m) ∧
+            Function.Bijective fun m => ↑((y0 - 1) / 2) + ↑p ^ k1 * m) ∧
+  (∀ {p c : ℕ},
+      p % 2 = 1 →
+        c % 2 = 1 →
+          ∀ (ks : List ℕ) (x y : ℕ),
+            x % 2 = 1 →
+              y % 2 = 1 →
+                PostTaoBridge.OddCForwardLargeDeviationBase.valVecP p c x ks.sum =
+                    PostTaoBridge.OddCForwardLargeDeviationBase.valVecP p c y ks.sum →
+                  2 ^ (PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x ks.sum + 1) ∣ ↑x - ↑y) ∧
+    (PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett 2 = 0 ∧
+        StrictAntiOn PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Set.Ioc 1 2) ∧
+          StrictMonoOn PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Set.Ici 2) ∧
+            (∀ (a : ℝ), 1 < a → a ≠ 2 → 0 < PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett a) ∧
+              ∀ (a : ℝ),
+                1 < a →
+                  PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett a =
+                    a * Real.log 2 * (1 - -(1 / a * Real.logb 2 (1 / a) + (1 - 1 / a) * Real.logb 2 (1 - 1 / a)))) ∧
+      (∀ {c t N : ℕ},
+          c % 2 = 1 →
+            1 ≤ t →
+              2 * 3 ^ t ≤ N →
+                ↑{x ∈ Finset.Icc 1 N |
+                        x % 2 = 1 ∧ 2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c x t ≤ 3 ^ t}.card ≤
+                  ↑N * Real.exp (-PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Real.logb 2 3) * ↑t)) ∧
+        (∀ {p c t N : ℕ},
+            p % 2 = 1 →
+              5 ≤ p →
+                c % 2 = 1 →
+                  1 ≤ t →
+                    2 * p ^ t ≤ N →
+                      ↑{x ∈ Finset.Icc 1 N |
+                                x % 2 = 1 ∧
+                                  (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x ≤ x}.card ≤
+                          ↑{x ∈ Finset.Icc 1 N |
+                                x % 2 = 1 ∧
+                                  p ^ t ≤ 2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x t}.card ∧
+                        ↑{x ∈ Finset.Icc 1 N |
+                                x % 2 = 1 ∧
+                                  p ^ t ≤ 2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x t}.card ≤
+                          ↑N *
+                            Real.exp
+                              (-PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Real.logb 2 ↑p) * ↑t)) ∧
+          (∀ {p c : ℕ} {ε : ℝ},
+              p % 2 = 1 →
+                3 ≤ p →
+                  c % 2 = 1 →
+                    1 ≤ c →
+                      0 < ε →
+                        have η := PostTaoBridge.OddCKorecOptimalScalingBase.etaOfPEps p ε;
+                        (∀ x ∈ PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε,
+                            PostTaoBridge.OddCKorecOptimalScalingBase.X0Korec p c ε ≤ x →
+                              x % 2 = 1 →
+                                ∀ t ≤ PostTaoBridge.OddCKorecOptimalScalingBase.kEta η x,
+                                  ↑x ^ (1 - ε) * (↑p / 4) ^ t ≤
+                                      ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x) ∧
+                                    ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x) ≤
+                                      ↑x ^ (1 + ε) * (↑p / 4) ^ t) ∧
+                          (∀ (M : ℕ),
+                              PostTaoBridge.DyadicShellNaturalDensity.dyadicShellDensity
+                                  (PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε)ᶜ M ≤
+                                (4 + 16 / η ^ 2 + 8 / η ^ 2 * ↑M) * 2 ^ (-↑M * (η ^ 2 / 24))) ∧
+                            (Summable fun x =>
+                                if x ∈ (PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε)ᶜ then (↑x)⁻¹
+                                else 0) ∧
+                              (∑' (x : ℕ),
+                                    if x ∈ (PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε)ᶜ then (↑x)⁻¹
+                                    else 0) ≤
+                                  192 / η ^ 2 + 768 / η ^ 4 + 18432 / η ^ 6 ∧
+                                (∀ (N : ℕ),
+                                    2 ≤ N →
+                                      PostTaoBridge.DyadicShellNaturalDensity.logDensityAt
+                                          (PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε)ᶜ N ≤
+                                        (192 / η ^ 2 + 768 / η ^ 4 + 18432 / η ^ 6) / Real.log ↑(N + 1)) ∧
+                                  ∀ (σ : ℝ),
+                                    0 ≤ σ →
+                                      σ < 1 →
+                                        Filter.Tendsto
+                                          (fun N =>
+                                            PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                              (PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε) σ N)
+                                          Filter.atTop (nhds 1)) ∧
+            (∀ {c t N : ℕ} {δ β : ℝ},
+                c % 2 = 1 →
+                  1 ≤ c →
+                    1 ≤ t →
+                      0 < δ →
+                        δ ≤ 1 / 4 →
+                          0 < β →
+                            β ≤ 1 / 2 →
+                              (3 * 2 ^ δ / 4) ^ t ≤ 1 / 2 →
+                                2 ^ ⌊(2 + δ) * ↑t⌋₊ ≤ N →
+                                  16 ≤ N →
+                                    ↑{x ∈ Finset.Icc 1 N |
+                                            x % 2 = 1 ∧
+                                              ∀ j ∈ Finset.Icc 1 t,
+                                                x ≤
+                                                  (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[j]
+                                                    x}.card ≤
+                                      12 * ↑c * ↑N ^ β + 2 * ↑N * Real.exp (-δ ^ 2 * ↑t / 6) +
+                                        ↑t * ↑N ^ (1 - δ * β / 2)) ∧
+              (∀ {p c : ℕ} {ε : ℝ},
+                  p % 2 = 1 →
+                    5 ≤ p →
+                      c % 2 = 1 →
+                        1 ≤ c →
+                          0 < ε →
+                            (Real.logb 2 3 - 2 < 0 ∧ 0 < Real.logb 2 ↑p - 2) ∧
+                              (have γ3 := 1 / (2 - Real.logb 2 3);
+                                1 - 1 / 2 * (1 / γ3) = Real.log 3 / Real.log 4) ∧
+                                Summable fun x =>
+                                  if
+                                      x ∈
+                                        (PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet 3 c ε ∩
+                                            PostTaoBridge.OddCTrajectoryTubeAndTerrasTube.STubeSet p c ε)ᶜ then
+                                    (↑x)⁻¹
+                                  else 0) ∧
+                2 * 3 ^ 8 * 4 < 4 ^ 8 ∧
+                  2 * 9 ^ 7 < 10 ^ 7 ∧
+                    PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 1 1 = 1 ∧
+                      PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 5 5 = 5 ∧
+                        PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 3 1 = 1 ∧
+                          (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1)^[3] 13 = 13 ∧
+                            PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 7 1 1 = 1 ∧
+                              PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 11 5 1 = 1 ∧
+                                PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 13 3 1 = 1 ∧
+                                  0 < PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Real.logb 2 3) ∧
+                                    0 < PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Real.logb 2 5) ∧
+                                      PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Real.logb 2 5) <
+                                        PostTaoBridge.OddCTrajectoryTubeAndTerrasBase.kappaEverett (Real.logb 2 7)
+'PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core : (∀ {δ : ℝ},
+    0 < δ →
+      δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP 3 →
+        PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ
+              (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3) =
+            0 ∧
+          StrictAntiOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ)
+              (Set.Ioo 0 (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3)) ∧
+            StrictMonoOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ)
+                (Set.Ici (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3)) ∧
+              ∀ α ∈ Set.Ioc 0 (1 / 2),
+                (α - δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3) ^ 2 /
+                    (6 * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3 ^ 2) ≤
+                  PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ α) ∧
+  (∀ {p : ℕ} {δ : ℝ},
+      5 ≤ p →
+        0 < δ →
+          δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP p →
+            PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ
+                  (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p) =
+                0 ∧
+              StrictAntiOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ)
+                  (Set.Ioo (δ / (Real.logb 2 ↑p - 1))
+                    (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p)) ∧
+                StrictMonoOn (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ)
+                    (Set.Ici (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p)) ∧
+                  ∀ α ∈ Set.Ioc (δ / (Real.logb 2 ↑p - 1)) (1 / 2),
+                    (α - δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p) ^ 2 /
+                        (6 * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p *
+                          max (PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p) 1) ≤
+                      PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopEsc p δ α) ∧
+    (∀ {c M t : ℕ} {δ : ℝ},
+        c % 2 = 1 →
+          1 ≤ c →
+            0 < δ →
+              δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP 3 →
+                (1 ≤ t →
+                    ↑t < δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3 * ↑M →
+                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                              PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x ≤ t}.card ≤
+                        4 * ↑t * ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card *
+                          Real.exp (-↑M * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ (↑t / ↑M))) ∧
+                  (δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3 * ↑M < ↑t →
+                    2 * t ≤ M →
+                      PostTaoBridge.OddCStopTimeDropLD.M0DropC c δ ≤ M →
+                        ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                t < PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x}.card ≤
+                          64 * ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card *
+                            Real.exp
+                              (-↑M * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.psiStopDrop δ (↑t / ↑M)))) ∧
+      (∀ {c : ℕ} {δ r η : ℝ},
+          c % 2 = 1 →
+            1 ≤ c →
+              0 < δ →
+                δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP 3 →
+                  0 < r →
+                    0 < η →
+                      (∃ C > 0,
+                          ∀ (M : ℕ),
+                            2 ≤ M →
+                              (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                    |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x) / Real.logb 2 ↑x -
+                                          δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3| ^
+                                      r) /
+                                  ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                C * (Real.log ↑(M + 2) / ↑M) ^ (r / 2)) ∧
+                        let S :=
+                          {x |
+                            x % 2 = 1 →
+                              |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauDropC c δ x) / Real.logb 2 ↑x -
+                                    δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP 3| ≤
+                                η};
+                        ∃ C_harm > 0,
+                          (Summable fun x => if x ∈ Sᶜ then (↑x)⁻¹ else 0) ∧
+                            (∀ (N : ℕ),
+                                2 ≤ N →
+                                  PostTaoBridge.DyadicShellNaturalDensity.logDensityAt Sᶜ N ≤
+                                    C_harm / Real.log ↑(N + 1)) ∧
+                              ∀ (σ : ℝ),
+                                0 ≤ σ →
+                                  σ < 1 →
+                                    Filter.Tendsto
+                                      (fun N =>
+                                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt S σ
+                                          N)
+                                      Filter.atTop (nhds 1)) ∧
+        (∀ {p c : ℕ} {δ r ε η : ℝ},
+            p % 2 = 1 →
+              5 ≤ p →
+                c % 2 = 1 →
+                  1 ≤ c →
+                    0 < δ →
+                      δ < PostTaoBridge.OddCStopTimeRateAndConcentrationBase.deltaMaxP p →
+                        0 < r →
+                          0 < ε →
+                            0 < η →
+                              (∃ C > 0,
+                                  ∀ (M : ℕ),
+                                    2 ≤ M →
+                                      (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                            |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauEscP p c δ x) /
+                                                    Real.logb 2 ↑x -
+                                                  δ * PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP p| ^
+                                              r) /
+                                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                        C * (Real.log ↑(M + 2) / ↑M) ^ (r / 2)) ∧
+                                ∃ ε_tube > 0,
+                                  ∃ S_esc,
+                                    ∃ C_harm > 0,
+                                      ε_tube ≤ ε ∧
+                                        (∀ x ∈ S_esc,
+                                            max 2 (PostTaoBridge.OddCKorecOptimalScalingBase.X0Korec p c ε_tube) ≤ x →
+                                              x % 2 = 1 →
+                                                |↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.tauEscP p c δ x) /
+                                                          Real.logb 2 ↑x -
+                                                        δ *
+                                                          PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP
+                                                            p| ≤
+                                                    η ∧
+                                                  (∀
+                                                      t ≤
+                                                        PostTaoBridge.OddCKorecOptimalScalingBase.kEta
+                                                          (PostTaoBridge.OddCKorecOptimalScalingBase.etaOfPEps p ε_tube)
+                                                          x,
+                                                      ↑x ^ (1 - ε) ≤
+                                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p
+                                                                c)^[t]
+                                                            x)) ∧
+                                                    ∀ (t : ℕ),
+                                                      (δ *
+                                                                PostTaoBridge.OddCStopTimeRateAndConcentrationBase.gammaCritP
+                                                                  p +
+                                                              η) *
+                                                            Real.logb 2 ↑x ≤
+                                                          ↑t →
+                                                        t ≤
+                                                            PostTaoBridge.OddCKorecOptimalScalingBase.kEta
+                                                              (PostTaoBridge.OddCKorecOptimalScalingBase.etaOfPEps p
+                                                                ε_tube)
+                                                              x →
+                                                          ↑x ^ (1 + δ) <
+                                                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p
+                                                                    c)^[t]
+                                                                x)) ∧
+                                          (Summable fun x => if x ∈ S_escᶜ then (↑x)⁻¹ else 0) ∧
+                                            (∀ (N : ℕ),
+                                                2 ≤ N →
+                                                  PostTaoBridge.DyadicShellNaturalDensity.logDensityAt S_escᶜ N ≤
+                                                    C_harm / Real.log ↑(N + 1)) ∧
+                                              ∀ (σ : ℝ),
+                                                0 ≤ σ →
+                                                  σ < 1 →
+                                                    Filter.Tendsto
+                                                      (fun N =>
+                                                        PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase.dirichletDensityAt
+                                                          S_esc σ N)
+                                                      Filter.atTop (nhds 1)) ∧
+          2 ^ 8 > 3 ^ 5 ∧
+            5 ^ 4 > 2 ^ 9 ∧
+              24 ^ 4 > 2 ^ 9 * 5 ^ 4 ∧
+                (3 * 5 - 1 = 2 ^ 1 * 7 ∧ 3 * 7 - 1 = 2 ^ 2 * 5) ∧ Real.logb 2 3 - 2 < 0 ∧ 0 < Real.logb 2 5 - 2
+'PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.odd_c_lundberg_ruin_and_excursion_duality_core : (PostTaoBridge.OddCLundbergRuinBase.phiUp
+        3 1 =
+      1 ∧
+    ∀ (θ : ℝ), 0 < θ → (PostTaoBridge.OddCLundbergRuinBase.phiUp 3 θ = 1 ↔ θ = 1)) ∧
+  ((∀ (p : ℕ),
+        5 ≤ p →
+          0 < PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p ∧
+            PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p < 1 ∧
+              ↑p ^ PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p *
+                    (2 ^ (1 - PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) - 1) =
+                  1 ∧
+                ∀ (θ : ℝ),
+                  0 < θ →
+                    (PostTaoBridge.OddCLundbergRuinBase.phiDown p θ = 1 ↔
+                      θ = PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p)) ∧
+      (∀ (p₁ p₂ : ℕ),
+          5 ≤ p₁ →
+            p₁ < p₂ →
+              PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p₁ < PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p₂) ∧
+        Filter.Tendsto PostTaoBridge.OddCLundbergRuinBase.thetaMinusP Filter.atTop (nhds 1) ∧
+          have s := 1 - PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 5;
+          0 < s ∧ s < 1 ∧ 5 ^ (1 - s) * (2 ^ s - 1) = 1) ∧
+    ((3490 / 10000 < PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 5 ∧
+          PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 5 < 3491 / 10000) ∧
+        (6264 / 10000 < PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 7 ∧
+            PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 7 < 6265 / 10000) ∧
+          (8041 / 10000 < PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 11 ∧
+              PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 11 < 8042 / 10000) ∧
+            8427 / 10000 < PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 13 ∧
+              PostTaoBridge.OddCLundbergRuinBase.thetaMinusP 13 < 8428 / 10000) ∧
+      (∀ (c M K : ℕ),
+          c % 2 = 1 →
+            max 13 (2 * Nat.log 2 c + 6) ≤ M →
+              K ≤ M / 2 + 1 →
+                (∀ (lam : ℝ),
+                    1 ≤ lam →
+                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                              ∃ t ≤ K,
+                                lam * 2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c x t ≤ 3 ^ t}.card ≤
+                        ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card / lam) ∧
+                  (∀ (lam : ℝ),
+                      2 ≤ lam →
+                        ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                ∃ t ≤ K,
+                                  lam * ↑x ≤
+                                    ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[t] x)}.card ≤
+                          2 * ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card / lam) ∧
+                    (∀ (ε : ℝ),
+                        0 < ε →
+                          2 ≤ 2 ^ (ε * ↑M) →
+                            ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                    ∃ t ≤ K,
+                                      ↑x ^ (1 + ε) ≤
+                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[t] x)}.card ≤
+                              2 * ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card *
+                                2 ^ (-ε * ↑M)) ∧
+                      ∀ (r : ℝ),
+                        0 < r →
+                          r < 1 →
+                            (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                  PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.maxOrbitRatio c K x ^ r) /
+                                ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                              2 ^ r + 2 ^ (2 * r) / (1 - 2 ^ (r - 1))) ∧
+        (∀ (c M K m_star : ℕ),
+            c % 2 = 1 →
+              1 ≤ m_star →
+                4 * m_star + 1 ≤ M →
+                  3 * m_star ≤ K →
+                    1 + 33 / 256 * ∑ m ∈ Finset.Icc 1 m_star, (√↑m)⁻¹ ≤
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                            PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.maxOrbitRatio c K x) /
+                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ∧
+                      ∀ (r : ℝ),
+                        1 < r →
+                          81 / (256 * √↑m_star) * (27 / 16) ^ ((r - 1) * ↑m_star) ≤
+                            (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.maxOrbitRatio c K x ^ r) /
+                              ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card) ∧
+          (∀ (c : ℕ),
+              c % 2 = 1 →
+                ∀ (C θ : ℝ),
+                  0 < C →
+                    1 < θ →
+                      ∃ M' K' lam,
+                        1 ≤ lam ∧
+                          max 13 (2 * Nat.log 2 c + 6) ≤ M' ∧
+                            K' ≤ M' / 2 + 1 ∧
+                              C * ↑lam ^ (-θ) <
+                                ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M' |
+                                        ∃ t ≤ K',
+                                          ↑lam * ↑x ≤
+                                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[t]
+                                                x)}.card /
+                                  ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M').card) ∧
+            (∀ (p c M K : ℕ),
+                p % 2 = 1 →
+                  5 ≤ p →
+                    c % 2 = 1 →
+                      1 ≤ M →
+                        ∀ (lam : ℝ),
+                          1 ≤ lam →
+                            lam * ↑p ^ K ≤ 2 ^ (M - 1) →
+                              ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                      ∃ t ≤ K,
+                                        lam * ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x) ≤
+                                          ↑x}.card ≤
+                                ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card *
+                                  lam ^ (-PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p)) ∧
+              ∀ (p c : ℕ),
+                p % 2 = 1 →
+                  5 ≤ p →
+                    c % 2 = 1 →
+                      ∀ (lam : ℝ),
+                        2 < lam →
+                          ∃ K M,
+                            1 ≤ K ∧
+                              1 ≤ M ∧
+                                2 / lam <
+                                  ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                          ∃ t ≤ K,
+                                            lam * ↑x ≤
+                                              ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t]
+                                                  x)}.card /
+                                    ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card
+'PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.odd_c_lundberg_ruin_and_excursion_duality_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core : (2 / 5 <
+      PostTaoBridge.OddCTwoBarrierOvershootBase.negMu3 ∧
+    PostTaoBridge.OddCTwoBarrierOvershootBase.negMu3 < 5 / 12 ∧
+      0 < PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3 ∧
+        PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3 ≤ PostTaoBridge.OddCLundbergRuinBase.phiUp 3 (1 / 2) ∧
+          PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3 < 1 ∧
+            947 / 1000 < PostTaoBridge.OddCLundbergRuinBase.phiUp 3 (1 / 2) ∧
+              PostTaoBridge.OddCLundbergRuinBase.phiUp 3 (1 / 2) < 948 / 1000) ∧
+  (∀ (p : ℕ),
+      5 ≤ p →
+        0 < PostTaoBridge.OddCTwoBarrierOvershootBase.muP p ∧
+          0 < PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p ∧
+            PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p < 1 ∧
+              1 / (2 - 2 ^ PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) =
+                (↑p / 2) ^ PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) ∧
+    (∀ (D : ℕ),
+        1 ≤ D →
+          (∑ w ∈ Finset.range D, 1 / 2 ^ (w + 1) * (1 / 2 ^ w)) / ∑ w ∈ Finset.range D, 1 / 2 ^ (w + 1) =
+            2 / 3 * (1 + 1 / 2 ^ D)) ∧
+      (∀ (A B : ℝ),
+          0 < A →
+            A < 1 →
+              1 < B →
+                ∀ (K : ℕ),
+                  have st := PostTaoBridge.OddCTwoBarrierIterBase.twoBarrierIter 3 1 A B K 1;
+                  have a := -Real.logb 2 A;
+                  have b := Real.logb 2 B;
+                  (6 - 4 * A - (6 * B - 4 * A) * st.q) / (9 * B - 4 * A) ≤ st.pB ∧
+                    st.pB ≤ (3 - A) / (3 * B - A) ∧
+                      st.q ≤ A ^ (-(1 / 2)) * PostTaoBridge.OddCLundbergRuinBase.phiUp 3 (1 / 2) ^ K ∧
+                        (st.pA * (a + 1) - st.pB * (b + Real.logb 2 (3 / 2)) - b * st.q) /
+                              PostTaoBridge.OddCTwoBarrierOvershootBase.negMu3 ≤
+                            st.eTau ∧
+                          st.eTau ≤ (a + 2) / PostTaoBridge.OddCTwoBarrierOvershootBase.negMu3) ∧
+        (∀ (p : ℕ),
+            5 ≤ p →
+              ∀ (A B : ℝ),
+                0 < A →
+                  A < 1 →
+                    1 < B →
+                      ∀ (K : ℕ),
+                        have θ := PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p;
+                        have st := PostTaoBridge.OddCTwoBarrierIterBase.twoBarrierIter p θ A B K 1;
+                        have b := Real.logb 2 B;
+                        (A ^ θ * (B ^ θ - 1) - (B ^ θ - A ^ θ) * st.q) / (↑p ^ θ * B ^ θ - A ^ θ) ≤ st.pA ∧
+                          st.pA ≤ A ^ θ * (B ^ θ - (↑p / 2) ^ (-θ)) / ((↑p / 2) ^ θ * B ^ θ - (↑p / 2) ^ (-θ) * A ^ θ) ∧
+                            (↑p / 2) ^ (-θ) * A ^ θ < A ^ θ ∧
+                              st.eTau ≤ (b + Real.logb 2 (↑p / 2)) / PostTaoBridge.OddCTwoBarrierOvershootBase.muP p) ∧
+          (∀ (c M K : ℕ),
+              c % 2 = 1 →
+                1 ≤ M →
+                  3 ^ K ≤ 2 ^ (M - 1) →
+                    (∀ t ≤ K,
+                        ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                  ∃ s,
+                                    t ≤ s ∧
+                                      s ≤ K ∧
+                                        2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c x s ≤
+                                          3 ^ s}.card /
+                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                          PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3 ^ t) ∧
+                      (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                            ↑{s ∈ Finset.Icc 1 K |
+                                  2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c x s ≤ 3 ^ s}.card) /
+                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                        PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3 /
+                          (1 - PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3)) ∧
+            (∀ (p c M K : ℕ),
+                p % 2 = 1 →
+                  5 ≤ p →
+                    c % 2 = 1 →
+                      1 ≤ M →
+                        ↑p ^ K ≤ 2 ^ (M - 1) →
+                          (∀ t ≤ K,
+                              ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                        ∃ s,
+                                          t ≤ s ∧
+                                            s ≤ K ∧
+                                              ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[s] x) ≤
+                                                ↑x}.card /
+                                  ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p ^ t) ∧
+                            (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                  ↑{s ∈ Finset.Icc 1 K |
+                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[s] x) ≤
+                                          ↑x}.card) /
+                                ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                              PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p /
+                                (1 - PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p)) ∧
+              (∀ (t : ℕ),
+                  1 / 4 < ↑(PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31^[t] 5) / 5 ∧
+                    ↑(PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31^[t] 5) / 5 < 2) ∧
+                ∃ K,
+                  PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3 /
+                      (1 - PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarUp3) <
+                    ↑{t ∈ Finset.Icc 1 K | 1 ≤ ↑(PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31^[t] 5) / 5}.card
+'PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core : ((∀
+      (p : ℕ),
+      3 ≤ p →
+        ∀ (s : ℝ),
+          0 < s →
+            s < 1 →
+              0 < PostTaoBridge.OddCWienerHopfBase.alphaMinus p s ∧
+                PostTaoBridge.OddCWienerHopfBase.alphaMinus p s < 1 ∧
+                  0 < PostTaoBridge.OddCWienerHopfBase.alphaPlus p s ∧
+                    1 -
+                          s *
+                            PostTaoBridge.OddCLundbergRuinBase.phiUp p
+                              (-PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) =
+                        0 ∧
+                      1 -
+                          s *
+                            PostTaoBridge.OddCLundbergRuinBase.phiUp p
+                              (PostTaoBridge.OddCWienerHopfBase.alphaPlus p s) =
+                        0) ∧
+    Filter.Tendsto (PostTaoBridge.OddCWienerHopfBase.alphaPlus 3) (nhdsWithin 1 (Set.Iio 1)) (nhds 1) ∧
+      ∀ (p : ℕ),
+        5 ≤ p →
+          Filter.Tendsto (PostTaoBridge.OddCWienerHopfBase.alphaMinus p) (nhdsWithin 1 (Set.Iio 1))
+            (nhds (PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p))) ∧
+  (∑' (v : ℕ), 3 / 4 ^ (v + 1) = 1 ∧
+      (-1 / 3 < 4 / 3 - Real.logb 2 3 ∧ 4 / 3 - Real.logb 2 3 < -1 / 5) ∧
+        ∀ (p : ℕ),
+          5 ≤ p →
+            ∑' (v : ℕ),
+                  ↑p ^ (-PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) *
+                    2 ^ (-(1 - PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) * ↑(v + 1)) =
+                1 ∧
+              2 - 2 ^ PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p =
+                (↑p / 2) ^ (-PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p)) ∧
+    ((∀ (p t S : ℕ), p % 2 = 1 → 3 ≤ p → 1 ≤ t → p ^ t ≠ 2 ^ S) ∧
+        ∑' (w : ℕ), 1 / 2 ^ (w + 1) * ↑w = 1 ∧ ∑' (w : ℕ), 1 / 2 ^ (w + 1) * (↑w - 1) ^ 2 = 2) ∧
+      (27 / 32 + 37 / 256 * PostTaoBridge.OddCWienerHopfCramerSharpening.cCL3 =
+            PostTaoBridge.OddCWienerHopfCramerSharpening.cCL3 ∧
+          (∀ (c M K : ℕ) (lam : ℝ),
+              c % 2 = 1 →
+                1 ≤ M →
+                  1 < lam →
+                    3 ^ K ≤ lam * 2 ^ (M - 1) →
+                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                ∃ t,
+                                  1 ≤ t ∧
+                                    t ≤ K ∧
+                                      lam * 2 ^ PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c x t ≤
+                                        3 ^ t}.card /
+                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                        72 / (73 * lam)) ∧
+            ∀ (c K R x0 a : ℕ),
+              c % 2 = 1 →
+                x0 % 2 = 1 →
+                  a % 2 = 1 →
+                    4 ≤ K →
+                      7 ≤ R →
+                        3 ^ K ≤ 2 ^ R →
+                          21 / 32 ≤
+                              ↑{j ∈ Finset.range (2 ^ R) |
+                                      ∃ t,
+                                        1 ≤ t ∧
+                                          t ≤ K ∧
+                                            2 ^
+                                                PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c
+                                                  (x0 + 2 * a * j) t ≤
+                                              3 ^ t}.card /
+                                2 ^ R ∧
+                            ↑{j ∈ Finset.range (2 ^ R) |
+                                      ∃ t,
+                                        1 ≤ t ∧
+                                          t ≤ K ∧
+                                            2 ^
+                                                PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c
+                                                  (x0 + 2 * a * j) t ≤
+                                              3 ^ t}.card /
+                                2 ^ R ≤
+                              107 / 146) ∧
+        (∀ (p : ℕ),
+            p % 2 = 1 →
+              5 ≤ p →
+                1 / 2 ^ Nat.log 2 p < PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ∧
+                  PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p <
+                      (↑p / 2) ^ (-PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) ∧
+                    (↑p / 2) ^ (-PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) < 1) ∧
+          ((∀ (c M K : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    3 ^ K ≤ 2 ^ (M - 1) →
+                      (∀ (m : ℕ),
+                          1 ≤ m →
+                            ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                      m ≤ PostTaoBridge.OddCWienerHopfP3Renewal.numAscRec 3 c x K}.card /
+                                ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                              (107 / 146) ^ m) ∧
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                              ↑(PostTaoBridge.OddCWienerHopfP3Renewal.numAscRec 3 c x K)) /
+                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                          107 / 39) ∧
+              ∀ (K : ℕ), 1 ≤ K → ↑K / 5 < (PostTaoBridge.OddCWienerHopfP3Renewal.descRenewalIter 3 K 1).1) ∧
+            ((∀ (p c M K m : ℕ) (α : ℝ),
+                  p % 2 = 1 →
+                    5 ≤ p →
+                      c % 2 = 1 →
+                        1 ≤ M →
+                          1 ≤ m →
+                            0 < α →
+                              α < 1 →
+                                ↑p ^ K ≤ α * 2 ^ (M - 1) →
+                                  ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                              m ≤ PostTaoBridge.OddCWienerHopfP3Renewal.numDescRec p c x K ∧
+                                                ∀ t ≤ K,
+                                                  α *
+                                                      2 ^
+                                                        PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c x t ≤
+                                                    ↑p ^ t}.card /
+                                        ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                      PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ^ m ∧
+                                    ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                              m ≤ PostTaoBridge.OddCWienerHopfP3Renewal.numDescRec p c x K}.card /
+                                        ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                      PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ^ m +
+                                        (↑p / 2) ^ (-PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) *
+                                          α ^ PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) ∧
+                ∀ (p D K : ℕ),
+                  5 ≤ p →
+                    1 ≤ D →
+                      (Real.logb 2 ↑p - 2) / Real.logb 2 (↑p / 2) * ↑K ≤
+                        (PostTaoBridge.OddCWienerHopfPge5Renewal.ascRecMeanTrunc p D K 1).1) ∧
+              ((∀ (c M K : ℕ) (lam : ℝ),
+                    c % 2 = 1 →
+                      max 13 (2 * Nat.log 2 c + 6) ≤ M →
+                        K ≤ M / 2 + 1 →
+                          1 < lam →
+                            ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                      ∃ t,
+                                        1 ≤ t ∧
+                                          t ≤ K ∧
+                                            2 * lam * ↑x ≤
+                                              ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[t]
+                                                  x)}.card /
+                                ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                              72 / (73 * lam)) ∧
+                  ∀ (p c M K : ℕ),
+                    p % 2 = 1 →
+                      5 ≤ p →
+                        c % 2 = 1 →
+                          1 ≤ M →
+                            1 ≤ K →
+                              ↑p ^ K ≤ 2 ^ (M - 1) →
+                                ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                          ∃ t,
+                                            1 ≤ t ∧
+                                              t ≤ K ∧
+                                                ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x) ≤
+                                                  ↑x}.card /
+                                    ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                  PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ∧
+                (∀ (K : ℕ),
+                    PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                        PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31 5 K =
+                      0) ∧
+                  (∀ (K : ℕ),
+                      PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                          (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 13 K =
+                        0) ∧
+                    (∀ (K : ℕ),
+                        PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                            (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 17 K =
+                          0) ∧
+                      3 ^ 5 ≤ 2 ^ 8 ∧ 3 ^ 4 ≤ 2 ^ 7 ∧ 5 ^ 3 ≤ 2 ^ 7 ∧ 7 ^ 2 ≤ 2 ^ 6
+'PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core : (∀
+    (p : ℕ),
+    p % 2 = 1 →
+      3 ≤ p →
+        1 < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p ∧
+          PostTaoBridge.OddCWienerHopfSpitzerBase.rhoStarP p < 1 ∧
+            (p = 3 → 0 < PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p) ∧
+              (5 ≤ p → PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p < 0) ∧
+                ∀ (s : ℝ),
+                  0 < s →
+                    s < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                      ∃ θ1 θ2,
+                        -1 < θ1 ∧
+                          θ1 < PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p ∧
+                            PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP p < θ2 ∧
+                              PostTaoBridge.OddCWienerHopfBase.hChar p s θ1 = 0 ∧
+                                PostTaoBridge.OddCWienerHopfBase.hChar p s θ2 = 0) ∧
+  (PostTaoBridge.OddCWienerHopfSpitzerBase.rhoStarP 3 < 18 / 19 ∧
+      19 / 18 < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 3 ∧
+        228 ^ 2 * 3 = 155952 ∧
+          395 ^ 2 = 156025 ∧
+            2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP 3) - 1 = Real.log 2 / Real.log (3 / 2)) ∧
+    (∀ (β : ℝ) (D : ℕ),
+        -1 < β →
+          PostTaoBridge.OddCWienerHopfSpitzerBase.truncGeom0Mgf β D =
+            (1 + (1 - 2 ^ (-β)) * 2 ^ (-(β + 1) * ↑D)) / (2 - 2 ^ (-β))) ∧
+      (∀ (p : ℕ) (s β : ℝ),
+          3 ≤ p →
+            0 < s →
+              s < 1 →
+                -1 < β →
+                  PostTaoBridge.OddCWienerHopfSpitzerBase.jointTauOvershootGF p s β =
+                      PostTaoBridge.OddCWienerHopfSpitzerBase.tauGFInf p s / (2 - 2 ^ (-β)) ∧
+                    2 ^ (-PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) *
+                            (2 - 2 ^ PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) /
+                          (2 - 2 ^ (-β)) ≤
+                        PostTaoBridge.OddCWienerHopfSpitzerBase.jointTauOvershootGF p s β ∧
+                      PostTaoBridge.OddCWienerHopfSpitzerBase.jointTauOvershootGF p s β ≤
+                        (2 - 2 ^ PostTaoBridge.OddCWienerHopfBase.alphaMinus p s) / (2 - 2 ^ (-β))) ∧
+        (∀ (c K M : ℕ) (s : ℝ),
+            c % 2 = 1 →
+              1 ≤ M →
+                1 ≤ s →
+                  s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 3 →
+                    3 ^ K ≤ 2 ^ (M - 1) →
+                      PostTaoBridge.OddCWienerHopfSpitzerMoments.shellTauGF 3 c K M s ≤ Real.log 2 / Real.log (3 / 2)) ∧
+          (∀ (p c K M : ℕ) (s : ℝ),
+              p % 2 = 1 →
+                5 ≤ p →
+                  c % 2 = 1 →
+                    1 ≤ M →
+                      1 ≤ s →
+                        s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                          ↑p ^ K ≤ 2 ^ (M - 1) →
+                            PostTaoBridge.OddCWienerHopfSpitzerMoments.shellTauGF p c K M s < 1 ∧
+                              1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ≤
+                                  PostTaoBridge.OddCWienerHopfSpitzerMoments.shellSurvProb p c K M ∧
+                                0 < 1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ∧
+            (∀ (c K M k : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    1 ≤ k →
+                      3 ^ K ≤ 2 ^ (M - 1) →
+                        PostTaoBridge.OddCWienerHopfSpitzerMoments.shellTauMoment 3 c K M k ≤
+                          ↑k.factorial / (1 - 18 / 19) ^ k) ∧
+              (12 / 5 < PostTaoBridge.OddCWienerHopfSpitzerWald.waldMeanTau3 ∧
+                  PostTaoBridge.OddCWienerHopfSpitzerWald.waldMeanTau3 < 5 ∧
+                    PostTaoBridge.OddCWienerHopfSpitzerWald.waldSecondMomentTau3 < 375 / 4 ∧
+                      PostTaoBridge.OddCWienerHopfSpitzerWald.waldVarTau3 < 88) ∧
+                (∀ (c M K k : ℕ),
+                    c % 2 = 1 →
+                      1 ≤ M →
+                        1 ≤ k →
+                          2 * ↑c * (3 / 2) ^ K ≤ 2 ^ M →
+                            3 ^ K ≤ 2 ^ (M - 1) →
+                              PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.shellActualDropMoment 3 c M K k ≤
+                                2 ^ PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP 3 * ↑k.factorial /
+                                  (1 - 18 / 19) ^ k) ∧
+                  (∀ (p c M K : ℕ),
+                      p % 2 = 1 →
+                        5 ≤ p →
+                          c % 2 = 1 →
+                            1 ≤ M →
+                              ↑p ^ K ≤ 2 ^ (M - 1) →
+                                1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p ≤
+                                    ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                            ∀ (t : ℕ),
+                                              1 ≤ t →
+                                                t ≤ K →
+                                                  ↑x <
+                                                    ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t]
+                                                        x)}.card /
+                                      ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ∧
+                                  0 < 1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ∧
+                    (∀ (c M K T : ℕ) (lam : ℝ),
+                        c % 2 = 1 →
+                          max 13 (2 * Nat.log 2 c + 6) ≤ M →
+                            K ≤ M / 2 + 1 →
+                              1 < lam →
+                                PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.shellJointPeakDurProb 3 c M K T lam ≤
+                                  min (72 / (73 * lam)) (PostTaoBridge.OddCWienerHopfSpitzerBase.rhoStarP 3 ^ T)) ∧
+                      (∀ (K : ℕ),
+                          PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                              PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31 5 K =
+                            0) ∧
+                        (∀ (K : ℕ),
+                            PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 13 K =
+                              0) ∧
+                          (∀ (K : ℕ),
+                              PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                  (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 17 K =
+                                0) ∧
+                            3 ^ 7 ≤ 2 ^ 12 ∧ 2 * 5 * 3 ^ 5 ≤ 2 ^ 13 ∧ 5 ^ 3 ≤ 2 ^ 7 ∧ 7 ^ 2 ≤ 2 ^ 6
+'PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core : (∀
+    (p c K R x0 a : ℕ),
+    p % 2 = 1 →
+      3 ≤ p →
+        c % 2 = 1 →
+          x0 % 2 = 1 →
+            a % 2 = 1 →
+              ↑{j ∈ Finset.range (2 ^ R) |
+                        R < PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (x0 + 2 * a * j) K}.card /
+                  2 ^ R ≤
+                2 ^ K * (3 / 4) ^ R) ∧
+  (∀ (p c x r K : ℕ) (lam : ℝ),
+      1 ≤ p →
+        1 ≤ r →
+          (1 ≤ PostTaoBridge.OddCWienerHopfMultiLadderBase.rthDescStep p c x r lam K ↔
+              r ≤ PostTaoBridge.OddCWienerHopfP3Renewal.descRecFrom p c x lam K) ∧
+            (1 ≤ PostTaoBridge.OddCWienerHopfMultiLadderBase.rthAscStep p c x r lam K ↔
+              r ≤ PostTaoBridge.OddCWienerHopfP3Renewal.ascRecFrom p c x lam K)) ∧
+    (2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.thetaStarP 3) - 1 < 12 / 7 ∧
+        50 / 49 < PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 5 ∧ 2 ^ 7 * 2 ^ 12 = 524288 ∧ 3 ^ 12 = 531441) ∧
+      (∀ (c K R x0 a r : ℕ) (lam s : ℝ),
+          c % 2 = 1 →
+            x0 % 2 = 1 →
+              a % 2 = 1 →
+                0 < lam →
+                  lam ≤ 1 →
+                    1 ≤ s →
+                      s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP 3 →
+                        PostTaoBridge.OddCWienerHopfMultiLadderP3GF.cylDescRthTruncGF 3 c K R x0 a r lam s ≤
+                          (2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P 3 s) - 1) ^ r *
+                            lam ^ (-PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P 3 s)) ∧
+        (∀ (p c K R x0 a r : ℕ) (lam s : ℝ),
+            p % 2 = 1 →
+              5 ≤ p →
+                c % 2 = 1 →
+                  x0 % 2 = 1 →
+                    a % 2 = 1 →
+                      1 ≤ r →
+                        1 ≤ lam →
+                          1 ≤ s →
+                            s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                              ↑p ^ K ≤ lam * 2 ^ R →
+                                PostTaoBridge.OddCWienerHopfMultiLadderPge5GF.cylAscRthGF p c K R x0 a r lam s ≤
+                                  (↑p / 2) ^ (-↑r * PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P p s) *
+                                    lam ^ (-PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P p s)) ∧
+          (∀ (c M K r : ℕ),
+              c % 2 = 1 →
+                1 ≤ M →
+                  3 * K ≤ M - 1 →
+                    (1 ≤ r →
+                        r ≤ K / 16 →
+                          ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                    PostTaoBridge.OddCWienerHopfP3Renewal.numDescRec 3 c x K < r}.card /
+                              ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                            2 * (49 / 50) ^ K) ∧
+                      ↑K / 32 - 35 / 32 ≤
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                            ↑(PostTaoBridge.OddCWienerHopfP3Renewal.numDescRec 3 c x K)) /
+                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card) ∧
+            (∀ (c M K k : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    1 ≤ k →
+                      3 ^ K ≤ 2 ^ (M - 1) →
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                              ↑(PostTaoBridge.OddCWienerHopfP3Renewal.numAscRec 3 c x K) ^ k) /
+                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                          ↑k.factorial / (1 - 107 / 146) ^ k) ∧
+              (∀ (p : ℕ), p % 2 = 1 → 5 ≤ p → 0 < PostTaoBridge.OddCWienerHopfMultiLadderConc.deltaPlusP p) ∧
+                (∀ (p c M K r : ℕ) (s : ℝ),
+                    p % 2 = 1 →
+                      5 ≤ p →
+                        c % 2 = 1 →
+                          1 ≤ M →
+                            1 ≤ r →
+                              1 ≤ s →
+                                s ≤ PostTaoBridge.OddCWienerHopfSpitzerBase.sStarP p →
+                                  ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                            PostTaoBridge.OddCWienerHopfP3Renewal.numAscRec p c x K < r}.card /
+                                      ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                    (↑p / 2) ^ (-↑r * PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P p s) * s ^ (-↑K) +
+                                      2 ^ K * (3 / 4) ^ (M - 1)) ∧
+                  (∀ (p c M K k : ℕ) (α : ℝ),
+                      p % 2 = 1 →
+                        5 ≤ p →
+                          c % 2 = 1 →
+                            1 ≤ M →
+                              1 ≤ k →
+                                0 < α →
+                                  α < 1 →
+                                    ↑p ^ K ≤ α * 2 ^ (M - 1) →
+                                      PostTaoBridge.OddCWienerHopfMultiLadderConc.shellDescRecMomentCond p c M K k α ≤
+                                        ↑k.factorial /
+                                          (1 - PostTaoBridge.OddCWienerHopfDownwardSharpening.uDownP p) ^ k) ∧
+                    (∀ (c M K r k : ℕ),
+                        c % 2 = 1 →
+                          1 ≤ M →
+                            1 ≤ r →
+                              1 ≤ k →
+                                3 * K ≤ M - 1 →
+                                  PostTaoBridge.OddCWienerHopfMultiLadderOvershoot.shellDescRthMoment 3 c M K r k ≤
+                                    ((2 ^ (1 + PostTaoBridge.OddCWienerHopfSpitzerBase.theta1P 3 (19 / 18)) - 1) ^ r +
+                                          1) *
+                                        ↑k.factorial *
+                                      19 ^ k) ∧
+                      (∀ (c K R x0 a r : ℕ) (β : ℝ),
+                          c % 2 = 1 →
+                            x0 % 2 = 1 →
+                              a % 2 = 1 →
+                                0 < β →
+                                  PostTaoBridge.OddCWienerHopfMultiLadderOvershoot.cylMinRatioPowCond 3 c K R x0 a r β ≤
+                                    (1 / (2 - 2 ^ (-β))) ^ r) ∧
+                        (∀ (c M K : ℕ),
+                            c % 2 = 1 →
+                              1 ≤ M →
+                                1 ≤ K →
+                                  3 * K ≤ M - 1 →
+                                    2 * ↑c * (3 / 2) ^ K * 2 ^ (↑K / 32) ≤ 2 ^ M →
+                                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                                ∀ (t : ℕ),
+                                                  1 ≤ t →
+                                                    t ≤ K →
+                                                      2 ^ (-↑K / 32) * ↑x <
+                                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3
+                                                                c)^[t]
+                                                            x)}.card /
+                                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                        (49 / 50) ^ K + 3 * (8 / 9) ^ (↑K / 32)) ∧
+                          (∀ (K : ℕ),
+                              PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                  PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31 5 K =
+                                0) ∧
+                            (∀ (K : ℕ),
+                                PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                    (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 13 K =
+                                  0) ∧
+                              (∀ (K : ℕ),
+                                  PostTaoBridge.OddCWienerHopfRecordRenewalCore.orbitDescRecCount
+                                      (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1) 17 K =
+                                    0) ∧
+                                3 * 5 ≤ 15 ∧
+                                  3 * 4 ≤ 12 ∧
+                                    2 * 1 * 3 ^ 5 ≤ 2 ^ 16 ∧ 2 * 5 * 3 ^ 4 ≤ 2 ^ 13 ∧ 5 ^ 3 ≤ 2 ^ 7 ∧ 7 ^ 2 ≤ 2 ^ 6
+'PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core : (∀
+    (p c K R R0 x0 a : ℕ) (b : ℝ),
+    p % 2 = 1 →
+      3 ≤ p →
+        c % 2 = 1 →
+          x0 % 2 = 1 →
+            a % 2 = 1 →
+              R0 ≤ R →
+                1 ≤ b →
+                  b < 2 →
+                    ↑{j ∈ Finset.range (2 ^ R) |
+                              R0 < PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (x0 + 2 * a * j) K}.card /
+                        2 ^ R ≤
+                      (b / (2 - b)) ^ K * b ^ (-↑R0)) ∧
+  (∀ (p c K R R0 x0 a : ℕ) (α : ℝ),
+      p % 2 = 1 →
+        3 ≤ p →
+          c % 2 = 1 →
+            x0 % 2 = 1 →
+              a % 2 = 1 →
+                R0 ≤ R →
+                  0 < α →
+                    α ≤ 1 →
+                      ↑{j ∈ Finset.range (2 ^ R) |
+                                PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (x0 + 2 * a * j) K ≤
+                                  R0}.card /
+                          2 ^ R ≤
+                        (α / (2 - α)) ^ K * α ^ (-↑R0)) ∧
+    (∀ (c H R x0 a : ℕ) (β α : ℝ),
+        c % 2 = 1 →
+          x0 % 2 = 1 →
+            a % 2 = 1 →
+              0 < β →
+                0 < α →
+                  α ≤ 1 →
+                    ↑{j ∈ Finset.range (2 ^ R) |
+                              (∃ h ≤ H,
+                                  β *
+                                      2 ^
+                                        PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c (x0 + 2 * a * j) h ≤
+                                    3 ^ h) ∧
+                                PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP 3 c (x0 + 2 * a * j) H ≤
+                                  R}.card /
+                        2 ^ R ≤
+                      β ^ (-α)) ∧
+      (∀ (p c H R x0 a : ℕ) (α : ℝ),
+          p % 2 = 1 →
+            5 ≤ p →
+              c % 2 = 1 →
+                x0 % 2 = 1 →
+                  a % 2 = 1 →
+                    0 < α →
+                      α ≤ 1 →
+                        ↑{j ∈ Finset.range (2 ^ R) |
+                                  (∃ h ≤ H,
+                                      ↑p ^ h ≤
+                                        α *
+                                          2 ^
+                                            PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (x0 + 2 * a * j)
+                                              h) ∧
+                                    PostTaoBridge.OddCForwardLargeDeviationBase.syrValSumP p c (x0 + 2 * a * j) H ≤
+                                      R}.card /
+                            2 ^ R ≤
+                          α ^ PostTaoBridge.OddCLundbergRuinBase.thetaMinusP p) ∧
+        ((∀ (c M K u : ℕ),
+              c % 2 = 1 →
+                1 ≤ M →
+                  1 ≤ K →
+                    3 * K ≤ M - 1 →
+                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                  2 ^ u ≤ PostTaoBridge.OddCDrawupDichotomy.maxDrawupRatio 3 c x K}.card /
+                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                          (↑K + 1) * (27 / 32) ^ u ∧
+                        (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                              Real.logb 2 (PostTaoBridge.OddCDrawupDichotomy.maxDrawupRatio 3 c x K)) /
+                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                          Real.logb 2 ↑K + 5) ∧
+            ∀ (p c M K : ℕ),
+              p % 2 = 1 →
+                5 ≤ p →
+                  c % 2 = 1 →
+                    1 ≤ M →
+                      1 ≤ K →
+                        ↑p ^ K ≤ 2 ^ (M - 1) →
+                          ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                    ∀ t ≤ K,
+                                      ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[t] x) <
+                                        2 ^ (PostTaoBridge.OddCDrawupDichotomy.muPlusP p * ↑K) * ↑x}.card /
+                              ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                            2 * PostTaoBridge.OddCDrawupDichotomy.gStarP p ^ K) ∧
+          ((∀ (c M K ℓ k : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    ℓ < K →
+                      1 ≤ k →
+                        3 ^ K ≤ 2 ^ (M - 2) →
+                          2 * ↑c * (3 / 2) ^ K ≤ 2 ^ M →
+                            ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                        ℓ <
+                                          PostTaoBridge.OddCOccupationLastVisitMoments.orbitAboveStartLastVisit 3 c x
+                                            K}.card /
+                                  ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                √2 * (18 / 19) ^ (ℓ + 1) ∧
+                              (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                    ↑(PostTaoBridge.OddCOccupationLastVisitMoments.orbitAboveStartOcc 3 c x K) ^ k) /
+                                  ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                √2 * ↑k.factorial * 19 ^ k) ∧
+              ∀ (p c M K ℓ k : ℕ),
+                p % 2 = 1 →
+                  5 ≤ p →
+                    c % 2 = 1 →
+                      1 ≤ M →
+                        ℓ < K →
+                          1 ≤ k →
+                            ↑p ^ K ≤ 2 ^ (M - 1) →
+                              ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                          ℓ <
+                                            PostTaoBridge.OddCOccupationLastVisitMoments.orbitBelowStartLastVisit p c x
+                                              K}.card /
+                                    ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                  PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p ^ (ℓ + 1) ∧
+                                (∑ x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M,
+                                      ↑(PostTaoBridge.OddCOccupationLastVisitMoments.orbitBelowStartOcc p c x K) ^ k) /
+                                    ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                  ↑k.factorial / (1 - PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p) ^ k) ∧
+            (∀ (c M K u v ℓ : ℕ),
+                c % 2 = 1 →
+                  1 ≤ M →
+                    1 ≤ K →
+                      1 ≤ u →
+                        1 ≤ v →
+                          1 ≤ ℓ →
+                            ℓ ≤ K →
+                              3 * K + v ≤ M - 1 →
+                                2 * ↑c * (3 / 2) ^ K * 2 ^ (↑K / 32) ≤ 2 ^ M →
+                                  ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                            ¬(PostTaoBridge.OddCDrawupDichotomy.maxDrawupRatio 3 c x K < 2 ^ u ∧
+                                                (∀ t ≤ K,
+                                                    ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[t]
+                                                          x) <
+                                                      2 ^ u * ↑x) ∧
+                                                  (∀ t ≤ K,
+                                                      (3 / 8) ^ t * 2 ^ (-↑v) * ↑x ≤
+                                                        ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3
+                                                                c)^[t]
+                                                            x)) ∧
+                                                    PostTaoBridge.OddCOccupationLastVisitMoments.orbitAboveStartLastVisit
+                                                          3 c x K <
+                                                        ℓ ∧
+                                                      ∃ t,
+                                                        1 ≤ t ∧
+                                                          t ≤ K ∧
+                                                            ↑((PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3
+                                                                      c)^[t]
+                                                                  x) ≤
+                                                              2 ^ (-↑K / 32) * ↑x)}.card /
+                                      ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                    ↑K * 2 ^ (-↑u) + (27 / 32) ^ K + 2 ^ (1 - ↑u) + 27 / 5 * (3 / 4) ^ v +
+                                          √2 * (18 / 19) ^ ℓ +
+                                        (49 / 50) ^ K +
+                                      3 * (8 / 9) ^ (↑K / 32)) ∧
+              ((∀ (L : ℕ),
+                    1 ≤ L →
+                      ↑((Nat.log 2 (3 ^ L)).choose (L - 1)) / 2 ^ (Nat.log 2 (3 ^ L) + 1) ≤ 5 / 6 * (24 / 25) ^ L) ∧
+                  (∀ (c M K L0 L : ℕ),
+                      c % 2 = 1 →
+                        1 ≤ M →
+                          1 ≤ K →
+                            1 ≤ L0 →
+                              L0 ≤ K →
+                                1 ≤ L →
+                                  (3 ^ K ≤ 2 ^ (M - 2) →
+                                      2 * ↑c * (3 / 2) ^ K ≤ 2 ^ M →
+                                        ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                                  ∃ ℓ,
+                                                    L0 ≤ ℓ ∧
+                                                      ℓ ≤ K ∧
+                                                        (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3
+                                                                c)^[ℓ]
+                                                            x =
+                                                          x}.card /
+                                            ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                          3 / 2 * (18 / 19) ^ L0) ∧
+                                    (2 * ↑c * (3 / 2) ^ L ≤ 2 ^ M →
+                                      ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                                (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 3 c)^[L] x =
+                                                  x}.card /
+                                          ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                        5 / 3 * (72 / 25) ^ L / 2 ^ (M - 1))) ∧
+                    ∀ (p c M K L0 : ℕ),
+                      p % 2 = 1 →
+                        5 ≤ p →
+                          c % 2 = 1 →
+                            1 ≤ M →
+                              1 ≤ L0 →
+                                L0 ≤ K →
+                                  ↑p ^ K ≤ 2 ^ (M - 1) →
+                                    ↑{x ∈ PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M |
+                                              ∃ ℓ,
+                                                L0 ≤ ℓ ∧
+                                                  ℓ ≤ K ∧
+                                                    (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP p c)^[ℓ]
+                                                        x =
+                                                      x}.card /
+                                        ↑(PostTaoBridge.OddCStopTimeShellAndStoppingDefs.dyadicOddShell M).card ≤
+                                      PostTaoBridge.OddCTwoBarrierOvershootBase.rhoStarDown p ^ L0) ∧
+                66706983 / 71663616 < (99 / 100) ^ 4 ∧
+                  65536 / 84375 < (24 / 25) ^ 5 ∧
+                    (∀ (K : ℕ),
+                        1 ≤ K →
+                          {t ∈ Finset.Icc 1 K |
+                                  5 ≤ ↑(PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31^[t] 5)}.card =
+                              K ∧
+                            PostTaoBridge.OddCLundbergRuinSharpness.syrNegStep31^[2 * K] 5 = 5) ∧
+                      (∀ (K : ℕ),
+                          1 ≤ K →
+                            PostTaoBridge.OddCOccupationLastVisitMoments.orbitAboveStartOcc 5 1 13 K = K ∧
+                              (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1)^[3 * K] 13 = 13) ∧
+                        (∀ (K : ℕ),
+                            1 ≤ K →
+                              PostTaoBridge.OddCOccupationLastVisitMoments.orbitAboveStartOcc 5 1 17 K = K ∧
+                                (PostTaoBridge.OddCForwardLargeDeviationBase.syrOddStepP 5 1)^[3 * K] 17 = 17) ∧
+                          3 * 4 + 1 ≤ 13 ∧ 3 * 5 + 1 ≤ 16 ∧ 5 ^ 4 ≤ 2 ^ 10 ∧ 7 ^ 3 ≤ 2 ^ 9
+'PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core : (∀ {c m_C : ℕ}
+    {c₀ : ℝ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+          PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c m_C →
+            m_C % 3 ≠ 0 ∧
+              Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop
+                  (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                    (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC c m_C)) ∧
+                Filter.IsCoboundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop
+                    (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                      (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC c m_C)) ∧
+                  c₀ / ↑m_C ≤
+                    Filter.liminf
+                      (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                        (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC c m_C))
+                      Filter.atTop) ∧
+  (∀ {c : ℕ} {c₀ : ℝ},
+      c % 3 ≠ 0 →
+        PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+          ∀ (S : Finset ℕ),
+            (∀ m ∈ S, PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c m) →
+              ∑ m ∈ S, 1 / ↑m ≤ 1 / c₀) ∧
+    (∀ {c₀ : ℝ},
+        PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor 1 c₀ →
+          Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop
+              (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 1 1)) →
+            Filter.limsup
+                  (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                    (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 1 1))
+                  Filter.atTop =
+                1 →
+              (∀ (m : ℕ), PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 1 m → m = 1) ∧
+                PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC 1 = ∅ ∧
+                  ∀ (x : ℕ), 1 ≤ x → x ∈ PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 1 1) ∧
+      (∀ {c : ℕ} {c₀ : ℝ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+                Filter.IsBoundedUnder (fun x1 x2 => x1 ≥ x2) Filter.atTop
+                    (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                      (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC c)) →
+                  Filter.liminf
+                        (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                          (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC c))
+                        Filter.atTop =
+                      0 →
+                    PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.DivergentSetC c = ∅) ∧
+        (∀ {c N₀ : ℕ} {c₀ K c' : ℝ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+                  PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformFixedBarrierUpperBound c K c' →
+                    PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c N₀ →
+                      2 ≤ N₀ →
+                        c₀ / (2 * ↑N₀) ≤ K * ↑(N₀ - 1) ^ (-c') ∧ (1 < c' → ↑N₀ ≤ 1 + (2 * K / c₀) ^ (1 / (c' - 1)))) ∧
+          (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 19 ∧
+              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 23 ∧
+                Disjoint (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 5 19)
+                  (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.ShortcutBasinC 5 23)) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core : (∀ {c M : ℕ},
+    PostTaoBridge.OddCFixedBarrierPowerSavingCore.M0E2 c ≤ M →
+      M < 2 ^ PostTaoBridge.OddCFixedBarrierPowerSavingCore.kCutOfM M) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∀ {M N : ℕ},
+            1 ≤ M →
+              1 ≤ N →
+                (PostTaoBridge.OddCFixedBarrierPowerSavingCore.M0E2 c ≤ M →
+                    N < 2 ^ (PostTaoBridge.OddCFixedBarrierPowerSavingCore.kCutOfM M + 1)) →
+                  PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                      (PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC c M) N ≤
+                    PostTaoBridge.OddCFixedBarrierPowerSavingCore.KConstE2 c *
+                      ↑M ^ (-PostTaoBridge.OddCFixedBarrierPowerSavingCore.cPrimeE2)) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ {τ : ℝ},
+              0 < τ →
+                τ < 1 →
+                  ∀ (M : ℕ),
+                    1 ≤ M →
+                      ∀ (N : ℕ),
+                        2 ^ (2 * PostTaoBridge.OddCAllTauStretchedExpNatDensityRateCore.allTauShellThreshold c τ) ≤ N →
+                          PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                              (PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC c M ∩
+                                PostTaoBridge.OddCFixedFloorCheckpointCore.collatzExceptionalSetC c fun n =>
+                                  Real.exp (Real.log ↑n ^ τ))
+                              N ≤
+                            3 * 2 ^ (-↑(Nat.log 2 N / 2) ^ (τ / 2))) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ {ε : ℕ → ℝ},
+                PostTaoBridge.OddCFixedBarrierPowerSavingCore.UniformPushforwardNonInflationC c
+                    (PostTaoBridge.OddCFixedBarrierPowerSavingCore.M0E2 c) ε →
+                  PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformFixedBarrierUpperBound c
+                    (PostTaoBridge.OddCFixedBarrierPowerSavingCore.KConstE2 c * Real.exp (∑' (m : ℕ), ε m))
+                    PostTaoBridge.OddCFixedBarrierPowerSavingCore.cPrimeE2) ∧
+        (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 19 ∧
+            PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 23 ∧
+              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 187 ∧
+                PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 347 ∧
+                  19 ∉ PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC 5 20 ∧
+                    23 ∉ PostTaoBridge.OddCFixedBarrierPowerSavingCore.fixedBarrierSurvSetC 5 24) ∧
+          ∃ collatz_conjecture_closed wall3_q1_closed_ours,
+            collatz_conjecture_closed = false ∧ wall3_q1_closed_ours = false
+'PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core : 0 <
+    PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate ∧
+  (∀ {c : ℕ}, c % 2 = 1 → ∀ (M : ℕ), Function.Bijective (PostTaoBridge.OddCShaikParityAndAffineBase.parityCodeC c M)) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∃ C,
+              0 < C ∧
+                ∃ L0,
+                  ∀ (L M : ℕ),
+                    L0 ≤ L →
+                      L ≤ M →
+                        ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                ∀ k ≤ 8 * M,
+                                  2 ^ L ≤ (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                          C * 2 ^ M * (↑M + 1) *
+                            Real.exp (-(PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate * ↑L))) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∃ C,
+                0 < C ∧
+                  ∃ L0,
+                    ∀ (L M : ℕ),
+                      L0 ≤ L →
+                        L ≤ M →
+                          ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                  ∀ (k : ℕ),
+                                    2 ^ L ≤
+                                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                            C * 2 ^ M * (↑M + 1) *
+                              Real.exp (-(PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate * ↑L))) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∃ C,
+                  0 < C ∧
+                    ∃ L0,
+                      ∀ (L M : ℕ),
+                        L0 ≤ L →
+                          L ≤ M →
+                            ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                    ∀ (k : ℕ),
+                                      2 ^ L ≤
+                                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                              C * 2 ^ M * (↑M + 1) * (↑L + 1) *
+                                Real.exp (-(PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate * ↑L))) ∧
+          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 187 = 187 ∧
+                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 347 = 347 ∧
+                  (∀ (n : ℕ),
+                      PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                        3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+                    3 % 3 = 0 ∧
+                      (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                        (fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2)^[7] 13 = 13
+'PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core : PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 =
+    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.cB_odd_c / (160 * Real.log 2) ∧
+  0 < PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 ∧
+    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 < 1 ∧
+      (∀ (Mth rate : ℝ),
+          0 < rate →
+            PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.logStartupGuard Mth rate ≤ ⌈2 * max 1 Mth / rate⌉₊) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (pWin : ℕ → ℝ → ℝ) {Cs cs Xs Kt x0 : ℝ},
+                  PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCMazurOneStepContract c pWin Cs cs Xs →
+                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCNDM2BoundsContract c pWin Kt x0 →
+                      cs = 1 / 40 →
+                        ∃ K,
+                          PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformFixedBarrierUpperBound c K
+                            PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2) ∧
+          (∀ {c : ℕ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  ∀ (pWin : ℕ → ℝ → ℝ) {Cs cs Xs Kt x0 : ℝ},
+                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCMazurOneStepContract c pWin Cs cs Xs →
+                      PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCNDM2BoundsContract c pWin Kt x0 →
+                        cs = 1 / 40 →
+                          ∃ K,
+                            0 < K ∧
+                              ∀ (M : ℕ),
+                                1 ≤ M →
+                                  Filter.IsBoundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop
+                                      (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                        {y | ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y}) ∧
+                                    Filter.IsCoboundedUnder (fun x1 x2 => x1 ≤ x2) Filter.atTop
+                                        (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                          {y | ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y}) ∧
+                                      Filter.limsup
+                                          (PostTaoBridge.DyadicShellNaturalDensity.natDensity
+                                            {y | ¬PostTaoBridge.OddCCeilingAndEscapeBridgeBase.LandsBelowC c M y})
+                                          Filter.atTop ≤
+                                        K * ↑M ^ (-PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2)) ∧
+            (∀ {c N₀ : ℕ},
+                c % 2 = 1 →
+                  c % 3 ≠ 0 →
+                    ∀ (pWin : ℕ → ℝ → ℝ) {c₀ Cs cs Xs Kt x0 : ℝ},
+                      PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.UniformPositivePredecessorFloor c c₀ →
+                        PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCMazurOneStepContract c pWin Cs cs Xs →
+                          PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCNDM2BoundsContract c pWin Kt x0 →
+                            cs = 1 / 40 →
+                              PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC c N₀ →
+                                2 ≤ N₀ →
+                                  ∃ K,
+                                    0 < K ∧
+                                      c₀ / (2 * ↑N₀) ≤
+                                          K *
+                                            ↑(N₀ - 1) ^
+                                              (-PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2) ∧
+                                        (1 < PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 →
+                                          ↑N₀ ≤
+                                            1 +
+                                              (2 * K / c₀) ^
+                                                (1 /
+                                                  (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 -
+                                                    1)))) ∧
+              (PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 19 ∧
+                  PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.IsOddSyrCycleC 5 23 ∧
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+                        0 < PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 ∧
+                          PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.c_prime_full_e2 < 1 ∧
+                            ∃ pWin, PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.OddCWindowDyadicDominance 5 pWin) ∧
+                ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core : (0 <
+      PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling ∧
+    PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling < Real.log 2) ∧
+  (0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete ∧
+      PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete <
+          PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling ∧
+        80 * PostTaoBridge.OddCShaikFixedBarrierCore.fbFixedRate <
+          PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∀ (r : ℚ),
+              PostTaoBridge.OddCShaikEnvelopeBase.a0 < ↑r →
+                ↑r < 1 →
+                  ∀ (eta : ℝ),
+                    0 < eta →
+                      eta < ↑r - PostTaoBridge.OddCShaikEnvelopeBase.a0 →
+                        ∀ (lambda : ℝ),
+                          0 < lambda →
+                            lambda < 1 →
+                              ∀ (b' : ℝ),
+                                0 < b' →
+                                  b' <
+                                      min
+                                        (PostTaoBridge.OddCShaikEntropyBarrierBase.binaryBarrierRate
+                                          (PostTaoBridge.OddCShaikEnvelopeBase.adjustableBarrierDisplacement lambda
+                                            eta))
+                                        (Real.log 2) →
+                                    ∃ C,
+                                      0 < C ∧
+                                        ∃ L0,
+                                          ∀ (L M : ℕ),
+                                            L0 ≤ L →
+                                              L ≤ M →
+                                                ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                                        ∀ (k : ℕ),
+                                                          2 ^ L ≤
+                                                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC
+                                                                  c)^[k]
+                                                              n}.card ≤
+                                                  C * 2 ^ M * (↑M + 1) * Real.exp (-(b' * ↑L))) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ (eps : ℝ),
+                0 < eps →
+                  eps < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling →
+                    ∃ C,
+                      0 < C ∧
+                        ∃ L0,
+                          ∀ (L M : ℕ),
+                            L0 ≤ L →
+                              L ≤ M →
+                                ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                        ∀ (k : ℕ),
+                                          2 ^ L ≤
+                                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k]
+                                              n}.card ≤
+                                  C * 2 ^ M * (↑M + 1) *
+                                    Real.exp
+                                      (-((PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling -
+                                            eps) *
+                                          ↑L))) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∃ C,
+                  0 < C ∧
+                    ∃ L0,
+                      ∀ (L M : ℕ),
+                        L0 ≤ L →
+                          L ≤ M →
+                            ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                    ∀ (k : ℕ),
+                                      2 ^ L ≤
+                                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC c)^[k] n}.card ≤
+                              C * 2 ^ M * (↑M + 1) *
+                                Real.exp (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete * ↑L))) ∧
+          (∃ C,
+              0 < C ∧
+                ∃ L0,
+                  ∀ (L M : ℕ),
+                    L0 ≤ L →
+                      L ≤ M →
+                        ↑{n ∈ Finset.Ico (2 ^ M) (2 ^ (M + 1)) |
+                                ∀ (m : ℕ),
+                                  2 ^ L ≤ PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] n}.card ≤
+                          C * 2 ^ M * (↑M + 1) *
+                            Real.exp (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cBSharpConcrete * ↑L))) ∧
+            (∀ (c1 delta : ℝ),
+                0 < c1 →
+                  0 < delta →
+                    delta < 1 →
+                      ∃ C_delta,
+                        0 < C_delta ∧
+                          ∀ (N0 : ℕ),
+                            1 ≤ N0 →
+                              (↑(Nat.log 2 N0) + 1) * Real.exp (-(c1 * ↑(Nat.log 2 N0))) ≤
+                                C_delta * ↑N0 ^ (-((1 - delta) * c1 / Real.log 2))) ∧
+              PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 1 = 4 ∧
+                PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 4 = 2 ∧
+                  PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 2 = 1 ∧
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 1 = 1 ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                        (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+                          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 187 = 187 ∧
+                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[27] 347 = 347 ∧
+                              (∀ (n : ℕ),
+                                  PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                                    3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+                                3 % 3 = 0 ∧
+                                  (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                                    (fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2)^[7] 13 = 13
+'PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      ∀ (N0 : ℕ),
+        1 ≤ N0 →
+          ∀ (y : ℝ),
+            PostTaoBridge.OddCUnconditionalOneStepRecursionCore.Y_dom_stab ≤ y →
+              ∀ (B : ℝ),
+                (∀
+                    ℓ ∈
+                      Finset.Icc (Nat.log 2 ⌈y⌉₊)
+                        (Nat.log 2 ⌈y ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab⌉₊),
+                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.eC c N0 (ℓ + 1) ≤ B) →
+                  PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                    PostTaoBridge.OddCUnconditionalOneStepRecursionCore.C_dom_stab * B) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        c % 3 ≠ 0 →
+          ∃ Cs Xs,
+            0 < Cs ∧
+              4 ≤ Xs ∧
+                ∀ (x : ℝ),
+                  Xs ≤ x →
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ↑N0 ≤ x →
+                          PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                              (x ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ^ 2) ≤
+                            PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                (x ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) +
+                              Cs * Real.log x ^ (-(1 / 8))) ∧
+    (∀ {c : ℕ},
+        c % 2 = 1 →
+          c % 3 ≠ 0 →
+            ∃ Cs Xs,
+              0 < Cs ∧
+                4 ≤ Xs ∧
+                  have K1 := 2 * Cs / (1 - PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ^ (-(1 / 8)));
+                  0 < K1 ∧
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ∀ (v : ℝ),
+                          0 < v →
+                            max PostTaoBridge.OddCUnconditionalOneStepRecursionCore.Y_dom_stab Xs ≤ Real.exp v →
+                              ↑N0 ≤ Real.exp v →
+                                ∀ (y : ℝ),
+                                  Real.exp v ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ≤ y →
+                                    ∃ x1,
+                                      Real.exp v ≤ x1 ∧
+                                        x1 < Real.exp v ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab ∧
+                                          PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                                              PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                                  (x1 ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) +
+                                                K1 * Real.log x1 ^ (-(1 / 8)) ∧
+                                            PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                                                PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                                    (x1 ^ PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) +
+                                                  K1 * v ^ (-(1 / 8)) ∧
+                                              ∀ (B : ℝ),
+                                                (∀
+                                                    ℓ ∈
+                                                      Finset.Icc
+                                                        (Nat.log 2
+                                                          ⌈x1 ^
+                                                              PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab⌉₊)
+                                                        (Nat.log 2
+                                                          ⌈(x1 ^
+                                                                PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab) ^
+                                                              PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab⌉₊),
+                                                    PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.eC c N0 (ℓ + 1) ≤
+                                                      B) →
+                                                  PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0 y ≤
+                                                    PostTaoBridge.OddCUnconditionalOneStepRecursionCore.C_dom_stab * B +
+                                                      K1 * v ^ (-(1 / 8))) ∧
+      (1 % 2 = 1 ∧
+          1 % 3 ≠ 0 ∧
+            PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+              PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23 ∧
+                PostTaoBridge.OddCLogAveragingPassOptBase.passOptC 5 19 23 = none ∧
+                  PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.c_stab = 1 / 8 ∧
+                    5 * (1 / 40) = PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.c_stab) ∧
+        ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base : PostTaoBridge.TwistedPrefixGoodInjectivity.AllLevelTwistedFourierDecay →
+  ∀ (p_deg : ℕ),
+    (∀ (Q S v : ℕ),
+        1 ≤ Q →
+          S < Q →
+            v < Q → PostTaoBridge.OddCTwistedFixedSumDFTBase.discreteDFTIndicator Q S v = if v = S then 1 else 0) ∧
+      (∃ C_osc,
+          0 < C_osc ∧
+            (∀ (θ : ℝ) (k_c m' : ℕ) (hkm : k_c ≤ m'),
+                have this := ⋯;
+                have this_1 := ⋯;
+                ∑ w,
+                    ‖PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist m' θ w -
+                        (1 / 3) ^ (m' - k_c) *
+                            PostTaoBridge.TwistedSyracuseCharacteristic.twistedStepChar θ ^ (m' - k_c) *
+                          PostTaoBridge.TwistedSection6StepDecay.syrTwistedDist k_c θ
+                            ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow m' k_c hkm) w)‖ ≤
+                  C_osc * ↑(m' - k_c) / ↑(k_c + 1) ^ p_deg) ∧
+              ∀ (k_c m' Q S : ℕ) (hkm : k_c ≤ m'),
+                4 * m' + 1 ≤ Q →
+                  S < Q →
+                    have this := ⋯;
+                    have this_1 := ⋯;
+                    ∑ w,
+                        |PostTaoBridge.OddCTwistedFixedSumDFTBase.geomPairProb m' S w -
+                            (1 / 3) ^ (m' - k_c) *
+                              ∑ u ∈ Finset.range (S + 1),
+                                PostTaoBridge.OddCTwistedFixedSumDFTBase.negBinProb (m' - k_c) (S - u) *
+                                  PostTaoBridge.OddCTwistedFixedSumDFTBase.geomPairProb k_c u
+                                    ((PostTaoBridge.TwistedPrefixGoodInjectivity.projMod3Pow m' k_c hkm) w)| ≤
+                      C_osc * ↑(m' - k_c) / ↑(k_c + 1) ^ p_deg + 2 * (9 / 10) ^ Q) ∧
+        (∀ (M : ℕ) (D : ℝ),
+            ∑ m0 ∈ Finset.Icc 1 M,
+                ∑ d ∈ Finset.range (4 * M + 1) with
+                  D - 2 ≤ ↑d - ↑m0 * PostTaoBridge.OddCShaikEnvelopeBase.logTwoThree ∧
+                    ↑d - ↑m0 * PostTaoBridge.OddCShaikEnvelopeBase.logTwoThree < D + 1,
+                  PostTaoBridge.OddCTwistedFixedSumDFTBase.negBinProb m0 d ≤
+              48) ∧
+          PostTaoBridge.OddCTwistedFixedSumDFTBase.discreteDFTIndicator 5 2 2 = 1 ∧
+            PostTaoBridge.OddCTwistedFixedSumDFTBase.discreteDFTIndicator 5 2 3 = 0 ∧
+              PostTaoBridge.OddCTwistedFixedSumDFTBase.negBinProb 1 1 = 1 / 2
+'PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      c % 3 ≠ 0 →
+        ∀ (A : ℕ),
+          1 ≤ A →
+            ∃ X_t C_t C_m,
+              2 ≤ X_t ∧
+                0 < C_t ∧
+                  0 < C_m ∧
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ∀ (X : ℕ),
+                          X_t ≤ ↑X →
+                            PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.oddSyracuseBadRatioC c N0 ↑X ≤
+                              2 * ↑X ^ (-(1 / 51)) + C_t * Real.log ↑X ^ (-↑A) +
+                                C_m *
+                                  PostTaoBridge.OddCUnconditionalOneStepRecursionCore.pWinC c N0
+                                    (↑X ^ (1 / PostTaoBridge.OddCFirstPassageChernoffAndParamsBase.α_stab))) ∧
+  (1 % 2 = 1 ∧
+      1 % 3 ≠ 0 ∧
+        PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 19 = 19 ∧
+          PostTaoBridge.OddCFixedFloorCheckpointCore.collatzOrbitMinC 5 23 = 23 ∧ 0 < Real.log (4 / 3)) ∧
+    ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core : (∃ K,
+    0 < K ∧
+      ∀ (N0 : ℕ),
+        1 ≤ N0 →
+          ∀ (X : ℕ),
+            1 ≤ X →
+              ↑{N ∈ Finset.Icc 1 X |
+                      ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                K * ↑N0 ^ (-PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete) * ↑X) ∧
+  (∃ K,
+      0 < K ∧
+        ∀ (N0 : ℕ),
+          1 ≤ N0 →
+            ∀ (X : ℕ),
+              1 ≤ X →
+                ↑{N ∈ Finset.Icc 1 X |
+                        ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                  K * ↑N0 ^ (-PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Rational) * ↑X) ∧
+    (∀ (eps : ℝ),
+        0 < eps →
+          ∃ K,
+            0 < K ∧
+              ∀ (N0 : ℕ),
+                1 ≤ N0 →
+                  ∀ (X : ℕ),
+                    1 ≤ X →
+                      ↑{N ∈ Finset.Icc 1 X |
+                              ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                        K * ↑N0 ^ (-(PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Limit - eps)) * ↑X) ∧
+      (∀ (c : ℕ),
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∃ K,
+                0 < K ∧
+                  ∀ (N0 : ℕ),
+                    1 ≤ N0 →
+                      ∀ (X : ℕ),
+                        1 ≤ X →
+                          ↑(Finset.filter (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.ExcShortcutC c N0)
+                                  (Finset.Icc 1 X)).card ≤
+                            K * ↑N0 ^ (-PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete) * ↑X) ∧
+        (∀ (n : ℕ),
+            PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep n = if n % 2 = 0 then n / 2 else 3 * n + 1) ∧
+          (1400 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Rational ∧
+              PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Rational <
+                  PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete ∧
+                1500 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                    PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete ∧
+                  PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Concrete <
+                      PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Limit ∧
+                    PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeTier1Limit < 1) ∧
+            (PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 1 = 4 ∧
+                PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 4 = 2 ∧
+                  PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep 2 = 1 ∧
+                    (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                      (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23 ∧
+                        (∀ (n : ℕ),
+                            PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                              3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+                          (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                            (fun n => if n % 2 = 0 then n / 2 else (5 * n + 1) / 2)^[7] 13 = 13) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core : (∃ K,
+    0 < K ∧
+      ∀ (N0 : ℕ),
+        1 ≤ N0 →
+          ∀ (X : ℕ),
+            1 ≤ X →
+              ↑{N ∈ Finset.Icc 1 X |
+                      ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                K * ↑N0 ^ (-PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete) * ↑X) ∧
+  (∃ K,
+      0 < K ∧
+        ∀ (N0 : ℕ),
+          1 ≤ N0 →
+            ∀ (X : ℕ),
+              1 ≤ X →
+                ↑{N ∈ Finset.Icc 1 X |
+                        ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                  K * ↑N0 ^ (-PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational) * ↑X) ∧
+    (∀ (eps : ℝ),
+        0 < eps →
+          ∃ K,
+            0 < K ∧
+              ∀ (N0 : ℕ),
+                1 ≤ N0 →
+                  ∀ (X : ℕ),
+                    1 ≤ X →
+                      ↑{N ∈ Finset.Icc 1 X |
+                              ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                        K *
+                            ↑N0 ^
+                              (-(PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2LimitFourNinths - eps)) *
+                          ↑X) ∧
+      (∀ (eps : ℝ),
+          0 < eps →
+            ∃ K,
+              0 < K ∧
+                ∀ (N0 : ℕ),
+                  1 ≤ N0 →
+                    ∀ (X : ℕ),
+                      1 ≤ X →
+                        ↑{N ∈ Finset.Icc 1 X |
+                                ∀ (m : ℕ), N0 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m] N}.card ≤
+                          K * ↑N0 ^ (-(PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Supremum - eps)) *
+                            ↑X) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∃ K,
+                  0 < K ∧
+                    ∀ (N0 : ℕ),
+                      1 ≤ N0 →
+                        ∀ (X : ℕ),
+                          1 ≤ X →
+                            ↑(Finset.filter (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.ExcShortcutC c N0)
+                                    (Finset.Icc 1 X)).card ≤
+                              K * ↑N0 ^ (-PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete) * ↑X) ∧
+          (∀ (n : ℕ),
+              PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep n = if n % 2 = 0 then n / 2 else 3 * n + 1) ∧
+            (1 / 100 < PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational ∧
+                3990 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                    PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational ∧
+                  PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Rational <
+                      PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete ∧
+                    4150 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+                        PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete ∧
+                      PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Concrete <
+                          PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2LimitFourNinths ∧
+                        PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2LimitFourNinths <
+                            PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Supremum ∧
+                          PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.cPrimeTier2Supremum < 1 / 51) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core : (∃ c_irr,
+    0 < c_irr ∧ ∀ (q : ℕ), 1 ≤ q → ∀ (p : ℤ), c_irr * ↑q ^ (-9) ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) ∧
+  (∃ c_irr, 0 < c_irr ∧ ∀ (q : ℤ), q ≠ 0 → ∀ (p : ℤ), c_irr * |↑q| ^ (-9) ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) ∧
+    (3 ^ 5 < 2 ^ 8 ∧ 2 ^ 19 < 3 ^ 12) ∧
+      2 / 5 ≤ |1 * (Real.log 3 / Real.log 2) - 2| ∧ 0 < |12 * (Real.log 3 / Real.log 2) - 19|
+'PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base : (∀ (ξ : ℝ),
+    1 ≤ ‖2 - Complex.exp (Complex.I * ↑ξ)‖ ∧
+      ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun ξ‖ = (1 + 8 * Real.sin (ξ / 2) ^ 2) ^ (-(1 / 2)) ∧
+        ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun ξ‖ ≤ 1) ∧
+  (∀ (s : ℝ),
+      -Real.pi ≤ s →
+        s ≤ Real.pi → 2 / (3 * Real.pi ^ 2) * s ^ 2 ≤ 1 - ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun s‖) ∧
+    (∀ (s : ℝ), |PostTaoBridge.OddCBSplineCharFuncBase.geomStepPhase s| ≤ |s|) ∧
+      (∀ (q : ℤ),
+          q ≠ 0 →
+            ∀ (s δ : ℝ),
+              -Real.pi ≤ s →
+                s ≤ Real.pi →
+                  0 ≤ δ →
+                    δ ≤ 1 / 2 →
+                      (∀ (p : ℤ), δ ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) →
+                        2 / 3 * δ ^ 2 ≤
+                          ‖1 - PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun (2 * Real.pi * ↑q + s)‖) ∧
+        (∀ (k : ℕ),
+            1 ≤ k →
+              ∀ (Δ ξ : ℝ),
+                0 < Δ →
+                  ξ ≠ 0 →
+                    ‖PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat k Δ ξ‖ ≤
+                      2 / |ξ| * min 1 (8 * ↑k / (|ξ| * Δ)) ^ k) ∧
+          (∀ (k : ℕ),
+              1 ≤ k →
+                ∀ (Δ : ℝ),
+                  0 < Δ →
+                    (∀ (x : ℝ),
+                        0 ≤ PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x ∧
+                          PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x ≤ 1) ∧
+                      (∀ (x : ℝ),
+                          x < Δ / 8 ∨ 7 * Δ / 8 < x →
+                            PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x = 0) ∧
+                        (∀ (x : ℝ),
+                            3 * Δ / 8 ≤ x →
+                              x ≤ 5 * Δ / 8 → PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x = 1) ∧
+                          ∫ (x : ℝ) in 0..Δ, PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline k Δ x = Δ / 2) ∧
+            (∀ {μ c_irr A : ℝ},
+                0 < μ →
+                  0 < c_irr →
+                    0 ≤ A →
+                      ∀ {k : ℕ},
+                        A + 2 * μ + 3 ≤ ↑k →
+                          (∀ (q : ℤ), q ≠ 0 → ∀ (p : ℤ), c_irr * |↑q| ^ (-μ) ≤ |↑q * (Real.log 3 / Real.log 2) - ↑p|) →
+                            ∃ C,
+                              0 < C ∧
+                                ∀ (Q : ℕ) (Δ : ℝ),
+                                  0 < Δ →
+                                    ∀ (s : ℝ),
+                                      -Real.pi ≤ s →
+                                        s ≤ Real.pi →
+                                          ∑ q ∈ Finset.Icc 1 Q,
+                                              (‖PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat k Δ
+                                                      (2 * Real.pi * ↑q + s)‖ /
+                                                  ‖1 -
+                                                      PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun
+                                                        (2 * Real.pi * ↑q + s)‖ +
+                                                ‖PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat k Δ
+                                                      (2 * Real.pi * -↑↑q + s)‖ /
+                                                  ‖1 -
+                                                      PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun
+                                                        (2 * Real.pi * -↑↑q + s)‖) ≤
+                                            C * Δ ^ (-↑k)) ∧
+              ‖PostTaoBridge.OddCBSplineCharFuncBase.geomStepCharFun Real.pi‖ = 1 / 3 ∧
+                PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline 2 8 4 = 1 ∧
+                  PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSpline 2 8 0 = 0 ∧
+                    PostTaoBridge.OddCBSplineCharFuncBase.trapezoidBSplineHat 2 8 0 = 4
+'PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

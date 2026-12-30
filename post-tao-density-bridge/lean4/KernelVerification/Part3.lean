@@ -78,6 +78,33 @@ import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityBase
 import PostTaoBridge.OddCQuantDyadicShellAndDirichletDensityCore
 import PostTaoBridge.OddCLocalDescentAndCriticalExponentCore
 import PostTaoBridge.OddCCeilingAndEscapeBridgeCore
+import PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore
+import PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore
+import PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore
+import PostTaoBridge.OddCIncTreeSlopeSeparationCore
+import PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore
+import PostTaoBridge.OddCUniversalPAndLogDensityCore
+import PostTaoBridge.OddCKorecOptimalScalingCore
+import PostTaoBridge.OddCTrajectoryTubeAndTerrasCore
+import PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore
+import PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore
+import PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore
+import PostTaoBridge.OddCWienerHopfRecordRenewalCore
+import PostTaoBridge.OddCWienerHopfSpitzerCouplingCore
+import PostTaoBridge.OddCWienerHopfMultiLadderDescentCore
+import PostTaoBridge.OddCCycleNonreturnAndDualCore
+import PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore
+import PostTaoBridge.OddCFixedBarrierPowerSavingCore
+import PostTaoBridge.OddCShaikFixedBarrierCore
+import PostTaoBridge.OddCShaikMazurTwoPieceStitchCore
+import PostTaoBridge.OddCSharpCramerFixedBarrierCore
+import PostTaoBridge.OddCUnconditionalOneStepRecursionCore
+import PostTaoBridge.OddCTwistedFixedSumDFTBase
+import PostTaoBridge.OddCUnconditionalTopTransferCore
+import PostTaoBridge.OddCTier1FixedBarrierHeadlineCore
+import PostTaoBridge.OddCTier2FixedBarrierHeadlineCore
+import PostTaoBridge.OddCTwoLogWuKappa9Adapter
+import PostTaoBridge.OddCBSplineCharFuncBase
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -105,7 +132,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#307`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#334`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -420,4 +447,112 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 #check @PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core
 #print axioms PostTaoBridge.OddCCeilingAndEscapeBridgeCore.odd_c_ceiling_and_escape_bridge_core
 
-/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-28 -/
+-- Unconditional Odd-c 3∤b Entry-Atom Fix, 2/5-Power Backward Tree, Dirichlet Fixed-Ceiling Bridge, & Multi-Orbit Escape (#308)
+#check @PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core
+#print axioms PostTaoBridge.OddCEntryAtomPowAndDirichletCeilingCore.odd_c_entry_atom_pow_and_dirichlet_ceiling_core
+
+-- Unconditional Odd-c Macro-Step (a, 1^k) Backward Tree, 5/9-Power Entry Atom (K_pos = 20000 / 2200), & Multi-Orbit Escape (#309)
+#check @PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core
+#print axioms PostTaoBridge.OddCMacroOneTailBackwardTreeAndHalfPlusEscapeCore.odd_c_macro_one_tail_backward_tree_and_half_plus_escape_core
+
+-- Unconditional Alpha-Power Abel Summation, sigma <= 5/9 Basin Divergence, 3 | b Dichotomy, & PT #305 Escape Bridge (#310)
+#check @PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core
+#print axioms PostTaoBridge.OddCFiveNinthsDirichletAndEscapeBridgeCore.odd_c_five_ninths_dirichlet_and_escape_bridge_core
+
+-- Unconditional c-Independent 5x+c Strictly-Increasing Backward-Tree Upper Bounds (11/20, 7/20, 2/5), 3x+c vs 5x+c O(N^{-1/20}) Separation, & Descending a=1 Obstruction (#311)
+#check @PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core
+#print axioms PostTaoBridge.OddCIncTreeSlopeSeparationCore.odd_c_inc_tree_slope_separation_core
+
+-- Unconditional General Odd-p Prefix-Stopping Cylinder Bijection, 5x+c Forward Power-Law Escape & Bounded-Step Full-Basin O((B+1) N^{24/25}), and 3x+c vs 5x+c Forward Slope-Foil Dichotomy (#312)
+#check @PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core
+#print axioms PostTaoBridge.OddCForwardLargeDeviationSlopeDichotomyCore.odd_c_forward_large_deviation_slope_dichotomy_core
+
+-- Unconditional Universal Odd-p >= 5 Forward Escape, p >= 9 Fast-Decay N^{12/13}, Mod-ord_p(2) Bounded-Step Full-Basin Decay, Sharp p = 3 Phase Transition, and Intrinsic-Horizon k(x) = floor(log_2 x / 3) Convergent Reciprocal Sums & All-sigma Density-1 (#313)
+#check @PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core
+#print axioms PostTaoBridge.OddCUniversalPAndLogDensityCore.odd_c_universal_p_and_log_density_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Optimal Single-Shot 2-Adic Korec Two-Sided Scaling (log_4 p), Concrete 3x + c -> 2 x^{4/5} + 6 c x^{1/20} (3^250 <= 2^397, C_harm = 117129936000), Strict Korec Barrier (> x^{log_4 3 + eta/13}), Phase Transition & Ratio Separation, and All-Odd p >= 5 Full-Horizon No-Dip (#314)
+#check @PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core
+#print axioms PostTaoBridge.OddCKorecOptimalScalingCore.odd_c_korec_optimal_scaling_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Multi-Stage 2-Adic Affine Bijection & Bit-Conservation Barrier, Unified Everett-Terras KL Rate & Prefactor-1 Finite-N Exponential Tails, Simultaneous Full-Path Trajectory Tube (C_harm_tube = 192/eta^2 + 768/eta^4 + 18432/eta^6), Dynamical 3x + c Stopping-Time Tail, Ratio Tube & Critical-Slope Dichotomy, and Multi-Prime Foil Witnesses (#315)
+#check @PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core
+#print axioms PostTaoBridge.OddCTrajectoryTubeAndTerrasCore.odd_c_trajectory_tube_and_terras_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Finite-N Stopping-Time Everett-Terras Large-Deviation Concentration, L^r Moment Convergence O((log(M+2)/M)^{r/2}), Convergent Reciprocal Sum, O(1/log(N+1)) Tao Log Density, All-sigma in [0, 1) Density-1, Permanent Escape and Min Altitude >= x^{1-eps} for Odd p >= 5, and Slope-Foil Separation (#316)
+#check @PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core
+#print axioms PostTaoBridge.OddCStopTimeConcentrationAndEscapeCore.odd_c_stop_time_concentration_and_escape_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Cramer-Lundberg Ruin Inequalities, Maximal-Excursion L^r Phase Transition at r = 1, Optimal theta_+(3) = 1, All-Odd p >= 5 Downward-Dip Root theta_-(p) & Wall 1/Wall 3 Duality (1 - theta_-(5) = s_*(5)), and Slope-Foil Separation (#317)
+#check @PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.odd_c_lundberg_ruin_and_excursion_duality_core
+#print axioms PostTaoBridge.OddCLundbergRuinAndExcursionDualityCore.odd_c_lundberg_ruin_and_excursion_duality_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Two-Barrier Gambler's Ruin, Discrete Overshoot Identities (Infinite & Finite Depth), Lundberg Overshoot Sharpening (p/2)^(-theta_-(p)), Wald Expected Exit-Time Bounds, Uniform Geometric Last-Exit & Occupation Laws on dyadicOddShell M, and 3x - 1 Oscillation Foil Separation (#318)
+#check @PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core
+#print axioms PostTaoBridge.OddCTwoBarrierRuinWaldAndOccupationCore.odd_c_two_barrier_ruin_wald_and_occupation_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Wiener-Hopf Discounted Factorisation, Doob h-Transform Kernels, Cramer-Lundberg Sharpening (72/73 on p = 3 & Closed-Form uDownP p on p >= 5), Record-Epoch Renewal Phase Dichotomy, dyadicOddShell M Actual-Orbit Carry Transfers, and Dual 3x - 1 / 5x + 1 Foil Separation (#319)
+#check @PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core
+#print axioms PostTaoBridge.OddCWienerHopfRecordRenewalCore.odd_c_wiener_hopf_ladder_renewal_and_excursion_dichotomy_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Exact 2-Adic Branching Singularity s_*(p) > 1, Joint (tau_-, w_{tau_-}) Wiener-Hopf GF Factorisation, Finite-Shell Super-Unit GF Bounds (log 2 / log(3/2) on p = 3 vs < 1 & Defective Survival on p >= 5), All-Order Moment Hierarchy (k! / (1 - 18/19)^k), Exact p = 3 Wald Mean/Second-Moment/Variance Brackets (12/5 < E[tau_-] < 5, E[tau_-^2] < 375/4, Var < 88), Actual-Orbit dyadicOddShell M Carry Transfers, Peak-Duration Excursion Couplings, and Dual 3x - 1 / 5x + 1 Foil Separation (#320)
+#check @PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core
+#print axioms PostTaoBridge.OddCWienerHopfSpitzerCouplingCore.odd_c_wiener_hopf_spitzer_generating_moments_and_excursion_coupling_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Multi-Record Ladder Super-Unit Generating Functions, 2-Adic Chernoff Tail, Dual Exponential Record Concentration, NegBin(r, 1/2) Overshoot MGF, and Actual-Orbit Geometric Descent (#321)
+#check @PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core
+#print axioms PostTaoBridge.OddCWienerHopfMultiLadderDescentCore.odd_c_wiener_hopf_multi_record_ladder_concentration_and_dual_dichotomy_core
+
+-- Unconditional Universal All-Odd p >= 3, All-Odd c >= 1 Two-Sided 2-Adic Chernoff Bounds, Running-Maximum Drawup Dichotomy, Occupation & Last-Visit Tails/Moments, Simultaneous Two-Sided Tube, and Finite-Shell Cycle-Return Exclusion Fraction (#322)
+#check @PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core
+#print axioms PostTaoBridge.OddCCycleNonreturnAndDualCore.odd_c_drawup_occupation_last_visit_and_cycle_nonreturn_dichotomy_core
+
+-- Conditional Odd-c Basin-Density Closure Bridge & Two-Pincer Lundberg Threshold (El Jaouhari / Nashida Contracts, Track W1C-T1) (#323)
+#check @PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core
+#print axioms PostTaoBridge.OddCBasinDensityAndLundbergTwoPincerCore.odd_c_basin_density_and_lundberg_two_pincer_core
+
+-- Un-Scooped Odd-c Fixed-Barrier Power-Saving Natural-Density Bounds (Nashida Generalisation, Zero PT #298, Track E2) (#324)
+#check @PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core
+#print axioms PostTaoBridge.OddCFixedBarrierPowerSavingCore.odd_c_fixed_barrier_power_saving_core
+
+-- Odd-c Shaik Linear-in-M Fixed-Barrier Re-Certification Bound (Stage 1 of Two-Piece Odd-c Nashida Bridge, Zero PT #298, Zero MeasureTheory) (#325)
+#check @PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core
+#print axioms PostTaoBridge.OddCShaikFixedBarrierCore.odd_c_shaik_linear_m_recertification_core
+
+-- Conditional Odd-c Shaik and Mazur Two-Piece Stitching Bridge (Stage 2A of Two-Piece Odd-c Nashida Bridge, Zero PT #298, Zero MeasureTheory) (#326)
+#check @PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core
+#print axioms PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.odd_c_shaik_mazur_two_piece_stitch_core
+
+-- Unconditional Odd-c Sharp Terras/Cramer Fixed-Barrier Base-Window Theorem (Flagship 1 M1-B Lever 2, cBSharpConcrete = 33/1000 > 80 * fbFixedRate, Zero PT #298, Zero MeasureTheory) (#327)
+#check @PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core
+#print axioms PostTaoBridge.OddCSharpCramerFixedBarrierCore.odd_c_sharp_cramer_fixed_barrier_core
+
+-- Unconditional Odd-c One-Step Log-Window Recursion at c_s = 1/8 = 5x Nashida/Mazur & Dyadic-Block Dominance (Flagship 1 M1-B Lever 1 Part 1, Zero MeasureTheory) (#328)
+#check @PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core
+#print axioms PostTaoBridge.OddCUnconditionalOneStepRecursionCore.odd_c_unconditional_one_step_recursion_core
+
+-- Unconditional Twisted Fixed-Sum Finite DFT Decoupling & Strong-Markov Renewal Base (Flagship 1 M1-B, Zero PT #298, Zero MeasureTheory) (#329)
+#check @PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base
+#print axioms PostTaoBridge.OddCTwistedFixedSumDFTBase.odd_c_twisted_fixed_sum_dft_base
+
+-- Unconditional Odd-c Top-Transfer Theorem Eliminating Nashida's NDM2Bounds for All Odd c >= 1, 3 nmid c, A >= 1 (Flagship 1 M1-B, Zero MeasureTheory) (#330)
+#check @PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core
+#print axioms PostTaoBridge.OddCUnconditionalTopTransferCore.odd_c_unconditional_top_transfer_core
+
+-- Unconditional Odd-c Tier 1 Fixed-Barrier Headline Record on Literal collatzStep & All Odd c >= 1, 3 nmid c (c' = 33/(9000 ln 2) > 1,508x Nashida, Rational 1/200, Limit 0.00556050 - eps) (#331)
+#check @PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core
+#print axioms PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.odd_c_tier1_fixed_barrier_headline_core
+
+-- Unconditional Odd-c Tier 2 Fixed-Barrier Headline Record on Literal collatzStep & All Odd c >= 1, 3 nmid c (c' = 132/(13000 ln 2) > 4,178x Nashida, Rational 7/500 > 1/100, Limit 4/9 = 4,391.8x, Supremum (1/3) c'_Cramer - eps = 4,757.8x) (#332)
+#check @PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core
+#print axioms PostTaoBridge.OddCTier2FixedBarrierHeadlineCore.odd_c_tier2_fixed_barrier_headline_core
+
+-- Unconditional kappa = 9 Irrationality-Measure Adapter Isolating CollatzAnalytic.TwoLogWuPadeKappa9 (Flagship 1 M1-B Tier 3 Diophantine Base, Zero PT #298) (#333)
+#check @PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core
+#print axioms PostTaoBridge.OddCTwoLogWuKappa9Adapter.odd_c_twolog_wu_kappa9_adapter_core
+
+-- Unconditional Tier 3 Characteristic-Function Gap & k-th Order Trapezoidal B-Spline Harmonic Engine (Flagship 1 M1-B Tier 3 Harmonic Base, Zero PT #298) (#334)
+#check @PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base
+#print axioms PostTaoBridge.OddCBSplineCharFuncBase.odd_c_tier3_bspline_char_func_base
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-30 -/
