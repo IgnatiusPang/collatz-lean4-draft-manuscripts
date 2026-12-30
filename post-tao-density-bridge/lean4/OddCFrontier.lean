@@ -171,12 +171,28 @@ import PostTaoBridge.OddCTightHalfExponentRecursionBase
 import PostTaoBridge.OddCTier2FixedBarrierHeadlineCore
 import PostTaoBridge.OddCTwoLogWuKappa9Adapter
 import PostTaoBridge.OddCBSplineCharFuncBase
+import PostTaoBridge.OddCWidenedTopTransferBase
+import PostTaoBridge.OddCWidenedTopTransferCore
+import PostTaoBridge.OddCTier3CramerRationalBoundsBase
+import PostTaoBridge.OddCBSplineFourierFejerBase
+import PostTaoBridge.OddCBSplineRenewalInversionBase
+import PostTaoBridge.OddCBSplineAbelRemainderBase
+import PostTaoBridge.OddCBSplineAbelRenewalCore
+import PostTaoBridge.OddCBSplineScaledChernoffAndCoverBase
+import PostTaoBridge.OddCBSplineScaledTailCore
+import PostTaoBridge.OddCBSplineCoarseBackwardBase
+import PostTaoBridge.OddCBSplineTwistedOscSwapBase
+import PostTaoBridge.OddCBSplineFourierDecouplingBase
+import PostTaoBridge.OddCBSplineSmoothedStabStepsBase
+import PostTaoBridge.OddCBSplineSmoothedStabBase
+import PostTaoBridge.OddCBSplineSmoothedRecursionBase
+import PostTaoBridge.OddCTier3SharpCramerHeadlineCore
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#334`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#337`).
 -/
 
 /- APAF Bioinformatics | OddCFrontier.lean | Approved | 2026-12-30 -/
