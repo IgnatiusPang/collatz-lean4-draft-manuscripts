@@ -42117,6 +42117,347 @@ CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2
 'CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_shifted_carry_and_three_det : ∀ {k : ℕ},
+  1 ≤ k →
+    ∀ (us rs : ℕ → ℕ) (xs qs : ℕ → ℤ) (c : ℤ),
+      xs k = xs 0 →
+        (∀ j < k, xs j + c = 2 ^ us j * qs j) →
+          (∀ j < k, 2 ^ rs j * xs (j + 1) + c = 3 ^ us j * qs j) →
+            have U := ∑ j ∈ Finset.range k, us j;
+            have R := ∑ j ∈ Finset.range k, rs j;
+            have S := U + R;
+            have D := 2 ^ S - 3 ^ U;
+            (∀ j < k, 3 ^ us j * qs j - 2 ^ (rs j + us ((j + 1) % k)) * qs ((j + 1) % k) = c * (1 - 2 ^ rs j)) ∧
+              D * (xs 0 + c) = c * CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.circuitCarrySum us rs k ∧
+                (∀ (a0 a1 a2 b0 b1 b2 : ℤ),
+                    (CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.threeCircuitMat a0 a1 a2 b0 b1 b2).det =
+                      a0 * a1 * a2 - b0 * b1 * b2) ∧
+                  (k = 3 →
+                    (CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.threeCircuitMat (3 ^ us 0) (3 ^ us 1)
+                            (3 ^ us 2) (2 ^ (rs 0 + us 1)) (2 ^ (rs 1 + us 2)) (2 ^ (rs 2 + us 0))).det =
+                        -D ∧
+                      D * qs 0 =
+                        c *
+                          (3 ^ (us 1 + us 2) * (2 ^ rs 0 - 1) + 2 ^ (rs 0 + us 1) * 3 ^ us 2 * (2 ^ rs 1 - 1) +
+                            2 ^ (rs 0 + us 1 + rs 1 + us 2) * (2 ^ rs 2 - 1)))
+@CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_simons_de_weger_product_and_bounds : ∀ {k : ℕ},
+  1 ≤ k →
+    ∀ (us rs xs qs : ℕ → ℕ) {c : ℕ},
+      1 ≤ c →
+        (∀ j < k, 1 ≤ us j) →
+          (∀ j < k, 1 ≤ rs j) →
+            (∀ j < k, 1 ≤ xs j) →
+              (∀ j < k, 1 ≤ qs j) →
+                xs k = xs 0 →
+                  (∀ j < k, xs 0 ≤ xs j) →
+                    (∀ j < k, xs j + c = 2 ^ us j * qs j) →
+                      (∀ j < k, 2 ^ rs j * xs (j + 1) + c = 3 ^ us j * qs j) →
+                        3 ^ ∑ j ∈ Finset.range k, us j < 2 ^ ∑ j ∈ Finset.range k, (us j + rs j) →
+                          have U := ∑ j ∈ Finset.range k, us j;
+                          have S := ∑ j ∈ Finset.range k, (us j + rs j);
+                          2 ^ S / 3 ^ U = ∏ j ∈ Finset.range k, (1 + ↑c * (1 - (2 / 3) ^ us j) / ↑(xs j)) ∧
+                            2 ^ S / 3 ^ U = ∏ j ∈ Finset.range k, (1 + ↑c * (2 ^ rs j - 1) / (3 ^ us j * ↑(qs j))) ∧
+                              ↑c / (3 * ↑(xs 0)) ≤ (2 ^ S - 3 ^ U) / 3 ^ U ∧
+                                (0 < ↑S * Real.log 2 - ↑U * Real.log 3 ∧
+                                    ↑S * Real.log 2 - ↑U * Real.log 3 < ↑c * ∑ j ∈ Finset.range k, 1 / ↑(xs j) ∧
+                                      ↑c * ∑ j ∈ Finset.range k, 1 / ↑(xs j) ≤ ↑(k * c) / ↑(xs 0)) ∧
+                                  ∀ (τ : ℝ),
+                                    0 < τ →
+                                      k = 3 →
+                                        τ * ↑(xs 0) ≤ ↑(xs 1) →
+                                          τ * ↑(xs 0) ≤ ↑(xs 2) →
+                                            ↑S * Real.log 2 - ↑U * Real.log 3 < ↑c / ↑(xs 0) * (1 + 2 / τ)
+@CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.exact_3adic_lte_two_pow_sub_one : ∀ {r : ℕ},
+  2 ≤ r → Even r → padicValNat 3 (2 ^ r - 1) = 1 + padicValNat 3 r
+CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_dual_23adic_mod6_and_3adic_lte : (∀
+    {u r q x xNext c : ℕ},
+    1 ≤ c →
+      c % 2 = 1 →
+        ¬3 ∣ c →
+          1 ≤ u →
+            1 ≤ r →
+              q % 2 = 1 →
+                xNext % 2 = 1 →
+                  x + c = 2 ^ u * q →
+                    2 ^ r * xNext + c = 3 ^ u * q →
+                      padicValNat 2 (x + c) = u ∧
+                        padicValNat 2 (3 ^ u * q - c) = r ∧ u ≤ padicValNat 3 (2 ^ r * xNext + c) ∧ ¬3 ∣ xNext) ∧
+  (∀ {u r q xNext : ℕ},
+      1 ≤ u →
+        1 ≤ r →
+          1 ≤ q →
+            xNext % 2 = 1 →
+              2 ^ r * xNext + 1 = 3 ^ u * q →
+                (Even r → xNext % 6 = 5 ∧ ∀ (u1 q1 : ℕ), xNext + 1 = 2 ^ u1 * q1 → 3 ∣ q1) ∧
+                  (Odd r → xNext % 6 = 1 ∧ ∀ (u1 q1 : ℕ), xNext + 1 = 2 ^ u1 * q1 → ¬3 ∣ q1)) ∧
+    (∀ {u r q xNext : ℕ},
+        1 ≤ u →
+          1 ≤ r →
+            1 ≤ q →
+              xNext % 2 = 1 → 2 ^ r * xNext - 1 = 3 ^ u * q → (Even r → xNext % 6 = 1) ∧ (Odd r → xNext % 6 = 5)) ∧
+      ∀ {uj rj uj1 qj qj1 c : ℕ},
+        1 ≤ c →
+          ¬3 ∣ c →
+            2 ≤ rj →
+              Even rj →
+                1 + padicValNat 3 rj < uj →
+                  1 ≤ qj →
+                    1 ≤ qj1 →
+                      3 ^ uj * qj + c * (2 ^ rj - 1) = 2 ^ (rj + uj1) * qj1 → padicValNat 3 qj1 = 1 + padicValNat 3 rj
+CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_pure_int_growth_and_zero_schlickewei_finiteness : (∀
+    {x xNext u r q c : ℕ},
+    1 ≤ c →
+      1 ≤ x →
+        1 ≤ u →
+          1 ≤ r →
+            1 ≤ q →
+              x + c = 2 ^ u * q →
+                2 ^ r * xNext + c = 3 ^ u * q → (xNext + c) ^ 5 ≤ (x + c) ^ 8 ∧ 2 ^ (5 * u) ≤ (x + c) ^ 8) ∧
+  (∀ {k : ℕ} (us rs xs qs : ℕ → ℕ) {c : ℕ},
+      1 ≤ c →
+        (∀ j < k, 1 ≤ xs j) →
+          (∀ j < k, 1 ≤ us j) →
+            (∀ j < k, 1 ≤ rs j) →
+              (∀ j < k, 1 ≤ qs j) →
+                (∀ j < k, xs j + c = 2 ^ us j * qs j) →
+                  (∀ j < k, 2 ^ rs j * xs (j + 1) + c = 3 ^ us j * qs j) →
+                    ∀ j < k, (xs j + c) ^ 5 ^ j ≤ (xs 0 + c) ^ 8 ^ j ∧ 2 ^ (5 ^ j * us j) ≤ (xs 0 + c) ^ 8 ^ j) ∧
+    ∀ {k : ℕ} {Cκ κ : ℝ} {c x0 U S : ℕ},
+      CollatzAnalytic.HasTwoLogMeasure κ Cκ →
+        1 ≤ k →
+          1 ≤ c →
+            1 ≤ x0 →
+              1 ≤ S →
+                U ≤ S →
+                  3 ^ U < 2 ^ S →
+                    ↑S * Real.log 2 - ↑U * Real.log 3 < ↑(k * c) / ↑x0 →
+                      have α := Real.log 3 / Real.log 2;
+                      ↑x0 ≤ ↑k * ↑c * Cκ * ↑S ^ κ ∧ ↑U ≤ ↑S / α
+CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.w95_a1a_nonvacuity_and_foil_witnesses : ((2 ^ 2 - 3 ^ 1) /
+        3 ^ 1 =
+      1 / (3 * 1) ∧
+    (2 ^ 2 - 3 ^ 1) / 3 ^ 1 < 2 * 1 / (3 * 1) ∧
+      (2 ^ 2 - 3 ^ 1) / 3 ^ 1 = 5 / (3 * 5) ∧ (2 ^ 2 - 3 ^ 1) / 3 ^ 1 < 2 * 5 / (3 * 5)) ∧
+  (padicValNat 3 (2 ^ 2 - 1) = 1 ∧
+      1 + padicValNat 3 2 = 1 ∧ 3 ^ 2 * 5 + 1 * (2 ^ 2 - 1) = 2 ^ (2 + 2) * 3 ∧ padicValNat 3 3 = 1) ∧
+    13 % 3 = 1 ∧ 2 ^ 2 * 11 + 1 = 3 ^ 2 * 5 ∧ 11 % 6 = 5 ∧ 3 * 17 - 1 = 2 * 25 ∧ 3 * 5 - 1 = 2 * 7
+@CollatzAnalytic.CoprimeRotMinAndEliahouBase.coprime_word_primitive_and_rot_carries_distinct : ∀ {w : List Bool},
+  1 ≤ w.length →
+    w.length.Coprime (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w) →
+      CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord w ∧
+        (∀ (i j : ℕ),
+            i < j →
+              j < w.length →
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                    (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w i) ≠
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                    (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j)) ∧
+          ∀ (j : ℕ),
+            0 < j →
+              j < w.length →
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                    (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j) ≠
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w
+@CollatzAnalytic.CoprimeRotMinAndEliahouBase.wordRot_shift_identity_and_rotMin_ends : ∀ {w : List Bool},
+  1 ≤ w.length →
+    (∀ j < w.length,
+        have Aj := List.take j w;
+        have t := CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes Aj;
+        2 ^ j *
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j) -
+              3 ^ t * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w =
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w *
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry Aj ∧
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w ≤
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j) ↔
+            (2 ^ j - 3 ^ t) * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w ≤
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w *
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry Aj)) ∧
+      (0 < CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w →
+        1 ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+          CollatzAnalytic.CoprimeRotMinAndEliahouBase.IsRotMinWord w →
+            w.head? = some true ∧
+              (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w <
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w →
+                w.getLast? = some false))
+@CollatzAnalytic.CoprimeRotMinAndEliahouBase.coprime_dual_end_peeling : ∀ {u0 uLast rLast x0 xMid q0 qLast c : ℕ},
+  ¬3 ∣ c →
+    1 ≤ u0 →
+      1 ≤ uLast →
+        1 ≤ rLast →
+          x0 % 2 = 1 →
+            x0 + c = 2 ^ u0 * q0 →
+              xMid + c = 2 ^ uLast * qLast →
+                2 ^ rLast * x0 + c = 3 ^ uLast * qLast →
+                  2 ^ u0 ∣ x0 + c ∧
+                    3 ^ uLast ∣ 2 ^ rLast * x0 + c ∧
+                      ¬3 ∣ x0 ∧ (c = 1 → (Even rLast → x0 % 6 = 5) ∧ (Odd rLast → x0 % 6 = 1))
+@CollatzAnalytic.CoprimeRotMinAndEliahouBase.wordRot_cyclic_sum_and_mod_denom_invariance : ∀ {w : List Bool},
+  1 ≤ w.length →
+    ((∑ j ∈ Finset.range w.length,
+            if w.getD j false = false then
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j)
+            else 0) -
+          ∑ j ∈ Finset.range w.length,
+            if w.getD j false = true then
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j)
+            else 0) =
+        ↑(CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w) *
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w ∧
+      ∀ j < w.length,
+        1 ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w ∣
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w ↔
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w ∣
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j))
+CollatzAnalytic.CoprimeRotMinAndEliahouBase.cMinRot_ge_and_eliahou_pure_int : (∀ (w : List Bool),
+    1 ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+      CollatzAnalytic.CoprimeRotMinAndEliahouBase.HasZeroOneStep w →
+        CollatzAnalytic.CoprimeRotMinAndEliahouBase.cMinRotCarry
+            (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w) ≤
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w) ∧
+  (∀ {S m : ℕ} {x0 c : ℤ},
+      1 ≤ x0 →
+        1 ≤ m →
+          c < 0 →
+            0 < 3 * x0 + c →
+              ∀ (xs : ℕ → ℤ),
+                (∀ i < m, x0 ≤ xs i) →
+                  2 ^ S * ∏ i ∈ Finset.range m, xs i = ∏ i ∈ Finset.range m, (3 * xs i + c) →
+                    (3 * x0 + c) ^ m ≤ 2 ^ S * x0 ^ m) ∧
+    ∀ {S m : ℕ} {x0 c : ℤ},
+      1 ≤ x0 →
+        1 ≤ m →
+          0 < c →
+            ∀ (xs : ℕ → ℤ),
+              (∀ i < m, x0 ≤ xs i) →
+                2 ^ S * ∏ i ∈ Finset.range m, xs i = ∏ i ∈ Finset.range m, (3 * xs i + c) →
+                  2 ^ S * x0 ^ m ≤ (3 * x0 + c) ^ m
+CollatzAnalytic.CoprimeRotMinAndEliahouBase.w95_b1a_nonvacuity_and_foil_witnesses : (CollatzAnalytic.CoprimeRotMinAndEliahouBase.cMinRotCarry
+        3 =
+      23 ∧
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, true, false, false] = 19 ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, false, true, false] = 23 ∧
+        2 ^ 5 - 3 ^ 3 = 5 ∧ ([23, 19].all fun C => decide (C % 5 ≠ 0)) = true) ∧
+  (2 ^ 8 - 3 ^ 5 = 13 ∧ ([319, 287, 283, 251, 259, 227, 211].all fun C => decide (C % 13 ≠ 0)) = true) ∧
+    (Nat.gcd 10 6 = 2 ∧ Nat.gcd 5 3 = 1 ∧ Nat.gcd 8 5 = 1) ∧
+      (CollatzAnalytic.CoprimeRotMinAndEliahouBase.HasZeroOneStep [true, true, false, true, false] ∧
+          ¬CollatzAnalytic.CoprimeRotMinAndEliahouBase.HasZeroOneStep [true, true, true, false, false]) ∧
+        (3 * 5 - 1) ^ 2 ≤ 2 ^ 3 * 5 ^ 2 ∧ 3 ^ 1 < 2 ^ 2 ∧ 2 ^ 2 * 1 ^ 1 = (3 * 1 + 1) ^ 1
+@CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.two_sided_ab_free_eigenvector_and_chernoff_bound : ∀ {A B : ℕ},
+  2 ≤ A →
+    2 ≤ B →
+      ∀ {x y : ℝ},
+        0 < x →
+          0 < y →
+            CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyPA A x *
+                  CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyQB B y ≤
+                1 →
+              (∀ (u : Fin (A - 1)),
+                  (y * CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec0 A B x y 0 +
+                      if ↑u + 1 < A - 1 then
+                        x * CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec1 A x y (↑u + 1)
+                      else 0) ≤
+                    CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec1 A x y ↑u) ∧
+                (∀ (r : Fin (B - 1)),
+                    (x * CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec1 A x y 0 +
+                        if ↑r + 1 < B - 1 then
+                          y * CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec0 A B x y (↑r + 1)
+                        else 0) =
+                      CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec0 A B x y ↑r) ∧
+                  (CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyPA A x *
+                          CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyQB B y =
+                        1 →
+                      ∀ (u : Fin (A - 1)),
+                        (y * CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec0 A B x y 0 +
+                            if ↑u + 1 < A - 1 then
+                              x * CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec1 A x y (↑u + 1)
+                            else 0) =
+                          CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.abVec1 A x y ↑u) ∧
+                    ∀ (S U : ℕ),
+                      1 ≤ S →
+                        U ≤ S →
+                          ↑(CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.nABFreeCount A B S U) * x ^ U *
+                              y ^ (S - U) ≤
+                            max 1 (CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyPA A x) *
+                              (1 + CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyQB B y)
+CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.ab_free_feasibility_and_a2_vs_5x1_separation : (∀ {A B k : ℕ}
+    (us rs : ℕ → ℕ),
+    (∀ j < k, 1 ≤ us j ∧ us j ≤ A - 1) →
+      (∀ j < k, 1 ≤ rs j ∧ rs j ≤ B - 1) →
+        have U := ∑ j ∈ Finset.range k, us j;
+        have S := ∑ j ∈ Finset.range k, (us j + rs j);
+        S ≤ B * U ∧ A * U ≤ (A - 1) * S) ∧
+  (∀ {S U : ℕ} {x0 : ℤ}, 1 ≤ U → 2 * U ≤ S → 3 ≤ x0 → (3 * x0 + 1) ^ U < 2 ^ S * x0 ^ U) ∧
+    (3 ^ 1 < 2 ^ 2 ∧ 2 ^ 2 * 1 ^ 1 = (3 * 1 + 1) ^ 1) ∧
+      1 / 3 < 1 / (Real.log 5 / Real.log 2) ∧ 1 / (Real.log 5 / Real.log 2) < 1 / 2
+CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.two_sided_ab_free_complete_sub_half_classification : (∀ (B : ℕ),
+    2 ≤ B →
+      320 / 1000 < CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABMin 3 B ∧
+        CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABMin 3 B < 359194 / 1000000 ∧
+          CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABMin 3 B < 1 / 2) ∧
+  (∀ (A B : ℕ),
+      4 ≤ A →
+        2 ≤ B →
+          550 / 1000 < CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABMin A B ∧
+            1 / 2 < CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABMin A B) ∧
+    ∀ (A B : ℕ),
+      2 ≤ A → 2 ≤ B → (CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABCrit A B < 1 / 2 ↔ A = 2 ∨ A = 3 ∧ 2 ≤ B)
+CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.w95_f3_kcircuit_3adic_lte_coprime_rotmin_and_abfree_chernoff_core : (∀
+    {r : ℕ}, 2 ≤ r → Even r → padicValNat 3 (2 ^ r - 1) = 1 + padicValNat 3 r) ∧
+  (∀ {x xNext u r q c : ℕ},
+      1 ≤ c →
+        1 ≤ x →
+          1 ≤ u →
+            1 ≤ r →
+              1 ≤ q →
+                x + c = 2 ^ u * q →
+                  2 ^ r * xNext + c = 3 ^ u * q → (xNext + c) ^ 5 ≤ (x + c) ^ 8 ∧ 2 ^ (5 * u) ≤ (x + c) ^ 8) ∧
+    (∀ {w : List Bool},
+        1 ≤ w.length →
+          w.length.Coprime (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w) →
+            CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord w ∧
+              ∀ (j : ℕ),
+                0 < j →
+                  j < w.length →
+                    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                        (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j) ≠
+                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w) ∧
+      (∀ (w : List Bool),
+          1 ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+            CollatzAnalytic.CoprimeRotMinAndEliahouBase.HasZeroOneStep w →
+              CollatzAnalytic.CoprimeRotMinAndEliahouBase.cMinRotCarry
+                  (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w) ≤
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w) ∧
+        (∀ {A B S U : ℕ} {x y : ℝ},
+            2 ≤ A →
+              2 ≤ B →
+                0 < x →
+                  0 < y →
+                    CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyPA A x *
+                          CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyQB B y ≤
+                        1 →
+                      1 ≤ S →
+                        U ≤ S →
+                          ↑(CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.nABFreeCount A B S U) * x ^ U *
+                              y ^ (S - U) ≤
+                            max 1 (CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyPA A x) *
+                              (1 + CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.polyQB B y)) ∧
+          (∀ (A B : ℕ),
+              2 ≤ A →
+                2 ≤ B →
+                  (CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.hABCrit A B < 1 / 2 ↔ A = 2 ∨ A = 3 ∧ 2 ≤ B)) ∧
+            (∃ w95_a1b_b1b_c1b_side_b_excluded, w95_a1b_b1b_c1b_side_b_excluded = true) ∧
+              (∃ collatz_conjecture_closed, collatz_conjecture_closed = false) ∧
+                ∃ wall3_q1_closed_ours, wall3_q1_closed_ours = false
+'CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.w95_f3_kcircuit_3adic_lte_coprime_rotmin_and_abfree_chernoff_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

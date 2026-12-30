@@ -49,6 +49,7 @@ import CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity
 import CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core
 import CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core
 import CollatzAnalytic.AllAFreeChernoffAndSB747Core
+import CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -95,7 +96,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#744` (`UniversalSlopeConesGFloorAndDispersionBase`, `DualLinearDSolitonDominanceAndPureBlockInjectivity`), and
 - `#745` (`CompositePrimitiveInjectivityAndZeroHypSB742`, `OneOneOneFreeSuperBlockBoundedAscentBase`, `PrimePowZsigmondyLteAndSB745Core`), and
 - `#746` (`QuotientCarryLtePreClimbAndBreachDichotomy`, `CoupledDispersionAndBalancedG2Base`, `OneOneOneFreeChernoffAndSB746Core`), and
-- `#747` (`TwoStepQuotientCouplingAndUrMinStaircase`, `CompositeGCarryEnvelopeAndUnbalG2Base`, `AllAFreeChernoffAndSB747Core`).
+- `#747` (`TwoStepQuotientCouplingAndUrMinStaircase`, `CompositeGCarryEnvelopeAndUnbalG2Base`, `AllAFreeChernoffAndSB747Core`), and
+- `#748` (`KCircuitThreeAdicLteAndZeroSchlickeweiBase`, `CoprimeRotMinAndEliahouBase`, `TwoSidedABFreeChernoffAndSB748Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -645,5 +647,24 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.unique_sub_half_threshold_a_star_eq_3
 #check @CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core
 #print axioms CollatzAnalytic.AllAFreeChernoffAndSB747Core.w94_f3_2step_coupling_urmin_unbalg2_and_all_a_chernoff_core
+
+-- Standalone Unconditional 0-Axiom k-Circuit Shifted Carry, Exact 3-Adic LTE & Zero-Schlickewei Fixed-k Finiteness, Coprime-Slice gcd(S, m) = 1 Rotation-Minimum & Eliahou Bounds, and All-A,B >= 2 Two-Sided (1^A, 0^B)-Free Polynomial-Eigenvector Chernoff Family With Complete Sub-Half Classification Core (#748, 3 files < 680L: 679/596/679L, Zero direct MeasureTheory, Zero direct Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_shifted_carry_and_three_det
+#check @CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_simons_de_weger_product_and_bounds
+#check @CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.exact_3adic_lte_two_pow_sub_one
+#check @CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_dual_23adic_mod6_and_3adic_lte
+#check @CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.kcircuit_pure_int_growth_and_zero_schlickewei_finiteness
+#check @CollatzAnalytic.KCircuitThreeAdicLteAndZeroSchlickeweiBase.w95_a1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.CoprimeRotMinAndEliahouBase.coprime_word_primitive_and_rot_carries_distinct
+#check @CollatzAnalytic.CoprimeRotMinAndEliahouBase.wordRot_shift_identity_and_rotMin_ends
+#check @CollatzAnalytic.CoprimeRotMinAndEliahouBase.coprime_dual_end_peeling
+#check @CollatzAnalytic.CoprimeRotMinAndEliahouBase.wordRot_cyclic_sum_and_mod_denom_invariance
+#check @CollatzAnalytic.CoprimeRotMinAndEliahouBase.cMinRot_ge_and_eliahou_pure_int
+#check @CollatzAnalytic.CoprimeRotMinAndEliahouBase.w95_b1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.two_sided_ab_free_eigenvector_and_chernoff_bound
+#check @CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.ab_free_feasibility_and_a2_vs_5x1_separation
+#check @CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.two_sided_ab_free_complete_sub_half_classification
+#check @CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.w95_f3_kcircuit_3adic_lte_coprime_rotmin_and_abfree_chernoff_core
+#print axioms CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core.w95_f3_kcircuit_3adic_lte_coprime_rotmin_and_abfree_chernoff_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
