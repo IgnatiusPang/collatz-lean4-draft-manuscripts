@@ -45,6 +45,7 @@ import CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738Br
 import CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore
 import CollatzAnalytic.ClosedCycleEndpointDropAndW88Core
 import CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore
+import CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -87,7 +88,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#737` (`HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore`), and
 - `#738` (`KpSectorTransitionEllSufAndPrimeSeparationCore`), and
 - `#742` (`ClosedCycleEndpointDropAndW88Core`), and
-- `#743` (`NonCovariantSlopePinchingAndCyclotomicBase`, `ZeroZeroFreeLinearBoundedRunAndCrossPairCore`).
+- `#743` (`NonCovariantSlopePinchingAndCyclotomicBase`, `ZeroZeroFreeLinearBoundedRunAndCrossPairCore`), and
+- `#744` (`UniversalSlopeConesGFloorAndDispersionBase`, `DualLinearDSolitonDominanceAndPureBlockInjectivity`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -535,5 +537,36 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_boundary_and_foil_witnesses
 #check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core
 #print axioms CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core
+
+-- Standalone Unconditional 0-Axiom Reconciled Slope-Cone Ladder, g-Independent Wu Reduced-Period Floor, Cyclotomic Block-Carry Dispersion, Dual-Side Linear-in-d Bounds, Exact 11-Free Classification, 111-Free #617-Soliton Dominance, and Zero-Hypothesis Simple-Cycle Pure-Block Injectivity Core (#744, 2 files < 650L: 621/594L, Zero direct MeasureTheory, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.upper_cone_ladder_c1_pure_int
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reconciled_x_odd_c13_and_485_306_table
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.farey_jump_determinants_eight_ray_ladder
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.zsigmondy_exceptions_vacuous_for_two_pow_three_pow
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_pure_int_g_cancellation
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_log_and_int_ceiling
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_c1_exact_ceilings
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_wu_kappa9_period_floor
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.exists_wu_kappa9_reduced_period_floor
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockCarry_flatten_eq_dispersion
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockCarry_replicate_eq_mul_cyclotomicQuot
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockCarry_dispersion_mod_D0_and_dvd_iff
+#check @CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.witness_3x13_at_131_dispersion_and_mod_D0
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.dual_side_linear_d_of_slope_pinching
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.dr_coprime_six_and_c5_divisibility_caveat
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.eleven_free_pos_cycle_classification
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.witness_11free_3x17_at_1
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.triple_free_soliton_21_dominance_int
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.triple_free_soliton_21_slope_cone_ladder
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.triple_free_soliton_21_asymptotic_real_bounds
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_closed_forms
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_gcd_identities
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_r0_degeneracy_and_pos_nondegen
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_fixed_point_injective_cleared
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_three_term_switch_identity
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.all_simple_pureBlock_pos_cycles_finite_zero_hyp
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core
+#print axioms CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/

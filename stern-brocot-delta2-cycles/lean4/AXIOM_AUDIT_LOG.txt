@@ -40678,6 +40678,423 @@ CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant
 'CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.upper_cone_ladder_c1_pure_int : ∀ {S m : ℕ} {x0 : ℤ},
+  1 ≤ m →
+    2 ^ S * x0 ^ m ≤ (3 * x0 + 1) ^ m →
+      (3 ≤ x0 → 1 * S < 2 * m) ∧
+        (3 ≤ x0 → 4 * S < 7 * m) ∧
+          (7 ≤ x0 → 3 * S < 5 * m) ∧
+            (33 ≤ x0 → 5 * S < 8 * m) ∧
+              (147 ≤ x0 → 17 * S < 27 * m) ∧
+                (387 ≤ x0 → 29 * S < 46 * m) ∧ (1193 ≤ x0 → 41 * S < 65 * m) ∧ (99781 ≤ x0 → 306 * S < 485 * m)
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reconciled_x_odd_c13_and_485_306_table : CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold
+    2 1 13 15 ∧
+  CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 7 4 13 37 ∧
+    CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 5 3 13 75 ∧
+      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 8 5 13 415 ∧
+        CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 27 17 13 1909 ∧
+          CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 46 29 13 5023 ∧
+            CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 65 41 13 15499 ∧
+              CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 485 306 1 99781 ∧
+                CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 485 306 5 498905 ∧
+                  CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 485 306 13 1297151 ∧
+                    CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 485 306 19 1895837 ∧
+                      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 485 306 23 2294959
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.farey_jump_determinants_eight_ray_ladder : 2 * 4 - 7 * 1 =
+    1 ∧
+  7 * 3 - 5 * 4 = 1 ∧
+    5 * 5 - 8 * 3 = 1 ∧ 8 * 17 - 27 * 5 = 1 ∧ 27 * 29 - 46 * 17 = 1 ∧ 46 * 41 - 65 * 29 = 1 ∧ 65 * 306 - 485 * 41 = 5
+@CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.zsigmondy_exceptions_vacuous_for_two_pow_three_pow : ∀
+  {s m : ℕ},
+  1 ≤ s →
+    1 ≤ m →
+      have a := max (2 ^ s) (3 ^ m);
+      have b := min (2 ^ s) (3 ^ m);
+      a.Coprime b ∧ ¬(a = 2 ∧ b = 1) ∧ (a + b) % 2 = 1 ∧ 5 ≤ a + b ∧ ∀ (k : ℕ), a + b ≠ 2 ^ k
+@CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_pure_int_g_cancellation : ∀ {c x0 : ℤ}
+  {g s0 m0 : ℕ},
+  1 ≤ c →
+    1 ≤ x0 →
+      1 ≤ g →
+        3 ^ (g * m0) < 2 ^ (g * s0) →
+          2 ^ (g * s0) * x0 ^ (g * m0) ≤ (3 * x0 + c) ^ (g * m0) →
+            3 ^ m0 < 2 ^ s0 ∧ 2 ^ s0 * x0 ^ m0 ≤ (3 * x0 + c) ^ m0
+@CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_log_and_int_ceiling : ∀ {c x0 : ℤ} {s0 m0 : ℕ},
+  1 ≤ c →
+    1 ≤ x0 →
+      1 ≤ m0 →
+        3 ^ m0 < 2 ^ s0 →
+          2 ^ s0 * x0 ^ m0 ≤ (3 * x0 + c) ^ m0 →
+            have gap := ↑s0 * Real.log 2 - ↑m0 * Real.log 3;
+            0 < gap ∧ ↑x0 ≤ ↑c * ↑m0 / (3 * gap) ∧ 3 * (2 ^ s0 - 3 ^ m0) * x0 ≤ c * ↑m0 * 2 ^ s0
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_c1_exact_ceilings : CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1
+    2 1 1 ∧
+  CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 5 3 5 ∧
+    CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 8 5 31 ∧
+      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 27 17 146 ∧
+        CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 46 29 386 ∧
+          CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 65 41 1192 ∧
+            CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 485 306 99780
+@CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.reduced_ray_wu_kappa9_period_floor : ∀ {C₉R : ℝ} {c x0 : ℤ}
+  {g s0 m0 : ℕ},
+  CollatzAnalytic.HasTwoLogMeasure 9 C₉R →
+    1 ≤ c →
+      1 ≤ x0 →
+        1 ≤ g →
+          1 ≤ m0 →
+            m0 ≤ s0 →
+              3 ^ m0 < 2 ^ s0 →
+                2 ^ s0 * x0 ^ m0 ≤ (3 * x0 + c) ^ m0 →
+                  have base := 3 * ↑x0 / (C₉R * ↑c);
+                  0 < base ∧
+                    ↑x0 ≤ C₉R * ↑c / 3 * ↑s0 ^ 10 ∧
+                      base ^ (1 / 10) ≤ ↑s0 ∧ base ^ (1 / 10) - 1 ≤ ↑s0 ∧ ↑g ≤ ↑(g * s0) / base ^ (1 / 10)
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.exists_wu_kappa9_reduced_period_floor : ∃ C₉,
+  CollatzAnalytic.HasTwoLogMeasure 9 C₉ ∧
+    ∀ (c x0 : ℤ) (g s0 m0 : ℕ),
+      1 ≤ c →
+        1 ≤ x0 →
+          1 ≤ g →
+            1 ≤ m0 →
+              m0 ≤ s0 →
+                3 ^ m0 < 2 ^ s0 →
+                  2 ^ s0 * x0 ^ m0 ≤ (3 * x0 + c) ^ m0 →
+                    have base := 3 * ↑x0 / (C₉ * ↑c);
+                    0 < base ∧ base ^ (1 / 10) ≤ ↑s0 ∧ ↑g ≤ ↑(g * s0) / base ^ (1 / 10)
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockCarry_flatten_eq_dispersion : ∀ (s0 : ℕ)
+  (blocks : List (List Bool)),
+  (∀ B ∈ blocks, B.length = s0) →
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry blocks.flatten =
+      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockDispersion s0 blocks
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockCarry_replicate_eq_mul_cyclotomicQuot : ∀
+  (B0 : List Bool) (g : ℕ),
+  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (List.replicate g B0).flatten =
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 *
+      CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ B0.length)
+        (3 ^ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B0)
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blockCarry_dispersion_mod_D0_and_dvd_iff : ∀ (s0 m0 M : ℕ),
+  1 ≤ m0 →
+    ∀ (blocks : List (List Bool)),
+      (∀ B ∈ blocks, B.length = s0) →
+        (∀ (j : Fin blocks.length),
+            (blocks.length - 1 - ↑j) * m0 ≤
+              CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.tailOnes blocks ↑j + M) →
+          let g := blocks.length;
+          have D0 := 2 ^ s0 - 3 ^ m0;
+          have S_res :=
+            ∑ j,
+              3 ^
+                  (CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.tailOnes blocks ↑j + M -
+                    (g - 1 - ↑j) * m0) *
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j);
+          3 ^ M * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry blocks.flatten ≡
+              3 ^ ((g - 1) * m0) * S_res [ZMOD D0] ∧
+            (D0 ∣ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry blocks.flatten ↔ D0 ∣ S_res) ∧
+              D0.gcd (CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0) (3 ^ m0)) =
+                D0.gcd ↑g
+CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.witness_3x13_at_131_dispersion_and_mod_D0 : CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blocks3x13at131.flatten =
+    CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 ∧
+  List.map CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+        CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.blocks3x13at131 =
+      [905, 745, 23] ∧
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+          CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 =
+        24469883 ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+              CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 -
+            905 * CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 8) (3 ^ 5) =
+          -144577782 ∧
+        3 ^ 2 *
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 ≡
+            3 ^ 10 * (3 ^ 1 * 905 + 3 ^ 0 * 745 + 3 ^ 2 * 23) [ZMOD 13] ∧
+          ¬13 ∣
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                  CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 ∧
+            CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 8) (3 ^ 5) ∣
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.dual_side_linear_d_of_slope_pinching : ∀ {c x0 : ℤ}
+  {d : ℕ} (u r : Fin d → ℕ),
+  1 ≤ c →
+    1 ≤ x0 →
+      1 ≤ d →
+        (∀ (j : Fin d), 1 ≤ u j) →
+          3 ^ ∑ j, u j < 2 ^ (∑ j, u j + ∑ j, r j) →
+            2 ^ (∑ j, u j + ∑ j, r j) * x0 ^ ∑ j, u j ≤ (3 * x0 + c) ^ ∑ j, u j →
+              have U := ∑ j, u j;
+              have R := ∑ j, r j;
+              have S := U + R;
+              U < 2 * R ∧
+                S < 3 * R ∧
+                  (∀ (B : ℕ), (∀ (j : Fin d), r j ≤ B) → U < 2 * B * d ∧ S < 3 * B * d) ∧
+                    (∀ (p q : ℕ),
+                        q < p →
+                          q * S < p * U →
+                            q * R < (p - q) * U ∧
+                              ∀ (A : ℕ), (∀ (j : Fin d), u j ≤ A) → q * R < (p - q) * A * d ∧ q * S < p * A * d) ∧
+                      (c = 1 → 3 ≤ x0 → ∀ (A : ℕ), (∀ (j : Fin d), u j ≤ A) → 4 * R < 3 * A * d ∧ 4 * S < 7 * A * d)
+CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.dr_coprime_six_and_c5_divisibility_caveat : (∀
+    (r : ℕ), (2 ^ (r + 1) - 3).gcd 6 = 1) ∧
+  2 ^ 3 - 3 = 5 ∧ 2 ^ 7 - 3 = 125 ∧ 5 ∣ 2 ^ 3 - 3 ∧ ∀ (z_mid : ℤ), (2 ^ 3 - 3) * z_mid - 5 = 5 * (z_mid - 1)
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.eleven_free_pos_cycle_classification : ∀ {c : ℤ}
+  {m : ℕ},
+  1 ≤ c →
+    ∀ (hm : 1 ≤ m) (r : Fin m → ℕ) (x : Fin m → ℤ),
+      (∀ (j : Fin m), 1 ≤ r j) →
+        (∀ (j : Fin m), 1 ≤ x j) →
+          (∀ (j : Fin m), 2 ^ (r j + 1) * x ⟨(↑j + 1) % m, ⋯⟩ = 3 * x j + c) →
+            (∀ (j : Fin m), x j ≤ c) ∧
+              (∀ (j : Fin m), x j % 4 = c % 4) ∧
+                ((∃ i j, x i ≠ x j) → ∀ (j : Fin m), x j ≤ c - 12) ∧
+                  (c = 1 → ∀ (j : Fin m), x j = 1 ∧ r j = 1) ∧ (c = 5 ∨ c = 9 ∨ c = 13 → ∀ (j : Fin m), x j = x ⟨0, hm⟩)
+CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.witness_11free_3x17_at_1 : 2 ^ (1 + 1) * 5 =
+    3 * 1 + 17 ∧
+  2 ^ (4 + 1) * 1 = 3 * 5 + 17 ∧ 5 = 17 - 12 ∧ 1 % 4 = 17 % 4 ∧ 5 % 4 = 17 % 4
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.triple_free_soliton_21_dominance_int : ∀
+  {a b d1 d21 d2ge2 e' : ℕ},
+  b < a →
+    a < 2 * b →
+      a * (d1 + d21 + 2 * d2ge2 + e') < b * (d1 + 2 * d21 + 2 * d2ge2) →
+        have d := d1 + d21 + d2ge2;
+        have S := d1 + 2 * d21 + 2 * d2ge2 + (d1 + d21 + 2 * d2ge2 + e');
+        (a - b) * d1 + 2 * (a - b) * d2ge2 + a * e' < (2 * b - a) * d21 ∧
+          (a - b) * d < b * d21 ∧ 3 * (a - b) * S < (a + b) * (3 * d21)
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.triple_free_soliton_21_slope_cone_ladder : ∀
+  {d1 d21 d2ge2 e' : ℕ},
+  have d := d1 + d21 + d2ge2;
+  have U := d1 + 2 * d21 + 2 * d2ge2;
+  have R := d1 + d21 + 2 * d2ge2 + e';
+  have S := U + R;
+  (4 * R < 3 * U → d < 3 * d21 ∧ S < 7 * d21) ∧
+    (3 * R < 2 * U → d < 2 * d21 ∧ S < 5 * d21) ∧
+      (5 * R < 3 * U → 2 * d < 3 * d21 ∧ 3 * S < 4 * (3 * d21)) ∧
+        (17 * R < 10 * U → 7 * d < 10 * d21 ∧ 7 * S < 9 * (3 * d21)) ∧
+          (29 * R < 17 * U → 12 * d < 17 * d21 ∧ 18 * S < 23 * (3 * d21)) ∧
+            (41 * R < 24 * U → 17 * d < 24 * d21 ∧ 51 * S < 65 * (3 * d21))
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.triple_free_soliton_21_asymptotic_real_bounds : ∀
+  {d1 d21 d2ge2 e' : ℕ},
+  1 ≤ d1 + d21 + d2ge2 →
+    ↑(d1 + d21 + 2 * d2ge2 + e') < (Real.log 3 / Real.log 2 - 1) * ↑(d1 + 2 * d21 + 2 * d2ge2) →
+      have α := Real.log 3 / Real.log 2;
+      have d := ↑(d1 + d21 + d2ge2);
+      have S := ↑(d1 + 2 * d21 + 2 * d2ge2 + (d1 + d21 + 2 * d2ge2 + e'));
+      (2 - α) / (α - 1) < ↑d21 / d ∧ 3 * (2 - α) / α < 3 * ↑d21 / S
+CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_closed_forms : ∀ (u r : ℕ),
+  (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r).length = u + r ∧
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes
+          (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r) =
+        u ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+            (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r) =
+          3 ^ u - 2 ^ u ∧
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+              (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r) =
+            2 ^ (u + r) - 3 ^ u ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r) +
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r) =
+            2 ^ u * (2 ^ r - 1)
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_gcd_identities : ∀ {u r : ℕ},
+  1 ≤ u →
+    (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+              (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r)).gcd
+          6 =
+        1 ∧
+      (3 ^ u - 2 ^ u).gcd
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+            (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u r)) =
+        (3 ^ u - 2 ^ u).gcd (2 ^ r - 1)
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_r0_degeneracy_and_pos_nondegen : ∀ {u : ℕ}
+  {c x : ℤ},
+  1 ≤ u →
+    1 ≤ c →
+      1 ≤ x →
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+              (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u 0) =
+            -CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u 0) ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                    (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u 0) *
+                  x -
+                c *
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                    (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u 0) =
+              -(3 ^ u - 2 ^ u) * (x + c) ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                    (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u 0) *
+                  x -
+                c *
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                    (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock u 0) <
+              0
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_fixed_point_injective_cleared : ∀
+  {ua ra ub rb : ℕ},
+  1 ≤ ua →
+    1 ≤ ra →
+      1 ≤ ub →
+        1 ≤ rb →
+          (3 ^ ua - 2 ^ ua) * (2 ^ (ub + rb) - 3 ^ ub) = (3 ^ ub - 2 ^ ub) * (2 ^ (ua + ra) - 3 ^ ua) →
+            ua = ub ∧ ra = rb
+@CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock_three_term_switch_identity : ∀
+  {ua ra ub rb ka kb : ℕ} {c z_mid αa βb : ℤ},
+  1 ≤ ua →
+    1 ≤ ub →
+      1 ≤ c →
+        ¬(ua = ub ∧ ra = rb) →
+          ¬(ra = 0 ∧ rb = 0) →
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                      (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock ua ra) *
+                    z_mid -
+                  c *
+                    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                      (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock ua ra) =
+                3 ^ (ua * ka) * αa →
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                        (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock ub rb) *
+                      z_mid -
+                    c *
+                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                        (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock ub rb) =
+                  2 ^ ((ub + rb) * kb) * βb →
+                have rhs := c * (2 ^ ub * (2 ^ rb - 1) * (3 ^ ua - 2 ^ ua) - 2 ^ ua * (2 ^ ra - 1) * (3 ^ ub - 2 ^ ub));
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                            (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock ua ra) *
+                          2 ^ ((ub + rb) * kb) *
+                        βb -
+                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                            (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock ub rb) *
+                          3 ^ (ua * ka) *
+                        αa =
+                    rhs ∧
+                  rhs ≠ 0
+CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.all_simple_pureBlock_pos_cycles_finite_zero_hyp : ∀
+  (c : ℤ),
+  1 ≤ c →
+    ∀ (params : List (ℕ × ℕ)) (hne : params ≠ []),
+      (∀ p ∈ params, 1 ≤ p.1) →
+        ∃ S_star X_star,
+          ∀ (L : Fin params.length → ℕ) (x : Fin (params.length + 1) → ℤ),
+            (∀ (j : Fin params.length), 1 ≤ L j) →
+              (∀ (j : Fin (params.length + 1)), 1 ≤ x j) →
+                (∀ (j : Fin params.length), x ⟨↑j + 1, ⋯⟩ ≠ x ⟨↑j, ⋯⟩) →
+                  x ⟨params.length, ⋯⟩ = x ⟨0, ⋯⟩ →
+                    (∀ (j : Fin params.length),
+                        have P :=
+                          CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock (params.get j).1
+                            (params.get j).2;
+                        2 ^ (P.length * L j) *
+                            (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom P * x ⟨↑j + 1, ⋯⟩ -
+                              c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry P) =
+                          3 ^ (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P * L j) *
+                            (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom P * x ⟨↑j, ⋯⟩ -
+                              c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry P)) →
+                      ∑ j, ((params.get j).1 + (params.get j).2) * L j ≤ S_star ∧
+                        ∀ (j : Fin (params.length + 1)), x j ≤ ↑X_star
+CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_nonvacuity_and_foil_witnesses : (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+        (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 1 1) =
+      1 ∧
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+          (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 1 1) =
+        1 ∧
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+            (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 1 1) *
+          1 =
+        1 *
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+            (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 1 1)) ∧
+  (2 ^ 2 * 5 = 3 * 1 + 17 ∧ 2 ^ 5 * 1 = 3 * 5 + 17) ∧
+    (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, false, true, false] = 23 ∧
+        2 ^ 5 * 23 - 3 ^ 3 * 23 = 5 * 23 ∧ 2 * 1 = 1 + 1 ∧ 5 * 3 = 3 * 5) ∧
+      (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+              CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 =
+            24469883 ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 -
+              905 * CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 8) (3 ^ 5) =
+            -144577782) ∧
+        (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, true, false, true, true, false, true, false] =
+              319 ∧
+            2 ^ 8 - 3 ^ 5 = 13 ∧ 3 * 2 = 2 * 3 ∧ 4 * 3 = 3 * 4) ∧
+          2 ^ 11 - 3 ^ 7 = -139 ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                  (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 2 1) =
+                -1 ∧
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                    (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 2 1) =
+                  5 ∧
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom
+                      (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 2 1) *
+                    -5 =
+                  1 *
+                    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                      (CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.pureBlock 2 1)
+CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core : (CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold
+      2 1 13 15 ∧
+    CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 7 4 13 37 ∧
+      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 46 29 13 5023 ∧
+        CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 65 41 13 15499 ∧
+          CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactOddThreshold 485 306 13 1297151) ∧
+  (CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 2 1 1 ∧
+      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 5 3 5 ∧
+        CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 8 5 31 ∧
+          CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 27 17 146 ∧
+            CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 46 29 386 ∧
+              CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 65 41 1192 ∧
+                CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.IsExactRayCeilingC1 485 306 99780) ∧
+    (∃ C₉,
+        CollatzAnalytic.HasTwoLogMeasure 9 C₉ ∧
+          ∀ (c x0 : ℤ) (g s0 m0 : ℕ),
+            1 ≤ c →
+              1 ≤ x0 →
+                1 ≤ g →
+                  1 ≤ m0 →
+                    m0 ≤ s0 →
+                      3 ^ m0 < 2 ^ s0 →
+                        2 ^ s0 * x0 ^ m0 ≤ (3 * x0 + c) ^ m0 →
+                          have base := 3 * ↑x0 / (C₉ * ↑c);
+                          0 < base ∧ base ^ (1 / 10) ≤ ↑s0) ∧
+      (∀ (s0 m0 M : ℕ),
+          1 ≤ m0 →
+            ∀ (blocks : List (List Bool)),
+              (∀ B ∈ blocks, B.length = s0) →
+                (∀ (j : Fin blocks.length),
+                    (blocks.length - 1 - ↑j) * m0 ≤
+                      CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.tailOnes blocks ↑j + M) →
+                  let g := blocks.length;
+                  have D0 := 2 ^ s0 - 3 ^ m0;
+                  have S_res :=
+                    ∑ j,
+                      3 ^
+                          (CollatzAnalytic.UniversalSlopeConesGFloorAndDispersionBase.tailOnes blocks ↑j + M -
+                            (g - 1 - ↑j) * m0) *
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j);
+                  (D0 ∣ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry blocks.flatten ↔ D0 ∣ S_res) ∧
+                    D0.gcd
+                        (CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0)
+                          (3 ^ m0)) =
+                      D0.gcd ↑g) ∧
+        (∀ {c : ℤ} {m : ℕ} (hm : 1 ≤ m),
+            1 ≤ c →
+              ∀ (r : Fin m → ℕ) (x : Fin m → ℤ),
+                (∀ (j : Fin m), 1 ≤ r j) →
+                  (∀ (j : Fin m), 1 ≤ x j) →
+                    (∀ (j : Fin m), 2 ^ (r j + 1) * x ⟨(↑j + 1) % m, ⋯⟩ = 3 * x j + c) →
+                      (∀ (j : Fin m), x j ≤ c) ∧
+                        (∀ (j : Fin m), x j % 4 = c % 4) ∧ (c = 1 → ∀ (j : Fin m), x j = 1 ∧ r j = 1)) ∧
+          (∀ {ua ra ub rb : ℕ},
+              1 ≤ ua →
+                1 ≤ ra →
+                  1 ≤ ub →
+                    1 ≤ rb →
+                      (3 ^ ua - 2 ^ ua) * (2 ^ (ub + rb) - 3 ^ ub) = (3 ^ ub - 2 ^ ub) * (2 ^ (ua + ra) - 3 ^ ua) →
+                        ua = ub ∧ ra = rb) ∧
+            (∃ w91_c1c_side_b_excluded, w91_c1c_side_b_excluded = true) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

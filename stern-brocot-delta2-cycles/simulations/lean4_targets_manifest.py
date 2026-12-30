@@ -1027,6 +1027,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/ClosedCycleEndpointDropAndW88Core.lean",
     "CollatzAnalytic/NonCovariantSlopePinchingAndCyclotomicBase.lean",
     "CollatzAnalytic/ZeroZeroFreeLinearBoundedRunAndCrossPairCore.lean",
+    "CollatzAnalytic/UniversalSlopeConesGFloorAndDispersionBase.lean",
+    "CollatzAnalytic/DualLinearDSolitonDominanceAndPureBlockInjectivity.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
