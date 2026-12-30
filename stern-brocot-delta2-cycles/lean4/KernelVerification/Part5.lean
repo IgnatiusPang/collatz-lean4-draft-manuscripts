@@ -51,6 +51,7 @@ import CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core
 import CollatzAnalytic.AllAFreeChernoffAndSB747Core
 import CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core
 import CollatzAnalytic.B2AffineAutomatonAndSB749Core
+import CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -99,7 +100,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#746` (`QuotientCarryLtePreClimbAndBreachDichotomy`, `CoupledDispersionAndBalancedG2Base`, `OneOneOneFreeChernoffAndSB746Core`), and
 - `#747` (`TwoStepQuotientCouplingAndUrMinStaircase`, `CompositeGCarryEnvelopeAndUnbalG2Base`, `AllAFreeChernoffAndSB747Core`), and
 - `#748` (`KCircuitThreeAdicLteAndZeroSchlickeweiBase`, `CoprimeRotMinAndEliahouBase`, `TwoSidedABFreeChernoffAndSB748Core`), and
-- `#749` (`MultiRotMomentsAndCappedPadicBase`, `CyclicReturnBoundedDropBase`, `B2AffineAutomatonAndSB749Core`).
+- `#749` (`MultiRotMomentsAndCappedPadicBase`, `CyclicReturnBoundedDropBase`, `B2AffineAutomatonAndSB749Core`), and
+- `#750` (`B2MacroPhaseAutomatonAndMiMFloorBase`, `SpikeQuotientLockAndPrefixTelescopingBase`, `CramerCutCouplingRotMinCeilingAndSB750Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -689,5 +691,28 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.w96_c1a_nonvacuity_and_foil_witnesses
 #check @CollatzAnalytic.B2AffineAutomatonAndSB749Core.w96_f3_multirot_moments_bidir_bounded_drop_and_b2_affine_automaton_core
 #print axioms CollatzAnalytic.B2AffineAutomatonAndSB749Core.w96_f3_multirot_moments_bidir_bounded_drop_and_b2_affine_automaton_core
+
+-- Standalone Unconditional 0-Axiom {10, 110}* Macro-Phase Coupled (2, 3)-Adic Automaton, Complete R_alt = 1 Exclusion & MiM Floor, r_j = 1 Spike Quotient Lock & Prefix Telescoping, and Pointwise 2x2 Cramer Cut Laws With Universal Rotation-Minimal Ceiling Core (#750, 3 files < 680L: 676/600/641L, Zero direct MeasureTheory, Zero direct Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_block_exit_mod3_invariance
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_coupled_23adic_automaton
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_positive_slope_bounds
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_ralt_1_2_cramer_formulas
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_ralt_1_exclusion_and_general_finiteness
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_c1_climbing_peak_floor_355745
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.b2_zero_const_mim_floor_and_rate
+#check @CollatzAnalytic.B2MacroPhaseAutomatonAndMiMFloorBase.w97_c1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.SpikeQuotientLockAndPrefixTelescopingBase.rj1_mod4_parity_lock_and_quotient_recurrence
+#check @CollatzAnalytic.SpikeQuotientLockAndPrefixTelescopingBase.pure_power_q1_lte_spike_collapse
+#check @CollatzAnalytic.SpikeQuotientLockAndPrefixTelescopingBase.mstep_rj1_quotient_carry_locking
+#check @CollatzAnalytic.SpikeQuotientLockAndPrefixTelescopingBase.prefix_telescoping_and_residual_nonspike_bounds
+#check @CollatzAnalytic.SpikeQuotientLockAndPrefixTelescopingBase.two_regime_hasTwoLogMeasure9_finiteness
+#check @CollatzAnalytic.SpikeQuotientLockAndPrefixTelescopingBase.w97_b1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.pointwise_2x2_cramer_cut_laws_and_sign_cone
+#check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.endpoint_pinned_subword_carry_envelopes
+#check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.cramer_rotmin_global_carry_ceiling
+#check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.mid_cut_hasTwoLogMeasure9_valley_pinching
+#check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.w97_a1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.w97_f3_b2_macro_automaton_spike_quotient_lock_and_cramer_rotmin_core
+#print axioms CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core.w97_f3_b2_macro_automaton_spike_quotient_lock_and_cramer_rotmin_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
