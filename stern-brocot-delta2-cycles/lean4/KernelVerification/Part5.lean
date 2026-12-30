@@ -53,6 +53,7 @@ import CollatzAnalytic.TwoSidedABFreeChernoffAndSB748Core
 import CollatzAnalytic.B2AffineAutomatonAndSB749Core
 import CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core
 import CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core
+import CollatzAnalytic.SyracusePrimitiveHadamardAndPostnikovCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -103,7 +104,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#748` (`KCircuitThreeAdicLteAndZeroSchlickeweiBase`, `CoprimeRotMinAndEliahouBase`, `TwoSidedABFreeChernoffAndSB748Core`), and
 - `#749` (`MultiRotMomentsAndCappedPadicBase`, `CyclicReturnBoundedDropBase`, `B2AffineAutomatonAndSB749Core`), and
 - `#750` (`B2MacroPhaseAutomatonAndMiMFloorBase`, `SpikeQuotientLockAndPrefixTelescopingBase`, `CramerCutCouplingRotMinCeilingAndSB750Core`), and
-- `#751` (`RAlt2AndThreeLetterMacroAutomatonBase`, `SSpikeDichotomyAndR12QuotientLockBase`, `FloorAlphaRotMinTwoCutCramerAndSB751Core`).
+- `#751` (`RAlt2AndThreeLetterMacroAutomatonBase`, `SSpikeDichotomyAndR12QuotientLockBase`, `FloorAlphaRotMinTwoCutCramerAndSB751Core`), and
+- `#752` (`SyracusePrimitiveCharactersBase`, `SyracusePrimitiveHadamardAndPostnikovBase`, `SyracusePrimitiveAliasingAndCosetBase`, `SyracusePrimitiveCosetExtremalBase`, `SyracusePrimitiveHadamardAndPostnikovCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -738,4 +740,31 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_f3_ralt2_3letter_automaton_sspike_and_floor_alpha_rotmin_core
 #print axioms CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_f3_ralt2_3letter_automaton_sspike_and_floor_alpha_rotmin_core
 
-/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
+-- Standalone Unconditional 0-Axiom Syracuse Primitive-Character Complex-Hadamard Postnikov Stationary-Phase Formula, Column Isometry, k-Step Flatness, Primitive Parseval Aliasing Deficit, and 6-Mode Coset Operator-Norm Ceiling with Multi-Foil Witnesses (#752, 5 files < 749L: 637/721/748/726/373L, Zero MeasureTheory, Zero Padic, Zero Legacy Hubs)
+#check @CollatzAnalytic.card_unitMod3Pow
+#check @CollatzAnalytic.card_primModes3Pow
+#check @CollatzAnalytic.order_two_mod_three_pow
+#check @CollatzAnalytic.dlog3Pow_lift_compat
+#check @CollatzAnalytic.chi3Pow_char_orthog
+#check @CollatzAnalytic.chi3Pow_prim_orthog
+#check @CollatzAnalytic.syracuseKStepKernel_c_covariance
+#check @CollatzAnalytic.syracuseCouplingG_c_covariance
+#check @CollatzAnalytic.postnikov_critical_point_exists_unique
+#check @CollatzAnalytic.syracuseKStepKernel_postnikov_exact
+#check @CollatzAnalytic.syracuseCouplingG_postnikov_exact
+#check @CollatzAnalytic.syracuseKStepKernel_flatness_and_covariance
+#check @CollatzAnalytic.syracuseCouplingG_complex_hadamard_flatness
+#check @CollatzAnalytic.syracuseCouplingG_column_isometry_and_row_norm
+#check @CollatzAnalytic.syracuse_primitive_parseval_aliasing_exact
+#check @CollatzAnalytic.syracuse_primitive_aliasing_negative_bias
+#check @CollatzAnalytic.syracuse_primitive_aliasing_tendsto
+#check @CollatzAnalytic.syracuse_transfer_factorisation_and_flat_output
+#check @CollatzAnalytic.syracuse_sigma_plus_strict_bounds
+#check @CollatzAnalytic.syracuse_coset_max_eig_le_sigma_plus_sq
+#check @CollatzAnalytic.syracuse_one_step_operator_norm_upper_bound
+#check @CollatzAnalytic.syracuse_one_step_operator_norm_exact_attainment_and_tendsto
+#check @CollatzAnalytic.sb752_multi_foil_and_nonvacuity_witnesses
+#check @CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core
+#print axioms CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-31 -/

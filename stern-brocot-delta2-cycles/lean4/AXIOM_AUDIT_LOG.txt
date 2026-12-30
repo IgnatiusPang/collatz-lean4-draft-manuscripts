@@ -43662,6 +43662,281 @@ CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_f3_ralt2_3letter_au
 'CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.w98_f3_ralt2_3letter_automaton_sspike_and_floor_alpha_rotmin_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.card_unitMod3Pow : ∀ (M : ℕ), 1 ≤ M → (CollatzAnalytic.unitMod3Pow M).card = 2 * 3 ^ (M - 1)
+CollatzAnalytic.card_primModes3Pow : ∀ (M : ℕ), 2 ≤ M → (CollatzAnalytic.primModes3Pow M).card = 4 * 3 ^ (M - 2)
+CollatzAnalytic.order_two_mod_three_pow : ∀ (M : ℕ), 1 ≤ M → ∀ (j : ℕ), 2 ^ j ≡ 1 [MOD 3 ^ M] ↔ 2 * 3 ^ (M - 1) ∣ j
+CollatzAnalytic.dlog3Pow_lift_compat : ∀ (M w : ℕ),
+  1 ≤ M → ¬3 ∣ w → CollatzAnalytic.dlog3Pow (M + 1) w ≡ CollatzAnalytic.dlog3Pow M w [MOD 2 * 3 ^ (M - 1)]
+CollatzAnalytic.chi3Pow_char_orthog : ∀ (M m₁ m₂ : ℕ),
+  1 ≤ M →
+    m₁ < 2 * 3 ^ (M - 1) →
+      m₂ < 2 * 3 ^ (M - 1) →
+        ∑ w ∈ CollatzAnalytic.unitMod3Pow M,
+            (starRingEnd ℂ) (CollatzAnalytic.chi3Pow M m₁ w) * CollatzAnalytic.chi3Pow M m₂ w =
+          if m₁ = m₂ then ↑(2 * 3 ^ (M - 1)) else 0
+CollatzAnalytic.chi3Pow_prim_orthog : ∀ (M w₁ w₂ : ℕ),
+  2 ≤ M →
+    w₁ ∈ CollatzAnalytic.unitMod3Pow M →
+      w₂ ∈ CollatzAnalytic.unitMod3Pow M →
+        ∑ m ∈ CollatzAnalytic.primModes3Pow M,
+            CollatzAnalytic.chi3Pow M m w₁ * (starRingEnd ℂ) (CollatzAnalytic.chi3Pow M m w₂) =
+          (if w₁ = w₂ then ↑(2 * 3 ^ (M - 1)) else 0) -
+            if w₁ % 3 ^ (M - 1) = w₂ % 3 ^ (M - 1) then ↑(2 * 3 ^ (M - 2)) else 0
+CollatzAnalytic.syracuseKStepKernel_c_covariance : ∀ (M k : ℕ),
+  1 ≤ M →
+    1 ≤ k →
+      ∀ (C : ℤ),
+        ¬3 ∣ C →
+          ∀ (m' m : ℕ),
+            CollatzAnalytic.syracuseKStepKernel M k C m' m =
+              CollatzAnalytic.chi3Pow M m (C.emod (3 ^ M)).toNat *
+                  (starRingEnd ℂ) (CollatzAnalytic.chi3Pow (M + k) m' (C.emod (3 ^ (M + k))).toNat) *
+                CollatzAnalytic.syracuseKStepKernel M k 1 m' m
+CollatzAnalytic.syracuseCouplingG_c_covariance : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬3 ∣ c →
+        ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+          ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+            CollatzAnalytic.syracuseCouplingG M c m' m =
+              CollatzAnalytic.chi3Pow M m (c.emod (3 ^ M)).toNat *
+                  (starRingEnd ℂ) (CollatzAnalytic.chi3Pow (M + 1) m' (c.emod (3 ^ (M + 1))).toNat) *
+                CollatzAnalytic.syracuseCouplingG M 1 m' m
+CollatzAnalytic.postnikov_critical_point_exists_unique : ∀ (M k : ℕ),
+  1 ≤ M →
+    1 ≤ k →
+      ∀ (m m' : ℕ),
+        ¬3 ∣ m → ¬3 ∣ m' → ∃! w₀, w₀ ∈ CollatzAnalytic.unitMod3Pow M ∧ ↑w₀ * (↑m' - 3 ^ k * ↑m) ≡ ↑m [ZMOD 3 ^ M]
+CollatzAnalytic.syracuseKStepKernel_postnikov_exact : ∀ (M k : ℕ),
+  2 ≤ M →
+    1 ≤ k →
+      ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+        ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + k),
+          ∀ w₀ ∈ CollatzAnalytic.unitMod3Pow M,
+            ↑w₀ * (↑m' - 3 ^ k * ↑m) ≡ ↑m [ZMOD 3 ^ M] →
+              CollatzAnalytic.syracuseKStepKernel M k 1 m' m =
+                CollatzAnalytic.postnikovEps M m / (2 * ↑(3 ^ ((↑M - 2) / 2))) * CollatzAnalytic.chi3Pow M m w₀ *
+                  (starRingEnd ℂ) (CollatzAnalytic.chi3Pow (M + k) m' ((3 ^ k * w₀ + 1) % 3 ^ (M + k)))
+CollatzAnalytic.syracuseCouplingG_postnikov_exact : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+      ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+        ∀ w₀ ∈ CollatzAnalytic.unitMod3Pow M,
+          ↑w₀ * (↑m' - 3 * ↑m) ≡ ↑m [ZMOD 3 ^ M] →
+            CollatzAnalytic.syracuseCouplingG M 1 m' m =
+              CollatzAnalytic.postnikovEps M m / (2 * ↑(3 ^ ((↑M - 2) / 2))) * CollatzAnalytic.chi3Pow M m w₀ *
+                (starRingEnd ℂ) (CollatzAnalytic.chi3Pow (M + 1) m' ((3 * w₀ + 1) % 3 ^ (M + 1)))
+CollatzAnalytic.syracuseKStepKernel_flatness_and_covariance : ∀ (M k : ℕ),
+  2 ≤ M →
+    1 ≤ k →
+      ∀ (C : ℤ),
+        ¬3 ∣ C →
+          ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+            ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + k),
+              ‖CollatzAnalytic.syracuseKStepKernel M k C m' m‖ = 1 / (2 * 3 ^ ((↑M - 2) / 2)) ∧
+                CollatzAnalytic.syracuseKStepKernel M k C m' m =
+                  CollatzAnalytic.chi3Pow M m (C.emod (3 ^ M)).toNat *
+                      (starRingEnd ℂ) (CollatzAnalytic.chi3Pow (M + k) m' (C.emod (3 ^ (M + k))).toNat) *
+                    CollatzAnalytic.syracuseKStepKernel M k 1 m' m
+CollatzAnalytic.syracuseCouplingG_complex_hadamard_flatness : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬3 ∣ c →
+        ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+          ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+            ‖CollatzAnalytic.syracuseCouplingG M c m' m‖ = 1 / (2 * 3 ^ ((↑M - 2) / 2)) ∧
+              ‖CollatzAnalytic.syracuseCouplingG M c m' m‖ ^ 2 = 1 / (4 * 3 ^ (M - 2))
+CollatzAnalytic.syracuseCouplingG_column_isometry_and_row_norm : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬3 ∣ c →
+        (∀ m₁ ∈ CollatzAnalytic.primModes3Pow M,
+            ∀ m₂ ∈ CollatzAnalytic.primModes3Pow M,
+              ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                  (starRingEnd ℂ) (CollatzAnalytic.syracuseCouplingG M c m' m₁) *
+                    CollatzAnalytic.syracuseCouplingG M c m' m₂ =
+                if m₁ = m₂ then 3 else 0) ∧
+          ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+            ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖CollatzAnalytic.syracuseCouplingG M c m' m‖ ^ 2 = 1
+CollatzAnalytic.syracuse_primitive_parseval_aliasing_exact : ∀ (M : ℕ),
+  1 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        3 *
+            ((4 * 3 ^ (M - 1))⁻¹ *
+              ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2) =
+          CollatzAnalytic.cTwoP 3 α *
+            ((1 - CollatzAnalytic.qM M α ^ 2) / (1 + CollatzAnalytic.qM M α + CollatzAnalytic.qM M α ^ 2))
+CollatzAnalytic.syracuse_primitive_aliasing_negative_bias : ∀ (M : ℕ),
+  1 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        3 *
+                ((4 * 3 ^ (M - 1))⁻¹ *
+                  ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2) -
+              CollatzAnalytic.cTwoP 3 α =
+            -CollatzAnalytic.cTwoP 3 α *
+              (CollatzAnalytic.qM M α * (1 + 2 * CollatzAnalytic.qM M α) /
+                (1 + CollatzAnalytic.qM M α + CollatzAnalytic.qM M α ^ 2)) ∧
+          3 *
+                ((4 * 3 ^ (M - 1))⁻¹ *
+                  ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2) -
+              CollatzAnalytic.cTwoP 3 α <
+            0
+@CollatzAnalytic.syracuse_primitive_aliasing_tendsto : ∀ {α : ℝ},
+  0 < α →
+    Filter.Tendsto
+      (fun M =>
+        3 *
+          ((4 * 3 ^ (M - 1))⁻¹ *
+            ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2))
+      Filter.atTop (nhds (CollatzAnalytic.cTwoP 3 α))
+CollatzAnalytic.syracuse_transfer_factorisation_and_flat_output : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬3 ∣ c →
+        ∀ {α : ℝ},
+          0 < α →
+            ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+              (∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                  CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m =
+                    CollatzAnalytic.syracuseDiagLambda M m' α * CollatzAnalytic.syracuseCouplingG M c m' m) ∧
+                ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                      ‖CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m‖ ^ 2 =
+                    3 *
+                      ((4 * 3 ^ (M - 1))⁻¹ *
+                        ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2) ∧
+                  ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                      ‖CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m‖ ^ 2 <
+                    CollatzAnalytic.cTwoP 3 α
+@CollatzAnalytic.syracuse_sigma_plus_strict_bounds : ∀ {α : ℝ},
+  0 < α → 1 < CollatzAnalytic.sigmaPlus α ∧ CollatzAnalytic.sigmaPlus α < √3
+CollatzAnalytic.syracuse_coset_max_eig_le_sigma_plus_sq : ∀ (θ₀ : ℝ) {α : ℝ},
+  0 < α →
+    CollatzAnalytic.cosetMaxEig θ₀ (2 ^ (-α)) ≤ CollatzAnalytic.sigmaPlusSq α ∧
+      CollatzAnalytic.cosetMaxEig 0 (2 ^ (-α)) = CollatzAnalytic.sigmaPlusSq α
+CollatzAnalytic.syracuse_one_step_operator_norm_upper_bound : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬3 ∣ c →
+        ∀ {α : ℝ},
+          0 < α →
+            ∀ (f : ℕ → ℂ),
+              ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                  ‖∑ m ∈ CollatzAnalytic.primModes3Pow M, CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m * f m‖ ^
+                    2 ≤
+                CollatzAnalytic.sigmaPlusSq α * ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖f m‖ ^ 2
+@CollatzAnalytic.syracuse_one_step_operator_norm_exact_attainment_and_tendsto : ∀ {α : ℝ},
+  0 < α →
+    (∀ (M : ℕ),
+        2 ≤ M →
+          ∀ (c : ℤ),
+            ¬3 ∣ c →
+              ∃ f,
+                0 < ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖f m‖ ^ 2 ∧
+                  ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                      ‖∑ m ∈ CollatzAnalytic.primModes3Pow M,
+                            CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m * f m‖ ^
+                        2 =
+                    CollatzAnalytic.cosetMaxEig (Real.pi / 3 ^ M) (2 ^ (-α)) *
+                      ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖f m‖ ^ 2) ∧
+      Filter.Tendsto (fun M => √(CollatzAnalytic.cosetMaxEig (Real.pi / 3 ^ M) (2 ^ (-α)))) Filter.atTop
+        (nhds (CollatzAnalytic.sigmaPlus α))
+CollatzAnalytic.sb752_multi_foil_and_nonvacuity_witnesses : (CollatzAnalytic.cTwoP 3 1 = 1 ∧
+    CollatzAnalytic.cTwoP 5 1 = 5 / 3 ∧
+      CollatzAnalytic.cTwoP 3 (Real.log (5 / 4) / Real.log 2) = 1 / 3 ∧
+        3 * CollatzAnalytic.cTwoP 3 (Real.log (6 / 5) / Real.log 2) < 1 ∧
+          1 < CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) ∧
+  ((CollatzAnalytic.collatzStep✝ 3 1)^[3] 1 = 1 ∧
+      (CollatzAnalytic.collatzStep✝ 3 5)^[3] 5 = 5 ∧
+        (CollatzAnalytic.collatzStep✝ 3 5)^[4] 1 = 1 ∧
+          (CollatzAnalytic.collatzStep✝ 3 (-1))^[5] 5 = 5 ∧
+            (CollatzAnalytic.collatzStep✝ 3 (-1))^[18] 17 = 17 ∧ (CollatzAnalytic.collatzStep✝ 5 1)^[10] 13 = 13) ∧
+    (∃ m ∈ CollatzAnalytic.primModes3Pow 2,
+        ∃ m' ∈ CollatzAnalytic.primModes3Pow 3,
+          ‖CollatzAnalytic.syracuseCouplingG 2 1 m' m‖ = 1 / 2 ∧
+            ‖CollatzAnalytic.syracuseCouplingG 2 5 m' m‖ = 1 / 2 ∧
+              ‖CollatzAnalytic.syracuseCouplingG 2 (-1) m' m‖ = 1 / 2) ∧
+      (∃ m ∈ CollatzAnalytic.primModes3Pow 3,
+          ∃ m' ∈ CollatzAnalytic.primModes3Pow 4, ‖CollatzAnalytic.syracuseCouplingG 3 1 m' m‖ = 1 / (2 * √3)) ∧
+        ∃ m ∈ CollatzAnalytic.primModes3Pow 5,
+          ∃ m' ∈ CollatzAnalytic.primModes3Pow 6, ‖CollatzAnalytic.syracuseCouplingG 5 1 m' m‖ ^ 2 = 1 / 108
+CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core : (∀ (M : ℕ),
+    2 ≤ M →
+      ∀ (c : ℤ),
+        ¬3 ∣ c →
+          (∀ m ∈ CollatzAnalytic.primModes3Pow M,
+              ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                ‖CollatzAnalytic.syracuseCouplingG M c m' m‖ = 1 / (2 * 3 ^ ((↑M - 2) / 2)) ∧
+                  ‖CollatzAnalytic.syracuseCouplingG M c m' m‖ ^ 2 = 1 / (4 * 3 ^ (M - 2))) ∧
+            (∀ m₁ ∈ CollatzAnalytic.primModes3Pow M,
+                ∀ m₂ ∈ CollatzAnalytic.primModes3Pow M,
+                  ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                      (starRingEnd ℂ) (CollatzAnalytic.syracuseCouplingG M c m' m₁) *
+                        CollatzAnalytic.syracuseCouplingG M c m' m₂ =
+                    if m₁ = m₂ then 3 else 0) ∧
+              ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖CollatzAnalytic.syracuseCouplingG M c m' m‖ ^ 2 = 1) ∧
+  (∀ (M k : ℕ),
+      2 ≤ M →
+        1 ≤ k →
+          ∀ (C : ℤ),
+            ¬3 ∣ C →
+              ∀ m ∈ CollatzAnalytic.primModes3Pow M,
+                ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + k),
+                  ‖CollatzAnalytic.syracuseKStepKernel M k C m' m‖ = 1 / (2 * 3 ^ ((↑M - 2) / 2)) ∧
+                    CollatzAnalytic.syracuseKStepKernel M k C m' m =
+                      CollatzAnalytic.chi3Pow M m (C.emod (3 ^ M)).toNat *
+                          (starRingEnd ℂ) (CollatzAnalytic.chi3Pow (M + k) m' (C.emod (3 ^ (M + k))).toNat) *
+                        CollatzAnalytic.syracuseKStepKernel M k 1 m' m) ∧
+    (∀ (M : ℕ),
+        1 ≤ M →
+          ∀ (α : ℝ),
+            0 < α →
+              3 *
+                    ((4 * 3 ^ (M - 1))⁻¹ *
+                      ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2) =
+                  CollatzAnalytic.cTwoP 3 α *
+                    ((1 - CollatzAnalytic.qM M α ^ 2) / (1 + CollatzAnalytic.qM M α + CollatzAnalytic.qM M α ^ 2)) ∧
+                3 *
+                      ((4 * 3 ^ (M - 1))⁻¹ *
+                        ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda M m' α‖ ^ 2) -
+                    CollatzAnalytic.cTwoP 3 α <
+                  0) ∧
+      (∀ (α : ℝ),
+          0 < α →
+            (1 < CollatzAnalytic.sigmaPlus α ∧ CollatzAnalytic.sigmaPlus α < √3) ∧
+              (∀ (θ₀ : ℝ), CollatzAnalytic.cosetMaxEig θ₀ (2 ^ (-α)) ≤ CollatzAnalytic.sigmaPlusSq α) ∧
+                CollatzAnalytic.cosetMaxEig 0 (2 ^ (-α)) = CollatzAnalytic.sigmaPlusSq α ∧
+                  (∀ (M : ℕ),
+                      2 ≤ M →
+                        ∀ (c : ℤ),
+                          ¬3 ∣ c →
+                            ∀ (f : ℕ → ℂ),
+                              ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                                  ‖∑ m ∈ CollatzAnalytic.primModes3Pow M,
+                                        CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m * f m‖ ^
+                                    2 ≤
+                                CollatzAnalytic.sigmaPlusSq α * ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖f m‖ ^ 2) ∧
+                    (∀ (M : ℕ),
+                        2 ≤ M →
+                          ∀ (c : ℤ),
+                            ¬3 ∣ c →
+                              ∃ f,
+                                0 < ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖f m‖ ^ 2 ∧
+                                  ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                                      ‖∑ m ∈ CollatzAnalytic.primModes3Pow M,
+                                            CollatzAnalytic.syracuseStepOperatorMatrix M c α m' m * f m‖ ^
+                                        2 =
+                                    CollatzAnalytic.cosetMaxEig (Real.pi / 3 ^ M) (2 ^ (-α)) *
+                                      ∑ m ∈ CollatzAnalytic.primModes3Pow M, ‖f m‖ ^ 2) ∧
+                      Filter.Tendsto (fun M => √(CollatzAnalytic.cosetMaxEig (Real.pi / 3 ^ M) (2 ^ (-α)))) Filter.atTop
+                        (nhds (CollatzAnalytic.sigmaPlus α))) ∧
+        1 < CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+          CollatzAnalytic.cTwoP 3 1 = 1 ∧ CollatzAnalytic.cTwoP 5 1 = 5 / 3
+'CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
