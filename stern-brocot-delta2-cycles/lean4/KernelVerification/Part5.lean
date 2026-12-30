@@ -43,6 +43,7 @@ import CollatzAnalytic.KpSectorTransitionEllSufAndPrimeSeparationCore
 import CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore
 import CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore
 import CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore
+import CollatzAnalytic.ClosedCycleEndpointDropAndW88Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -83,7 +84,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#735` (`PadicCosetTensorAndAmenableBarrierCore`),
 - `#736` (`PostAmenableIdentitiesAndParityRuleCore`),
 - `#737` (`HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore`), and
-- `#738` (`KpSectorTransitionEllSufAndPrimeSeparationCore`).
+- `#738` (`KpSectorTransitionEllSufAndPrimeSeparationCore`), and
+- `#742` (`ClosedCycleEndpointDropAndW88Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -493,4 +495,22 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.p3_term12_self_similarity_remainder_doubling_and_de0647_barriers_core
 #print axioms CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore.p3_term12_self_similarity_remainder_doubling_and_de0647_barriers_core
 
-/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-29 -/
+-- Standalone Unconditional 0-Axiom Removal of SchlickeweiSAdicSubspaceProp from SB #639/#640, All-k-Block Periodic Cycle Finiteness, Pillai Spacer Dual Divisibility, and t-Step Backward 3-Adic Endpoint-Drop Cap (#742, 4 files < 750L: 550/728/726/372L, Zero MeasureTheory, Zero Legacy Hubs)
+#check @CollatzAnalytic.ZeroZeroFreeMimNoSchlickeweiBase.zeroZeroFree_pair_forward_peeling_int
+#check @CollatzAnalytic.ZeroZeroFreeMimNoSchlickeweiBase.zeroZeroFree_pair_backward_peeling
+#check @CollatzAnalytic.ZeroZeroFreeMimNoSchlickeweiBase.zeroZeroFree_d_pair_cycle_finiteness_unconditional_odd_c
+#check @CollatzAnalytic.ZeroZeroFreeMimNoSchlickeweiBase.zeroZeroFree_d_pair_cycle_finiteness_unconditional_c1
+#check @CollatzAnalytic.AllKBlockPeriodicFinitenessBase.block_denom_odd_and_ne_zero
+#check @CollatzAnalytic.AllKBlockPeriodicFinitenessBase.block_iter_2adic_peeling_and_int_8_5_bound
+#check @CollatzAnalytic.AllKBlockPeriodicFinitenessBase.interior_min_rotation_split_bound
+#check @CollatzAnalytic.AllKBlockPeriodicFinitenessBase.all_kBlock_nondegen_pos_cycles_finite_unconditional
+#check @CollatzAnalytic.PillaiSpacerDualDivisibilityBase.pillai_spacer_dual_equations_exact
+#check @CollatzAnalytic.PillaiSpacerDualDivisibilityBase.all_spacer_twoBlock_pos_cycles_finite_unconditional
+#check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.t_step_backward_three_adic_drop_identity
+#check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.endpoint_drop_u_last_log_cubed_cap
+#check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_seven_concrete_witnesses
+#check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.single_descent_and_single_ascent_linear_d_identity
+#check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_f3_axiom_removal_and_multiblock_core
+#print axioms CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_f3_axiom_removal_and_multiblock_core
+
+/- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
