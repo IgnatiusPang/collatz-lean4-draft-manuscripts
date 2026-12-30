@@ -12,18 +12,18 @@ from typing import Dict, Tuple
 import unittest
 
 from . import TOOLS_DIR
-from .test_disjoint_revdepth_multishell_and_subexp_models import _lcp_len
+from .test_disjoint_revdepth_multishell_and_subexp_models import lcp_len
 from .test_disjoint_samesum_injectivity_and_archimedean_models import (
-    _all_pos_words_of_sum,
+    all_pos_words_of_sum,
 )
 from .test_disjoint_single_speed_holder_models import (
-    _pow_int,
-    _sum_frac,
-    _syracuse_h_chain_exact,
+    pow_int,
+    sum_frac,
+    syracuse_h_chain_exact,
 )
 from .test_disjoint_windowed_parseval_carry_shell_models import (
-    _WordTuple,
-    _syr_residue,
+    WordTuple,
+    syr_residue,
 )
 
 _SELF_PATH = (
@@ -60,7 +60,7 @@ def _group_sum_pair_key(
 
 def _renyi_power_sum_int(probs: Tuple[Fraction, ...], q_int: int) -> Fraction:
     """Return exact `sum_i probs[i]^q_int` for integer `q_int >= 2`."""
-    return _sum_frac(tuple(map(lambda p_i: p_i ** q_int, probs)))
+    return sum_frac(tuple(map(lambda p_i: p_i ** q_int, probs)))
 
 
 def _disintegration_rhs_int(
@@ -84,40 +84,40 @@ def _disintegration_rhs_int(
         )
         return (nu_x ** q_int) * _renyi_power_sum_int(cond_probs, q_int)
 
-    rhs = _sum_frac(tuple(map(_parent_term, tuple(nu_map.keys()))))
+    rhs = sum_frac(tuple(map(_parent_term, tuple(nu_map.keys()))))
     return lhs, rhs
 
 
 def _f_k_rational(k: int, x: Fraction) -> Fraction:
     """Return exact Syracuse branch `f_k(x) = (1 + 3x) / 2^k`."""
-    return (Fraction(1) + Fraction(3) * x) / Fraction(_pow_int(2, k))
+    return (Fraction(1) + Fraction(3) * x) / Fraction(pow_int(2, k))
 
 
-def _f_k_inv_rational(k: int, y: Fraction) -> Fraction:
+def f_k_inv_rational(k: int, y: Fraction) -> Fraction:
     """Return exact inverse branch `f_k^{-1}(y) = (2^k y - 1) / 3`."""
-    return (Fraction(_pow_int(2, k)) * y - Fraction(1)) / Fraction(3)
+    return (Fraction(pow_int(2, k)) * y - Fraction(1)) / Fraction(3)
 
 
-def _has_unit_preimage_mod(k: int, y_val: int, mod_prev: int) -> bool:
+def has_unit_preimage_mod(k: int, y_val: int, mod_prev: int) -> bool:
     """Return True iff `2^k * y_val == 1 mod 3` and `(2^k * y_val - 1) / 3` is coprime to `3`."""
     mod_cur = 3 * mod_prev
-    num = (_pow_int(2, k) * y_val - 1) % mod_cur
+    num = (pow_int(2, k) * y_val - 1) % mod_cur
     if num % 3 != 0:
         return False
     pre = num // 3
     return (pre % 3) != 0
 
 
-def _preimage_mod(k: int, y_val: int, mod_prev: int) -> int:
+def preimage_mod(k: int, y_val: int, mod_prev: int) -> int:
     """Return exact modular preimage `((2^k * y_val - 1) / 3) mod mod_prev`."""
     mod_cur = 3 * mod_prev
-    num = (_pow_int(2, k) * y_val - 1) % mod_cur
+    num = (pow_int(2, k) * y_val - 1) % mod_cur
     return (num // 3) % mod_prev
 
 
-def _units_mod_pow3(m: int) -> Tuple[int, ...]:
+def units_mod_pow3(m: int) -> Tuple[int, ...]:
     """Return all units in `(Z / 3^m Z)^x`."""
-    mod = _pow_int(3, m)
+    mod = pow_int(3, m)
     return tuple(filter(lambda u: u % 3 != 0, range(1, mod)))
 
 
@@ -125,12 +125,12 @@ def _coarse_fine_counts_revdepth(
     p: int,
     length: int,
     e_extra: int,
-    words: Tuple[_WordTuple, ...],
+    words: Tuple[WordTuple, ...],
 ) -> Tuple[int, int]:
     """Return ordered distinct-pair `(coarse_cnt, fine_cnt)` mod `(p^length, p^{length+e_extra})`."""
-    pb = _pow_int(p, length)
-    mod = pb * _pow_int(p, e_extra)
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    pb = pow_int(p, length)
+    mod = pb * pow_int(p, e_extra)
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
     unordered = tuple(combinations(range(len(words)), 2))
     coarse_pairs = tuple(
@@ -144,7 +144,7 @@ def _coarse_fine_counts_revdepth(
 
 def _deficit_frac(p: int, e_extra: int, coarse_cnt: int, fine_cnt: int) -> Fraction:
     """Return exact fine-carry deficit `D_k = 1 / p^e - fine_cnt / coarse_cnt`."""
-    return Fraction(1, _pow_int(p, e_extra)) - Fraction(fine_cnt, coarse_cnt)
+    return Fraction(1, pow_int(p, e_extra)) - Fraction(fine_cnt, coarse_cnt)
 
 
 class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
@@ -159,7 +159,7 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
             Fraction(1, 4),
             Fraction(3, 20),
         )
-        self.assertEqual(_sum_frac(probs_inj), Fraction(1))
+        self.assertEqual(sum_frac(probs_inj), Fraction(1))
         parents_inj = (0, 0, 1, 1, 2)
         carries_inj = (0, 1, 0, 1, 0)
 
@@ -288,15 +288,15 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
 
         def _check_mod9_row(row: Tuple[int, int, bool]) -> None:
             k, expected_res, expected_ok = row
-            self.assertEqual((_pow_int(2, k) * 7) % 9, expected_res)
-            self.assertEqual(_has_unit_preimage_mod(k, 7, 3), expected_ok)
+            self.assertEqual((pow_int(2, k) * 7) % 9, expected_res)
+            self.assertEqual(has_unit_preimage_mod(k, 7, 3), expected_ok)
 
         tuple(map(_check_mod9_row, expected_mod9))
 
         # Universal check across all y == 7 mod 9 in (Z / 3^M Z)^x for M = 2, 3, 4.
         def _check_level(m: int) -> None:
-            mod_prev = _pow_int(3, m - 1)
-            ys_7 = tuple(filter(lambda y: y % 9 == 7, _units_mod_pow3(m)))
+            mod_prev = pow_int(3, m - 1)
+            ys_7 = tuple(filter(lambda y: y % 9 == 7, units_mod_pow3(m)))
             self.assertGreater(len(ys_7), 0)
             ks_odd = (1, 3, 5, 7, 9, 11)
             ks_2mod6 = (2, 8, 14)
@@ -305,13 +305,13 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
             def _check_y(y_val: int) -> None:
                 tuple(
                     map(
-                        lambda k: self.assertFalse(_has_unit_preimage_mod(k, y_val, mod_prev)),
+                        lambda k: self.assertFalse(has_unit_preimage_mod(k, y_val, mod_prev)),
                         ks_odd + ks_2mod6,
                     )
                 )
                 tuple(
                     map(
-                        lambda k: self.assertTrue(_has_unit_preimage_mod(k, y_val, mod_prev)),
+                        lambda k: self.assertTrue(has_unit_preimage_mod(k, y_val, mod_prev)),
                         ks_valid,
                     )
                 )
@@ -322,16 +322,16 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
 
     def test_05_syrh_backward_lift_density_m3_m4(self) -> None:
         # Exact stationary densities H_m(u) = phi(3^m) * P(Y_m = u) for p = 3, alpha = 1.
-        chain = _syracuse_h_chain_exact(3, 4, 1)
+        chain = syracuse_h_chain_exact(3, 4, 1)
         r_step = Fraction(2)
 
         def _check_m(m: int) -> None:
-            pm = _pow_int(3, m)
-            phi_m = 2 * _pow_int(3, m - 1)
+            pm = pow_int(3, m)
+            phi_m = 2 * pow_int(3, m - 1)
             h_cur = chain[m - 1]
             h_prev = chain[m - 2]
             self.assertEqual(len(h_cur), phi_m)
-            self.assertEqual(_sum_frac(tuple(h_cur.values())), Fraction(phi_m))
+            self.assertEqual(sum_frac(tuple(h_cur.values())), Fraction(phi_m))
 
             def _check_unit(y_val: int) -> None:
                 y_dbl = (2 * y_val) % pm
@@ -347,11 +347,11 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
                 # Exact forward/backward recurrence: H_m(2y) = r * H_m(y) - p*(r-1)*1_{2y=1+3v, v unit}*H_{m-1}(v).
                 self.assertEqual(h_cur[y_dbl], r_step * h_cur[y_val] - lift_dbl)
 
-            tuple(map(_check_unit, _units_mod_pow3(m)))
+            tuple(map(_check_unit, units_mod_pow3(m)))
 
             # Verify 3-step zero-lift scaling at y == 7 mod 9:
             # 2y == 5 mod 9 (no lift), 4y == 1 mod 9 (3 | v, no unit lift), 8y == 2 mod 9 (no lift).
-            ys_7 = tuple(filter(lambda u: u % 9 == 7, _units_mod_pow3(m)))
+            ys_7 = tuple(filter(lambda u: u % 9 == 7, units_mod_pow3(m)))
 
             def _check_7mod9_pure_scale(y_val: int) -> None:
                 self.assertEqual(h_cur[(8 * y_val) % pm], Fraction(8) * h_cur[y_val])
@@ -369,29 +369,29 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
         self.assertEqual(_f_k_rational(6, x_right), y_deflect)
         self.assertEqual(_f_k_rational(1, x_left), x_right)
         self.assertEqual(_f_k_rational(3, x_right), x_right)
-        self.assertEqual(_f_k_inv_rational(4, y_deflect), x_left)
-        self.assertEqual(_f_k_inv_rational(6, y_deflect), x_right)
-        self.assertEqual(_f_k_inv_rational(1, x_right), x_left)
+        self.assertEqual(f_k_inv_rational(4, y_deflect), x_left)
+        self.assertEqual(f_k_inv_rational(6, y_deflect), x_right)
+        self.assertEqual(f_k_inv_rational(1, x_right), x_left)
         self.assertEqual(
-            _f_k_inv_rational(4, y_deflect),
-            _f_k_inv_rational(1, _f_k_inv_rational(6, y_deflect)),
+            f_k_inv_rational(4, y_deflect),
+            f_k_inv_rational(1, f_k_inv_rational(6, y_deflect)),
         )
         # Hot-orbit leakage check: f_4^{-1}(-1/5) = -7/5 == 4 mod 9.
-        leak = _f_k_inv_rational(4, x_left)
+        leak = f_k_inv_rational(4, x_left)
         self.assertEqual(leak, Fraction(-7, 5))
         self.assertEqual((leak.numerator * pow(leak.denominator, -1, 9)) % 9, 4)
 
         # Exact universal modular equivalence: f_4^{-1}(y) == f_1^{-1}(f_6^{-1}(y)) mod 3^M
         # iff 40 * y == 1 mod 3^(M + 2).
         def _check_mod_equiv(m: int) -> None:
-            mod_m = _pow_int(3, m)
-            mod_m1 = _pow_int(3, m + 1)
-            mod_m2 = _pow_int(3, m + 2)
+            mod_m = pow_int(3, m)
+            mod_m1 = pow_int(3, m + 1)
+            mod_m2 = pow_int(3, m + 2)
             y_target = pow(40, -1, mod_m2)
             self.assertEqual((40 * y_target) % mod_m2, 1)
-            f4_inv = _preimage_mod(4, y_target, mod_m)
-            f6_inv = _preimage_mod(6, y_target, mod_m1)
-            f1_f6_inv = _preimage_mod(1, f6_inv, mod_m)
+            f4_inv = preimage_mod(4, y_target, mod_m)
+            f6_inv = preimage_mod(6, y_target, mod_m1)
+            f1_f6_inv = preimage_mod(1, f6_inv, mod_m)
             self.assertEqual(f4_inv, f1_f6_inv)
 
         tuple(map(_check_mod_equiv, (2, 3, 4, 5)))
@@ -401,11 +401,11 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
         matching = tuple(filter(lambda y: (40 * y) % 729 == 1, lifts_79))
         self.assertEqual(matching, (565,))
         y_565 = 565
-        self.assertEqual(_preimage_mod(4, y_565, 243), 97)
-        self.assertEqual(_preimage_mod(4, y_565, 81), 16)
-        self.assertEqual(_preimage_mod(6, y_565, 243), 146)
-        self.assertEqual(_preimage_mod(6, y_565, 81), 65)
-        self.assertEqual(_preimage_mod(1, _preimage_mod(6, y_565, 243), 81), 16)
+        self.assertEqual(preimage_mod(4, y_565, 243), 97)
+        self.assertEqual(preimage_mod(4, y_565, 81), 16)
+        self.assertEqual(preimage_mod(6, y_565, 243), 146)
+        self.assertEqual(preimage_mod(6, y_565, 81), 65)
+        self.assertEqual(preimage_mod(1, preimage_mod(6, y_565, 243), 81), 16)
         # Verify -1/5 == 16 mod 81 == 97 mod 243 and 1/5 == 65 mod 81 == 146 mod 243.
         self.assertEqual((-pow(5, -1, 81)) % 81, 16)
         self.assertEqual((-pow(5, -1, 243)) % 243, 97)
@@ -429,15 +429,15 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
         )
 
         def _check_cfg(
-            cfg: Tuple[int, int, int, Tuple[_WordTuple, _WordTuple]],
+            cfg: Tuple[int, int, int, Tuple[WordTuple, WordTuple]],
         ) -> None:
             p, k, t_sum, prefixes = cfg
-            suff = _all_pos_words_of_sum(k, t_sum)
+            suff = all_pos_words_of_sum(k, t_sum)
             c_suf, f_suf = _coarse_fine_counts_revdepth(p, k, 1, suff)
             self.assertGreater(c_suf, 0)
             d_suf = _deficit_frac(p, 1, c_suf, f_suf)
 
-            def _check_pref(pref: _WordTuple) -> None:
+            def _check_pref(pref: WordTuple) -> None:
                 pref_set = (pref, pref[:-1] + (pref[-1] + 1,)) if len(pref) >= 1 else (pref,)
                 # Single-prefix check preserves exact length-k factorisation |Pref| = 1.
                 ext1 = tuple(map(lambda s: pref + s, suff))
@@ -487,14 +487,14 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
         def _check_prime(p: int) -> None:
             k = 5
             t_sum = 9 if p == 3 else 11
-            suff = _all_pos_words_of_sum(k, t_sum)
+            suff = all_pos_words_of_sum(k, t_sum)
             c_suf, f_suf = _coarse_fine_counts_revdepth(p, k, 1, suff)
             self.assertGreater(c_suf, 0)
             d_suf = _deficit_frac(p, 1, c_suf, f_suf)
 
             prefs = ((1,), (2, 1))
 
-            def _check_pref(pref: _WordTuple) -> None:
+            def _check_pref(pref: WordTuple) -> None:
                 b = len(pref) + k
                 words = tuple(map(lambda s: pref + s, suff))
                 cb, fb = _coarse_fine_counts_revdepth(p, b, 1, words)
@@ -504,10 +504,10 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
 
                 # Verify exact collision equivalence mod p^{b+e} <-> suffix mod p^{k+e} for e = 0, 1, 2.
                 def _check_e(e_extra: int) -> None:
-                    mod_b = _pow_int(p, b + e_extra)
-                    mod_k = _pow_int(p, k + e_extra)
-                    res_b = tuple(map(lambda w: _syr_residue(p, mod_b, w[::-1]), words))
-                    res_k = tuple(map(lambda s: _syr_residue(p, mod_k, s[::-1]), suff))
+                    mod_b = pow_int(p, b + e_extra)
+                    mod_k = pow_int(p, k + e_extra)
+                    res_b = tuple(map(lambda w: syr_residue(p, mod_b, w[::-1]), words))
+                    res_k = tuple(map(lambda s: syr_residue(p, mod_k, s[::-1]), suff))
                     pairs = tuple(combinations(range(len(suff)), 2))
                     tuple(
                         map(
@@ -540,8 +540,8 @@ class TestDisjointAspectCeilingDeflectionAndPrefixInvModels(unittest.TestCase):
         self.assertEqual(len(hits), 0)
         # Verify zero Unicode em dashes (U+2014).
         self.assertNotIn("\u2014", source)
-        # Non-vacuity check on _lcp_len helper.
-        self.assertEqual(_lcp_len((1, 2, 3), (1, 2, 4)), 2)
+        # Non-vacuity check on lcp_len helper.
+        self.assertEqual(lcp_len((1, 2, 3), (1, 2, 4)), 2)
 
 
 # APAF Bioinformatics | test_disjoint_aspect_ceiling_deflection_and_prefix_inv_models.py | Approved | 2026-12-27

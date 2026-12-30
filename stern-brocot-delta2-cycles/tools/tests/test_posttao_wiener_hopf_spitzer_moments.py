@@ -166,7 +166,7 @@ def first_ratio_drop_time(rs: tuple[Fraction, ...]) -> int:
 
 
 class TestPostTaoWienerHopfSpitzerMoments(unittest.TestCase):
-    def test_ast_zero_loop_and_hygiene(self) -> None:
+    def test_ast_zero_loop_and_hygiene_wiener_hopf_spitzer_moments(self) -> None:
         src = pathlib.Path(__file__).resolve().read_text(encoding="utf-8")
         tree = ast.parse(src)
         banned = (

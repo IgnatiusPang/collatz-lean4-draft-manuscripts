@@ -205,7 +205,7 @@ def trace_neg_31(x: int, t: int) -> int:
 
 
 class TestPostTaoTwoBarrierRuinWaldAndOccupation(unittest.TestCase):
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_two_barrier_ruin_wald_and_occupation(self) -> None:
         bad, em = check_ast_and_em_dash(pathlib.Path(__file__).resolve())
         self.assertEqual(bad, 0)
         self.assertEqual(em, 0)

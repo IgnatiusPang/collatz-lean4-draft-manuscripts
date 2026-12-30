@@ -12,20 +12,20 @@ import unittest
 
 from . import TOOLS_DIR
 from .test_disjoint_multiwindow_and_laststep_anticollision_models import (
-    _min_bulk_width,
+    min_bulk_width,
 )
 from .test_disjoint_offdiag_carry_covariance_models import (
-    _ramanujan_shell_char_sum,
+    ramanujan_shell_char_sum,
 )
 from .test_disjoint_single_speed_holder_models import (
-    _phi_prime_pow,
-    _pow_int,
-    _sum_frac,
+    phi_prime_pow,
+    pow_int,
+    sum_frac,
 )
 from .test_disjoint_windowed_parseval_carry_shell_models import (
-    _WordTuple,
-    _geom_word_raw,
-    _syr_residue,
+    WordTuple,
+    geom_word_raw,
+    syr_residue,
 )
 
 _SELF_PATH = (
@@ -35,23 +35,23 @@ _SELF_PATH = (
 )
 
 
-def _syr_word_int(p: int, word: _WordTuple) -> int:
+def syr_word_int(p: int, word: WordTuple) -> int:
     """Exact integer numerator `M_b(w)` satisfying `M_b(w) = p^{b-1} + 2^{w_{b-1}} * M_{b-1}(w_init)`."""
     b = len(word)
     if b == 0:
         return 0
     if b == 1:
         return 1
-    return _pow_int(p, b - 1) + _pow_int(2, word[-1]) * _syr_word_int(p, word[:-1])
+    return pow_int(p, b - 1) + pow_int(2, word[-1]) * syr_word_int(p, word[:-1])
 
 
-def _all_pos_words_of_sum(b: int, s_total: int) -> Tuple[_WordTuple, ...]:
+def all_pos_words_of_sum(b: int, s_total: int) -> Tuple[WordTuple, ...]:
     """Exhaustively enumerate all `b`-tuples of positive integers summing to `s_total`."""
     if b == 1:
         return ((s_total,),) if s_total >= 1 else ()
     cuts_all = combinations(range(1, s_total), b - 1)
 
-    def _cuts_to_word(cuts: Tuple[int, ...]) -> _WordTuple:
+    def _cuts_to_word(cuts: Tuple[int, ...]) -> WordTuple:
         pts = (0,) + cuts + (s_total,)
         return tuple(map(lambda i: pts[i + 1] - pts[i], range(b)))
 
@@ -60,13 +60,13 @@ def _all_pos_words_of_sum(b: int, s_total: int) -> Tuple[_WordTuple, ...]:
 
 def _m_b_min_closed(p: int, b: int) -> int:
     """Exact closed-form minimum `M_b^min = (p^b - 2^b) / (p - 2)` across fixed-length positive words."""
-    return (_pow_int(p, b) - _pow_int(2, b)) // (p - 2)
+    return (pow_int(p, b) - pow_int(2, b)) // (p - 2)
 
 
 def _m_b_max_closed(p: int, b: int, s_total: int) -> int:
     """Exact closed-form maximum `M_b^max = p^{b-1} + 2^{S-b+1} (p^{b-1} - 2^{b-1}) / (p - 2)`."""
-    return _pow_int(p, b - 1) + _pow_int(2, s_total - b + 1) * (
-        (_pow_int(p, b - 1) - _pow_int(2, b - 1)) // (p - 2)
+    return pow_int(p, b - 1) + pow_int(2, s_total - b + 1) * (
+        (pow_int(p, b - 1) - pow_int(2, b - 1)) // (p - 2)
     )
 
 
@@ -79,10 +79,10 @@ def _tri_weight(t_sum: int, step_unit: int, t: int) -> int:
 def _tri_shell_value(p: int, b: int, e: int, r: int, t_sum: int) -> Fraction:
     """Closed-form triangular-lag shell `b + e` covariance (unweighted by word mass squared)."""
     step_unit = r * p
-    pe = _pow_int(p, e)
+    pe = pow_int(p, e)
     pe1 = pe // p
     t_hi = max(1, (t_sum // step_unit) + 2)
-    phi_prev = _phi_prime_pow(p, b + e - 1)
+    phi_prev = phi_prime_pow(p, b + e - 1)
     sh_div = sum(map(lambda j: _tri_weight(t_sum, step_unit, pe * j), range(1, t_hi + 1)))
     sh_ndiv = sum(
         map(
@@ -96,7 +96,7 @@ def _tri_shell_value(p: int, b: int, e: int, r: int, t_sum: int) -> Fraction:
 def _tri_total_value(p: int, d: int, r: int, t_sum: int) -> Fraction:
     """Closed-form triangular-lag total `d`-level covariance (unweighted by word mass squared)."""
     step_unit = r * p
-    pd = _pow_int(p, d)
+    pd = pow_int(p, d)
     t_hi = max(1, (t_sum // step_unit) + 2)
     sum_all = sum(map(lambda t: _tri_weight(t_sum, step_unit, t), range(1, t_hi + 1)))
     sum_pd = sum(map(lambda j: _tri_weight(t_sum, step_unit, pd * j), range(1, t_hi + 1)))
@@ -107,16 +107,16 @@ def _lcp_b2_exact_cov(
     p: int,
     b: int,
     d: int,
-    suffix: _WordTuple,
+    suffix: WordTuple,
     t_sum: int,
 ) -> Tuple[int, Fraction, Tuple[Fraction, ...]]:
     """Direct word-pair enumeration for `lcp = b - 2, Delta_S = 0` at sum `t_sum`."""
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     mod = pb * pd
     as_vals = tuple(range(1, t_sum))
     words = tuple(map(lambda a: (a, t_sum - a) + suffix, as_vals))
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
     idx_pairs = tuple(
         filter(lambda ij: ij[0] != ij[1], product(range(len(words)), repeat=2))
@@ -127,7 +127,7 @@ def _lcp_b2_exact_cov(
     fine_collisions = sum(
         map(lambda ij: 1 if fine_imgs[ij[0]] == fine_imgs[ij[1]] else 0, coarse_pairs)
     )
-    total_cov = _sum_frac(
+    total_cov = sum_frac(
         tuple(
             map(
                 lambda ij: (
@@ -141,10 +141,10 @@ def _lcp_b2_exact_cov(
 
     def _shell_cov(e: int) -> Fraction:
         k_shell = b + e
-        return _sum_frac(
+        return sum_frac(
             tuple(
                 map(
-                    lambda ij: _ramanujan_shell_char_sum(
+                    lambda ij: ramanujan_shell_char_sum(
                         p, k_shell, fine_imgs[ij[0]], fine_imgs[ij[1]]
                     ),
                     coarse_pairs,
@@ -158,17 +158,17 @@ def _lcp_b2_exact_cov(
 
 def _four_regime_arch_ratio(p: int, b: int, d: int, s_total: int, q0: Fraction) -> Fraction:
     """Exact same-sum off-diagonal carry covariance ratio (normalised by coarse diagonal mass)."""
-    words = _all_pos_words_of_sum(b, s_total)
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    words = all_pos_words_of_sum(b, s_total)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     mod = pb * pd
-    weights = tuple(map(lambda w: _geom_word_raw(q0, w), words))
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    weights = tuple(map(lambda w: geom_word_raw(q0, w), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
     idx_pairs = tuple(
         filter(lambda ij: ij[0] != ij[1], product(range(len(words)), repeat=2))
     )
-    off_cov = _sum_frac(
+    off_cov = sum_frac(
         tuple(
             map(
                 lambda ij: weights[ij[0]]
@@ -181,7 +181,7 @@ def _four_regime_arch_ratio(p: int, b: int, d: int, s_total: int, q0: Fraction) 
             )
         )
     )
-    diag_coarse = _sum_frac(tuple(map(lambda wt: wt * wt, weights)))
+    diag_coarse = sum_frac(tuple(map(lambda wt: wt * wt, weights)))
     return off_cov / diag_coarse
 
 
@@ -194,17 +194,17 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         def _check_cfg(cfg: Tuple[int, int, int]) -> None:
             p, b, extra = cfg
             s_total = b + extra
-            words = _all_pos_words_of_sum(b, s_total)
+            words = all_pos_words_of_sum(b, s_total)
             self.assertGreater(len(words), 0)
-            p_b1 = _pow_int(p, b - 1)
-            m_vals = tuple(map(lambda w: _syr_word_int(p, w), words))
+            p_b1 = pow_int(p, b - 1)
+            m_vals = tuple(map(lambda w: syr_word_int(p, w), words))
             # Exact recurrence and strict oddness.
             tuple(
                 map(
                     lambda wm: (
                         self.assertEqual(
                             wm[1],
-                            p_b1 + _pow_int(2, wm[0][-1]) * _syr_word_int(p, wm[0][:-1]),
+                            p_b1 + pow_int(2, wm[0][-1]) * syr_word_int(p, wm[0][:-1]),
                         ),
                         self.assertEqual(wm[1] % 2, 1),
                     ),
@@ -214,12 +214,12 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
             # Exhaustive injectivity across all positive words of fixed sum S.
             self.assertEqual(len(frozenset(m_vals)), len(words))
             # Exact modular bridge 2^S * syrPrefixRes == syrWordInt (mod p^M) with M = b + 2.
-            mod = _pow_int(p, b + 2)
-            two_s = _pow_int(2, s_total)
+            mod = pow_int(p, b + 2)
+            two_s = pow_int(2, s_total)
             tuple(
                 map(
                     lambda wm: self.assertEqual(
-                        (two_s * _syr_residue(p, mod, wm[0][::-1])) % mod,
+                        (two_s * syr_residue(p, mod, wm[0][::-1])) % mod,
                         wm[1] % mod,
                     ),
                     zip(words, m_vals),
@@ -232,12 +232,12 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         def _check_cfg(cfg: Tuple[int, int, int]) -> None:
             p, b, extra = cfg
             s_total = b + extra
-            words = _all_pos_words_of_sum(b, s_total)
-            m_vals = tuple(map(lambda w: _syr_word_int(p, w), words))
+            words = all_pos_words_of_sum(b, s_total)
+            m_vals = tuple(map(lambda w: syr_word_int(p, w), words))
             m_min = _m_b_min_closed(p, b)
             m_max = _m_b_max_closed(p, b, s_total)
-            bound = (_pow_int(p, b - 1) - _pow_int(2, b - 1)) * (
-                _pow_int(2, s_total - b + 1) - 2
+            bound = (pow_int(p, b - 1) - pow_int(2, b - 1)) * (
+                pow_int(2, s_total - b + 1) - 2
             )
             # Exact identity at the upper endpoint.
             self.assertEqual((p - 2) * (m_max - m_min), bound)
@@ -259,8 +259,8 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
 
         # Rough threshold counterexample: p=3, b=10, d=1, S=17.
         p_ce, b_ce, d_ce, s_ce = 3, 10, 1, 17
-        two_s_ce = _pow_int(2, s_ce)
-        p_bd_ce = _pow_int(p_ce, b_ce + d_ce)
+        two_s_ce = pow_int(2, s_ce)
+        p_bd_ce = pow_int(p_ce, b_ce + d_ce)
         spread_ce = _m_b_max_closed(p_ce, b_ce, s_ce) - _m_b_min_closed(p_ce, b_ce)
         self.assertEqual(two_s_ce, 131072)
         self.assertEqual(p_bd_ce, 177147)
@@ -268,8 +268,8 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         self.assertEqual(spread_ce, 4869434)
         self.assertGreater(spread_ce, p_bd_ce)
         # Sufficient sharp threshold 2^{S-b+1} <= (p-2) * p^{d+1} fails at S=17 and holds at S<=12.
-        self.assertGreater(_pow_int(2, s_ce - b_ce + 1), (p_ce - 2) * _pow_int(p_ce, d_ce + 1))
-        self.assertLessEqual(_pow_int(2, 12 - b_ce + 1), (p_ce - 2) * _pow_int(p_ce, d_ce + 1))
+        self.assertGreater(pow_int(2, s_ce - b_ce + 1), (p_ce - 2) * pow_int(p_ce, d_ce + 1))
+        self.assertLessEqual(pow_int(2, 12 - b_ce + 1), (p_ce - 2) * pow_int(p_ce, d_ce + 1))
         spread_ok = _m_b_max_closed(p_ce, b_ce, 12) - _m_b_min_closed(p_ce, b_ce)
         self.assertLess(spread_ok, p_bd_ce)
 
@@ -286,14 +286,14 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
             p, b, d, s_total = cfg
             # Confirm sharp Archimedean threshold holds.
             self.assertLessEqual(
-                _pow_int(2, s_total - b + 1), (p - 2) * _pow_int(p, d + 1)
+                pow_int(2, s_total - b + 1), (p - 2) * pow_int(p, d + 1)
             )
-            words = _all_pos_words_of_sum(b, s_total)
-            pb = _pow_int(p, b)
-            pd = _pow_int(p, d)
+            words = all_pos_words_of_sum(b, s_total)
+            pb = pow_int(p, b)
+            pd = pow_int(p, d)
             mod = pb * pd
-            weights = tuple(map(lambda w: _geom_word_raw(q0, w), words))
-            fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+            weights = tuple(map(lambda w: geom_word_raw(q0, w), words))
+            fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
             coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
             # Zero fine collisions among distinct same-sum words.
             self.assertEqual(len(frozenset(fine_imgs)), len(words))
@@ -303,10 +303,10 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
             coarse_pairs = tuple(
                 filter(lambda ij: coarse_imgs[ij[0]] == coarse_imgs[ij[1]], idx_pairs)
             )
-            coarse_mass = _sum_frac(
+            coarse_mass = sum_frac(
                 tuple(map(lambda ij: weights[ij[0]] * weights[ij[1]], coarse_pairs))
             )
-            off_cov = _sum_frac(
+            off_cov = sum_frac(
                 tuple(
                     map(
                         lambda ij: weights[ij[0]]
@@ -329,11 +329,11 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         # p = 3, r = 2, T <= 40, e in {0, 1, 2}.
         def _check_p3(e: int) -> None:
             b = 3
-            mod = _pow_int(3, b + e)
-            div = 2 * _pow_int(3, 1 + e)
+            mod = pow_int(3, b + e)
+            div = 2 * pow_int(3, 1 + e)
             t_sum = 40
             as_vals = tuple(range(1, t_sum))
-            imgs = tuple(map(lambda a: _syr_residue(3, mod, (a, t_sum - a, 1)), as_vals))
+            imgs = tuple(map(lambda a: syr_residue(3, mod, (a, t_sum - a, 1)), as_vals))
             pairs = tuple(product(range(len(as_vals)), repeat=2))
             tuple(
                 map(
@@ -350,11 +350,11 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         # p = 5, r = 4, T <= 110, e in {0, 1}.
         def _check_p5(e: int) -> None:
             b = 3
-            mod = _pow_int(5, b + e)
-            div = 4 * _pow_int(5, 1 + e)
+            mod = pow_int(5, b + e)
+            div = 4 * pow_int(5, 1 + e)
             t_sum = 110
             as_vals = tuple(range(1, t_sum))
-            imgs = tuple(map(lambda a: _syr_residue(5, mod, (a, t_sum - a, 1)), as_vals))
+            imgs = tuple(map(lambda a: syr_residue(5, mod, (a, t_sum - a, 1)), as_vals))
             # Check representative anchored stride and boundary pairs exhaustively across pairs with |a2 - a1| mod 4 == 0.
             mod4_pairs = tuple(
                 filter(
@@ -408,7 +408,7 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         self.assertGreater(_lcp_b2_exact_cov(5, 3, 1, (1,), 102)[0], 0)
 
         # Exact match between direct word-pair enumeration and closed-form triangular-lag formula.
-        def _check_tri(p: int, b: int, d: int, r: int, t_sum: int, suffix: _WordTuple) -> None:
+        def _check_tri(p: int, b: int, d: int, r: int, t_sum: int, suffix: WordTuple) -> None:
             _fc, exact_tot, exact_sh = _lcp_b2_exact_cov(p, b, d, suffix, t_sum)
             theory_tot = _tri_total_value(p, d, r, t_sum)
             theory_sh = tuple(
@@ -453,8 +453,8 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
 
         # Exact sharpness counterexample on balanced 50/50 law with gap G = 10.
         pmf = ((6, Fraction(1, 2)), (16, Fraction(1, 2)))
-        self.assertEqual(_min_bulk_width(pmf, Fraction(2, 3)), 10)
-        self.assertEqual(_min_bulk_width(pmf, Fraction(1, 2)), 0)
+        self.assertEqual(min_bulk_width(pmf, Fraction(2, 3)), 10)
+        self.assertEqual(min_bulk_width(pmf, Fraction(1, 2)), 0)
 
         # Concrete SB #716 bulk_mode_holder_carry_escape_step verification in exact Fraction.
         c_bulk = Fraction(1, 2)
@@ -462,10 +462,10 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         h_b_x0 = Fraction(2, 7)
         tau = Fraction(1, 3)
         h_d_vals = (Fraction(2, 5) * h_b_x0, Fraction(0))
-        self.assertEqual(_sum_frac(mu_bulk), Fraction(1))
+        self.assertEqual(sum_frac(mu_bulk), Fraction(1))
         self.assertLessEqual(mu_bulk[1], c_bulk / 2)
         self.assertGreaterEqual(h_d_vals[0], tau * h_b_x0)
-        h_bd_lower = c_bulk * _sum_frac(
+        h_bd_lower = c_bulk * sum_frac(
             tuple(map(lambda mh: mh[0] * mh[1], zip(mu_bulk, h_d_vals)))
         )
         self.assertGreaterEqual(h_bd_lower, (c_bulk / 2) * tau * h_b_x0)
@@ -488,7 +488,7 @@ class TestDisjointSamesumInjectivityAndArchimedeanModels(unittest.TestCase):
         self.assertEqual(sb677, Fraction(2, 3))
         self.assertGreater(sb677, Fraction(0))
 
-    def test_ast_zero_loop_and_hygiene(self) -> None:
+    def test_ast_zero_loop_and_hygiene_samesum_injectivity_and_archimedean_models(self) -> None:
         src = _SELF_PATH.read_text(encoding="utf-8")
         self.assertNotIn("\u2014", src)
         self.assertIn(f"# APAF Bioinformatics | {_SELF_PATH.name} | Approved |", src)

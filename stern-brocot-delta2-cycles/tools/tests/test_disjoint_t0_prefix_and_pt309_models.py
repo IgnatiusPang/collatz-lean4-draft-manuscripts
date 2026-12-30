@@ -18,7 +18,7 @@ import unittest
 _SELF_PATH = Path(__file__).resolve()
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     """Exact non-negative integer power without imperative loops."""
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
@@ -28,14 +28,14 @@ def _sum_int(vals: Tuple[int, ...]) -> int:
     return reduce(lambda a, b: a + b, vals, 0)
 
 
-def _sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
+def sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
     """Exact sum of a tuple of `Fraction` values."""
     return reduce(lambda a, b: a + b, vals, Fraction(0))
 
 
-def _phi_prime_pow(p: int, m: int) -> int:
+def phi_prime_pow(p: int, m: int) -> int:
     """Euler totient phi(p^m) for prime p and m >= 1."""
-    return (p - 1) * _pow_int(p, m - 1)
+    return (p - 1) * pow_int(p, m - 1)
 
 
 def _exact_joint_prefix_law(
@@ -49,13 +49,13 @@ def _exact_joint_prefix_law(
     Returns (table[y][s], common_den, phi_d) using pure exact integer numerators.
     """
     m = b + d
-    mod_bd = _pow_int(p, m)
-    ol = _phi_prime_pow(p, m)
-    phi_d = _phi_prime_pow(p, d)
+    mod_bd = pow_int(p, m)
+    ol = phi_prime_pow(p, m)
+    phi_d = phi_prime_pow(p, d)
     inv2 = pow(2, -1, mod_bd)
-    r_inv = _pow_int(2, alpha_int)
+    r_inv = pow_int(2, alpha_int)
     r_minus_1 = r_inv - 1
-    norm_factor = _pow_int(r_inv, ol) - 1
+    norm_factor = pow_int(r_inv, ol) - 1
     bits = tuple(sorted(filter(lambda t: (ol >> t) & 1, range(ol.bit_length())), reverse=True))
 
     ch_map = tuple(map(lambda y: ((p * y + 1) * inv2) % mod_bd, range(mod_bd)))
@@ -77,7 +77,7 @@ def _exact_joint_prefix_law(
         ) -> Tuple[Dict[int, Tuple[Tuple[int, ...], ...]], int, int]:
             tbl, cur_mul, cur_sh = state
             half = 1 << (t - 1)
-            wt_hi = _pow_int(r_inv, half)
+            wt_hi = pow_int(r_inv, half)
             prev_s = tbl[t - 1]
             nxt_s = tuple(
                 map(
@@ -107,7 +107,7 @@ def _exact_joint_prefix_law(
             mul = pow(2, sp, mod_bd)
             sh = sp % phi_d
             chunk_len = 1 << t
-            wt = _pow_int(r_inv, ol - sp - chunk_len)
+            wt = pow_int(r_inv, ol - sp - chunk_len)
             chunk = tbl[t]
             nxt = tuple(
                 map(
@@ -167,8 +167,8 @@ def _dft_vec(vals: Tuple[float, ...], mod_d: int) -> Tuple[complex, ...]:
 
 def _ramanujan_norm(p: int, d: int, eta: int) -> float:
     """Exact c_{p^d}(eta) / phi(p^d) closed form."""
-    mod_d = _pow_int(p, d)
-    mod_dm1 = _pow_int(p, d - 1)
+    mod_d = pow_int(p, d)
+    mod_dm1 = pow_int(p, d - 1)
     if eta % mod_d == 0:
         return 1.0
     if eta % mod_dm1 == 0:
@@ -238,19 +238,19 @@ def _pt309_valid_children(u729: int) -> Tuple[Tuple[int, int, int], ...]:
     def _from_a(a: int) -> Tuple[Tuple[int, int, int], ...]:
         def _check_d(d: int) -> Tuple[Tuple[int, int, int], ...]:
             s = a + d - 1
-            p3d = _pow_int(3, d)
-            p2s = _pow_int(2, s)
+            p3d = pow_int(3, d)
+            p2s = pow_int(2, s)
             if p2s <= p3d:
                 return ()
-            num = p2s * u729 - (p3d - _pow_int(2, d))
+            num = p2s * u729 - (p3d - pow_int(2, d))
             if num % p3d != 0:
                 return ()
             w_mod = num // p3d
             # Check intermediate w_j non-divisible by 3 for j = 0..d-1.
             def _inter_ok(j: int) -> bool:
                 dj = j + 1
-                p3j = _pow_int(3, dj)
-                num_j = _pow_int(2, a + j) * u729 - (p3j - _pow_int(2, dj))
+                p3j = pow_int(3, dj)
+                num_j = pow_int(2, a + j) * u729 - (p3j - pow_int(2, dj))
                 return (num_j % p3j == 0) and ((num_j // p3j) % 3 != 0)
 
             if not all(map(_inter_ok, range(d))):
@@ -265,7 +265,7 @@ def _pt309_valid_children(u729: int) -> Tuple[Tuple[int, int, int], ...]:
 class TestT0PrefixSB723(unittest.TestCase):
     """Exact pure-stdlib verification of SB #723 identities and inequalities."""
 
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_t0_prefix_and_pt309_models(self) -> None:
         text = _SELF_PATH.read_text(encoding="utf-8")
         tree = ast.parse(text)
         banned = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -277,8 +277,8 @@ class TestT0PrefixSB723(unittest.TestCase):
         # Verify average over s in G_d matches c_{p^d}(eta) / phi(p^d) exactly for d = 1,2,3 (p=3) and d = 1,2 (p=5).
         def _check_pd(pd: Tuple[int, int]) -> None:
             p, d = pd
-            mod_d = _pow_int(p, d)
-            phi_d = _phi_prime_pow(p, d)
+            mod_d = pow_int(p, d)
+            phi_d = phi_prime_pow(p, d)
             joint, den, _ = _exact_joint_prefix_law(p, 1, 1, d)
             nu_d = tuple(
                 map(
@@ -299,7 +299,7 @@ class TestT0PrefixSB723(unittest.TestCase):
                 expected = _ramanujan_norm(p, d, eta)
                 self.assertAlmostEqual(avg.real, expected, places=12)
                 self.assertAlmostEqual(avg.imag, 0.0, places=12)
-                if d >= 2 and eta % _pow_int(p, d - 1) != 0:
+                if d >= 2 and eta % pow_int(p, d - 1) != 0:
                     self.assertLess(abs(avg), 1e-12)
 
             tuple(map(_check_eta, range(mod_d)))
@@ -413,8 +413,8 @@ class TestT0PrefixSB723(unittest.TestCase):
     def test_step_char_gap_and_subgap_arithmetic(self) -> None:
         # 1 - |tau(theta_j)| >= 4 / 9^d for all d in 1..4 and 1 <= j < phi(3^d).
         def _check_d(d: int) -> None:
-            phi_d = _phi_prime_pow(3, d)
-            rhs = 4.0 / float(_pow_int(9, d))
+            phi_d = phi_prime_pow(3, d)
+            rhs = 4.0 / float(pow_int(9, d))
 
             def _check_j(j: int) -> None:
                 theta = 2.0 * math.pi * float(j) / float(phi_d)
@@ -438,10 +438,10 @@ class TestT0PrefixSB723(unittest.TestCase):
 
         def _check_bd(bd: Tuple[int, int]) -> None:
             b, d = bd
-            mod_b = _pow_int(3, b)
-            mod_d = _pow_int(3, d)
-            phi_b = _phi_prime_pow(3, b)
-            phi_bd = _phi_prime_pow(3, b + d)
+            mod_b = pow_int(3, b)
+            mod_d = pow_int(3, d)
+            phi_b = phi_prime_pow(3, b)
+            phi_bd = phi_prime_pow(3, b + d)
             joint, den, phi_d = _exact_joint_prefix_law(3, 1, b, d)
             units_b = tuple(filter(lambda x: x % 3 != 0, range(mod_b)))
 
@@ -455,7 +455,7 @@ class TestT0PrefixSB723(unittest.TestCase):
                     )
                 )
                 # Exact martingale identity: (1 / 3^d) sum_c H_{b,d}^{pref}(x0 + 3^b c) = H_b(x0).
-                self.assertEqual(_sum_frac(h_pref_c) / Fraction(mod_d), h_b)
+                self.assertEqual(sum_frac(h_pref_c) / Fraction(mod_d), h_b)
 
                 # Joint carry distribution of size 3^d * phi(3^d).
                 kt_joint = tuple(
@@ -501,7 +501,7 @@ class TestT0PrefixSB723(unittest.TestCase):
 class TestMacroOneTailPT309(unittest.TestCase):
     """Exact integer verification of PT #309 certificate, closed forms, and foils."""
 
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_t0_prefix_and_pt309_models_2(self) -> None:
         text = _SELF_PATH.read_text(encoding="utf-8")
         tree = ast.parse(text)
         banned = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -511,14 +511,14 @@ class TestMacroOneTailPT309(unittest.TestCase):
 
     def test_pt309_weight_table_49_exact_bounds(self) -> None:
         self.assertEqual(len(_PT309_WEIGHTS), 49)
-        scale9 = _pow_int(10, 36)
+        scale9 = pow_int(10, 36)
 
         def _check_entry(entry: Tuple[int, int, int]) -> None:
             d, s, w = entry
-            p2 = _pow_int(2, 5 * s)
-            rhs = _pow_int(3, 5 * d) * scale9
-            self.assertLessEqual(_pow_int(w, 9) * p2, rhs)
-            self.assertLess(rhs, _pow_int(w + 1, 9) * p2)
+            p2 = pow_int(2, 5 * s)
+            rhs = pow_int(3, 5 * d) * scale9
+            self.assertLessEqual(pow_int(w, 9) * p2, rhs)
+            self.assertLess(rhs, pow_int(w + 1, 9) * p2)
 
         tuple(map(_check_entry, _PT309_WEIGHTS))
 
@@ -549,12 +549,12 @@ class TestMacroOneTailPT309(unittest.TestCase):
         # and boundary u > 4c for all k in {0, 1, 2}, a >= 2 with 2^{a+k} > 3^{k+1}.
         def _check_ak(ak: Tuple[int, int]) -> None:
             a, k = ak
-            p3 = _pow_int(3, k + 1)
-            p2 = _pow_int(2, a + k)
+            p3 = pow_int(3, k + 1)
+            p2 = pow_int(2, a + k)
             if p2 <= p3:
                 return
             coeff_u = p2 - p3
-            coeff_c = p3 - _pow_int(2, k + 1)
+            coeff_c = p3 - pow_int(2, k + 1)
             self.assertGreaterEqual(4 * coeff_u, coeff_c)
 
         pairs = reduce(
@@ -565,12 +565,12 @@ class TestMacroOneTailPT309(unittest.TestCase):
         tuple(map(_check_ak, pairs))
 
         # Tightest case (a=3, k=2): 5u > 19c holds for u > 4c since 4*5 = 20 > 19.
-        self.assertEqual(_pow_int(2, 5) - _pow_int(3, 3), 5)
-        self.assertEqual(_pow_int(3, 3) - _pow_int(2, 3), 19)
+        self.assertEqual(pow_int(2, 5) - pow_int(3, 3), 5)
+        self.assertEqual(pow_int(3, 3) - pow_int(2, 3), 19)
 
         # Base bound and clean K_pos constants (C_scale = 1).
-        self.assertGreaterEqual(_pow_int(557, 9) * _pow_int(3, 5), _pow_int(2, 90))
-        self.assertLessEqual(_pow_int(43, 5), _pow_int(9, 9))
+        self.assertGreaterEqual(pow_int(557, 9) * pow_int(3, 5), pow_int(2, 90))
+        self.assertLessEqual(pow_int(43, 5), pow_int(9, 9))
         self.assertLessEqual(391 * 557, 2200 * 100)
         self.assertLessEqual(391 * 557 * 9, 20000 * 100)
 
@@ -582,8 +582,8 @@ class TestMacroOneTailPT309(unittest.TestCase):
             def _ok_for_c(c27: int) -> bool:
                 return any(
                     map(
-                        lambda a0: ((_pow_int(2, a0) * b27 - c27) % 3 == 0)
-                        and (((_pow_int(2, a0) * b27 - c27) // 3) % 3 != 0),
+                        lambda a0: ((pow_int(2, a0) * b27 - c27) % 3 == 0)
+                        and (((pow_int(2, a0) * b27 - c27) // 3) % 3 != 0),
                         a0s,
                     )
                 )

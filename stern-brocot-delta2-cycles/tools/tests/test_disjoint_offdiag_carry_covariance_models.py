@@ -12,19 +12,19 @@ import unittest
 
 from . import TOOLS_DIR
 from .test_disjoint_single_speed_holder_models import (
-    _inv_pos,
-    _phi_prime_pow,
-    _pow2_cycle,
-    _pow_int,
-    _sum_frac,
+    inv_pos,
+    phi_prime_pow,
+    pow2_cycle,
+    pow_int,
+    sum_frac,
 )
 from .test_disjoint_windowed_parseval_carry_shell_models import (
-    _WordTuple,
-    _geom_word_raw,
-    _group_sum,
-    _syr_residue,
-    _v_p,
-    _word_space,
+    WordTuple,
+    geom_word_raw,
+    group_sum,
+    syr_residue,
+    v_p,
+    word_space,
 )
 
 _SELF_PATH = Path(TOOLS_DIR) / "tests" / "test_disjoint_offdiag_carry_covariance_models.py"
@@ -39,15 +39,15 @@ _Moments5 = Tuple[
 
 def _normalised_windowed_words(
     p: int, b: int, d: int, k_max: int, s_min: int, q0: Fraction = Fraction(1, 2),
-) -> Tuple[Tuple[_WordTuple, ...], Tuple[Fraction, ...], Tuple[int, ...], Tuple[int, ...]]:
+) -> Tuple[Tuple[WordTuple, ...], Tuple[Fraction, ...], Tuple[int, ...], Tuple[int, ...]]:
     """Return `(words, weights, fine_images, coarse_images)` on mod `p^{b+d}`."""
-    pb = _pow_int(p, b)
-    mod = pb * _pow_int(p, d)
-    words = tuple(filter(lambda w: sum(w) >= s_min, _word_space(b, k_max)))
-    raw = tuple(map(lambda w: _geom_word_raw(q0, w), words))
-    z_win = _sum_frac(raw)
+    pb = pow_int(p, b)
+    mod = pb * pow_int(p, d)
+    words = tuple(filter(lambda w: sum(w) >= s_min, word_space(b, k_max)))
+    raw = tuple(map(lambda w: geom_word_raw(q0, w), words))
+    z_win = sum_frac(raw)
     weights = tuple(map(lambda wt: wt / z_win, raw))
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
     return words, weights, fine_imgs, coarse_imgs
 
@@ -57,23 +57,23 @@ def _two_scale_energies(
 ) -> Tuple[Fraction, Fraction, Fraction, Fraction, Fraction, Fraction]:
     """Return `(fine, coarse, carry_excess, diag, offdiag_carry, offdiag_coarse)`."""
     p_inv_d = Fraction(1, pd)
-    push_fine = _group_sum(tuple(zip(fine_imgs, weights)))
-    push_coarse = _group_sum(tuple(zip(coarse_imgs, weights)))
-    fine_energy = _sum_frac(tuple(map(lambda v: v * v, push_fine.values())))
-    coarse_sum_sq = _sum_frac(tuple(map(lambda v: v * v, push_coarse.values())))
+    push_fine = group_sum(tuple(zip(fine_imgs, weights)))
+    push_coarse = group_sum(tuple(zip(coarse_imgs, weights)))
+    fine_energy = sum_frac(tuple(map(lambda v: v * v, push_fine.values())))
+    coarse_sum_sq = sum_frac(tuple(map(lambda v: v * v, push_coarse.values())))
     coarse_energy = p_inv_d * coarse_sum_sq
     carry_excess = fine_energy - coarse_energy
-    diag = _sum_frac(tuple(map(lambda wt: wt * wt, weights)))
+    diag = sum_frac(tuple(map(lambda wt: wt * wt, weights)))
     offdiag_coarse = coarse_sum_sq - diag
     offdiag_fine = fine_energy - diag
     offdiag_carry = offdiag_fine - p_inv_d * offdiag_coarse
     return fine_energy, coarse_energy, carry_excess, diag, offdiag_carry, offdiag_coarse
 
 
-def _ramanujan_shell_char_sum(p: int, k: int, u: int, v: int) -> int:
+def ramanujan_shell_char_sum(p: int, k: int, u: int, v: int) -> int:
     """Exact multiplicative conductor-`p^k` character sum at `u * v^{-1} mod p^k`."""
-    phi_prev = _phi_prime_pow(p, k - 1) if k >= 2 else 1
-    val = _v_p(u - v, p)
+    phi_prev = phi_prime_pow(p, k - 1) if k >= 2 else 1
+    val = v_p(u - v, p)
     if val >= k:
         return (p - 1) * phi_prev
     if val == k - 1:
@@ -81,10 +81,10 @@ def _ramanujan_shell_char_sum(p: int, k: int, u: int, v: int) -> int:
     return 0
 
 
-def _exact_ord_pow(p: int, b: int) -> int:
+def exact_ord_pow(p: int, b: int) -> int:
     """Exact multiplicative order `ord_{p^b}(2)` for non-Wieferich `p in {3, 5}`."""
     base_ord = 2 if p == 3 else 4
-    return base_ord * _pow_int(p, b - 1)
+    return base_ord * pow_int(p, b - 1)
 
 
 def _binom_coeff(n: int, r: int) -> int:
@@ -122,7 +122,7 @@ def _exact_moment5_step(
         return tuple(
             map(
                 lambda a: fac
-                * _sum_frac(
+                * sum_frac(
                     tuple(
                         map(
                             lambda j: Fraction(_binom_coeff(a, j))
@@ -149,7 +149,7 @@ def _exact_moment5_step(
             vals = tuple(
                 map(
                     lambda a: inner[a][dst]
-                    + _sum_frac(
+                    + sum_frac(
                         tuple(map(lambda j: Fraction(_binom_coeff(a, j)) * mu[j] * w_r[a - j], range(a + 1)))
                     ),
                     range(5),
@@ -175,9 +175,9 @@ def _centred_moments_from_raw(
     return e1, var, mu3, mu4
 
 
-def _exact_joint_sum_dp(p: int, b: int, s_max: int, q0: Fraction) -> Dict[Tuple[int, int], Fraction]:
+def exact_joint_sum_dp(p: int, b: int, s_max: int, q0: Fraction) -> Dict[Tuple[int, int], Fraction]:
     """Exact zero-truncation joint PMF `P(y mod p^b, S_b = s)` for all `s <= s_max`."""
-    mod, inv2, one_m_q, k_cap = _pow_int(p, b), pow(2, -1, _pow_int(p, b)), Fraction(1) - q0, s_max - b + 1
+    mod, inv2, one_m_q, k_cap = pow_int(p, b), pow(2, -1, pow_int(p, b)), Fraction(1) - q0, s_max - b + 1
 
     def _step(cur: Dict[Tuple[int, int], Fraction], step_idx: int) -> Dict[Tuple[int, int], Fraction]:
         rem = b - step_idx - 1
@@ -231,12 +231,12 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
         def _check(cfg: Tuple[int, int, int, int, int]) -> None:
             p, b, d, k_max, s_min = cfg
-            pd = _pow_int(p, d)
-            phi_pb = _phi_prime_pow(p, b)
+            pd = pow_int(p, d)
+            phi_pb = phi_prime_pow(p, b)
             _w, weights, fine_imgs, coarse_imgs = _normalised_windowed_words(
                 p, b, d, k_max, s_min
             )
-            mass = _sum_frac(weights)
+            mass = sum_frac(weights)
             self.assertEqual(mass, Fraction(1))
             _ef, e_coarse, carry_excess, diag, offdiag_carry, _oc = _two_scale_energies(
                 pd, weights, fine_imgs, coarse_imgs
@@ -246,7 +246,7 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
                 (Fraction(1) - Fraction(1, pd)) * diag + offdiag_carry,
             )
             self.assertGreaterEqual(e_coarse, (mass * mass) / (pd * phi_pb))
-            self.assertGreaterEqual(Fraction(pd) * e_coarse, (mass * mass) / _pow_int(p, b))
+            self.assertGreaterEqual(Fraction(pd) * e_coarse, (mass * mass) / pow_int(p, b))
 
         tuple(map(_check, cases))
 
@@ -255,8 +255,8 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
         def _check(cfg: Tuple[int, int, int, int, int]) -> None:
             p, b, d, k_max, s_min = cfg
-            pd = _pow_int(p, d)
-            phi_top = _phi_prime_pow(p, b + d)
+            pd = pow_int(p, d)
+            phi_top = phi_prime_pow(p, b + d)
             _w, weights, fine_imgs, coarse_imgs = _normalised_windowed_words(
                 p, b, d, k_max, s_min
             )
@@ -273,29 +273,29 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
             # Verify exact trichotomy formula on every shell k = b+1..b+d.
             def _shell_sum(k: int) -> Fraction:
-                return _sum_frac(
+                return sum_frac(
                     tuple(
                         map(
                             lambda ij: weights[ij[0]]
                             * weights[ij[1]]
-                            * _ramanujan_shell_char_sum(p, k, fine_imgs[ij[0]], fine_imgs[ij[1]]),
+                            * ramanujan_shell_char_sum(p, k, fine_imgs[ij[0]], fine_imgs[ij[1]]),
                             pairs,
                         )
                     )
                 )
 
-            shell_total = _sum_frac(tuple(map(_shell_sum, range(b + 1, b + d + 1))))
+            shell_total = sum_frac(tuple(map(_shell_sum, range(b + 1, b + d + 1))))
             self.assertEqual(shell_total, Fraction(phi_top) * offdiag_carry)
 
             # Direct check of trichotomy values for k = b+1.
             k1 = b + 1
-            phi_b = _phi_prime_pow(p, b)
-            self.assertEqual(_ramanujan_shell_char_sum(p, k1, 1, 1), (p - 1) * phi_b)
+            phi_b = phi_prime_pow(p, b)
+            self.assertEqual(ramanujan_shell_char_sum(p, k1, 1, 1), (p - 1) * phi_b)
             self.assertEqual(
-                _ramanujan_shell_char_sum(p, k1, 1, 1 + _pow_int(p, b)), -phi_b
+                ramanujan_shell_char_sum(p, k1, 1, 1 + pow_int(p, b)), -phi_b
             )
             self.assertEqual(
-                _ramanujan_shell_char_sum(p, k1, 1, 1 + _pow_int(p, b - 1)), 0
+                ramanujan_shell_char_sum(p, k1, 1, 1 + pow_int(p, b - 1)), 0
             )
 
         tuple(map(_check, cases))
@@ -307,11 +307,11 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
         def _check_case(cfg: Tuple[int, int, int]) -> None:
             p, b, d = cfg
-            pb = _pow_int(p, b)
+            pb = pow_int(p, b)
             pb1 = pb * p
-            pd = _pow_int(p, d)
+            pd = pow_int(p, d)
             mod = pb * pd
-            ord_pb = _exact_ord_pow(p, b)
+            ord_pb = exact_ord_pow(p, b)
             prefix = tuple(map(lambda i: 1 + (i % 2), range(b - 1)))
             m_vals = tuple(filter(lambda m: m % p != 0, range(1, p)))
             wu, wv = Fraction(1, 3), Fraction(2, 3)
@@ -319,19 +319,19 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
             def _check_m(m: int) -> None:
                 u = prefix + (1,)
                 v = prefix + (1 + m * ord_pb,)
-                fu = _syr_residue(p, mod, u)
-                fv = _syr_residue(p, mod, v)
+                fu = syr_residue(p, mod, u)
+                fv = syr_residue(p, mod, v)
                 self.assertEqual(fu % pb, fv % pb)
                 self.assertNotEqual(fu % pb1, fv % pb1)
                 self.assertNotEqual(fu, fv)
                 pair_offdiag = wu * wv * (Fraction(0) - Fraction(1, pd))
                 self.assertEqual(pair_offdiag, -Fraction(1, pd) * wu * wv)
                 self.assertLess(pair_offdiag, Fraction(0))
-                sh1 = wu * wv * _ramanujan_shell_char_sum(p, b + 1, fu, fv)
-                self.assertEqual(sh1, -Fraction(_phi_prime_pow(p, b)) * wu * wv)
+                sh1 = wu * wv * ramanujan_shell_char_sum(p, b + 1, fu, fv)
+                self.assertEqual(sh1, -Fraction(phi_prime_pow(p, b)) * wu * wv)
                 self.assertLess(sh1, Fraction(0))
                 if d >= 2:
-                    sh2 = wu * wv * _ramanujan_shell_char_sum(p, b + 2, fu, fv)
+                    sh2 = wu * wv * ramanujan_shell_char_sum(p, b + 2, fu, fv)
                     self.assertEqual(sh2, Fraction(0))
 
             tuple(map(_check_m, m_vals))
@@ -340,17 +340,17 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
         # Contrast with p | m: at p = 3, m = 3 (shift +6 at b = 1, and 3 * ord_{3^b}(2) generally).
         u1, v1 = (1,), (1 + 6,)
-        self.assertEqual(_syr_residue(3, 9, u1), _syr_residue(3, 9, v1))
-        ord_9 = _exact_ord_pow(3, 2)
+        self.assertEqual(syr_residue(3, 9, u1), syr_residue(3, 9, v1))
+        ord_9 = exact_ord_pow(3, 2)
         u2, v2 = (1, 1), (1, 1 + 3 * ord_9)
-        self.assertEqual(_syr_residue(3, 27, u2), _syr_residue(3, 27, v2))
+        self.assertEqual(syr_residue(3, 27, u2), syr_residue(3, 27, v2))
 
     def test_syracuse_negative_vs_sb677_positive_offdiag_carry_contrast(self) -> None:
         cases = ((3, 2, 1, 3, 2), (3, 3, 1, 3, 3), (5, 2, 1, 5, 2))
 
         def _check(cfg: Tuple[int, int, int, int, int]) -> None:
             p, b, d, k_max, s_min = cfg
-            pd = _pow_int(p, d)
+            pd = pow_int(p, d)
             _w, weights, fine_imgs, coarse_imgs = _normalised_windowed_words(
                 p, b, d, k_max, s_min
             )
@@ -371,8 +371,8 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
     def test_offdiag_carry_to_csr2_and_markov_good_parents_transfer(self) -> None:
         def _check_transfer(p: int, b: int, d: int, k_max: int, s_min: int) -> None:
-            pb = _pow_int(p, b)
-            pd = _pow_int(p, d)
+            pb = pow_int(p, b)
+            pd = pow_int(p, d)
             _w, weights, fine_imgs, coarse_imgs = _normalised_windowed_words(
                 p, b, d, k_max, s_min
             )
@@ -387,13 +387,13 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
             self.assertLess(csr_2, csr_diag_only)
 
             # Weighted Renyi-2 and Markov good-parent floor on coarse fibres.
-            nu_map = _group_sum(tuple(zip(coarse_imgs, weights)))
-            sum_nu_sq = _sum_frac(tuple(map(lambda v: v * v, nu_map.values())))
+            nu_map = group_sum(tuple(zip(coarse_imgs, weights)))
+            sum_nu_sq = sum_frac(tuple(map(lambda v: v * v, nu_map.values())))
             parents = tuple(sorted(nu_map.keys()))
 
             def _fibre_renyi2(x0: int) -> Fraction:
                 nu_x = nu_map[x0]
-                f_map = _group_sum(
+                f_map = group_sum(
                     tuple(
                         map(
                             lambda iw: (fine_imgs[iw[0]], iw[1] / nu_x),
@@ -401,17 +401,17 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
                         )
                     )
                 )
-                return _sum_frac(tuple(map(lambda m: m * m, f_map.values())))
+                return sum_frac(tuple(map(lambda m: m * m, f_map.values())))
 
             renyi_by_x = dict(map(lambda x0: (x0, _fibre_renyi2(x0)), parents))
-            weighted_renyi2 = _sum_frac(
+            weighted_renyi2 = sum_frac(
                 tuple(map(lambda x0: (nu_map[x0] ** 2) * renyi_by_x[x0], parents))
             ) / sum_nu_sq
             self.assertEqual(weighted_renyi2, (Fraction(1) + csr_2) / pd)
 
             eta = Fraction(1, 3)
             theta = (csr_2 / pd) / eta
-            good_mass = _sum_frac(
+            good_mass = sum_frac(
                 tuple(
                     map(
                         lambda x0: (nu_map[x0] ** 2) / sum_nu_sq,
@@ -437,11 +437,11 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
         q0 = Fraction(1, 2)
 
         def _check_pb(p: int, b: int) -> None:
-            mod = _pow_int(p, b)
+            mod = pow_int(p, b)
             inv2 = pow(2, -1, mod)
-            length = _phi_prime_pow(p, b)
-            cyc = _pow2_cycle(mod, length)
-            inv_c = _inv_pos(cyc)
+            length = phi_prime_pow(p, b)
+            cyc = pow2_cycle(mod, length)
+            inv_c = inv_pos(cyc)
             init: _Moments5 = (
                 dict(map(lambda v: (v, Fraction(1) if v == 1 else Fraction(0)), cyc)),
                 dict(map(lambda v: (v, Fraction(0)), cyc)),
@@ -456,10 +456,10 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
             )
             # Exact conditional sum DP for window [lo, hi] -> [lo + 1, hi + 1].
             lo, hi = b, b + 3
-            dp = _exact_joint_sum_dp(p, b, hi + 1, q0)
+            dp = exact_joint_sum_dp(p, b, hi + 1, q0)
 
             def _win_prob(y: int, a: int, z: int) -> Fraction:
-                num = _sum_frac(tuple(map(lambda s: dp.get((y, s), Fraction(0)), range(a, z + 1))))
+                num = sum_frac(tuple(map(lambda s: dp.get((y, s), Fraction(0)), range(a, z + 1))))
                 return num / m0[y]
 
             off_shell = tuple(filter(lambda y: y % p != 1, cyc))
@@ -494,10 +494,10 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
 
     def test_mod243_exact_argmin_79_and_four_regime_shannon_brackets(self) -> None:
         p, b = 3, 5
-        mod = _pow_int(p, b)
-        length = _phi_prime_pow(p, b)
-        cyc = _pow2_cycle(mod, length)
-        inv_c = _inv_pos(cyc)
+        mod = pow_int(p, b)
+        length = phi_prime_pow(p, b)
+        cyc = pow2_cycle(mod, length)
+        inv_c = inv_pos(cyc)
         w_int = tuple(map(lambda r: 1 << (length - r), range(1, length + 1)))
         h0 = tuple(map(lambda v: 1 if v == 1 else 0, cyc))
         h_final = reduce(
@@ -510,7 +510,7 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
         argmin_idx = min(range(length), key=lambda idx: h_final[idx])
         u_min = cyc[argmin_idx]
         self.assertEqual(u_min, 79)
-        self.assertEqual(_v_p(u_min + 2, 3), 4)
+        self.assertEqual(v_p(u_min + 2, 3), 4)
         self.assertEqual(Fraction(h_final[argmin_idx], denom), min(map(lambda x: Fraction(x, denom), h_final)))
 
         # Four-regime exact integer shannonCap brackets.
@@ -520,7 +520,7 @@ class TestDisjointOffdiagCarryCovarianceModels(unittest.TestCase):
         self.assertLess(256, 729)
         self.assertLess(4, 5)
 
-    def test_ast_zero_loop_and_hygiene(self) -> None:
+    def test_ast_zero_loop_and_hygiene_offdiag_carry_covariance_models(self) -> None:
         src = _SELF_PATH.read_text(encoding="utf-8")
         self.assertNotIn("\u2014", src)
         self.assertIn(f"# APAF Bioinformatics | {_SELF_PATH.name} | Approved |", src)

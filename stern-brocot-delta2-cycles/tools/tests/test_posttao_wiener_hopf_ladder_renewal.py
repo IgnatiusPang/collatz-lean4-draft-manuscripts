@@ -184,7 +184,7 @@ class TestPostTaoWienerHopfLadderRenewal(unittest.TestCase):
     def tearDown(self) -> None:
         getcontext().prec = self._prev_prec
 
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_wiener_hopf_ladder_renewal(self) -> None:
         src = pathlib.Path(__file__).resolve().read_text(encoding="utf-8")
         tree = ast.parse(src)
         banned = (

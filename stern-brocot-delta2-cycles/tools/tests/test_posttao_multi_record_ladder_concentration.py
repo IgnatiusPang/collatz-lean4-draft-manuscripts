@@ -242,7 +242,7 @@ def _check_ast_hygiene(path: pathlib.Path) -> tuple[int, int, int]:
 
 
 class TestPostTaoMultiRecordLadderConcentration(unittest.TestCase):
-    def test_01_ast_hygiene_and_isolation(self) -> None:
+    def test_01_ast_hygiene_and_isolation_multi_record_ladder_concentration(self) -> None:
         bad, gctx, em = _check_ast_hygiene(pathlib.Path(__file__))
         self.assertEqual(bad, 0)
         self.assertEqual(gctx, 0)

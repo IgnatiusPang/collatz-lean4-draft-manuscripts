@@ -121,7 +121,7 @@ def verify_ast_zero_loop(script_path):
 class TestT0PrefixStretchedLogSublinear(unittest.TestCase):
     """Pure-stdlib exact arithmetic verification for SB #728."""
 
-    def test_ast_zero_loop_and_hygiene(self):
+    def test_ast_zero_loop_and_hygiene_t0_prefix_stretched_log_sublinear(self):
         audit = verify_ast_zero_loop(__file__)
         self.assertEqual(audit["loop_or_comp_nodes"], 0)
         self.assertEqual(audit["getcontext_nodes"], 0)

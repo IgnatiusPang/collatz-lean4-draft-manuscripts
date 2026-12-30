@@ -19,7 +19,7 @@ import unittest
 _SELF_PATH = Path(__file__).resolve()
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     """Exact non-negative integer power without imperative loops."""
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
@@ -29,14 +29,14 @@ def _sum_int(vals: Tuple[int, ...]) -> int:
     return reduce(lambda a, b: a + b, vals, 0)
 
 
-def _sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
+def sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
     """Exact sum of a tuple of `Fraction` values."""
     return reduce(lambda a, b: a + b, vals, Fraction(0))
 
 
-def _phi_prime_pow(p: int, m: int) -> int:
+def phi_prime_pow(p: int, m: int) -> int:
     """Euler totient phi(p^m) for prime p and m >= 1."""
-    return (p - 1) * _pow_int(p, m - 1)
+    return (p - 1) * pow_int(p, m - 1)
 
 
 def _multiplicative_order(a: int, mod: int) -> int:
@@ -64,11 +64,11 @@ def _syr_iter_offset(mod_q: int, inv2: int, lengths: Tuple[int, ...]) -> int:
 def _exact_prefix_dist_p3_a1(b: int, d: int) -> Tuple[Dict[int, Fraction], Fraction]:
     """Exact prefix probability law P_{b,d}(w) for p=3, alpha=1 via cyclic resolvent."""
     m = b + d
-    mod_q = _pow_int(3, m)
-    ol = _phi_prime_pow(3, m)
+    mod_q = pow_int(3, m)
+    ol = phi_prime_pow(3, m)
     inv2 = pow(2, -1, mod_q)
     r_inv = 2
-    norm_factor = _pow_int(r_inv, ol) - 1
+    norm_factor = pow_int(r_inv, ol) - 1
     bits = tuple(sorted(filter(lambda t: (ol >> t) & 1, range(ol.bit_length())), reverse=True))
     ch_map = tuple(map(lambda y: ((3 * y + 1) * inv2) % mod_q, range(mod_q)))
     zeros = tuple(itertools.repeat(0, mod_q))
@@ -81,7 +81,7 @@ def _exact_prefix_dist_p3_a1(b: int, d: int) -> Tuple[Dict[int, Fraction], Fract
         ) -> Tuple[Dict[int, Tuple[int, ...]], int]:
             tbl, cur_mul = state
             half = 1 << (t - 1)
-            wt_hi = _pow_int(r_inv, half)
+            wt_hi = pow_int(r_inv, half)
             prev_s = tbl[t - 1]
             nxt_s = tuple(
                 map(
@@ -99,7 +99,7 @@ def _exact_prefix_dist_p3_a1(b: int, d: int) -> Tuple[Dict[int, Fraction], Fract
             arr, sp = acc
             mul = pow(2, sp, mod_q)
             chunk_len = 1 << t
-            wt = _pow_int(r_inv, ol - sp - chunk_len)
+            wt = pow_int(r_inv, ol - sp - chunk_len)
             chunk = tbl[t]
             nxt = tuple(
                 map(
@@ -128,7 +128,7 @@ def _exact_prefix_dist_p3_a1(b: int, d: int) -> Tuple[Dict[int, Fraction], Fract
 
     final_num, final_den = reduce(_step, range(b), (init_state, 1))
     probs = dict(map(lambda y: (y, Fraction(final_num[y], final_den)), range(mod_q)))
-    total = _sum_frac(tuple(probs.values()))
+    total = sum_frac(tuple(probs.values()))
     return (probs, total)
 
 
@@ -153,10 +153,10 @@ def _dirichlet_weight_set(in_set, sigma: float, n_max: int) -> float:
 
 def _dirichlet_weight_frac(in_set, sigma_int: int, n_max: int) -> Fraction:
     """Exact Fraction finite-N Dirichlet weight for integer sigma >= 0."""
-    return _sum_frac(
+    return sum_frac(
         tuple(
             map(
-                lambda n: Fraction(1, _pow_int(n, sigma_int)) if in_set(n) else Fraction(0),
+                lambda n: Fraction(1, pow_int(n, sigma_int)) if in_set(n) else Fraction(0),
                 range(1, n_max + 1),
             )
         )
@@ -178,7 +178,7 @@ def _syr_odd_c(c: int, x: int) -> int:
 class TestSubBudgetSB724(unittest.TestCase):
     """Exact pure-stdlib verification of SB #724 bounds, CLT barrier, and Wieferich Q2."""
 
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_subbudget_and_pt310_models(self) -> None:
         text = _SELF_PATH.read_text(encoding="utf-8")
         tree = ast.parse(text)
         banned = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -192,8 +192,8 @@ class TestSubBudgetSB724(unittest.TestCase):
         # Also verify exact unit normalisation and zero probability on 3 | w.
         def _check_bd(bd: Tuple[int, int]) -> None:
             b, d = bd
-            mod_q = _pow_int(3, b + d)
-            phi_q = _phi_prime_pow(3, b + d)
+            mod_q = pow_int(3, b + d)
+            phi_q = phi_prime_pow(3, b + d)
             probs, total = _exact_prefix_dist_p3_a1(b, d)
             self.assertEqual(total, Fraction(1))
             self.assertTrue(all(map(lambda w: probs[w] == Fraction(0), filter(lambda w: w % 3 == 0, range(mod_q)))))
@@ -201,7 +201,7 @@ class TestSubBudgetSB724(unittest.TestCase):
             # Compute exact H_{b,d}^{pref}(w) = (2/3) * Q * P_{b,d}(w) on units.
             units = tuple(filter(lambda w: w % 3 != 0, range(mod_q)))
             h_vals = tuple(map(lambda w: Fraction(phi_q) * probs[w], units))
-            self.assertEqual(_sum_frac(h_vals) / Fraction(phi_q), Fraction(1))
+            self.assertEqual(sum_frac(h_vals) / Fraction(phi_q), Fraction(1))
 
             # Exact split identity check on every unit w.
             g_vals = tuple(map(lambda w: Fraction(mod_q) * probs[w], range(mod_q)))
@@ -233,7 +233,7 @@ class TestSubBudgetSB724(unittest.TestCase):
         # Exact Fraction check of g_{D,S}(w) = Q * 2^{-S} * |F_{D,S}(w)| on b=2, d=1.
         b = 2
         d = 1
-        mod_q = _pow_int(3, b + d)
+        mod_q = pow_int(3, b + d)
         inv2 = pow(2, -1, mod_q)
         max_k = 6
         tuples_all = tuple(
@@ -253,13 +253,13 @@ class TestSubBudgetSB724(unittest.TestCase):
                         )
                     )
                 )
-                g_s = Fraction(mod_q * hits, _pow_int(2, s_val))
+                g_s = Fraction(mod_q * hits, pow_int(2, s_val))
                 a_s = min(g_s, Fraction(b))
                 c_s = g_s - a_s
                 self.assertEqual(a_s + c_s, g_s)
                 return g_s
 
-            total_g = _sum_frac(tuple(map(_sum_s, range(b, 6 * b + 1))))
+            total_g = sum_frac(tuple(map(_sum_s, range(b, 6 * b + 1))))
             self.assertGreaterEqual(total_g, Fraction(0))
 
         tuple(map(_check_w, filter(lambda w: w % 3 != 0, range(mod_q))))
@@ -302,12 +302,12 @@ class TestSubBudgetSB724(unittest.TestCase):
     def test_sharp_shifted_clt_lower_bound(self) -> None:
         # For d >= 1, theta_1 = pi / 3^{d-1}, |tau(theta_1)|^b = (5 - 4 cos(pi / 3^{d-1}))^{-b/2}.
         def _check_d(d: int) -> None:
-            theta_1 = math.pi / float(_pow_int(3, d - 1))
+            theta_1 = math.pi / float(pow_int(3, d - 1))
             tau_abs = 1.0 / math.sqrt(5.0 - 4.0 * math.cos(theta_1))
             self.assertGreater(tau_abs, 0.0)
             self.assertLess(tau_abs, 1.0)
             gap = 1.0 - tau_abs
-            self.assertGreaterEqual(gap, 4.0 / float(_pow_int(9, d)) - 1e-15)
+            self.assertGreaterEqual(gap, 4.0 / float(pow_int(9, d)) - 1e-15)
             # Check polynomial-block persistence: at d = 4, |tau|^100 ~ 0.263 > 0.25; at d = 5, > 0.85.
             if d == 4:
                 self.assertGreater(tau_abs ** 100, 0.25)
@@ -315,7 +315,7 @@ class TestSubBudgetSB724(unittest.TestCase):
                 self.assertGreater(tau_abs ** 100, 0.85)
             # Check asymptotic ratio gap / (9*pi^2 / 9^d) -> 1 as d grows.
             if d >= 6:
-                asym = (9.0 * (math.pi ** 2)) / float(_pow_int(9, d))
+                asym = (9.0 * (math.pi ** 2)) / float(pow_int(9, d))
                 self.assertAlmostEqual(gap / asym, 1.0, delta=1e-2)
 
         tuple(map(_check_d, (1, 2, 3, 4, 5, 6, 8)))
@@ -368,7 +368,7 @@ class TestSubBudgetSB724(unittest.TestCase):
 class TestDirichletBridgePT310(unittest.TestCase):
     """Exact pure-stdlib verification of PT #310 Abel summation, dichotomy, and escape caps."""
 
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_subbudget_and_pt310_models_2(self) -> None:
         text = _SELF_PATH.read_text(encoding="utf-8")
         tree = ast.parse(text)
         banned = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -443,7 +443,7 @@ class TestDirichletBridgePT310(unittest.TestCase):
                 map(
                     lambda s_int: self.assertEqual(
                         _dirichlet_weight_frac(in_basin, s_int, 300),
-                        Fraction(1, _pow_int(b, s_int)),
+                        Fraction(1, pow_int(b, s_int)),
                     ),
                     (0, 1, 2, 3),
                 )

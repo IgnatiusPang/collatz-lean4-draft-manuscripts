@@ -14,33 +14,33 @@ import unittest
 
 from . import TOOLS_DIR
 from .test_disjoint_single_speed_holder_models import (
-    _inv_pos,
-    _phi_prime_pow,
-    _pow2_cycle,
-    _pow_int,
-    _sum_frac,
-    _syracuse_joint_dist,
+    inv_pos,
+    phi_prime_pow,
+    pow2_cycle,
+    pow_int,
+    sum_frac,
+    syracuse_joint_dist,
 )
 
 _SELF_PATH = Path(TOOLS_DIR) / "tests" / "test_disjoint_windowed_parseval_carry_shell_models.py"
-_WordTuple = Tuple[int, ...]
+WordTuple = Tuple[int, ...]
 
 
-def _word_space(b: int, k_max: int) -> Tuple[_WordTuple, ...]:
+def word_space(b: int, k_max: int) -> Tuple[WordTuple, ...]:
     return tuple(product(range(1, k_max + 1), repeat=b))
 
 
-def _geom_word_raw(q0: Fraction, word: _WordTuple) -> Fraction:
+def geom_word_raw(q0: Fraction, word: WordTuple) -> Fraction:
     b = len(word)
     return ((Fraction(1) - q0) ** b) * (q0 ** (sum(word) - b))
 
 
-def _syr_residue(p: int, mod: int, word: _WordTuple) -> int:
+def syr_residue(p: int, mod: int, word: WordTuple) -> int:
     inv2 = pow(2, -1, mod)
     return reduce(lambda y, k: ((p * y + 1) * pow(inv2, k, mod)) % mod, word, 0)
 
 
-def _group_sum(items: Tuple[Tuple[int, Fraction], ...]) -> Dict[int, Fraction]:
+def group_sum(items: Tuple[Tuple[int, Fraction], ...]) -> Dict[int, Fraction]:
     def _acc(acc: Dict[int, Fraction], kv: Tuple[int, Fraction]) -> Dict[int, Fraction]:
         acc[kv[0]] = acc.get(kv[0], Fraction(0)) + kv[1]
         return acc
@@ -61,12 +61,12 @@ def _group_sum_pair(
     return reduce(_acc, items, {})
 
 
-def _v_p(n: int, p: int) -> int:
+def v_p(n: int, p: int) -> int:
     if n == 0:
         return 10**9
     if n % p != 0:
         return 0
-    return 1 + _v_p(n // p, p)
+    return 1 + v_p(n // p, p)
 
 
 def _dft_values(vals: Tuple[float, ...]) -> Tuple[complex, ...]:
@@ -90,12 +90,12 @@ def _coarse_carry_split_exact(
     dist_y: Dict[int, Fraction],
 ) -> Tuple[Fraction, Fraction, Fraction, Fraction, Fraction]:
     """Return `(e_total, e_coarse, e_carry, weighted_var, csr_2)` for a probability map on mod `p^{b+d}`."""
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     p_inv_d = Fraction(1, pd)
-    sum_p_sq = _sum_frac(tuple(map(lambda v: v * v, dist_y.values())))
-    nu_map = _group_sum(tuple(map(lambda kv: (kv[0] % pb, kv[1]), dist_y.items())))
-    sum_nu_sq = _sum_frac(tuple(map(lambda v: v * v, nu_map.values())))
+    sum_p_sq = sum_frac(tuple(map(lambda v: v * v, dist_y.values())))
+    nu_map = group_sum(tuple(map(lambda kv: (kv[0] % pb, kv[1]), dist_y.items())))
+    sum_nu_sq = sum_frac(tuple(map(lambda v: v * v, nu_map.values())))
     e_coarse = p_inv_d * sum_nu_sq
     e_carry = sum_p_sq - e_coarse
 
@@ -104,19 +104,19 @@ def _coarse_carry_split_exact(
         c_probs = tuple(
             map(lambda kv: kv[1] / nu_x, filter(lambda kv: kv[0] % pb == x0, dist_y.items()))
         )
-        return (nu_x * nu_x) * (_sum_frac(tuple(map(lambda m: m * m, c_probs))) - p_inv_d)
+        return (nu_x * nu_x) * (sum_frac(tuple(map(lambda m: m * m, c_probs))) - p_inv_d)
 
-    weighted_var = _sum_frac(tuple(map(_fibre_var, sorted(nu_map.keys()))))
+    weighted_var = sum_frac(tuple(map(_fibre_var, sorted(nu_map.keys()))))
     csr_2 = e_carry / e_coarse
     return sum_p_sq, e_coarse, e_carry, weighted_var, csr_2
 
 
 def _syracuse_unit_dist_exact(p: int, b: int, d: int, alpha_int: int) -> Dict[int, Fraction]:
     """Exact marginal distribution `P(y mod p^{b+d})` from the stationary Syracuse joint law."""
-    pb = _pow_int(p, b)
-    joint = _syracuse_joint_dist(p, b, d, alpha_int)
-    by_y = _group_sum(tuple(map(lambda kv: (kv[0][0] + pb * kv[0][1], kv[1]), joint.items())))
-    total = _sum_frac(tuple(by_y.values()))
+    pb = pow_int(p, b)
+    joint = syracuse_joint_dist(p, b, d, alpha_int)
+    by_y = group_sum(tuple(map(lambda kv: (kv[0][0] + pb * kv[0][1], kv[1]), joint.items())))
+    total = sum_frac(tuple(by_y.values()))
     return dict(map(lambda kv: (kv[0], kv[1] / total), by_y.items()))
 
 
@@ -181,18 +181,18 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
     """Exact `Fraction` unit tests for Wave 4 Parseval carry shells and `SB #714`."""
 
     def _check_additive_case(self, p: int, b: int, d: int) -> None:
-        mod = _pow_int(p, b + d)
-        pd = _pow_int(p, d)
+        mod = pow_int(p, b + d)
+        pd = pow_int(p, d)
         dist_y = _syracuse_unit_dist_exact(p, b, d, 1)
-        self.assertEqual(_sum_frac(tuple(dist_y.values())), Fraction(1))
+        self.assertEqual(sum_frac(tuple(dist_y.values())), Fraction(1))
 
         sum_p_sq, e_coarse, e_carry, weighted_var, csr_2 = _coarse_carry_split_exact(
             p, b, d, dist_y
         )
         self.assertEqual(e_carry, weighted_var)
         self.assertGreaterEqual(e_carry, Fraction(0))
-        nu_map = _group_sum(tuple(map(lambda kv: (kv[0] % _pow_int(p, b), kv[1]), dist_y.items())))
-        sum_nu_sq = _sum_frac(tuple(map(lambda v: v * v, nu_map.values())))
+        nu_map = group_sum(tuple(map(lambda kv: (kv[0] % pow_int(p, b), kv[1]), dist_y.items())))
+        sum_nu_sq = sum_frac(tuple(map(lambda v: v * v, nu_map.values())))
         self.assertEqual(csr_2, Fraction(pd) * (sum_p_sq / sum_nu_sq) - Fraction(1))
 
         # Exact additive DFT check across conductor shells k = 0..b+d.
@@ -201,7 +201,7 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
         energies = tuple(map(lambda h: (h.real * h.real + h.imag * h.imag) / float(mod), hats))
 
         def _shell_k(xi: int) -> int:
-            return 0 if xi == 0 else (b + d) - min(_v_p(xi, p), b + d)
+            return 0 if xi == 0 else (b + d) - min(v_p(xi, p), b + d)
 
         shell_sums = tuple(
             map(
@@ -224,11 +224,11 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
         self._check_additive_case(3, 2, 2)
 
     def _check_multiplicative_case(self, p: int, b: int, d: int) -> None:
-        mod = _pow_int(p, b + d)
-        pd = _pow_int(p, d)
-        phi_m = _phi_prime_pow(p, b + d)
+        mod = pow_int(p, b + d)
+        pd = pow_int(p, d)
+        phi_m = phi_prime_pow(p, b + d)
         # g = 2 is a primitive root mod 3^k and mod 5^k for all k >= 1.
-        cyc = _pow2_cycle(mod, phi_m)
+        cyc = pow2_cycle(mod, phi_m)
         dist_y = _syracuse_unit_dist_exact(p, b, d, 1)
         self.assertEqual(set(dist_y.keys()).issubset(set(cyc)), True)
 
@@ -260,20 +260,20 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
     def test_word_pushforward_diag_offdiag_split(self) -> None:
         q0 = Fraction(1, 2)
         p, b, k_max = 3, 2, 3
-        mod = _pow_int(p, b + 1)
-        all_words = _word_space(b, k_max)
+        mod = pow_int(p, b + 1)
+        all_words = word_space(b, k_max)
         win_words = tuple(filter(lambda w: sum(w) >= 4, all_words))
-        raw_weights = tuple(map(lambda w: _geom_word_raw(q0, w), win_words))
-        z_win = _sum_frac(raw_weights)
+        raw_weights = tuple(map(lambda w: geom_word_raw(q0, w), win_words))
+        z_win = sum_frac(raw_weights)
         norm_weights = tuple(map(lambda wt: wt / z_win, raw_weights))
-        images = tuple(map(lambda w: _syr_residue(p, mod, w), win_words))
+        images = tuple(map(lambda w: syr_residue(p, mod, w), win_words))
 
-        push = _group_sum(tuple(zip(images, norm_weights)))
-        self.assertEqual(_sum_frac(tuple(push.values())), Fraction(1))
-        lhs = _sum_frac(tuple(map(lambda v: v * v, push.values())))
-        diag = _sum_frac(tuple(map(lambda wt: wt * wt, norm_weights)))
+        push = group_sum(tuple(zip(images, norm_weights)))
+        self.assertEqual(sum_frac(tuple(push.values())), Fraction(1))
+        lhs = sum_frac(tuple(map(lambda v: v * v, push.values())))
+        diag = sum_frac(tuple(map(lambda wt: wt * wt, norm_weights)))
         idx_pairs = tuple(product(range(len(win_words)), repeat=2))
-        offdiag = _sum_frac(
+        offdiag = sum_frac(
             tuple(
                 map(
                     lambda ij: norm_weights[ij[0]] * norm_weights[ij[1]],
@@ -284,23 +284,23 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
         self.assertEqual(lhs - (diag + offdiag), Fraction(0))
         self.assertGreaterEqual(offdiag, Fraction(0))
         # Exact raw scaling invariance.
-        raw_push = _group_sum(tuple(zip(images, raw_weights)))
-        raw_lhs = _sum_frac(tuple(map(lambda v: v * v, raw_push.values())))
-        raw_diag = _sum_frac(tuple(map(lambda wt: wt * wt, raw_weights)))
+        raw_push = group_sum(tuple(zip(images, raw_weights)))
+        raw_lhs = sum_frac(tuple(map(lambda v: v * v, raw_push.values())))
+        raw_diag = sum_frac(tuple(map(lambda wt: wt * wt, raw_weights)))
         self.assertEqual(raw_lhs / (z_win * z_win), lhs)
         self.assertEqual(raw_diag / (z_win * z_win), diag)
 
     def test_general_windowed_q2_diag_bound_and_four_regime_shannon_cap(self) -> None:
         p, q0, b, k_max, j_win = 3, Fraction(1, 2), 2, 3, 1
-        words = _word_space(b, k_max)
+        words = word_space(b, k_max)
         # Window threshold: S_w >= b / (1 - q0) - J = 4 - 1 = 3.
         win_words = tuple(filter(lambda w: sum(w) >= 3, words))
-        lhs_raw = _sum_frac(tuple(map(lambda w: _geom_word_raw(q0, w) ** 2, win_words)))
+        lhs_raw = sum_frac(tuple(map(lambda w: geom_word_raw(q0, w) ** 2, win_words)))
         # With s_1 = 1 (certified since 4 > 3) and exact q0^{-J} * p^{-s_1 * b}.
-        rhs_bound = (q0 ** (-j_win)) * (Fraction(1, _pow_int(p, b)))
+        rhs_bound = (q0 ** (-j_win)) * (Fraction(1, pow_int(p, b)))
         self.assertLessEqual(lhs_raw, rhs_bound)
         # Stronger factor 4^{-b} (since ((1-q0)*q0)^2 / (1-q0^2) at fixed window matches 4^{-b}).
-        self.assertLessEqual(lhs_raw, (q0 ** (-j_win)) * Fraction(1, _pow_int(4, b)))
+        self.assertLessEqual(lhs_raw, (q0 ** (-j_win)) * Fraction(1, pow_int(4, b)))
 
         # Four SB #714 shannonCap regime inequalities:
         # (i) (3, 1): 4 > 3 => s_1 > 1.
@@ -323,20 +323,20 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
     ) -> None:
         p_inv_d = Fraction(1, pd)
         parents = tuple(sorted(nu_map.keys()))
-        sum_nu_sq = _sum_frac(tuple(map(lambda x0: nu_map[x0] ** 2, parents)))
+        sum_nu_sq = sum_frac(tuple(map(lambda x0: nu_map[x0] ** 2, parents)))
         e_coarse = p_inv_d * sum_nu_sq
         excess_by_x = dict(
             map(
-                lambda x0: (x0, _sum_frac(tuple(map(lambda m: m * m, carry_map[x0]))) - p_inv_d),
+                lambda x0: (x0, sum_frac(tuple(map(lambda m: m * m, carry_map[x0]))) - p_inv_d),
                 parents,
             )
         )
-        e_carry = _sum_frac(tuple(map(lambda x0: (nu_map[x0] ** 2) * excess_by_x[x0], parents)))
+        e_carry = sum_frac(tuple(map(lambda x0: (nu_map[x0] ** 2) * excess_by_x[x0], parents)))
         eps_c = e_carry / e_coarse
-        weighted_renyi2 = _sum_frac(
+        weighted_renyi2 = sum_frac(
             tuple(
                 map(
-                    lambda x0: (nu_map[x0] ** 2) * _sum_frac(tuple(map(lambda m: m * m, carry_map[x0]))),
+                    lambda x0: (nu_map[x0] ** 2) * sum_frac(tuple(map(lambda m: m * m, carry_map[x0]))),
                     parents,
                 )
             )
@@ -347,7 +347,7 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
         # Tilted-nu^2 Markov good-parent mass floor >= 1 - eta.
         eta = Fraction(1, 3)
         theta = (eps_c / pd) / eta
-        good_mass = _sum_frac(
+        good_mass = sum_frac(
             tuple(
                 map(
                     lambda x0: (nu_map[x0] ** 2) / sum_nu_sq,
@@ -369,7 +369,7 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
 
         # Syracuse-derived fibres on Z/3^3 Z (b=1, d=2).
         dist_y = _syracuse_unit_dist_exact(3, 1, 2, 1)
-        nu_syr = _group_sum(tuple(map(lambda kv: (kv[0] % 3, kv[1]), dist_y.items())))
+        nu_syr = group_sum(tuple(map(lambda kv: (kv[0] % 3, kv[1]), dist_y.items())))
         carry_syr = dict(
             map(
                 lambda x0: (
@@ -388,11 +388,11 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
 
     def test_sb677_zero_carry_max_excess_vs_uniform_zero_excess(self) -> None:
         def _check_pair(p: int, b: int, d: int) -> None:
-            pd = _pow_int(p, d)
-            pb = _pow_int(p, b)
+            pd = pow_int(p, d)
+            pb = pow_int(p, b)
             parents = tuple(filter(lambda x: x % p != 0, range(1, pb)))
             nu_weights = tuple(map(lambda x: Fraction(x), parents))
-            z_nu = _sum_frac(nu_weights)
+            z_nu = sum_frac(nu_weights)
             nu_map = dict(map(lambda x: (x, Fraction(x) / z_nu), parents))
 
             # Deterministic SB #677 zero-carry: mass 1 on c = 0.
@@ -420,10 +420,10 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
     def test_exact_cyclic_orbit_moment_recurrence_and_ltv(self) -> None:
         def _check_q(q0: Fraction) -> None:
             p, b = 3, 2
-            mod = _pow_int(p, b)
-            length = _phi_prime_pow(p, b)
-            cyc = _pow2_cycle(mod, length)
-            inv_c = _inv_pos(cyc)
+            mod = pow_int(p, b)
+            length = phi_prime_pow(p, b)
+            cyc = pow2_cycle(mod, length)
+            inv_c = inv_pos(cyc)
             m0_init = dict(map(lambda v: (v, Fraction(1) if v == 1 else Fraction(0)), cyc))
             m1_init = dict(map(lambda v: (v, Fraction(0)), cyc))
             m2_init = dict(map(lambda v: (v, Fraction(0)), cyc))
@@ -435,9 +435,9 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
                 range(b),
                 (m0_init, m1_init, m2_init),
             )
-            sum_m0 = _sum_frac(tuple(m0.values()))
-            sum_m1 = _sum_frac(tuple(m1.values()))
-            sum_m2 = _sum_frac(tuple(m2.values()))
+            sum_m0 = sum_frac(tuple(m0.values()))
+            sum_m1 = sum_frac(tuple(m1.values()))
+            sum_m2 = sum_frac(tuple(m2.values()))
             exp_mean = Fraction(b) / (Fraction(1) - q0)
             exp_var = Fraction(b) * q0 / ((Fraction(1) - q0) ** 2)
             self.assertEqual(sum_m0, Fraction(1))
@@ -445,7 +445,7 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
             self.assertEqual(sum_m2 - sum_m1 * sum_m1, exp_var)
 
             # Exact Law of Total Variance: E[Var(S_b|x)] + Var(E[S_b|x]) == Var(S_b).
-            e_cond_var = _sum_frac(
+            e_cond_var = sum_frac(
                 tuple(
                     map(
                         lambda v: m2[v] - (m1[v] * m1[v]) / m0[v],
@@ -453,7 +453,7 @@ class TestDisjointWindowedParsevalCarryShellModels(unittest.TestCase):
                     )
                 )
             )
-            var_cond_mean = _sum_frac(
+            var_cond_mean = sum_frac(
                 tuple(
                     map(
                         lambda v: m0[v] * ((m1[v] / m0[v] - exp_mean) ** 2),

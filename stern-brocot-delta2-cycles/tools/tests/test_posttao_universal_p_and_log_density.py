@@ -128,7 +128,7 @@ def _forbidden_ast_nodes(tree: ast.AST) -> Tuple[str, ...]:
 
 
 class TestPostTaoUniversalPAndLogDensity(unittest.TestCase):
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_universal_p_and_log_density(self) -> None:
         src = _SELF_PATH.read_text(encoding="utf-8")
         self.assertEqual(src.count("\u2014"), 0)
         tree = ast.parse(src, filename=str(_SELF_PATH))
@@ -316,7 +316,7 @@ class TestPostTaoUniversalPAndLogDensity(unittest.TestCase):
 
         list(map(lambda pc: _check_p_c(pc[0], pc[1]), ((5, 1), (5, 3), (7, 1), (11, 1), (13, 3))))
 
-    def test_multi_prime_nonvacuity_and_foil_witnesses(self) -> None:
+    def test_multi_prime_nonvacuity_and_foil_witnesses_universal_p_and_log_density(self) -> None:
         self.assertEqual(_syr_iter(7, 1, 1, 1)[0], 1)
         self.assertEqual(_syr_iter(7, 3, 3, 1)[0], 3)
         self.assertEqual(_syr_iter(7, 5, 3, 2)[0], 3)

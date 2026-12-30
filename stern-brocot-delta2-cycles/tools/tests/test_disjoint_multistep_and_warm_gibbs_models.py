@@ -21,21 +21,21 @@ POLY_ZERO: Poly = (Fraction(0),)
 POLY_ONE: Poly = (Fraction(1),)
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
 
-def _phi_prime_pow(p: int, m: int) -> int:
-    return (p - 1) * _pow_int(p, m - 1)
+def phi_prime_pow(p: int, m: int) -> int:
+    return (p - 1) * pow_int(p, m - 1)
 
 
-def _sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
+def sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
     return reduce(lambda a, b: a + b, vals, Fraction(0))
 
 
 def _q0_fraction(alpha: float) -> Fraction:
     if abs(alpha - round(alpha)) == 0.0 and alpha >= 0.0:
-        return Fraction(1, _pow_int(2, int(round(alpha))))
+        return Fraction(1, pow_int(2, int(round(alpha))))
     return Fraction(2.0 ** (-alpha))
 
 
@@ -47,8 +47,8 @@ def _exact_marginal_c(
     c: int = 1,
 ) -> Tuple[Tuple[int, ...], int]:
     """Exact marginal distribution P(Y_steps = y mod p^m) for odd affine constant c."""
-    mod_m = _pow_int(p, m)
-    ol = _phi_prime_pow(p, m)
+    mod_m = pow_int(p, m)
+    ol = phi_prime_pow(p, m)
     inv2 = pow(2, -1, mod_m)
     c_mod = c % mod_m
 
@@ -56,7 +56,7 @@ def _exact_marginal_c(
     a_num = q0.numerator
     b_den = q0.denominator
     b_minus_a = b_den - a_num
-    norm_factor = _pow_int(b_den, ol) - _pow_int(a_num, ol)
+    norm_factor = pow_int(b_den, ol) - pow_int(a_num, ol)
     bits = tuple(sorted(filter(lambda t: (ol >> t) & 1, range(ol.bit_length())), reverse=True))
     ch_y_map = tuple(map(lambda y: ((p * y + c_mod) * inv2) % mod_m, range(mod_m)))
     zeros = tuple(map(lambda _i: 0, range(mod_m)))
@@ -69,8 +69,8 @@ def _exact_marginal_c(
         ) -> Tuple[Dict[int, Tuple[int, ...]], int]:
             tbl, cur_mul = state
             half = 1 << (t - 1)
-            wt_hi = _pow_int(b_den, half)
-            wt_lo = _pow_int(a_num, half)
+            wt_hi = pow_int(b_den, half)
+            wt_lo = pow_int(a_num, half)
             prev_s = tbl[t - 1]
             nxt_s = tuple(
                 map(
@@ -91,7 +91,7 @@ def _exact_marginal_c(
             arr, sp = acc
             mul = pow(2, sp, mod_m)
             chunk_len = 1 << t
-            wt = _pow_int(b_den, ol - sp - chunk_len) * _pow_int(a_num, sp)
+            wt = pow_int(b_den, ol - sp - chunk_len) * pow_int(a_num, sp)
             chunk = tbl[t]
             nxt = tuple(
                 map(
@@ -122,8 +122,8 @@ def _exact_marginal_c(
 
 
 def _stationary_H_frac(p: int, alpha: float, m: int, c: int = 1) -> Dict[int, Fraction]:
-    mod_m = _pow_int(p, m)
-    phi_m = _phi_prime_pow(p, m)
+    mod_m = pow_int(p, m)
+    phi_m = phi_prime_pow(p, m)
     nu_num, den = _exact_marginal_c(p, alpha, m, m, c=c)
     units = tuple(filter(lambda u: u % p != 0, range(mod_m)))
     return dict(map(lambda u: (u, Fraction(phi_m * nu_num[u], den)), units))
@@ -132,7 +132,7 @@ def _stationary_H_frac(p: int, alpha: float, m: int, c: int = 1) -> Dict[int, Fr
 def _ratio_bounds(p: int, alpha: float, b_lvl: int, k_step: int, c: int = 1) -> Tuple[Fraction, Fraction]:
     h_b = _stationary_H_frac(p, alpha, b_lvl, c=c)
     h_bk = _stationary_H_frac(p, alpha, b_lvl + k_step, c=c)
-    mod_b = _pow_int(p, b_lvl)
+    mod_b = pow_int(p, b_lvl)
     zero_ok = all(map(lambda kv: kv[1] == 0, filter(lambda kv: h_b[kv[0] % mod_b] == 0, h_bk.items())))
     assert zero_ok
     pos_items = tuple(filter(lambda kv: h_b[kv[0] % mod_b] > 0, h_bk.items()))
@@ -176,7 +176,7 @@ def _poly_mul(a: Poly, b: Poly) -> Poly:
     def _coeff(idx: int) -> Fraction:
         lo = max(0, idx - len(b) + 1)
         hi = min(idx, len(a) - 1)
-        return _sum_frac(tuple(map(lambda i: a[i] * b[idx - i], range(lo, hi + 1))))
+        return sum_frac(tuple(map(lambda i: a[i] * b[idx - i], range(lo, hi + 1))))
 
     return _poly_trim(tuple(map(_coeff, range(n))))
 
@@ -218,8 +218,8 @@ def _symbolic_H_p3(m: int) -> Tuple[Dict[int, Poly], Poly]:
 
     Here H_m(u; t) = num_m[u](t) / den_m(t), exact for all t != 1.
     """
-    mod_m = _pow_int(3, m)
-    ol = _phi_prime_pow(3, m)
+    mod_m = pow_int(3, m)
+    ol = phi_prime_pow(3, m)
     inv2 = pow(2, -1, mod_m)
     ch_y_map = tuple(map(lambda y: ((3 * y + 1) * inv2) % mod_m, range(mod_m)))
     t_poly: Poly = (Fraction(0), Fraction(1))
@@ -262,8 +262,8 @@ def _symbolic_H_p3(m: int) -> Tuple[Dict[int, Poly], Poly]:
 
 def _exact_pow_frac(val: Fraction, k: int) -> Fraction:
     if k >= 0:
-        return Fraction(_pow_int(val.numerator, k), _pow_int(val.denominator, k))
-    return Fraction(_pow_int(val.denominator, -k), _pow_int(val.numerator, -k))
+        return Fraction(pow_int(val.numerator, k), pow_int(val.denominator, k))
+    return Fraction(pow_int(val.denominator, -k), pow_int(val.numerator, -k))
 
 
 class TestDisjointMultistepAndWarmGibbsModels(unittest.TestCase):
@@ -298,7 +298,7 @@ class TestDisjointMultistepAndWarmGibbsModels(unittest.TestCase):
         # Odd-c invariance across p in {3, 5, 7} and c in {1, 5, -1, 7} with p nmid c.
         def _check_odd_c_pair(pair: Tuple[int, int]) -> None:
             p, m = pair
-            mod_m = _pow_int(p, m)
+            mod_m = pow_int(p, m)
             h1 = _stationary_H_frac(p, 1.0, m, c=1)
             cs = tuple(filter(lambda c: c % p != 0, (1, 5, -1, 7)))
 
@@ -415,7 +415,7 @@ class TestDisjointMultistepAndWarmGibbsModels(unittest.TestCase):
         def _check_m(m: int) -> None:
             h_m = _stationary_H_frac(3, 1.0, m)
             h_m1 = _stationary_H_frac(3, 1.0, m + 1)
-            mod_m = _pow_int(3, m)
+            mod_m = pow_int(3, m)
             units_m = tuple(sorted(h_m.keys()))
             n_m = len(units_m)
 
@@ -424,19 +424,19 @@ class TestDisjointMultistepAndWarmGibbsModels(unittest.TestCase):
                 terms = tuple(
                     map(lambda t: ((h_m1[x0 + mod_m * t] / hx) - Fraction(1)) ** 2, range(3))
                 )
-                return _sum_frac(terms) / Fraction(3)
+                return sum_frac(terms) / Fraction(3)
 
             chi2_map = dict(map(lambda x0: (x0, _chi2(x0)), units_m))
 
             def _check_beta(beta: int) -> None:
-                z_m = _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta), units_m))) / Fraction(n_m)
+                z_m = sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta), units_m))) / Fraction(n_m)
                 z_m1 = (
-                    _sum_frac(tuple(map(lambda u: _exact_pow_frac(h_m1[u], -beta), h_m1.keys())))
+                    sum_frac(tuple(map(lambda u: _exact_pow_frac(h_m1[u], -beta), h_m1.keys())))
                     / Fraction(len(h_m1))
                 )
                 delta_m = (z_m1 / z_m) - Fraction(1)
                 v_tilted = (
-                    _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * chi2_map[x0], units_m)))
+                    sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * chi2_map[x0], units_m)))
                     / (Fraction(n_m) * z_m)
                 )
                 coeff = Fraction(beta * (beta + 1), 2)
@@ -455,15 +455,15 @@ class TestDisjointMultistepAndWarmGibbsModels(unittest.TestCase):
         def _check_m(m: int) -> None:
             h_m = _stationary_H_frac(3, 1.0, m)
             h_m1 = _stationary_H_frac(3, 1.0, m + 1)
-            mod_m = _pow_int(3, m)
+            mod_m = pow_int(3, m)
             units_m = tuple(sorted(h_m.keys()))
             n_m = len(units_m)
 
             def _chi2_and_l1(x0: int) -> Tuple[Fraction, Fraction]:
                 hx = h_m[x0]
                 diffs = tuple(map(lambda t: (h_m1[x0 + mod_m * t] / hx) - Fraction(1), range(3)))
-                chi2 = _sum_frac(tuple(map(lambda d: d * d, diffs))) / Fraction(3)
-                l1 = _sum_frac(tuple(map(abs, diffs))) / Fraction(3)
+                chi2 = sum_frac(tuple(map(lambda d: d * d, diffs))) / Fraction(3)
+                l1 = sum_frac(tuple(map(abs, diffs))) / Fraction(3)
                 return (chi2, l1)
 
             stats_map = dict(map(lambda x0: (x0, _chi2_and_l1(x0)), units_m))
@@ -483,28 +483,28 @@ class TestDisjointMultistepAndWarmGibbsModels(unittest.TestCase):
                 cold = tuple(filter(lambda x0: float(h_m[x0]) < threshold, units_m))
                 self.assertEqual(len(warm) + len(cold), n_m)
 
-                gibbs_z = _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta), units_m))) / Fraction(n_m)
+                gibbs_z = sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta), units_m))) / Fraction(n_m)
                 warm_chi2 = (
-                    _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * stats_map[x0][0], warm)))
+                    sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * stats_map[x0][0], warm)))
                     / Fraction(n_m)
                 )
                 cold_chi2 = (
-                    _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * stats_map[x0][0], cold)))
+                    sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * stats_map[x0][0], cold)))
                     / Fraction(n_m)
                 )
                 v_tilted = (
-                    _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * stats_map[x0][0], units_m)))
+                    sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta) * stats_map[x0][0], units_m)))
                     / (Fraction(n_m) * gibbs_z)
                 )
                 self.assertEqual(warm_chi2 + cold_chi2, gibbs_z * v_tilted)
 
                 # Discrete Gronwall one-step bound using exact a_M and warm residual.
                 cold_z = (
-                    _sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta), cold)))
+                    sum_frac(tuple(map(lambda x0: _exact_pow_frac(h_m[x0], -beta), cold)))
                     / Fraction(n_m)
                 )
                 z_m1 = (
-                    _sum_frac(tuple(map(lambda u: _exact_pow_frac(h_m1[u], -beta), h_m1.keys())))
+                    sum_frac(tuple(map(lambda u: _exact_pow_frac(h_m1[u], -beta), h_m1.keys())))
                     / Fraction(len(h_m1))
                 )
                 c_a = _exact_pow_frac(c_lo, -(beta + 2)) * Fraction(beta * (beta + 1), 2)

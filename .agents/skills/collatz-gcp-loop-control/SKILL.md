@@ -38,7 +38,8 @@ Always confirm `status` equals `TERMINATED` before reporting shutdown complete.
 
 ## 2. Swarm Architecture, `inherit`-Only Write Sets & Launcher Template
 
-- **Conductor (`coordinator`):** Pin to `gemini-4-neon-xhigh`. Run inside detached `tmux new-session -d -s collatz-w<K>-swarm`.
+- **Conductor (`coordinator`):** Pin to `gemini-4-neon-xhigh` (`Gemini Neon (XHigh)`) by default (or `gemini-pro-orchestrator-neon` for `Orchestrator (Neon)`). Run inside detached `tmux new-session -d -s collatz-w<K>-swarm`.
+- **Sparing Carbon Escalation (Hard Problems Only):** Only when a core proof, stubborn Lean obligation, or strategy deadlock proves too hard for `Gemini Neon (XHigh)` (`>= 2` consecutive failed attempts, non-trivial proof quarantine, or adversarial audit of `BREAKTHROUGH_HALT` / `DISPROOF_HALT`), escalate sparingly via `swarm(action="model", ...)` or supervisor override to `gemini-pro-orchestrator` (`Orchestrator (Carbon)`) or `gemini-4-carbon-high` (`Gemini Carbon (High)`). Enforce strict sparing caps: never for routine sweeps/scripts/plotting/wiring, at most `1` escalated wave per `4` waves (and at most `1` Carbon switch or worker inside that wave), only when `agy usage` shows `weekly >= 30%` and `5h >= 30%`, and revert immediately to Neon/Helium once unblocked.
 - **Workers (`<= 20` vCPUs, `<= 64 GiB` RAM total):**
   - `gemini-helium-high`: gated Lean 4 formalisation and Rust/SymPy discovery tracks.
   - `gemini-helium-medium`: OOP oracle tests, README/docs sync, read-only blueprints, Phase 2 integrator, and `monitor` (`swarm_monitor`).

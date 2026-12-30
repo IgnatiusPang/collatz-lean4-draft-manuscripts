@@ -18,59 +18,59 @@ _WordKey = Tuple[int, int, int]
 _WordMap = Dict[_WordKey, Fraction]
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
 
-def _phi_prime_pow(p: int, m: int) -> int:
-    return (p - 1) * _pow_int(p, m - 1)
+def phi_prime_pow(p: int, m: int) -> int:
+    return (p - 1) * pow_int(p, m - 1)
 
 
-def _sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
+def sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
     return reduce(lambda s, x: s + x, vals, Fraction(0))
 
 
-def _pow2_cycle(mod: int, length: int) -> Tuple[int, ...]:
+def pow2_cycle(mod: int, length: int) -> Tuple[int, ...]:
     return tuple(map(lambda k: pow(2, k, mod), range(length)))
 
 
-def _inv_pos(cyc: Tuple[int, ...]) -> Dict[int, int]:
+def inv_pos(cyc: Tuple[int, ...]) -> Dict[int, int]:
     return dict(map(lambda item: (item[1], item[0]), enumerate(cyc)))
 
 
-def _syracuse_h_chain_exact(p: int, max_m: int, alpha_int: int) -> Tuple[Dict[int, Fraction], ...]:
+def syracuse_h_chain_exact(p: int, max_m: int, alpha_int: int) -> Tuple[Dict[int, Fraction], ...]:
     """Exact stationary density chain `H_m(u) = phi(p^m) * P(Y_m = u)` on `(Z/p^m Z)^x`."""
     d1 = next(filter(lambda k: pow(2, k, p) == 1, range(1, p)))
-    cyc1 = _pow2_cycle(p, d1)
-    inv1 = _inv_pos(cyc1)
-    r_step = _pow_int(2, alpha_int)
-    denom1 = _pow_int(r_step, d1) - 1
+    cyc1 = pow2_cycle(p, d1)
+    inv1 = inv_pos(cyc1)
+    r_step = pow_int(2, alpha_int)
+    denom1 = pow_int(r_step, d1) - 1
     c1 = Fraction((p - 1) * (r_step - 1), denom1)
     b_emit = inv1[pow(2, p - 2, p)]
     h1 = dict(
-        map(lambda j: (cyc1[j], c1 * _pow_int(r_step, d1 - (((b_emit - j) % d1) + 1))), range(d1))
+        map(lambda j: (cyc1[j], c1 * pow_int(r_step, d1 - (((b_emit - j) % d1) + 1))), range(d1))
     )
 
     def _step(acc: Tuple[Dict[int, Fraction], ...], mm: int) -> Tuple[Dict[int, Fraction], ...]:
-        pm = _pow_int(p, mm)
+        pm = pow_int(p, mm)
         pm1 = pm // p
-        d_m = _phi_prime_pow(p, mm)
-        cyc = _pow2_cycle(pm, d_m)
-        inv_c = _inv_pos(cyc)
-        den_m = _pow_int(r_step, d_m) - 1
+        d_m = phi_prime_pow(p, mm)
+        cyc = pow2_cycle(pm, d_m)
+        inv_c = inv_pos(cyc)
+        den_m = pow_int(r_step, d_m) - 1
         rm1 = r_step - 1
         w_lut = tuple(
-            map(lambda k: Fraction(rm1 * _pow_int(r_step, d_m - k), den_m), range(1, d_m + 1))
+            map(lambda k: Fraction(rm1 * pow_int(r_step, d_m - k), den_m), range(1, d_m + 1))
         )
-        d_prev = _phi_prime_pow(p, mm - 1)
-        cyc_prev = _pow2_cycle(pm1, d_prev)
+        d_prev = phi_prime_pow(p, mm - 1)
+        cyc_prev = pow2_cycle(pm1, d_prev)
         h_prev = acc[-1]
         bi_list = tuple(map(lambda v: (inv_c[(p * v + 1) % pm], h_prev[v]), cyc_prev))
         h_cur = dict(
             map(
                 lambda j: (
                     cyc[j],
-                    _sum_frac(
+                    sum_frac(
                         tuple(
                             map(
                                 lambda pair: pair[1] * w_lut[(((pair[0] - j) % d_m) or d_m) - 1],
@@ -88,19 +88,19 @@ def _syracuse_h_chain_exact(p: int, max_m: int, alpha_int: int) -> Tuple[Dict[in
     return reduce(_step, range(2, max_m + 1), (h1,))
 
 
-def _syracuse_joint_dist(p: int, b: int, d: int, alpha_int: int) -> _WordMap:
+def syracuse_joint_dist(p: int, b: int, d: int, alpha_int: int) -> _WordMap:
     """Exact distribution of `(y_b mod p^b, floor(y_b / p^b) mod p^d, S_b mod phi(p^d))`."""
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     pbd = pb * pd
-    phi_d = _phi_prime_pow(p, d)
-    ord_pbd = _phi_prime_pow(p, b + d)
-    r_step = _pow_int(2, alpha_int)
-    denom = _pow_int(r_step, ord_pbd) - 1
+    phi_d = phi_prime_pow(p, d)
+    ord_pbd = phi_prime_pow(p, b + d)
+    r_step = pow_int(2, alpha_int)
+    denom = pow_int(r_step, ord_pbd) - 1
     rm1 = r_step - 1
     inv2_pbd = pow(2, -1, pbd)
     w_lut = tuple(
-        map(lambda k: Fraction(rm1 * _pow_int(r_step, ord_pbd - k), denom), range(1, ord_pbd + 1))
+        map(lambda k: Fraction(rm1 * pow_int(r_step, ord_pbd - k), denom), range(1, ord_pbd + 1))
     )
     k_inv = tuple(map(lambda k: pow(inv2_pbd, k, pbd), range(1, ord_pbd + 1)))
 
@@ -142,10 +142,10 @@ def _syracuse_joint_dist(p: int, b: int, d: int, alpha_int: int) -> _WordMap:
     return reduce(_project, final_dist.items(), {})
 
 
-def _syracuse_exact_sum_words(p: int, b: int, d: int, s_max: int) -> _WordMap:
+def syracuse_exact_sum_words(p: int, b: int, d: int, s_max: int) -> _WordMap:
     """Exact un-modded `(x_0, c, S_w)` map for words with total sum `S_w <= s_max` (`alpha = 1`)."""
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     pbd = pb * pd
     inv2_pbd = pow(2, -1, pbd)
 
@@ -171,7 +171,7 @@ def _syracuse_exact_sum_words(p: int, b: int, d: int, s_max: int) -> _WordMap:
                 lambda a, k: _add_entry(
                     a,
                     ((base * pow(inv2_pbd, k, pbd)) % pbd, s_prev + k),
-                    prob * Fraction(1, _pow_int(2, k)),
+                    prob * Fraction(1, pow_int(2, k)),
                 ),
                 range(1, hi + 1),
                 acc,
@@ -202,14 +202,14 @@ def _syracuse_r_step_int(
     prev_den: int,
     cyc_prev: Tuple[int, ...],
 ) -> Tuple[Tuple[int, ...], int, Tuple[int, ...]]:
-    pm = _pow_int(p, m)
-    d_m = _phi_prime_pow(p, m)
-    cyc = _pow2_cycle(pm, d_m)
-    inv_c = _inv_pos(cyc)
-    r_step = _pow_int(2, alpha_int)
-    den_m = _pow_int(r_step, d_m) - 1
+    pm = pow_int(p, m)
+    d_m = phi_prime_pow(p, m)
+    cyc = pow2_cycle(pm, d_m)
+    inv_c = inv_pos(cyc)
+    r_step = pow_int(2, alpha_int)
+    den_m = pow_int(r_step, d_m) - 1
     rm1 = r_step - 1
-    w_lut = tuple(map(lambda k: rm1 * _pow_int(r_step, d_m - k), range(1, d_m + 1)))
+    w_lut = tuple(map(lambda k: rm1 * pow_int(r_step, d_m - k), range(1, d_m + 1)))
     bi_list = tuple(map(lambda pair: (inv_c[(p * pair[0] + 1) % pm], pair[1]), zip(cyc_prev, r_prev)))
     r_cur = tuple(
         map(
@@ -222,12 +222,12 @@ def _syracuse_r_step_int(
 
 def _doeblin_delta_m1(p: int, m: int, alpha_int: int) -> Fraction:
     """Exact SB #711 Doeblin minorisation floor `delta_{M, 1}`."""
-    d1 = _phi_prime_pow(p, 1)
-    cyc1 = _pow2_cycle(p, d1)
-    pm = _pow_int(p, m)
-    d_m = _phi_prime_pow(p, m)
-    cyc_m = _pow2_cycle(pm, d_m)
-    h_m = _syracuse_h_chain_exact(p, m, alpha_int)[m - 1]
+    d1 = phi_prime_pow(p, 1)
+    cyc1 = pow2_cycle(p, d1)
+    pm = pow_int(p, m)
+    d_m = phi_prime_pow(p, m)
+    cyc_m = pow2_cycle(pm, d_m)
+    h_m = syracuse_h_chain_exact(p, m, alpha_int)[m - 1]
     nu_m = tuple(map(lambda y: h_m[y] / d_m, cyc_m))
 
     def _one_row(a_idx: int) -> _FracVec:
@@ -250,12 +250,12 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
     def _check_halving_law(self, p: int, max_d: int, alpha_int: int) -> None:
         # P(k_1 = 1) = r = 1 - 2^{-alpha} gives 2X = 1 + p X; P(k_1 >= 2) = 1 - r = 2^{-alpha} gives 2X = X'.
         # Thus H_d(y / 2) = q_keep * H_d(y) + r * S_d(y), where q_keep = 2^{-alpha} = 1 - r.
-        q_keep = Fraction(1, _pow_int(2, alpha_int))
+        q_keep = Fraction(1, pow_int(2, alpha_int))
         r_frac = Fraction(1) - q_keep
-        h_chain = _syracuse_h_chain_exact(p, max_d, alpha_int)
+        h_chain = syracuse_h_chain_exact(p, max_d, alpha_int)
 
         def _check_d(d: int) -> None:
-            pd = _pow_int(p, d)
+            pd = pow_int(p, d)
             pd1 = pd // p
             inv2 = pow(2, -1, pd)
             h_d = h_chain[d - 1]
@@ -288,7 +288,7 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
                 b0 = _cold_set(h_d, tau)
 
                 def _check_m(m: int) -> None:
-                    shifted = frozenset(map(lambda u: (u * _pow_int(2, m)) % pd, b0))
+                    shifted = frozenset(map(lambda u: (u * pow_int(2, m)) % pd, b0))
                     target = _cold_set(h_d, tau * (q_inv ** m))
                     self.assertTrue(shifted.issubset(target))
 
@@ -304,17 +304,17 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
         self._check_halving_law(5, 2, 1)
 
     def test_2_top_of_window_single_speed_pullback(self) -> None:
-        h_d = _syracuse_h_chain_exact(3, 2, 1)[1]
+        h_d = syracuse_h_chain_exact(3, 2, 1)[1]
         pd = 9
         inv2 = pow(2, -1, pd)
 
         def _check_window(b: int, s_ref: int, s_top: int, tau: Fraction) -> None:
             j_len = s_top - s_ref
-            words = _syracuse_exact_sum_words(3, b, 2, s_top)
+            words = syracuse_exact_sum_words(3, b, 2, s_top)
             in_win = tuple(filter(lambda kv: s_ref <= kv[0][2] <= s_top, words.items()))
             self.assertGreater(len(in_win), 0)
             b_tau = _cold_set(h_d, tau)
-            b_exp = _cold_set(h_d, tau * Fraction(_pow_int(2, j_len)))
+            b_exp = _cold_set(h_d, tau * Fraction(pow_int(2, j_len)))
             inv2_top = pow(inv2, s_top, pd)
 
             def _check_a(a: int) -> None:
@@ -355,11 +355,11 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
         self.assertNotIn((inv2 * 7) % pd, b_reg_2)
 
     def _check_avg_and_fibre_atom(self, p: int, b: int, d: int) -> None:
-        pb = _pow_int(p, b)
-        pd = _pow_int(p, d)
-        phi_b = _phi_prime_pow(p, b)
-        joint = _syracuse_joint_dist(p, b, d, 1)
-        h_b = _syracuse_h_chain_exact(p, b, 1)[b - 1]
+        pb = pow_int(p, b)
+        pd = pow_int(p, d)
+        phi_b = phi_prime_pow(p, b)
+        joint = syracuse_joint_dist(p, b, d, 1)
+        h_b = syracuse_h_chain_exact(p, b, 1)[b - 1]
         units_b = tuple(filter(lambda x: x % p != 0, range(pb)))
         units_d = tuple(filter(lambda v: v % p != 0, range(pd)))
 
@@ -371,7 +371,7 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
 
             def _avg_for_v(v: int) -> Fraction:
                 def _k_a(a: int) -> Fraction:
-                    mass = _sum_frac(
+                    mass = sum_frac(
                         tuple(
                             map(
                                 lambda kv: kv[1],
@@ -384,7 +384,7 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
                     )
                     return Fraction(pd) * mass
 
-                return _sum_frac(tuple(map(_k_a, range(pd)))) / Fraction(pd)
+                return sum_frac(tuple(map(_k_a, range(pd)))) / Fraction(pd)
 
             # Lemma 4.2: exact top-digit uniform averaging (1 / p^d) * sum_a K_a(v) == 1 identically.
             tuple(map(lambda v: self.assertEqual(_avg_for_v(v), Fraction(1)), units_d))
@@ -392,7 +392,7 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
             # Lemma 4.3: max_{a, v} kappa_{x_0, a}(v) >= max_w pi_{x_0}(w).
             def _max_kappa_a(a: int) -> Fraction:
                 good = tuple(filter(lambda kv: ((a - kv[0][1]) % pd) % p != 0, pi_map.items()))
-                good_mass = _sum_frac(tuple(map(lambda kv: kv[1], good)))
+                good_mass = sum_frac(tuple(map(lambda kv: kv[1], good)))
                 if good_mass == Fraction(0):
                     return Fraction(0)
 
@@ -416,12 +416,12 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
         self._check_avg_and_fibre_atom(5, 2, 1)
 
     def test_4_tree_doubling_floor_and_sb711_reconciliation(self) -> None:
-        h_chain = _syracuse_h_chain_exact(3, 5, 1)
+        h_chain = syracuse_h_chain_exact(3, 5, 1)
         self.assertEqual(h_chain[0][1], Fraction(2, 3))
         self.assertEqual(h_chain[0][2], Fraction(4, 3))
 
         def _check_b(b: int) -> None:
-            pb = _pow_int(3, b)
+            pb = pow_int(3, b)
             h_b = h_chain[b - 1]
             h_b1 = h_chain[b]
             units_b = tuple(filter(lambda x: x % 3 != 0, range(pb)))
@@ -429,7 +429,7 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
             def _check_x0(x0: int) -> None:
                 ratios = tuple(map(lambda a0: h_b1[x0 + a0 * pb] / h_b[x0], (0, 1, 2)))
                 tuple(map(lambda rat: self.assertGreaterEqual(rat, Fraction(2, 7)), ratios))
-                self.assertEqual(_sum_frac(ratios), Fraction(3))
+                self.assertEqual(sum_frac(ratios), Fraction(3))
                 # Non-zero carry probability P_{x_0}(c != a_0 mod 3) = 1 - ratio/3 >= 2*(2/7)/3 = 4/21 > 1/7.
                 tuple(
                     map(
@@ -453,8 +453,8 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
 
     def test_5_exact_renyi_capacity_identities(self) -> None:
         def _moment_q_int(alpha_int: int, q_int: int) -> Fraction:
-            r_step = _pow_int(2, alpha_int)
-            num = Fraction(1) - Fraction(1, _pow_int(r_step, q_int))
+            r_step = pow_int(2, alpha_int)
+            num = Fraction(1) - Fraction(1, pow_int(r_step, q_int))
             den = (Fraction(1) - Fraction(1, r_step)) ** q_int
             return num / den
 
@@ -474,11 +474,11 @@ class TestDisjointSingleSpeedHolderModels(unittest.TestCase):
         # (sum rho_i * ind_i)^3 <= (sum rho_i^{3/2})^2 * (sum ind_i^3).
         # Parameterise rho_i = x_i^2 with exact rationals x_i from a Syracuse-like distribution.
         x_vals = (Fraction(2, 3), Fraction(1, 2), Fraction(1, 3), Fraction(1, 4))
-        norm_sq = _sum_frac(tuple(map(lambda x: x * x, x_vals)))
+        norm_sq = sum_frac(tuple(map(lambda x: x * x, x_vals)))
         # Scale indicator weights so everything remains exact Fraction.
         ind_vals = (Fraction(1), Fraction(0), Fraction(1), Fraction(0))
-        lhs = _sum_frac(tuple(map(lambda pair: pair[0] * pair[0] * pair[1], zip(x_vals, ind_vals)))) ** 3
-        rhs = (_sum_frac(tuple(map(lambda x: x * x * x, x_vals))) ** 2) * _sum_frac(
+        lhs = sum_frac(tuple(map(lambda pair: pair[0] * pair[0] * pair[1], zip(x_vals, ind_vals)))) ** 3
+        rhs = (sum_frac(tuple(map(lambda x: x * x * x, x_vals))) ** 2) * sum_frac(
             tuple(map(lambda b: b * b * b, ind_vals))
         )
         self.assertLessEqual(lhs, rhs)

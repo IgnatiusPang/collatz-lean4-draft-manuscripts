@@ -137,7 +137,7 @@ def _forbidden_ast_nodes(tree: ast.AST) -> Tuple[str, ...]:
 
 
 class TestPostTaoForwardLDSlopeDichotomy(unittest.TestCase):
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_forward_ld_slope_dichotomy(self) -> None:
         src = _SELF_PATH.read_text(encoding="utf-8")
         self.assertEqual(src.count("\u2014"), 0)
         tree = ast.parse(src, filename=str(_SELF_PATH))

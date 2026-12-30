@@ -17,19 +17,19 @@ _FracVec = Tuple[Fraction, ...]
 _FracMat = Tuple[_FracVec, ...]
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
 
-def _pow2_cycle(mod: int, length: int) -> Tuple[int, ...]:
+def pow2_cycle(mod: int, length: int) -> Tuple[int, ...]:
     return tuple(map(lambda k: pow(2, k, mod), range(length)))
 
 
-def _inv_pos(cyc: Tuple[int, ...]) -> Dict[int, int]:
+def inv_pos(cyc: Tuple[int, ...]) -> Dict[int, int]:
     return dict(map(lambda item: (item[1], item[0]), enumerate(cyc)))
 
 
-def _sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
+def sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
     return reduce(lambda s, x: s + x, vals, Fraction(0))
 
 
@@ -44,14 +44,14 @@ def _mat_pow_int(mat: _IntMat, exp: int) -> _IntMat:
 
 
 def _build_syracuse_q_int(p: int, m: int, alpha_int: int) -> Tuple[_IntMat, int, Tuple[int, ...]]:
-    pm = _pow_int(p, m)
+    pm = pow_int(p, m)
     d_m = (p - 1) * (pm // p)
-    cyc = _pow2_cycle(pm, d_m)
-    inv_c = _inv_pos(cyc)
-    r_step = _pow_int(2, alpha_int)
-    denom = _pow_int(r_step, d_m) - 1
+    cyc = pow2_cycle(pm, d_m)
+    inv_c = inv_pos(cyc)
+    r_step = pow_int(2, alpha_int)
+    denom = pow_int(r_step, d_m) - 1
     rm1 = r_step - 1
-    w_lut = tuple(map(lambda k: rm1 * _pow_int(r_step, d_m - k), range(1, d_m + 1)))
+    w_lut = tuple(map(lambda k: rm1 * pow_int(r_step, d_m - k), range(1, d_m + 1)))
 
     def _row(x: int) -> Tuple[int, ...]:
         bp = inv_c[(p * x + 1) % pm]
@@ -68,23 +68,23 @@ def _syracuse_r_step_int(
     prev_den: int,
     cyc_prev: Tuple[int, ...],
 ) -> Tuple[Tuple[int, ...], int, Tuple[int, ...]]:
-    pm = _pow_int(p, m)
+    pm = pow_int(p, m)
     d_m = (p - 1) * (pm // p)
-    cyc = _pow2_cycle(pm, d_m)
-    inv_c = _inv_pos(cyc)
-    r_step = _pow_int(2, alpha_int)
-    den_m = _pow_int(r_step, d_m) - 1
+    cyc = pow2_cycle(pm, d_m)
+    inv_c = inv_pos(cyc)
+    r_step = pow_int(2, alpha_int)
+    den_m = pow_int(r_step, d_m) - 1
     rm1 = r_step - 1
-    w_lut = tuple(map(lambda k: rm1 * _pow_int(r_step, d_m - k), range(1, d_m + 1)))
+    w_lut = tuple(map(lambda k: rm1 * pow_int(r_step, d_m - k), range(1, d_m + 1)))
     bi_list = tuple(map(lambda pair: (inv_c[(p * pair[0] + 1) % pm], pair[1]), zip(cyc_prev, r_prev)))
     r_cur = tuple(map(lambda j: sum(map(lambda pair: pair[1] * w_lut[(((pair[0] - j) % d_m) or d_m) - 1], bi_list)), range(d_m)))
     return r_cur, prev_den * den_m, cyc
 
 
 def _build_syracuse_r_rows(p: int, m: int, d: int, alpha_int: int) -> Tuple[_FracMat, Tuple[int, ...]]:
-    pd = _pow_int(p, d)
+    pd = pow_int(p, d)
     d_d = (p - 1) * (pd // p)
-    cyc_d = _pow2_cycle(pd, d_d)
+    cyc_d = pow2_cycle(pd, d_d)
 
     def _one_a(a_idx: int) -> _FracVec:
         init_r = tuple(map(lambda i: 1 if i == a_idx else 0, range(d_d)))
@@ -100,28 +100,28 @@ def _build_syracuse_r_rows(p: int, m: int, d: int, alpha_int: int) -> Tuple[_Fra
 
 def _syracuse_h_chain(p: int, max_m: int, alpha_int: int) -> Tuple[Dict[int, Fraction], ...]:
     d1 = next(filter(lambda k: pow(2, k, p) == 1, range(1, p)))
-    cyc1 = _pow2_cycle(p, d1)
-    inv1 = _inv_pos(cyc1)
-    r_step = _pow_int(2, alpha_int)
-    denom1 = _pow_int(r_step, d1) - 1
+    cyc1 = pow2_cycle(p, d1)
+    inv1 = inv_pos(cyc1)
+    r_step = pow_int(2, alpha_int)
+    denom1 = pow_int(r_step, d1) - 1
     c1 = Fraction((p - 1) * (r_step - 1), denom1)
     b_emit = inv1[pow(2, p - 2, p)]
-    h1 = dict(map(lambda j: (cyc1[j], c1 * _pow_int(r_step, d1 - (((b_emit - j) % d1) + 1))), range(d1)))
+    h1 = dict(map(lambda j: (cyc1[j], c1 * pow_int(r_step, d1 - (((b_emit - j) % d1) + 1))), range(d1)))
 
     def _step(acc: Tuple[Dict[int, Fraction], ...], mm: int) -> Tuple[Dict[int, Fraction], ...]:
-        pm = _pow_int(p, mm)
+        pm = pow_int(p, mm)
         pm1 = pm // p
         d_m = (p - 1) * pm1
-        cyc = _pow2_cycle(pm, d_m)
-        inv_c = _inv_pos(cyc)
-        den_m = _pow_int(r_step, d_m) - 1
+        cyc = pow2_cycle(pm, d_m)
+        inv_c = inv_pos(cyc)
+        den_m = pow_int(r_step, d_m) - 1
         rm1 = r_step - 1
-        w_lut = tuple(map(lambda k: Fraction(rm1 * _pow_int(r_step, d_m - k), den_m), range(1, d_m + 1)))
+        w_lut = tuple(map(lambda k: Fraction(rm1 * pow_int(r_step, d_m - k), den_m), range(1, d_m + 1)))
         d_prev = (p - 1) * (pm1 // p)
-        cyc_prev = _pow2_cycle(pm1, d_prev)
+        cyc_prev = pow2_cycle(pm1, d_prev)
         h_prev = acc[-1]
         bi_list = tuple(map(lambda v: (inv_c[(p * v + 1) % pm], h_prev[v]), cyc_prev))
-        h_cur = dict(map(lambda j: (cyc[j], _sum_frac(tuple(map(lambda pair: pair[1] * w_lut[(((pair[0] - j) % d_m) or d_m) - 1], bi_list))) * p), range(d_m)))
+        h_cur = dict(map(lambda j: (cyc[j], sum_frac(tuple(map(lambda pair: pair[1] * w_lut[(((pair[0] - j) % d_m) or d_m) - 1], bi_list))) * p), range(d_m)))
         return acc + (h_cur,)
 
     return reduce(_step, range(2, max_m + 1), (h1,))
@@ -131,13 +131,13 @@ def _gram_similar(nu_d: _FracVec, nu_m: _FracVec, r_rows: _FracMat) -> _FracMat:
     d_d, n = len(nu_d), len(nu_m)
 
     def _sraw(a: int, b: int) -> Fraction:
-        return _sum_frac(tuple(map(lambda y: (r_rows[a][y] * r_rows[b][y]) / nu_m[y], range(n))))
+        return sum_frac(tuple(map(lambda y: (r_rows[a][y] * r_rows[b][y]) / nu_m[y], range(n))))
 
     return tuple(map(lambda a: tuple(map(lambda b: nu_d[a] * _sraw(a, b), range(d_d))), range(d_d)))
 
 
 def _trace(mat: _FracMat) -> Fraction:
-    return _sum_frac(tuple(map(lambda i: mat[i][i], range(len(mat)))))
+    return sum_frac(tuple(map(lambda i: mat[i][i], range(len(mat)))))
 
 
 def _build_sb677_multistep(p: int, m: int, d: int, mode: str) -> Tuple[_FracVec, _FracVec, _FracMat]:
@@ -155,7 +155,7 @@ def _build_sb677_multistep(p: int, m: int, d: int, mode: str) -> Tuple[_FracVec,
 
     nu_d = reduce(_push, range(2, d + 1), pi_vec)
     nu_m = reduce(_push, range(d + 1, m + 1), nu_d)
-    pd = _pow_int(p, d)
+    pd = pow_int(p, d)
 
     def _r_row(a: int) -> _FracVec:
         init = tuple(map(lambda i: Fraction(1) if i == a else Fraction(0), range(pd)))
@@ -170,12 +170,12 @@ class TestDisjointMultistepDoeblinModels(unittest.TestCase):
     def _check_syracuse_case(self, p: int, m: int, d: int, alpha_int: int) -> Tuple[Fraction, Fraction]:
         q_int, q_den, cyc_m = _build_syracuse_q_int(p, m, alpha_int)
         n = len(cyc_m)
-        pd = _pow_int(p, d)
+        pd = pow_int(p, d)
         qm_int = _mat_pow_int(q_int, m - d)
-        qm_den = _pow_int(q_den, m - d)
+        qm_den = pow_int(q_den, m - d)
 
         r_rows, cyc_d = _build_syracuse_r_rows(p, m, d, alpha_int)
-        inv_d = _inv_pos(cyc_d)
+        inv_d = inv_pos(cyc_d)
         d_d = len(cyc_d)
 
         # 1. Exact (M - d)-step row projection invariance Q_M^{M-d}(x, y) == r_{x mod p^d}^{(M, d)}(y).
@@ -186,22 +186,22 @@ class TestDisjointMultistepDoeblinModels(unittest.TestCase):
         h_d, h_m = h_chain[d - 1], h_chain[m - 1]
         nu_d = tuple(map(lambda a: h_d[a] / d_d, cyc_d))
         nu_m = tuple(map(lambda y: h_m[y] / n, cyc_m))
-        self.assertEqual(_sum_frac(nu_d), Fraction(1))
-        self.assertEqual(_sum_frac(nu_m), Fraction(1))
-        self.assertEqual(_sum_frac(tuple(map(lambda i: nu_m[i] / h_m[cyc_m[i]], range(n)))), Fraction(1))
-        tuple(map(lambda j: self.assertEqual(_sum_frac(tuple(map(lambda a: nu_d[a] * r_rows[a][j], range(d_d)))), nu_m[j]), range(n)))
+        self.assertEqual(sum_frac(nu_d), Fraction(1))
+        self.assertEqual(sum_frac(nu_m), Fraction(1))
+        self.assertEqual(sum_frac(tuple(map(lambda i: nu_m[i] / h_m[cyc_m[i]], range(n)))), Fraction(1))
+        tuple(map(lambda j: self.assertEqual(sum_frac(tuple(map(lambda a: nu_d[a] * r_rows[a][j], range(d_d)))), nu_m[j]), range(n)))
 
         # 3. Exact Gram trace and chi^2 parity: Tr(G) - 1 == sum_a nu_d(a) * chi^2(r_a || nu_M).
         w_gram = _gram_similar(nu_d, nu_m, r_rows)
         tr_g = _trace(w_gram)
-        chi2_sum = _sum_frac(tuple(map(lambda a: nu_d[a] * _sum_frac(tuple(map(lambda j: ((r_rows[a][j] - nu_m[j]) ** 2) / nu_m[j], range(n)))), range(d_d))))
+        chi2_sum = sum_frac(tuple(map(lambda a: nu_d[a] * sum_frac(tuple(map(lambda j: ((r_rows[a][j] - nu_m[j]) ** 2) / nu_m[j], range(n)))), range(d_d))))
         self.assertEqual(tr_g - Fraction(1), chi2_sum)
-        tr_k = _sum_frac(tuple(map(lambda j: _sum_frac(tuple(map(lambda i: (nu_m[i] / nu_m[j]) * (Fraction(qm_int[i][j], qm_den) ** 2), range(n)))), range(n))))
+        tr_k = sum_frac(tuple(map(lambda j: sum_frac(tuple(map(lambda i: (nu_m[i] / nu_m[j]) * (Fraction(qm_int[i][j], qm_den) ** 2), range(n)))), range(n))))
         self.assertEqual(tr_g, tr_k)
 
         # 4. Exact p = 3, d = 1 closed form: sigma_2(Q_M^{M-1})^2 == nu_1(1) nu_1(2) sum_y (r_1 - r_2)^2 / nu_M.
         if p == 3 and d == 1:
-            chi_diff = nu_d[0] * nu_d[1] * _sum_frac(
+            chi_diff = nu_d[0] * nu_d[1] * sum_frac(
                 tuple(map(lambda j: ((r_rows[0][j] - r_rows[1][j]) ** 2) / nu_m[j], range(n)))
             )
             self.assertEqual(tr_g - Fraction(1), chi_diff)
@@ -251,10 +251,10 @@ class TestDisjointMultistepDoeblinModels(unittest.TestCase):
         def _check_sb(spec: Tuple[int, int, int, str]) -> None:
             p, m, d, mode = spec
             nu_d, nu_m, r_rows = _build_sb677_multistep(p, m, d, mode)
-            pd, pm = _pow_int(p, d), _pow_int(p, m)
+            pd, pm = pow_int(p, d), pow_int(p, m)
             block = pm // pd
             # Exact mixture identity and disjoint support supp(r_a) subseteq [a*block, (a+1)*block).
-            tuple(map(lambda y: self.assertEqual(_sum_frac(tuple(map(lambda a: nu_d[a] * r_rows[a][y], range(pd)))), nu_m[y]), range(pm)))
+            tuple(map(lambda y: self.assertEqual(sum_frac(tuple(map(lambda a: nu_d[a] * r_rows[a][y], range(pd)))), nu_m[y]), range(pm)))
             tuple(map(lambda a: tuple(map(lambda y: self.assertEqual(r_rows[a][y], Fraction(0)) if (y // block) != a else None, range(pm))), range(pd)))
             # Exact Gram matrix G == I_{p^d}, delta_{M, d} == 0, sigma_2 == 1 (Tr(G) - 1 == p^d - 1).
             w_gram = _gram_similar(nu_d, nu_m, r_rows)

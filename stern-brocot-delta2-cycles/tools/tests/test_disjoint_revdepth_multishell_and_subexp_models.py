@@ -10,24 +10,24 @@ from typing import Dict, Tuple
 import unittest
 
 from .test_disjoint_samesum_floor_and_halving_spike_models import (
-    _group_sum_frac,
+    group_sum_frac,
 )
 from .test_disjoint_samesum_injectivity_and_archimedean_models import (
-    _all_pos_words_of_sum,
-    _syr_word_int,
+    all_pos_words_of_sum,
+    syr_word_int,
 )
 from .test_disjoint_single_speed_holder_models import (
-    _pow_int,
-    _sum_frac,
+    pow_int,
+    sum_frac,
 )
 from .test_disjoint_windowed_parseval_carry_shell_models import (
-    _WordTuple,
-    _geom_word_raw,
-    _syr_residue,
+    WordTuple,
+    geom_word_raw,
+    syr_residue,
 )
 
 
-def _lcp_len(u: _WordTuple, v: _WordTuple) -> int:
+def lcp_len(u: WordTuple, v: WordTuple) -> int:
     """Return length of the longest common prefix of two equal-length word tuples."""
     n = len(u)
 
@@ -40,7 +40,7 @@ def _lcp_len(u: _WordTuple, v: _WordTuple) -> int:
     return reduce(_step, range(n), (0, True))[0]
 
 
-def _suf_sum_after(word: _WordTuple, j: int) -> int:
+def _suf_sum_after(word: WordTuple, j: int) -> int:
     """Return `sum_{i = j + 1}^{len(word) - 1} word[i]`."""
     return sum(word[j + 1 :])
 
@@ -49,20 +49,20 @@ def _rev_depth_carry_stats(
     p: int,
     b: int,
     d: int,
-    words: Tuple[_WordTuple, ...],
+    words: Tuple[WordTuple, ...],
     weights: Tuple[Fraction, ...],
 ) -> Tuple[Fraction, Fraction, Fraction, Dict[int, Fraction], Dict[int, Fraction]]:
     """Compute `(diag, off_cov, ratio, cov_by_k, ratio_by_k)` partitioned by `k = b - lcp`."""
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     mod = pb * pd
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
-    diag = _sum_frac(tuple(map(lambda wt: wt * wt, weights)))
-    p_map = _group_sum_frac(fine_imgs, weights)
-    q_map = _group_sum_frac(coarse_imgs, weights)
-    fine_sq = _sum_frac(tuple(map(lambda v: v * v, p_map.values())))
-    coarse_sq = _sum_frac(tuple(map(lambda v: v * v, q_map.values())))
+    diag = sum_frac(tuple(map(lambda wt: wt * wt, weights)))
+    p_map = group_sum_frac(fine_imgs, weights)
+    q_map = group_sum_frac(coarse_imgs, weights)
+    fine_sq = sum_frac(tuple(map(lambda v: v * v, p_map.values())))
+    coarse_sq = sum_frac(tuple(map(lambda v: v * v, q_map.values())))
     one_minus_inv = Fraction(pd - 1, pd)
     off_cov = (fine_sq - coarse_sq / Fraction(pd)) - one_minus_inv * diag
     denom = one_minus_inv * diag
@@ -74,7 +74,7 @@ def _rev_depth_carry_stats(
 
     def _step(acc: Dict[int, Fraction], ij: Tuple[int, int]) -> Dict[int, Fraction]:
         i, j = ij
-        k = b - _lcp_len(words[i], words[j])
+        k = b - lcp_len(words[i], words[j])
         ind_fine = Fraction(1) if fine_imgs[i] == fine_imgs[j] else Fraction(0)
         ind_coarse = Fraction(1) if coarse_imgs[i] == coarse_imgs[j] else Fraction(0)
         contrib = weights[i] * weights[j] * (ind_fine - p_inv_d * ind_coarse)
@@ -95,20 +95,20 @@ def _shell_carry_stats(
     p: int,
     b_coarse: int,
     d_step: int,
-    words: Tuple[_WordTuple, ...],
+    words: Tuple[WordTuple, ...],
     weights: Tuple[Fraction, ...],
 ) -> Tuple[Fraction, Fraction, Fraction]:
     """Return `(diag, off_cov, ratio)` for projection `p^{b_coarse + d_step} -> p^{b_coarse}`."""
-    pb = _pow_int(p, b_coarse)
-    pd = _pow_int(p, d_step)
+    pb = pow_int(p, b_coarse)
+    pd = pow_int(p, d_step)
     mod = pb * pd
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
-    diag = _sum_frac(tuple(map(lambda wt: wt * wt, weights)))
-    p_map = _group_sum_frac(fine_imgs, weights)
-    q_map = _group_sum_frac(coarse_imgs, weights)
-    fine_sq = _sum_frac(tuple(map(lambda v: v * v, p_map.values())))
-    coarse_sq = _sum_frac(tuple(map(lambda v: v * v, q_map.values())))
+    diag = sum_frac(tuple(map(lambda wt: wt * wt, weights)))
+    p_map = group_sum_frac(fine_imgs, weights)
+    q_map = group_sum_frac(coarse_imgs, weights)
+    fine_sq = sum_frac(tuple(map(lambda v: v * v, p_map.values())))
+    coarse_sq = sum_frac(tuple(map(lambda v: v * v, q_map.values())))
     one_minus_inv = Fraction(pd - 1, pd)
     off_cov = (fine_sq - coarse_sq / Fraction(pd)) - one_minus_inv * diag
     denom = one_minus_inv * diag
@@ -116,32 +116,32 @@ def _shell_carry_stats(
     return diag, off_cov, ratio
 
 
-def _exact_kterm_diff(p: int, b: int, k: int, u: _WordTuple, v: _WordTuple) -> int:
+def _exact_kterm_diff(p: int, b: int, k: int, u: WordTuple, v: WordTuple) -> int:
     """Return `p^(b-k) * sum_{t=0}^{k-2} p^t * (2^{suf_u(b-k+t)} - 2^{suf_v(b-k+t)})`."""
-    p_bk = _pow_int(p, b - k)
+    p_bk = pow_int(p, b - k)
 
     def _term(t: int) -> int:
         idx = b - k + t
-        return _pow_int(p, t) * (
-            _pow_int(2, _suf_sum_after(u, idx)) - _pow_int(2, _suf_sum_after(v, idx))
+        return pow_int(p, t) * (
+            pow_int(2, _suf_sum_after(u, idx)) - pow_int(2, _suf_sum_after(v, idx))
         )
 
     return p_bk * sum(map(_term, range(k - 1)))
 
 
-def _exact_kterm_inner_sum(p: int, b: int, k: int, u: _WordTuple, v: _WordTuple) -> int:
+def _exact_kterm_inner_sum(p: int, b: int, k: int, u: WordTuple, v: WordTuple) -> int:
     """Return `sum_{t=0}^{k-2} p^t * (2^{suf_u(b-k+t)} - 2^{suf_v(b-k+t)})`."""
 
     def _term(t: int) -> int:
         idx = b - k + t
-        return _pow_int(p, t) * (
-            _pow_int(2, _suf_sum_after(u, idx)) - _pow_int(2, _suf_sum_after(v, idx))
+        return pow_int(p, t) * (
+            pow_int(2, _suf_sum_after(u, idx)) - pow_int(2, _suf_sum_after(v, idx))
         )
 
     return sum(map(_term, range(k - 1)))
 
 
-def _lcp3_word(u0: _WordTuple, t_sum: int, a_mid: int, a_last: int) -> _WordTuple:
+def _lcp3_word(u0: WordTuple, t_sum: int, a_mid: int, a_last: int) -> WordTuple:
     """Build a fixed-prefix word whose final three coordinates are `(t_sum - a_mid, a_mid - a_last, a_last)`."""
     return u0[:-3] + (t_sum - a_mid, a_mid - a_last, a_last)
 
@@ -154,13 +154,13 @@ def _diag_fine_collision_free(
     strict: bool,
 ) -> bool:
     """Check whether `A -> syrPrefixRes(w) mod p^{b+1}` is injective for fixed `a_last`."""
-    mod = _pow_int(p, b + 1)
+    mod = pow_int(p, b + 1)
     u0 = tuple(map(lambda _i: 1, range(b)))
     start = a_last + 1 if strict else a_last
     a_vals = tuple(range(start, t_sum))
     imgs = tuple(
         map(
-            lambda a_mid: _syr_residue(p, mod, _lcp3_word(u0, t_sum, a_mid, a_last)[::-1]),
+            lambda a_mid: syr_residue(p, mod, _lcp3_word(u0, t_sum, a_mid, a_last)[::-1]),
             a_vals,
         )
     )
@@ -169,12 +169,12 @@ def _diag_fine_collision_free(
 
 def _lcp3_pair_summary(p: int, b: int, t_sum: int) -> Tuple[int, int, int, int]:
     """Return `(coarse_pairs, fine_pairs, diag_coarse, diag_fine)` on strict `lcp = b - 3` unordered pairs (`1 <= a < A < t_sum`)."""
-    pb = _pow_int(p, b)
+    pb = pow_int(p, b)
     mod = pb * p
     u0 = tuple(map(lambda _i: 1, range(b)))
     aa_pairs = tuple(map(lambda pa: (pa[1], pa[0]), combinations(range(1, t_sum), 2)))
     words = tuple(map(lambda aa: _lcp3_word(u0, t_sum, aa[0], aa[1]), aa_pairs))
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
     idx_pairs = tuple(combinations(range(len(words)), 2))
     coarse_all = tuple(
@@ -201,8 +201,8 @@ def _lcp3_pair_summary(p: int, b: int, t_sum: int) -> Tuple[int, int, int, int]:
 
 def _multishell_weights(p: int, d1: int, d2: int) -> Tuple[Fraction, Fraction]:
     """Return exact convex weights `(w_outer, w_inner)` for `d1 + d2` telescoping."""
-    pd2 = _pow_int(p, d2)
-    pd12 = _pow_int(p, d1 + d2)
+    pd2 = pow_int(p, d2)
+    pd12 = pow_int(p, d1 + d2)
     one_m_d2 = Fraction(pd2 - 1, pd2)
     one_m_d12 = Fraction(pd12 - 1, pd12)
     w_outer = one_m_d2 / one_m_d12
@@ -221,12 +221,12 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
         def _check_general(cfg: Tuple[int, int, int, int]) -> None:
             p, b, d, max_digit = cfg
             words = tuple(product(range(1, max_digit + 1), repeat=b))
-            weights = tuple(map(lambda w: _geom_word_raw(q0, w), words))
+            weights = tuple(map(lambda w: geom_word_raw(q0, w), words))
             _diag, off_cov, ratio, cov_by_k, ratio_by_k = _rev_depth_carry_stats(
                 p, b, d, words, weights
             )
-            self.assertEqual(_sum_frac(tuple(cov_by_k.values())) - off_cov, Fraction(0))
-            self.assertEqual(_sum_frac(tuple(ratio_by_k.values())) - ratio, Fraction(0))
+            self.assertEqual(sum_frac(tuple(cov_by_k.values())) - off_cov, Fraction(0))
+            self.assertEqual(sum_frac(tuple(ratio_by_k.values())) - ratio, Fraction(0))
 
         tuple(map(_check_general, gen_configs))
 
@@ -242,23 +242,23 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
 
         def _check_slice(cfg: Tuple[int, int, int, int]) -> None:
             p, b, d, s_total = cfg
-            words = _all_pos_words_of_sum(b, s_total)
-            weights = tuple(map(lambda w: _geom_word_raw(Fraction(1, 2), w), words))
+            words = all_pos_words_of_sum(b, s_total)
+            weights = tuple(map(lambda w: geom_word_raw(Fraction(1, 2), w), words))
             _diag, off_cov, ratio, cov_by_k, ratio_by_k = _rev_depth_carry_stats(
                 p, b, d, words, weights
             )
             self.assertEqual(cov_by_k[1], Fraction(0))
             self.assertEqual(ratio_by_k[1], Fraction(0))
-            self.assertEqual(_sum_frac(tuple(cov_by_k.values())) - off_cov, Fraction(0))
-            self.assertEqual(_sum_frac(tuple(ratio_by_k.values())) - ratio, Fraction(0))
+            self.assertEqual(sum_frac(tuple(cov_by_k.values())) - off_cov, Fraction(0))
+            self.assertEqual(sum_frac(tuple(ratio_by_k.values())) - ratio, Fraction(0))
 
         tuple(map(_check_slice, slice_configs))
 
     def test_02_universal_kterm_integer_cancellation_law(self) -> None:
         # Exhaustive check over k = 2, 3, 4, 5 for (p, b) in {(3, 5), (3, 6), (5, 5), (5, 6)}.
-        def _sample_words_for_k(b: int, k: int, s_tail: int) -> Tuple[_WordTuple, ...]:
+        def _sample_words_for_k(b: int, k: int, s_tail: int) -> Tuple[WordTuple, ...]:
             prefix = tuple(map(lambda _i: 1, range(b - k)))
-            tails = _all_pos_words_of_sum(k, s_tail)
+            tails = all_pos_words_of_sum(k, s_tail)
             return tuple(map(lambda t: prefix + t, tails))
 
         def _check_pbk(cfg: Tuple[int, int, int]) -> None:
@@ -266,10 +266,10 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
             s_tail = k + 2
             words = _sample_words_for_k(b, k, s_tail)
             # Keep only pairs whose exact lcp is b - k (reverse depth exactly k).
-            m_vals = tuple(map(lambda w: _syr_word_int(p, w), words))
+            m_vals = tuple(map(lambda w: syr_word_int(p, w), words))
             pairs = tuple(
                 filter(
-                    lambda ij: _lcp_len(words[ij[0]], words[ij[1]]) == b - k,
+                    lambda ij: lcp_len(words[ij[0]], words[ij[1]]) == b - k,
                     product(range(len(words)), repeat=2),
                 )
             )
@@ -284,10 +284,10 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
                 inner = _exact_kterm_inner_sum(p, b, k, u, v)
 
                 def _check_e(e: int) -> None:
-                    mod = _pow_int(p, b + e)
-                    res_u = _syr_residue(p, mod, u[::-1])
-                    res_v = _syr_residue(p, mod, v[::-1])
-                    div_mod = _pow_int(p, k + e)
+                    mod = pow_int(p, b + e)
+                    res_u = syr_residue(p, mod, u[::-1])
+                    res_v = syr_residue(p, mod, v[::-1])
+                    div_mod = pow_int(p, k + e)
                     self.assertEqual(res_u == res_v, (inner % div_mod) == 0)
 
                 tuple(map(_check_e, (0, 1, 2)))
@@ -342,14 +342,14 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
         v_wit = _lcp3_word((1, 1, 1), 57, 56, 1)
         self.assertEqual(sum(u_wit), 57)
         self.assertEqual(sum(v_wit), 57)
-        m_diff = _syr_word_int(3, u_wit) - _syr_word_int(3, v_wit)
+        m_diff = syr_word_int(3, u_wit) - syr_word_int(3, v_wit)
         self.assertEqual(m_diff % 81, 0)
         self.assertEqual(m_diff % 27, 0)
         self.assertEqual((56 - 2) % 54, 0)
         # Also verify exact residue equality mod 3^4 = 81.
         self.assertEqual(
-            _syr_residue(3, 81, u_wit[::-1]),
-            _syr_residue(3, 81, v_wit[::-1]),
+            syr_residue(3, 81, u_wit[::-1]),
+            syr_residue(3, 81, v_wit[::-1]),
         )
 
     def test_04_multishell_nested_projection_telescoping(self) -> None:
@@ -366,11 +366,11 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
         def _check_cfg(cfg: Tuple[int, int, int, int, int]) -> None:
             p, b, d1, d2, max_digit = cfg
             words = tuple(product(range(1, max_digit + 1), repeat=b))
-            weights = tuple(map(lambda w: _geom_word_raw(q0, w), words))
+            weights = tuple(map(lambda w: geom_word_raw(q0, w), words))
             _d_tot, off_tot, rho_tot = _shell_carry_stats(p, b, d1 + d2, words, weights)
             _d_out, off_out, rho_out = _shell_carry_stats(p, b + d1, d2, words, weights)
             _d_in, off_in, rho_in = _shell_carry_stats(p, b, d1, words, weights)
-            p_inv_d2 = Fraction(1, _pow_int(p, d2))
+            p_inv_d2 = Fraction(1, pow_int(p, d2))
             self.assertEqual(off_tot - (off_out + p_inv_d2 * off_in), Fraction(0))
             w_out, w_in = _multishell_weights(p, d1, d2)
             self.assertEqual(w_out + w_in, Fraction(1))
@@ -397,7 +397,7 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
         s_vals = (5, 6, 7, 8)
 
         def _check_slice(s_total: int) -> None:
-            words = _all_pos_words_of_sum(4, s_total)
+            words = all_pos_words_of_sum(4, s_total)
             weights = tuple(map(lambda _w: Fraction(1), words))
             _d_tot, off_tot, rho_42 = _shell_carry_stats(3, 4, 2, words, weights)
             _d_out, off_out, rho_54 = _shell_carry_stats(3, 5, 1, words, weights)
@@ -416,7 +416,7 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
         # SB #677 zero-carry control: constant image yields strictly positive off-diagonal covariance.
         ctrl_weights = (Fraction(1, 3), Fraction(1, 3), Fraction(1, 3))
         pd = 9  # p = 3, d = 2
-        diag = _sum_frac(tuple(map(lambda wt: wt * wt, ctrl_weights)))
+        diag = sum_frac(tuple(map(lambda wt: wt * wt, ctrl_weights)))
         one_minus_inv = Fraction(pd - 1, pd)
         off_ctrl = (Fraction(1) - Fraction(1, pd)) - one_minus_inv * diag
         rho_ctrl = off_ctrl / (one_minus_inv * diag)
@@ -500,15 +500,15 @@ class TestDisjointRevdepthMultishellAndSubexpModels(unittest.TestCase):
             self.assertEqual(w_in, Fraction(1, p + 1))
             self.assertEqual(w_out + w_in, Fraction(1))
             # Diagonal strict-positive collision threshold r * p^3 + 2.
-            thresh = r * _pow_int(p, 3) + 2
+            thresh = r * pow_int(p, 3) + 2
             expected_thresh = 56 if p == 3 else 502
             self.assertEqual(thresh, expected_thresh)
 
         tuple(map(_check_regime, regimes))
         # Confirm exact separation between p = 3 and p = 5 regimes.
         self.assertNotEqual(_multishell_weights(3, 1, 1), _multishell_weights(5, 1, 1))
-        self.assertEqual(2 * _pow_int(3, 3) + 2, 56)
-        self.assertEqual(4 * _pow_int(5, 3) + 2, 502)
+        self.assertEqual(2 * pow_int(3, 3) + 2, 56)
+        self.assertEqual(4 * pow_int(5, 3) + 2, 502)
         self.assertLess(56, 502)
 
 

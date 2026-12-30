@@ -13,17 +13,17 @@ import unittest
 
 from . import TOOLS_DIR
 from .test_disjoint_samesum_injectivity_and_archimedean_models import (
-    _all_pos_words_of_sum,
-    _syr_word_int,
+    all_pos_words_of_sum,
+    syr_word_int,
 )
 from .test_disjoint_single_speed_holder_models import (
-    _pow_int,
-    _sum_frac,
+    pow_int,
+    sum_frac,
 )
 from .test_disjoint_windowed_parseval_carry_shell_models import (
-    _WordTuple,
-    _geom_word_raw,
-    _syr_residue,
+    WordTuple,
+    geom_word_raw,
+    syr_residue,
 )
 
 _SELF_PATH = (
@@ -33,7 +33,7 @@ _SELF_PATH = (
 )
 
 
-def _group_sum_frac(
+def group_sum_frac(
     keys: Tuple[int, ...],
     values: Tuple[Fraction, ...],
 ) -> Dict[int, Fraction]:
@@ -54,17 +54,17 @@ def _slice_carry_stats(
     weights: Tuple[Fraction, ...],
 ) -> Tuple[Fraction, Fraction, Fraction, Fraction]:
     """Return `(diag_energy, off_cov, carry_excess, carry_cov_ratio)` on a fixed-sum slice."""
-    words = _all_pos_words_of_sum(b, s_total)
-    pb = _pow_int(p, b)
-    pd = _pow_int(p, d)
+    words = all_pos_words_of_sum(b, s_total)
+    pb = pow_int(p, b)
+    pd = pow_int(p, d)
     mod = pb * pd
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
-    diag_energy = _sum_frac(tuple(map(lambda wt: wt * wt, weights)))
-    p_map = _group_sum_frac(fine_imgs, weights)
-    q_map = _group_sum_frac(coarse_imgs, weights)
-    fine_sq = _sum_frac(tuple(map(lambda v: v * v, p_map.values())))
-    coarse_sq = _sum_frac(tuple(map(lambda v: v * v, q_map.values())))
+    diag_energy = sum_frac(tuple(map(lambda wt: wt * wt, weights)))
+    p_map = group_sum_frac(fine_imgs, weights)
+    q_map = group_sum_frac(coarse_imgs, weights)
+    fine_sq = sum_frac(tuple(map(lambda v: v * v, p_map.values())))
+    coarse_sq = sum_frac(tuple(map(lambda v: v * v, q_map.values())))
     carry_excess = fine_sq - coarse_sq / Fraction(pd)
     one_minus_inv = Fraction(pd - 1, pd)
     off_cov = carry_excess - one_minus_inv * diag_energy
@@ -78,12 +78,12 @@ def _slice_d1_pair_counts(
     s_total: int,
 ) -> Tuple[int, int, int, int, int]:
     """Return `(n_s, n_coarse, n_fine, bridge_ok, bridge_total)` on an unweighted `d = 1` slice."""
-    words = _all_pos_words_of_sum(b, s_total)
-    pb = _pow_int(p, b)
+    words = all_pos_words_of_sum(b, s_total)
+    pb = pow_int(p, b)
     mod = pb * p
-    fine_imgs = tuple(map(lambda w: _syr_residue(p, mod, w[::-1]), words))
+    fine_imgs = tuple(map(lambda w: syr_residue(p, mod, w[::-1]), words))
     coarse_imgs = tuple(map(lambda y: y % pb, fine_imgs))
-    m_vals = tuple(map(lambda w: _syr_word_int(p, w), words))
+    m_vals = tuple(map(lambda w: syr_word_int(p, w), words))
     idx_pairs = tuple(
         filter(lambda ij: ij[0] != ij[1], product(range(len(words)), repeat=2))
     )
@@ -125,11 +125,11 @@ def _renyi_gamma_float(p: int, d: int, q_val: float, collision_sum: float) -> fl
 
 
 def _same_sum_last3_word(
-    u0: _WordTuple,
+    u0: WordTuple,
     t_sum: int,
     a_mid: int,
     a_last: int,
-) -> _WordTuple:
+) -> WordTuple:
     """Replace the last three coordinates of `u0` with `(t_sum - a_mid, a_mid - a_last, a_last)`."""
     return u0[:-3] + (t_sum - a_mid, a_mid - a_last, a_last)
 
@@ -183,12 +183,12 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
 
         def _check_cfg(cfg: Tuple[int, int, int, int]) -> None:
             p, b, d, s_total = cfg
-            words = _all_pos_words_of_sum(b, s_total)
-            base_weights = tuple(map(lambda w: _geom_word_raw(q0_vals[0], w), words))
+            words = all_pos_words_of_sum(b, s_total)
+            base_weights = tuple(map(lambda w: geom_word_raw(q0_vals[0], w), words))
             diag_0, off_0, excess_0, ratio_0 = _slice_carry_stats(
                 p, b, d, s_total, base_weights
             )
-            pd = _pow_int(p, d)
+            pd = pow_int(p, d)
             # Exact carry-excess positivity and Parseval floor carryCovRatio >= -1.
             self.assertGreaterEqual(excess_0, Fraction(0))
             self.assertGreaterEqual(ratio_0, Fraction(-1))
@@ -200,7 +200,7 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
             # Exact invariance across q_0 values and positive rescalings.
             def _check_qs(qs: Tuple[Fraction, Fraction]) -> None:
                 q0, scale = qs
-                wt = tuple(map(lambda w: scale * _geom_word_raw(q0, w), words))
+                wt = tuple(map(lambda w: scale * geom_word_raw(q0, w), words))
                 diag_q, off_q, excess_q, ratio_q = _slice_carry_stats(p, b, d, s_total, wt)
                 self.assertEqual(ratio_q - ratio_0, Fraction(0))
                 self.assertGreaterEqual(excess_q, Fraction(0))
@@ -225,7 +225,7 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
 
         def _check_case(cfg: Tuple[int, int, int]) -> None:
             p, b, s_total = cfg
-            words = _all_pos_words_of_sum(b, s_total)
+            words = all_pos_words_of_sum(b, s_total)
             unit_weights = tuple(map(lambda _w: Fraction(1), words))
             _diag, _off, _excess, ratio = _slice_carry_stats(p, b, 1, s_total, unit_weights)
             n_s, n_coarse, n_fine, bridge_ok, bridge_total = _slice_d1_pair_counts(
@@ -263,13 +263,13 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
 
         def _check_law(mu: Tuple[Fraction, ...]) -> None:
             k_atoms = len(mu)
-            self.assertEqual(_sum_frac(mu), Fraction(1))
+            self.assertEqual(sum_frac(mu), Fraction(1))
             # Exact Fraction Rényi lower bound for integer q in {2, 3}: K^{1-q} <= sum mu^q.
             tuple(
                 map(
                     lambda q_int: self.assertLessEqual(
-                        Fraction(1, _pow_int(k_atoms, q_int - 1)),
-                        _sum_frac(tuple(map(lambda m: m ** q_int, mu))),
+                        Fraction(1, pow_int(k_atoms, q_int - 1)),
+                        sum_frac(tuple(map(lambda m: m ** q_int, mu))),
                     ),
                     (2, 3),
                 )
@@ -283,8 +283,8 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
                 p, d = pd_cfg
                 log_p_k = math.log(k_atoms) / math.log(p)
                 floor_val = 1.0 - log_p_k / d
-                s2 = float(_sum_frac(tuple(map(lambda m: m * m, mu))))
-                s3 = float(_sum_frac(tuple(map(lambda m: m * m * m, mu))))
+                s2 = float(sum_frac(tuple(map(lambda m: m * m, mu))))
+                s3 = float(sum_frac(tuple(map(lambda m: m * m * m, mu))))
                 g2 = _renyi_gamma_float(p, d, 2.0, s2)
                 g3 = _renyi_gamma_float(p, d, 3.0, s3)
                 g32 = _renyi_gamma_float(p, d, 1.5, s32)
@@ -308,8 +308,8 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
         def _check_geom(cfg: Tuple[Fraction, int, int]) -> None:
             r_ratio, k_atoms, q_int = cfg
             mu = _geom_k_atom_pmf(r_ratio, k_atoms)
-            self.assertEqual(_sum_frac(mu), Fraction(1))
-            direct_sum = _sum_frac(tuple(map(lambda m: m ** q_int, mu)))
+            self.assertEqual(sum_frac(mu), Fraction(1))
+            direct_sum = sum_frac(tuple(map(lambda m: m ** q_int, mu)))
             closed_sum = _geom_k_atom_closed_sum(r_ratio, k_atoms, q_int)
             self.assertEqual(direct_sum - closed_sum, Fraction(0))
 
@@ -318,8 +318,8 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
         # Exact (4/7, 2/7, 1/7) specialisation certifying DE-0549.
         mu_spike = _geom_k_atom_pmf(Fraction(1, 2), 3)
         self.assertEqual(mu_spike, (Fraction(4, 7), Fraction(2, 7), Fraction(1, 7)))
-        self.assertEqual(_sum_frac(mu_spike), Fraction(1))
-        s2_spike = _sum_frac(tuple(map(lambda m: m * m, mu_spike)))
+        self.assertEqual(sum_frac(mu_spike), Fraction(1))
+        s2_spike = sum_frac(tuple(map(lambda m: m * m, mu_spike)))
         self.assertEqual(s2_spike, Fraction(3, 7))
         self.assertGreater(s2_spike, Fraction(1, 3))
 
@@ -352,18 +352,18 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
         self.assertEqual(c_bulk, Fraction(1, 2))
         pole_weights = (Fraction(1, 16), Fraction(1, 16))
         bulk_weights = (Fraction(3, 8), Fraction(1, 8))
-        self.assertLessEqual(_sum_frac(pole_weights), delta_pole)
-        self.assertGreaterEqual(_sum_frac(bulk_weights), c_bulk)
+        self.assertLessEqual(sum_frac(pole_weights), delta_pole)
+        self.assertGreaterEqual(sum_frac(bulk_weights), c_bulk)
 
-        mu_bulk = tuple(map(lambda w: w / _sum_frac(bulk_weights), bulk_weights))
-        self.assertEqual(_sum_frac(mu_bulk), Fraction(1))
+        mu_bulk = tuple(map(lambda w: w / sum_frac(bulk_weights), bulk_weights))
+        self.assertEqual(sum_frac(mu_bulk), Fraction(1))
         self.assertEqual(mu_bulk, (Fraction(3, 4), Fraction(1, 4)))
 
         hb = Fraction(2, 9)
         tau = Fraction(1, 3)
         h_d_vals = (Fraction(2, 5) * hb, Fraction(0))
         self.assertGreaterEqual(h_d_vals[0], tau * hb)
-        h_child_lower = c_bulk * _sum_frac(
+        h_child_lower = c_bulk * sum_frac(
             tuple(map(lambda mh: mh[0] * mh[1], zip(mu_bulk, h_d_vals)))
         )
         self.assertGreaterEqual(h_child_lower, (c_bulk / 2) * tau * hb)
@@ -400,13 +400,13 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
             p, b = cfg
             u0 = tuple(map(lambda _i: 1, range(b)))
             prefix_sum = sum(u0[:-3])
-            p_b3 = _pow_int(p, b - 3)
+            p_b3 = pow_int(p, b - 3)
             words = tuple(
                 map(lambda aa: _same_sum_last3_word(u0, t_sum, aa[0], aa[1]), aa_pairs)
             )
             # Total sum invariance across all valid (A, a) triples.
             tuple(map(lambda w: self.assertEqual(sum(w), prefix_sum + t_sum), words))
-            m_vals = tuple(map(lambda w: _syr_word_int(p, w), words))
+            m_vals = tuple(map(lambda w: syr_word_int(p, w), words))
 
             def _check_pair(ij: Tuple[int, int]) -> None:
                 i, j = ij
@@ -414,8 +414,8 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
                 a2_mid, a2_last = aa_pairs[j]
                 lhs = m_vals[i] - m_vals[j]
                 rhs = p_b3 * (
-                    (_pow_int(2, a1_mid) - _pow_int(2, a2_mid))
-                    + p * (_pow_int(2, a1_last) - _pow_int(2, a2_last))
+                    (pow_int(2, a1_mid) - pow_int(2, a2_mid))
+                    + p * (pow_int(2, a1_last) - pow_int(2, a2_last))
                 )
                 self.assertEqual(lhs - rhs, 0)
 
@@ -427,13 +427,13 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
         # Exhaustive diagonal equivalence for p = 3, r = 2, b = 3, e in {0, 1}, T = 40.
         def _check_p3_equiv(e: int) -> None:
             p, r, b, t_sum = 3, 2, 3, 40
-            mod = _pow_int(p, b + e)
-            div = r * _pow_int(p, 2 + e)
+            mod = pow_int(p, b + e)
+            div = r * pow_int(p, 2 + e)
             a_vals = tuple(range(2, t_sum))
             u0 = (1, 1, 1)
             imgs = tuple(
                 map(
-                    lambda a_mid: _syr_residue(
+                    lambda a_mid: syr_residue(
                         p, mod, _same_sum_last3_word(u0, t_sum, a_mid, 1)[::-1]
                     ),
                     a_vals,
@@ -454,12 +454,12 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
 
         # Zero fine collisions on the a_1 = a_2 diagonal for T = 54 (p = 3, r = 2) and collision at T = 57.
         def _diag_fine_collisions_injective(p: int, b: int, t_sum: int, a_last: int) -> bool:
-            mod = _pow_int(p, b + 1)
+            mod = pow_int(p, b + 1)
             u0 = tuple(map(lambda _i: 1, range(b)))
             a_vals = tuple(range(a_last + 1, t_sum))
             imgs = tuple(
                 map(
-                    lambda a_mid: _syr_residue(
+                    lambda a_mid: syr_residue(
                         p, mod, _same_sum_last3_word(u0, t_sum, a_mid, a_last)[::-1]
                     ),
                     a_vals,
@@ -481,13 +481,13 @@ class TestDisjointSamesumFloorAndHalvingSpikeModels(unittest.TestCase):
         # Exact diagonal non-Wieferich equivalence for p = 5, r = 4, b = 3, e in {0, 1}.
         def _check_p5_equiv(e: int) -> None:
             p, r, b, t_sum = 5, 4, 3, 130
-            mod = _pow_int(p, b + e)
-            div = r * _pow_int(p, 2 + e)
+            mod = pow_int(p, b + e)
+            div = r * pow_int(p, 2 + e)
             a_vals = tuple(range(2, t_sum, 4))
             u0 = (1, 1, 1)
             imgs = tuple(
                 map(
-                    lambda a_mid: _syr_residue(
+                    lambda a_mid: syr_residue(
                         p, mod, _same_sum_last3_word(u0, t_sum, a_mid, 1)[::-1]
                     ),
                     a_vals,

@@ -13,23 +13,23 @@ import unittest
 
 from . import TOOLS_DIR
 from .test_disjoint_single_speed_holder_models import (
-    _phi_prime_pow,
-    _pow_int,
-    _sum_frac,
-    _syracuse_exact_sum_words,
-    _syracuse_h_chain_exact,
-    _syracuse_joint_dist,
+    phi_prime_pow,
+    pow_int,
+    sum_frac,
+    syracuse_exact_sum_words,
+    syracuse_h_chain_exact,
+    syracuse_joint_dist,
 )
 
 _SELF_PATH = Path(TOOLS_DIR) / "tests" / "test_disjoint_tilting_and_carry_capacity_models.py"
-_WordTuple = Tuple[int, ...]
+WordTuple = Tuple[int, ...]
 
 
-def _word_space(b: int, k_max: int) -> Tuple[_WordTuple, ...]:
+def word_space(b: int, k_max: int) -> Tuple[WordTuple, ...]:
     return tuple(product(range(1, k_max + 1), repeat=b))
 
 
-def _geom_word_prob(q0: Fraction, k_max: int, word: _WordTuple) -> Fraction:
+def _geom_word_prob(q0: Fraction, k_max: int, word: WordTuple) -> Fraction:
     b = len(word)
     s_w = sum(word)
     norm = (Fraction(1) - q0) / (Fraction(1) - q0 ** k_max)
@@ -46,8 +46,8 @@ def _trunc_negbin_mgf(q0: Fraction, k_max: int, b: int, r_mult: Fraction) -> Fra
     return single ** b
 
 
-def _syr_residue(p: int, b: int, word: _WordTuple) -> int:
-    pb = _pow_int(p, b)
+def syr_residue(p: int, b: int, word: WordTuple) -> int:
+    pb = pow_int(p, b)
     inv2 = pow(2, -1, pb)
     return reduce(
         lambda y, k: ((p * y + 1) * pow(inv2, k, pb)) % pb,
@@ -56,7 +56,7 @@ def _syr_residue(p: int, b: int, word: _WordTuple) -> int:
     )
 
 
-def _group_sum(
+def group_sum(
     items: Tuple[Tuple[int, Fraction], ...],
 ) -> Dict[int, Fraction]:
     def _acc(acc: Dict[int, Fraction], kv: Tuple[int, Fraction]) -> Dict[int, Fraction]:
@@ -82,8 +82,8 @@ def _group_sum_pair(
 def _expected_and_var(
     pairs: Tuple[Tuple[int, Fraction], ...],
 ) -> Tuple[Fraction, Fraction]:
-    mean = _sum_frac(tuple(map(lambda kv: Fraction(kv[0]) * kv[1], pairs)))
-    var = _sum_frac(tuple(map(lambda kv: ((Fraction(kv[0]) - mean) ** 2) * kv[1], pairs)))
+    mean = sum_frac(tuple(map(lambda kv: Fraction(kv[0]) * kv[1], pairs)))
+    var = sum_frac(tuple(map(lambda kv: ((Fraction(kv[0]) - mean) ** 2) * kv[1], pairs)))
     return mean, var
 
 
@@ -103,15 +103,15 @@ def _cond_stats_by_residue(
     Dict[int, Fraction],
     Dict[int, Fraction],
 ]:
-    words = _word_space(b, k_max)
+    words = word_space(b, k_max)
     word_data = tuple(
         map(
-            lambda w: (w, _syr_residue(p, b, w), sum(w), _geom_word_prob(q0, k_max, w)),
+            lambda w: (w, syr_residue(p, b, w), sum(w), _geom_word_prob(q0, k_max, w)),
             words,
         )
     )
     total_pairs = tuple(map(lambda item: (item[2], item[3]), word_data))
-    res_mass = _group_sum(tuple(map(lambda item: (item[1], item[3]), word_data)))
+    res_mass = group_sum(tuple(map(lambda item: (item[1], item[3]), word_data)))
 
     def _stats_for_res(x0: int) -> Tuple[int, Fraction, Fraction]:
         p_x0 = res_mass[x0]
@@ -131,21 +131,21 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
 
     def _check_tilting_case(self, p: int, b: int, k_max: int) -> None:
         q0 = Fraction(1, 2)
-        words = _word_space(b, k_max)
+        words = word_space(b, k_max)
         probs0 = tuple(map(lambda w: _geom_word_prob(q0, k_max, w), words))
-        self.assertEqual(_sum_frac(probs0), Fraction(1))
+        self.assertEqual(sum_frac(probs0), Fraction(1))
 
-        residues = tuple(map(lambda w: _syr_residue(p, b, w), words))
+        residues = tuple(map(lambda w: syr_residue(p, b, w), words))
         sums = tuple(map(sum, words))
-        res_mass_0 = _group_sum(tuple(zip(residues, probs0)))
+        res_mass_0 = group_sum(tuple(zip(residues, probs0)))
         self.assertGreater(len(res_mass_0), 1)
-        phi_b = Fraction(_phi_prime_pow(p, b))
+        phi_b = Fraction(phi_prime_pow(p, b))
 
         def _check_tilt(r_mult: Fraction) -> None:
             q_tilde = q0 * r_mult
             probs_t = tuple(map(lambda w: _geom_word_prob(q_tilde, k_max, w), words))
-            self.assertEqual(_sum_frac(probs_t), Fraction(1))
-            res_mass_t = _group_sum(tuple(zip(residues, probs_t)))
+            self.assertEqual(sum_frac(probs_t), Fraction(1))
+            res_mass_t = group_sum(tuple(zip(residues, probs_t)))
             mgf = _trunc_negbin_mgf(q0, k_max, b, r_mult)
 
             def _check_res(x0: int) -> None:
@@ -154,18 +154,18 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
                 pt_x0 = res_mass_t.get(x0, Fraction(0))
                 h0_x0 = phi_b * p0_x0
                 ht_x0 = phi_b * pt_x0
-                cond_mgf = _sum_frac(
+                cond_mgf = sum_frac(
                     tuple(map(lambda i: (r_mult ** sums[i]) * probs0[i], idxs))
                 ) / p0_x0
                 self.assertEqual(cond_mgf, mgf * (ht_x0 / h0_x0))
 
-                mean_x0 = _sum_frac(
+                mean_x0 = sum_frac(
                     tuple(map(lambda i: Fraction(sums[i]) * probs0[i], idxs))
                 ) / p0_x0
                 a_hi = _ceil_fraction(mean_x0)
                 a_lo = int(mean_x0)
                 if r_mult > 1:
-                    tail_hi = _sum_frac(
+                    tail_hi = sum_frac(
                         tuple(
                             map(
                                 lambda i: probs0[i],
@@ -175,7 +175,7 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
                     ) / p0_x0
                     self.assertLessEqual(tail_hi, cond_mgf / (r_mult ** a_hi))
                 else:
-                    tail_lo = _sum_frac(
+                    tail_lo = sum_frac(
                         tuple(
                             map(
                                 lambda i: probs0[i],
@@ -199,8 +199,8 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         total_pairs, res_mass, cond_mean, cond_var = _cond_stats_by_residue(p, b, k_max, q0)
         grand_mean, total_var = _expected_and_var(total_pairs)
         residues = tuple(sorted(res_mass.keys()))
-        e_cond_var = _sum_frac(tuple(map(lambda x0: res_mass[x0] * cond_var[x0], residues)))
-        var_cond_mean = _sum_frac(
+        e_cond_var = sum_frac(tuple(map(lambda x0: res_mass[x0] * cond_var[x0], residues)))
+        var_cond_mean = sum_frac(
             tuple(map(lambda x0: res_mass[x0] * ((cond_mean[x0] - grand_mean) ** 2), residues))
         )
         self.assertEqual(e_cond_var + var_cond_mean, total_var)
@@ -211,7 +211,7 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         eta = Fraction(1, 4)
         half_eta = eta / 2
         v_thr = e_cond_var / half_eta
-        bad_parent_mass = _sum_frac(
+        bad_parent_mass = sum_frac(
             tuple(
                 map(
                     lambda x0: res_mass[x0],
@@ -221,15 +221,15 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         )
         self.assertLessEqual(bad_parent_mass, half_eta)
         rho_sq = v_thr / half_eta
-        words = _word_space(b, k_max)
-        good_joint = _sum_frac(
+        words = word_space(b, k_max)
+        good_joint = sum_frac(
             tuple(
                 map(
                     lambda w: _geom_word_prob(q0, k_max, w),
                     filter(
                         lambda w: (
-                            cond_var[_syr_residue(p, b, w)] <= v_thr
-                            and (Fraction(sum(w)) - cond_mean[_syr_residue(p, b, w)]) ** 2 <= rho_sq
+                            cond_var[syr_residue(p, b, w)] <= v_thr
+                            and (Fraction(sum(w)) - cond_mean[syr_residue(p, b, w)]) ** 2 <= rho_sq
                         ),
                         words,
                     ),
@@ -245,14 +245,14 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
 
     def _check_disintegration_and_ceiling(self, p: int, b: int, d: int, s_max: int) -> None:
         # 1. Exact q=2 disintegration on the full infinite geometric joint distribution.
-        joint = _syracuse_joint_dist(p, b, d, 1)
+        joint = syracuse_joint_dist(p, b, d, 1)
         by_xc = _group_sum_pair(tuple(map(lambda kv: ((kv[0][0], kv[0][1]), kv[1]), joint.items())))
-        nu_b = _group_sum(tuple(map(lambda kv: (kv[0][0], kv[1]), by_xc.items())))
-        rhs = _sum_frac(tuple(map(lambda v: v * v, by_xc.values())))
+        nu_b = group_sum(tuple(map(lambda kv: (kv[0][0], kv[1]), by_xc.items())))
+        rhs = sum_frac(tuple(map(lambda v: v * v, by_xc.values())))
 
         def _lhs_term(x0: int) -> Fraction:
             nu_x = nu_b[x0]
-            carry_sq = _sum_frac(
+            carry_sq = sum_frac(
                 tuple(
                     map(
                         lambda kv: (kv[1] / nu_x) ** 2,
@@ -262,25 +262,25 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
             )
             return (nu_x ** 2) * carry_sq
 
-        lhs = _sum_frac(tuple(map(_lhs_term, sorted(nu_b.keys()))))
+        lhs = sum_frac(tuple(map(_lhs_term, sorted(nu_b.keys()))))
         self.assertEqual(lhs, rhs)
 
         # 2. Exact pushforward & mean-sum Jensen lower bound on un-modded words S_w <= s_max.
-        words_map = _syracuse_exact_sum_words(p, b, d, s_max)
+        words_map = syracuse_exact_sum_words(p, b, d, s_max)
         q0 = Fraction(1, 2)
-        by_x0_all = _group_sum(tuple(map(lambda kv: (kv[0][0], kv[1]), words_map.items())))
+        by_x0_all = group_sum(tuple(map(lambda kv: (kv[0][0], kv[1]), words_map.items())))
 
         def _check_parent(x0: int) -> None:
             matching = tuple(filter(lambda kv: kv[0][0] == x0, words_map.items()))
             nu_x = by_x0_all[x0]
             lam = Fraction(1)
             pi_vals = tuple(map(lambda kv: kv[1] / (nu_x * lam), matching))
-            sum_pi_sq = _sum_frac(tuple(map(lambda v: v * v, pi_vals)))
-            carry_map = _group_sum(tuple(map(lambda kv: (kv[0][1], kv[1] / (nu_x * lam)), matching)))
-            sum_mu_sq = _sum_frac(tuple(map(lambda v: v * v, carry_map.values())))
+            sum_pi_sq = sum_frac(tuple(map(lambda v: v * v, pi_vals)))
+            carry_map = group_sum(tuple(map(lambda kv: (kv[0][1], kv[1] / (nu_x * lam)), matching)))
+            sum_mu_sq = sum_frac(tuple(map(lambda v: v * v, carry_map.values())))
             self.assertGreaterEqual(sum_mu_sq, sum_pi_sq)
 
-            s_bar = _sum_frac(
+            s_bar = sum_frac(
                 tuple(map(lambda kv: Fraction(kv[0][2]) * (kv[1] / (nu_x * lam)), matching))
             )
             s_floor = s_bar.numerator // s_bar.denominator
@@ -306,25 +306,25 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         def _check_b(b: int) -> None:
             # Unwindowed word l^2 energy at p=3, alpha=1 (q0 = 1/2): ((1/4)/(3/4))^b = (1/3)^b.
             unwin = (Fraction(1, 4) / Fraction(3, 4)) ** b
-            self.assertEqual(unwin, Fraction(1, _pow_int(3, b)))
+            self.assertEqual(unwin, Fraction(1, pow_int(3, b)))
 
             # Fixed-sum S = 2b word l^2 energy: C(2b - 1, b - 1) * 4^{-2b}.
-            fixed_2b = Fraction(comb(2 * b - 1, b - 1), _pow_int(4, 2 * b))
-            quarter_b = Fraction(1, _pow_int(4, b))
+            fixed_2b = Fraction(comb(2 * b - 1, b - 1), pow_int(4, 2 * b))
+            quarter_b = Fraction(1, pow_int(4, b))
             self.assertLessEqual(fixed_2b, quarter_b)
             self.assertLess(fixed_2b, unwin)
             self.assertLessEqual(fixed_2b / unwin, Fraction(3, 4) ** b)
 
             def _check_j(j_win: int) -> None:
-                win_energy = _sum_frac(
+                win_energy = sum_frac(
                     tuple(
                         map(
-                            lambda s: Fraction(comb(s - 1, b - 1), _pow_int(4, s)),
+                            lambda s: Fraction(comb(s - 1, b - 1), pow_int(4, s)),
                             range(2 * b - j_win, 2 * b + j_win + 1),
                         )
                     )
                 )
-                bound = Fraction(_pow_int(2, j_win), _pow_int(4, b))
+                bound = Fraction(pow_int(2, j_win), pow_int(4, b))
                 self.assertLessEqual(win_energy, bound)
 
             tuple(map(_check_j, range(3)))
@@ -357,22 +357,22 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         # 2. Exact two-map L^2 identity on syrNu:
         #    (1 - q0^2) ||f||_2^2 == (1 - q0)^2 ||g||_2^2 + 2 q0 (1 - q0) <f, g_lift>.
         def _check_twomap_l2(p: int, alpha_int: int, max_l: int) -> None:
-            q0 = Fraction(1, _pow_int(2, alpha_int))
-            h_chain = _syracuse_h_chain_exact(p, max_l + 1, alpha_int)
+            q0 = Fraction(1, pow_int(2, alpha_int))
+            h_chain = syracuse_h_chain_exact(p, max_l + 1, alpha_int)
 
             def _check_level(ell: int) -> None:
                 m_prev = ell + 1
                 m_cur = ell + 2
-                pm_cur = _pow_int(p, m_cur)
-                phi_prev = Fraction(_phi_prime_pow(p, m_prev))
-                phi_cur = Fraction(_phi_prime_pow(p, m_cur))
+                pm_cur = pow_int(p, m_cur)
+                phi_prev = Fraction(phi_prime_pow(p, m_prev))
+                phi_cur = Fraction(phi_prime_pow(p, m_cur))
                 h_prev = h_chain[m_prev - 1]
                 h_cur = h_chain[m_cur - 1]
                 nu_prev = dict(map(lambda kv: (kv[0], kv[1] / phi_prev), h_prev.items()))
                 nu_cur = dict(map(lambda kv: (kv[0], kv[1] / phi_cur), h_cur.items()))
-                norm_f_sq = _sum_frac(tuple(map(lambda v: v * v, nu_cur.values())))
-                norm_g_sq = _sum_frac(tuple(map(lambda v: v * v, nu_prev.values())))
-                inner_fg = _sum_frac(
+                norm_f_sq = sum_frac(tuple(map(lambda v: v * v, nu_cur.values())))
+                norm_g_sq = sum_frac(tuple(map(lambda v: v * v, nu_prev.values())))
+                inner_fg = sum_frac(
                     tuple(
                         map(
                             lambda kv: nu_cur[(p * kv[0] + 1) % pm_cur] * kv[1],
@@ -395,7 +395,7 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         self.assertLess(12, 16)
 
         def _lead_q2(p: int, alpha_int: int) -> Fraction:
-            q0 = Fraction(1, _pow_int(2, alpha_int))
+            q0 = Fraction(1, pow_int(2, alpha_int))
             return Fraction(p) * ((Fraction(1) - q0) ** 2) / (Fraction(1) - q0 * q0)
 
         self.assertEqual(_lead_q2(3, 1), Fraction(1))
@@ -408,7 +408,7 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         tuple(
             map(
                 lambda q_int: self.assertEqual(
-                    _sum_frac(tuple(map(lambda m: m ** q_int, dirac_mu))),
+                    sum_frac(tuple(map(lambda m: m ** q_int, dirac_mu))),
                     Fraction(1),
                 ),
                 (2, 3, 4),
@@ -416,13 +416,13 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
         )
 
         # Actual p=3, alpha=1 carry law has strict dispersion: sum_c mu_{x_0}(c)^2 < 1 for every x_0.
-        joint = _syracuse_joint_dist(3, 2, 1, 1)
+        joint = syracuse_joint_dist(3, 2, 1, 1)
         by_xc = _group_sum_pair(tuple(map(lambda kv: ((kv[0][0], kv[0][1]), kv[1]), joint.items())))
-        nu_b = _group_sum(tuple(map(lambda kv: (kv[0][0], kv[1]), by_xc.items())))
+        nu_b = group_sum(tuple(map(lambda kv: (kv[0][0], kv[1]), by_xc.items())))
 
         def _check_dispersed(x0: int) -> None:
             nu_x = nu_b[x0]
-            sum_sq = _sum_frac(
+            sum_sq = sum_frac(
                 tuple(
                     map(
                         lambda kv: (kv[1] / nu_x) ** 2,
@@ -439,10 +439,10 @@ class TestDisjointTiltingAndCarryCapacityModels(unittest.TestCase):
             3, 2, 4, Fraction(1, 2)
         )
         _grand_mean, total_var = _expected_and_var(total_pairs)
-        e_cond_var = _sum_frac(tuple(map(lambda x0: res_mass[x0] * cond_var[x0], res_mass.keys())))
+        e_cond_var = sum_frac(tuple(map(lambda x0: res_mass[x0] * cond_var[x0], res_mass.keys())))
         self.assertLess(e_cond_var, total_var)
 
-    def test_7_ast_hygiene_and_apaf_watermark(self) -> None:
+    def test_7_ast_hygiene_and_apaf_watermark_tilting_and_carry_capacity_models(self) -> None:
         src = _SELF_PATH.read_text(encoding="utf-8")
         self.assertNotIn("\u2014", src)
         self.assertIn(f"# APAF Bioinformatics | {_SELF_PATH.name} | Approved |", src)

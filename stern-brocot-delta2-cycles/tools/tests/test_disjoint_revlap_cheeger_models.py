@@ -16,11 +16,11 @@ _FracVec = Tuple[Fraction, ...]
 _FracMat = Tuple[_FracVec, ...]
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
 
-def _pow2_cycle(mod: int, length: int) -> Tuple[int, ...]:
+def pow2_cycle(mod: int, length: int) -> Tuple[int, ...]:
     return reduce(lambda acc, _i: acc + ((acc[-1] * 2) % mod,), range(length - 1), (1,))
 
 
@@ -53,10 +53,10 @@ def _mat_vec(mat: _FracMat, vec: _FracVec) -> _FracVec:
 
 
 def _build_syracuse(p: int, m: int, alpha_int: int) -> Tuple[Tuple[int, ...], _FracVec, _FracMat]:
-    pm = _pow_int(p, m)
-    d_m = (p - 1) * _pow_int(p, m - 1)
-    q = Fraction(1, _pow_int(2, alpha_int))
-    states = _pow2_cycle(pm, d_m)
+    pm = pow_int(p, m)
+    d_m = (p - 1) * pow_int(p, m - 1)
+    q = Fraction(1, pow_int(2, alpha_int))
+    states = pow2_cycle(pm, d_m)
     pos_of = dict(map(lambda item: (item[1], item[0]), enumerate(states)))
     norm = (Fraction(1) - q) / (Fraction(1) - (q ** d_m))
     w_lut = tuple(map(lambda k: norm * (q ** (k - 1)), range(1, d_m + 1)))
@@ -66,9 +66,9 @@ def _build_syracuse(p: int, m: int, alpha_int: int) -> Tuple[Tuple[int, ...], _F
         return tuple(map(lambda j: w_lut[((bp - j) % d_m or d_m) - 1], range(d_m)))
 
     def _nu_rec(lvl: int) -> Dict[int, Fraction]:
-        pl = _pow_int(p, lvl)
-        dl = (p - 1) * _pow_int(p, lvl - 1)
-        cyc_l = _pow2_cycle(pl, dl)
+        pl = pow_int(p, lvl)
+        dl = (p - 1) * pow_int(p, lvl - 1)
+        cyc_l = pow2_cycle(pl, dl)
         den = Fraction(1) - (q ** dl)
         w_pows = tuple(map(lambda r: q ** r, range(dl)))
         if lvl == 1:
@@ -138,7 +138,7 @@ def _build_sb677(p: int, m: int, mode: str) -> Tuple[Tuple[int, ...], _FracVec, 
         return nu_cur, q_rows
 
     nu_vec, q_dig = _build(m)
-    pm = _pow_int(p, m)
+    pm = pow_int(p, m)
     pm1 = pm // p
     states = tuple(range(pm))
     q_mat = tuple(
@@ -184,7 +184,7 @@ class TestDisjointRevlapCheegerModels(unittest.TestCase):
         expect_nilpotent: bool,
     ) -> _FracMat:
         n = len(states)
-        pm1 = _pow_int(p, m - 1)
+        pm1 = pow_int(p, m - 1)
         # 1. Q_M row sums == 1 and non-negative.
         tuple(map(lambda r: self.assertEqual(reduce(lambda s, x: s + x, r, Fraction(0)), Fraction(1)), q_mat))
         self.assertTrue(all(map(lambda r: all(map(lambda x: x >= 0, r)), q_mat)))
@@ -294,7 +294,7 @@ class TestDisjointRevlapCheegerModels(unittest.TestCase):
             states, nu, q_mat = _build_sb677(p, m, mode)
             k_mat = self._assert_chain_identities(p, m, states, nu, q_mat, expect_nilpotent=expect_nilp)
             n = len(states)
-            n_fibres = _pow_int(p, m - 1)
+            n_fibres = pow_int(p, m - 1)
             # Block-diagonal disjoint fibres: K_M 1_{fibre(v)} == 1_{fibre(v)} for all v in 0..p^{M-1}-1.
             def _check_fibre_eigvec(v: int) -> None:
                 lo, hi = p * v, p * v + p

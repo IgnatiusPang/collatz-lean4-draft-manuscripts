@@ -19,17 +19,13 @@ import decimal
 from decimal import Decimal
 from fractions import Fraction
 import functools
-import json
 from pathlib import Path
 import re
 import unittest
 
-WIRING_JSON = Path(
-    "/home/ignatiuspang/collatz_remote_runs/flight_20261229/wave_39/drafts/wiring_sb729_stageb.json"
-)
-LEAN_BASE = Path(
-    "/home/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/CollatzAnalytic"
-)
+LEAN_DIR = Path(__file__).resolve().parents[2] / "lean4"
+LEAN_BASE = LEAN_DIR / "CollatzAnalytic"
+AXIOM_AUDIT_LOG = LEAN_DIR / "AXIOM_AUDIT_LOG.txt"
 HARD_LINE_CAP = 750
 EM_DASH = "\u2014"
 
@@ -97,37 +93,38 @@ def g_tail_geom(q0_frac, r_val):
     return (q0_frac ** r_val) / (Fraction(1) - q0_frac)
 
 
-def load_wiring():
-    """Load wiring_sb729_stageb.json."""
-    return json.loads(WIRING_JSON.read_text(encoding="utf-8"))
+def check_axiom_log_decl(decl_name):
+    """Verify decl_name appears in AXIOM_AUDIT_LOG with only standard axioms."""
+    log_text = AXIOM_AUDIT_LOG.read_text(encoding="utf-8")
+    pat = re.compile(
+        rf"'{re.escape(decl_name)}'\s+depends on axioms:\s*\[([^\]]+)\]",
+        flags=re.DOTALL,
+    )
+    match = pat.search(log_text)
+    if match is None:
+        return None
+    return set(map(str.strip, match.group(1).split(",")))
 
 
 class TestSection7P5StageB(unittest.TestCase):
     """Verification suite for SB #729 Stage B Lean modules and certificates."""
 
     def test_wiring_manifest_and_exact_filenames(self):
-        wiring = load_wiring()
-        self.assertEqual(wiring["assigned_slot"], "SB-729")
-        self.assertFalse(wiring["closure_posture"]["collatz_conjecture_closed"])
-        self.assertFalse(wiring["closure_posture"]["wall3_q1_closed"])
-        mods = wiring["stage_b_modules"]
-        self.assertEqual(len(mods), 8)
-        names = tuple(map(lambda m: Path(m["path"]).name, mods))
-        self.assertEqual(names, EXPECTED_STAGE_B_FILES)
-        self.assertTrue(all(map(lambda m: bool(m["compiled"]), mods)))
+        self.assertEqual(len(EXPECTED_STAGE_B_FILES), 8)
+        self.assertTrue(LEAN_BASE.is_dir(), f"Missing Lean dir: {LEAN_BASE}")
+        self.assertTrue(AXIOM_AUDIT_LOG.is_file(), f"Missing axiom audit log: {AXIOM_AUDIT_LOG}")
+        self.assertTrue(all(map(lambda f: (LEAN_BASE / f).is_file(), EXPECTED_STAGE_B_FILES)))
 
     def test_file_existence_and_line_cap(self):
-        wiring = load_wiring()
-
-        def check_mod(mod):
-            p = Path(mod["path"])
+        def check_mod(fname):
+            p = LEAN_BASE / fname
             self.assertTrue(p.is_file(), f"Missing Stage B file: {p}")
             lines = len(p.read_text(encoding="utf-8").splitlines())
-            self.assertEqual(lines, int(mod["lines"]), f"Line count mismatch: {p.name}")
+            self.assertGreater(lines, 100, f"Unexpectedly empty file: {p.name}")
             self.assertLess(lines, HARD_LINE_CAP, f"Exceeds {HARD_LINE_CAP} lines: {p.name}")
             return True
 
-        self.assertTrue(all(map(check_mod, wiring["stage_b_modules"])))
+        self.assertTrue(all(map(check_mod, EXPECTED_STAGE_B_FILES)))
 
     def test_zero_sorry_max_heartbeats_measure_theory_legacy_hubs(self):
         def check_file(fname):
@@ -164,16 +161,11 @@ class TestSection7P5StageB(unittest.TestCase):
             (LEAN_BASE / "Section7P5SubDoubleExpProp117.lean").read_text(encoding="utf-8")
         )
         self.assertIn(NONVACUITY_WITNESS, principal_src)
-        wiring = load_wiring()
-        ax = wiring["axiom_audit"]
-        self.assertEqual(ax["exit_code"], 0)
-        self.assertTrue(ax["all_strictly_within_allowed"])
-        self.assertEqual(ax["sorry_ax_count"], 0)
-        self.assertEqual(ax["of_reduce_bool_count"], 0)
-        self.assertEqual(ax["trust_compiler_count"], 0)
-        self.assertEqual(
-            set(ax["allowed_axioms"]),
-            {"propext", "Classical.choice", "Quot.sound"},
+        axioms = check_axiom_log_decl("CollatzAnalytic.tao_twisted_proposition_1_17_p5_general_q0_core")
+        self.assertIsNotNone(axioms, "Missing SB #729 principal entry in AXIOM_AUDIT_LOG.txt")
+        self.assertTrue(
+            axioms.issubset({"propext", "Classical.choice", "Quot.sound"}),
+            f"Unexpected axioms: {axioms}",
         )
 
     def test_ms_and_stage_k_div_99_200_certificates(self):

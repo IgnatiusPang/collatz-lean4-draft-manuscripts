@@ -339,7 +339,7 @@ class TestPostTaoIncTreeSlopeSeparation(unittest.TestCase):
 
         tuple(map(_check_m, range(5)))
 
-    def test_ast_hygiene_and_apaf_watermark(self) -> None:
+    def test_ast_hygiene_and_apaf_watermark_inc_tree_slope_separation(self) -> None:
         """Verify strict AST zero-loop compliance, zero em dashes, and APAF watermark."""
         src = _SELF_PATH.read_text(encoding="utf-8")
         self.assertNotIn("\u2014", src)

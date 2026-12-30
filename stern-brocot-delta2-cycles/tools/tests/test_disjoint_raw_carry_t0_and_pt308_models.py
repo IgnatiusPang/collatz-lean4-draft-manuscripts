@@ -17,7 +17,7 @@ import unittest
 _SELF_PATH = Path(__file__).resolve()
 
 
-def _pow_int(base: int, exp: int) -> int:
+def pow_int(base: int, exp: int) -> int:
     """Exact non-negative integer power without imperative loops."""
     return reduce(lambda acc, _i: acc * base, range(exp), 1)
 
@@ -27,7 +27,7 @@ def _pow_frac(base: Fraction, exp: int) -> Fraction:
     return reduce(lambda acc, _i: acc * base, range(exp), Fraction(1))
 
 
-def _sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
+def sum_frac(vals: Tuple[Fraction, ...]) -> Fraction:
     """Exact sum of a tuple of `Fraction` values."""
     return reduce(lambda a, b: a + b, vals, Fraction(0))
 
@@ -37,9 +37,9 @@ def _sum_int(vals: Tuple[int, ...]) -> int:
     return reduce(lambda a, b: a + b, vals, 0)
 
 
-def _phi_prime_pow(p: int, m: int) -> int:
+def phi_prime_pow(p: int, m: int) -> int:
     """Euler totient phi(p^m) for prime p and m >= 1."""
-    return (p - 1) * _pow_int(p, m - 1)
+    return (p - 1) * pow_int(p, m - 1)
 
 
 def _exact_syracuse_stat_density(p: int, alpha_int: int, m: int) -> Tuple[Fraction, ...]:
@@ -49,20 +49,20 @@ def _exact_syracuse_stat_density(p: int, alpha_int: int, m: int) -> Tuple[Fracti
     `alpha_int` is a positive integer so q = 2^{-alpha_int} is exact rational.
     Returns a tuple of length p^m indexed by residue u in 0..p^m - 1 (0 on p | u).
     """
-    r_inv = _pow_int(2, alpha_int)
+    r_inv = pow_int(2, alpha_int)
     r_minus_1 = r_inv - 1
 
     def _level_step(prev_full: Tuple[Fraction, ...], lvl: int) -> Tuple[Fraction, ...]:
-        ml = _pow_int(p, lvl)
+        ml = pow_int(p, lvl)
         inv2 = pow(2, -1, ml)
-        ol = _phi_prime_pow(p, lvl)
+        ol = phi_prime_pow(p, lvl)
         # Integer source array scaled by common denominator D_prev.
         if lvl == 1:
             # At lvl = 1, source is delta_1 shifted by k=1 -> delta_{inv2}.
             src_int = tuple(map(lambda u: 1 if u == inv2 else 0, range(ml)))
             common_den = 1
         else:
-            prev_mod = _pow_int(p, lvl - 1)
+            prev_mod = pow_int(p, lvl - 1)
             dens_prev = reduce(lambda a, b: math.lcm(a, b), tuple(map(lambda f: f.denominator, prev_full)), 1)
             prev_num = tuple(map(lambda f: f.numerator * (dens_prev // f.denominator), prev_full))
             src_map = dict(
@@ -82,7 +82,7 @@ def _exact_syracuse_stat_density(p: int, alpha_int: int, m: int) -> Tuple[Fracti
         ) -> Tuple[Dict[int, Tuple[int, ...]], int]:
             tbl, cur_mul = state
             half = 1 << (t - 1)
-            weight_hi = _pow_int(r_inv, half)
+            weight_hi = pow_int(r_inv, half)
             prev_s = tbl[t - 1]
             nxt_s = tuple(
                 map(
@@ -105,7 +105,7 @@ def _exact_syracuse_stat_density(p: int, alpha_int: int, m: int) -> Tuple[Fracti
             mul = pow(2, shift_pow, ml)
             chunk_len = 1 << t
             rem_len = ol - shift_pow - chunk_len
-            wt = _pow_int(r_inv, rem_len)
+            wt = pow_int(r_inv, rem_len)
             chunk = tbl[t]
             nxt = tuple(
                 map(
@@ -117,7 +117,7 @@ def _exact_syracuse_stat_density(p: int, alpha_int: int, m: int) -> Tuple[Fracti
 
         zeros = tuple(map(lambda _u: 0, range(ml)))
         res_int, _ = reduce(_combine, bits, (zeros, 0))
-        norm_den = (_pow_int(r_inv, ol) - 1) * common_den
+        norm_den = (pow_int(r_inv, ol) - 1) * common_den
         return tuple(
             map(
                 lambda u: Fraction(0) if (u % p == 0) else Fraction(r_minus_1 * res_int[u], norm_den),
@@ -133,7 +133,7 @@ def _marginalize(nu_m: Tuple[Fraction, ...], target_mod: int) -> Tuple[Fraction,
     n_blocks = len(nu_m) // target_mod
     return tuple(
         map(
-            lambda x: _sum_frac(tuple(map(lambda c: nu_m[x + c * target_mod], range(n_blocks)))),
+            lambda x: sum_frac(tuple(map(lambda c: nu_m[x + c * target_mod], range(n_blocks)))),
             range(target_mod),
         )
     )
@@ -152,7 +152,7 @@ def _r_lo_3(x: Fraction) -> Fraction:
 class TestRawCarryT0SB722(unittest.TestCase):
     """Exact pure-stdlib Fraction verification of SB #722."""
 
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_raw_carry_t0_and_pt308_models(self) -> None:
         text = _SELF_PATH.read_text(encoding="utf-8")
         tree = ast.parse(text)
         banned = (ast.For, ast.AsyncFor, ast.While, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -162,28 +162,28 @@ class TestRawCarryT0SB722(unittest.TestCase):
 
     def test_sb722_exact_kl_chain_rule_and_pinsker_tv(self) -> None:
         nu4 = _exact_syracuse_stat_density(3, 1, 4)
-        self.assertEqual(_sum_frac(nu4), Fraction(1))
+        self.assertEqual(sum_frac(nu4), Fraction(1))
 
         def _check_pair(bd: Tuple[int, int]) -> None:
             b, d = bd
-            mod_b = _pow_int(3, b)
-            mod_d = _pow_int(3, d)
-            phi_b = _phi_prime_pow(3, b)
-            phi_bd = _phi_prime_pow(3, b + d)
+            mod_b = pow_int(3, b)
+            mod_d = pow_int(3, d)
+            phi_b = phi_prime_pow(3, b)
+            phi_bd = phi_prime_pow(3, b + d)
             nu_bd = _marginalize(nu4, mod_b * mod_d)
             nu_b = _marginalize(nu_bd, mod_b)
             units_b = tuple(filter(lambda x: x % 3 != 0, range(mod_b)))
-            self.assertEqual(_sum_frac(tuple(map(lambda x: nu_b[x], units_b))), Fraction(1))
+            self.assertEqual(sum_frac(tuple(map(lambda x: nu_b[x], units_b))), Fraction(1))
 
             # Exact martingale property and sum_c mu_{x0}(c) = 1.
             def _check_unit(x0: int) -> Tuple[float, float, float]:
                 carries = tuple(map(lambda c: nu_bd[x0 + c * mod_b], range(mod_d)))
-                self.assertEqual(_sum_frac(carries), nu_b[x0])
+                self.assertEqual(sum_frac(carries), nu_b[x0])
                 h_b = Fraction(phi_b) * nu_b[x0]
                 h_bd = tuple(map(lambda v: Fraction(phi_bd) * v, carries))
-                self.assertEqual(_sum_frac(h_bd) / Fraction(mod_d), h_b)
+                self.assertEqual(sum_frac(h_bd) / Fraction(mod_d), h_b)
                 mu = tuple(map(lambda v: v / nu_b[x0], carries))
-                self.assertEqual(_sum_frac(mu), Fraction(1))
+                self.assertEqual(sum_frac(mu), Fraction(1))
                 # KL(mu || Unif_d) and TV(mu, Unif_d)
                 kl_x = sum(map(lambda m: float(m) * math.log(float(m) * mod_d), mu))
                 tv_x = 0.5 * sum(map(lambda m: float(abs(m - Fraction(1, mod_d))), mu))
@@ -208,7 +208,7 @@ class TestRawCarryT0SB722(unittest.TestCase):
             self.assertGreaterEqual(e_nu_kl, -1e-15)
 
             # Exact L1 TV identity: E_{nu_b}[TV] = 0.5 * ||H_{b+d} - H_b||_{L^1(Haar)}
-            l1_diff = _sum_frac(
+            l1_diff = sum_frac(
                 tuple(
                     map(
                         lambda u: abs(Fraction(phi_bd) * nu_bd[u] - Fraction(phi_b) * nu_b[u % mod_b]),
@@ -245,19 +245,19 @@ class TestRawCarryT0SB722(unittest.TestCase):
 
         def _check_pair(bd: Tuple[int, int]) -> None:
             b, d = bd
-            mod_b = _pow_int(3, b)
-            mod_d = _pow_int(3, d)
-            phi_b = _phi_prime_pow(3, b)
-            phi_bd = _phi_prime_pow(3, b + d)
+            mod_b = pow_int(3, b)
+            mod_d = pow_int(3, d)
+            phi_b = phi_prime_pow(3, b)
+            phi_bd = phi_prime_pow(3, b + d)
             nu_bd = _marginalize(nu4, mod_b * mod_d)
             nu_b = _marginalize(nu_bd, mod_b)
             units_b = tuple(filter(lambda x: x % 3 != 0, range(mod_b)))
             units_bd = tuple(filter(lambda x: x % 3 != 0, range(mod_b * mod_d)))
 
             # Exact rational q=2 martingale-difference & Pythagoras identity
-            h2_b = _sum_frac(tuple(map(lambda x: _pow_frac(Fraction(phi_b) * nu_b[x], 2), units_b))) / Fraction(phi_b)
-            h2_bd = _sum_frac(tuple(map(lambda u: _pow_frac(Fraction(phi_bd) * nu_bd[u], 2), units_bd))) / Fraction(phi_bd)
-            diff2 = _sum_frac(
+            h2_b = sum_frac(tuple(map(lambda x: _pow_frac(Fraction(phi_b) * nu_b[x], 2), units_b))) / Fraction(phi_b)
+            h2_bd = sum_frac(tuple(map(lambda u: _pow_frac(Fraction(phi_bd) * nu_bd[u], 2), units_bd))) / Fraction(phi_bd)
+            diff2 = sum_frac(
                 tuple(
                     map(
                         lambda u: _pow_frac(Fraction(phi_bd) * nu_bd[u] - Fraction(phi_b) * nu_b[u % mod_b], 2),
@@ -265,12 +265,12 @@ class TestRawCarryT0SB722(unittest.TestCase):
                     )
                 )
             ) / Fraction(phi_bd)
-            lhs_w2 = _sum_frac(
+            lhs_w2 = sum_frac(
                 tuple(
                     map(
                         lambda x: _pow_frac(Fraction(phi_b) * nu_b[x], 2)
                         * Fraction(mod_d)
-                        * _sum_frac(
+                        * sum_frac(
                             tuple(
                                 map(
                                     lambda c: _pow_frac(nu_bd[x + c * mod_b] / nu_b[x] - Fraction(1, mod_d), 2),
@@ -309,10 +309,10 @@ class TestRawCarryT0SB722(unittest.TestCase):
 
         def _check_pair(bd: Tuple[int, int]) -> None:
             b, d = bd
-            mod_b = _pow_int(3, b)
-            mod_d = _pow_int(3, d)
-            phi_b = _phi_prime_pow(3, b)
-            phi_bd = _phi_prime_pow(3, b + d)
+            mod_b = pow_int(3, b)
+            mod_d = pow_int(3, d)
+            phi_b = phi_prime_pow(3, b)
+            phi_bd = phi_prime_pow(3, b + d)
             nu_bd = _marginalize(nu4, mod_b * mod_d)
             nu_b = _marginalize(nu_bd, mod_b)
             units_b = tuple(filter(lambda x: x % 3 != 0, range(mod_b)))
@@ -418,7 +418,7 @@ class TestPT308CertificateAndBridges(unittest.TestCase):
         # w_rat(a)^5 <= (3 / 2^a)^2 for all a in 2..17
         def _check_w_bound(a: int) -> None:
             w = Fraction(self._W_NUM[a], 1000000)
-            rhs = _pow_frac(Fraction(3, _pow_int(2, a)), 2)
+            rhs = _pow_frac(Fraction(3, pow_int(2, a)), 2)
             self.assertLessEqual(_pow_frac(w, 5), rhs)
 
         tuple(map(_check_w_bound, range(2, 18)))
@@ -431,16 +431,16 @@ class TestPT308CertificateAndBridges(unittest.TestCase):
             s = u27 % 9
             valid_as = tuple(
                 filter(
-                    lambda a: ((_pow_int(2, a) * u27 - 1) % 3 == 0)
-                    and ((((_pow_int(2, a) * u27 - 1) // 3) % 3) != 0),
+                    lambda a: ((pow_int(2, a) * u27 - 1) % 3 == 0)
+                    and ((((pow_int(2, a) * u27 - 1) // 3) % 3) != 0),
                     range(2, 18),
                 )
             )
-            lhs = _sum_frac(
+            lhs = sum_frac(
                 tuple(
                     map(
                         lambda a: Fraction(self._W_NUM[a], 1000000)
-                        * Fraction(self._LAM[((_pow_int(2, a) * u27 - 1) // 3) % 9]),
+                        * Fraction(self._LAM[((pow_int(2, a) * u27 - 1) // 3) % 9]),
                         valid_as,
                     )
                 )
@@ -460,10 +460,10 @@ class TestPT308CertificateAndBridges(unittest.TestCase):
         def _check_no_pred(b: int) -> None:
             hits = tuple(filter(lambda x: ((3 * x + 1) % b) == 0, range(1, 400, 2)))
             # Even if b | (3x+1), quotient must be a power of 2; check mod 3 directly
-            self.assertEqual((b * _pow_int(2, 1)) % 3, 0)
+            self.assertEqual((b * pow_int(2, 1)) % 3, 0)
             pow2_hits = tuple(
                 filter(
-                    lambda pair: 3 * pair[0] + 1 == _pow_int(2, pair[1]) * b,
+                    lambda pair: 3 * pair[0] + 1 == pow_int(2, pair[1]) * b,
                     tuple(map(lambda k: (k // 10, (k % 10) + 1), range(1, 1000))),
                 )
             )
@@ -493,14 +493,14 @@ class TestPT308CertificateAndBridges(unittest.TestCase):
             # Non-increasing check
             self.assertTrue(all(map(lambda i: ws[i] >= ws[i + 1] > Fraction(0), range(n_max - 1))))
 
-            lhs = _sum_frac(tuple(map(lambda i: Fraction(a_seq[i]) * ws[i], range(n_max))))
-            rhs = Fraction(a_cum[n_max - 1]) * ws[n_max - 1] + _sum_frac(
+            lhs = sum_frac(tuple(map(lambda i: Fraction(a_seq[i]) * ws[i], range(n_max))))
+            rhs = Fraction(a_cum[n_max - 1]) * ws[n_max - 1] + sum_frac(
                 tuple(map(lambda i: Fraction(a_cum[i]) * (ws[i] - ws[i + 1]), range(n_max - 1)))
             )
             self.assertEqual(lhs, rhs)
 
             # Lower-bound transfer from tail A_n >= delta * n (n >= n0)
-            lb = delta * Fraction(n_max) * ws[n_max - 1] + _sum_frac(
+            lb = delta * Fraction(n_max) * ws[n_max - 1] + sum_frac(
                 tuple(map(lambda i: delta * Fraction(i + 1) * (ws[i] - ws[i + 1]), range(n0 - 1, n_max - 1)))
             )
             self.assertGreaterEqual(lhs, lb)

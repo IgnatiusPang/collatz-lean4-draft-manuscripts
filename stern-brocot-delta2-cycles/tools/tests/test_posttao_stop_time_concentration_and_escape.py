@@ -126,7 +126,7 @@ def check_ast_and_em_dash(path: pathlib.Path) -> tuple:
 
 
 class TestPostTaoStopTimeConcentrationAndEscape(unittest.TestCase):
-    def test_ast_zero_loop_and_no_em_dash(self) -> None:
+    def test_ast_zero_loop_and_no_em_dash_stop_time_concentration_and_escape(self) -> None:
         bad, em = check_ast_and_em_dash(pathlib.Path(__file__).resolve())
         self.assertEqual(bad, 0)
         self.assertEqual(em, 0)
@@ -250,3 +250,5 @@ class TestPostTaoStopTimeConcentrationAndEscape(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# APAF Bioinformatics | test_posttao_stop_time_concentration_and_escape.py | Approved | 2026-12-30
