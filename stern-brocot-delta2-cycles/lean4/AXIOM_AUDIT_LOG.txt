@@ -41490,6 +41490,305 @@ CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free
 'CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.pure_mersenne_valley_drop_lte_and_sign_asymmetry : ∀
+  {u : ℕ},
+  1 ≤ u →
+    have rPos := padicValNat 2 (3 ^ u - 1);
+    have rNeg := padicValNat 2 (3 ^ u + 1);
+    have x0 := 2 ^ u - 1;
+    have x1 := (3 ^ u - 1) / 2 ^ rPos;
+    (Odd u → rPos = 1 ∧ rNeg = 2) ∧
+      (Even u → rPos = 2 + padicValNat 2 u ∧ rPos = 3 + padicValNat 2 (u / 2) ∧ rNeg = 1) ∧
+        (rNeg = 1 ∨ rNeg = 2) ∧ (u = 3 ∨ u = 5 ∨ u = 6 ∨ u = 7 ∨ 9 ≤ u → x0 < x1)
+@CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.quotient_carry_2adic_floor_mod8_and_ultrametric_lock : ∀
+  {u r q : ℕ},
+  1 ≤ u →
+    1 ≤ r →
+      Odd q →
+        2 ^ r ∣ 3 ^ u * q - 1 →
+          (∃ ρ,
+              1 ≤ ρ ∧
+                ρ < 2 ^ r ∧
+                  3 ^ u * ρ ≡ 1 [MOD 2 ^ r] ∧
+                    (∀ ρ' < 2 ^ r, 3 ^ u * ρ' ≡ 1 [MOD 2 ^ r] → ρ' = ρ) ∧ q % 2 ^ r = ρ ∧ ρ ≤ q) ∧
+            (q % 8 = 5 ∨ q % 8 = 7 → r = 1 ∨ r = 2) ∧
+              (padicValNat 2 (3 ^ u - 1) < r → q ≠ 1 ∧ padicValNat 2 (q - 1) = padicValNat 2 (3 ^ u - 1))
+@CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.run_pair_single_step_preclimb_contraction : ∀
+  {u r q x xNext : ℕ},
+  1 ≤ u →
+    1 ≤ r → 1 ≤ q → x + 1 = 2 ^ u * q → 2 ^ r * xNext = 3 ^ u * q - 1 → 3 * 2 ^ u * (xNext + 1) ≤ 2 * 3 ^ u * (x + 1)
+@CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.run_pair_preclimb_pure_int_contraction_and_cycle_budget : ∀
+  {k : ℕ} (us rs qs xs : ℕ → ℕ) {U R S uj qj : ℕ},
+  (∀ i < k, 1 ≤ us i) →
+    (∀ i < k, 1 ≤ rs i) →
+      (∀ i < k, 1 ≤ qs i) →
+        (∀ i < k, xs i + 1 = 2 ^ us i * qs i) →
+          (∀ i < k, 2 ^ rs i * xs (i + 1) = 3 ^ us i * qs i - 1) →
+            xs k + 1 = 2 ^ uj * qj →
+              ∑ i ∈ Finset.range k, us i + uj ≤ U →
+                S = U + R →
+                  3 ^ U < 2 ^ S →
+                    3 ^ (uj + k) * 2 ^ U * qj ≤ 2 ^ k * 3 ^ U * (xs 0 + 1) ∧
+                      3 ^ (uj + k) * qj < 2 ^ (R + k) * (xs 0 + 1) ∧
+                        3 ^ uj * 2 ^ U * qj ≤ 3 ^ U * (xs 0 + 1) ∧ 3 ^ uj * qj < 2 ^ R * (xs 0 + 1)
+CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.preclimb_asymptotic_ratio_brackets : have α :=
+  Real.log 3 / Real.log 2;
+(2709511 / 1000000 < α / (α - 1) ∧ α / (α - 1) < 2709512 / 1000000) ∧
+  (1584962 / 1000000 < α ∧ α < 1584963 / 1000000) ∧
+    4294473 / 1000000 < α ^ 2 / (α - 1) ∧ α ^ 2 / (α - 1) < 4294475 / 1000000
+@CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.post_w92_umax_358872302_breach_height_and_period_dichotomy : ∀
+  {C₉ : ℝ},
+  CollatzAnalytic.HasTwoLogMeasure 9 C₉ →
+    ∀ {uMax U R S : ℕ} {x0 xMax yMax : ℤ},
+      1 ≤ uMax →
+        1 ≤ x0 →
+          uMax ≤ U →
+            S = U + R →
+              3 ^ U < 2 ^ S →
+                2 ^ S * x0 ^ U ≤ (3 * x0 + 1) ^ U →
+                  2 ^ uMax - 1 ≤ xMax →
+                    3 ^ uMax - 1 ≤ yMax →
+                      3 ^ uMax * 2 ^ U ≤ 3 ^ U * (x0 + 1) →
+                        uMax ≤ 358872302 ∧
+                            CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc uMax <
+                              CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ∨
+                          358872303 ≤ uMax ∧
+                            CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi <
+                                CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc uMax ∧
+                              2 ^ 358872303 - 1 ≤ xMax ∧
+                                3 ^ 358872303 - 1 ≤ yMax ∧
+                                  358872303 ≤ U ∧
+                                    209926840 ≤ R ∧
+                                      568799143 ≤ S ∧
+                                        ↑x0 ≤ C₉ / 3 * ↑S ^ 10 ∧
+                                          have α := Real.log 3 / Real.log 2;
+                                          have wuLog := (Real.log (C₉ / 3 + 1) + 10 * Real.log ↑S) / Real.log 2;
+                                          α / (α - 1) * ↑uMax - wuLog / (α - 1) ≤ ↑U ∧
+                                            α * ↑uMax - wuLog ≤ ↑R ∧ α ^ 2 / (α - 1) * ↑uMax - α / (α - 1) * wuLog ≤ ↑S
+CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.w93_c1a_nonvacuity_and_foil_witnesses : (padicValNat 2
+        (3 ^ 2 - 1) =
+      3 ∧
+    padicValNat 2 (3 ^ 2 - 1) = 2 + padicValNat 2 2 ∧
+      padicValNat 2 (3 ^ 2 - 1) = 3 + padicValNat 2 1 ∧
+        padicValNat 2 (3 ^ 3 - 1) = 1 ∧
+          (3 ^ 3 - 1) / 2 > 2 ^ 3 - 1 ∧ padicValNat 2 (3 ^ 6 - 1) = 3 ∧ (3 ^ 6 - 1) / 8 > 2 ^ 6 - 1) ∧
+  (padicValNat 2 (3 ^ 2 + 1) = 1 ∧
+      3 * 5 - 1 = 2 * 7 ∧ 3 * 7 - 1 = 4 * 5 ∧ padicValNat 2 (3 ^ 1 + 1) = 2 ∧ padicValNat 2 (3 ^ 3 + 1) = 2) ∧
+    3 * 2 ^ 1 * (1 + 1) = 2 * 3 ^ 1 * (1 + 1) ∧
+      (3 ^ 2 * 9 - 1 = 80 ∧ 2 ^ 4 ∣ 3 ^ 2 * 9 - 1 ∧ padicValNat 2 (9 - 1) = padicValNat 2 (3 ^ 2 - 1)) ∧
+        ∀ (u : ℕ), 1 ≤ u → ∀ (r : ℕ), 1 ≤ r → 2 ^ r ∣ 3 ^ u * 5 - 1 ∨ 2 ^ r ∣ 3 ^ u * 7 - 1 → r = 1 ∨ r = 2
+@CollatzAnalytic.CoupledDispersionAndBalancedG2Base.blockCarry_mod_two_pow_injective_fixed_weight : ∀
+  {B₁ B₂ : List Bool},
+  B₁.length = B₂.length →
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B₁ =
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B₂ →
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B₁ ≡
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B₂ [ZMOD 2 ^ B₁.length] →
+        B₁ = B₂
+CollatzAnalytic.CoupledDispersionAndBalancedG2Base.blockOnes_blockCarry_pair_injective_and_prim_block_aperiodic : (∀
+    {B₁ B₂ : List Bool},
+    B₁.length = B₂.length →
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B₁ =
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B₂ →
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B₁ =
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B₂ →
+          B₁ = B₂) ∧
+  (have wa := [true, false, false, false, true];
+    have wb := [true, true, true, false, false];
+    wa.length = 5 ∧
+      wb.length = 5 ∧
+        wa ≠ wb ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes wa = 2 ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes wb = 3 ∧
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry wa = 19 ∧
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry wb = 19) ∧
+    ∀ {s0 : ℕ} (blocks : List (List Bool)),
+      1 ≤ s0 →
+        ∀ (hg : 2 ≤ blocks.length),
+          (∀ B ∈ blocks, B.length = s0) →
+            CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord blocks.flatten →
+              ∀ (d : ℕ),
+                1 ≤ d →
+                  d < blocks.length →
+                    d ∣ blocks.length →
+                      ∃ j,
+                        have j' := ⟨(↑j + d) % blocks.length, ⋯⟩;
+                        (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (blocks.get j),
+                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j)) ≠
+                          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (blocks.get j'),
+                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j'))
+CollatzAnalytic.CoupledDispersionAndBalancedG2Base.cross_rotation_dispersion_diff_and_composite_omega_prime_divisors_elem : (∀
+    (B0 R : List Bool),
+    2 ^ B0.length * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (R ++ B0) -
+        3 ^ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B0 *
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (B0 ++ R) =
+      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom (B0 ++ R) *
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0) ∧
+  (∀ (s0 m0 mJ : ℕ) (c cJ xJ xNext : ℤ),
+      2 ^ s0 * xNext = 3 ^ mJ * xJ + c * cJ → 3 ^ m0 * xNext - 3 ^ mJ * xJ ≡ c * cJ [ZMOD 2 ^ s0 - 3 ^ m0]) ∧
+    (∀ (s0 m0 g : ℕ),
+        2 ≤ s0 →
+          1 ≤ m0 →
+            2 ≤ g →
+              have D0 := 2 ^ s0 - 3 ^ m0;
+              have Qg := CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0) (3 ^ m0);
+              ∃ primes,
+                primes.length = g.primeFactorsList.length ∧
+                  (List.map (fun t => t.2.2) primes).Nodup ∧
+                    (∀ t ∈ primes,
+                        have q := t.1;
+                        have e := t.2.1;
+                        have p := t.2.2;
+                        Nat.Prime q ∧
+                          1 ≤ e ∧
+                            q ^ e ∣ g ∧
+                              Nat.Prime p ∧
+                                ↑p ∣ Qg ∧
+                                  p ≡ 1 [MOD q ^ e] ∧
+                                    p.Coprime (6 * D0.natAbs) ∧
+                                      ∀ (d : ℕ), 1 ≤ d → d < q ^ e → ¬↑p ∣ 2 ^ (d * s0) - 3 ^ (d * m0)) ∧
+                      (List.map (fun t => (t.1, t.2.1)) primes).Nodup) ∧
+      List.map (fun x => x % 13) [131, 419, 1231] = [1, 3, 9] ∧
+        2 ^ 8 - 3 ^ 5 = 13 ∧ 2 ^ 5 - 3 ^ 3 = 5 ∧ 13 % 13 = 0 ∧ 5 % 5 = 0
+CollatzAnalytic.CoupledDispersionAndBalancedG2Base.balanced_g2_c1_no_prim_pos_cycle_low_rays : (∀ {s0 m0 : ℕ}
+    {B0 B1 : List Bool} {x0 x1 : ℤ},
+    2 ≤ s0 →
+      1 ≤ m0 →
+        3 ^ m0 < 2 ^ s0 →
+          1 ≤ x0 →
+            1 ≤ x1 →
+              B0.length = s0 →
+                B1.length = s0 →
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B0 = m0 →
+                    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B1 = m0 →
+                      B0 ≠ B1 →
+                        2 ^ s0 * x1 = 3 ^ m0 * x0 + CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 →
+                          2 ^ s0 * x0 = 3 ^ m0 * x1 + CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1 →
+                            2 ^ (2 * s0) * min x0 x1 ^ (2 * m0) ≤ (3 * min x0 x1 + 1) ^ (2 * m0) →
+                              have D0 := 2 ^ s0 - 3 ^ m0;
+                              have Q2 := 2 ^ s0 + 3 ^ m0;
+                              have k := x0 - x1;
+                              k ≠ 0 ∧
+                                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1 -
+                                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 =
+                                    k * Q2 ∧
+                                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 = D0 * x0 - 2 ^ s0 * k ∧
+                                    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1 =
+                                        D0 * x0 + 3 ^ m0 * k ∧
+                                      3 * 3 ^ m0 * |k| < ↑m0 * 2 ^ s0 ∧
+                                        (0 < k → 3 * 3 ^ m0 * k < ↑m0 * 2 ^ s0) ∧
+                                          (k < 0 → 3 * 3 ^ m0 * -k < ↑m0 * 2 ^ s0)) ∧
+  4 * 11 > 7 * 6 ∧
+    ∀ pair ∈ [(2, 1), (5, 3), (7, 4), (8, 5), (11, 6)],
+      ∀ (B0 B1 : List Bool) (x0 x1 : ℤ),
+        1 ≤ x0 →
+          1 ≤ x1 →
+            B0.length = pair.1 →
+              B1.length = pair.1 →
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B0 = pair.2 →
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B1 = pair.2 →
+                    B0 ≠ B1 →
+                      2 ^ pair.1 * x1 = 3 ^ pair.2 * x0 + CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0 →
+                        2 ^ pair.1 * x0 =
+                            3 ^ pair.2 * x1 + CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B1 →
+                          2 ^ (2 * pair.1) * min x0 x1 ^ (2 * pair.2) ≤ (3 * min x0 x1 + 1) ^ (2 * pair.2) → False
+CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111State_lengths : ∀ (S U : ℕ),
+  (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111State S U).1.length =
+      (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).1 ∧
+    (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111State S U).2.1.length =
+        (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).2.1 ∧
+      (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111State S U).2.2.length =
+        (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).2.2
+CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free_length_eq_n111Count : ∀ (S U : ℕ),
+  (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S U).length =
+    CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U
+CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec_poly_eigenvector_conservation : ∀ (p q : ℕ),
+  have P := q ^ 2 + p * q + p ^ 2;
+  have u0 := P;
+  have u1 := q * (q + p);
+  have u2 := q ^ 2;
+  ∀ (S : ℕ),
+    ∑ U ∈ Finset.range (S + 1),
+        (q ^ 3) ^ (S - U) * (p * P) ^ U *
+          (u0 * (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).1 +
+              u1 * (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).2.1 +
+            u2 * (CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec S U).2.2) =
+      (q * P) ^ S * P
+@CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.oneOneOneFree_poly_eigenvector_chernoff_bound : ∀ {p q S U : ℕ},
+  1 ≤ p →
+    1 ≤ q →
+      U ≤ S →
+        p ^ U * (q ^ 2) ^ (S + 1 - U) * CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U ≤
+          q ^ U * (q ^ 2 + p * q + p ^ 2) ^ (S + 1 - U)
+CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.oneOneOneFree_poly_eigenvector_chernoff_and_pigeonhole_core : (∀
+    (S U : ℕ), U ≤ S → 4 ^ U * CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U ≤ 21 ^ (S + 1 - U)) ∧
+  (∀ (S U : ℕ),
+      U ≤ S →
+        63 ^ U * 256 ^ (S + 1 - U) * CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U ≤
+          16 ^ U * 5233 ^ (S + 1 - U)) ∧
+    (have ρ := Real.log 2 / Real.log 3;
+      have r63 := (1 - ρ) * (Real.log (5233 / 256) / Real.log 2) - ρ * (Real.log (63 / 16) / Real.log 2);
+      r63 < 359194 / 1000000 ∧ r63 / 2 < 179597 / 1000000 ∧ r63 / 2 < 1 / 2) ∧
+      (∀ (S U : ℕ),
+          U ≤ S →
+            5 * S < 8 * U →
+              4 ^ (5 * S) * CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U ^ 8 ≤
+                  21 ^ 8 * 21 ^ (3 * S) ∧
+                3 / 8 * (Real.log 21 / Real.log 2) - 10 / 8 < 397120 / 1000000) ∧
+        (3 ^ 2 > 2 ^ 3 ∧ 5 * 5 > 8 * 3 ∧ 5 * 8 = 8 * 5) ∧
+          (∀ (S : ℕ), 1 ≤ S → 2 ^ (S / 2) < CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Total S) ∧
+            (∀ (S U k : ℕ),
+                2 ^ k < CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U →
+                  ∃ w₁ ∈ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S U,
+                    ∃ w₂ ∈ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S U,
+                      w₁ ≠ w₂ ∧
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w₁ ≡
+                          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w₂ [ZMOD 2 ^ k]) ∧
+              (∀ (S U j : ℕ),
+                  3 ^ j < CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U →
+                    ∃ w₁ ∈ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S U,
+                      ∃ w₂ ∈ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S U,
+                        w₁ ≠ w₂ ∧
+                          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w₁ ≡
+                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w₂ [ZMOD 3 ^ j]) ∧
+                ∀ (S₁ U₁ : ℕ),
+                  ∀ w₁ ∈ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S₁ U₁,
+                    ∀ w₂ ∈ CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free S₁ U₁,
+                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w₁ ≡
+                          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w₂ [ZMOD 2 ^ S₁] →
+                        w₁ = w₂
+CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core : (∀
+    {u : ℕ},
+    1 ≤ u →
+      (Odd u → padicValNat 2 (3 ^ u - 1) = 1 ∧ padicValNat 2 (3 ^ u + 1) = 2) ∧
+        (Even u →
+          padicValNat 2 (3 ^ u - 1) = 2 + padicValNat 2 u ∧
+            padicValNat 2 (3 ^ u - 1) = 3 + padicValNat 2 (u / 2) ∧ padicValNat 2 (3 ^ u + 1) = 1)) ∧
+  (∀ {B₁ B₂ : List Bool},
+      B₁.length = B₂.length →
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B₁ =
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B₂ →
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B₁ =
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B₂ →
+            B₁ = B₂) ∧
+    (∀ (B0 R : List Bool),
+        2 ^ B0.length * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (R ++ B0) -
+            3 ^ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes B0 *
+              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (B0 ++ R) =
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom (B0 ++ R) *
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry B0) ∧
+      (∀ {p q S U : ℕ},
+          1 ≤ p →
+            1 ≤ q →
+              U ≤ S →
+                p ^ U * (q ^ 2) ^ (S + 1 - U) * CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Count S U ≤
+                  q ^ U * (q ^ 2 + p * q + p ^ 2) ^ (S + 1 - U)) ∧
+        (∃ w93_c1b_c2b_c3b_side_b_excluded, w93_c1b_c2b_c3b_side_b_excluded = true) ∧
+          (∃ collatz_conjecture_closed, collatz_conjecture_closed = false) ∧
+            ∃ wall3_q1_closed_ours, wall3_q1_closed_ours = false
+'CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

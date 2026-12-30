@@ -47,6 +47,7 @@ import CollatzAnalytic.ClosedCycleEndpointDropAndW88Core
 import CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore
 import CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity
 import CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core
+import CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -91,7 +92,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#742` (`ClosedCycleEndpointDropAndW88Core`), and
 - `#743` (`NonCovariantSlopePinchingAndCyclotomicBase`, `ZeroZeroFreeLinearBoundedRunAndCrossPairCore`), and
 - `#744` (`UniversalSlopeConesGFloorAndDispersionBase`, `DualLinearDSolitonDominanceAndPureBlockInjectivity`), and
-- `#745` (`CompositePrimitiveInjectivityAndZeroHypSB742`, `OneOneOneFreeSuperBlockBoundedAscentBase`, `PrimePowZsigmondyLteAndSB745Core`).
+- `#745` (`CompositePrimitiveInjectivityAndZeroHypSB742`, `OneOneOneFreeSuperBlockBoundedAscentBase`, `PrimePowZsigmondyLteAndSB745Core`), and
+- `#746` (`QuotientCarryLtePreClimbAndBreachDichotomy`, `CoupledDispersionAndBalancedG2Base`, `OneOneOneFreeChernoffAndSB746Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -599,5 +601,25 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_c3a_nonvacuity_and_foil_witnesses
 #check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core
 #print axioms CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core
+
+-- Standalone Unconditional 0-Axiom Quotient-Carry 2-Adic LTE / Mod-8 / Ultrametric Locks & Post-358,872,302 Pre-Climb Dichotomy, (blockOnes, blockCarry) Bijection, Cross-Rotation Dispersion & Elementary Omega(g) Prime Divisors, Balanced g = 2 Exclusion, and 111-Free Polynomial-Eigenvector Chernoff & Half-Word Injectivity Core (#746, 3 files < 610L: 609/471/465L, Zero direct MeasureTheory, Zero Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.pure_mersenne_valley_drop_lte_and_sign_asymmetry
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.quotient_carry_2adic_floor_mod8_and_ultrametric_lock
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.run_pair_single_step_preclimb_contraction
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.run_pair_preclimb_pure_int_contraction_and_cycle_budget
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.preclimb_asymptotic_ratio_brackets
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.post_w92_umax_358872302_breach_height_and_period_dichotomy
+#check @CollatzAnalytic.QuotientCarryLtePreClimbAndBreachDichotomy.w93_c1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.CoupledDispersionAndBalancedG2Base.blockCarry_mod_two_pow_injective_fixed_weight
+#check @CollatzAnalytic.CoupledDispersionAndBalancedG2Base.blockOnes_blockCarry_pair_injective_and_prim_block_aperiodic
+#check @CollatzAnalytic.CoupledDispersionAndBalancedG2Base.cross_rotation_dispersion_diff_and_composite_omega_prime_divisors_elem
+#check @CollatzAnalytic.CoupledDispersionAndBalancedG2Base.balanced_g2_c1_no_prim_pos_cycle_low_rays
+#check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111State_lengths
+#check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.words111Free_length_eq_n111Count
+#check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.n111Vec_poly_eigenvector_conservation
+#check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.oneOneOneFree_poly_eigenvector_chernoff_bound
+#check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.oneOneOneFree_poly_eigenvector_chernoff_and_pigeonhole_core
+#check @CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core
+#print axioms CollatzAnalytic.OneOneOneFreeChernoffAndSB746Core.w93_f3_quotient_lte_preclimb_dispersion_and_111free_chernoff_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
