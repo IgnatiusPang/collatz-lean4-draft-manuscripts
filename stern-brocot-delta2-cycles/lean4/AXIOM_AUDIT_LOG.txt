@@ -40410,6 +40410,274 @@ CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_f3_axiom_removal_and_multi
 'CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_f3_axiom_removal_and_multiblock_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_shortcut_cycle_slope_pinching_bounds : ∀ {c : ℤ},
+  1 ≤ c →
+    ∀ {P : List Bool} {x : ℕ → ℤ} {x0 : ℤ},
+      CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.IsPosShortcutCycle c P x x0 →
+        have S := P.length;
+        have m := CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P;
+        1 ≤ m ∧ 3 ^ m < 2 ^ S ∧ 3 ^ m * x0 ^ m < 2 ^ S * x0 ^ m ∧ 2 ^ S * x0 ^ m ≤ (3 * x0 + c) ^ m
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_cycle_rational_cone_exclusion : ∀ {c x0 : ℤ}
+  {S m p q : ℕ},
+  1 ≤ c → 1 ≤ x0 → 1 ≤ m → 1 ≤ q → 2 ^ S * x0 ^ m ≤ (3 * x0 + c) ^ m → (3 * x0 + c) ^ q < x0 ^ q * 2 ^ p → q * S < p * m
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.rational_cone_mono_x0 : ∀ {c X0 x0 : ℤ} {p q : ℕ},
+  1 ≤ c → 1 ≤ X0 → X0 ≤ x0 → 1 ≤ q → (3 * X0 + c) ^ q < X0 ^ q * 2 ^ p → (3 * x0 + c) ^ q < x0 ^ q * 2 ^ p
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_cycle_non_covariant_integer_slope_pinching : ∀ {S m : ℕ}
+  {x0 : ℤ},
+  1 ≤ m →
+    2 ^ S * x0 ^ m ≤ (3 * x0 + 1) ^ m →
+      (3 ≤ x0 → 4 * S < 7 * m) ∧
+        (7 ≤ x0 → 3 * S < 5 * m) ∧
+          (33 ≤ x0 → 5 * S < 8 * m) ∧
+            (∀ (g : ℕ), 1 ≤ g → 7 ≤ x0 → ¬(S = 5 * g ∧ m = 3 * g)) ∧
+              ∀ (g : ℕ), 1 ≤ g → 33 ≤ x0 → ¬(S = 8 * g ∧ m = 5 * g)
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_shortcut_cycle_c1_slope_pinching : ∀ {P : List Bool}
+  {x : ℕ → ℤ} {x0 : ℤ},
+  CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.IsPosShortcutCycle 1 P x x0 →
+    (3 ≤ x0 → 4 * P.length < 7 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P) ∧
+      (7 ≤ x0 → 3 * P.length < 5 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P) ∧
+        (33 ≤ x0 → 5 * P.length < 8 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P)
+CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.slope_pinching_sharpness_and_widening_witnesses : (3 * 3 +
+        1) ^
+      4 <
+    3 ^ 4 * 2 ^ 7 ∧
+  (3 * 1 + 1) ^ 4 > 1 ^ 4 * 2 ^ 7 ∧
+    (3 * 7 + 1) ^ 3 < 7 ^ 3 * 2 ^ 5 ∧
+      (3 * 5 + 1) ^ 3 > 5 ^ 3 * 2 ^ 5 ∧
+        (3 * 33 + 1) ^ 5 < 33 ^ 5 * 2 ^ 8 ∧ (3 * 31 + 1) ^ 5 > 31 ^ 5 * 2 ^ 8 ∧ (3 * 131 + 13) ^ 5 > 131 ^ 5 * 2 ^ 8
+CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pow_sub_pow_eq_mul_cyclotomicQuot : ∀ (a b : ℤ) (g : ℕ),
+  a ^ g - b ^ g = (a - b) * CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g a b
+CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomic_base_quotient_factor_eq : ∀ (g s0 m0 : ℕ),
+  2 ^ (g * s0) - 3 ^ (g * m0) =
+    (2 ^ s0 - 3 ^ m0) * CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0) (3 ^ m0)
+CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.int_gcd_sub_cyclotomicQuot_eq : ∀ (a b : ℤ) (g : ℕ),
+  IsCoprime a b →
+    (a - b).gcd (CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g a b) = (a - b).gcd ↑g
+CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomic_base_quotient_gcd_eq : ∀ (g s0 m0 : ℕ),
+  have D0 := 2 ^ s0 - 3 ^ m0;
+  have Qg := CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0) (3 ^ m0);
+  2 ^ (g * s0) - 3 ^ (g * m0) = D0 * Qg ∧ D0.gcd Qg = D0.gcd ↑g
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.two_pow_sub_three_pow_ne_one_of_ge_three : ∀ {s0 m0 : ℕ},
+  3 ≤ s0 → 2 ^ s0 - 3 ^ m0 ≠ 1
+@CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.c1_nontrivial_pos_cycle_retains_base_ge_five_and_cyclotomic_quotient : ∀
+  {g s0 m0 : ℕ},
+  1 ≤ g →
+    4 * (g * s0) < 7 * (g * m0) →
+      3 ^ (g * m0) < 2 ^ (g * s0) →
+        have D0 := 2 ^ s0 - 3 ^ m0;
+        have Qg := CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0) (3 ^ m0);
+        3 ≤ m0 ∧ 5 ≤ s0 ∧ 5 ≤ D0 ∧ 2 ^ (g * s0) - 3 ^ (g * m0) = D0 * Qg ∧ D0.gcd Qg = D0.gcd ↑g ∧ (2 ≤ g → 59 ≤ Qg)
+CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.witness_3x13_at_131_cyclotomic_cancellation : have w :=
+  CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131;
+w.length = 24 ∧
+  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w = 15 ∧
+    2 ^ 8 - 3 ^ 5 = 13 ∧
+      CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 8) (3 ^ 5) = 186793 ∧
+        2 ^ 24 - 3 ^ 15 = 13 * 186793 ∧
+          CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w = 24469883 ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w % 13 = 9 ∧
+              (2 ^ 24 - 3 ^ 15) * 131 = 13 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry w ∧
+                [CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (List.take 8 w),
+                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (List.take 8 (List.drop 8 w)),
+                      CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (List.drop 16 w)] =
+                    [6, 6, 3] ∧
+                  Int.gcd 13
+                      (CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 8) (3 ^ 5)) =
+                    1
+CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.zeroZeroFree_bounded_mean_run_pure_int_linear_d : ∃ C_wu,
+  0 < C_wu ∧
+    ∀ (c : ℤ) (d : ℕ) (L M : ℕ → ℕ) (x : ℕ → ℤ),
+      1 ≤ c →
+        1 ≤ d →
+          (∀ j < d, 1 ≤ L j) →
+            (∀ j < d, 1 ≤ M j) →
+              (∀ j < d, 2 ^ L j ∣ x j + c) →
+                x d = x 0 →
+                  (∀ j < d, x 0 ≤ x j) →
+                    c < x 0 →
+                      (∀ j < d,
+                          2 ^ (L j + 2 * M j) * (x (j + 1) + c) =
+                            3 ^ (L j + M j) * (x j + c) + 2 * c * 2 ^ L j * (4 ^ M j - 3 ^ M j)) →
+                        have L_tot := ∑ j ∈ Finset.range d, L j;
+                        have M_tot := ∑ j ∈ Finset.range d, M j;
+                        have m := L_tot + M_tot;
+                        have S := L_tot + 2 * M_tot;
+                        3 ^ m < 2 ^ S ∧
+                          2 ^ S * x 0 ^ m ≤ (3 * x 0 + c) ^ m ∧
+                            L_tot < M_tot ∧
+                              S < 3 * M_tot ∧
+                                ↑(x 0) + ↑c ≤ C_wu * ↑c * ↑d * ↑(3 * M_tot + 1) ^ 9 ∧
+                                  (c = 1 →
+                                    3 ≤ x 0 →
+                                      M_tot < 3 * L_tot ∧ S < 7 * L_tot ∧ ↑(x 0) + 1 ≤ C_wu * ↑d * ↑(7 * L_tot + 1) ^ 9)
+@CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.zeroZeroFree_cross_pair_eliminated_2adic_and_3adic_identities : ∀
+  {c : ℤ},
+  1 ≤ c →
+    Odd c →
+      ¬3 ∣ c →
+        ∀ {L0 M0 L1 M1 H2 H3 : ℕ},
+          1 ≤ M0 →
+            1 ≤ L1 →
+              1 ≤ H2 →
+                1 ≤ H3 →
+                  ∀ {y0 x1 y1 q0 q1 w0 w1 : ℤ},
+                    Odd q0 →
+                      1 ≤ q1 →
+                        1 ≤ w0 →
+                          ¬3 ∣ w1 →
+                            y0 + c = 2 * 3 ^ L0 * q0 →
+                              y0 - c = 2 * 4 ^ M0 * w0 →
+                                x1 - c = 2 * 3 ^ M0 * w0 →
+                                  x1 + c = 2 ^ (L1 + 1) * q1 →
+                                    y1 + c = 2 * 3 ^ L1 * q1 →
+                                      y1 - c = 2 * 4 ^ M1 * w1 →
+                                        q0.natAbs < 2 ^ H2 →
+                                          (c * (4 ^ M0 - 3 ^ M0)).natAbs < 2 ^ H2 →
+                                            w1.natAbs < 3 ^ H3 →
+                                              (c * (3 ^ L1 - 2 ^ L1)).natAbs < 3 ^ H3 →
+                                                2 ^ (2 * M0 + L1) * q1 = 3 ^ (L0 + M0) * q0 + c * (4 ^ M0 - 3 ^ M0) ∧
+                                                  3 ^ (M0 + L1) * w0 = 2 ^ (L1 + 2 * M1) * w1 - c * (3 ^ L1 - 2 ^ L1) ∧
+                                                    ↑(2 * M0 + L1) ≤
+                                                        ↑CollatzAnalytic.BugeaudLaurentTwoAdicRatioBase.C_BL * ↑H2 *
+                                                          Real.log (max (↑(L0 + M0) / ↑H2) 4) ^ 2 ∧
+                                                      ↑(M0 + L1) ≤
+                                                        ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H3 *
+                                                          Real.log (max (↑(L1 + 2 * M1) / ↑H3) 4) ^ 2
+CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.t_step_backward_drop_nt_coprime_six_and_pre_peak_bound : ∀
+  (c : ℤ),
+  Odd c →
+    ¬3 ∣ c →
+      ∀ (u r : ℕ → ℕ) (q : ℕ → ℤ) (x0 : ℤ) (t : ℕ),
+        1 ≤ t →
+          (∀ j < t, 1 ≤ u j) →
+            (∀ j < t, 1 ≤ r j) →
+              3 ^ u 0 * q 0 = 2 ^ r 0 * x0 + c →
+                (∀ j < t - 1, 2 ^ (r (j + 1) + u j) * q j = 3 ^ u (j + 1) * q (j + 1) + c * (2 ^ r (j + 1) - 1)) →
+                  have U_t := ∑ j ∈ Finset.range t, u j;
+                  have R_t := ∑ j ∈ Finset.range t, r j + ∑ j ∈ Finset.range (t - 1), u j;
+                  ∃ N_t,
+                    3 ^ U_t * q (t - 1) = 2 ^ R_t * x0 + N_t ∧
+                      ¬2 ∣ N_t ∧
+                        ¬3 ∣ N_t ∧
+                          N_t ≠ 0 ∧
+                            N_t.natAbs ≤
+                                (c.natAbs * (2 ^ t - 1) * 2 ^ ∑ j ∈ Finset.Ico 1 t, r j) *
+                                  3 ^ ∑ j ∈ Finset.range (t - 1), u j ∧
+                              ∀ (H : ℕ),
+                                1 ≤ H →
+                                  ¬3 ∣ x0 →
+                                    q (t - 1) ≠ 0 →
+                                      x0.natAbs < 3 ^ H →
+                                        N_t.natAbs < 3 ^ H →
+                                          ↑U_t ≤
+                                            ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H *
+                                              Real.log (max (↑R_t / ↑H) 4) ^ 2
+CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_boundary_and_foil_witnesses : 3 ∣ 9 ∧
+  2 ∣ 2 ^ (0 + 1) * 1 - 1 * 3 ^ 1 * (2 ^ 0 - 1) ∧
+    (2 ^ (1 + 2 * 2) * (23 + 5) = 3 ^ (1 + 2) * (23 + 5) + 2 * 5 * 2 ^ 1 * (4 ^ 2 - 3 ^ 2) ∧
+        1 < 2 ∧ 1 + 2 * 2 < 3 * 2) ∧
+      2 ^ (1 + 2 * 1) * (5 + -1) = 3 ^ (1 + 1) * (5 + -1) + 2 * -1 * 2 ^ 1 * (4 ^ 1 - 3 ^ 1) ∧ ¬1 < 1
+CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core : (∀
+    {P : List Bool} {x : ℕ → ℤ} {x0 : ℤ},
+    CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.IsPosShortcutCycle 1 P x x0 →
+      (3 ≤ x0 → 4 * P.length < 7 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P) ∧
+        (7 ≤ x0 → 3 * P.length < 5 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P) ∧
+          (33 ≤ x0 → 5 * P.length < 8 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P)) ∧
+  (∀ {g s0 m0 : ℕ},
+      1 ≤ g →
+        4 * (g * s0) < 7 * (g * m0) →
+          3 ^ (g * m0) < 2 ^ (g * s0) →
+            have D0 := 2 ^ s0 - 3 ^ m0;
+            have Qg := CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot g (2 ^ s0) (3 ^ m0);
+            3 ≤ m0 ∧
+              5 ≤ s0 ∧ 5 ≤ D0 ∧ 2 ^ (g * s0) - 3 ^ (g * m0) = D0 * Qg ∧ D0.gcd Qg = D0.gcd ↑g ∧ (2 ≤ g → 59 ≤ Qg)) ∧
+    (∃ C_wu,
+        0 < C_wu ∧
+          ∀ (c : ℤ) (d : ℕ) (L M : ℕ → ℕ) (x : ℕ → ℤ),
+            1 ≤ c →
+              1 ≤ d →
+                (∀ j < d, 1 ≤ L j) →
+                  (∀ j < d, 1 ≤ M j) →
+                    (∀ j < d, 2 ^ L j ∣ x j + c) →
+                      x d = x 0 →
+                        (∀ j < d, x 0 ≤ x j) →
+                          c < x 0 →
+                            (∀ j < d,
+                                2 ^ (L j + 2 * M j) * (x (j + 1) + c) =
+                                  3 ^ (L j + M j) * (x j + c) + 2 * c * 2 ^ L j * (4 ^ M j - 3 ^ M j)) →
+                              have L_tot := ∑ j ∈ Finset.range d, L j;
+                              have M_tot := ∑ j ∈ Finset.range d, M j;
+                              have m := L_tot + M_tot;
+                              have S := L_tot + 2 * M_tot;
+                              3 ^ m < 2 ^ S ∧
+                                2 ^ S * x 0 ^ m ≤ (3 * x 0 + c) ^ m ∧
+                                  L_tot < M_tot ∧
+                                    S < 3 * M_tot ∧
+                                      ↑(x 0) + ↑c ≤ C_wu * ↑c * ↑d * ↑(3 * M_tot + 1) ^ 9 ∧
+                                        (c = 1 →
+                                          3 ≤ x 0 →
+                                            M_tot < 3 * L_tot ∧
+                                              S < 7 * L_tot ∧ ↑(x 0) + 1 ≤ C_wu * ↑d * ↑(7 * L_tot + 1) ^ 9)) ∧
+      (∀ (c : ℤ),
+          Odd c →
+            ¬3 ∣ c →
+              ∀ (u r : ℕ → ℕ) (q : ℕ → ℤ) (x0 : ℤ) (t : ℕ),
+                1 ≤ t →
+                  (∀ j < t, 1 ≤ u j) →
+                    (∀ j < t, 1 ≤ r j) →
+                      3 ^ u 0 * q 0 = 2 ^ r 0 * x0 + c →
+                        (∀ j < t - 1,
+                            2 ^ (r (j + 1) + u j) * q j = 3 ^ u (j + 1) * q (j + 1) + c * (2 ^ r (j + 1) - 1)) →
+                          have U_t := ∑ j ∈ Finset.range t, u j;
+                          have R_t := ∑ j ∈ Finset.range t, r j + ∑ j ∈ Finset.range (t - 1), u j;
+                          ∃ N_t,
+                            3 ^ U_t * q (t - 1) = 2 ^ R_t * x0 + N_t ∧
+                              ¬2 ∣ N_t ∧
+                                ¬3 ∣ N_t ∧
+                                  N_t ≠ 0 ∧
+                                    N_t.natAbs ≤
+                                        (c.natAbs * (2 ^ t - 1) * 2 ^ ∑ j ∈ Finset.Ico 1 t, r j) *
+                                          3 ^ ∑ j ∈ Finset.range (t - 1), u j ∧
+                                      ∀ (H : ℕ),
+                                        1 ≤ H →
+                                          ¬3 ∣ x0 →
+                                            q (t - 1) ≠ 0 →
+                                              x0.natAbs < 3 ^ H →
+                                                N_t.natAbs < 3 ^ H →
+                                                  ↑U_t ≤
+                                                    ↑CollatzAnalytic.BugeaudLaurentThreeAdicRatioBase.C_BL3 * ↑H *
+                                                      Real.log (max (↑R_t / ↑H) 4) ^ 2) ∧
+        (CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131.length = 24 ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes
+                  CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 =
+                15 ∧
+              CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 8) (3 ^ 5) = 186793 ∧
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                      CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 =
+                    24469883 ∧
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                          CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 %
+                        13 =
+                      9 ∧
+                    [CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes
+                          (List.take 8 CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131),
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes
+                          (List.take 8
+                            (List.drop 8 CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131)),
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes
+                          (List.drop 16 CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131)] =
+                      [6, 6, 3]) ∧
+          (3 ∣ 9 ∧
+              2 ∣ 2 ^ (0 + 1) * 1 - 1 * 3 ^ 1 * (2 ^ 0 - 1) ∧
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.IsPosGeneralTwoBlockCycle 5 [true] [true, false]
+                    (1, 2, 23) ∧
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.IsPosGeneralTwoBlockCycle (-1) [true] [true, false]
+                      (1, 1, 5) ∧
+                    2 ^ 11 - 3 ^ 7 = -139) ∧
+            ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

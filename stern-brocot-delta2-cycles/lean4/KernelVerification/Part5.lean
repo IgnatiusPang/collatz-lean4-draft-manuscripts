@@ -44,6 +44,7 @@ import CollatzAnalytic.P3AllQBernsteinOrbitRayleighAndPrimitiveShellCore
 import CollatzAnalytic.AdditiveFourierDiagonalAnnihilationToeplitzEll1AndSB738BridgeCore
 import CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersCore
 import CollatzAnalytic.ClosedCycleEndpointDropAndW88Core
+import CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -85,7 +86,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#736` (`PostAmenableIdentitiesAndParityRuleCore`),
 - `#737` (`HyperbolaSectorsShrinkingMarginAndPeeledRecursionCore`), and
 - `#738` (`KpSectorTransitionEllSufAndPrimeSeparationCore`), and
-- `#742` (`ClosedCycleEndpointDropAndW88Core`).
+- `#742` (`ClosedCycleEndpointDropAndW88Core`), and
+- `#743` (`NonCovariantSlopePinchingAndCyclotomicBase`, `ZeroZeroFreeLinearBoundedRunAndCrossPairCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -512,5 +514,26 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.single_descent_and_single_ascent_linear_d_identity
 #check @CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_f3_axiom_removal_and_multiblock_core
 #print axioms CollatzAnalytic.ClosedCycleEndpointDropAndW88Core.w88_f3_axiom_removal_and_multiblock_core
+
+-- Standalone Unconditional 0-Axiom Non-Covariant Pure-Integer Slope Pinching, Cyclotomic Base Retention, Bounded-Mean-Run 00-Free Linear-in-d Bounds, Cross-Pair BL Identities, and Inductive t-Step Backward Drop Core (#743, 2 files < 650L: 486/596L, Zero direct MeasureTheory, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_shortcut_cycle_slope_pinching_bounds
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_cycle_rational_cone_exclusion
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.rational_cone_mono_x0
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_cycle_non_covariant_integer_slope_pinching
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pos_shortcut_cycle_c1_slope_pinching
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.slope_pinching_sharpness_and_widening_witnesses
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.pow_sub_pow_eq_mul_cyclotomicQuot
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomic_base_quotient_factor_eq
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.int_gcd_sub_cyclotomicQuot_eq
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomic_base_quotient_gcd_eq
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.two_pow_sub_three_pow_ne_one_of_ge_three
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.c1_nontrivial_pos_cycle_retains_base_ge_five_and_cyclotomic_quotient
+#check @CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.witness_3x13_at_131_cyclotomic_cancellation
+#check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.zeroZeroFree_bounded_mean_run_pure_int_linear_d
+#check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.zeroZeroFree_cross_pair_eliminated_2adic_and_3adic_identities
+#check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.t_step_backward_drop_nt_coprime_six_and_pre_peak_bound
+#check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_boundary_and_foil_witnesses
+#check @CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core
+#print axioms CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore.w89_f3_noncovariant_pinching_and_linear_00free_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/
