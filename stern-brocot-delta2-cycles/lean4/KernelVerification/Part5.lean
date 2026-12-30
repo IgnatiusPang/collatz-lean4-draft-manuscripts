@@ -46,6 +46,7 @@ import CollatzAnalytic.P3Term12SelfSimilarityRemainderDoublingAndDE0647BarriersC
 import CollatzAnalytic.ClosedCycleEndpointDropAndW88Core
 import CollatzAnalytic.ZeroZeroFreeLinearBoundedRunAndCrossPairCore
 import CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity
+import CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -89,7 +90,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#738` (`KpSectorTransitionEllSufAndPrimeSeparationCore`), and
 - `#742` (`ClosedCycleEndpointDropAndW88Core`), and
 - `#743` (`NonCovariantSlopePinchingAndCyclotomicBase`, `ZeroZeroFreeLinearBoundedRunAndCrossPairCore`), and
-- `#744` (`UniversalSlopeConesGFloorAndDispersionBase`, `DualLinearDSolitonDominanceAndPureBlockInjectivity`).
+- `#744` (`UniversalSlopeConesGFloorAndDispersionBase`, `DualLinearDSolitonDominanceAndPureBlockInjectivity`), and
+- `#745` (`CompositePrimitiveInjectivityAndZeroHypSB742`, `OneOneOneFreeSuperBlockBoundedAscentBase`, `PrimePowZsigmondyLteAndSB745Core`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -568,5 +570,34 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_nonvacuity_and_foil_witnesses
 #check @CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core
 #print axioms CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core
+
+-- Standalone Unconditional 0-Axiom Universal 2-Adic Primitive Parity-Word Bijection & Zero-Hypothesis Multi-Pattern SB #742 Upgrade, 111-Free Exclusion Strictly Past SB #622 (16.72x), Reconciled Bounded-Ascent Staircase Cutoff (u_max <= 358,872,302 & u_max = 2..8 Rate Brackets), and Elementary Prime-Power Zsigmondy & Exact LTE Core (#745, 3 files < 700L: 698/547/435L, Zero direct MeasureTheory, Zero Padic, Zero direct Legacy Hubs)
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockApplyQ_fixedPtQ_eq
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ_replicate_eq
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockApplyQ_2adic_orbit_valid_of_fixed_point
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.fixedPtQ_2adic_valuation_readouts
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.composite_block_fixed_point_eq_iff_sameInfWord
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.composite_block_fixed_point_eq_iff_prim_eq
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.composite_primitive_rotation_fixed_points_distinct
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.simple_pos_multi_pattern_cycle_zero_fixed_point_hits_sb742_upgrade
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.all_simple_multi_pattern_pos_cycles_finite_zero_hyp
+#check @CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.w92_c1a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.log2_3_high_precision_bounds
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.superblock_110_iter_2adic_lock
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.separator_10r_and_110r_contraction_bounds
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.oneOneOneFree_constants_beat_sb622
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.oneOneOneFree_110_superblock_altRun_lower_bound_past_sb622
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.wu_kappa9_period_A0_bound
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.w92_c2a_strict_ballot_and_foil_witnesses
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.bounded_ascent_staircase_growth_base_lt_gammaBi_le_358872302
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.bounded_ascent_spectrum_u2_to_u8_brackets
+#check @CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.bounded_ascent_spectrum_u2_to_u8_rate_brackets
+#check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.pow2_pow3_not_zsigmondy_exception
+#check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.prime_power_cyclotomic_primitive_prime_divisor_mod_eq_one_elem
+#check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.lte_two_pow_sub_three_pow_odd_prime
+#check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.lte_D0_Qg_and_mod5_mod13_foil_separation
+#check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_c3a_nonvacuity_and_foil_witnesses
+#check @CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core
+#print axioms CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-30 -/

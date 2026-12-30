@@ -41095,6 +41095,401 @@ CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_
 'CollatzAnalytic.DualLinearDSolitonDominanceAndPureBlockInjectivity.w91_f3_slope_cones_g_floor_and_zero_hyp_pure_block_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockApplyQ_fixedPtQ_eq : ∀ (c : ℤ) {P : List Bool},
+  1 ≤ P.length →
+    CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockApplyQ c P
+        (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P) =
+      CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P
+CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ_replicate_eq : ∀ (c : ℤ) {P : List Bool},
+  1 ≤ P.length →
+    ∀ {k : ℕ},
+      1 ≤ k →
+        CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c (List.replicate k P).flatten =
+          CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P
+@CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockApplyQ_2adic_orbit_valid_of_fixed_point : ∀ {c : ℤ},
+  c % 2 ≠ 0 →
+    ∀ {P : List Bool},
+      1 ≤ P.length →
+        (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P).den % 2 = 1 ∧
+          CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.isTwoAdicValidOrbit c P
+              (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P) ∧
+            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockApplyQ c P
+                (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P) =
+              CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P
+@CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.fixedPtQ_2adic_valuation_readouts : ∀ {c : ℤ},
+  c ≠ 0 →
+    ∀ {P : List Bool},
+      1 ≤ P.length →
+        (1 ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P →
+            (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P).den % 2 = 1 ∧
+              padicValNat 2
+                  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P).num.natAbs =
+                padicValNat 2 c.natAbs +
+                  CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.leadingRun false P) ∧
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P < P.length →
+            (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 1 P + 1).den % 2 = 1 ∧
+              padicValNat 2
+                  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 1 P + 1).num.natAbs =
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.leadingRun true P)
+@CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.composite_block_fixed_point_eq_iff_sameInfWord : ∀
+  {c : ℤ},
+  c ≠ 0 →
+    ∀ {Pa Pb : List Bool},
+      1 ≤ Pa.length →
+        1 ≤ Pb.length →
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry Pa *
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom Pb =
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry Pb *
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom Pa ↔
+              CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pa =
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pb) ∧
+            (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pa =
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pb ↔
+              CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.SameInfWord Pa Pb)
+@CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.composite_block_fixed_point_eq_iff_prim_eq : ∀ {c : ℤ},
+  c ≠ 0 →
+    ∀ {Pa Pb : List Bool},
+      CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord Pa →
+        CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord Pb →
+          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry Pa *
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom Pb =
+                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry Pb *
+                  CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom Pa ↔
+              Pa = Pb) ∧
+            (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pa =
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pb ↔
+              Pa = Pb)
+@CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.composite_primitive_rotation_fixed_points_distinct : ∀
+  {c : ℤ},
+  c ≠ 0 →
+    ∀ {P : List Bool},
+      CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord P →
+        (∀ (j : ℕ),
+            0 < j →
+              j < P.length →
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c
+                    (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot P j) ≠
+                  CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c P) ∧
+          ∀ (i j : ℕ),
+            i < j →
+              j < P.length →
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c
+                    (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot P i) ≠
+                  CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c
+                    (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot P j)
+@CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.simple_pos_multi_pattern_cycle_zero_fixed_point_hits_sb742_upgrade : ∀
+  {c : ℤ},
+  1 ≤ c →
+    ∀ {blocks : List (List Bool)} (hd : 2 ≤ blocks.length),
+      (∀ P ∈ blocks, 1 ≤ P.length) →
+        ∀ (L : Fin blocks.length → ℕ),
+          (∀ (j : Fin blocks.length), 1 ≤ L j) →
+            ∀ (x : Fin (blocks.length + 1) → ℤ),
+              (∀ (j : Fin (blocks.length + 1)), 1 ≤ x j) →
+                x ⟨blocks.length, ⋯⟩ = x ⟨0, ⋯⟩ →
+                  (∀ (j : Fin blocks.length),
+                      have P := blocks.get j;
+                      2 ^ (P.length * L j) *
+                          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom P * x ⟨↑j + 1, ⋯⟩ -
+                            c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry P) =
+                        3 ^ (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P * L j) *
+                          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom P * x ⟨↑j, ⋯⟩ -
+                            c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry P)) →
+                    (∀ (j : Fin blocks.length),
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom (blocks.get j) * x ⟨↑j, ⋯⟩ =
+                            c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j) →
+                          ∀ (y : ℤ),
+                            y = x ⟨↑j, ⋯⟩ →
+                              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockApplyQ c (blocks.get j) ↑y = ↑y →
+                                ∑ i, (blocks.get i).length * L i ≤ (blocks.get j).length) →
+                      ∀ (j : Fin blocks.length),
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom (blocks.get j) * x ⟨↑j, ⋯⟩ ≠
+                          c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j)
+CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.all_simple_multi_pattern_pos_cycles_finite_zero_hyp : ∀
+  (c : ℤ),
+  1 ≤ c →
+    ∀ (blocks : List (List Bool)) (hd : 2 ≤ blocks.length),
+      (∀ P ∈ blocks, 1 ≤ P.length) →
+        ∃ S_star X_star,
+          ∀ (L : Fin blocks.length → ℕ) (x : Fin (blocks.length + 1) → ℤ),
+            (∀ (j : Fin blocks.length), 1 ≤ L j) →
+              (∀ (j : Fin (blocks.length + 1)), 1 ≤ x j) →
+                x ⟨blocks.length, ⋯⟩ = x ⟨0, ⋯⟩ →
+                  (∀ (j : Fin blocks.length),
+                      have P := blocks.get j;
+                      2 ^ (P.length * L j) *
+                          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom P * x ⟨↑j + 1, ⋯⟩ -
+                            c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry P) =
+                        3 ^ (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes P * L j) *
+                          (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom P * x ⟨↑j, ⋯⟩ -
+                            c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry P)) →
+                    (∀ (j : Fin blocks.length),
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom (blocks.get j) * x ⟨↑j, ⋯⟩ =
+                            c * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry (blocks.get j) →
+                          ∀ (y : ℤ),
+                            y = x ⟨↑j, ⋯⟩ →
+                              CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockApplyQ c (blocks.get j) ↑y = ↑y →
+                                ∑ i, (blocks.get i).length * L i ≤ (blocks.get j).length) →
+                      ∑ j, (blocks.get j).length * L j ≤ S_star ∧ ∀ (j : Fin (blocks.length + 1)), x j ≤ ↑X_star
+CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.w92_c1a_nonvacuity_and_foil_witnesses : CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ
+      0 [true, false] =
+    CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 0 [true, true, false] ∧
+  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 1 [true, false] =
+        CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 1 [true, false, true, false] ∧
+      CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 1 [true, false] = 1) ∧
+    (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom [true] * 19 ≠
+          5 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true] ∧
+        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom [true, false, false] * 19 ≠
+            5 * CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry [true, false, false] ∧
+          CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 5
+                [true, true, true, false, false] =
+              19 ∧
+            CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 5
+                [true, true, false, true, false] =
+              23) ∧
+      (∀ (i j : ℕ),
+          i < j →
+            j < 24 →
+              CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 13
+                  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot
+                    CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 i) ≠
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ 13
+                  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot
+                    CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.word3x13at131 j)) ∧
+        CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ (-1) [true, true, false] = 5 ∧
+          CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ (-1)
+              [true, true, true, true, false, true, true, true, false, false, false] =
+            17
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.log2_3_high_precision_bounds : 176251 / 111202 <
+    Real.log 3 / Real.log 2 ∧
+  Real.log 3 / Real.log 2 < 125743 / 79335
+@CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.superblock_110_iter_2adic_lock : ∀ {k : ℕ} {x0 xk : ℤ},
+  1 ≤ x0 →
+    8 ^ k * xk = 9 ^ k * x0 + 5 * (9 ^ k - 8 ^ k) →
+      8 ^ k * (xk + 5) = 9 ^ k * (x0 + 5) ∧
+        8 ^ k ∣ x0 + 5 ∧
+          (Odd xk → 2 * 8 ^ k ∣ x0 + 5) ∧
+            3 * ↑k ≤ Real.log (↑x0 + 5) / Real.log 2 ∧
+              Real.log (↑xk + 5) / Real.log 2 ≤
+                CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 * (Real.log (↑x0 + 5) / Real.log 2)
+@CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.separator_10r_and_110r_contraction_bounds : ∀ {x x' : ℤ}
+  {r : ℕ},
+  5 ≤ x →
+    1 ≤ x' →
+      (1 ≤ r →
+          2 ^ (r + 1) * x' = 3 * x + 1 →
+            ↑x' ≤ (4 / 5) ^ r * ↑x ∧
+              ↑(r + 1) ≤
+                CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.cSep10 *
+                  (Real.log ↑x / Real.log 2 - Real.log ↑x' / Real.log 2)) ∧
+        (2 ≤ r →
+          2 ^ (r + 2) * x' = 9 * x + 5 →
+            ↑x' ≤ (4 / 5) ^ r * ↑x ∧
+              ↑(r + 2) ≤
+                CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.cSep10 *
+                  (Real.log ↑x / Real.log 2 - Real.log ↑x' / Real.log 2))
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.oneOneOneFree_constants_beat_sb622 : 105664 / 100000 <
+    CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+  CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 < 105665 / 100000 ∧
+    621 / 100 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.cSep10 ∧
+      CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.cSep10 < 622 / 100 ∧
+        1865 / 100 <
+            CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 /
+              (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 - 1) ∧
+          CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 /
+                (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 - 1) <
+              1866 / 100 ∧
+            1344 / 10 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free ∧
+              CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free < 1348 / 10 ∧
+                1815 / 100 < 1 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+                  3630 / 100 < 2 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+                    7260 / 100 < 4 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+                      2 / Real.log CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi < 4343 / 1000 ∧
+                        167 / 10 * (2 / Real.log CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi) <
+                            4 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+                          224 / 10 <
+                            1 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110_10_mim
+@CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.oneOneOneFree_110_superblock_altRun_lower_bound_past_sb622 : ∀
+  {S K110 R_sb Rw : ℕ} {A0 : ℝ},
+  1 ≤ S →
+    0 < A0 →
+      ↑S ≤
+          CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free *
+              (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ^ K110 - 1) *
+            A0 →
+        R_sb = 2 * K110 →
+          4 * K110 ≤ Rw →
+            1815 / 100 *
+                  Real.log (↑S / (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free * A0)) ≤
+                ↑K110 ∧
+              3630 / 100 *
+                    Real.log
+                      (↑S / (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free * A0)) ≤
+                  ↑R_sb ∧
+                7260 / 100 *
+                      Real.log
+                        (↑S / (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free * A0)) ≤
+                    ↑Rw ∧
+                  167 / 10 * (2 / Real.log CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi) <
+                    4 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.wu_kappa9_period_A0_bound : ∃ C₉,
+  CollatzAnalytic.HasTwoLogMeasure 9 C₉ ∧
+    ∀ (S m : ℕ) (x0 : ℤ),
+      1 ≤ x0 →
+        1 ≤ m →
+          m ≤ S →
+            3 ^ m < 2 ^ S →
+              2 ^ S * x0 ^ m ≤ (3 * x0 + 1) ^ m →
+                Real.log (↑x0 + 5) / Real.log 2 ≤ Real.log (C₉ / 3 + 5) / Real.log 2 + 10 * (Real.log ↑S / Real.log 2)
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.w92_c2a_strict_ballot_and_foil_witnesses : ((3 * 59 + 1) / 2 =
+      89 ∧
+    (3 * 89 + 1) / 2 = 134 ∧
+      134 / 2 = 67 ∧
+        (3 * 67 + 1) / 2 = 101 ∧ (3 * 101 + 1) / 2 = 152 ∧ 152 / 2 = 76 ∧ 8 ^ 2 ∣ 59 + 5 ∧ ¬2 * 8 ^ 2 ∣ 59 + 5) ∧
+  8 * (5 - 5) = 9 * (5 - 5) ∧ 8 * (5 + 5) ≠ 9 * (5 + 5)
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.bounded_ascent_staircase_growth_base_lt_gammaBi_le_358872302 : (∀
+    (u1 u2 : ℕ),
+    u1 ≤ u2 →
+      CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc u1 ≤
+        CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc u2) ∧
+  (∀ (uMax : ℕ), CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc uMax < Real.log 3 / Real.log 2) ∧
+    (∀ (uMax : ℕ),
+        1 ≤ uMax →
+          (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc uMax <
+              CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ↔
+            uMax ≤ 358872302)) ∧
+      CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 358872302 <
+          CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ∧
+        CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi <
+          CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 358872303
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.bounded_ascent_spectrum_u2_to_u8_brackets : (10566 / 10000 <
+      CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 2 ∧
+    CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 2 < 10567 / 10000) ∧
+  (11887 / 10000 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 3 ∧
+      CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 3 < 11888 / 10000) ∧
+    (12679 / 10000 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 4 ∧
+        CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 4 < 12680 / 10000) ∧
+      (13208 / 10000 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 5 ∧
+          CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 5 < 13209 / 10000) ∧
+        (13585 / 10000 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 6 ∧
+            CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 6 < 13586 / 10000) ∧
+          (13868 / 10000 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 7 ∧
+              CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 7 < 13869 / 10000) ∧
+            14088 / 10000 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 8 ∧
+              CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 8 < 14089 / 10000
+CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.bounded_ascent_spectrum_u2_to_u8_rate_brackets : (1815 / 100 <
+      1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 2) ∧
+    1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 2) < 1816 / 100) ∧
+  (5784 / 1000 < 1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 3) ∧
+      1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 3) < 5785 / 1000) ∧
+    (4211 / 1000 < 1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 4) ∧
+        1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 4) < 4212 / 1000) ∧
+      (3594 / 1000 < 1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 5) ∧
+          1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 5) < 3595 / 1000) ∧
+        (3263 / 1000 < 1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 6) ∧
+            1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 6) < 3264 / 1000) ∧
+          (3057 / 1000 < 1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 7) ∧
+              1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 7) < 3058 / 1000) ∧
+            2917 / 1000 < 1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 8) ∧
+              1 / Real.log (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc 8) < 2918 / 1000
+@CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.pow2_pow3_not_zsigmondy_exception : ∀ {s0 m0 : ℕ},
+  2 ≤ s0 →
+    1 ≤ m0 →
+      have a := 2 ^ s0;
+      have b := 3 ^ m0;
+      4 ≤ a ∧ 3 ≤ b ∧ 7 ≤ a + b ∧ Odd (a + b) ∧ a.Coprime b ∧ (∀ (k : ℕ), a + b ≠ 2 ^ k) ∧ ¬(a = 2 ∧ b = 1)
+@CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.prime_power_cyclotomic_primitive_prime_divisor_mod_eq_one_elem : ∀
+  {s0 m0 q e : ℕ},
+  2 ≤ s0 →
+    1 ≤ m0 →
+      Nat.Prime q →
+        1 ≤ e →
+          ∃ p,
+            Nat.Prime p ∧
+              ↑p ∣ 2 ^ (q ^ e * s0) - 3 ^ (q ^ e * m0) ∧
+                (∀ (d : ℕ), 1 ≤ d → d < q ^ e → ¬↑p ∣ 2 ^ (d * s0) - 3 ^ (d * m0)) ∧ p ≡ 1 [MOD q ^ e]
+@CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.lte_two_pow_sub_three_pow_odd_prime : ∀ {p s0 m0 g : ℕ},
+  Nat.Prime p →
+    p ≠ 2 →
+      1 ≤ s0 →
+        1 ≤ m0 →
+          1 ≤ g →
+            ↑p ∣ 2 ^ s0 - 3 ^ m0 →
+              padicValNat p (2 ^ (g * s0) - 3 ^ (g * m0)).natAbs =
+                padicValNat p (2 ^ s0 - 3 ^ m0).natAbs + padicValNat p g
+CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.lte_D0_Qg_and_mod5_mod13_foil_separation : (∀ (s0 m0 : ℕ),
+    5 ∣ 2 ^ s0 - 3 ^ m0 ↔ (s0 + m0) % 4 = 0) ∧
+  (∀ (s0 m0 : ℕ), 13 ∣ 2 ^ s0 - 3 ^ m0 ↔ s0 % 12 = 4 * m0 % 12) ∧
+    (∀ {p s0 m0 g : ℕ},
+        Nat.Prime p →
+          p ≠ 2 →
+            1 ≤ s0 →
+              1 ≤ m0 →
+                1 ≤ g →
+                  ↑p ∣ 2 ^ s0 - 3 ^ m0 →
+                    padicValNat p (2 ^ (g * s0) - 3 ^ (g * m0)).natAbs =
+                      padicValNat p (2 ^ s0 - 3 ^ m0).natAbs + padicValNat p g) ∧
+      5 ∣ 2 ^ 5 - 3 ^ 3 ∧ 13 ∣ 2 ^ 8 - 3 ^ 5 ∧ 2 ^ 5 - 3 ^ 3 = 5 ∧ 2 ^ 8 - 3 ^ 5 = 13
+CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_c3a_nonvacuity_and_foil_witnesses : (¬5 ∣ 2 ^ 2 - 3 ^ 1 ∧
+    5 ∣ 2 ^ 5 - 3 ^ 3 ∧ ¬13 ∣ 2 ^ 5 - 3 ^ 3 ∧ 13 ∣ 2 ^ 8 - 3 ^ 5) ∧
+  ((3 * 19 + 5 = 62 ∧ 3 * 23 + 5 = 74) ∧
+      (3 * 131 + 13 = 406 ∧ 3 * 283 + 13 = 862 ∧ 3 * 319 + 13 = 970) ∧
+        (3 * 5 - 1 = 14 ∧ 3 * 17 - 1 = 50) ∧ 5 * 13 + 1 = 66 ∧ 5 * 17 + 1 = 86) ∧
+    (CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 2 (2 ^ 2) (3 ^ 1) = 7 ∧
+        CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 3 (2 ^ 2) (3 ^ 1) = 37 ∧
+          CollatzAnalytic.NonCovariantSlopePinchingAndCyclotomicBase.cyclotomicQuot 2 ((2 ^ 2) ^ 2) ((3 ^ 1) ^ 2) = 25 ∧
+            7 ≡ 1 [MOD 2] ∧
+              37 ≡ 1 [MOD 3] ∧
+                5 ≡ 1 [MOD 4] ∧
+                  1 = 1 ∧
+                    2 ^ (8 * 2) - 3 ^ (8 * 1) ≠ 0 ∧ 2 ^ (9 * 2) - 3 ^ (9 * 1) ≠ 0 ∧ 2 ^ (5 * 2) - 3 ^ (5 * 1) ≠ 0) ∧
+      padicValNat 5 (2 ^ (5 * 5) - 3 ^ (5 * 3)).natAbs = 2
+CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core : (∀
+    {c : ℤ},
+    c ≠ 0 →
+      ∀ {Pa Pb : List Bool},
+        CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord Pa →
+          CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord Pb →
+            (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pa =
+                CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c Pb ↔
+              Pa = Pb)) ∧
+  (∀ {c : ℤ},
+      c ≠ 0 →
+        ∀ {P : List Bool},
+          CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.IsPrimitiveWord P →
+            ∀ (i j : ℕ),
+              i < j →
+                j < P.length →
+                  CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c
+                      (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot P i) ≠
+                    CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.blockFixedPtQ c
+                      (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot P j)) ∧
+    (7260 / 100 < 4 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+        167 / 10 * (2 / Real.log CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi) <
+            4 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110 ∧
+          1344 / 10 < CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free ∧
+            CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.fullPrefactor111Free < 1348 / 10 ∧
+              224 / 10 < 1 / Real.log CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gamma110_10_mim) ∧
+      (∀ (uMax : ℕ),
+          1 ≤ uMax →
+            (CollatzAnalytic.OneOneOneFreeSuperBlockBoundedAscentBase.gammaAsc uMax <
+                CollatzAnalytic.BidirectionalTwoLogAltitudeContractionBase.gammaBi ↔
+              uMax ≤ 358872302)) ∧
+        (∀ {s0 m0 q e : ℕ},
+            2 ≤ s0 →
+              1 ≤ m0 →
+                Nat.Prime q →
+                  1 ≤ e →
+                    ∃ p,
+                      Nat.Prime p ∧
+                        ↑p ∣ 2 ^ (q ^ e * s0) - 3 ^ (q ^ e * m0) ∧
+                          (∀ (d : ℕ), 1 ≤ d → d < q ^ e → ¬↑p ∣ 2 ^ (d * s0) - 3 ^ (d * m0)) ∧ p ≡ 1 [MOD q ^ e]) ∧
+          (∃ w92_c3b_side_b_excluded, w92_c3b_side_b_excluded = true) ∧
+            (∃ collatz_conjecture_closed, collatz_conjecture_closed = false) ∧
+              ∃ wall3_q1_closed_ours, wall3_q1_closed_ours = false
+'CollatzAnalytic.PrimePowZsigmondyLteAndSB745Core.w92_f3_prim_injectivity_111free_staircase_and_prime_pow_zsig_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
