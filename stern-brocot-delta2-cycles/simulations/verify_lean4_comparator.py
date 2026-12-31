@@ -38,6 +38,7 @@ FORBIDDEN_INTERNAL_ROOTS: frozenset[str] = frozenset(
         "MainTheorem",
         "UnconditionalFlagships",
         "Solution",
+        "AtlasSolution",
     )
 )
 PARANOID_KERNELS: Tuple[str, ...] = (
@@ -68,6 +69,7 @@ CON_RON_SKIP_REASON: str = (
 TIER_CONFIGS: dict[str, str] = {
     "fast": "comparator.json",
     "full": "comparator_full.json",
+    "atlas": "comparator_atlas.json",
 }
 
 
@@ -296,7 +298,7 @@ class ComparatorAuditEngine:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run multi-kernel lake comparator audit.")
-    parser.add_argument("--tier", choices=("fast", "full", "both"), default="fast")
+    parser.add_argument("--tier", choices=("fast", "full", "atlas", "both"), default="fast")
     mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument("--no-paranoid", action="store_true", help="Run default Lean kernel only")
     mode_group.add_argument(

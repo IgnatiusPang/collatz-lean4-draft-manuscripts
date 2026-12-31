@@ -1,0 +1,75 @@
+{
+  "generated_utc": "2026-12-31T09:37:03.296936+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "paranoid": false,
+  "five_kernel": true,
+  "skipped_kernels": [
+    "con-ron"
+  ],
+  "skip_reason": "con-ron exceeds 90m on 339MB Mathlib Real exports in Lean v4.36.0; full 6-kernel --paranoid retained for CI",
+  "tiers": [
+    {
+      "isolation": {
+        "challenge_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/AtlasChallenge.lean",
+        "solution_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/AtlasSolution.lean",
+        "challenge_imports": [
+          "Mathlib.Data.ZMod.Basic",
+          "Mathlib.Data.Nat.Prime.Basic",
+          "Mathlib.Data.Nat.Totient",
+          "Mathlib.Data.Finset.Basic",
+          "Mathlib.GroupTheory.OrderOfElement",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+          "Mathlib.Probability.ProbabilityMassFunction.Constructions"
+        ],
+        "internal_imports": [],
+        "non_standard_imports": [],
+        "missing_in_challenge": [],
+        "missing_in_solution": [],
+        "solution_has_sorry": false,
+        "solution_has_native_decide": false,
+        "passed": true
+      },
+      "verdict": {
+        "tier": "atlas",
+        "config_file": "comparator_atlas.json",
+        "paranoid": false,
+        "five_kernel": true,
+        "sandboxed": false,
+        "sandbox_reason": "bwrap requires Linux namespaces (Lake.Check.mkContext); local macOS run",
+        "returncode": 0,
+        "verdict_ok": true,
+        "theorem_names": [
+          "AtlasChallenge.odd_prime_l2_supercritical_iff_eq_five",
+          "AtlasChallenge.odd_prime_syracuse_complex_hadamard_flatness",
+          "AtlasChallenge.odd_prime_aliasing_fibre_oscillation_and_artin_wieferich",
+          "AtlasChallenge.mandelbrot_cascade_l2_bounded_negative_moment_blowup",
+          "AtlasChallenge.p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths",
+          "AtlasChallenge.eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "accepted_kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "Lean default"
+        ],
+        "missing_kernels": [],
+        "skipped_kernels": [
+          "con-ron"
+        ],
+        "skip_reason": "con-ron exceeds 90m on 339MB Mathlib Real exports in Lean v4.36.0; full 6-kernel --paranoid retained for CI",
+        "elapsed_seconds": 87.2,
+        "stdout_tail": "warning: AtlasSolution.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.GroupTheory.OrderOfElement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: AtlasSolution.lean: imports `Mathlib.Probability.ProbabilityMassFunction.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (8938 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, AtlasChallenge.odd_prime_l2_supercritical_iff_eq_five, AtlasChallenge.odd_prime_syracuse_complex_hadamard_flatness, AtlasChallenge.odd_prime_aliasing_fibre_oscillation_and_artin_wieferich, AtlasChallenge.mandelbrot_cascade_l2_bounded_negative_moment_blowup, AtlasChallenge.p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths, AtlasChallenge.eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from AtlasSolution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning con-leche kernel on solution\ncon-leche: accepted 30170 declarations (--verified)\ncon-leche kernel accepts the solution\nRunning lean4lean kernel on solution\nchecked 30171 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+        "stderr_tail": "WARNING: Sandbox disabled, this run is not trustworthy.\ncon-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+      }
+    }
+  ]
+}

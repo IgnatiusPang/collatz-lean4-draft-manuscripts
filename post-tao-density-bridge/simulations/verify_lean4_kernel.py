@@ -340,6 +340,11 @@ PAPER_TARGETS = (
     "KernelVerification/Part2.lean",
     "KernelVerification/Part3.lean",
     "KernelVerification.lean",
+    "Solution.lean",
+)
+
+COMPARATOR_CHALLENGE_TARGETS = (
+    "Challenge.lean",
 )
 
 VERIF_TARGETS = (
@@ -350,13 +355,33 @@ VERIF_TARGETS = (
 )
 
 
+def _strip_lean_comments(text: str) -> str:
+    no_lines = re.sub(r"--[^\n]*", "", text)
+
+    def peel(current: str) -> str:
+        updated = re.sub(r"/-(?:(?!/-|-/).)*?-/", "", current, flags=re.S)
+        return updated if updated == current else peel(updated)
+
+    return peel(no_lines)
+
+
+def assert_solution_clean(lean4_dir: pathlib.Path) -> None:
+    sol_path = lean4_dir / "Solution.lean"
+    if not sol_path.exists():
+        return
+    cleaned = _strip_lean_comments(sol_path.read_text(encoding="utf-8"))
+    assert re.search(r"\bsorry\b", cleaned) is None, "CRITICAL: `sorry` detected in Solution.lean!"
+    assert re.search(r"\bnative_decide\b", cleaned) is None, "CRITICAL: `native_decide` detected in Solution.lean!"
+
+
 def assert_disk_parity(lean4_dir: pathlib.Path) -> None:
     disk_targets = set(filter(lambda r: not r.startswith((".lake/", ".git/")), map(lambda p: p.relative_to(lean4_dir).as_posix(), lean4_dir.rglob("*.lean"))))
-    listed = set(PAPER_TARGETS)
+    listed = set(PAPER_TARGETS) | set(COMPARATOR_CHALLENGE_TARGETS)
     assert disk_targets == listed, (
         f"PAPER_TARGETS disk mismatch: extra_on_disk={sorted(disk_targets - listed)}, "
         f"missing_on_disk={sorted(listed - disk_targets)}"
     )
+    assert_solution_clean(lean4_dir)
 
 
 def _topo_sort(targets: tuple[str, ...], deps: dict[str, tuple[str, ...]]) -> tuple[str, ...]:

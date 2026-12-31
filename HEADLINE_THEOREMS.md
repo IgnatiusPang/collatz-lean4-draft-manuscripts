@@ -1,6 +1,15 @@
 # Headline Theorems
 
-This file collects 10 curated flagship statements for external reviewers inspecting `collatz-lean4-draft-manuscripts` (release `v1.80.0`, `1,015 = 710 SB + 305 PT` kernel-checked Lean `v4.36.0` declarations). Every Lean signature below is copied verbatim from the Mathlib-only comparator contract [Challenge.lean](file:///Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/Challenge.lean) (and verified identical up to whitespace in [Solution.lean](file:///Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/Solution.lean)), except items 2 and 10, which are copied from their `PostTaoBridge` and `CollatzAnalytic` source modules. All 10 declarations depend only on `[propext, Quot.sound, Classical.choice]`, with zero `sorryAx` and zero `Lean.ofReduceBool`. The repository does **not** prove the Collatz conjecture (`collatz_conjecture_closed = false`).
+This file collects curated flagship statements for external reviewers inspecting `collatz-lean4-draft-manuscripts` (release `v1.85.0`, `1,099 = 760 SB + 339 PT` kernel-checked Lean `v4.36.0` declarations across `1,414 = 1,100 SB + 314 PT` files, `720,995` lines; Concept DOI `10.5281/zenodo.24750297`, `v1.84.0` Version DOI `10.5281/zenodo.25826095`). Every Lean signature below is copied verbatim from our pure-Mathlib comparator contracts: [post-tao-density-bridge/lean4/Challenge.lean](post-tao-density-bridge/lean4/Challenge.lean) (`6` Paper 1 fixed-barrier theorems, `4/4` local kernels PASS), [stern-brocot-delta2-cycles/lean4/AtlasChallenge.lean](stern-brocot-delta2-cycles/lean4/AtlasChallenge.lean) (`6` Paper 2 odd-prime spectral atlas theorems, `5/5` local kernels PASS in `87.2s`), and [stern-brocot-delta2-cycles/lean4/Challenge.lean](stern-brocot-delta2-cycles/lean4/Challenge.lean) (`20` core Wall 1 / Kirchhoff theorems, archived `6/6` Linux `bwrap` PASS), with automated `6/6` Linux `bwrap` CI in [.github/workflows/lean-comparator.yml](.github/workflows/lean-comparator.yml). All declarations depend only on `[propext, Quot.sound, Classical.choice]`, with zero `sorryAx` and zero `Lean.ofReduceBool`. The repository does **not** prove the Collatz conjecture (`collatz_conjecture_closed = false`, `wall3_q1_closed_ours = false`, `p5_twin_q1_closed_ours = false`).
+
+## New `v1.85.0` Publication Contracts (Papers 1 & 2)
+
+| Contract | Headline Statements (Verbatim Mathlib-Only) | Local Kernels | CI (`bwrap`) |
+| :--- | :--- | :--- | :--- |
+| **Paper 1:** [`post-tao-density-bridge/lean4/Challenge.lean`](post-tao-density-bridge/lean4/Challenge.lean) (`PT #337`, `6` theorems) | `collatz_fixed_barrier_sharp_cramer_ceiling` ($c_* - \varepsilon = 1 - h_2(1/\log_2 3) - \varepsilon \approx 0.05004447 - \varepsilon$), `collatz_fixed_barrier_rational_one_twentieth`, odd-$c$ counterparts, certified bracket, multi-foil witnesses | `4/4` (`57,851` decls) | `6/6` `--paranoid` |
+| **Paper 2:** [`stern-brocot-delta2-cycles/lean4/AtlasChallenge.lean`](stern-brocot-delta2-cycles/lean4/AtlasChallenge.lean) (`SB #677, #731, #752--#760`, `6` theorems) | `odd_prime_l2_supercritical_iff_eq_five` ($3 + 2\sqrt{2}$ unique `p = 5`), `odd_prime_syracuse_complex_hadamard_flatness`, `odd_prime_aliasing_fibre_oscillation_and_artin_wieferich`, `mandelbrot_cascade_l2_bounded_negative_moment_blowup` (`SB #677`), `p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths` (`≥ 316/1000`, `α_max < 7/4`), `eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation` (`SB #760`) | `5/5` (`30,171` decls, `87.2s`) | `6/6` `--paranoid` |
+
+## Core 10 Flagship Statements (`Challenge.lean`)
 
 | # | Name | Status | Comparator Coverage |
 | :- | :- | :- | :- |
@@ -194,31 +203,35 @@ theorem fekete_floor_one_iff_eventually_subexp_min_stat {p : ℕ} {α : ℝ}
 
 - The full Collatz conjecture (`collatz_conjecture_closed = false`).
 - The absence of non-trivial positive cycles under either the shortcut or textbook map.
-- Wall 3 `Q1` (`ρ_*(3, 1) = 1`), and hence any `X^{1 - ε}` Krasikov-Lagarias bound for `3x + 1`.
+- Our own local proof of classical Wall 3 `Q1` (`wall3_q1_closed_ours = false`; classical `p = 3, α = 1` `Q1` was closed externally by Naoufal El Jaouhari in `doi:10.5281/zenodo.23377671` and definitionally bridged into our library via `SB #760` / `AtlasChallenge.lean` Theorem 6), nor subcritical `p = 3, α ∈ (0, 1)` or supercritical `p = 5` `p5_twin` `Q1` (`p5_twin_q1_closed_ours = false`).
+- Unconditional fixed-barrier power saving past the one-window Terras-Cramér ceiling `c_* = 0.05004447...` (`unconditional_c_prime_gt_cramer_achieved = false`; unformalised prose `collatz_498` reaches `0.07014`, still `14.3x`--`20x` below Lundberg `c' = 1`).
 - Positive natural or logarithmic density of orbits that reach `1`.
-- For refuted strategies and barriers recorded across the project (`DE-0001..DE-0544`), see [DEAD_ENDS_AND_TREADMILL_CATALOGUE.md](file:///Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md).
+- For refuted strategies and barriers recorded across the project (`DE-0001..DE-0680`), see [`references.md`](references.md) and the barrier atlases in `stern-brocot-delta2-cycles/docs/`.
 
 ## Relation to Other Lean Formalisations
 
-- **`tao-collatz-lean`** (cited in [references.md](file:///Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/references.md), Apache-2.0, Lean `v4.31.0`, copyright Trevor Morris): formalises `tao2019` Theorem 1.3 (`TaoCollatz.tao_collatz`, logarithmic density for any diverging `f`) and Theorem 3.1 (`TaoCollatz.tao_collatz_quantitative`, quantitative log-probability bound `1 - C / (log N₀)^c`), sorry-free with axioms `[propext, Classical.choice, Quot.sound]` across `114` blueprint declarations, verified by `leanprover/comparator` with the independent `nanoda` kernel under `landrun` sandboxing.
-- **This repository:** Item 1 (`Challenge.lean` Theorem 5) states the natural-density form corresponding to `tao2019` Remark 1.16 (also mirrored in standalone `tao2022-remark116-natural-density`), developed independently. Item 2 extends the natural-density result to every odd `c` with `3 ∤ c`. Items 3 to 8 address the cycle-exclusion and `(2, 3)` Diophantine side (Christoffel congruences, adjacent-swap finiteness, GPF growth, `S^10` cycle-minimum bound, and `19/20` summability), which lie outside `tao2019`.
-- **No priority claim:** Readers seeking a compact, paper-faithful Lean 4 formalisation of `tao2019` Theorem 1.3 and Theorem 3.1 should consult `tao-collatz-lean`. We welcome independent statement-fidelity review and cross-checking between the two developments.
+- **`tao-collatz-lean`** (cited in [references.md](references.md), Apache-2.0, Lean `v4.31.0`, copyright Trevor Morris): formalises `tao2019` Theorem 1.3 (`TaoCollatz.tao_collatz`, logarithmic density for any diverging `f`) and Theorem 3.1 (`TaoCollatz.tao_collatz_quantitative`, quantitative log-probability bound `1 - C / (log N₀)^c`), sorry-free with axioms `[propext, Classical.choice, Quot.sound]` across `114` blueprint declarations, verified by `leanprover/comparator` with the independent `nanoda` kernel under `landrun` sandboxing.
+- **Naoufal El Jaouhari (`uniform-syracuse-atoms-lean`, `doi:10.5281/zenodo.23377671`):** Proves classical `p = 3, α = 1` `Q1` (`MainTheoremA` uniform atom floor) and `MainTheoremB` (`L^q`, `q < 2`) in Lean 4; bridged definitionally into our library in `SB #760` (`AtlasChallenge.lean` Theorem 6).
+- **Hiroyuki Nashida (`doi:10.5281/zenodo.22986670`, `22986677`) & Raghav Banthia (`anotb/collatz-density-local`):** Prior zero-axiom Lean 4 fixed-barrier power-saving bounds (`~3.51 × 10^-6` and `1 / 312 ≈ 0.00321`), surpassed in Lean 4 by `PT #337` (`0.05004447... - ε`, `post-tao-density-bridge/lean4/Challenge.lean`).
+- **`JMDJYS/syracuse-fourier-energy`:** Independent Lean 4 primitive Mackey tensor factorisation and `5/7 ≤ H_d ≤ 9/7` spectral bounds, credited alongside our exact all-$M$ odd-prime Postnikov Hadamard flatness (`SB #752`, `#758`, `AtlasChallenge.lean` Theorem 2).
 
 ## How to Verify
 
-Inside `stern-brocot-delta2-cycles/lean4/`:
+Inside `post-tao-density-bridge/lean4/` (Paper 1):
 
 ```bash
+lake build OddCFrontier Solution
 lake comparator --config comparator.json --paranoid
-lake comparator --config comparator_full.json --paranoid
 python3 ../simulations/verify_lean4_kernel.py --incremental
 ```
 
-Inside `post-tao-density-bridge/lean4/`:
+Inside `stern-brocot-delta2-cycles/lean4/` (Paper 2 & Core):
 
 ```bash
-lake build OddCFrontier
+lake build CollatzFrontier AtlasSolution
+lake comparator --config comparator_atlas.json --paranoid
+lake comparator --config comparator.json --paranoid
 python3 ../simulations/verify_lean4_kernel.py --incremental
 ```
 
-<!-- APAF Bioinformatics | HEADLINE_THEOREMS.md | Approved | 2026-12-28 -->
+<!-- APAF Bioinformatics | HEADLINE_THEOREMS.md | Approved | 2026-12-31 -->

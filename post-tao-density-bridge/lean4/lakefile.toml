@@ -26,3 +26,11 @@ globs = ["OddCFrontier"]
 [[lean_lib]]
 name = "KernelVerification"
 globs = ["KernelVerification", "KernelVerification.*"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]

@@ -329,4 +329,13 @@ python3 ../simulations/verify_campaign3_padic_tao_mahler.py
 python3 ../simulations/verify_campaign6_unconditional_sieve.py
 ```
 
+## Multi-Kernel Comparator Harness (`PostTaoChallenge`, `PT #337`)
+
+| File | Role |
+| :--- | :--- |
+| [`Challenge.lean`](Challenge.lean) | Pure-Mathlib reviewer contract (`6` `PostTaoChallenge.*` headline theorems for `PT #337`, zero internal project imports, zero top-level `open Classical`, `Set.ncard` cardinality statements, excluded from `defaultTargets`) |
+| [`Solution.lean`](Solution.lean) | Zero-`sorry`, zero-`native_decide` proof bridge discharging all `6` `PostTaoChallenge.*` theorems from `PostTaoBridge.OddCTier3SharpCramerHeadlineCore` |
+| [`comparator.json`](comparator.json) | Comparator specification for `PostTaoChallenge.*` with `permitted_axioms = ["propext", "Quot.sound", "Classical.choice"]` |
+| [`COMPARATOR_AUDIT_LOG.json`](COMPARATOR_AUDIT_LOG.json) | Machine-generated `4/4` local kernel audit log (`Lean paranoid`, `lean4lean`, `nanoda`, `Lean default`; `57,851` exported declarations, `899.51s`; `con-leche` and `con-ron` skipped locally on macOS `Mathlib.Analysis` `Real` export and retained for Linux `bwrap` CI) |
+
 <!-- APAF Bioinformatics | MANIFEST.md | Approved | 2026-12-31 -->

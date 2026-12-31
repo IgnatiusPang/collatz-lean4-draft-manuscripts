@@ -1,0 +1,90 @@
+name: Lean Multi-Kernel Comparator (6/6 bwrap --paranoid)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'post-tao-density-bridge/lean4/**'
+      - 'stern-brocot-delta2-cycles/lean4/**'
+      - '.github/workflows/lean-comparator.yml'
+  pull_request:
+    paths:
+      - 'post-tao-density-bridge/lean4/**'
+      - 'stern-brocot-delta2-cycles/lean4/**'
+      - '.github/workflows/lean-comparator.yml'
+  workflow_dispatch:
+    inputs:
+      include_full_tier:
+        description: 'Also run 20-theorem comparator_full.json (long con-ron run)'
+        required: false
+        default: 'false'
+
+jobs:
+  comparator:
+    name: "${{ matrix.label }} (6/6 bwrap --paranoid)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: "Paper 1: PostTaoChallenge (PT #337, 6 theorems)"
+            workdir: post-tao-density-bridge/lean4
+            build_target: Solution
+            config: comparator.json
+          - label: "Paper 2: AtlasChallenge (Odd-Prime Atlas, 6 theorems)"
+            workdir: stern-brocot-delta2-cycles/lean4
+            build_target: AtlasSolution
+            config: comparator_atlas.json
+          - label: "Core Fast Tier: CollatzChallenge (4 theorems)"
+            workdir: stern-brocot-delta2-cycles/lean4
+            build_target: Solution
+            config: comparator.json
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache and build zero-sorry Solution
+        working-directory: ${{ matrix.workdir }}
+        run: |
+          lake exe cache get
+          lake build ${{ matrix.build_target }}
+
+      - name: Verify against Mathlib-only Challenge with all 6 independent kernels (bwrap)
+        working-directory: ${{ matrix.workdir }}
+        run: lake comparator --config ${{ matrix.config }} --paranoid
+
+  comparator_full:
+    name: "Core Full Tier: CollatzChallenge (20 theorems, 6/6 bwrap --paranoid)"
+    if: github.event_name == 'workflow_dispatch' && inputs.include_full_tier == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install bubblewrap
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache and build Solution
+        working-directory: stern-brocot-delta2-cycles/lean4
+        run: |
+          lake exe cache get
+          lake build Solution
+
+      - name: Verify 20-theorem full contract with all 6 independent kernels (bwrap)
+        working-directory: stern-brocot-delta2-cycles/lean4
+        run: lake comparator --config comparator_full.json --paranoid

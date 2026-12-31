@@ -1,9 +1,9 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`verify_lean4_kernel.py`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 1097 zero-`sorry` `.lean` targets in `PAPER_TARGETS`
-   plus the isolated Mathlib-only comparator contract (`COMPARATOR_CHALLENGE_TARGETS`),
-   and confirms `Solution.lean` contains zero `sorry` and zero `native_decide`.
+1. Checks exact disk parity across all 1098 zero-`sorry` `.lean` targets in `PAPER_TARGETS`
+   plus the isolated Mathlib-only comparator contracts (`COMPARATOR_CHALLENGE_TARGETS`),
+   and confirms `Solution.lean` and `AtlasSolution.lean` contain zero `sorry` and zero `native_decide`.
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification/Part1..Part6.lean`.
 3. Asserts that ALL 760 principal declarations are kernel-verified and depend strictly on
@@ -42,12 +42,15 @@ def _strip_lean_comments(text: str) -> str:
 
 
 def assert_solution_clean(lean4_dir: pathlib.Path) -> None:
-    sol_path = lean4_dir / "Solution.lean"
-    if not sol_path.exists():
-        return
-    cleaned = _strip_lean_comments(sol_path.read_text(encoding="utf-8"))
-    assert re.search(r"\bsorry\b", cleaned) is None, "CRITICAL: `sorry` detected in Solution.lean!"
-    assert re.search(r"\bnative_decide\b", cleaned) is None, "CRITICAL: `native_decide` detected in Solution.lean!"
+    def check_one(fname: str) -> None:
+        sol_path = lean4_dir / fname
+        if not sol_path.exists():
+            return
+        cleaned = _strip_lean_comments(sol_path.read_text(encoding="utf-8"))
+        assert re.search(r"\bsorry\b", cleaned) is None, f"CRITICAL: `sorry` detected in {fname}!"
+        assert re.search(r"\bnative_decide\b", cleaned) is None, f"CRITICAL: `native_decide` detected in {fname}!"
+
+    tuple(map(check_one, ("Solution.lean", "AtlasSolution.lean")))
 
 
 def assert_disk_parity(lean4_dir: pathlib.Path) -> None:
@@ -199,7 +202,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
         [
             "bash",
             "-lc",
-            f'export PATH="$HOME/.elan/bin:$PATH"; cd "{lean4_dir}" && lake build KernelVerification MainTheorem UnconditionalFlagships Solution CollatzFrontier KirchhoffFrontier',
+            f'export PATH="$HOME/.elan/bin:$PATH"; cd "{lean4_dir}" && lake build KernelVerification MainTheorem UnconditionalFlagships Solution AtlasSolution CollatzFrontier KirchhoffFrontier',
         ],
         text=True,
         capture_output=True,

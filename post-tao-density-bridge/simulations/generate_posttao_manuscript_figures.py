@@ -566,15 +566,291 @@ def _build_fig_pt_1() -> pathlib.Path:
     return out
 
 
+def _collatz_step(n: int) -> int:
+    return n // 2 if n % 2 == 0 else 3 * n + 1
+
+
+def _shortcut_c_step(c: int, n: int) -> int:
+    return n // 2 if n % 2 == 0 else (3 * n + c) // 2
+
+
+def _five_x_step(n: int) -> int:
+    return n // 2 if n % 2 == 0 else (5 * n + 1) // 2
+
+
+def _orbit_min_capped(step_fn, n: int, steps: int = 260) -> int:
+    def _advance(state: Tuple[int, int], _idx: int) -> Tuple[int, int]:
+        cur, mn = state
+        nxt = step_fn(cur)
+        return (nxt, nxt if nxt < mn else mn)
+
+    import functools
+
+    _, mn = functools.reduce(_advance, range(steps), (n, n))
+    return mn
+
+
+def _draw_fig2_panel_a(ax: plt.Axes) -> None:
+    """2026 fixed-barrier exponent ladder (Lean 4 vs prose) and Lundberg cliff."""
+    labels = [
+        "Nashida r8\n(Lean 4)",
+        "Banthia 1/312\n(Lean 4)",
+        "Ours PT #331\nTier 1 (Lean 4)",
+        "Ours PT #332\nTier 2 (Lean 4)",
+        "Ours PT #337\nTier 3 (4-kernel)",
+        "collatz_102\n(Prose)",
+        "Avitia 448\n(Prose, eff.)",
+        "collatz_498\n(Prose, ineff.)",
+    ]
+    c_star = 1.0 + (
+        (math.log(2.0) / math.log(3.0)) * math.log(math.log(2.0) / math.log(3.0))
+        + (1.0 - math.log(2.0) / math.log(3.0)) * math.log(1.0 - math.log(2.0) / math.log(3.0))
+    ) / math.log(2.0)
+    vals = [
+        3.50614e-6,
+        1.0 / 312.0,
+        (1.0 / 9.0) * (0.033 / math.log(2.0)),
+        (1.0 / 3.0) * c_star,
+        c_star,
+        0.052893,
+        0.066554,
+        0.07014,
+    ]
+    colors = [
+        OI_SKY,
+        OI_SKY,
+        OI_BLUE,
+        OI_BLUE,
+        OI_TEAL,
+        OI_GOLD,
+        OI_GOLD,
+        OI_GOLD,
+    ]
+    hatches = ["", "", "", "", "", "//", "//", "//"]
+    y_pos = np.arange(len(labels))
+
+    def _bar_one(idx: int) -> None:
+        ax.barh(
+            y_pos[idx],
+            vals[idx],
+            height=0.64,
+            color=colors[idx],
+            alpha=0.88 if idx == 4 else 0.78,
+            edgecolor=OI_BLACK,
+            linewidth=1.15 if idx == 4 else 0.75,
+            hatch=hatches[idx],
+            zorder=3,
+        )
+        txt = f"{vals[idx]:.2e}" if vals[idx] < 1e-3 else f"{vals[idx]:.5f}"
+        if idx == 4:
+            txt = f"{vals[idx]:.6f}\n(14,273x)"
+        ax.text(
+            vals[idx] * 1.18,
+            y_pos[idx],
+            txt,
+            va="center",
+            ha="left",
+            fontsize=6.45 if idx == 4 else 6.6,
+            linespacing=1.02,
+            fontweight="bold" if idx in (4, 7) else "normal",
+            color=OI_BLACK,
+        )
+
+    tuple(map(_bar_one, range(len(labels))))
+
+    ax.axvline(1.0, color=OI_ORANGE, linestyle="--", linewidth=1.8, zorder=4)
+    ax.axvspan(0.07014, 1.0, color=OI_ORANGE, alpha=0.07, zorder=1)
+    ax.text(
+        0.92,
+        1.1,
+        "Lundberg cliff\n$c' = 1.000$\n(PT #323)\n20x above Lean\n14.3x above prose",
+        ha="right",
+        va="bottom",
+        fontsize=6.6,
+        fontweight="bold",
+        color=OI_ORANGE,
+        bbox={"boxstyle": "round,pad=0.25", "fc": "white", "ec": OI_ORANGE, "alpha": 0.94},
+    )
+
+    ax.set_xscale("log")
+    ax.set_xlim(1.0e-6, 4.5)
+    ax.set_xticks([1e-6, 1e-4, 1e-2, 1e-1, 1.0])
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(labels, fontsize=7.0)
+    ax.set_xlabel(r"Fixed-barrier power-saving exponent $c'$ ($\log_{10}$ scale)")
+    ax.set_title("2026 Fixed-Barrier Ladder vs. Lundberg Cliff")
+    ax.legend(
+        handles=[
+            Patch(facecolor=OI_BLUE, edgecolor=OI_BLACK, alpha=0.80, label="Lean 4 (0 axioms)"),
+            Patch(facecolor=OI_TEAL, edgecolor=OI_BLACK, alpha=0.88, label="PT #337 (4/4 kernels)"),
+            Patch(facecolor=OI_GOLD, edgecolor=OI_BLACK, alpha=0.78, hatch="//", label="Unformalised prose"),
+        ],
+        loc="upper center",
+        bbox_to_anchor=(0.48, -0.18),
+        ncol=3,
+        fontsize=6.2,
+        frameon=True,
+        framealpha=0.96,
+        columnspacing=0.8,
+    )
+    _panel_tag(ax, "(A)")
+
+
+def _draw_fig2_panel_b(ax: plt.Axes) -> None:
+    """PT #339 un-excised 2-window quartic optimum ceiling vs c* and +/-3^r ridge share."""
+    p0 = math.log(2.0) / math.log(3.0)
+    c_star = 1.0 + (p0 * math.log(p0) + (1.0 - p0) * math.log(1.0 - p0)) / math.log(2.0)
+    lams = np.linspace(0.95, 2.55, 320)
+    c_eff = 0.75 - 0.25 * np.log2(1.0 + 6.0 * (lams**2) + (lams**4)) + p0 * np.log2(lams)
+    idx_opt = int(np.argmax(c_eff))
+    lam_opt = float(lams[idx_opt])
+    val_opt = float(c_eff[idx_opt])
+
+    ax.plot(lams, c_eff, color=OI_PURPLE, linewidth=2.2, label=r"Un-excised quartic $c_{\mathrm{eff}}(\lambda)$ (PT #339)")
+    ax.axhline(c_star, color=OI_TEAL, linestyle="-", linewidth=1.8, label=r"1-window ceiling $c_* = 0.050044$ (PT #337)")
+    ax.axhline(0.05, color=OI_BLUE, linestyle=":", linewidth=1.5, label=r"Rational tier $1/20 = 0.050000$ (PT #337)")
+    ax.axhspan(val_opt, c_star, color=OI_ORANGE, alpha=0.14, label="Un-excised shortfall band")
+    ax.scatter([lam_opt], [val_opt], color=OI_ORANGE, s=48, zorder=5, edgecolor=OI_BLACK, linewidth=0.8)
+    ax.annotate(
+        f"Exact optimum\n$\\lambda = {lam_opt:.4f}$\n$c_{{eff}} = {val_opt:.5f} < 1/20$",
+        xy=(lam_opt, val_opt),
+        xytext=(1.02, 0.0365),
+        fontsize=6.7,
+        fontweight="bold",
+        color=OI_ORANGE,
+        arrowprops={"arrowstyle": "->", "color": OI_ORANGE, "lw": 1.1},
+        bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": OI_ORANGE, "alpha": 0.94},
+    )
+
+    # Compact inset showing the +/-3^r coherent ridge concentration (DE-0670 / DE-0671)
+    inset = ax.inset_axes([0.56, 0.14, 0.41, 0.38])
+    inset.bar(
+        [0, 1],
+        [73.99, 7.75],
+        width=0.52,
+        color=[OI_ORANGE, OI_SKY],
+        edgecolor=OI_BLACK,
+        linewidth=0.75,
+    )
+    inset.set_xticks([0, 1])
+    inset.set_xticklabels([r"$B=1$" "\n" r"($G_{20}$)", r"$B=4$" "\n" "split"], fontsize=6.0)
+    inset.set_ylim(0, 96)
+    inset.set_yticks([0, 40, 80])
+    inset.tick_params(labelsize=6.0)
+    inset.set_ylabel(r"$\pm 3^r$ share (%)", fontsize=6.2)
+    inset.set_title(r"26 powers in $M_{20}^{(4)}$", fontsize=6.4, fontweight="bold", pad=2)
+    inset.text(0, 77.5, "74.0%", ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=OI_ORANGE)
+    inset.text(1, 11.5, "7.8%", ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=OI_BLUE)
+    inset.grid(alpha=0.20, linestyle="--")
+
+    ax.set_xlim(0.95, 2.55)
+    ax.set_ylim(0.020, 0.055)
+    ax.set_xticks([1.0, 1.3, 1.6, 1.9, 2.2, 2.5])
+    ax.set_yticks([0.020, 0.030, 0.040, 0.0485, 0.050, 0.055])
+    ax.set_xlabel(r"Saddle tilt parameter $\lambda > 0$ (dimensionless)")
+    ax.set_ylabel(r"Effective power-saving exponent $c_{\mathrm{eff}}$")
+    ax.set_title("Beyond-Cramér Quartic No-Go & Ridge Barrier")
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.48, -0.18),
+        ncol=2,
+        fontsize=6.05,
+        frameon=True,
+        framealpha=0.96,
+        columnspacing=0.8,
+    )
+    _panel_tag(ax, "(B)")
+
+
+def _draw_fig2_panel_c(ax: plt.Axes) -> None:
+    """Empirical fixed-barrier survival across multi-foils (X = 2,000, first principles)."""
+    x_max = 2000
+    ns = tuple(range(1, x_max + 1))
+    mins_c1 = np.fromiter(map(lambda n: _orbit_min_capped(_collatz_step, n, 240), ns), dtype=np.int64)
+    mins_c5 = np.fromiter(map(lambda n: _orbit_min_capped(lambda z: _shortcut_c_step(5, z), n, 240), ns), dtype=np.int64)
+    mins_c3 = np.fromiter(map(lambda n: _orbit_min_capped(lambda z: _shortcut_c_step(3, z), n, 200), ns), dtype=np.int64)
+    mins_5x = np.fromiter(map(lambda n: _orbit_min_capped(_five_x_step, n, 120), ns), dtype=np.int64)
+
+    n0_grid = np.array([1, 2, 3, 5, 10, 15, 18, 20, 25, 40, 80, 150, 200, 350, 500], dtype=np.int64)
+    surv_c1 = np.array(tuple(map(lambda b: float(np.mean(mins_c1 > b)), n0_grid)))
+    surv_c5 = np.array(tuple(map(lambda b: float(np.mean(mins_c5 > b)), n0_grid)))
+    surv_c3 = np.array(tuple(map(lambda b: float(np.mean(mins_c3 > b)), n0_grid)))
+    surv_5x = np.array(tuple(map(lambda b: float(np.mean(mins_5x > b)), n0_grid)))
+
+    ax.plot(n0_grid, surv_5x, color=OI_ORANGE, linestyle="--", marker="^", markersize=4.5, linewidth=1.8, label=r"5x+1 foil (drift $+0.322$)")
+    ax.plot(n0_grid, surv_c3, color=OI_PURPLE, linestyle="-.", marker="s", markersize=4.2, linewidth=1.8, label=r"3x+3 foil ($3 \mid c$ ideal)")
+    ax.plot(n0_grid, surv_c5, color=OI_TEAL, linestyle="-", marker="o", markersize=4.5, linewidth=2.0, label=r"3x+5 (PT #337 + $\{19, 23\}$ traps)")
+    ax.plot(n0_grid, surv_c1, color=OI_BLUE, linestyle="-", marker="D", markersize=4.3, linewidth=2.1, label=r"3x+1 literal (PT #337 target)")
+
+    ax.axvline(19, color=OI_TEAL, linestyle=":", linewidth=1.2, alpha=0.8)
+    ax.axvline(347, color=OI_SLATE, linestyle=":", linewidth=1.1, alpha=0.75)
+    ax.text(22, 0.44, "{19, 23}\ncycle step", fontsize=6.4, color=OI_TEAL, fontweight="bold")
+    ax.text(328, 0.25, "347 trap\ncutoff", fontsize=6.3, color=OI_SLATE, ha="right")
+    ax.text(
+        485,
+        0.58,
+        "PostTaoChallenge\n4/4 local kernels\n(57,851 decls)",
+        fontsize=6.35,
+        fontweight="bold",
+        ha="right",
+        va="center",
+        color=OI_BLUE,
+        bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": OI_BLUE, "alpha": 0.94},
+    )
+
+    ax.set_xscale("log")
+    ax.set_xlim(1, 550)
+    ax.set_ylim(-0.04, 1.06)
+    ax.set_xticks([1, 3, 10, 20, 100, 350])
+    ax.set_xticklabels(["1", "3", "10", "20", "100", "350"])
+    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.00])
+    ax.set_xlabel(r"Fixed barrier threshold $N_0$ ($\log_{10}$ scale)")
+    ax.set_ylabel(r"Empirical survival fraction ($1 \leq N \leq 2000$)")
+    ax.set_title("Multi-Foil Fixed-Barrier Survival Calibration")
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.48, -0.18),
+        ncol=2,
+        fontsize=6.05,
+        frameon=True,
+        framealpha=0.96,
+        columnspacing=0.8,
+    )
+    _panel_tag(ax, "(C)")
+
+
+def _build_fig_pt_2() -> pathlib.Path:
+    fig, axes = plt.subplots(1, 3, figsize=(17.4, 5.75))
+    fig.subplots_adjust(left=0.075, right=0.985, wspace=0.38, bottom=0.25, top=0.83)
+
+    _draw_fig2_panel_a(axes[0])
+    _draw_fig2_panel_b(axes[1])
+    _draw_fig2_panel_c(axes[2])
+
+    fig.suptitle(
+        r"PostTaoBridge Fixed-Barrier Power-Saving Ladder, Beyond-Cramér Quartic No-Go, "
+        r"and Multi-Foil Survival Calibration (PT #323-#339)",
+        fontsize=11.7,
+        fontweight="bold",
+        y=0.965,
+    )
+    out = FIG_DIR / "fig_pt_2_fixed_barrier_ladder_and_lundberg_cliff.png"
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.14)
+    plt.close(fig)
+    return out
+
+
 def main() -> int:
     _configure_style()
     FIG_DIR.mkdir(parents=True, exist_ok=True)
-    out = _build_fig_pt_1()
-    print(f"Generated {out.relative_to(REPO_ROOT)} ({out.stat().st_size:,} bytes)")
+    out1 = _build_fig_pt_1()
+    out2 = _build_fig_pt_2()
+    print(f"Generated {out1.relative_to(REPO_ROOT)} ({out1.stat().st_size:,} bytes)")
+    print(f"Generated {out2.relative_to(REPO_ROOT)} ({out2.stat().st_size:,} bytes)")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# APAF Bioinformatics | generate_posttao_manuscript_figures.py | Approved | 2026-12-27
+# APAF Bioinformatics | generate_posttao_manuscript_figures.py | Approved | 2026-12-31

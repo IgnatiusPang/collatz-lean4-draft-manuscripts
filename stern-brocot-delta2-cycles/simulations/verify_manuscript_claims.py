@@ -54,6 +54,7 @@ NEW_PY_FILES: Tuple[pathlib.Path, ...] = (
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "generate_wall1_manuscript_figures.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "generate_wall3_manuscript_figures.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "generate_wall3_odometer_figures.py",
+    REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "generate_wall3_post_eljaouhari_figure.py",
     REPO_ROOT / "post-tao-density-bridge" / "simulations" / "generate_posttao_manuscript_figures.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "verify_manuscript_claims.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "lean4_targets_manifest.py",

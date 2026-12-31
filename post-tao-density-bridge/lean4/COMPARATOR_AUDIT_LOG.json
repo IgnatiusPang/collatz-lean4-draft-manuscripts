@@ -1,0 +1,70 @@
+{
+  "generated_utc": "2026-12-31T03:57:19.014741+00:00",
+  "package": "post-tao-density-bridge",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "paranoid": false,
+  "four_kernel": true,
+  "skipped_kernels": [
+    "con-leche",
+    "con-ron"
+  ],
+  "skip_reason": "On macOS local runs for the full Mathlib.Analysis Real export of PT #337, con-leche consumed 14.0 GiB swap after 9m33s and con-ron exceeds 90m on Lean v4.36.0; four independent kernels (Lean paranoid, lean4lean, nanoda, Lean default) are verified locally and full 6-kernel --paranoid is retained for Linux bwrap CI.",
+  "tiers": [
+    {
+      "isolation": {
+        "challenge_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/post-tao-density-bridge/lean4/Challenge.lean",
+        "solution_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/post-tao-density-bridge/lean4/Solution.lean",
+        "challenge_imports": [
+          "Mathlib.Data.Set.Card",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+        ],
+        "internal_imports": [],
+        "non_standard_imports": [],
+        "missing_in_challenge": [],
+        "missing_in_solution": [],
+        "solution_has_sorry": false,
+        "solution_has_native_decide": false,
+        "passed": true
+      },
+      "verdict": {
+        "tier": "pt337",
+        "config_file": "comparator.json",
+        "paranoid": false,
+        "four_kernel": true,
+        "sandboxed": false,
+        "sandbox_reason": "bwrap requires Linux namespaces (Lake.Check.mkContext); local macOS run",
+        "returncode": 0,
+        "verdict_ok": true,
+        "theorem_names": [
+          "PostTaoChallenge.collatz_fixed_barrier_rational_one_twentieth",
+          "PostTaoChallenge.collatz_fixed_barrier_sharp_cramer_ceiling",
+          "PostTaoChallenge.odd_c_shortcut_fixed_barrier_rational_one_twentieth",
+          "PostTaoChallenge.odd_c_shortcut_fixed_barrier_sharp_cramer_ceiling",
+          "PostTaoChallenge.cramer_power_saving_ceiling_certified_bracket",
+          "PostTaoChallenge.fixed_barrier_multi_foil_nonvacuity_witnesses"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "accepted_kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "Lean default"
+        ],
+        "missing_kernels": [],
+        "skipped_kernels": [
+          "con-leche",
+          "con-ron"
+        ],
+        "skip_reason": "On macOS local runs for the full Mathlib.Analysis Real export of PT #337, con-leche consumed 14.0 GiB swap after 9m33s and con-ron exceeds 90m on Lean v4.36.0; four independent kernels (Lean paranoid, lean4lean, nanoda, Lean default) are verified locally and full 6-kernel --paranoid is retained for Linux bwrap CI.",
+        "elapsed_seconds": 899.51,
+        "stdout_tail": "[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c9: lean4lean took 9756\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c5: lean4lean took 10140\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c2: lean4lean took 9810\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c17: lean4lean took 9783\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c14: lean4lean took 9775\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c0: lean4lean took 9800\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c15: lean4lean took 9740\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c11: lean4lean took 9790\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c13: lean4lean took 9791\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c3: lean4lean took 9744\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c19: lean4lean took 9915\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c18: lean4lean took 9945\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c1: lean4lean took 9964\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c16: lean4lean took 10022\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c7: lean4lean took 9941\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c6: lean4lean took 9956\n[anonymous]:thmDecl _private.CollatzAnalytic.LcmBoundChebyshev.0.CollatzAnalytic.chebyshev_1260_range_ok: lean4lean took 2171\n[anonymous]:thmDecl CollatzAnalytic.lcm291Depths_ok._proof_1_1: lean4lean took 9314\nchecked 57851 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+        "stderr_tail": "WARNING: Sandbox disabled, this run is not trustworthy."
+      }
+    }
+  ]
+}

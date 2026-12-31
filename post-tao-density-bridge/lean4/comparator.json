@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PostTaoChallenge.collatz_fixed_barrier_rational_one_twentieth",
+    "PostTaoChallenge.collatz_fixed_barrier_sharp_cramer_ceiling",
+    "PostTaoChallenge.odd_c_shortcut_fixed_barrier_rational_one_twentieth",
+    "PostTaoChallenge.odd_c_shortcut_fixed_barrier_sharp_cramer_ceiling",
+    "PostTaoChallenge.cramer_power_saving_ceiling_certified_bracket",
+    "PostTaoChallenge.fixed_barrier_multi_foil_nonvacuity_witnesses"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
