@@ -41,7 +41,7 @@ open CollatzAnalytic.AscRunSeparationFamilyBase
 
 /-! ## 1. Ascending-Valley Injection (`countAsc ≤ ascRunCount + 1`) -/
 
-private lemma parity_at_valley_time {x₀ j : ℕ} (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) :
+lemma parity_at_valley_time {x₀ j : ℕ} (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) :
     shortcutParityWord x₀ (valleyTime x₀ j) = true ∧
     shortcutParityWord x₀ (valleyTime x₀ j + 1) = decide (2 ≤ orbitRunU x₀ j) ∧
     (valleyTime x₀ j = 0 ∨ shortcutParityWord x₀ (valleyTime x₀ j - 1) = false) := by

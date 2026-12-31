@@ -15,10 +15,13 @@
         <div class="brand-sub">Interactive visualiser of verified Lean 4 theorems, open barriers, and exact falsification clues</div>
       </div>
       <div class="kpi-strip">
-        <span class="kpi-pill kpi-teal" id="kpi-lean-decls"></span>
+        <span class="kpi-pill kpi-orange">Full Collatz: OPEN</span>
+        <span class="kpi-pill kpi-teal">Wall 3 (p=3, a=1): CLOSED (El Jaouhari '26)</span>
+        <span class="kpi-pill kpi-blue" id="kpi-lean-decls"></span>
         <span class="kpi-pill kpi-blue" id="kpi-de-af"></span>
+        <button class="kpi-pill kpi-purple kpi-btn" id="kpi-12-walls" type="button" title="Jump to Twelve Irreducible Mathematical Walls">12 Irreducible Walls</button>
+        <button class="kpi-pill kpi-teal kpi-btn" id="kpi-challenge-contracts" type="button" title="Jump to Flagship Showcase and 32 Challenge.lean Contracts">32 Challenge.lean Contracts</button>
         <span class="kpi-pill kpi-gold">96.37% Mellin</span>
-        <span class="kpi-pill kpi-orange">Status: Open</span>
         <button id="guides-toggle" class="btn btn-ghost" type="button" aria-label="Toggle explanations">Hide Guides</button>
         <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Toggle colour theme">Light Mode</button>
       </div>
@@ -40,19 +43,19 @@
       <div class="guide-card">
         <h2>The Collatz Problem in Plain English &amp; Why Five Walls Remain</h2>
         <p>Start with any positive whole number <code>n</code>. If it is even, divide by <code>2</code>; if it is odd, compute <code>(3n + 1) / 2</code> (merging the guaranteed division by <code>2</code> into one shortcut step). After <code>L</code> steps with <code>m</code> odd steps at positions <code>A_0 &lt; ... &lt; A_{m-1}</code>, every trajectory satisfies one exact affine formula: <code>2^L y_L = 3^m x_0 + C(w)</code>. Random coin-flip words have <code>m ≈ L/2</code> and shrink rapidly as <code>(sqrt(3)/2)^L ≈ 0.866^L</code>. To avoid dropping below its starting value, a forward minimum must squeeze more than <code>log_3(2) ≈ 63.09%</code> odd steps, trapping it inside the <strong>strict-ballot cone</strong> (<code>2^t &lt; 3^{m_t}</code> at every step).</p>
-        <p>Across <code id="t1-lean-total"></code> kernel-checked Lean <code id="t1-lean-ver"></code> declarations (<code id="t1-lean-sb"></code> in <code>stern-brocot-delta2-cycles</code>, including <code>#667</code> and an <code id="t1-comp-cnt"></code>-theorem pure-Mathlib comparator contract, plus <code id="t1-lean-pt"></code> in <code>post-tao-density-bridge</code>) with zero <code>sorry</code>, we have proved strong unconditional pillars (including the <code>#244</code> + Wu cycle squeeze <code>c_eps * S^(20/19) &lt;= x_min &lt;= C_Wu * S^10</code>) and unified both <strong>cycles</strong> and <strong>divergence</strong> into a single target: rule out aperiodic strict-ballot words with small odd residue <code>3 z_L^(+1)(w) &lt;= C_9 (L + 1)^10</code>. The diagram below shows honestly where those proofs stop against five open mathematical walls.</p>
+        <p>Across <code id="t1-lean-total"></code> combined kernel-checked Lean <code id="t1-lean-ver"></code> declarations (<code id="t1-lean-sb"></code> in <code>stern-brocot-delta2-cycles</code>, including <code>SB #752-#761</code>, plus <code id="t1-lean-pt"></code> in <code>post-tao-density-bridge</code>, including <code>PT #335-#339</code> reaching the exact <code>1</code>-window Cramer ceiling <code>c' = 0.05004447 - eps</code>, <code>14,273.38x</code> Nashida), backed by <code id="t1-comp-cnt"></code> pure-Mathlib <code>Challenge.lean</code> multi-kernel contracts (<code>20 SB Core + 6 SB Atlas + 6 PT</code>) and all <code>516</code> accepted <code>r/collatz</code> papers audited read-only, we separate <strong>Conjecture-Closure</strong> (full Collatz remains open, <code>collatz_conjecture_closed = false</code>) from <strong>Frontier Yield</strong> (extraordinary 2026 breakthroughs). Classical <strong>Wall 3 (<code>p = 3, alpha = 1, c = 1</code>)</strong> is now <strong>CLOSED EXTERNALLY</strong> by Naoufal El Jaouhari (Oct/Nov 2026, Lean 4, kernel-audited clean), yet two vermilion circuit-breaker gates block it from collapsing Collatz: <strong>Sign-Symmetry (<code>3x - 1 / 3x + 5</code>)</strong> and the <strong>Lundberg Cliff (<code>c' = 0.07 -&gt; 1.00</code>)</strong>.</p>
         <div class="explain-grid">
           <div class="explain-item">
             <strong>Green Row: Solved Pillars</strong>
-            Complete unconditional theorems with zero unproved conjectures: Wu's two-logarithm bound (<code>kappa = 9</code>), sub-unit <code>19/20</code>-power orbit summability (<code>#539</code>), Sturmian/Christoffel cycle exclusions, and Tao Remark 1.16 natural density <code>1</code>.
+            Complete unconditional theorems with zero unproved conjectures: Wu's two-logarithm bound (<code>kappa = 9</code>), sub-unit <code>19/20</code>-power orbit summability (<code>#539</code>), Sturmian/Christoffel cycle exclusions, and the complete odd-<code>c</code> Tao Remark 1.16 &amp; fixed-barrier power-saving tower (<code>PT #220-#334</code>, <code>~4,757.8x</code> Nashida <code>r8</code>).
           </div>
           <div class="explain-item">
             <strong>Blue Row: Exact Reductions</strong>
-            Machine-checked bridges that shrink the full Collatz conjecture to one sharp statement on aperiodic ballot words (<code>#550/#596</code>), clear <code>96.37%</code> of Mellin bits (<code>#595</code>), map 1D/2D phase boundaries (<code>#620-#622</code>), and unify <code>p</code>-adic Kirchhoff, Doob desingularisation, zero-gap DV, and thermodynamic free energy (<code>#623-#667</code>).
+            Machine-checked bridges that shrink the full Collatz conjecture to one sharp statement on aperiodic ballot words (<code>#550/#596</code>), clear <code>96.37%</code> of Mellin bits (<code>#595</code>), deliver <code>0</code>-axiom <code>00</code>-free finiteness, <code>(1^A, 0^B)</code>-free Chernoff classification &amp; <code>h_min = 2</code> glide-epoch locks (<code>#620-#622, #742-#751, #761</code>), and prove <code>p</code>-adic Kirchhoff, Doob free-energy, <code>SubexpMin &lt;=&gt; Q1</code>, reversible Cheeger, <code>T0</code>-prefix flattening, and <code>q_*(p) &lt; 2 &lt;-&gt; p = 5</code> theorems (<code>#623-#741, #752-#760</code>).
           </div>
           <div class="explain-item">
-            <strong>Orange Row: Five Open Walls</strong>
-            Every genuine attack so far stops at one of these five barriers. Each barrier is backed by both Lean 4 impossibility proofs and quantitative failures across <code id="t1-de-total"></code> catalogued dead ends (<code id="t1-de-range"></code>). Click any orange box to inspect its exact clue.
+            <strong>Orange Row: Five Walls (Classical Wall 3 Ext. Closed)</strong>
+            Classical <code>p = 3, alpha = 1</code> Wall 3 <code>Q1</code> was externally closed by Naoufal El Jaouhari (Oct/Nov 2026, independently kernel-audited clean), whilst Wall 3 sequels (<code>p = 3, alpha &lt; 1</code>, <code>p = 5</code> <code>p5_twin</code>, finite stationary overlap), the Lundberg <code>c' &gt; 1</code> transfer barrier, and Walls 1A, 1B, 1C, and 2 remain open across <code id="t1-de-total"></code> dead ends (<code id="t1-de-range"></code>). Click any orange box to inspect its exact status.
           </div>
         </div>
       </div>
@@ -86,6 +89,115 @@
         <div class="inspector-meta">
           <div><strong>Lean Anchors:</strong> <span id="insp-lean"></span></div>
           <div><strong>Barrier IDs:</strong> <span id="insp-de"></span></div>
+        </div>
+      </div>
+
+      <div class="card" id="flagship-showcase-card">
+        <div class="section-head">
+          <div>
+            <span class="badge badge-teal" style="margin-bottom:4px;display:inline-block;">v1.86.0 Flagship Showcase | 1,100 = 761 SB + 339 PT Decls</span>
+            <h3 style="margin:0;">4-Regime p-Adic Phase Diagram, p = 5 p5_twin Frontier &amp; Fixed-Barrier Ladder Alongside Challenge.lean Contracts</h3>
+          </div>
+          <div class="pg-actions" style="flex-wrap:wrap;">
+            <label class="ctrl-group compact-inline">
+              <span>Panel:</span>
+              <select id="flagship-view-mode">
+                <option value="triptych" selected>All 3 Panels (Triptych)</option>
+                <option value="phase4">Focus: 4-Regime p-Adic Phase Diagram</option>
+                <option value="p5twin">Focus: p = 5 p5_twin Frontier (M=1..13)</option>
+                <option value="ladder">Focus: Fixed-Barrier Ladder (0.050044 -&gt; 1.000)</option>
+              </select>
+            </label>
+            <label class="ctrl-group compact-inline">
+              <span>Ladder Scale:</span>
+              <select id="flagship-ladder-scale">
+                <option value="log" selected>Log Scale</option>
+                <option value="linear">Linear Cliff (0 -&gt; 1.05)</option>
+              </select>
+            </label>
+            <button id="btn-export-flagship" class="btn btn-ghost btn-sm" type="button">Export PNG</button>
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom:10px;">
+          <canvas id="canvas-flagship-triptych" data-height="365"></canvas>
+          <div class="chart-caption">
+            <strong>How to read this flagship triptych:</strong> <em>Panel A</em> maps the exact <code>(p, alpha)</code> phase plane with the Kahane-Peyriere freezing curve <code>alpha_KP(p)</code>, twin-root curve <code>s_*(p)</code>, min-entropy threshold <code>log_2(p/(p-1))</code> (<code>SB #753/#758</code>), and the <code>SB #731</code> <code>3 + 2 sqrt(2)</code> strip isolating <code>p = 5</code> as the unique odd prime with <code>q_*(p) &lt; 2</code>. <em>Panel B</em> tracks the open <code>p5_twin</code> frontier through <code>M = 13</code> (<code>976.56M</code> units, <code>min H_13 = 2.205e-3</code>, step rebound <code>0.814 -&gt; 0.864 -&gt; 0.936</code>) above the <code>SB #755</code> floor (<code>0.316</code>). <em>Panel C</em> puts the fixed-barrier ladder (<code>0.050044 -&gt; 0.07014 -&gt; 1.000</code>) beside the vermilion Lundberg cycle threshold.
+          </div>
+        </div>
+
+        <div class="metrics-grid-4 flagship-kpis" style="margin-bottom:10px;">
+          <div class="metric-tile">
+            <div class="m-label">4-Regime Gate</div>
+            <div class="m-val" id="m-flag-gate">p3_a1 CLOSED | p5 OPEN</div>
+            <div class="m-hint">El Jaouhari '26 (<code>p=3, a=1</code>); <code>p5_twin</code> &amp; <code>a&lt;1</code> open.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">p = 5 p5_twin (M = 13)</div>
+            <div class="m-val" id="m-flag-p5">2.205e-3 (r=0.936)</div>
+            <div class="m-hint"><code>976.56M</code> units; <code>SB #754</code> <code>14.99x</code>; <code>DE-0664</code> <code>1.1102^d</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Fixed-Barrier Ladder</div>
+            <div class="m-val" id="m-flag-ladder">0.05004 -&gt; 0.0701 -&gt; 1</div>
+            <div class="m-hint"><code>PT #337</code> (<code>14,273x</code>) | <code>rStation 498</code> | <code>14x-20x</code> cliff.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Pure-Mathlib Contracts</div>
+            <div class="m-val" id="m-flag-contracts">20 SB + 6 PT = 26</div>
+            <div class="m-hint"><code>0 sorry</code> in <code>Solution.lean</code>; <code>4/4</code> local + <code>6</code>-kernel CI.</div>
+          </div>
+        </div>
+
+        <div id="flagship-live-readout" class="mono-box" style="margin-bottom:12px;"></div>
+
+        <div class="contracts-panel" id="challenge-contracts-panel">
+          <div class="section-head" style="margin-bottom:8px;">
+            <h4 style="margin:0;font-size:0.95rem;">Pure-Mathlib <code>Challenge.lean</code> &amp; <code>AtlasChallenge.lean</code> Multi-Kernel Contracts (32 Theorems)</h4>
+            <div class="contract-audit-strip">
+              <span class="badge badge-teal">0 sorry in Solution/AtlasSolution</span>
+              <span class="badge badge-blue">0 internal imports</span>
+              <span class="badge badge-purple">5/5 local + 6-kernel CI</span>
+            </div>
+          </div>
+          <div class="cluster-filter-bar contract-filter-bar" id="challenge-filter-bar" role="group" aria-label="Filter Challenge.lean contracts">
+            <button class="cluster-btn active" data-group="ALL" type="button">All (32)</button>
+            <button class="cluster-btn" data-group="posttao" type="button">Paper 1 PT #337 (6)</button>
+            <button class="cluster-btn" data-group="sb_atlas" type="button">Paper 2 Atlas (6)</button>
+            <button class="cluster-btn" data-group="sb_kirch" type="button">p-Adic / Kirchhoff (10)</button>
+            <button class="cluster-btn" data-group="sb_wall1" type="button">Wall 1 / Ballot (6)</button>
+            <button class="cluster-btn" data-group="sb_fast" type="button">Fast Tier (4)</button>
+            <span class="kpi-pill kpi-blue" id="challenge-contracts-count">32 / 32 contracts</span>
+          </div>
+          <div class="flagship-contracts-grid">
+            <div id="challenge-contracts-list" class="contract-list" role="listbox" aria-label="Challenge.lean theorem list"></div>
+            <div id="challenge-contract-detail" class="mono-box contract-detail"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="landscape-quadrant-card">
+        <div class="section-head">
+          <h3>2026 Research Landscape: Formal Rigour vs. Problem Scope (Our 1,100 Decls &amp; 516 r/collatz Papers)</h3>
+          <div class="pg-actions">
+            <label class="ctrl-group compact-inline">
+              <span>Show:</span>
+              <select id="quadrant-filter">
+                <option value="all" selected>All 2026 Works</option>
+                <option value="ours">Our Corpus Only</option>
+                <option value="lean_ext">External Lean 4 Only</option>
+                <option value="prose_ext">External Prose (r/collatz)</option>
+              </select>
+            </label>
+            <button id="btn-export-quadrant" class="btn btn-ghost btn-sm" type="button">Export PNG</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvas-landscape-quadrant" data-height="340"></canvas>
+        </div>
+        <div id="quadrant-live" class="mono-box" style="margin-top:8px;"></div>
+        <div class="chart-caption">
+          <strong>How to read this quadrant chart:</strong> Maps formal verification depth (left = unformalised prose &amp; Python; right = end-to-end 0-axiom Lean 4 &amp; <code>6</code>-kernel <code>--paranoid</code> comparator) against problem scope (bottom = finite-<code>m</code> bounds; top = deterministic Wall 1C cycle exclusion). Blue marks our Lean <code>v4.36.0</code> corpus (<code>1,100 = 761 SB + 339 PT</code> decls, <code>32</code> <code>Challenge.lean</code> contracts), green marks external Lean 4 milestones (El Jaouhari, Banthia, Lau/Axiom Math, Nashida, Morris, Tauber <code>post/236</code>), and amber marks the <code>516</code>-paper <code>r/collatz</code> prose cloud (<code>94.3%</code> non-Lean). <em>Literature caution:</em> C. W. Lai's <code>Mahler11.pdf</code> (Nov 2026) is excluded due to fatal Lemma 3 / Theorem 4 errors (see <code>EXT-LAI-ERR</code> in Tab 5).
         </div>
       </div>
 
@@ -268,7 +380,7 @@
       </div>
 
       <div class="card clue-strip">
-        <strong>Key Takeaway for Solving Wall 1:</strong> Do not take absolute values, Parseval norms, or <code>L^2</code> translation averages before using the <code>+1</code> sign. Look instead for an algebraic operator acting on the <em>unwrapped</em> set <code>Z_L^(+1)</code> that breaks both Adams covariance and vertical reciprocity simultaneously, starting with the jump from <strong>00-free</strong> (decaying spikes) to <strong>000-free</strong> (persistent spikes).
+        <strong>Key Takeaway for Solving Wall 1:</strong> Do not take absolute values, Parseval norms, or <code>L^2</code> translation averages before using the <code>+1</code> sign. Audits through <code>v1.86.0 (SB #761)</code> retired <code>W1C-B5A</code> (<code>DE-0418..0419</code>), <code>W1C-N1A</code> (<code>DE-0424..0425</code>), <code>W1C-R24B</code> (<code>DE-0465</code>), Graph 4 phase-lock <code>r_*</code> (<code>DE-0514</code>), and Wave 8 excised <code>1^L</code> shifted <code>+c</code> composite-ray covariance (<code>DE-0563</code>). Look for a genuinely non-covariant Archimedean mechanism separating <strong>00-free</strong> from <strong>000-free</strong> spikes.
       </div>
     </section>
 
@@ -277,12 +389,13 @@
       <div class="guide-card">
         <h2>Inside Binary Carries, Short Run-Pairs, and the 2/3 Phantom Wave</h2>
         <p>Write <code>3x + 1</code> in binary as <code>x + 2x + 1</code>. When addition carries are cut off after <code>0</code> bits, numbers never even change bit-length; after <code>1</code> bit, every integer shrinks in <code>2</code> steps; at <strong><code>r* = 2</code> carries</strong>, the dynamics snap abruptly into Collatz-like complexity (<code>#552-#563</code>). Every forward minimum must also keep its carry-active density above <code>1/3</code> (proved sharp by <code>3x - 1</code> at <code>x_0 = 5</code>).</p>
-        <p>This page lets you explore <strong>three coupled views of Wall 1C</strong>: (1) the exact 2D <code>(k_00, k_000)</code> phase diagram showing where permanent boundary spikes ignite, (2) a live bit-level carry-ripple matrix compared side by side with <code>#617</code>'s fractional <code>2/3</code> soliton wave, and (3) the <code>#597</code> bi-radix Meet-in-the-Middle (MITM) state-lock plateau proving every interior step is simultaneously pinned by its past (mod <code>3^{m_t}</code>) and its future (mod <code>2^{L-t}</code>).</p>
+        <p>This page lets you explore <strong>three coupled views of Wall 1C</strong>: (1) the exact 2D <code>(k_00, k_000)</code> phase diagram showing where permanent boundary spikes ignite, (2) a live bit-level carry-ripple matrix compared side by side with <code>#617</code>'s fractional <code>2/3</code> soliton wave, and (3) the <code>#597</code> bi-radix Meet-in-the-Middle (MITM) state-lock plateau. In <code>v1.86.0</code>, unconditional <code>0</code>-axiom upgrades <code>SB #742-#751</code> &amp; <code>#761</code> remove <code>Schlickewei</code> from all-<code>d</code> <code>00</code>-free cycle finiteness (<code>#742</code>), classify all <code>(1^A, 0^B)</code>-free Chernoff exponents (<code>#746-#748</code>), and prove <code>SB #761</code>'s <code>h_min = 2</code> <code>(110)^M</code> glide-epoch Wu floor, exact all-<code>(S, m)</code> Christoffel minimax carry supremum, and Regime-II-free midpoint bi-radix lock; meanwhile <code>DE-0652..DE-0663</code> record remaining Side-B obstructions on sparse <code>2</code>-adic survivors (<code>|E_{S,m}| ~ 2^{0.949956 S}</code> vs. <code>[1, O(m S^9)]</code>).</p>
         <div class="experiment-strip">
           <span class="exp-label">Try an experiment:</span>
           <button class="exp-btn" id="exp-p-wedge" type="button">1. Jump to #621 Clumped Wedge</button>
           <button class="exp-btn" id="exp-p-foil5" type="button">2. Trace 3x - 1 @ 5 cycle (1/3 floor)</button>
           <button class="exp-btn" id="exp-p-soliton" type="button">3. Toggle #617 2/3 Soliton wave</button>
+          <button class="exp-btn" id="exp-p-w1c-figs" type="button">4. Cycle Wall 1C Deep Figures (#761 &amp; post/235)</button>
           <span id="exp-p-feedback" class="exp-feedback"></span>
         </div>
       </div>
@@ -355,15 +468,107 @@
           <strong>How to read this chart (and the MO-Q2 equations below):</strong> Imagine a trajectory segment of length <code>L</code>. Knowing only the <em>past</em> parity word fixes <code>x_t mod 3^{m_t}</code> completely independently of the start <code>x_0</code> (teal dashed line = <code>log_2 3^{m_t}</code>). Knowing only the <em>future</em> parity word fixes <code>x_t mod 2^{L - t}</code> completely independently of the end <code>x_L</code> (blue dashed line = <code>L - t</code>). Wherever the gold orbit height <code>log_2(x_t)</code> stays below <em>both</em> lines (shaded green plateau), the integer <code>x_t</code> is locked uniquely from both directions at once! The exact <code>BigInt</code> equations beneath show the resulting <code>MO-Q2</code> ordered <code>{2, 3}</code>-unit chain linking consecutive odd run-pair starts <code>q_j → q_{j+1}</code>.
         </div>
       </div>
+
+      <div class="card" id="wall1c-748-foil-card">
+        <div class="section-head">
+          <h3>SB #748 (1^A, 0^B)-Free Chernoff Grid &amp; Interactive 5-Foil / post/235 Stress-Test</h3>
+          <span class="badge badge-teal">Zero-Axiom Classification | 2026 External Barriers</span>
+        </div>
+        <div class="two-col">
+          <div class="canvas-card">
+            <canvas id="canvas-ab-grid-748" data-height="275"></canvas>
+            <div class="chart-caption">
+              <strong>How to read this <code>6 x 6</code> grid (<code>SB #746-#748</code>):</strong> Shows the universal Chernoff exponent <code>h_{A,B}(1/alpha)</code> for <code>(1^A, 0^B)</code>-free words. Teal tiles (<code>A = 2</code> all <code>B</code>, and <code>A = 3, B &gt;= 2</code>) are strictly sub-half (<code>&lt; 0.50</code>) and unconditionally excluded in zero-axiom Lean 4. Vermilion tiles (<code>&gt;= 0.50</code>) remain open.
+            </div>
+          </div>
+          <div>
+            <p class="muted-note" style="margin-top:0;">Toggle properties of any proposed Wall 1C proof idea below. Surviving foil counterexamples that immediately break it light up vermilion:</p>
+            <div class="foil-toggles">
+              <label class="ctrl-check compact"><input id="foil-prop-sign" type="checkbox" checked><span>Sign-blind (ignores <code>+1</code> vs <code>-1</code> sign)</span></label>
+              <label class="ctrl-check compact"><input id="foil-prop-oddc" type="checkbox"><span>Odd-<code>c</code> covariant (purely mod <code>2^L</code> / mod <code>p</code>)</span></label>
+              <label class="ctrl-check compact"><input id="foil-prop-sunit" type="checkbox"><span>Fixed-arity <code>S</code>-unit / Subspace only</span></label>
+              <label class="ctrl-check compact"><input id="foil-prop-gowers" type="checkbox"><span>Multi-window Gowers <code>U^s</code> (<code>B &gt;= 4</code>)</span></label>
+            </div>
+            <div id="foil-stress-grid" class="foil-grid"></div>
+            <div id="foil-stress-verdict" class="mono-box" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="wall1c-deep-figures-card">
+        <div class="section-head">
+          <h3>Wall 1C Deep Figures Explorer: SB #761 Christoffel / Glide-Epoch, post/235 Gowers &amp; Necklace Integrality</h3>
+          <div class="pg-actions" style="flex-wrap:wrap;">
+            <label class="ctrl-group compact-inline">
+              <span>Figure:</span>
+              <select id="w1c-fig-view">
+                <option value="fig1" selected>Fig 1: SB #761 Christoffel Supremum &amp; Survivor Cliff</option>
+                <option value="fig2">Fig 2: SB #761 (110)^M Glide-Epoch &amp; Altitude Profiles</option>
+                <option value="fig3">Fig 3: post/235 Gowers U^inf Ceiling &amp; Exclusion Frontier</option>
+                <option value="fig4">Fig 4: Necklace Integrality &amp; Carry-Epoch Phase Portrait</option>
+              </select>
+            </label>
+            <label class="ctrl-group compact-inline">
+              <span>Live (S, m):</span>
+              <select id="w1c-sm-pair">
+                <option value="7:4" selected>(7, 4): 303 &lt; 357</option>
+                <option value="8:5">(8, 5): 957 = 957</option>
+                <option value="11:6">(11, 6)</option>
+                <option value="13:8">(13, 8): D=+1631</option>
+                <option value="15:9">(15, 9)</option>
+                <option value="19:12">(19, 12)</option>
+              </select>
+            </label>
+            <button id="btn-export-w1c-fig" class="btn btn-ghost btn-sm" type="button">Export PNG</button>
+          </div>
+        </div>
+
+        <div class="metrics-grid-4" style="margin-bottom: 12px;">
+          <div class="metric-tile">
+            <div class="m-label">SB #752 (S, m) Carry Ratio</div>
+            <div class="m-val" id="m-w1c-chris">-</div>
+            <div class="m-hint">Exact <code>BigInt</code> <code>christoffelRhs / (floorAlpha/3)</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">SB #752 M=1 h2 / asc</div>
+            <div class="m-val" id="m-w1c-h2">1 / 11 (111-free)</div>
+            <div class="m-hint"><code>gammaH2 = 1.673118</code>; excludes <code>h2 &lt;= c log L</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">post/235 B=4 U^inf / Err</div>
+            <div class="m-val" id="m-w1c-p235">0.8191 / 0.0</div>
+            <div class="m-hint"><code>B_crit = 3.8992 &lt; 4</code>; 4-for-4 affine err.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Necklace Int Hits (+1 / Foils)</div>
+            <div class="m-val" id="m-w1c-neck">0 / 4</div>
+            <div class="m-hint"><code>3x+1 (13,8): 0</code> vs. <code>5, 17, 19, 23</code>.</div>
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 10px;">
+          <canvas id="canvas-w1c-deep-figures" data-height="375"></canvas>
+          <div class="chart-caption" id="t3-w1c-fig-caption"></div>
+        </div>
+
+        <div id="t3-w1c-fig-live" class="mono-box" style="margin-bottom: 10px;"></div>
+
+        <table class="compact-table">
+          <thead>
+            <tr><th>Metric / Witness</th><th>Value A</th><th>Value B</th><th>Ratio / Status</th><th>Note</th></tr>
+          </thead>
+          <tbody id="t3-w1c-fig-tbody"></tbody>
+        </table>
+      </div>
     </section>
 
     <!-- TAB 4: WALL 2 & 3 KIRCHHOFF & SEAM2B -->
     <section id="tab-wall3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-wall3">
       <div class="guide-card">
-        <h2>Walking Backwards Modulo p^r (Wall 3: #623-#667) &amp; Rational Pseudo-Cycles (Wall 2)</h2>
+        <h2>Walking Backwards Modulo p^r (Wall 3: #623-#741) &amp; Fixed-Barrier Odd-c / Seam2B (Wall 2)</h2>
         <p><strong>Part A (Linear Kirchhoff, <code>#623-#632</code>):</strong> Walking <em>backwards</em> through Syracuse preimages modulo <code>p^r</code> gives the finite matrix <code>K_{p,r}^(c,A)(s)</code>. It always collapses to rank <code>1</code> in <code>r</code> steps by erasing one base-<code>p</code> digit per step, yet its stationary weight explodes at the Kakutani corner <code>y_*</code> (<code>DE-0136</code>, <code>DE-0337</code>).</p>
-        <p><strong>Part B (Two-Map Transfer, Doob Desingularisation &amp; Free Energy, <code>#634-#667</code>):</strong> The <code>N1</code> ladder reaches <code>mu_12 = 0.917079</code> (<code>B(1 - mu_12) = 0.995</code>, <code>1/B</code> <code>R^2 = 0.9965</code>). Lean <code>#650</code> &amp; <code>#667</code> isolate the exact Kahane-Peyriere threshold <code>kpDerivP = log p - H_inf(alpha)</code> (unfrozen <code>p = 3, alpha = 1</code> headroom <code>H_inf(1) - log 3 = log(4/3) = 0.2877</code> vs. frozen <code>p &gt;= 5, alpha = 1</code> where <code>H_inf(1) = log 4 &lt; log p</code>). Lean <code>#658-#667</code> strip the Kakutani corner via <code>q_B = v_B / h_{B-1}</code>, prove zero-gap Donsker-Varadhan via adjoint <code>M_B^{rev}</code>, and establish the exact two-term thermodynamic split <code>log(1/rho_B) ≈ (H_max(v_bar) - log 3 - H_rate) + phi_1(v_bar)</code> (both terms shrinking like <code>~0.5/B</code>, wrapped lifts <code>7.80e-17</code> by <code>B = 4</code>).</p>
-        <p><strong>Part C (Wall 2 <code>Seam2B</code> &amp; <code>#244-#248</code>):</strong> Tests the separate integrality wall (<code>C(w) / (2^S - 3^m)</code>) alongside the unconditional odd-<code>c</code> cycle squeeze <code>c_eps S^(20/19) &lt;= x_min &lt;= C_Wu S^10</code>, infinite strict-ballot rays, second-order harmonic moments, excursion locks, and mod-4/8 congruence densities.</p>
+        <p><strong>Part B (External Classical Closure &amp; Open Flagship 2 Sequels, <code>#634-#741</code>):</strong> Classical <code>p = 3, alpha = 1, c = 1</code> Wall 3 <code>Q1</code> is <strong>externally closed</strong> by Naoufal El Jaouhari (Oct/Nov 2026, <code>doi:10.5281/zenodo.23377671</code> &amp; <code>24143728</code>; remote <code>ELJAOUHARI_KERNEL_AUDIT.json</code>: <code>VERIFIED_KERNEL_CLEAN</code>), proving <code>min_r H_n -&gt; (2/3) l &gt; 0</code> and linear predecessor lower density <code>c_0 X / a</code>. However, 5-Foil non-transfer (<code>3x - 1</code>, <code>3x + 5</code>) and the Lundberg <code>theta_* = 1</code> cliff keep Collatz open (<code>collatz_conjecture_closed = false</code>). Our Lean <code>#658-#741</code> bridge tower (<code>REQ-20</code>, <code>T0</code>-prefix flattening <code>#723-#728</code>, exact <code>3 + 2 sqrt(2)</code> proof that <code>p = 5</code> is unique with <code>q_*(p) &lt; 2</code> in <code>#731</code>) supports active <strong>Flagship 2</strong> (<code>p = 3, alpha &lt; 1</code>, <code>p = 5</code> <code>p5_twin</code>, finite stationary overlap; <code>wall3_q1_closed_ours = false</code>; <code>78 / 166</code> families <code>RETIRED</code>).</p>
+        <p><strong>Part C (Wall 2 <code>Seam2B</code> &amp; <code>PT #249-#337</code>):</strong> Tests the integrality wall (<code>C(w) / (2^S - 3^m)</code>, flanked by <code>SB #742-#752</code>) alongside the complete universal odd-<code>c</code> (<code>3 !| c</code>) fixed-barrier power-saving tower <code>PT #249-#334</code> (local) plus remote Wave <code>108</code> <strong><code>PT #335-#337</code></strong> (first end-to-end 0-axiom Lean 4 proof reaching the exact <code>1</code>-window Terras/Cramér ceiling <code>c' = 0.05004447 - eps</code>, <code>14,273.38x</code> Nashida <code>r8</code>). External prose record <code>rStation collatz_498</code> reaches <code>0.07014</code> (ineffective Subspace + Gowers <code>U^3</code>), still <code>14x</code> below the Lundberg <code>c' = 1.000</code> cliff (<code>DE-0670..0677</code>).</p>
         <div class="experiment-strip">
           <span class="exp-label">Try an experiment:</span>
           <button class="exp-btn" id="exp-w3-kakutani" type="button">1. See Kakutani spike (p=3, r=4)</button>
@@ -373,6 +578,12 @@
           <button class="exp-btn" id="exp-w3-cond" type="button">5. Inspect #651 conductor nilpotency (p=3, k=3)</button>
           <button class="exp-btn" id="exp-w3-653" type="button">6. Check #653 power scaling &amp; B=12 ladder</button>
           <button class="exp-btn" id="exp-w3-666" type="button">7. Audit #664-#667 Doob, DV &amp; free energy</button>
+          <button class="exp-btn" id="exp-w3-677" type="button">8. Audit #668-#677 Q1 bridges &amp; 4-regime gate</button>
+          <button class="exp-btn" id="exp-w3-micro" type="button">9. Inspect halving-circle sawtooth &amp; B=6 policy</button>
+          <button class="exp-btn" id="exp-w3-deep" type="button">10. Deep Q1 Portraits: Doob Cloud, Dual nu_B &amp; Additive FFT</button>
+          <button class="exp-btn" id="exp-w3-v173" type="button">11. v1.82.0 + SB #752 + W108 Explorer</button>
+          <button class="exp-btn" id="exp-w2-race" type="button">12. Toggle Wall 2 Log vs. Linear Cliff</button>
+          <button class="exp-btn" id="exp-w3-closure" type="button">13. Wall 3 Closure &amp; p=5 Trichotomy</button>
           <span id="exp-w3-feedback" class="exp-feedback"></span>
         </div>
       </div>
@@ -394,7 +605,7 @@
           </label>
           <label class="ctrl-group">
             <span>Exponent s: <strong id="k-s-val">1.00</strong></span>
-            <input id="k-s" type="range" min="0.30" max="1.40" step="0.02" value="1.00">
+            <input id="k-s" type="range" min="0.30" max="1.40" step="0.01" value="1.00">
           </label>
           <label class="ctrl-group">
             <span>0^A-Free Cap A</span>
@@ -653,26 +864,361 @@
 
         <div class="explain-grid" style="margin-top: 10px;">
           <div class="explain-item">
-            <strong>Route 1: Dual Profinite Rigidity on Z_3^x</strong>
-            Highest leverage: prove no mutually singular Borel eigenmeasure <code>sigma = (1/2)(M_0)_* sigma + (3/(2 mu))(M_1^-1)_*(sigma|_{S_1})</code> exists with <code>0 &lt; mu &lt; 1</code>. Clash the upper dimension of the shrinking martingale set <code>E_M(mu_1) = {h_M &lt;= mu_1^M}</code> against an additive-multiplicative entropy-growth lower bound on <code>sigma = gamma * tau</code> (<code>#651</code>) whenever <code>H_inf(alpha) &gt; log p</code>.
+            <strong>Route 1 Status (Tested in R1-R27B)</strong>
+            Mutual-singularity rigidity on <code>Z_3^x</code> remains the open target. Rounds <code>R15-R27B</code> tested Haar/Besov RPF (<code>DE-0466</code>), Feng overlap (<code>DE-0467</code>), Iwasawa theta-log (<code>DE-0468</code>), and block-type carry convolution (<code>DE-0470</code>); none closed <code>Q1</code> yet.
           </div>
           <div class="explain-item">
-            <strong>Route 2: Primal #666/#667 Variational Chain</strong>
-            Construct uniformly for every <code>1/3</code>-thinning policy <code>sigma</code> a multi-step (<code>K ~ log B</code> or <code>B</code>) Sinkhorn-balanced chain <code>(eta_sigma, R_sigma)</code> on <code>Q_sigma</code> achieving <code>log 3 - v_bar log 2 + H_rate &gt;= -o(1)</code>. Moves past greedy 1-step <code>Q_hat_sigma</code> (<code>E[log(3Z)] = -3.92</code> at <code>B = 5</code>) using <code>E_pi[3 Z_sigma] -&gt; 1</code> and <code>B</code>-step mixing of <code>M_B^{rev}</code>.
+            <strong>Route 2 Outcome (DE-0386..0388, DE-0409)</strong>
+            Fixed-marginal Sinkhorn chains collapse exponentially toward zero (<code>DE-0386</code>), bottom-digit lifting loses <code>95%</code> of variance to top digits (<code>DE-0387</code>), and unwrapped Sinkhorn circulations explode linearly to <code>22.44..26.76</code> KL (<code>DE-0409</code>).
           </div>
           <div class="explain-item">
-            <strong>Route 3: Doob Quotient q_B Sub-Exp Spread</strong>
-            Because <code>KL(q_B || pi_{B-1}) &lt;= B log(1/rho_B) = O(1)</code> when <code>1 - rho_B ~ 1/B</code>, test whether <code>max q_B / min q_B = e^{o(B)}</code> (or find an explicit non-additive test quotient achieving <code>min gamma_B (P_B q_B) / q_B &gt;= 1 - o(1)</code>) once raw <code>v_B</code>'s <code>(3/2)^(B-1)</code> corner is stripped.
+            <strong>Route 3 Outcome (DE-0389, #660 Thm 6)</strong>
+            Standalone sub-exponential <code>q_spread = e^{o(B)}</code> is circular for <code>Q1</code> (<code>DE-0389</code>). Instead, <code>#676</code> isolates exact <code>SubexpMin &lt;=&gt; Q1</code> and <code>#677</code> exposes bulk-vs-negative-moment decoupling.
           </div>
         </div>
 
         <div class="clue-strip" style="margin-top: 10px;">
-          <strong>Next 3 Diagnostic Probes (Paper-First + Python Before #668):</strong>
-          (1) <em>Fastest falsification (Route 3):</em> measure <code>max q_B / min q_B</code> and <code>KL(q_B || pi_{B-1})</code> for <code>p = 3, B = 2..10</code> (and Foil-2 <code>p = 5</code> at <code>1</code> and <code>s_*(5)</code>).
-          (2) <em>Dimension gap (Route 1):</em> compare <code>E_Haar[h_M^-theta]</code> and small-ball box exponent <code>d_small(mu_1)</code> against <code>H_M(sigma_B)/M</code>.
-          (3) <em>Lookahead test chain (Route 2):</em> evaluate <code>#667</code> variational pressure of <code>K</code>-step Sinkhorn-balanced chains on <code>Q_{sigma_B^*}</code> without knowing <code>nu</code>.
-          <em>Honest scope:</em> closing Wall 3 establishes <code>alpha_KL = 1</code>; full Collatz still requires Walls 1 and 2 (<code>collatz_conjecture_closed = false</code>).
+          <strong>Update Since #667 (v1.82.0 + SB #752):</strong> The three pre-<code>#668</code> diagnostic probes above have now been executed and retired as <code>DE-0386..DE-0391</code> (retiring <code>W3-Q1-Sinkhorn-BottomLifting-FixedHorizon</code>). See the <strong>#668-#677 Q1 Tower</strong> and <strong>v1.82.0 + SB #752 Frontier Explorer</strong> cards directly below for the live status, 4-regime gate, and <code>Pattern #18</code> Pause Rule (<code>collatz_conjecture_closed = false</code>).
         </div>
+      </div>
+
+      <div class="card" id="wall3-668-677-card">
+        <div class="section-head">
+          <h3>#668-#677 Post-Free-Energy Q1 Tower, 4-Regime Gate &amp; Pattern #18 Sunset (78/166 RETIRED)</h3>
+          <span class="badge badge-orange" id="t4-677-badge">4-Regime Gate | v1.82.0 + SB #752</span>
+        </div>
+        <p class="muted-note">Lean <code>#668-#677</code> are 10 unconditional, zero-<code>sorry</code>, non-closing structural bridges: odometer isometry and elevation (<code>#668</code>), <code>(CV_0)/(WD_eps) =&gt; Q1</code> (<code>#669</code>), rank-1 pullback duality (<code>#670</code>), all-<code>alpha</code> <code>[2/7, 11/7]</code> Tree-Doubling (<code>#671</code>), Hellmann-Feynman Green-Kubo (<code>#672</code>), tropical MPG monotonicity (<code>#673</code>), <code>Aff(Z/p^k Z)</code> conductor-raising Fourier cocycle (<code>#674</code>), simultaneous sublevel intersections (<code>#675</code>), exact <code>SubexpMin &lt;=&gt; Q1</code> iff (<code>#676</code>), and spine-tilt invariance with bulk-vs-negative-moment decoupling (<code>#677</code>).</p>
+
+        <div class="metrics-grid-4" style="margin-bottom: 12px;">
+          <div class="metric-tile">
+            <div class="m-label">#671 c_min / [2/7, 11/7]</div>
+            <div class="m-val" id="m-w3-cmin671">-</div>
+            <div class="m-hint">All-<code>alpha</code> 2-branch cover (<code>3/64</code> at <code>a=1</code>).</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">#674 c_F(2) / kpDeriv</div>
+            <div class="m-val" id="m-w3-cf674">-</div>
+            <div class="m-hint"><code>L^2</code> diverges iff <code>c_F(2) &gt; 1</code>; <code>kp = d/ds log c_F</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Pattern #18 Ledger</div>
+            <div class="m-val" id="m-w3-ledger">78/166 RETIRED</div>
+            <div class="m-hint"><code>87</code> active at <code>1</code> kill; <code>1</code> at <code>0</code> kills.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">#677 Cascade E[W^2] / tau(-2)</div>
+            <div class="m-val" id="m-w3-dec677">-</div>
+            <div class="m-hint"><code>L^2</code>-bounded yet <code>tau(-q) &gt;= (q-1) log 100</code>.</div>
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 12px;">
+          <canvas id="canvas-w3-q1tower" data-height="295"></canvas>
+          <div class="chart-caption">
+            <strong>How to read this chart (<code>#671/#674</code> &amp; <code>Pattern #18</code>):</strong> Left: exact <code>#674</code> four-regime foil matrix plotting Kahane-Peyriere entropy <code>kp(p, q) = d/ds log c_F(p, q, s)|_{s=1}</code>. Unfrozen regimes (<code>p3_a1</code> and <code>p5_twin</code>, teal) lie strictly below <code>0</code>; frozen negative controls (<code>p3_a2</code> and <code>p5_a1</code>, orange) lie strictly above <code>0</code>. Notice <code>p5_twin</code> has <code>c_F(2) = 1.109 &gt; 1</code> (purple label: <code>L^2</code> diverges while <code>kp &lt; 0</code>). Right top: live <code>Pattern #18</code> sunset ledger across <code>166</code> Wall 3 <code>Q1</code> ansatz families (<code>DE-0386..DE-0651</code>). Right bottom: <code>#671</code>'s exact <code>p = 3</code> Tree-Doubling ratios <code>r_lo, r_mid, r_hi</code> trapped inside the uniform <code>[2/7, 11/7]</code> band for all <code>alpha in (0, 1]</code>.
+          </div>
+        </div>
+
+        <div id="t4-677-live" class="mono-box" style="margin-bottom: 12px;"></div>
+
+        <table class="compact-table" style="margin-bottom: 12px;">
+          <thead>
+            <tr><th>Lean</th><th>Structural Bridge</th><th>Key Exact Result</th><th>Status</th></tr>
+          </thead>
+          <tbody id="t4-677-tbody"></tbody>
+        </table>
+
+        <div class="clue-strip">
+          <strong>External Closure &amp; Two-Axis Pause Rule (<code>v1.82.0 + SB #752</code>, <code>collatz_conjecture_closed = false</code>):</strong> Classical <code>p = 3, alpha = 1, c = 1</code> Wall 3 <code>Q1</code> was <strong>externally closed</strong> by El Jaouhari (<code>doi:10.5281/zenodo.23377671</code> &amp; <code>24143728</code>, <code>VERIFIED_KERNEL_CLEAN</code>), so <code>p = 3, c = 1</code> <code>Q1</code> heuristic sweeps are halted. Do not re-open retired families in <code>DE-0386..DE-0663</code> (<code>78/166</code>). Active <strong>Flagship 2</strong> (<code>wall3_q1_closed_ours = false</code>) targets the un-scooped sequels: subcritical <code>p = 3, alpha &lt; 1</code>, <code>p = 5</code> <code>p5_twin</code> (<code>q_*(5) &lt; 2</code>), and finite stationary overlap, screened through the <code>4</code>-regime gate and <code>10</code>-model OOP preflight.
+        </div>
+      </div>
+
+      <div class="card" id="wall3-microscope-card">
+        <div class="section-head">
+          <h3>Sawtooth &amp; Binding-Policy Microscope (Halving-Circle Phase theta = k / phi(p^M))</h3>
+          <div class="pg-actions" style="flex-wrap:wrap;">
+            <label class="ctrl-group compact-inline">
+              <span>Sawtooth:</span>
+              <select id="w3-saw-regime">
+                <option value="p3_a1" selected>p3_a1 (3, 1.00)</option>
+                <option value="p5_twin">p5_twin (5, 0.6509)</option>
+                <option value="p3_a150">p3_a150 (3, 1.50)</option>
+                <option value="p3_a2">p3_a2 (3, 2.00)</option>
+                <option value="p5_a1">p5_a1 (5, 1.00)</option>
+              </select>
+            </label>
+            <label class="ctrl-group compact-inline">
+              <span>Policy:</span>
+              <select id="w3-bind-level">
+                <option value="3:4">p=3, B=4 (N=54)</option>
+                <option value="3:5" selected>p=3, B=5 (N=162)</option>
+                <option value="3:6">p=3, B=6 (N=486)</option>
+                <option value="5:3">p=5, B=3 (N=100)</option>
+                <option value="5:4">p=5, B=4 (N=500)</option>
+              </select>
+            </label>
+            <button id="btn-export-sawtooth" class="btn btn-ghost btn-sm" type="button">Export Sawtooth PNG</button>
+            <button id="btn-export-binding" class="btn btn-ghost btn-sm" type="button">Export Policy PNG</button>
+          </div>
+        </div>
+        <p class="muted-note">Because <code>2</code> is a primitive root modulo <code>3^M</code> and <code>5^M</code> for every <code>M &gt;= 1</code>, ordering residues by <code>u = 2^k mod p^M</code> pins the exact Kakutani pole <code>y_* = -(p - 2)^-1 mod p^M</code> along the halving circle (<code>theta = 0.500</code> for <code>p = 3</code>; <code>y_* = 2083, theta = 0.2572</code> for <code>p = 5, M = 5</code>). Compare the phase-locked sawtooth directly against an aligned <code>SB #677</code> i.i.d. Mandelbrot cascade, then inspect which lift branches <code>j*(u)</code> actually bind along the same halving circle.</p>
+
+        <div class="metrics-grid-4" style="margin-bottom: 12px;">
+          <div class="metric-tile">
+            <div class="m-label">Top-Scale min / max H_M</div>
+            <div class="m-val" id="m-w3-saw-range">-</div>
+            <div class="m-hint">Exact Haar-normalised extreme values at top <code>M</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Pole theta / Argmin theta</div>
+            <div class="m-val" id="m-w3-saw-pole">-</div>
+            <div class="m-hint"><code>-1</code> locked at <code>0.500</code>; gold dot tracks <code>argmin</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Bellman rho_B / B(1 - rho_B)</div>
+            <div class="m-val" id="m-w3-bind-rho">-</div>
+            <div class="m-hint">Live exact sparse cyclic solve (<code>alpha = 1</code> or <code>s*(5)</code>).</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Tight Ties (&lt;2%) / q_spread</div>
+            <div class="m-val" id="m-w3-bind-slack">-</div>
+            <div class="m-hint">Fraction with runner-up margin <code>&lt; 2%</code> and <code>q_max/q_min</code>.</div>
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 12px;">
+          <canvas id="canvas-w3-sawtooth" data-height="320"></canvas>
+          <div class="chart-caption">
+            <strong>How to read the Sawtooth Heatmap:</strong> Each row shows <code>log_2 H_M(2^k mod p^M)</code> from <code>M = 2</code> (top) down to <code>M = 8</code> (<code>p = 3</code>, <code>4,374</code> residues) or <code>M = 5</code> (<code>p = 5</code>, <code>2,500</code> residues). Warm gold/orange stripes cluster around the single Kakutani pole <code>theta = 0.5</code> (<code>-1 mod p^M</code>); deep blue cold troughs lock recursively upstream (gold dot marks global <code>argmin H_M</code>). The bottom strip shows an aligned unit-mean <code>SB #677</code> i.i.d. Mandelbrot cascade, which completely lacks the <code>(2, 3)</code> halving pole.
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 12px;">
+          <canvas id="canvas-w3-binding" data-height="335"></canvas>
+          <div class="chart-caption">
+            <strong>How to read the Binding-Policy Portrait:</strong> All three strips share the exact halving-circle phase axis <code>theta = k / phi(p^B)</code>. <em>Top:</em> categorical barcode of the winning lift digit <code>j*(u) in {0, ..., p-1}</code> in the Bellman minimum <code>min_j (Lv)(u + j p^B)</code>. <em>Middle:</em> runner-up margin <code>(Lv_2nd / Lv_min) - 1</code> showing where the adversary is tightly forced (teal shaded <code>&lt; 2%</code> near-ties) versus sharply separated. <em>Bottom:</em> desingularised Doob quotient <code>q_B = v_B / h_{B-1}</code> against <code>q = 1.00</code>, with gold dots flagging the cold-trough congruence class (<code>7 mod 9</code> or <code>11 mod 25</code>).
+          </div>
+        </div>
+
+        <div id="t4-micro-live" class="mono-box"></div>
+      </div>
+
+      <div class="card" id="wall3-deep-diagnostics-card">
+        <div class="section-head">
+          <h3>Deep Q1 Diagnostic Portraits: Doob Cloud, Dual nu_B &amp; Additive-Group FFT</h3>
+          <span class="badge badge-teal">Phase 10 | Priority 3 -&gt; 2 -&gt; 1</span>
+        </div>
+        <p class="muted-note">Three high-leverage diagnostic visualisations built directly on exact <code>O(d_cyc)</code> cyclic Bellman solvers and an in-browser radix-3 Cooley-Tukey FFT on <code>Z/3^M Z</code> (zero-CDN, machine-precision checked). Use them in priority order: <strong>Plot 3</strong> tests whether <code>log_2 q_B</code> is a scalar function of <code>h_{B-1}</code> or a genuine multi-valued <code>3</code>-adic cloud; <strong>Plot 2</strong> reveals where the dual adversary <code>nu_B</code> concentrates beyond <code>DE-0385</code>; <strong>Plot 1</strong> measures additive-group block-product Fourier decay <code>S_t</code> against <code>#650</code>-subcritical and zero-carry <code>SB #677</code> controls.</p>
+
+        <div class="metrics-grid-4" style="margin-bottom: 12px;">
+          <div class="metric-tile">
+            <div class="m-label">Plot 3: Cloud Ratio (Unfr / Sub)</div>
+            <div class="m-val" id="m-w3-dphase-cloud">-</div>
+            <div class="m-hint"><code>sigma_cond / std(log2 q_B)</code> (near <code>100%</code> = true cloud).</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Plot 2: Dual D_1 / D_2 (Unfr)</div>
+            <div class="m-val" id="m-w3-dual-dims">-</div>
+            <div class="m-hint">Shannon &amp; Renyi-2 dimension vs <code>DE-0385 TV -&gt; 1</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Plot 1: max_hi (p3_a1 / SB#677)</div>
+            <div class="m-val" id="m-w3-addfft-maxhi">-</div>
+            <div class="m-hint">Peak high-conductor Fourier product on <code>t &gt; L</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">Plot 1: L^1 hi (p3_a1 / p3_a150)</div>
+            <div class="m-val" id="m-w3-addfft-l1hi">-</div>
+            <div class="m-hint">Total shell <code>L^1</code> sum above <code>t = L</code> carry cut.</div>
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 14px;">
+          <div class="control-row compact-row" style="margin-bottom: 8px; flex-wrap: wrap;">
+            <strong style="font-size: 0.9rem;">Plot 3 Controls:</strong>
+            <label class="ctrl-group compact-inline">
+              <span>Pair:</span>
+              <select id="w3-dphase-pair">
+                <option value="p3" selected>p=3 (a=1.00 vs 1.50)</option>
+                <option value="p5">p=5 (twin vs a=0.85)</option>
+              </select>
+            </label>
+            <label class="ctrl-group compact-inline">
+              <span>Level B:</span>
+              <select id="w3-dphase-level">
+                <option value="3:6">p=3, B=6 (N=486)</option>
+                <option value="3:7">p=3, B=7 (N=1,458)</option>
+                <option value="3:8" selected>p=3, B=8 (N=4,374)</option>
+                <option value="3:9">p=3, B=9 (N=13,122)</option>
+                <option value="5:4">p=5, B=4 (N=500)</option>
+                <option value="5:5">p=5, B=5 (N=2,500)</option>
+              </select>
+            </label>
+            <label class="ctrl-group compact-inline">
+              <span>Colour:</span>
+              <select id="w3-dphase-color">
+                <option value="padic" selected>p-adic v_p(y - y*)</option>
+                <option value="mod9">y mod 9 (or mod 5) + cold</option>
+              </select>
+            </label>
+            <button id="btn-export-dphase" class="btn btn-ghost btn-sm" type="button">Export Plot 3 PNG</button>
+          </div>
+          <canvas id="canvas-w3-doob-phase" data-height="360"></canvas>
+          <div class="chart-caption">
+            <strong>How to read Plot 3 (Doob Quotient Phase Portrait):</strong> Plots every residue <code>y</code> at <code>(log_2 h_{B-1}(y), log_2 q_B(y))</code> with shared axes across the unfrozen regime (left) and <code>#650</code>-subcritical control (right). If <code>q_B</code> were a scalar function of <code>h_{B-1}</code> (such as <code>DE-0480</code>'s power-damping purple dashed line, slope <code>-0.20</code>), the points would collapse onto a thin curve. Instead, the thick translucent IQR ribbon and high <code>sigma_cond</code> cloud ratio reveal the exact spread of <code>q_B</code> at fixed stationary density, directly testing whether scalar approximations of <code>v_B</code> are viable.
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 14px;">
+          <div class="control-row compact-row" style="margin-bottom: 8px; flex-wrap: wrap;">
+            <strong style="font-size: 0.9rem;">Plot 2 Controls:</strong>
+            <label class="ctrl-group compact-inline">
+              <span>Pair:</span>
+              <select id="w3-dual-pair">
+                <option value="p3" selected>p=3 (a=1.00 vs 1.50)</option>
+                <option value="p5">p=5 (twin vs a=0.85)</option>
+              </select>
+            </label>
+            <label class="ctrl-group compact-inline">
+              <span>Panel A Level B:</span>
+              <select id="w3-dual-level">
+                <option value="3:6">p=3, B=6 (N=486)</option>
+                <option value="3:7">p=3, B=7 (N=1,458)</option>
+                <option value="3:8" selected>p=3, B=8 (N=4,374)</option>
+                <option value="5:4">p=5, B=4 (N=500)</option>
+                <option value="5:5">p=5, B=5 (N=2,500)</option>
+              </select>
+            </label>
+            <button id="btn-export-dual" class="btn btn-ghost btn-sm" type="button">Export Plot 2 PNG</button>
+          </div>
+          <canvas id="canvas-w3-dual-nu" data-height="420"></canvas>
+          <div class="chart-caption">
+            <strong>How to read Plot 2 (Dual Bellman Eigenmeasure <code>nu_B</code>):</strong> <em>Panel A</em> maps exact <code>log_10 nu_B(2^k mod p^B)</code> along the halving circle, exposing both the top atom and mass on the cold-trough congruence class (gold dots). <em>Panel B</em> plots precomputed exact scaling curves (<code>p = 3</code> up to <code>B = 13</code>, <code>1,062,882</code> states; <code>p = 5</code> up to <code>B = 8</code>, <code>312,500</code> states; <code>eqErr &lt;= 1.85e-11</code>) separating Shannon dimension <code>D_1</code> and Renyi-2 dimension <code>D_2</code> (left) from <code>DE-0385</code> <code>TV(nu_B, Haar) -&gt; 1</code> (right). Even as <code>TV</code> approaches <code>1</code>, unfrozen <code>p3_a1</code> holds a substantially higher fractal dimension (<code>~0.67</code> at <code>B = 13</code>) than <code>#650</code>-subcritical <code>p3_a150</code> (<code>~0.55</code>) and far above <code>SB #677</code>'s Dirac floor (<code>0</code>).
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 12px;">
+          <div class="control-row compact-row" style="margin-bottom: 8px; flex-wrap: wrap;">
+            <strong style="font-size: 0.9rem;">Plot 1 Controls:</strong>
+            <label class="ctrl-group compact-inline">
+              <span>Block Config (L, r):</span>
+              <select id="w3-addfft-config">
+                <option value="4:2">L=4, r=2 (M=8, N=6,561)</option>
+                <option value="5:2" selected>L=5, r=2 (M=10, N=59,049)</option>
+                <option value="4:3">L=4, r=3 (M=12, N=531,441)</option>
+                <option value="6:2">L=6, r=2 (M=12, N=531,441)</option>
+              </select>
+            </label>
+            <button id="btn-export-addfft" class="btn btn-ghost btn-sm" type="button">Export Plot 1 PNG</button>
+          </div>
+          <canvas id="canvas-w3-additive-fft" data-height="370"></canvas>
+          <div class="chart-caption">
+            <strong>How to read Plot 1 (Additive-Group <code>Z/3^M Z</code> Block-Product Spectrum):</strong> Computes the exact additive Fourier transform (via in-browser radix-3 FFT, not the multiplicative halving circle!) of a fixed-sum block law <code>Y = sum 3^{L-1-j} 2^{b_j} mod 3^M</code> and multiplies <code>r</code> independent shifted factors <code>hat(mu)((3^L 2^{-Delta})^i xi)</code>. <em>Left:</em> single-block shell max (solid) and RMS (dashed) versus additive conductor shell <code>t = M - v_3(xi)</code>. <em>Right:</em> multi-block product shell <code>L^1</code> sum <code>S_t</code> against the Varju <code>S_t = 1</code> line. Above the carry boundary <code>t &gt; L</code>, <code>p3_a1</code> crushes peak <code>max_hi</code> sharply below both <code>p3_a150</code> and the zero-carry <code>SB #677</code> control, while finite-block starvation keeps <code>S_t &gt; 1</code> at <code>L &lt;= 6</code>.
+          </div>
+        </div>
+
+        <div id="t4-deep-live" class="mono-box"></div>
+      </div>
+
+      <div class="card" id="wall2-race-card">
+        <div class="section-head">
+          <h3>Wall 2 Hero: Fixed-Barrier Power-Saving Race vs. Lundberg c' = 1.000 Cliff &amp; Positive-Density Tower</h3>
+          <div class="pg-actions">
+            <label class="ctrl-group compact-inline">
+              <span>Scale:</span>
+              <select id="w2-race-scale">
+                <option value="log" selected>Log Scale (3.5e-6 to 1.00)</option>
+                <option value="linear">Linear Scale (0 -&gt; 1.05 Cliff View)</option>
+              </select>
+            </label>
+            <button id="btn-export-w2-race" class="btn btn-ghost btn-sm" type="button">Export PNG</button>
+          </div>
+        </div>
+        <div class="canvas-card" style="margin-bottom: 10px;">
+          <canvas id="canvas-wall2-race" data-height="340"></canvas>
+          <div class="chart-caption">
+            <strong>How to read this chart:</strong> <em>Left:</em> compares every 2026 fixed-barrier power-saving exponent <code>c'</code> on both the end-to-end 0-axiom Lean 4 track (blue, culminating in Wave <code>108</code> <code>PT #335-#337</code> at <code>0.05004447</code>, <code>14,273.38x</code> Nashida) and the unformalised prose track (amber, culminating in <code>rStation collatz_498</code> at <code>0.07014</code>). Flip to <strong>Linear Scale</strong> to see the sober reality: even <code>0.07014</code> sits <code>14x</code> short of the vermilion <strong>Lundberg <code>c' = 1.000</code> Cliff</strong>. <em>Right:</em> the 2026 positive-density compression cascade from Lau/Axiom Math (<code>1/2^{2^{2^{163}}}</code>) down to El Jaouhari's linear <code>c_0 X / a</code>.
+          </div>
+        </div>
+        <div id="t4-w2-race-live" class="mono-box"></div>
+      </div>
+
+      <div class="card" id="wall3-closure-card">
+        <div class="section-head">
+          <h3>Wall 3 Closure Story (El Jaouhari 2026), DE-0664 Blow-Up &amp; SB #731 Odd-Prime Trichotomy</h3>
+          <div class="pg-actions">
+            <span class="badge badge-teal">p = 3, a = 1 CLOSED | Sequels OPEN</span>
+            <button id="btn-export-w3-closure" class="btn btn-ghost btn-sm" type="button">Export PNG</button>
+          </div>
+        </div>
+        <div class="canvas-card" style="margin-bottom: 10px;">
+          <canvas id="canvas-wall3-closure" data-height="350"></canvas>
+          <div class="chart-caption">
+            <strong>How to read these three panels:</strong> <em>Left:</em> Krasikov-Lagarias exponent convergence to <code>1.0000</code> (closed externally by Naoufal El Jaouhari, Oct/Nov 2026, <code>doi:10.5281/zenodo.23377671</code> &amp; <code>24143728</code>, kernel-audited clean). <em>Centre:</em> Exact <code>DE-0664</code> ratio <code>(2^a - 1) 2^{(1-a) mu(a)}</code> proving why El Jaouhari's Appendix D box-packing hits zero blow-up uniquely at <code>a = 1.00</code> yet explodes exponentially (<code>1.11017^d</code>) on <code>p5_twin</code>. <em>Right:</em> <code>SB #731</code> exact <code>3 + 2 sqrt(2)</code> trichotomy proving <code>p = 5</code> (<code>q_*(5) = 1.536 &lt; 2</code>, purple) is the unique odd prime below <code>L^2</code>; inset highlights Wave <code>113</code> <code>p5_twin</code> at <code>M = 13</code> (<code>976.56M</code> units, step rebound <code>0.814 -&gt; 0.864 -&gt; 0.936</code>).
+          </div>
+        </div>
+        <div id="t4-w3-closure-live" class="mono-box"></div>
+      </div>
+
+      <div class="card" id="wall3-v173-frontier-card">
+        <div class="section-head">
+          <h3>v1.82.0 + SB #752 + W108 Frontier Explorer: PT #337, SB #748/#752, REQ-20 &amp; SB #707 (1,089 Decls)</h3>
+          <div class="pg-actions" style="flex-wrap:wrap;">
+            <label class="ctrl-group compact-inline">
+              <span>Dataset:</span>
+              <select id="w3-v173-view">
+                <option value="v182" selected>v1.82.0 + #752 + W108: PT #337 Records &amp; SB #748 Chernoff</option>
+                <option value="req20">REQ-20: Forward Markov Doeblin delta &amp; sigma_2 (SB #710/#711)</option>
+                <option value="sb707">SB #707/#708: Pole-Capped Odometer &amp; Rayleigh Spectrum (DE-0540)</option>
+                <option value="req19">REQ-19: Multi-Branch Decorrelation kappa &amp; Moment Growth (DE-0538/0541)</option>
+                <option value="req18">REQ-18: Cold-Sublevel Extinction f_M &amp; b_cond (DE-0536)</option>
+                <option value="req17">REQ-17: Feynman-Kac beta_*(B) (DE-0532)</option>
+                <option value="req16">REQ-16: Doob pi &amp; E_pi[log S] Crossing (DE-0530)</option>
+                <option value="req13">REQ-13: Log-Space K=5/12 &amp; DE-0524 Audit</option>
+                <option value="req06">REQ-06: S=2M+2/3 Hole Turnover (M=8..22)</option>
+              </select>
+            </label>
+            <button id="btn-export-v173" class="btn btn-ghost btn-sm" type="button">Export Frontier PNG</button>
+          </div>
+        </div>
+        <p class="muted-note">Interactive canvas powered directly by verified outputs in <code>plot_code/req_figures/</code> and the <strong><code>1,099 = 760 SB + 339 PT</code></strong> combined Lean <code>v4.36.0</code> milestone (<code>v1.84.0</code>, <code>26</code> <code>Challenge.lean</code> contracts, <code>DE-0001..DE-0680</code>). Closure posture remains honestly <code>collatz_conjecture_closed = false</code>.</p>
+
+        <div class="metrics-grid-4" style="margin-bottom: 12px;">
+          <div class="metric-tile">
+            <div class="m-label">PT #337 W108 / Mult.</div>
+            <div class="m-val" id="m-v173-beta">0.05004 (14,273x)</div>
+            <div class="m-hint">Tier 1 <code>#331: 1,509x</code> | Tier 2 <code>#332: 4,758x</code> | <code>W108: 14,273x</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">SB #748 / #752</div>
+            <div class="m-val" id="m-v173-elogs">h_{3,inf}=0.359</div>
+            <div class="m-hint"><code>&lt; 1/2</code> iff <code>A=2</code> or <code>(3, B&gt;=2)</code>; <code>#752: 303 &lt; 357</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">REQ-20 p3_a1 (M=15)</div>
+            <div class="m-val" id="m-v173-k5">0.1500 / 0.2581</div>
+            <div class="m-hint">Doeblin <code>delta</code> / <code>sigma_2</code> vs. <code>p3_a2: 0.0053 / 0.8172</code>.</div>
+          </div>
+          <div class="metric-tile">
+            <div class="m-label">SB #707/#708 (M=11)</div>
+            <div class="m-val" id="m-v173-holes">1.30 / 0.8862</div>
+            <div class="m-hint"><code>capD</code> (from <code>43.79</code>) / Rayleigh <code>sqrt(pi)/2</code>.</div>
+          </div>
+        </div>
+
+        <div class="canvas-card" style="margin-bottom: 12px;">
+          <canvas id="canvas-w3-v173-frontier" data-height="360"></canvas>
+          <div class="chart-caption" id="t4-v173-caption"></div>
+        </div>
+
+        <div id="t4-v173-live" class="mono-box" style="margin-bottom: 12px;"></div>
+
+        <table class="compact-table">
+          <thead>
+            <tr><th>Metric / Series</th><th>Start</th><th>Mid</th><th>Deepest</th><th>Diagnostic Note</th></tr>
+          </thead>
+          <tbody id="t4-v173-tbody"></tbody>
+        </table>
       </div>
 
       <div class="card seam2b-card" id="seam2b-panel">
@@ -693,7 +1239,7 @@
         </div>
         <div id="seam-output" class="mono-box"></div>
         <div class="chart-caption">
-          <strong>How to read this tool:</strong> Enter any binary loop <code>w</code> with <code>2^S &gt; 3^m</code>. Setting <code>y_S = x_0</code> gives <code>x_0 = C(w) / (2^S - 3^m)</code>. Try clicking <code>10</code> (trivial cycle <code>1 -&gt; 2 -&gt; 1</code>) versus <code>11010</code> (rational periodic orbit <code>23/5 = 4.6</code>). A real Collatz counterexample needs <code>D = 2^S - 3^m</code> to divide <code>C(w)</code> evenly as <code>m ~ 0.631 S -&gt; inf</code>, breaking fixed-arity Diophantine tools (<code>DE-0168</code>). In parallel, <code>#244-#248</code> unconditionally prove the odd-<code>c</code> cycle squeeze <code>c_eps S^(20/19) &lt;= x_min &lt;= C_Wu S^10</code>, infinite strict-ballot rays, exact harmonic potential series, second-order harmonic moments, excursion locks, mod-4/8 densities, and a <code>&gt; 41.5%</code> all-<code>K</code> ascent-density floor.
+          <strong>How to read this tool:</strong> Enter any binary loop <code>w</code> with <code>2^S &gt; 3^m</code>. Setting <code>y_S = x_0</code> gives <code>x_0 = C(w) / (2^S - 3^m)</code>. Try clicking <code>10</code> (trivial cycle <code>1 -&gt; 2 -&gt; 1</code>) versus <code>11010</code> (rational periodic orbit <code>23/5 = 4.6</code>). A real Collatz counterexample needs <code>D = 2^S - 3^m</code> to divide <code>C(w)</code> evenly as <code>m ~ 0.631 S -&gt; inf</code>, breaking fixed-arity Diophantine tools (<code>DE-0168</code>). Zero-axiom upgrades <code>SB #742-#752</code> remove <code>Schlickewei</code> from all-<code>d</code> <code>00</code>-free finiteness and prove exact all-<code>(S, m)</code> Christoffel minimax carry suprema, while <code>PT #249-#334</code> discharge Nashida <code>StepHyp</code>/<code>NDM2Bounds</code> for all odd <code>c</code> (<code>3 !| c</code>), pushing unconditional fixed-barrier power-saving density bounds to <code>~4,757.8x</code> Nashida <code>r8</code>.
         </div>
       </div>
     </section>
@@ -732,10 +1278,35 @@
       </div>
 
       <div class="card canvas-card">
-        <canvas id="canvas-atlas-tax" data-height="300"></canvas>
+        <canvas id="canvas-atlas-tax" data-height="340"></canvas>
         <div class="chart-caption">
-          <strong>How to read this chart:</strong> Shows the exact breakdown of all <code id="t5-chart-total"></code> catalogued <code>DE</code> entries across 12 mathematical families. The table below curates <code id="t5-landmark-total"></code> influential landmark entries (including all <code id="t5-af-total"></code> Rust-sieve <code>AF-XXXX</code> refutations). Use the search box and Wall/Mechanism filters to check any idea before coding.
+          <strong>How to read this chart:</strong> Shows the exact breakdown across all <code id="t5-chart-total"></code> sequential <code>DE</code> IDs (<code>15</code> traps + <code>657</code> appended <code>DE</code> headings = <code>672</code> logged headings across <code>DE-0001..DE-0677</code>, referencing <code>67</code> distinct <code>SB</code> and <code>25</code> distinct <code>PT</code> anchors, including <code>223</code> Wall 3 <code>Q1</code> round/wave entries <code>R1-W113</code>, <code>8</code> beyond-Cramer Fallback 2A entries <code>DE-0670..0677</code>, and <code>61</code> Wall 1B/1C, 2 &amp; odd-<code>c</code> audits). Under <code>Pattern #18</code>, <code>78 / 166</code> Wall 3 <code>Q1</code> ansatz families are <code>RETIRED</code>. Below, the <strong>Twelve Irreducible Mathematical Walls</strong> distil the entire corpus before the <code id="t5-landmark-total"></code> searchable landmark entries (including <code>AF-0001..0007</code> and <code>4</code> external <code>r/collatz</code> / PDF audit cards).
         </div>
+      </div>
+
+      <div class="card" id="twelve-walls-card">
+        <div class="section-head">
+          <h3>Twelve Irreducible Mathematical Walls &amp; 7 Campaign Epochs (DE-0001..DE-0677)</h3>
+          <div class="pg-actions" style="flex-wrap:wrap;">
+            <span class="badge badge-purple">15 Traps + 657 DEs -&gt; 12 Walls</span>
+            <button id="btn-export-epochs" class="btn btn-ghost btn-sm" type="button">Export Epochs PNG</button>
+          </div>
+        </div>
+        <div class="canvas-card" style="margin-bottom:12px;">
+          <canvas id="canvas-atlas-epochs" data-height="255"></canvas>
+          <div class="chart-caption">
+            <strong>How to read the 7 historical campaign epochs:</strong> Programmatic loop-free parsing (<code>ast_loops = 0</code>) groups all <code>672</code> logged headings (<code>15</code> traps covering <code>DE-0001..0015</code> in amber, plus <code>657</code> appended <code>DE-0016..0677</code> headings) into seven chronological epochs. All <code>12</code> irreducible walls below remain active obstructions to full Collatz or to open post-El Jaouhari sequels (<code>collatz_conjecture_closed = false</code>).
+          </div>
+        </div>
+        <div class="cluster-filter-bar" id="twelve-wall-filter" role="group" aria-label="Filter twelve irreducible walls by cluster">
+          <button class="cluster-btn active" data-cluster="ALL" type="button">All 12 Walls</button>
+          <button class="cluster-btn" data-cluster="Wall 1" type="button">Walls I-VII: Cycles, Fourier &amp; Carries (7)</button>
+          <button class="cluster-btn" data-cluster="Wall 2" type="button">Wall VIII: Fixed-Barrier Cliff (1)</button>
+          <button class="cluster-btn" data-cluster="Wall 3" type="button">Walls IX-XI: Wall 3 &amp; Sequels (3)</button>
+          <button class="cluster-btn" data-cluster="External" type="button">Wall XII: External Tool Mismatches (1)</button>
+          <span class="kpi-pill kpi-blue" id="twelve-walls-count">12 / 12 walls</span>
+        </div>
+        <div id="twelve-walls-grid" class="twelve-walls-grid"></div>
       </div>
 
       <div class="card controls-card">
@@ -785,7 +1356,7 @@
     <section id="tab-clues" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-clues">
       <div class="guide-card">
         <h2>How to Use the Paper-Gate &amp; What a Genuine Breakthrough Must Look Like</h2>
-        <p>Before writing a single line of Python or Lean code, test your idea on paper against the <strong>7-point adversarial checklist</strong> below. In our most recent cycle, this simple 5-minute gate eliminated <code>13</code> of <code>19</code> dead-end proposals cleanly with zero wasted solver code. Only <strong>three exact macroscopic laws</strong> in this repository cleanly separate <code>3x + 1</code> from modified maps so far: ternary zero-carry Kummer conservation (<code>DE-0241</code>), Syracuse quadratic reciprocity (<code>DE-0242</code>), and weighted <code>2</code>-adic Padé coalescence (<code>DE-0244</code>) - yet none of them rules out linear <code>h_min = 2</code> chains across <code>[6B, 21B]</code>.</p>
+        <p>Before writing a single line of Python or Lean code, test your idea on paper against the <strong>7-point adversarial checklist</strong> below (distilled from the <strong>12 irreducible mathematical walls</strong> in Tab 5). Note that classical <code>p = 3, alpha = 1, c = 1</code> Wall 3 <code>Q1</code> was externally closed by Naoufal El Jaouhari (Oct/Nov 2026, kernel-audited clean), yet 5-Foil non-transfer (<code>3x - 1</code>, <code>3x + 5</code>), <code>post/235</code>'s Gowers <code>U^inf</code> ceiling, and the Lundberg <code>c' = 1</code> cliff keep Collatz open. For remaining Wall 3 sequels (<code>Flagship 2</code>: <code>p = 3, alpha &lt; 1</code>, <code>p = 5</code> <code>p5_twin</code>), run the dedicated <code>4</code>-regime gate in <code>audit_disjoint_set_gate.py --mode q1-paper-gate</code> enforcing <code>Pattern #18</code> sunset across <code>78/166</code> retired families (<code>DE-0386..DE-0677</code>).</p>
         <p>A genuine breakthrough will either (a) discover an <strong>exact signed cancellation</strong> across composite <code>a * 3^v</code> rays without passing through unsigned norms, (b) enforce <strong>global non-convex integrality</strong> coupling all <code>~0.24 L</code> short carries simultaneously past <code>#617</code>'s <code>2/3</code> wave, or (c) prove a <strong>universal <code>∀ m</code> analytic bound</strong> on Wall 3's nonlinear <code>T_min^(m)</code> operator or Wall 2's variable-arity divisibility.</p>
       </div>
 
@@ -804,6 +1375,15 @@
         <div id="paper-gate-verdict" class="verdict-box"></div>
       </div>
 
+      <div class="card" id="breakthrough-spec-card">
+        <div class="section-head">
+          <h2>What a Genuine Full-Collatz Breakthrough Must Simultaneously Clear (Walls I-XII)</h2>
+          <span class="badge badge-purple">2026-12-31 Synthesis</span>
+        </div>
+        <p class="muted-note">Distilling <code>DE-0001..DE-0680</code> (<code>15</code> traps + <code>660</code> DEs = <code>675</code> logged headings) yields a non-negotiable specification separating full Collatz closure from tractable, un-scooped Wall 3 sequels:</p>
+        <div id="breakthrough-spec-grid" class="breakthrough-grid"></div>
+      </div>
+
       <div class="clues-grid" id="clues-grid"></div>
     </section>
   </main>
@@ -812,7 +1392,7 @@
     <span id="footer-frontier"></span>
   </footer>
 
-  <!-- APAF Bioinformatics | Collatz Wall Observatory | Approved | 2026-12-25 -->
+  <!-- APAF Bioinformatics | Collatz Wall Observatory | Approved | 2026-12-31 -->
   <script src="js/data_atlas.js"></script>
   <script src="js/math_engine.js"></script>
   <script src="js/visualizers.js"></script>

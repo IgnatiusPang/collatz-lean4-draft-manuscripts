@@ -848,3 +848,393 @@ body.compact-guides .m-hint,
 body.compact-guides .pg-sub {
   display: none;
 }
+
+/* Phase 15: 5-Foil & post/235 Stress-Test Simulator */
+.foil-toggles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.foil-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+}
+
+.foil-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  line-height: 1.38;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.foil-chip strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.8rem;
+}
+
+.foil-chip .foil-state {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.foil-chip.foil-hit {
+  border-color: rgba(213, 94, 0, 0.75);
+  background: rgba(213, 94, 0, 0.13);
+}
+
+.foil-chip.foil-hit .foil-state {
+  color: #fb923c;
+}
+
+[data-theme="light"] .foil-chip.foil-hit .foil-state {
+  color: #c2410c;
+}
+
+.foil-chip.foil-pass {
+  border-color: rgba(0, 158, 115, 0.6);
+  background: rgba(0, 158, 115, 0.10);
+}
+
+.foil-chip.foil-pass .foil-state {
+  color: #2dd4bf;
+}
+
+[data-theme="light"] .foil-chip.foil-pass .foil-state {
+  color: #047857;
+}
+
+/* Phase 17: Twelve Irreducible Mathematical Walls & Breakthrough Specification */
+.kpi-purple {
+  background: rgba(204, 121, 167, 0.18);
+  color: #f0abfc;
+  border-color: rgba(204, 121, 167, 0.5);
+}
+
+[data-theme="light"] .kpi-purple {
+  color: #86198f;
+  background: rgba(204, 121, 167, 0.2);
+}
+
+.kpi-btn {
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s, filter 0.12s;
+}
+
+.kpi-btn:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+.badge-purple {
+  background: rgba(204, 121, 167, 0.18);
+  color: #f0abfc;
+  border: 1px solid rgba(204, 121, 167, 0.45);
+}
+
+[data-theme="light"] .badge-purple {
+  color: #86198f;
+  background: rgba(204, 121, 167, 0.18);
+}
+
+.cluster-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.cluster-btn {
+  appearance: none;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.cluster-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-sky);
+}
+
+.cluster-btn.active {
+  background: rgba(0, 114, 178, 0.24);
+  color: #7dd3fc;
+  border-color: rgba(86, 180, 233, 0.7);
+}
+
+[data-theme="light"] .cluster-btn.active {
+  background: rgba(0, 114, 178, 0.14);
+  color: #0369a1;
+  border-color: rgba(0, 114, 178, 0.55);
+}
+
+.twelve-walls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 920px) {
+  .twelve-walls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wall-tax-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-blue);
+  border-radius: 9px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.wall-tax-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wall-tax-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.wall-tax-mech {
+  margin: 0;
+  font-size: 0.81rem;
+  color: var(--text);
+  line-height: 1.44;
+}
+
+.wall-tax-meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.wall-tax-meta code {
+  font-size: 0.74rem;
+  overflow-wrap: anywhere;
+}
+
+.wall-kill-box {
+  background: rgba(213, 94, 0, 0.10);
+  border-left: 3px solid var(--accent-orange);
+  border-radius: 5px;
+  padding: 7px 9px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+[data-theme="light"] .wall-kill-box {
+  background: rgba(213, 94, 0, 0.08);
+}
+
+.wall-tax-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.breakthrough-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.bt-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-orange);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bt-card.bt-teal {
+  border-left-color: var(--accent-teal);
+}
+
+.bt-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.bt-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.46;
+}
+
+.bt-card .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+/* Phase 18: v1.84.0 Flagship Showcase & Pure-Mathlib Challenge.lean Contracts */
+.contracts-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.contract-audit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.contract-filter-bar {
+  margin-bottom: 10px;
+}
+
+.flagship-contracts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .flagship-contracts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contract-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 270px;
+  overflow-y: auto;
+  padding-right: 4px;
+  min-width: 0;
+}
+
+.contract-row {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-blue);
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-family: inherit;
+  transition: border-color 0.14s, background 0.14s;
+  min-width: 0;
+}
+
+.contract-row[data-pkg="PT"] {
+  border-left-color: var(--accent-teal);
+}
+
+.contract-row:hover {
+  border-color: var(--accent-sky);
+}
+
+.contract-row.active {
+  background: rgba(0, 114, 178, 0.18);
+  border-color: rgba(86, 180, 233, 0.78);
+}
+
+[data-theme="light"] .contract-row.active {
+  background: rgba(0, 114, 178, 0.11);
+  border-color: rgba(0, 114, 178, 0.65);
+}
+
+.contract-row-main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contract-row-main strong {
+  display: block;
+  font-size: 0.79rem;
+}
+
+.contract-row-main span {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.contract-detail {
+  min-height: 180px;
+  max-height: 270px;
+  overflow-y: auto;
+  font-size: 0.77rem;
+  line-height: 1.46;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.contract-detail .cd-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.contract-detail .cd-sig {
+  background: var(--canvas-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 6px 8px;
+  margin: 6px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.contract-detail .cd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}

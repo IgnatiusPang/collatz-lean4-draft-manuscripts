@@ -87,7 +87,7 @@ private lemma iterShortcut_ones_step_loc (k u q : ℕ) (hk : k ≤ u) (hq : 1 �
       rw [show u - 1 - k = u - (1 + k) by omega,
         show 3 ^ k * (3 * q) = 3 ^ (1 + k) * q by rw [pow_add, pow_one]; ring]
 
-private lemma block_10100_chain_parity (m r : ℕ) (hr : (23 * r) % (32 ^ m) = 7 % (32 ^ m)) :
+lemma block_10100_chain_parity (m r : ℕ) (hr : (23 * r) % (32 ^ m) = 7 % (32 ^ m)) :
     ∀ j < m,
       shortcutParityWord r (5 * j) = true ∧
       shortcutParityWord r (5 * j + 1) = false ∧

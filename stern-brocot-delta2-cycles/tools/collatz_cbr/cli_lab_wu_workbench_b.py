@@ -19,6 +19,9 @@ from .wall1_lab.actual_orbit_subspace_and_global_rigidity_probe import (
 from .wall1_lab.pascal_ray_greens_and_signed_mellin_probe import (
     PascalRayGreensSignedMellinAnalyzer,
 )
+from .wall1_lab.h2_glide_christoffel_biradix_probe import (
+    H2GlideChristoffelBiRadixProbe,
+)
 
 _TABLE = AsciiTable()
 _EMITTER = CliOutputEmitter()
@@ -172,6 +175,37 @@ def _handle_ray_greens_signed_mellin(ns: argparse.Namespace) -> None:
     _EMITTER.emit(payload, bool(ns.json), _print_ray_greens_signed_mellin)
 
 
+def _print_h2_glide_christoffel_biradix(payload: Dict[str, object]) -> None:
+    a1: Dict[str, object] = payload["audit1_h2_domination_and_witnesses"]  # type: ignore[assignment]
+    a2: Dict[str, object] = payload["audit2_christoffel_supremum_vs_sb751"]  # type: ignore[assignment]
+    a3: Dict[str, object] = payload["audit3_dual_steiner_christoffel_pincer"]  # type: ignore[assignment]
+    print(
+        f"=== SB #761 h_min=2 Glide-Epoch, Christoffel Supremum & Bi-Radix Lock "
+        f"(exact_viols={payload['exact_viols']}, closed={payload['collatz_conjecture_closed']}) ==="
+    )
+    print(
+        f"[Audit 1] words={a1['words_checked']}, dom_viols={a1['dom_viols']}, "
+        f"decomp_viols={a1['decomp_viols']}, foil1a_ok={a1['foil1a_neg1_at_5']['ok']}"  # type: ignore[index]
+    )
+    print(
+        f"[Audit 2] slices={a2['slices_checked']}, strict_beats_sb751={a2['strict_beats_sb751']}, "
+        f"viols={a2['exact_viols']}"
+    )
+    print(
+        f"[Audit 3] c1_slices={len(a3['c1_rows'])}, foil_ok={a3['foil_ok']}, "  # type: ignore[arg-type]
+        f"midpoint_pairs={a3['midpoint_pairs_checked']}, midpoint_viols={a3['midpoint_viols']}"
+    )
+
+
+def _handle_h2_glide_christoffel_biradix(ns: argparse.Namespace) -> None:
+    payload = H2GlideChristoffelBiRadixProbe().run_all(
+        exhaust_bits=int(ns.exhaust_bits),
+        max_s=int(ns.max_s),
+        include_485=not bool(ns.skip_485),
+    )
+    _EMITTER.emit(payload, bool(ns.json), _print_h2_glide_christoffel_biradix)
+
+
 _WU_WORKBENCH_B_REGISTRY = CliCommandRegistry(
     specs=(
         SubcommandSpec(
@@ -193,6 +227,17 @@ _WU_WORKBENCH_B_REGISTRY = CliCommandRegistry(
                 ArgSpec(("--json",), {"action": "store_true", "help": "Emit JSON output"}),
             ),
             handler=_handle_ray_greens_signed_mellin,
+        ),
+        SubcommandSpec(
+            name="h2-glide-christoffel-biradix",
+            help_text="Run SB #761 h_min=2 (110)^M glide-epoch domination, exact Christoffel carry supremum, and dual Steiner-Christoffel midpoint bi-radix probe",
+            args=(
+                ArgSpec(("--exhaust-bits",), {"type": int, "default": 11, "help": "Exhaustive word length for domination and epoch decomposition (default 11)"}),
+                ArgSpec(("--max-s",), {"type": int, "default": 12, "help": "Max word length S for exact Christoffel carry supremum vs SB #751 (default 12)"}),
+                ArgSpec(("--skip-485",), {"action": "store_true", "help": "Skip extended (149,94), (317,200), (485,306) pincer slices"}),
+                ArgSpec(("--json",), {"action": "store_true", "help": "Emit JSON output"}),
+            ),
+            handler=_handle_h2_glide_christoffel_biradix,
         ),
     ),
     dest_attr="lab_command",

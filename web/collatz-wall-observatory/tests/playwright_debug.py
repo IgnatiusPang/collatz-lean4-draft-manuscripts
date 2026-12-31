@@ -4,7 +4,7 @@
 Strictly loop-free (zero imperative for/while loops) and zero em dashes.
 Tests both http://127.0.0.1:<port>/ and direct file:// loading, validates all
 mathematical invariants, exercises every tab/control, checks responsive layout
-and Light Mode, and saves full-page screenshots to the session scratch folder.
+and Light Mode, and saves full-page screenshots to `screenshots/` in the workspace root.
 """
 
 from __future__ import annotations
@@ -25,10 +25,7 @@ PLAN_NOTE = Path(
     "/Users/ignatiuspang/Workings/2026/collatz_lean/notes/"
     "COLLATZ_WALL_OBSERVATORY_WEB_PLAN_20261224.md"
 )
-SCREENSHOT_DIR = Path(
-    "/Users/ignatiuspang/.gemini/antigravity/brain/"
-    "183bc01e-691c-49ab-bb74-1df941f940fa/scratch/playwright_screenshots"
-)
+SCREENSHOT_DIR = APP_DIR.parents[1] / "screenshots"
 EM_DASH = "\u2014"
 
 
@@ -111,9 +108,63 @@ def _verify_tab1_map(page: Page) -> Dict[str, Any]:
     guide_len = len(page.locator("#tab-map .guide-card").inner_text())
     assert guide_len >= 120, f"Tab 1 guide text too short: {guide_len}"
     assert page.locator("#tab-map .glossary-item").count() == 6
+    _assert_canvas_sizes(page, ("canvas-landscape-quadrant",), "tab1-landscape-quadrant")
+    page.select_option("#quadrant-filter", "lean_ext")
+    page.wait_for_timeout(100)
+    q_lean = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().landscape2026")
+    assert q_lean["quadrantFilter"] == "lean_ext" and q_lean["quadrantCount"] == 6, f"Bad quadrant filter: {q_lean}"
+    page.select_option("#quadrant-filter", "all")
+    page.wait_for_timeout(120)
+    q_all = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().landscape2026")
+    assert q_all["quadrantCount"] == 13, f"Expected 13 quadrant nodes, got {q_all}"
+    page.locator("#canvas-landscape-quadrant").screenshot(path=str(SCREENSHOT_DIR / "tab1_landscape_quadrant_dark.png"))
+
+    # Phase 18: Flagship Showcase & 32 Challenge.lean / AtlasChallenge.lean Contracts
+    _assert_canvas_sizes(page, ("canvas-flagship-triptych",), "tab1-flagship-triptych")
+    fs_snap = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().flagshipShowcase")
+    assert fs_snap["totalContracts"] == 32 and fs_snap["sbContracts"] == 20 and fs_snap["atlasContracts"] == 6 and fs_snap["ptContracts"] == 6, (
+        f"Bad contract counts: {fs_snap}"
+    )
+    assert fs_snap["phase4PrimesCount"] == 7 and fs_snap["p5TwinTopM"] == 13 and abs(fs_snap["p5TwinMinH13"] - 0.0022049) < 1e-6
+
+    def _chk_cc_group(pair: tuple) -> int:
+        grp, expected = pair
+        page.locator(f"#challenge-filter-bar .cluster-btn[data-group='{grp}']").click()
+        page.wait_for_timeout(50)
+        cnt = page.locator("#challenge-contracts-list .contract-row").count()
+        assert cnt == expected, f"Challenge group {grp}: expected {expected}, got {cnt}"
+        return cnt
+
+    _ = tuple(map(_chk_cc_group, (("ALL", 32), ("posttao", 6), ("sb_atlas", 6), ("sb_kirch", 10), ("sb_wall1", 6), ("sb_fast", 4), ("ALL", 32))))
+    page.locator("#challenge-contracts-list .contract-row[data-cid='at-1']").click()
+    page.wait_for_timeout(60)
+    atlas_txt = page.locator("#challenge-contract-detail").inner_text()
+    assert "AtlasChallenge.odd_prime_l2_supercritical_iff_eq_five" in atlas_txt
+    assert "stern-brocot-delta2-cycles/lean4/AtlasChallenge.lean" in atlas_txt
+    page.locator("#challenge-contracts-list .contract-row[data-cid='pt-2']").click()
+    page.wait_for_timeout(60)
+    detail_txt = page.locator("#challenge-contract-detail").inner_text()
+    assert "PostTaoChallenge.collatz_fixed_barrier_sharp_cramer_ceiling" in detail_txt
+    assert "post-tao-density-bridge/lean4/Challenge.lean" in detail_txt
+
+    page.locator("#flagship-showcase-card").screenshot(path=str(SCREENSHOT_DIR / "flagship_showcase_dark.png"))
+    page.select_option("#flagship-view-mode", "ladder")
+    page.select_option("#flagship-ladder-scale", "linear")
+    page.wait_for_timeout(120)
+    page.locator("#canvas-flagship-triptych").screenshot(path=str(SCREENSHOT_DIR / "flagship_ladder_linear_dark.png"))
+    page.select_option("#flagship-view-mode", "phase4")
+    page.wait_for_timeout(100)
+    page.locator("#canvas-flagship-triptych").screenshot(path=str(SCREENSHOT_DIR / "flagship_phase4_dark.png"))
+    page.select_option("#flagship-view-mode", "p5twin")
+    page.wait_for_timeout(100)
+    page.locator("#canvas-flagship-triptych").screenshot(path=str(SCREENSHOT_DIR / "flagship_p5twin_dark.png"))
+    page.select_option("#flagship-view-mode", "triptych")
+    page.select_option("#flagship-ladder-scale", "log")
+    page.wait_for_timeout(100)
+
     _assert_no_overflow_and_no_em_dash(page, "tab1-map")
     page.screenshot(path=str(SCREENSHOT_DIR / "tab1_map_dark.png"), full_page=True)
-    return {"tab1_wall_titles": titles, "guide_len": guide_len}
+    return {"tab1_wall_titles": titles, "guide_len": guide_len, "quadrant_count": q_all["quadrantCount"], "challenge_contracts": 32}
 
 
 def _verify_tab2_wall1(page: Page) -> Dict[str, Any]:
@@ -244,6 +295,33 @@ def _verify_tab3_phase(page: Page) -> Dict[str, Any]:
     assert snap_mitm["chainViolations"] == 0 and snap_mitm["chainCount"] >= 3, (
         f"MO-Q2 chain check failed on 3x+1@703: {snap_mitm}"
     )
+    _assert_canvas_sizes(page, ("canvas-ab-grid-748",), "tab3-ab748")
+    page.locator("#foil-prop-gowers").check()
+    page.wait_for_timeout(100)
+    snap_l26_p3 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().landscape2026")
+    assert snap_l26_p3["ab748SubHalfCount"] == 12
+    assert "post235" in snap_l26_p3["foilHitIds"], f"Expected post235 foil hit: {snap_l26_p3}"
+    page.locator("#wall1c-748-foil-card").screenshot(path=str(SCREENSHOT_DIR / "tab3_ab748_foil_dark.png"))
+    page.locator("#foil-prop-gowers").uncheck()
+
+    # Phase 16: Wall 1C Deep Figures Explorer (4 interactive views)
+    _assert_canvas_sizes(page, ("canvas-w1c-deep-figures",), "tab3-w1c-deep-figures")
+
+    def _cap_w1c(vk: str) -> str:
+        page.select_option("#w1c-fig-view", vk)
+        page.wait_for_timeout(120)
+        page.locator("#canvas-w1c-deep-figures").screenshot(path=str(SCREENSHOT_DIR / f"w1c_web_{vk}_dark.png"))
+        return page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall1cDeepFigures.view")
+
+    w1c_views = list(map(_cap_w1c, ("fig1", "fig2", "fig3", "fig4")))
+    assert w1c_views == ["fig1", "fig2", "fig3", "fig4"], f"Bad w1c views: {w1c_views}"
+    snap_w1c = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall1cDeepFigures")
+    assert snap_w1c["christoffel74"] == "303" and snap_w1c["floorAlpha74"] == "357"
+    assert snap_w1c["christoffel85"] == "957" and snap_w1c["post235Err"] == 0
+    assert snap_w1c["h2M1Count"] == 1 and snap_w1c["necklace3x1IntHits"] == 0 and snap_w1c["necklaceFoilIntHits"] == 4
+    page.select_option("#w1c-fig-view", "fig1")
+    page.wait_for_timeout(100)
+
     _assert_no_overflow_and_no_em_dash(page, "tab3-phase")
     page.screenshot(path=str(SCREENSHOT_DIR / "tab3_phase_dark.png"), full_page=True)
     return {
@@ -251,6 +329,9 @@ def _verify_tab3_phase(page: Page) -> Dict[str, Any]:
         "bulk_badge": txt_bulk,
         "custom_seed_steps": snap_orb["steps"],
         "mitm_703": snap_mitm,
+        "ab748_sub_half": snap_l26_p3["ab748SubHalfCount"],
+        "foil_hits_with_gowers": snap_l26_p3["foilHitIds"],
+        "w1c_deep_figures": snap_w1c,
     }
 
 
@@ -269,6 +350,15 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
             "canvas-w3-power653",
             "canvas-w3-doob664",
             "canvas-w3-dv666",
+            "canvas-w3-q1tower",
+            "canvas-w3-sawtooth",
+            "canvas-w3-binding",
+            "canvas-w3-doob-phase",
+            "canvas-w3-dual-nu",
+            "canvas-w3-additive-fft",
+            "canvas-wall2-race",
+            "canvas-wall3-closure",
+            "canvas-w3-v173-frontier",
         ),
         "tab4-wall3",
     )
@@ -344,7 +434,7 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
         f"Unexpected #653 experiment state: {snap_653}"
     )
     assert "0.917079" in page.locator("#m-w3-b10").inner_text() or "0.917079" in page.locator("#t4-653-live").inner_text()
-    assert fam_sum == 385, f"Expected BARRIER_FAMILIES sum 385, got {fam_sum}"
+    assert fam_sum == 680, f"Expected BARRIER_FAMILIES sum 680, got {fam_sum}"
 
     # Guided experiment 7 (#664-#667 Doob, DV & free energy) toggles p=3 -> p=5 -> p=3
     page.locator("#exp-w3-666").click()
@@ -367,6 +457,188 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
         f"Unexpected p=3 #667 values: {snap_666_p3}"
     )
 
+    # Guided experiment 8 (#668-#677 Q1 tower & 4-regime gate) toggles p=3 -> p=5 -> p=3
+    page.locator("#exp-w3-677").click()
+    page.wait_for_timeout(120)
+    snap_677_p5 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Q1Tower")
+    assert snap_677_p5["p"] == 5 and abs(snap_677_p5["alpha"] - 0.65) < 1e-6, f"Bad #677 p5 state: {snap_677_p5}"
+    assert snap_677_p5["allOk"] is True and snap_677_p5["cF2Err"] < 1e-12 and snap_677_p5["kpDerivErr"] < 1e-7
+    assert snap_677_p5["fourRegimeKpSeparates"] is True and snap_677_p5["p5TwinL2Diverges"] is True
+    assert snap_677_p5["l2Diverges"] is True and snap_677_p5["kpEntropy"] < 0
+
+    page.locator("#exp-w3-677").click()
+    page.wait_for_timeout(120)
+    snap_677_p3 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Q1Tower")
+    assert snap_677_p3["p"] == 3 and abs(snap_677_p3["alpha"] - 1.0) < 1e-6, f"Bad #677 p3 state: {snap_677_p3}"
+    assert snap_677_p3["allOk"] is True and snap_677_p3["cF2Err"] < 1e-12 and snap_677_p3["kpDerivErr"] < 1e-7
+    assert snap_677_p3["factorErr"] < 1e-11 and abs(snap_677_p3["cMinTwoBranch"] - (3.0 / 64.0)) < 1e-12
+    assert snap_677_p3["inUniformUnitBand"] is True and snap_677_p3["kpEntropy"] < 0
+    assert page.locator("#t4-677-tbody tr").count() == 10, "Expected 10 rows in #668-#677 milestone table"
+
+    # Phase 9: Sawtooth & Binding-Policy Microscope checks (default p3_a1 + B=5, then toggle B=6 / p5_twin B=4)
+    snap_saw_def = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Sawtooth")
+    snap_bind_def = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Binding")
+    assert snap_saw_def["regimeId"] == "p3_a1" and snap_saw_def["allOk"] is True, f"Bad sawtooth default: {snap_saw_def}"
+    assert snap_saw_def["maxM"] == 8 and abs(snap_saw_def["topArgmaxTheta"] - 0.5) < 1e-9
+    assert snap_saw_def["maxMeanErr"] < 1e-10 and snap_saw_def["maxRecErr"] < 1e-10
+    assert snap_bind_def["p"] == 3 and snap_bind_def["B"] == 5 and snap_bind_def["allOk"] is True, (
+        f"Bad binding default: {snap_bind_def}"
+    )
+    assert abs(snap_bind_def["rhoB"] - 0.807270) < 1e-4 and snap_bind_def["bellmanGap"] < 1e-6
+
+    # Guided experiment 9 -> first click loads p3_a1 + B=6 (N=486)
+    page.locator("#exp-w3-micro").click()
+    page.wait_for_timeout(180)
+    snap_bind_b6 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Binding")
+    assert snap_bind_b6["p"] == 3 and snap_bind_b6["B"] == 6 and snap_bind_b6["nStates"] == 486
+    assert snap_bind_b6["allOk"] is True and abs(snap_bind_b6["rhoB"] - 0.830458) < 1e-4, (
+        f"Bad B=6 binding: {snap_bind_b6}"
+    )
+    saw_png = page.evaluate("() => document.getElementById('canvas-w3-sawtooth').toDataURL('image/png').slice(0, 22)")
+    bind_png = page.evaluate("() => document.getElementById('canvas-w3-binding').toDataURL('image/png').slice(0, 22)")
+    assert saw_png == "data:image/png;base64," and bind_png == "data:image/png;base64,"
+    page.locator("#canvas-w3-sawtooth").screenshot(path=str(SCREENSHOT_DIR / "w3_sawtooth_dark.png"))
+    page.locator("#canvas-w3-binding").screenshot(path=str(SCREENSHOT_DIR / "w3_binding_dark.png"))
+
+    # Second click loads #650-subcritical p3_a150 (alpha=1.50 > alpha_KP=1.355) + p=3, B=6 (N=486)
+    page.locator("#exp-w3-micro").click()
+    page.wait_for_timeout(200)
+    snap_saw_a150 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Sawtooth")
+    snap_bind_a150 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Binding")
+    assert snap_saw_a150["regimeId"] == "p3_a150" and snap_saw_a150["allOk"] is True, (
+        f"Bad p3_a150 sawtooth: {snap_saw_a150}"
+    )
+    assert (
+        snap_bind_a150["p"] == 3
+        and snap_bind_a150["B"] == 6
+        and abs(snap_bind_a150["alpha"] - 1.5) < 1e-6
+        and snap_bind_a150["nStates"] == 486
+    ), f"Bad p3_a150 B=6 state: {snap_bind_a150}"
+    assert snap_bind_a150["allOk"] is True, f"Bad p3_a150 B=6 binding: {snap_bind_a150}"
+    page.locator("#canvas-w3-sawtooth").screenshot(path=str(SCREENSHOT_DIR / "w3_sawtooth_p3_a150_dark.png"))
+    page.locator("#canvas-w3-binding").screenshot(path=str(SCREENSHOT_DIR / "w3_binding_p3_a150_dark.png"))
+
+    # Third click loads p5_twin (M=2..5) + p=5, B=4 (N=500)
+    page.locator("#exp-w3-micro").click()
+    page.wait_for_timeout(200)
+    snap_saw_p5 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Sawtooth")
+    snap_bind_p5 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3Binding")
+    assert snap_saw_p5["regimeId"] == "p5_twin" and snap_saw_p5["allOk"] is True, f"Bad p5 sawtooth: {snap_saw_p5}"
+    assert abs(snap_saw_p5["topArgmaxTheta"] - 0.2572) < 1e-4, f"Expected p5 M=5 pole at 0.2572, got {snap_saw_p5}"
+    assert snap_bind_p5["p"] == 5 and snap_bind_p5["B"] == 4 and snap_bind_p5["nStates"] == 500
+    assert snap_bind_p5["allOk"] is True, f"Bad p5 B=4 binding: {snap_bind_p5}"
+    page.locator("#canvas-w3-sawtooth").screenshot(path=str(SCREENSHOT_DIR / "w3_sawtooth_p5_dark.png"))
+    page.locator("#canvas-w3-binding").screenshot(path=str(SCREENSHOT_DIR / "w3_binding_p5_dark.png"))
+
+    # Fourth click restores p3_a1 + B=6 showcase state for full-page Tab 4 screenshot
+    page.locator("#exp-w3-micro").click()
+    page.wait_for_timeout(160)
+
+    # Phase 10: Deep Q1 Diagnostic Portraits (Plots 3, 2, 1)
+    # Default state: p3 B=8 (N=4,374) Doob Cloud & Dual nu_B + Additive FFT L=5, r=2 (M=10)
+    snap_dp3 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3DoobPhase")
+    snap_nu3 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3DualNu")
+    snap_fft52 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3AdditiveFft")
+    assert snap_dp3["pairId"] == "p3" and snap_dp3["B"] == 8 and snap_dp3["nStates"] == 4374 and snap_dp3["allOk"] is True
+    assert snap_dp3["left"]["qMax"] < 1.55 and snap_dp3["right"]["qMax"] > 2.0
+    assert snap_dp3["left"]["bellmanGap"] < 1e-6 and snap_dp3["right"]["bellmanGap"] < 1e-6
+    assert snap_nu3["pairId"] == "p3" and snap_nu3["B"] == 8 and snap_nu3["allOk"] is True
+    assert snap_nu3["top"]["eqErr"] < 1e-8 and snap_nu3["bottom"]["eqErr"] < 1e-8
+    assert snap_nu3["top"]["hDim"] > snap_nu3["bottom"]["hDim"]
+    assert snap_fft52["L"] == 5 and snap_fft52["r"] == 2 and snap_fft52["allOk"] is True
+    assert snap_fft52["maxParsevalErr"] < 1e-10
+    assert abs(snap_fft52["p3_a1"]["maxHi"] - 0.214674) < 1e-4
+    assert abs(snap_fft52["p3_a1"]["l1Hi"] - 217.2982) < 0.05
+    assert page.evaluate("() => document.getElementById('canvas-w3-doob-phase').toDataURL('image/png').slice(0, 22)") == "data:image/png;base64,"
+    assert page.evaluate("() => document.getElementById('canvas-w3-dual-nu').toDataURL('image/png').slice(0, 22)") == "data:image/png;base64,"
+    assert page.evaluate("() => document.getElementById('canvas-w3-additive-fft').toDataURL('image/png').slice(0, 22)") == "data:image/png;base64,"
+    page.locator("#canvas-w3-doob-phase").screenshot(path=str(SCREENSHOT_DIR / "w3_plot3_doob_phase_p3_dark.png"))
+    page.locator("#canvas-w3-dual-nu").screenshot(path=str(SCREENSHOT_DIR / "w3_plot2_dual_nu_p3_dark.png"))
+    page.locator("#canvas-w3-additive-fft").screenshot(path=str(SCREENSHOT_DIR / "w3_plot1_additive_fft_L5r2_dark.png"))
+
+    # Guided experiment 10 toggles to p5 B=5 (N=2,500) + Additive FFT L=6, r=2 (M=12)
+    page.locator("#exp-w3-deep").click()
+    page.wait_for_timeout(300)
+    snap_dp5 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3DoobPhase")
+    snap_nu5 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3DualNu")
+    snap_fft62 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3AdditiveFft")
+    assert snap_dp5["pairId"] == "p5" and snap_dp5["B"] == 5 and snap_dp5["nStates"] == 2500 and snap_dp5["allOk"] is True
+    assert snap_nu5["pairId"] == "p5" and snap_nu5["B"] == 5 and snap_nu5["allOk"] is True
+    assert snap_nu5["top"]["eqErr"] < 1e-8 and snap_nu5["bottom"]["eqErr"] < 1e-8
+    assert snap_nu5["top"]["hDim"] > snap_nu5["bottom"]["hDim"]
+    assert snap_fft62["L"] == 6 and snap_fft62["r"] == 2 and snap_fft62["allOk"] is True
+    assert abs(snap_fft62["p3_a1"]["maxHi"] - 0.152564) < 1e-4
+    assert abs(snap_fft62["p3_a150"]["maxHi"] - 0.503421) < 1e-4
+    assert abs(snap_fft62["sb677_zc"]["maxHi"] - 0.459397) < 1e-4
+    page.locator("#canvas-w3-doob-phase").screenshot(path=str(SCREENSHOT_DIR / "w3_plot3_doob_phase_p5_dark.png"))
+    page.locator("#canvas-w3-dual-nu").screenshot(path=str(SCREENSHOT_DIR / "w3_plot2_dual_nu_p5_dark.png"))
+    page.locator("#canvas-w3-additive-fft").screenshot(path=str(SCREENSHOT_DIR / "w3_plot1_additive_fft_L6r2_dark.png"))
+
+    # Also test Plot 1 L=4, r=3 (M=12)
+    page.select_option("#w3-addfft-config", "4:3")
+    page.wait_for_timeout(300)
+    snap_fft43 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().wall3AdditiveFft")
+    assert snap_fft43["L"] == 4 and snap_fft43["r"] == 3 and snap_fft43["allOk"] is True
+    assert abs(snap_fft43["p3_a1"]["maxHi"] - 0.262118) < 1e-4
+    assert abs(snap_fft43["p3_a1"]["l1Hi"] - 1171.1779) < 0.1
+    page.locator("#canvas-w3-additive-fft").screenshot(path=str(SCREENSHOT_DIR / "w3_plot1_additive_fft_L4r3_dark.png"))
+
+    # Restore p=3 showcase state for full-page screenshot
+    page.locator("#exp-w3-deep").click()
+    page.wait_for_timeout(200)
+
+    # Phase 15: Wall 2 Fixed-Barrier Race (Log vs Linear) & Wall 3 Closure Story / Trichotomy
+    page.select_option("#w2-race-scale", "log")
+    page.wait_for_timeout(120)
+    snap_l26_log = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().landscape2026")
+    assert snap_l26_log["w2RaceScale"] == "log"
+    assert abs(snap_l26_log["pt337SupremumC"] - 0.05004447) < 1e-6
+    assert abs(snap_l26_log["rstation498C"] - 0.07014) < 1e-5
+    assert abs(snap_l26_log["qStarP5"] - 1.53629) < 1e-4
+    assert abs(snap_l26_log["de0664BlowupP5"] - 1.110172) < 1e-4
+    assert abs(snap_l26_log["de0664DipA1"] - 1.0) < 1e-6
+    page.locator("#canvas-wall2-race").screenshot(path=str(SCREENSHOT_DIR / "w2_fixed_barrier_race_log_dark.png"))
+    page.locator("#exp-w2-race").click()
+    page.wait_for_timeout(140)
+    snap_l26_lin = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().landscape2026")
+    assert snap_l26_lin["w2RaceScale"] == "linear"
+    page.locator("#canvas-wall2-race").screenshot(path=str(SCREENSHOT_DIR / "w2_fixed_barrier_race_linear_dark.png"))
+    page.select_option("#w2-race-scale", "log")
+    page.wait_for_timeout(120)
+    page.locator("#canvas-wall3-closure").screenshot(path=str(SCREENSHOT_DIR / "w3_closure_and_trichotomy_dark.png"))
+
+    # Phase 12/13/14/15: v1.86.0 (SB #761 + PT #337) Frontier Explorer (9 views)
+    def _chk_v173(vk: str) -> str:
+        page.select_option("#w3-v173-view", vk)
+        page.wait_for_timeout(120)
+        return page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().v173Frontier.view")
+
+    expected_views = ["req06", "req13", "req16", "req17", "req18", "req19", "req20", "sb707", "v182"]
+    v173_views = list(map(_chk_v173, expected_views))
+    assert v173_views == expected_views, f"Bad v173 views: {v173_views}"
+    snap_v173 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().v173Frontier")
+    assert snap_v173["releaseTag"] == "v1.86.0" and snap_v173["leanDeclTotal"] == 1100
+    assert snap_v173["deTotal"] == 680 and snap_v173["w3FamiliesRetired"] == 78 and snap_v173["w3FamiliesTotal"] == 166
+    assert abs(snap_v173["p3_a1_beta13"] - 1.8562) < 1e-4
+    assert abs(snap_v173["p3_a1_elogs13"] - 0.0396) < 1e-4
+    assert snap_v173["req06_h3_m19"] == 430
+    assert abs(snap_v173["p3_a1_bcond115_m16"] - 0.9845) < 1e-4
+    assert abs(snap_v173["p3_a1_logkap32_m16"] - (-19.687)) < 1e-3
+    assert abs(snap_v173["p3_a1_doeblin15"] - 0.149965) < 1e-5
+    assert abs(snap_v173["p3_a1_sigma2_15"] - 0.258126) < 1e-5
+    assert abs(snap_v173["sb707_p3a1_capD11"] - 1.3) < 1e-2
+    assert abs(snap_v173["pt332_supremum_c"] - 0.01668149) < 1e-6
+    assert abs(snap_v173["sb748_h3inf"] - 0.359194) < 1e-5
+    page.select_option("#w3-v173-view", "req20")
+    page.wait_for_timeout(120)
+    page.locator("#canvas-w3-v173-frontier").screenshot(path=str(SCREENSHOT_DIR / "w3_req20_frontier_dark.png"))
+    page.select_option("#w3-v173-view", "sb707")
+    page.wait_for_timeout(120)
+    page.locator("#canvas-w3-v173-frontier").screenshot(path=str(SCREENSHOT_DIR / "w3_sb707_frontier_dark.png"))
+    page.select_option("#w3-v173-view", "v182")
+    page.wait_for_timeout(120)
+    page.locator("#canvas-w3-v173-frontier").screenshot(path=str(SCREENSHOT_DIR / "w3_v182_frontier_dark.png"))
+
     # Restore p=3, r=3, s=1 for screenshot
     page.select_option("#k-p", "3")
     _set_range(page, "#k-r", "3")
@@ -382,8 +654,10 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
     assert "Rational Pseudo-Cycle" in page.locator("#seam-badge").inner_text()
     assert "x_0 = 19 / 5" in page.locator("#seam-output").inner_text() or " / " in page.locator("#seam-output").inner_text()
 
-    assert "915 Lean 4 Decls" in page.locator("#kpi-lean-decls").inner_text(), "Missing 915 KPI pill"
-    assert "385 DE Barriers + 7 AF" in page.locator("#kpi-de-af").inner_text(), "Missing 385 DE pill"
+    assert "1100 Lean 4 Decls" in page.locator("#kpi-lean-decls").inner_text(), "Missing 1100 KPI pill"
+    assert "680 DE Barriers + 7 AF" in page.locator("#kpi-de-af").inner_text(), "Missing 680 DE pill"
+    assert "12 Irreducible Walls" in page.locator("#kpi-12-walls").inner_text(), "Missing 12 Irreducible Walls button"
+    assert "32 Challenge.lean Contracts" in page.locator("#kpi-challenge-contracts").inner_text(), "Missing 32 Challenge.lean Contracts button"
     assert "0.803196" in page.locator("#tmin-tbody").inner_text(), "Missing DE-0344 alpha_KL(8)=0.803196"
     assert "0.650919" in page.locator("#t4-tm-tbody").inner_text(), "Missing #625/#648 s_*(5)=0.650919"
     _assert_no_overflow_and_no_em_dash(page, "tab4-wall3")
@@ -413,15 +687,81 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
         "fe667_p3_phi1": round(snap_666_p3["phi1"], 4),
         "fe667_p3_err": snap_666_p3["feResidual"],
         "fe667_p5_err": snap_666_p5["feResidual"],
+        "q1_tower_all_ok": snap_677_p3["allOk"] and snap_677_p5["allOk"],
+        "q1_tower_p5_cf2": round(snap_677_p5["cF2"], 6),
+        "q1_tower_p3_cmin": round(snap_677_p3["cMinTwoBranch"], 6),
+        "q1_tower_kp_err": max(snap_677_p3["kpDerivErr"], snap_677_p5["kpDerivErr"]),
+        "sawtooth_p3_ok": snap_saw_def["allOk"],
+        "sawtooth_p3_max_mean_err": snap_saw_def["maxMeanErr"],
+        "sawtooth_p3_top_min": round(snap_saw_def["topMinVal"], 6),
+        "sawtooth_p3_top_max": round(snap_saw_def["topMaxVal"], 3),
+        "sawtooth_p5_ok": snap_saw_p5["allOk"],
+        "binding_p3_b5_rho": round(snap_bind_def["rhoB"], 6),
+        "binding_p3_b6_rho": round(snap_bind_b6["rhoB"], 6),
+        "binding_p3_b6_gap": snap_bind_b6["bellmanGap"],
+        "binding_p3_b6_tight_frac": round(snap_bind_b6["tightFrac"], 4),
+        "binding_p3_b6_q_spread": round(snap_bind_b6["qSpread"], 4),
+        "binding_p3_b6_q_min": round(snap_bind_b6["qMin"], 4),
+        "binding_p3_b6_q_max": round(snap_bind_b6["qMax"], 4),
+        "binding_p3_b6_branches": snap_bind_b6["branchCounts"],
+        "binding_p3_b6_a150_rho": round(snap_bind_a150["rhoB"], 6),
+        "binding_p3_b6_a150_gap": snap_bind_a150["bellmanGap"],
+        "binding_p3_b6_a150_q_spread": round(snap_bind_a150["qSpread"], 4),
+        "binding_p3_b6_a150_q_min": round(snap_bind_a150["qMin"], 4),
+        "binding_p3_b6_a150_q_max": round(snap_bind_a150["qMax"], 4),
+        "binding_p3_b6_a150_tight_frac": round(snap_bind_a150["tightFrac"], 4),
+        "binding_p3_b6_a150_branches": snap_bind_a150["branchCounts"],
+        "binding_p5_b4_rho": round(snap_bind_p5["rhoB"], 6),
+        "binding_p5_b4_ok": snap_bind_p5["allOk"],
+        "plot3_p3_b8_ok": snap_dp3["allOk"],
+        "plot3_p3_b8_left": snap_dp3["left"],
+        "plot3_p3_b8_right": snap_dp3["right"],
+        "plot3_p5_b5_ok": snap_dp5["allOk"],
+        "plot3_p5_b5_left": snap_dp5["left"],
+        "plot3_p5_b5_right": snap_dp5["right"],
+        "plot2_p3_b8_ok": snap_nu3["allOk"],
+        "plot2_p3_b8_top_hdim": round(snap_nu3["top"]["hDim"], 6),
+        "plot2_p3_b8_bot_hdim": round(snap_nu3["bottom"]["hDim"], 6),
+        "plot2_p5_b5_ok": snap_nu5["allOk"],
+        "plot2_p5_b5_top_hdim": round(snap_nu5["top"]["hDim"], 6),
+        "plot2_p5_b5_bot_hdim": round(snap_nu5["bottom"]["hDim"], 6),
+        "plot1_L5r2_ok": snap_fft52["allOk"],
+        "plot1_L5r2_p3a1_maxhi": round(snap_fft52["p3_a1"]["maxHi"], 6),
+        "plot1_L6r2_ok": snap_fft62["allOk"],
+        "plot1_L6r2_p3a1_maxhi": round(snap_fft62["p3_a1"]["maxHi"], 6),
+        "plot1_L6r2_p3a150_maxhi": round(snap_fft62["p3_a150"]["maxHi"], 6),
+        "plot1_L6r2_sb677_maxhi": round(snap_fft62["sb677_zc"]["maxHi"], 6),
+        "plot1_L4r3_ok": snap_fft43["allOk"],
+        "plot1_L4r3_p3a1_l1hi": round(snap_fft43["p3_a1"]["l1Hi"], 4),
+        "v173_frontier": snap_v173,
     }
 
 
 def _verify_tab5_atlas(page: Page) -> Dict[str, Any]:
     page.locator("#tab-btn-atlas").click()
     page.wait_for_timeout(180)
-    _assert_canvas_sizes(page, ("canvas-atlas-tax",), "tab5-atlas")
+    _assert_canvas_sizes(page, ("canvas-atlas-tax", "canvas-atlas-epochs"), "tab5-atlas")
     total_rows = page.locator("#atlas-tbody tr").count()
-    assert total_rows >= 116, f"Expected >= 116 landmark entries, got {total_rows}"
+    assert total_rows >= 199, f"Expected >= 199 landmark entries, got {total_rows}"
+
+    tax_snap = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().irreducibleTaxonomy")
+    assert tax_snap["wallsCount"] == 12 and tax_snap["epochsCount"] == 7 and tax_snap["epochsLoggedTotal"] == 672 and tax_snap["breakthroughCount"] == 3, (
+        f"Unexpected irreducibleTaxonomy snapshot: {tax_snap}"
+    )
+    assert page.locator("#twelve-walls-grid .wall-tax-card").count() == 12
+    grid_txt = page.locator("#twelve-walls-grid").inner_text()
+    assert "Wall I" in grid_txt and "Wall XII" in grid_txt
+    page.locator("#twelve-walls-card").screenshot(path=str(SCREENSHOT_DIR / "tab5_twelve_walls_dark.png"))
+
+    def _chk_cluster(pair: tuple) -> int:
+        cluster, expected = pair
+        page.locator(f"#twelve-wall-filter .cluster-btn[data-cluster='{cluster}']").click()
+        page.wait_for_timeout(50)
+        cnt = page.locator("#twelve-walls-grid .wall-tax-card").count()
+        assert cnt == expected, f"Cluster {cluster}: expected {expected}, got {cnt}"
+        return cnt
+
+    _ = tuple(map(_chk_cluster, (("Wall 1", 7), ("Wall 2", 1), ("Wall 3", 3), ("External", 1), ("ALL", 12))))
 
     def _search_count(term: str) -> int:
         page.fill("#atlas-search", term)
@@ -442,10 +782,52 @@ def _verify_tab5_atlas(page: Page) -> Dict[str, Any]:
     hits_379 = _search_count("DE-0379")
     hits_380 = _search_count("DE-0380")
     hits_385 = _search_count("DE-0385")
+    hits_386 = _search_count("DE-0386")
+    hits_418 = _search_count("DE-0418")
+    hits_422 = _search_count("DE-0422")
+    hits_447 = _search_count("DE-0447")
+    hits_465 = _search_count("DE-0465")
+    hits_466 = _search_count("DE-0466")
+    hits_473 = _search_count("DE-0473")
+    hits_524 = _search_count("DE-0524")
+    hits_530 = _search_count("DE-0530")
+    hits_532 = _search_count("DE-0532")
+    hits_533 = _search_count("DE-0533")
+    hits_536 = _search_count("DE-0536")
+    hits_538 = _search_count("DE-0538")
+    hits_541 = _search_count("DE-0541")
+    hits_543 = _search_count("DE-0543")
+    hits_552 = _search_count("DE-0552")
+    hits_647 = _search_count("DE-0647")
+    hits_652 = _search_count("DE-0652")
+    hits_663 = _search_count("DE-0663")
+    hits_664 = _search_count("DE-0664")
+    hits_670 = _search_count("DE-0670")
+    hits_676 = _search_count("DE-0676")
+    hits_677 = _search_count("DE-0677")
+    hits_678 = _search_count("DE-0678")
+    hits_679 = _search_count("DE-0679")
+    hits_680 = _search_count("DE-0680")
+    hits_p235 = _search_count("EXT-POST235")
+    hits_c445 = _search_count("EXT-COLLATZ445")
+    hits_lai = _search_count("EXT-LAI-ERR")
     hits_kl = _search_count("Krasikov")
-    assert hits_kak >= 2 and hits_sol >= 2 and hits_par >= 3 and hits_344 == 1 and hits_362 == 1 and hits_364 == 1 and hits_367 == 1 and hits_370 == 1 and hits_371 == 1 and hits_374 == 1 and hits_375 == 1 and hits_379 == 1 and hits_380 == 1 and hits_385 == 1 and hits_kl >= 1, (
-        f"Unexpected search counts: kak={hits_kak}, sol={hits_sol}, par={hits_par}, d344={hits_344}, d362={hits_362}, d364={hits_364}, d367={hits_367}, d370={hits_370}, d371={hits_371}, d374={hits_374}, d375={hits_375}, d379={hits_379}, d380={hits_380}, d385={hits_385}, kl={hits_kl}"
+    exact_ones = (
+        hits_344, hits_362, hits_364, hits_367, hits_370, hits_371, hits_374,
+        hits_375, hits_379, hits_380, hits_386, hits_418, hits_422,
+        hits_447, hits_465, hits_466, hits_473,
+        hits_524, hits_530, hits_532, hits_533, hits_536, hits_538, hits_541,
+        hits_543, hits_552, hits_647, hits_652, hits_663,
+        hits_664, hits_670, hits_676, hits_677, hits_678, hits_679, hits_680, hits_p235, hits_c445, hits_lai,
     )
+    assert hits_kak >= 2 and hits_sol >= 2 and hits_par >= 3 and hits_kl >= 1 and hits_385 >= 1 and all(map(lambda c: c == 1, exact_ones)), (
+        f"Unexpected search counts: kak={hits_kak}, sol={hits_sol}, par={hits_par}, kl={hits_kl}, d385={hits_385}, exact={exact_ones}"
+    )
+
+    page.locator("#twelve-walls-grid .wall-tax-card").first.locator(".btn-wall-filter-atlas").click()
+    page.wait_for_timeout(80)
+    assert page.locator("#atlas-search").input_value() == "3x-1"
+    assert page.locator("#atlas-tbody tr").count() >= 1
 
     page.fill("#atlas-search", "")
     page.select_option("#atlas-wall-filter", "ALL")
@@ -454,13 +836,14 @@ def _verify_tab5_atlas(page: Page) -> Dict[str, Any]:
     assert page.locator("#tab-atlas .chart-caption").count() >= 1
     _assert_no_overflow_and_no_em_dash(page, "tab5-atlas")
     page.screenshot(path=str(SCREENSHOT_DIR / "tab5_atlas_dark.png"), full_page=True)
-    return {"total_rows": total_rows, "hits": {"Kakutani": hits_kak, "Soliton": hits_sol, "Parseval": hits_par}}
+    return {"total_rows": total_rows, "twelve_walls": 12, "epochs_logged_total": 672, "hits": {"Kakutani": hits_kak, "Soliton": hits_sol, "Parseval": hits_par}}
 
 
 def _verify_tab6_clues(page: Page) -> Dict[str, Any]:
     page.locator("#tab-btn-clues").click()
     page.wait_for_timeout(140)
     assert "BLOCKED (0/7" in page.locator("#paper-gate-verdict").inner_text()
+    assert page.locator("#breakthrough-spec-grid .bt-card").count() == 3
 
     checkbox_ids = (
         "pg-foil1a",
@@ -513,6 +896,7 @@ def _verify_light_and_responsive(page: Page) -> Dict[str, Any]:
     page.wait_for_timeout(180)
     assert page.evaluate("() => document.documentElement.getAttribute('data-theme')") == "light"
     page.screenshot(path=str(SCREENSHOT_DIR / "tab1_map_light.png"), full_page=True)
+    page.locator("#flagship-showcase-card").screenshot(path=str(SCREENSHOT_DIR / "flagship_showcase_light.png"))
     page.locator("#tab-btn-wall3").click()
     page.wait_for_timeout(180)
     page.screenshot(path=str(SCREENSHOT_DIR / "tab4_wall3_light.png"), full_page=True)

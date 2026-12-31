@@ -248,7 +248,7 @@ private lemma glide_telescope_spec {x₀ a : ℕ}
               rw [show orbitRunU x₀ a + (M + 1) = (orbitRunU x₀ a + M) + 1 by omega, pow_succ']; ring
       exact ⟨by omega, hdrop', ⟨D_next, hodd_next, by rwa [hgt_succ], by rwa [hgt_succ]⟩⟩
 
-private lemma orbit_one_step_alt_bound {x₀ n : ℕ} (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) :
+lemma orbit_one_step_alt_bound {x₀ n : ℕ} (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) :
     let α : ℝ := Real.log 3 / Real.log 2
     orbitLogAlt x₀ (n + 1) ≤
       α * orbitLogAlt x₀ n - (α - 1) * (orbitLogAlt x₀ n - (orbitRunU x₀ n : ℝ)) -
@@ -289,7 +289,7 @@ private lemma orbit_two_step_bidir_alt_bound {x₀ n : ℕ} (hx₀_pos : 1 ≤ x
   rw [h0.2.2.2.2.2.2.2.2.1, h2.2.2.2.2.2.2.2.2.1]
   exact hbi
 
-private lemma orbitLogAlt_le_of_u1_chain {x₀ s : ℕ} (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) :
+lemma orbitLogAlt_le_of_u1_chain {x₀ s : ℕ} (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) :
     ∀ d : ℕ, (∀ j < d, orbitRunU x₀ (s + j) = 1) → orbitLogAlt x₀ (s + d) ≤ orbitLogAlt x₀ s := by
   intro d; induction d with
   | zero => intro _; rfl
@@ -305,7 +305,7 @@ private lemma orbitLogAlt_le_of_u1_chain {x₀ s : ℕ} (hx₀_pos : 1 ≤ x₀)
         simpa [Nat.add_assoc] using hlg
       exact hlg'.trans (ih (fun j hj => hu j (by omega)))
 
-private lemma glide_log_bounds {x₀ a M : ℕ}
+lemma glide_log_bounds {x₀ a M : ℕ}
     (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1)
     (hgl : ∀ j < M, orbitRunU x₀ (a + 1 + j) = 1 ∧ 3 ≤ valleyState x₀ (a + 1 + j))
     (h3b : 3 ≤ valleyState x₀ (a + 1 + M)) :
@@ -569,7 +569,7 @@ lemma single_step_time_le_three_alt {x₀ n : ℕ} (hx₀_pos : 1 ≤ x₀) (hx�
   push_cast
   nlinarith only [hdiv, e1, e2, hA_eq, hq_nn, hα_hi, hdrift.2.1]
 
-private lemma gap_time_bound {x₀ a b : ℕ}
+lemma gap_time_bound {x₀ a b : ℕ}
     (hx₀_pos : 1 ≤ x₀) (hx₀_odd : x₀ % 2 = 1) (hab : a < b)
     (h3 : ∀ m ≤ b, 3 ≤ valleyState x₀ m)
     (hmid : ∀ j, a < j → j < b → orbitRunU x₀ j = 1) :

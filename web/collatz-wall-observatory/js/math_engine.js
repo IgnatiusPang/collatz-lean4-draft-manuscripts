@@ -2071,6 +2071,1281 @@
     };
   }
 
+  /* ---------------- #668-#677 Q1 Tower, 4-Regime Gate & Decoupling Oracle ---------------- */
+
+  function lsBranchingFactor674(p, q, s) {
+    return Math.pow(p, s - 1) * Math.pow(1 - q, s) / (1 - Math.pow(q, s));
+  }
+
+  function kpEntropy674(p, q) {
+    return Math.log(p * (1 - q)) + (q / (1 - q)) * Math.log(q);
+  }
+
+  function treeDoubling3At671(alpha) {
+    var t = Math.pow(2, alpha);
+    var t2 = t * t;
+    var t3 = t2 * t;
+    var t4 = t2 * t2;
+    var denom = t4 + t2 + 1;
+    var factorErr = Math.abs(denom - (t2 - t + 1) * (t2 + t + 1));
+    var rLo = (3 * t) / denom;
+    var rMid = (3 * t3) / denom;
+    var rHi = (3 * (t4 - t3 + t2 - t + 1)) / denom;
+    var cMin = 3 * (t - 1) * Math.pow(2, -6 * alpha);
+    return { t: t, denom: denom, factorErr: factorErr, rLo: rLo, rMid: rMid, rHi: rHi, cMin: cMin };
+  }
+
+  function computeQ1Tower668To677(pIn, alphaIn) {
+    var p = Number(pIn);
+    if (p !== 3 && p !== 5 && p !== 7 && p !== 11) p = 3;
+    var alpha = Math.max(0.30, Math.min(2.20, Number(alphaIn) || 1.0));
+    var q = Math.pow(2, -alpha);
+    var cF2 = (p * (1 - q)) / (1 + q);
+    var cF2Err = Math.abs(lsBranchingFactor674(p, q, 2) - cF2);
+    var kpEntropy = kpEntropy674(p, q);
+    var h = 1e-6;
+    var fdDeriv = (Math.log(lsBranchingFactor674(p, q, 1 + h)) - Math.log(lsBranchingFactor674(p, q, 1 - h))) / (2 * h);
+    var kpDerivErr = Math.abs(fdDeriv - kpEntropy);
+    var l2Diverges = cF2 > 1.0;
+
+    var td = treeDoubling3At671(alpha);
+    var inUniformUnitBand = alpha <= 1.0
+      ? (td.rLo >= 2 / 7 - 1e-12 && td.rMid <= 11 / 7 + 1e-12 && td.rHi <= 11 / 7 + 1e-12)
+      : true;
+
+    var defs = [
+      { id: "p3_a1", label: "p3_a1", p: 3, alpha: 1.0, phase: "Unfrozen", role: "Target (Q1 open)" },
+      { id: "p5_twin", label: "p5_twin", p: 5, alpha: 0.65091864, phase: "Unfrozen", role: "Positive control" },
+      { id: "p3_a2", label: "p3_a2", p: 3, alpha: 2.0, phase: "Frozen", role: "Negative control" },
+      { id: "p5_a1", label: "p5_a1", p: 5, alpha: 1.0, phase: "Frozen", role: "Negative control" }
+    ];
+    var regimes = defs.map(function (d) {
+      var qd = Math.pow(2, -d.alpha);
+      var kpd = kpEntropy674(d.p, qd);
+      var cf2d = (d.p * (1 - qd)) / (1 + qd);
+      return {
+        id: d.id,
+        label: d.label,
+        p: d.p,
+        alpha: d.alpha,
+        phase: d.phase,
+        role: d.role,
+        kpEntropy: kpd,
+        cF2: cf2d,
+        l2Diverges: cf2d > 1.0
+      };
+    });
+    var fourRegimeKpSeparates =
+      regimes[0].kpEntropy < 0 &&
+      regimes[1].kpEntropy < 0 &&
+      regimes[2].kpEntropy > 0 &&
+      regimes[3].kpEntropy > 0;
+    var p5TwinL2Diverges = regimes[1].cF2 > 1.0;
+
+    var eW2 = 10099 / 10000;
+    var z2Cap = 20198 / 19901;
+    var tauNegAtQ2 = Math.log(100);
+
+    var allOk =
+      (cF2Err < 1e-12) &&
+      (kpDerivErr < 1e-7) &&
+      (td.factorErr < 1e-11) &&
+      inUniformUnitBand &&
+      fourRegimeKpSeparates &&
+      p5TwinL2Diverges;
+
+    return {
+      p: p,
+      alpha: alpha,
+      q: q,
+      cF2: cF2,
+      cF2Err: cF2Err,
+      kpEntropy: kpEntropy,
+      kpDerivErr: kpDerivErr,
+      l2Diverges: l2Diverges,
+      rLo3: td.rLo,
+      rMid3: td.rMid,
+      rHi3: td.rHi,
+      factorErr: td.factorErr,
+      cMinTwoBranch: td.cMin,
+      inUniformUnitBand: inUniformUnitBand,
+      regimes: regimes,
+      fourRegimeKpSeparates: fourRegimeKpSeparates,
+      p5TwinL2Diverges: p5TwinL2Diverges,
+      eW2: eW2,
+      z2Cap: z2Cap,
+      tauNegAtQ2: tauNegAtQ2,
+      allOk: allOk
+    };
+  }
+
+  /* ---------------- Phase 9: O(d) Cyclic Solver, Sawtooth Tower & Binding Policy ---------------- */
+
+  function cycGeomApplyFast(arrIn, dCyc, we, coeff) {
+    var out = new Float64Array(dCyc);
+    var s0 = 0;
+    for (var t = dCyc - 1; t >= 0; t -= 1) {
+      s0 = arrIn[t] + we * s0;
+    }
+    var wePow = Math.pow(we, dCyc);
+    var denom = 1 - wePow;
+    if (!(denom > 0) || !isFinite(denom)) denom = 1;
+    out[0] = (coeff / denom) * s0;
+    for (var i = dCyc - 1; i >= 1; i -= 1) {
+      out[i] = coeff * arrIn[i] + we * out[(i + 1) % dCyc];
+    }
+    var recErr = dCyc > 1 ? Math.abs(out[0] - (coeff * arrIn[0] + we * out[1])) : 0;
+    return { values: out, recErr: recErr };
+  }
+
+  function klStepFast(p, lv, hPrev, we, cOd) {
+    var modQ = Math.pow(p, lv);
+    var prevQ = Math.pow(p, lv - 1);
+    var inv2 = (modQ + 1) / 2;
+    var cycInfo = buildPow2Cycle(p, lv);
+    var dCyc = cycInfo.dCyc;
+    var rhsCyc = new Float64Array(dCyc);
+    for (var w = 1; w < prevQ; w += 1) {
+      if (w % p === 0) continue;
+      var dst = ((p * w + 1) * inv2) % modQ;
+      rhsCyc[cycInfo.dl[dst]] += hPrev[w];
+    }
+    var solved = cycGeomApplyFast(rhsCyc, dCyc, we, cOd);
+    var y = solved.values;
+    var hArr = new Float64Array(modQ);
+    var log2Cyc = new Float64Array(dCyc);
+    var minVal = Infinity;
+    var maxVal = -Infinity;
+    var minRes = 1;
+    var maxRes = 1;
+    var argminK = 0;
+    var argmaxK = 0;
+    var sum = 0;
+    for (var k = 0; k < dCyc; k += 1) {
+      var res = cycInfo.cyc[k];
+      var val = y[k];
+      hArr[res] = val;
+      log2Cyc[k] = Math.log2(Math.max(val, 1e-300));
+      sum += val;
+      if (val < minVal) {
+        minVal = val;
+        minRes = res;
+        argminK = k;
+      }
+      if (val > maxVal) {
+        maxVal = val;
+        maxRes = res;
+        argmaxK = k;
+      }
+    }
+    return {
+      M: lv,
+      dCyc: dCyc,
+      hArr: hArr,
+      cyc: cycInfo.cyc,
+      dl: cycInfo.dl,
+      log2Cyc: log2Cyc,
+      minVal: minVal,
+      maxVal: maxVal,
+      minRes: minRes,
+      maxRes: maxRes,
+      argminK: argminK,
+      argmaxK: argmaxK,
+      argminTheta: argminK / dCyc,
+      argmaxTheta: argmaxK / dCyc,
+      meanErr: Math.abs((sum / dCyc) - 1),
+      recErr: solved.recErr
+    };
+  }
+
+  function buildSeededCascadeLog2(p, depth, targetLen) {
+    /* Deterministic seeded unit-mean p-ary Mandelbrot cascade (no (2,3) halving pole) */
+    var mults = p === 3 ? [0.45, 1.0, 1.55] : [0.4, 0.7, 1.0, 1.3, 1.6];
+    var out = new Float64Array(targetLen);
+    var state = 677;
+    function nextRand() {
+      state = (state * 1664525 + 1013904223) >>> 0;
+      return state / 4294967296;
+    }
+    var nLeaves = Math.pow(p, depth);
+    var vals = new Float64Array(nLeaves);
+    vals[0] = 1;
+    var curLen = 1;
+    for (var lv = 0; lv < depth; lv += 1) {
+      for (var i = curLen - 1; i >= 0; i -= 1) {
+        var base = vals[i];
+        var perm = Math.floor(nextRand() * p);
+        for (var j = 0; j < p; j += 1) {
+          vals[i * p + j] = base * mults[(j + perm) % p];
+        }
+      }
+      curLen *= p;
+    }
+    var sum = 0;
+    for (var si = 0; si < nLeaves; si += 1) sum += vals[si];
+    var mean = sum / nLeaves;
+    for (var k = 0; k < targetLen; k += 1) {
+      var idx = Math.floor((k / targetLen) * nLeaves);
+      if (idx >= nLeaves) idx = nLeaves - 1;
+      out[k] = Math.log2(Math.max(vals[idx] / mean, 1e-300));
+    }
+    return out;
+  }
+
+  var SAWTOOTH_REGIMES = {
+    p3_a1: { p: 3, alpha: 1.0, maxM: 8, label: "p=3, alpha=1.00 (Unfrozen Q1 target)", coldMod: 9, coldRes: 7 },
+    p5_twin: { p: 5, alpha: 0.65091864, maxM: 5, label: "p=5, alpha=s*(5)=0.6509 (Unfrozen positive control)", coldMod: 25, coldRes: 11 },
+    p3_a150: { p: 3, alpha: 1.50, maxM: 8, label: "p=3, alpha=1.50 (#650-subcritical)", coldMod: 9, coldRes: 7 },
+    p3_a2: { p: 3, alpha: 2.00, maxM: 8, label: "p=3, alpha=2.00 (Frozen negative control)", coldMod: 9, coldRes: 7 },
+    p5_a1: { p: 5, alpha: 1.00, maxM: 5, label: "p=5, alpha=1.00 (Frozen negative control)", coldMod: 25, coldRes: 11 }
+  };
+
+  function computeDiscreteLogSawtoothTower(regimeId) {
+    var key = SAWTOOTH_REGIMES[regimeId] ? regimeId : "p3_a1";
+    var cfg = SAWTOOTH_REGIMES[key];
+    var p = cfg.p;
+    var alpha = cfg.alpha;
+    var maxM = cfg.maxM;
+    var we = Math.pow(2, -alpha);
+    var cOd = p * (1 - we);
+
+    var ones1 = new Float64Array(p);
+    for (var u = 1; u < p; u += 1) ones1[u] = 1;
+    var h2Seed = klStepFast(p, 2, ones1, we, cOd).hArr;
+    var hPrev = new Float64Array(p);
+    for (var u1 = 1; u1 < p; u1 += 1) {
+      var sm = 0;
+      for (var j = 0; j < p; j += 1) sm += h2Seed[u1 + j * p];
+      hPrev[u1] = sm / p;
+    }
+
+    var levels = [];
+    var maxMeanErr = 0;
+    var maxRecErr = 0;
+    for (var lv = 2; lv <= maxM; lv += 1) {
+      var step = klStepFast(p, lv, hPrev, we, cOd);
+      hPrev = step.hArr;
+      if (step.meanErr > maxMeanErr) maxMeanErr = step.meanErr;
+      if (step.recErr > maxRecErr) maxRecErr = step.recErr;
+      var coldTroughFracs = [];
+      var maxMarkers = 36;
+      for (var k = 0; k < step.dCyc; k += 1) {
+        if ((step.cyc[k] % cfg.coldMod) === cfg.coldRes) {
+          if (coldTroughFracs.length < maxMarkers) coldTroughFracs.push(k / step.dCyc);
+        }
+      }
+      var modLv = Math.pow(p, lv);
+      var yStarLv = Number(posMod(-modInvBig(BigInt(p - 2), BigInt(modLv)), BigInt(modLv)));
+      var poleTheta = step.dl[yStarLv] / step.dCyc;
+      levels.push({
+        M: step.M,
+        dCyc: step.dCyc,
+        log2Vals: step.log2Cyc,
+        minVal: step.minVal,
+        maxVal: step.maxVal,
+        minRes: step.minRes,
+        maxRes: step.maxRes,
+        yStar: yStarLv,
+        poleTheta: poleTheta,
+        argminK: step.argminK,
+        argmaxK: step.argmaxK,
+        argminTheta: step.argminTheta,
+        argmaxTheta: step.argmaxTheta,
+        meanErr: step.meanErr,
+        recErr: step.recErr,
+        coldTroughFracs: coldTroughFracs
+      });
+    }
+
+    var topRow = levels[levels.length - 1];
+    var cascadeLog2 = buildSeededCascadeLog2(p, p === 3 ? 7 : 4, topRow.dCyc);
+    var allMeanOk = maxMeanErr < 1e-10;
+    var poleAtYStar = Math.abs(topRow.argmaxTheta - topRow.poleTheta) < 1e-9;
+    var allOk = allMeanOk && poleAtYStar && maxRecErr < 1e-10;
+
+    return {
+      regimeId: key,
+      label: cfg.label,
+      p: p,
+      alpha: alpha,
+      maxM: maxM,
+      coldMod: cfg.coldMod,
+      coldRes: cfg.coldRes,
+      levels: levels,
+      cascadeLog2: cascadeLog2,
+      topMinVal: topRow.minVal,
+      topMaxVal: topRow.maxVal,
+      topMinRes: topRow.minRes,
+      topYStar: topRow.yStar,
+      topPoleTheta: topRow.poleTheta,
+      topArgminTheta: topRow.argminTheta,
+      topArgmaxTheta: topRow.argmaxTheta,
+      maxMeanErr: maxMeanErr,
+      maxRecErr: maxRecErr,
+      allMeanOk: allMeanOk,
+      poleAtHalf: poleAtYStar,
+      allOk: allOk
+    };
+  }
+
+  function computeBindingPolicyPortrait(pIn, bIn, alphaIn) {
+    var rawP = pIn | 0;
+    var p = rawP === 5 ? 5 : 3;
+    var maxB = p === 5 ? 4 : 6;
+    var B = Math.max(2, Math.min(maxB, bIn | 0));
+    var alpha = Math.max(0.40, Math.min(2.00, Number(alphaIn) || 1.0));
+    var we = Math.pow(2, -alpha);
+    var cOd = p * (1 - we);
+
+    /* Exact linear stationary density h_{B-1} on (Z/p^B Z)^x */
+    var ones1 = new Float64Array(p);
+    for (var o = 1; o < p; o += 1) ones1[o] = 1;
+    var h2Seed = klStepFast(p, 2, ones1, we, cOd).hArr;
+    var hCur = new Float64Array(p);
+    for (var u1 = 1; u1 < p; u1 += 1) {
+      var sm = 0;
+      for (var jj = 0; jj < p; jj += 1) sm += h2Seed[u1 + jj * p];
+      hCur[u1] = sm / p;
+    }
+    for (var lv = 2; lv <= B; lv += 1) {
+      hCur = klStepFast(p, lv, hCur, we, cOd).hArr;
+    }
+
+    var pB = Math.pow(p, B);
+    var pBp1 = pB * p;
+    var inv2 = (pBp1 + 1) / 2;
+    var cycB = buildPow2Cycle(p, B);
+    var cycBp1 = buildPow2Cycle(p, B + 1);
+    var nU = cycB.dCyc;
+    var dCyc = cycBp1.dCyc;
+
+    /* States ordered along halving circle u = 2^k mod p^B (so u = -1 sits at k = nU/2) */
+    var uList = new Int32Array(nU);
+    var destPos = new Int32Array(nU);
+    var liftPos = new Array(nU);
+    var piB = new Float64Array(nU);
+    var hPrevArr = new Float64Array(nU);
+    for (var k = 0; k < nU; k += 1) {
+      var u = cycB.cyc[k];
+      uList[k] = u;
+      hPrevArr[k] = hCur[u];
+      piB[k] = hCur[u] / nU;
+      var kid = ((p * u + 1) * inv2) % pBp1;
+      destPos[k] = cycBp1.dl[kid];
+      var rowL = new Int32Array(p);
+      for (var j = 0; j < p; j += 1) {
+        rowL[j] = cycBp1.dl[u + j * pB];
+      }
+      liftPos[k] = rowL;
+    }
+
+    /* Initialise v with h_{B-1} so value iteration converges rapidly */
+    var v = new Float64Array(nU);
+    var maxInit = 0;
+    for (var i0 = 0; i0 < nU; i0 += 1) {
+      v[i0] = Math.max(hPrevArr[i0], 1e-6);
+      if (v[i0] > maxInit) maxInit = v[i0];
+    }
+    for (var i1 = 0; i1 < nU; i1 += 1) v[i1] /= maxInit;
+
+    var rhsCyc = new Float64Array(dCyc);
+    var vNext = new Float64Array(nU);
+    var muLo = 0;
+    var muHi = 0;
+    for (var it = 0; it < 700; it += 1) {
+      rhsCyc.fill(0);
+      for (var wi = 0; wi < nU; wi += 1) {
+        rhsCyc[destPos[wi]] = v[wi];
+      }
+      var fw = cycGeomApplyFast(rhsCyc, dCyc, we, cOd).values;
+      var mx = 0;
+      muLo = Infinity;
+      muHi = 0;
+      for (var ui = 0; ui < nU; ui += 1) {
+        var rowU = liftPos[ui];
+        var mn = fw[rowU[0]];
+        for (var j2 = 1; j2 < p; j2 += 1) {
+          var cand = fw[rowU[j2]];
+          if (cand < mn) mn = cand;
+        }
+        vNext[ui] = mn;
+        if (mn > mx) mx = mn;
+        var rat = mn / Math.max(v[ui], 1e-300);
+        if (rat < muLo) muLo = rat;
+        if (rat > muHi) muHi = rat;
+      }
+      for (var un = 0; un < nU; un += 1) {
+        v[un] = mx > 0 ? (vNext[un] / mx) : vNext[un];
+      }
+      if ((muHi - muLo) < 1e-13) break;
+    }
+
+    /* Normalise v so E_{pi_{B-1}}[q_B] = 1 */
+    var qSum = 0;
+    for (var qs = 0; qs < nU; qs += 1) {
+      qSum += piB[qs] * (v[qs] / Math.max(hPrevArr[qs], 1e-300));
+    }
+    for (var qn = 0; qn < nU; qn += 1) v[qn] /= qSum;
+
+    rhsCyc.fill(0);
+    for (var wf = 0; wf < nU; wf += 1) rhsCyc[destPos[wf]] = v[wf];
+    var fwFinal = cycGeomApplyFast(rhsCyc, dCyc, we, cOd).values;
+
+    var bindBranch = new Int32Array(nU);
+    var runnerUpSlack = new Float64Array(nU);
+    var qVals = new Float64Array(nU);
+    var isColdTrough = new Array(nU);
+    var branchCounts = new Array(p);
+    for (var bc = 0; bc < p; bc += 1) branchCounts[bc] = 0;
+
+    var coldMod = p === 3 ? 9 : 25;
+    var coldRes = p === 3 ? 7 : 11;
+    var qMin = Infinity;
+    var qMax = 0;
+    var tightCount = 0;
+    var maxSlack = 0;
+    var slacksSorted = [];
+    var rLo = Infinity;
+    var rHi = 0;
+
+    for (var ki = 0; ki < nU; ki += 1) {
+      var lRow = liftPos[ki];
+      var bestJ = 0;
+      var bestVal = Infinity;
+      var secondVal = Infinity;
+      for (var jl = 0; jl < p; jl += 1) {
+        var lvVal = fwFinal[lRow[jl]];
+        if (lvVal < bestVal) {
+          secondVal = bestVal;
+          bestVal = lvVal;
+          bestJ = jl;
+        } else if (lvVal < secondVal) {
+          secondVal = lvVal;
+        }
+      }
+      bindBranch[ki] = bestJ;
+      branchCounts[bestJ] += 1;
+      var slack = bestVal > 0 ? (secondVal / bestVal - 1) : 0;
+      runnerUpSlack[ki] = slack;
+      slacksSorted.push(slack);
+      if (slack < 0.02) tightCount += 1;
+      if (slack > maxSlack) maxSlack = slack;
+
+      var qv = v[ki] / Math.max(hPrevArr[ki], 1e-300);
+      qVals[ki] = qv;
+      if (qv < qMin) qMin = qv;
+      if (qv > qMax) qMax = qv;
+      isColdTrough[ki] = (uList[ki] % coldMod) === coldRes;
+
+      var rr = bestVal / Math.max(v[ki], 1e-300);
+      if (rr < rLo) rLo = rr;
+      if (rr > rHi) rHi = rr;
+    }
+
+    slacksSorted.sort(function (a, b) { return a - b; });
+    var medianSlack = slacksSorted[Math.floor(slacksSorted.length / 2)];
+    var rhoB = 0.5 * (rLo + rHi);
+    var bellmanGap = rHi - rLo;
+    var qSpread = qMax / Math.max(qMin, 1e-300);
+
+    var yStarB = Number(posMod(-modInvBig(BigInt(p - 2), BigInt(pB)), BigInt(pB)));
+    var poleThetaB = cycB.dl[yStarB] / nU;
+
+    return {
+      p: p,
+      B: B,
+      alpha: alpha,
+      nStates: nU,
+      yStarB: yStarB,
+      poleThetaB: poleThetaB,
+      rhoB: rhoB,
+      bOneMinusRho: B * (1 - rhoB),
+      bellmanGap: bellmanGap,
+      bindBranch: bindBranch,
+      runnerUpSlack: runnerUpSlack,
+      qVals: qVals,
+      isColdTrough: isColdTrough,
+      qMin: qMin,
+      qMax: qMax,
+      qSpread: qSpread,
+      branchCounts: branchCounts,
+      tightFrac: tightCount / nU,
+      medianSlack: medianSlack,
+      maxSlack: maxSlack,
+      coldMod: coldMod,
+      coldRes: coldRes,
+      allOk: (bellmanGap < 1e-6) && (rhoB > 0) && (rhoB < 1.5) && (qMin > 0)
+    };
+  }
+
+  /* ---------------- Phase 10: Deep Wall 3 Diagnostics (Plots 1, 2, 3) ---------------- */
+
+  function cycGeomApplyAdjFast(arrIn, dCyc, we, coeff) {
+    var out = new Float64Array(dCyc);
+    var s0 = 0;
+    for (var idx = 1; idx < dCyc; idx += 1) {
+      s0 = arrIn[idx] + we * s0;
+    }
+    s0 = arrIn[0] + we * s0;
+    var wePow = Math.pow(we, dCyc);
+    var denom = 1 - wePow;
+    if (!(denom > 0) || !isFinite(denom)) denom = 1;
+    out[0] = (coeff / denom) * s0;
+    for (var i = 1; i < dCyc; i += 1) {
+      out[i] = coeff * arrIn[i] + we * out[i - 1];
+    }
+    var recErr = dCyc > 1 ? Math.abs(out[0] - (coeff * arrIn[0] + we * out[dCyc - 1])) : 0;
+    return { values: out, recErr: recErr };
+  }
+
+  function vpInt(n, p) {
+    var v = n < 0 ? -n : n;
+    if (v === 0) return 999;
+    var k = 0;
+    while (v % p === 0) {
+      v = Math.floor(v / p);
+      k += 1;
+    }
+    return k;
+  }
+
+  function solveBellmanPrimalFast(pIn, bIn, alphaIn) {
+    var rawP = pIn | 0;
+    var p = rawP === 5 ? 5 : 3;
+    var maxB = p === 5 ? 5 : 9;
+    var B = Math.max(2, Math.min(maxB, bIn | 0));
+    var alpha = Math.max(0.40, Math.min(2.00, Number(alphaIn) || 1.0));
+    var we = Math.pow(2, -alpha);
+    var cOd = p * (1 - we);
+
+    var ones1 = new Float64Array(p);
+    for (var o = 1; o < p; o += 1) ones1[o] = 1;
+    var h2Seed = klStepFast(p, 2, ones1, we, cOd).hArr;
+    var hCur = new Float64Array(p);
+    for (var u1 = 1; u1 < p; u1 += 1) {
+      var sm = 0;
+      for (var jj = 0; jj < p; jj += 1) sm += h2Seed[u1 + jj * p];
+      hCur[u1] = sm / p;
+    }
+    for (var lv = 2; lv <= B; lv += 1) {
+      hCur = klStepFast(p, lv, hCur, we, cOd).hArr;
+    }
+
+    var pB = Math.pow(p, B);
+    var pBp1 = pB * p;
+    var inv2 = (pBp1 + 1) / 2;
+    var cycB = buildPow2Cycle(p, B);
+    var cycBp1 = buildPow2Cycle(p, B + 1);
+    var nU = cycB.dCyc;
+    var dCyc = cycBp1.dCyc;
+
+    var uList = new Int32Array(nU);
+    var destPos = new Int32Array(nU);
+    var liftFlat = new Int32Array(p * nU);
+    var hPrevArr = new Float64Array(nU);
+    var piB = new Float64Array(nU);
+    for (var k = 0; k < nU; k += 1) {
+      var u = cycB.cyc[k];
+      uList[k] = u;
+      hPrevArr[k] = hCur[u];
+      piB[k] = hCur[u] / nU;
+      var kid = ((p * u + 1) * inv2) % pBp1;
+      destPos[k] = cycBp1.dl[kid];
+      for (var j = 0; j < p; j += 1) {
+        liftFlat[j * nU + k] = cycBp1.dl[u + j * pB];
+      }
+    }
+
+    var v = new Float64Array(nU);
+    var maxInit = 0;
+    for (var i0 = 0; i0 < nU; i0 += 1) {
+      v[i0] = Math.max(hPrevArr[i0], 1e-6);
+      if (v[i0] > maxInit) maxInit = v[i0];
+    }
+    for (var i1 = 0; i1 < nU; i1 += 1) v[i1] /= maxInit;
+
+    var rhsCyc = new Float64Array(dCyc);
+    var vNext = new Float64Array(nU);
+    var muLo = 0;
+    var muHi = 0;
+    var maxIt = nU > 6000 ? 480 : 620;
+    var tol = nU > 6000 ? 1e-10 : 1e-11;
+    for (var it = 0; it < maxIt; it += 1) {
+      rhsCyc.fill(0);
+      for (var wi = 0; wi < nU; wi += 1) rhsCyc[destPos[wi]] = v[wi];
+      var fw = cycGeomApplyFast(rhsCyc, dCyc, we, cOd).values;
+      var mx = 0;
+      muLo = Infinity;
+      muHi = 0;
+      for (var ui = 0; ui < nU; ui += 1) {
+        var mn = fw[liftFlat[ui]];
+        for (var j2 = 1; j2 < p; j2 += 1) {
+          var cand = fw[liftFlat[j2 * nU + ui]];
+          if (cand < mn) mn = cand;
+        }
+        vNext[ui] = mn;
+        if (mn > mx) mx = mn;
+        var rat = mn / Math.max(v[ui], 1e-300);
+        if (rat < muLo) muLo = rat;
+        if (rat > muHi) muHi = rat;
+      }
+      for (var un = 0; un < nU; un += 1) v[un] = mx > 0 ? (vNext[un] / mx) : vNext[un];
+      if ((muHi - muLo) < tol) break;
+    }
+
+    var qSum = 0;
+    for (var qs = 0; qs < nU; qs += 1) {
+      qSum += piB[qs] * (v[qs] / Math.max(hPrevArr[qs], 1e-300));
+    }
+    for (var qn = 0; qn < nU; qn += 1) v[qn] /= Math.max(qSum, 1e-300);
+
+    rhsCyc.fill(0);
+    for (var wf = 0; wf < nU; wf += 1) rhsCyc[destPos[wf]] = v[wf];
+    var fwFinal = cycGeomApplyFast(rhsCyc, dCyc, we, cOd).values;
+
+    var bindBranch = new Int32Array(nU);
+    var selPos = new Int32Array(nU);
+    var qVals = new Float64Array(nU);
+    var rLo = Infinity;
+    var rHi = 0;
+    for (var ki = 0; ki < nU; ki += 1) {
+      var bestJ = 0;
+      var bestVal = fwFinal[liftFlat[ki]];
+      for (var jl = 1; jl < p; jl += 1) {
+        var lvVal = fwFinal[liftFlat[jl * nU + ki]];
+        if (lvVal < bestVal) {
+          bestVal = lvVal;
+          bestJ = jl;
+        }
+      }
+      bindBranch[ki] = bestJ;
+      selPos[ki] = liftFlat[bestJ * nU + ki];
+      qVals[ki] = v[ki] / Math.max(hPrevArr[ki], 1e-300);
+      var rr = bestVal / Math.max(v[ki], 1e-300);
+      if (rr < rLo) rLo = rr;
+      if (rr > rHi) rHi = rr;
+    }
+
+    var yStarB = Number(posMod(-modInvBig(BigInt(p - 2), BigInt(pB)), BigInt(pB)));
+    var poleThetaB = cycB.dl[yStarB] / nU;
+
+    return {
+      p: p,
+      B: B,
+      alpha: alpha,
+      pB: pB,
+      nStates: nU,
+      uList: uList,
+      hPrevArr: hPrevArr,
+      v: v,
+      qVals: qVals,
+      bindBranch: bindBranch,
+      selPos: selPos,
+      destPos: destPos,
+      dCyc: dCyc,
+      we: we,
+      cOd: cOd,
+      rhoB: 0.5 * (rLo + rHi),
+      bellmanGap: rHi - rLo,
+      yStarB: yStarB,
+      poleThetaB: poleThetaB,
+      poleIdx: cycB.dl[yStarB]
+    };
+  }
+
+  function buildDoobPhasePanel(p, B, alpha, label) {
+    var sol = solveBellmanPrimalFast(p, B, alpha);
+    var n = sol.nStates;
+    var pB = sol.pB;
+    var coldMod = p === 3 ? 9 : 25;
+    var coldRes = p === 3 ? 7 : 11;
+    var log2H = new Float64Array(n);
+    var log2Q = new Float64Array(n);
+    var vpPole = new Int32Array(n);
+    var modClass = new Int32Array(n);
+    var isCold = new Uint8Array(n);
+    var isPole = new Uint8Array(n);
+
+    var sx = 0, sy = 0, qMin = Infinity, qMax = 0;
+    var xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+    var idxs = new Array(n);
+    for (var i = 0; i < n; i += 1) {
+      var u = sol.uList[i];
+      var lh = Math.log2(Math.max(sol.hPrevArr[i], 1e-30));
+      var qv = sol.qVals[i];
+      var lq = Math.log2(Math.max(qv, 1e-30));
+      log2H[i] = lh;
+      log2Q[i] = lq;
+      var diff = Math.abs(u - sol.yStarB);
+      var diffWrap = Math.min(diff, pB - diff);
+      vpPole[i] = diffWrap === 0 ? 3 : Math.min(3, vpInt(diffWrap, p));
+      isPole[i] = (u === sol.yStarB) ? 1 : 0;
+      modClass[i] = p === 3 ? (u % 9) : (u % 5);
+      isCold[i] = (u % coldMod) === coldRes ? 1 : 0;
+      sx += lh;
+      sy += lq;
+      if (qv < qMin) qMin = qv;
+      if (qv > qMax) qMax = qv;
+      if (lh < xMin) xMin = lh;
+      if (lh > xMax) xMax = lh;
+      if (lq < yMin) yMin = lq;
+      if (lq > yMax) yMax = lq;
+      idxs[i] = i;
+    }
+
+    var mx = sx / n;
+    var my = sy / n;
+    var sxx = 0, syy = 0, sxy = 0;
+    for (var j = 0; j < n; j += 1) {
+      var dx = log2H[j] - mx;
+      var dy = log2Q[j] - my;
+      sxx += dx * dx;
+      syy += dy * dy;
+      sxy += dx * dy;
+    }
+    var slope = sxx > 0 ? sxy / sxx : 0;
+    var intercept = my - slope * mx;
+    var r2 = (sxx > 0 && syy > 0) ? (sxy * sxy) / (sxx * syy) : 0;
+    var totalLogQStd = Math.sqrt(syy / n);
+
+    idxs.sort(function (a, b) { return log2H[a] - log2H[b]; });
+    var nBins = 12;
+    var bins = [];
+    var condVarSum = 0;
+    var condCount = 0;
+    for (var bi = 0; bi < nBins; bi += 1) {
+      var b0 = Math.floor((bi * n) / nBins);
+      var b1 = Math.floor(((bi + 1) * n) / nBins);
+      var cnt = b1 - b0;
+      if (cnt <= 0) continue;
+      var bxSum = 0;
+      var vals = new Array(cnt);
+      var bySum = 0;
+      for (var t = b0; t < b1; t += 1) {
+        var idx = idxs[t];
+        bxSum += log2H[idx];
+        var yv = log2Q[idx];
+        vals[t - b0] = yv;
+        bySum += yv;
+      }
+      vals.sort(function (a, b) { return a - b; });
+      var bMean = bySum / cnt;
+      var bVar = 0;
+      for (var t2 = 0; t2 < cnt; t2 += 1) {
+        var dd = vals[t2] - bMean;
+        bVar += dd * dd;
+      }
+      condVarSum += bVar;
+      condCount += cnt;
+      var bStd = Math.sqrt(bVar / cnt);
+      bins.push({
+        logHMean: bxSum / cnt,
+        logQMed: vals[Math.floor(cnt * 0.5)],
+        q25: vals[Math.floor(cnt * 0.25)],
+        q75: vals[Math.min(cnt - 1, Math.floor(cnt * 0.75))],
+        std: bStd
+      });
+    }
+    var condStdRms = Math.sqrt(condVarSum / Math.max(condCount, 1));
+    var cloudThicknessRatio = condStdRms / Math.max(totalLogQStd, 1e-12);
+
+    var pIdx = sol.poleIdx;
+    return {
+      label: label,
+      p: p,
+      B: B,
+      alpha: alpha,
+      nStates: n,
+      coldMod: coldMod,
+      coldRes: coldRes,
+      yStarB: sol.yStarB,
+      rhoB: sol.rhoB,
+      bellmanGap: sol.bellmanGap,
+      qMin: qMin,
+      qMax: qMax,
+      qSpread: qMax / Math.max(qMin, 1e-300),
+      xMin: xMin,
+      xMax: xMax,
+      yMin: yMin,
+      yMax: yMax,
+      log2H: log2H,
+      log2Q: log2Q,
+      vpPole: vpPole,
+      modClass: modClass,
+      isCold: isCold,
+      isPole: isPole,
+      poleLog2H: log2H[pIdx],
+      poleLog2Q: log2Q[pIdx],
+      olsSlope: slope,
+      olsIntercept: intercept,
+      olsR2: r2,
+      totalLogQStd: totalLogQStd,
+      condStdRms: condStdRms,
+      cloudThicknessRatio: cloudThicknessRatio,
+      bins: bins,
+      allOk: (sol.bellmanGap < 1e-6) && isFinite(r2) && qMin > 0
+    };
+  }
+
+  function computeDoobPhasePortraitPair(pairId, bIn) {
+    var isP5 = pairId === "p5";
+    var p = isP5 ? 5 : 3;
+    var B = isP5 ? Math.max(4, Math.min(5, bIn | 0)) : Math.max(6, Math.min(9, bIn | 0));
+    var left = isP5
+      ? buildDoobPhasePanel(5, B, 0.65091864, "p5_twin (Unfrozen, a=0.6509)")
+      : buildDoobPhasePanel(3, B, 1.0, "p3_a1 (Unfrozen Q1, a=1.00)");
+    var right = isP5
+      ? buildDoobPhasePanel(5, B, 0.85, "p5_a085 (#650-Subcritical, a=0.85)")
+      : buildDoobPhasePanel(3, B, 1.5, "p3_a150 (#650-Subcritical, a=1.50)");
+    return {
+      pairId: isP5 ? "p5" : "p3",
+      p: p,
+      B: B,
+      left: left,
+      right: right,
+      sharedXMin: Math.min(left.xMin, right.xMin),
+      sharedXMax: Math.max(left.xMax, right.xMax),
+      sharedYMin: Math.min(left.yMin, right.yMin),
+      sharedYMax: Math.max(left.yMax, right.yMax),
+      allOk: left.allOk && right.allOk
+    };
+  }
+
+  function buildDualEigenPanel(p, B, alpha, label) {
+    var sol = solveBellmanPrimalFast(p, B, alpha);
+    var n = sol.nStates;
+    var dCyc = sol.dCyc;
+    var nu = new Float64Array(n);
+    nu.fill(1 / n);
+    var wCyc = new Float64Array(dCyc);
+    var maxDualIt = n > 6000 ? 1800 : 2400;
+    for (var pit = 0; pit < maxDualIt; pit += 1) {
+      wCyc.fill(0);
+      for (var wi = 0; wi < n; wi += 1) wCyc[sol.selPos[wi]] = nu[wi];
+      var adj = cycGeomApplyAdjFast(wCyc, dCyc, sol.we, sol.cOd).values;
+      var s = 0;
+      for (var si = 0; si < n; si += 1) s += adj[sol.destPos[si]];
+      if (s <= 0) break;
+      var mxD = 0;
+      for (var ei = 0; ei < n; ei += 1) {
+        var nxt = 0.5 * nu[ei] + 0.5 * (adj[sol.destPos[ei]] / s);
+        var df = Math.abs(nxt - nu[ei]);
+        if (df > mxD) mxD = df;
+        nu[ei] = nxt;
+      }
+      if (mxD < 1e-13) break;
+    }
+
+    wCyc.fill(0);
+    for (var wc = 0; wc < n; wc += 1) wCyc[sol.selPos[wc]] = nu[wc];
+    var adjF = cycGeomApplyAdjFast(wCyc, dCyc, sol.we, sol.cOd);
+    var sF = 0;
+    for (var sf = 0; sf < n; sf += 1) sF += adjF.values[sol.destPos[sf]];
+
+    var coldMod = p === 3 ? 9 : 25;
+    var coldRes = p === 3 ? 7 : 11;
+    var eqErr = 0;
+    var tvHaar = 0;
+    var H = 0;
+    var sumSq = 0;
+    var massOnCold = 0;
+    var unif = 1 / n;
+    var log10Nu = new Float64Array(n);
+    var isCold = new Uint8Array(n);
+    var topIdx = new Array(n);
+    var minLog = Infinity;
+    var maxLog = -Infinity;
+    for (var k = 0; k < n; k += 1) {
+      var x = nu[k];
+      var e = Math.abs((adjF.values[sol.destPos[k]] / Math.max(sF, 1e-300)) - x);
+      if (e > eqErr) eqErr = e;
+      tvHaar += 0.5 * Math.abs(x - unif);
+      if (x > 1e-300) H -= x * Math.log(x);
+      sumSq += x * x;
+      var lg = Math.log10(Math.max(x, 1e-12));
+      log10Nu[k] = lg;
+      if (lg < minLog) minLog = lg;
+      if (lg > maxLog) maxLog = lg;
+      if ((sol.uList[k] % coldMod) === coldRes) {
+        isCold[k] = 1;
+        massOnCold += x;
+      }
+      topIdx[k] = k;
+    }
+
+    topIdx.sort(function (a, b) { return nu[b] - nu[a]; });
+    var topAtoms = [];
+    for (var ta = 0; ta < Math.min(5, n); ta += 1) {
+      var ti = topIdx[ta];
+      var tu = sol.uList[ti];
+      topAtoms.push({
+        u: tu,
+        theta: ti / n,
+        mass: nu[ti],
+        modClass: p === 3 ? (tu % 9) : (tu % 5)
+      });
+    }
+
+    var denomLog = B * Math.log(p);
+    var hDim = H / denomLog;
+    var d2Dim = -Math.log(Math.max(sumSq, 1e-300)) / denomLog;
+
+    return {
+      label: label,
+      p: p,
+      B: B,
+      alpha: alpha,
+      nStates: n,
+      coldMod: coldMod,
+      coldRes: coldRes,
+      yStarB: sol.yStarB,
+      poleThetaB: sol.poleThetaB,
+      rhoB: sol.rhoB,
+      eqErr: eqErr,
+      adjRecErr: adjF.recErr,
+      tvHaar: tvHaar,
+      hDim: hDim,
+      d2Dim: d2Dim,
+      massOnCold: massOnCold,
+      haarLog10: Math.log10(unif),
+      minLog10: minLog,
+      maxLog10: maxLog,
+      log10Nu: log10Nu,
+      isCold: isCold,
+      topAtoms: topAtoms,
+      allOk: (eqErr < 1e-8) && (sol.bellmanGap < 1e-6) && isFinite(hDim) && isFinite(d2Dim)
+    };
+  }
+
+  function computeDualEigenmeasurePair(pairId, bIn) {
+    var isP5 = pairId === "p5";
+    var p = isP5 ? 5 : 3;
+    var B = isP5 ? Math.max(4, Math.min(5, bIn | 0)) : Math.max(6, Math.min(8, bIn | 0));
+    var top = isP5
+      ? buildDualEigenPanel(5, B, 0.65091864, "p5_twin (Unfrozen, a=0.6509)")
+      : buildDualEigenPanel(3, B, 1.0, "p3_a1 (Unfrozen Q1, a=1.00)");
+    var bottom = isP5
+      ? buildDualEigenPanel(5, B, 0.85, "p5_a085 (#650-Subcritical, a=0.85)")
+      : buildDualEigenPanel(3, B, 1.5, "p3_a150 (#650-Subcritical, a=1.50)");
+    return {
+      pairId: isP5 ? "p5" : "p3",
+      p: p,
+      B: B,
+      top: top,
+      bottom: bottom,
+      allOk: top.allOk && bottom.allOk
+    };
+  }
+
+  function radix3FFT(re, im) {
+    var N = re.length;
+    var M = 0;
+    var tmp = N;
+    while (tmp > 1) {
+      tmp = Math.floor(tmp / 3);
+      M += 1;
+    }
+    var revArr = new Int32Array(N);
+    for (var i = 0; i < N; i += 1) {
+      var x = i;
+      var rv = 0;
+      for (var d = 0; d < M; d += 1) {
+        rv = rv * 3 + (x % 3);
+        x = Math.floor(x / 3);
+      }
+      revArr[i] = rv;
+    }
+    for (var i2 = 0; i2 < N; i2 += 1) {
+      var j = revArr[i2];
+      if (j > i2) {
+        var tr = re[i2]; re[i2] = re[j]; re[j] = tr;
+        var ti = im[i2]; im[i2] = im[j]; im[j] = ti;
+      }
+    }
+
+    var g = 0.8660254037844386; /* sqrt(3) / 2 */
+    for (var len = 3; len <= N; len *= 3) {
+      var step = Math.floor(len / 3);
+      var wAngle = (-2 * Math.PI) / len;
+      var w1Cos = new Float64Array(step);
+      var w1Sin = new Float64Array(step);
+      var w2Cos = new Float64Array(step);
+      var w2Sin = new Float64Array(step);
+      for (var k = 0; k < step; k += 1) {
+        var a1 = wAngle * k;
+        var c1 = Math.cos(a1);
+        var s1 = Math.sin(a1);
+        w1Cos[k] = c1;
+        w1Sin[k] = s1;
+        w2Cos[k] = c1 * c1 - s1 * s1;
+        w2Sin[k] = 2 * c1 * s1;
+      }
+      for (var base = 0; base < N; base += len) {
+        for (var kk = 0; kk < step; kk += 1) {
+          var i0 = base + kk;
+          var i1 = i0 + step;
+          var i2b = i1 + step;
+          var aR = re[i0], aI = im[i0];
+          var c1k = w1Cos[kk], s1k = w1Sin[kk];
+          var c2k = w2Cos[kk], s2k = w2Sin[kk];
+          var bR = re[i1] * c1k - im[i1] * s1k;
+          var bI = re[i1] * s1k + im[i1] * c1k;
+          var cR = re[i2b] * c2k - im[i2b] * s2k;
+          var cI = re[i2b] * s2k + im[i2b] * c2k;
+          var bcR = bR + cR;
+          var bcI = bI + cI;
+          var dR = bR - cR;
+          var dI = bI - cI;
+          var tR = aR - 0.5 * bcR;
+          var tI = aI - 0.5 * bcI;
+          var uR = g * dI;
+          var uI = -g * dR;
+          re[i0] = aR + bcR;
+          im[i0] = aI + bcI;
+          re[i1] = tR + uR;
+          im[i1] = tI + uI;
+          re[i2b] = tR - uR;
+          im[i2b] = tI - uI;
+        }
+      }
+    }
+    return { re: re, im: im };
+  }
+
+  function buildBlockDistMod3(blockLen, delta, truncMod) {
+    var counts = new Float64Array(truncMod);
+    var pAll = new Array(blockLen);
+    for (var j = 0; j < blockLen; j += 1) {
+      pAll[j] = Math.pow(3, blockLen - 1 - j) % truncMod;
+    }
+    var pow2 = new Array(delta);
+    pow2[0] = 1 % truncMod;
+    for (var e = 1; e < delta; e += 1) {
+      pow2[e] = (pow2[e - 1] * 2) % truncMod;
+    }
+    var kSub = blockLen - 1;
+    var nMax = delta - 1;
+    var total = 0;
+    if (kSub === 0) {
+      counts[pAll[0] % truncMod] = 1;
+      return { mu: counts, total: 1 };
+    }
+    var comb = new Int32Array(kSub);
+    for (var c0 = 0; c0 < kSub; c0 += 1) comb[c0] = c0 + 1;
+    var baseY0 = pAll[0];
+    while (true) {
+      var y = baseY0;
+      for (var t = 0; t < kSub; t += 1) {
+        y = (y + pAll[t + 1] * pow2[comb[t]]) % truncMod;
+      }
+      counts[y] += 1;
+      total += 1;
+      var pos = kSub - 1;
+      while (pos >= 0 && comb[pos] === nMax - (kSub - 1 - pos)) {
+        pos -= 1;
+      }
+      if (pos < 0) break;
+      comb[pos] += 1;
+      for (var q = pos + 1; q < kSub; q += 1) {
+        comb[q] = comb[q - 1] + 1;
+      }
+    }
+    for (var idx = 0; idx < truncMod; idx += 1) {
+      counts[idx] /= total;
+    }
+    return { mu: counts, total: total };
+  }
+
+  function evalAdditiveBlockRegime(blockLen, delta, r, M, mod, zeroCarry, label) {
+    var truncMod = zeroCarry ? Math.pow(3, blockLen) : mod;
+    var built = buildBlockDistMod3(blockLen, delta, truncMod);
+    var re = new Float64Array(mod);
+    var im = new Float64Array(mod);
+    var muL2 = 0;
+    for (var i = 0; i < truncMod; i += 1) {
+      var mv = built.mu[i];
+      re[i] = mv;
+      muL2 += mv * mv;
+    }
+    radix3FFT(re, im);
+
+    var magSingle = new Float64Array(mod);
+    var hatL2 = 0;
+    for (var xi0 = 0; xi0 < mod; xi0 += 1) {
+      var mg = Math.hypot(re[xi0], im[xi0]);
+      magSingle[xi0] = mg;
+      hatL2 += mg * mg;
+    }
+    var parsevalErr = Math.abs(hatL2 - mod * muL2) / Math.max(mod * muL2, 1e-300);
+
+    var alphaStep;
+    if (zeroCarry) {
+      alphaStep = Math.pow(3, blockLen) % mod;
+    } else {
+      var inv2d = modInvBig(modPowBig(2n, BigInt(delta), BigInt(mod)), BigInt(mod));
+      alphaStep = Number((BigInt(Math.pow(3, blockLen)) * inv2d) % BigInt(mod));
+    }
+    var scales = new Array(r);
+    scales[0] = 1;
+    for (var si = 1; si < r; si += 1) {
+      scales[si] = Number((BigInt(scales[si - 1]) * BigInt(alphaStep)) % BigInt(mod));
+    }
+
+    var singleMax = new Float64Array(M + 1);
+    var singleSqSum = new Float64Array(M + 1);
+    var prodL1 = new Float64Array(M + 1);
+    var prodMax = new Float64Array(M + 1);
+    var shellCount = new Int32Array(M + 1);
+    var pHiStep = Math.pow(3, M - blockLen);
+    var l1Hi = 0;
+    var maxHi = 0;
+    var f0Sq = 0;
+    var restSq = 0;
+
+    for (var xi = 1; xi < mod; xi += 1) {
+      var v3 = 0;
+      var tmp = xi;
+      while (tmp % 3 === 0) {
+        tmp = Math.floor(tmp / 3);
+        v3 += 1;
+      }
+      var tShell = M - v3;
+      shellCount[tShell] += 1;
+      var f0 = magSingle[xi];
+      if (f0 > singleMax[tShell]) singleMax[tShell] = f0;
+      singleSqSum[tShell] += f0 * f0;
+
+      var rest = 1;
+      for (var ri = 1; ri < r; ri += 1) {
+        var xj = (xi * scales[ri]) % mod;
+        rest *= magSingle[xj];
+      }
+      var pm = f0 * rest;
+      prodL1[tShell] += pm;
+      if (pm > prodMax[tShell]) prodMax[tShell] = pm;
+      if ((xi % pHiStep) !== 0) {
+        l1Hi += pm;
+        if (pm > maxHi) maxHi = pm;
+        f0Sq += f0 * f0;
+        restSq += rest * rest;
+      }
+    }
+
+    var singleRms = new Float64Array(M + 1);
+    var shells = [];
+    for (var ts = 1; ts <= M; ts += 1) {
+      var cnt = shellCount[ts];
+      singleRms[ts] = cnt > 0 ? Math.sqrt(singleSqSum[ts] / cnt) : 0;
+      shells.push({
+        t: ts,
+        count: cnt,
+        singleMax: singleMax[ts],
+        singleRms: singleRms[ts],
+        prodL1: prodL1[ts],
+        prodMax: prodMax[ts]
+      });
+    }
+
+    return {
+      label: label,
+      L: blockLen,
+      delta: delta,
+      r: r,
+      M: M,
+      zeroCarry: zeroCarry,
+      binomBlock: built.total,
+      parsevalErr: parsevalErr,
+      l1Hi: l1Hi,
+      maxHi: maxHi,
+      csHi: Math.sqrt(f0Sq) * Math.sqrt(restSq),
+      shells: shells
+    };
+  }
+
+  function computeAdditiveBlockFourierComparison(LIn, rIn) {
+    var L = LIn | 0;
+    var r = rIn | 0;
+    if (!((L === 4 && r === 2) || (L === 5 && r === 2) || (L === 4 && r === 3) || (L === 6 && r === 2))) {
+      L = 5;
+      r = 2;
+    }
+    var M = L * r;
+    var mod = Math.pow(3, M);
+    var deltaA1 = 2 * L;
+    var deltaA150 = Math.round(L / (1 - Math.pow(2, -1.5)));
+    var p3a1 = evalAdditiveBlockRegime(L, deltaA1, r, M, mod, false, "p3_a1 (Unfrozen, Delta=" + deltaA1 + ")");
+    var p3a150 = evalAdditiveBlockRegime(L, deltaA150, r, M, mod, false, "p3_a150 (#650-Subcrit, Delta=" + deltaA150 + ")");
+    var sb677 = evalAdditiveBlockRegime(L, deltaA1, r, M, mod, true, "SB #677 Zero-Carry (Delta=" + deltaA1 + ")");
+    var maxParsevalErr = Math.max(p3a1.parsevalErr, p3a150.parsevalErr, sb677.parsevalErr);
+    return {
+      L: L,
+      r: r,
+      M: M,
+      mod: mod,
+      regimes: {
+        p3_a1: p3a1,
+        p3_a150: p3a150,
+        sb677_zc: sb677
+      },
+      maxParsevalErr: maxParsevalErr,
+      allOk: maxParsevalErr < 1e-10
+    };
+  }
+
+  /* ---------------- SB #752 Christoffel vs. #751 & post/235 Affine Check ---------------- */
+
+  function bitLengthBig(n) {
+    if (n <= 0n) return 0;
+    return n.toString(2).length;
+  }
+
+  function computeChristoffelVsFloor752(sLen, mOnes) {
+    var S = BigInt(sLen | 0);
+    var m = mOnes | 0;
+    var denom = (1n << S) - (3n ** BigInt(m));
+    var chrRhs = 0n;
+    for (var j = 0; j < m; j += 1) {
+      var shift = BigInt(Math.floor((j * (sLen | 0)) / m));
+      chrRhs += (3n ** BigInt(m - 1 - j)) * (1n << shift);
+    }
+    var flRhs = 3n ** BigInt(m);
+    for (var k = 1; k < m; k += 1) {
+      var pk = 3n ** BigInt(k);
+      var exp2 = (sLen | 0) - 1 - (bitLengthBig(pk) - 1);
+      if (exp2 >= 0) flRhs += pk * (1n << BigInt(exp2));
+    }
+    var flDiv3 = flRhs / 3n;
+    var ratio = flDiv3 > 0n ? Number(chrRhs * 1000000n / flDiv3) / 1000000 : 1.0;
+    return {
+      S: sLen | 0,
+      m: m,
+      denom: denom.toString(),
+      christoffelRhs: chrRhs.toString(),
+      floorAlphaRhs: flRhs.toString(),
+      floorAlphaDiv3: flDiv3.toString(),
+      ratio: ratio,
+      strictDom: (3n * chrRhs) < flRhs,
+      equalBeatty: (3n * chrRhs) === flRhs,
+      elemExcluded: (sLen | 0) > 2 * m
+    };
+  }
+
+  function computePost235AffineCheck(xVal) {
+    var x = Number(xVal) || 27;
+    function evalW(bits) {
+      var v = x;
+      for (var i = 0; i < bits.length; i += 1) {
+        v = bits[i] === "1" ? (3 * v + 1) / 2 : v / 2;
+      }
+      return v;
+    }
+    var lhs4 = 4 * evalW("0110");
+    var rhs4 = 3 * evalW("1001") + evalW("1010");
+    var expected4 = (9 * x + 10) / 4;
+    var err = Math.max(Math.abs(lhs4 - expected4), Math.abs(rhs4 - expected4));
+    return { x: x, lhs4: lhs4, rhs4: rhs4, expected4: expected4, err: err };
+  }
+
   root.MATH = {
     ALPHA_BALLOT: ALPHA_BALLOT,
     posMod: posMod,
@@ -2081,6 +3356,7 @@
     multOrder2: multOrder2,
     enumerateStrictBallot: enumerateStrictBallot,
     radix2FFT: radix2FFT,
+    radix3FFT: radix3FFT,
     analyseBallotSpectrum: analyseBallotSpectrum,
     analyseCompositeRayAndUnwrappedPoly: analyseCompositeRayAndUnwrappedPoly,
     analyseMitmLocksAndSUnitChain: analyseMitmLocksAndSUnitChain,
@@ -2095,6 +3371,14 @@
     solveExactBellmanEigenmeasure: solveExactBellmanEigenmeasure,
     computePowerScalingCheck653: computePowerScalingCheck653,
     computeDoobDvAnalysis666: computeDoobDvAnalysis666,
+    computeQ1Tower668To677: computeQ1Tower668To677,
+    computeDiscreteLogSawtoothTower: computeDiscreteLogSawtoothTower,
+    computeBindingPolicyPortrait: computeBindingPolicyPortrait,
+    computeDoobPhasePortraitPair: computeDoobPhasePortraitPair,
+    computeDualEigenmeasurePair: computeDualEigenmeasurePair,
+    computeAdditiveBlockFourierComparison: computeAdditiveBlockFourierComparison,
+    computeChristoffelVsFloor752: computeChristoffelVsFloor752,
+    computePost235AffineCheck: computePost235AffineCheck,
     analyseCycleWord: analyseCycleWord
   };
 })();

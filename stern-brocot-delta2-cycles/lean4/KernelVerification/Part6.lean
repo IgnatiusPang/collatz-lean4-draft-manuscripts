@@ -9,6 +9,7 @@ import CollatzAnalytic.SyracuseFourthMoment5AndTransitionCore
 import CollatzAnalytic.SyracuseUniversalOddPrimeSpectralAtlasCore
 import CollatzAnalytic.SyracuseUniversalCosetNormAndPlancherelCore
 import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
+import CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -32,6 +33,10 @@ reached `798` lines), auditing:
 - `#760` (`ElJaouhariDefinitionalBridgeBase`, `ElJaouhariDefinitionalBridgeCore`: unconditional
   all-`k ≥ 1`, all-`3 ∤ c` definitional equivalence to El Jaouhari's `SyracuseReport.density`
   `doi:10.5281/zenodo.23377671` plus conditional `MainTheoremA → feketeKrasikovFloor 3 1 = 1`).
+- `#761` (`H2GlideEpochSeparationBase`, `H2GlideEpochContractionBase`,
+  `ChristoffelCarrySupremumAndBiRadixLockBase`, `H2GlideWuFloorAndChristoffelBiRadixCore`:
+  unconditional `0`-axiom `h_min = 2` `(110)^M` glide-epoch Wu floor, `111`-free separation,
+  exact Christoffel minimax carry supremum vs. `SB #751`, and Regime-II-free midpoint bi-radix lock).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -331,5 +336,13 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_bridge_nonvacuity_and_twist_separation
 #check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core
 #print axioms CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core
+
+-- Standalone Unconditional 0-Axiom h_min = 2 (110)^M Glide-Epoch Wu Floor, Exact Christoffel Minimax Carry Supremum, and Regime-II-Free Midpoint Bi-Radix Lock (#761, 4 files <= 565L: 540/391/554/565L)
+#check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_wu_floor_h2GlideAsc_lower_bound
+#check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_log_h2GlideAsc_elimination
+#check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.wall2_suffix_min_forces_log_h2GlideAsc
+#check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_hasTwoLogMeasure9_midpoint_biradix_lock
+#check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core
+#print axioms CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/

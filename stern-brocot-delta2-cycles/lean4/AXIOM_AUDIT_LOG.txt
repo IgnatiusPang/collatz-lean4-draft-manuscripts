@@ -47211,6 +47211,187 @@ CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_e
 'CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_wu_floor_h2GlideAsc_lower_bound : ∀ (C₉ : ℝ),
+  0 < C₉ →
+    ∃ L_wu,
+      4 ≤ L_wu ∧
+        ∀ (L : ℕ),
+          L_wu ≤ L →
+            ∀ (x₀ : ℕ),
+              3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                    (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) →
+                  1 / Real.log CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2 *
+                        (Real.log ↑L - Real.log (32 * (11 * (Real.log ↑(L + 2) / Real.log 2) + 16))) -
+                      1 ≤
+                    ↑(CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L
+                        (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀))
+CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_log_h2GlideAsc_elimination : ∀ (C₉ : ℝ),
+  0 < C₉ →
+    ∀ c < 1 / Real.log CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2,
+      ∃ L₀,
+        4 ≤ L₀ ∧
+          ∀ (L : ℕ),
+            L₀ ≤ L →
+              ∀ (x₀ : ℕ),
+                3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                  CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                      (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) →
+                    ¬↑(CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L
+                            (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀)) ≤
+                        c * Real.log ↑L
+CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.wall2_suffix_min_forces_log_h2GlideAsc : ∃ C_wu M₀,
+  0 < C_wu ∧
+    4 ≤ M₀ ∧
+      ∀ {u : ℕ → ℕ} (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+        (N : ℕ),
+        M₀ ≤ u N →
+          (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+            ∃ K,
+              1 ≤ K ∧
+                C_wu * ↑K ^ 10 < ↑(u N) ∧
+                  have L := CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K;
+                  CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                      (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord (u N)) ∧
+                    1 / 40 * Real.log ↑(u N) ≤
+                      ↑(CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L
+                          (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord (u N)))
+CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_hasTwoLogMeasure9_midpoint_biradix_lock : ∀
+  (c : ℤ),
+  1 ≤ c →
+    ∃ M₀,
+      2 ≤ M₀ ∧
+        ∀ {w : List Bool} (xs : ℕ → ℤ),
+          M₀ ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+            0 < CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w →
+              2 ^ w.length ≤ 2 * 3 ^ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+                CollatzAnalytic.CoprimeRotMinAndEliahouBase.IsRotMinWord w →
+                  1 ≤ xs 0 →
+                    (∀ j ≤ w.length,
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w * xs j =
+                          c *
+                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                              (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot w j)) →
+                      ∃ j < w.length,
+                        CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (List.take j w) =
+                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w / 2 ∧
+                          0 < xs j ∧
+                            xs j < 3 ^ (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w / 2) ∧
+                              xs j < 2 ^ (w.length - j)
+CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core : (8 /
+        5 <
+      CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2 ∧
+    CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2 < 2 ∧
+      0 < Real.log CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2 ∧
+        Real.log CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2 < 1) ∧
+  (∀ (L : ℕ) (w : ℕ → Bool),
+      CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L w ≤
+          CollatzAnalytic.AscRunSeparationFamilyBase.ascRunCount L w ∧
+        CollatzAnalytic.AscRunSeparationFamilyBase.ascRunCount L w ≤
+            CollatzAnalytic.ConstantValSuperBlockCounterBase.superBlockCount L w ∧
+          CollatzAnalytic.ConstantValSuperBlockCounterBase.superBlockCount L w ≤
+            2 * CollatzAnalytic.UnconditionalBlockCountWuFloorCore.altRunCount L w) ∧
+    (∀ (M : ℕ),
+        1 ≤ M →
+          ∃ x₀,
+            1 ≤ x₀ ∧
+              x₀ % 2 = 1 ∧
+                CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord (38 * M)
+                    (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) ∧
+                  (∀ (t : ℕ),
+                      t + 2 < 38 * M →
+                        ¬(CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀ t = true ∧
+                            CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀ (t + 1) = true ∧
+                              CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀ (t + 2) =
+                                true)) ∧
+                    CollatzAnalytic.AscRunSeparationFamilyBase.ascRunCount (38 * M)
+                          (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) =
+                        11 * M ∧
+                      CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount (38 * M)
+                          (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) =
+                        1) ∧
+      (∀ (L : ℕ),
+          1 ≤ L →
+            CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+              (CollatzAnalytic.H2GlideEpochSeparationBase.shortcutParityWordNeg1 5)) ∧
+        (∀ (L : ℕ),
+            CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L
+                (CollatzAnalytic.H2GlideEpochSeparationBase.shortcutParityWordNeg1 5) ≤
+              1) ∧
+          (∀ (C₉ : ℝ),
+              0 < C₉ →
+                ∀ c < 1 / Real.log CollatzAnalytic.H2GlideEpochSeparationBase.gammaH2,
+                  ∃ L₀,
+                    4 ≤ L₀ ∧
+                      ∀ (L : ℕ),
+                        L₀ ≤ L →
+                          ∀ (x₀ : ℕ),
+                            3 * ↑x₀ ≤ C₉ * ↑(L + 1) ^ 10 →
+                              CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                                  (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀) →
+                                ¬↑(CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L
+                                        (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord x₀)) ≤
+                                    c * Real.log ↑L) ∧
+            (∃ C_wu M₀,
+                0 < C_wu ∧
+                  4 ≤ M₀ ∧
+                    ∀ {u : ℕ → ℕ}
+                      (hu : CollatzAnalytic.OrbitSideBranchDisjointnessAndPackingCore.IsNonperiodicSyracuseOrbit u)
+                      (N : ℕ),
+                      M₀ ≤ u N →
+                        (∀ (M : ℕ), N < M → u N + 2 ≤ u M) →
+                          ∃ K,
+                            1 ≤ K ∧
+                              C_wu * ↑K ^ 10 < ↑(u N) ∧
+                                have L :=
+                                  CollatzAnalytic.SupercriticalConeSeriesSandwichAndParityFreeABCCore.syrDeltaS hu N K;
+                                CollatzAnalytic.LinearHorizonBallotDisjointnessCore.IsStrictBallotWord L
+                                    (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord (u N)) ∧
+                                  1 / 40 * Real.log ↑(u N) ≤
+                                    ↑(CollatzAnalytic.H2GlideEpochSeparationBase.h2GlideAscCount L
+                                        (CollatzAnalytic.UnconditionalBlockCountWuFloorCore.shortcutParityWord
+                                          (u N)))) ∧
+              (CollatzAnalytic.ChristoffelCarrySupremumAndBiRadixLockBase.christoffelCarryRhs 7 4 = 101 ∧
+                  CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.floorAlphaRotMinRhs 7 4 = 357 ∧
+                    3 * CollatzAnalytic.ChristoffelCarrySupremumAndBiRadixLockBase.christoffelCarryRhs 7 4 <
+                        CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.floorAlphaRotMinRhs 7 4 ∧
+                      CollatzAnalytic.ChristoffelCarrySupremumAndBiRadixLockBase.christoffelCarryRhs 8 5 = 319 ∧
+                        CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.floorAlphaRotMinRhs 8 5 = 957 ∧
+                          3 * CollatzAnalytic.ChristoffelCarrySupremumAndBiRadixLockBase.christoffelCarryRhs 8 5 =
+                            CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core.floorAlphaRotMinRhs 8 5) ∧
+                (∀ {S m : ℕ},
+                    1 ≤ m →
+                      2 * m < S →
+                        CollatzAnalytic.ChristoffelCarrySupremumAndBiRadixLockBase.christoffelCarryRhs S m <
+                          2 ^ S - 3 ^ m) ∧
+                  (∀ {c : ℤ},
+                      1 ≤ c →
+                        ∃ M₀,
+                          2 ≤ M₀ ∧
+                            ∀ {w : List Bool} (xs : ℕ → ℤ),
+                              M₀ ≤ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+                                0 < CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w →
+                                  2 ^ w.length ≤ 2 * 3 ^ CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w →
+                                    CollatzAnalytic.CoprimeRotMinAndEliahouBase.IsRotMinWord w →
+                                      1 ≤ xs 0 →
+                                        (∀ j ≤ w.length,
+                                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockDenom w * xs j =
+                                              c *
+                                                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockCarry
+                                                  (CollatzAnalytic.CompositePrimitiveInjectivityAndZeroHypSB742.wordRot
+                                                    w j)) →
+                                          ∃ j < w.length,
+                                            CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes (List.take j w) =
+                                                CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w / 2 ∧
+                                              0 < xs j ∧
+                                                xs j <
+                                                    3 ^
+                                                      (CollatzAnalytic.GeneralPeriodicBlockCentreBase.blockOnes w / 2) ∧
+                                                  xs j < 2 ^ (w.length - j)) ∧
+                    ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

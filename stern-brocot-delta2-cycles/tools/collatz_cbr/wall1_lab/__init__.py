@@ -378,6 +378,7 @@ _EXPORT_SPECS: Tuple[Tuple[str, Optional[Tuple[str, ...]]], ...] = (
     ("disjoint_blocktype_carry_model", None),
     ("disjoint_entry_band_covering_model", None),
     ("disjoint_set_workbench", None),
+    ("h2_glide_christoffel_biradix_probe", None),
     ("vertical_base3_corridor", (
         "VerticalBase3CorridorConfig",
         "VerticalBase3CorridorProbe",
