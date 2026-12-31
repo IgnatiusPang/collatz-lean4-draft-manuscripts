@@ -5,6 +5,7 @@ SPDX-License-Identifier: Apache-2.0
 import CollatzAnalytic.P5TwinReachabilityAndHalvingOrbitCore
 import CollatzAnalytic.SyracusePrimitive5HadamardPostnikovAndFeketeCore
 import CollatzAnalytic.SyracusePrimitive5AliasingCosetAndPlancherelCore
+import CollatzAnalytic.SyracuseFourthMoment5AndTransitionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -17,6 +18,8 @@ reached `798` lines), auditing:
   `P5TwinFourChainAndFeketeCertBase`, `SyracusePrimitive5HadamardPostnikovAndFeketeCore`).
 - `#756` (`SyracusePrimitive5AliasingAndCosetBase`, `SyracusePrimitive5CosetExtremalBase`,
   `SyracusePrimitive5PlancherelBase`, `SyracusePrimitive5AliasingCosetAndPlancherelCore`).
+- `#757` (`SyracuseMinEntropy5TransitionBase`, `SyracuseFiveFibreOscillationBase`,
+  `SyracuseFourthMoment5Base`, `SyracuseFourthMoment5AndTransitionCore`).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -147,5 +150,39 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb756_nonvacuity_witnesses
 #check @CollatzAnalytic.sb756_p5_aliasing_coset_norm_and_plancherel_core
 #print axioms CollatzAnalytic.sb756_p5_aliasing_coset_norm_and_plancherel_core
+
+-- Standalone Unconditional 0-Axiom p = 5 Min-Entropy Critical Transition, Exact Finite-M Fourth Moment, Five-Element Fibre Oscillation, and Multi-Foil Core (#757, 4 files <= 749L: 729/743/460/340L)
+#check @CollatzAnalytic.syracuseAlphaCrit5
+#check @CollatzAnalytic.syracuseGamma5
+#check @CollatzAnalytic.syracuseNegThird5
+#check @CollatzAnalytic.critical_point_identities5
+#check @CollatzAnalytic.subcritical_quarter_band5
+#check @CollatzAnalytic.subcritical_strict_contraction5
+#check @CollatzAnalytic.one_defect_word_sum_eq5
+#check @CollatzAnalytic.subcritical_one_defect_tendsto_zero5
+#check @CollatzAnalytic.critical_all_one_word_eq_one5
+#check @CollatzAnalytic.critical_one_defect_word_sum_eq5
+#check @CollatzAnalytic.syracuse_neg_one_third_recurrence5
+#check @CollatzAnalytic.critical_syracuse_neg_one_third_growth5
+#check @CollatzAnalytic.supercritical_exponential_blowup5
+#check @CollatzAnalytic.syracuse_neg_one_j1_recurrence5
+#check @CollatzAnalytic.p5_fekete_bddAbove
+#check @CollatzAnalytic.syracuseMaxRowSumS2b5
+#check @CollatzAnalytic.syracuseMod25LowerBound5
+#check @CollatzAnalytic.syracuseStepKernel5
+#check @CollatzAnalytic.syracuseFibreOscTheta5
+#check @CollatzAnalytic.maxSyracuseDensity5
+#check @CollatzAnalytic.five_elem_fibre_oscillation_exact
+#check @CollatzAnalytic.k1_exact_finite_M_oscillation5
+#check @CollatzAnalytic.universal_all_k_oscillation_limit_gt_one5
+#check @CollatzAnalytic.primMeanLam4_5
+#check @CollatzAnalytic.primMeanLam3_5
+#check @CollatzAnalytic.exact_finite_M_fourth_moment5
+#check @CollatzAnalytic.strict_fourth_and_third_moment_bounds5
+#check @CollatzAnalytic.z200_rational_k0_2_cert5
+#check @CollatzAnalytic.sb757_foil_p5_vs_p3_critical_and_oscillation
+#check @CollatzAnalytic.sb757_nonvacuity_witnesses
+#check @CollatzAnalytic.sb757_p5_min_entropy_fourth_moment_and_oscillation_core
+#print axioms CollatzAnalytic.sb757_p5_min_entropy_fourth_moment_and_oscillation_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/
