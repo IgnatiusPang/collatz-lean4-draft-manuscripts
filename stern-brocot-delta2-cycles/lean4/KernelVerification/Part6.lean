@@ -4,6 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import CollatzAnalytic.P5TwinReachabilityAndHalvingOrbitCore
 import CollatzAnalytic.SyracusePrimitive5HadamardPostnikovAndFeketeCore
+import CollatzAnalytic.SyracusePrimitive5AliasingCosetAndPlancherelCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -14,6 +15,8 @@ reached `798` lines), auditing:
   `P5TwinFeketeBinaryAndHolderEscapeBase`, `P5TwinReachabilityAndHalvingOrbitCore`).
 - `#755` (`SyracusePrimitive5CharactersBase`, `SyracusePrimitive5HadamardAndPostnikovBase`,
   `P5TwinFourChainAndFeketeCertBase`, `SyracusePrimitive5HadamardPostnikovAndFeketeCore`).
+- `#756` (`SyracusePrimitive5AliasingAndCosetBase`, `SyracusePrimitive5CosetExtremalBase`,
+  `SyracusePrimitive5PlancherelBase`, `SyracusePrimitive5AliasingCosetAndPlancherelCore`).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -103,5 +106,46 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb755_nonvacuity_witnesses
 #check @CollatzAnalytic.sb755_p5_hadamard_postnikov_and_fekete_core
 #print axioms CollatzAnalytic.sb755_p5_hadamard_postnikov_and_fekete_core
+
+-- Standalone Unconditional 0-Axiom p = 5 Primitive Parseval Aliasing, 20-Mode Coset Operator Norm, 5-Adic Plancherel & Real-Cone Kurtosis Blowup, and Multi-Foil Core (#756, 4 files <= 749L: 747/722/718/370L)
+#check @CollatzAnalytic.syracuseDiagLambda5
+#check @CollatzAnalytic.syracuseStepOperatorMatrix5
+#check @CollatzAnalytic.qM5
+#check @CollatzAnalytic.sigmaPlus5Sq
+#check @CollatzAnalytic.sigmaPlus5
+#check @CollatzAnalytic.omega5
+#check @CollatzAnalytic.cosetAvg5
+#check @CollatzAnalytic.toeplitzCoeff5
+#check @CollatzAnalytic.syracuse_primitive_parseval_aliasing5_exact
+#check @CollatzAnalytic.syracuse_primitive_aliasing5_negative_bias
+#check @CollatzAnalytic.syracuse_primitive_aliasing5_tendsto
+#check @CollatzAnalytic.syracuse_transfer5_factorisation_and_flat_output
+#check @CollatzAnalytic.coset20_avg_a_r_eq
+#check @CollatzAnalytic.coset20_toeplitz_entry_abs_le_zero
+#check @CollatzAnalytic.syracuse_sigma_plus5_strict_bounds
+#check @CollatzAnalytic.p5_twin_c2_lt_sigma_plus5_sq_lt_five
+#check @CollatzAnalytic.primModes5_coset20_bijection
+#check @CollatzAnalytic.range_G5_coset_zero_sum_decomp
+#check @CollatzAnalytic.coset20_hermitian_toeplitz_quadform
+#check @CollatzAnalytic.coset20_quadform_le_sigma_plus5_sq
+#check @CollatzAnalytic.syracuse_step_operator5_l2_norm_le_sigma_plus5
+#check @CollatzAnalytic.syracuse_step_operator5_norm_asymptotic_sharpness
+#check @CollatzAnalytic.subH5Pow
+#check @CollatzAnalytic.card_subH5Pow
+#check @CollatzAnalytic.ZeroFibreSum5
+#check @CollatzAnalytic.syracusePhysicalLift5
+#check @CollatzAnalytic.syracusePreSpectrum5
+#check @CollatzAnalytic.affineAutocorr5
+#check @CollatzAnalytic.kurtosisPre2_5
+#check @CollatzAnalytic.zero_non_primitive_leakage5
+#check @CollatzAnalytic.fourfold_symmetry5
+#check @CollatzAnalytic.pre_spectrum_eq_coupling_apply5
+#check @CollatzAnalytic.parseval_l2_and_plancherel_l4_5
+#check @CollatzAnalytic.fibre_coset_autocorr_and_kurtosis5
+#check @CollatzAnalytic.real_cone_pullback_blowup5
+#check @CollatzAnalytic.sb756_foil_p5_vs_p3_spectral_and_kurtosis
+#check @CollatzAnalytic.sb756_nonvacuity_witnesses
+#check @CollatzAnalytic.sb756_p5_aliasing_coset_norm_and_plancherel_core
+#print axioms CollatzAnalytic.sb756_p5_aliasing_coset_norm_and_plancherel_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/

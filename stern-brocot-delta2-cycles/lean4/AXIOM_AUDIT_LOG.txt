@@ -45192,6 +45192,480 @@ CollatzAnalytic.sb755_p5_hadamard_postnikov_and_fekete_core : (∀ (r : ℕ),
                                               5 * 1 - 1 = 2 ^ 2 * 1 ∧
                                                 3 * 1 + 1 = 2 ^ 2 * 1 ∧ 3 * 19 + 5 = 2 ^ 1 * 31 ∧ 3 * 5 - 1 = 2 ^ 1 * 7
 'CollatzAnalytic.sb755_p5_hadamard_postnikov_and_fekete_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.syracuseDiagLambda5 : ℕ → ℕ → ℝ → ℂ
+CollatzAnalytic.syracuseStepOperatorMatrix5 : ℕ → ℤ → ℝ → ℕ → ℕ → ℂ
+CollatzAnalytic.qM5 : ℕ → ℝ → ℝ
+CollatzAnalytic.sigmaPlus5Sq : ℝ → ℝ
+CollatzAnalytic.sigmaPlus5 : ℝ → ℝ
+CollatzAnalytic.omega5 : ℂ
+CollatzAnalytic.cosetAvg5 : ℝ → ℝ → ℕ → ℝ
+CollatzAnalytic.toeplitzCoeff5 : ℝ → ℝ → ℕ → ℂ
+CollatzAnalytic.syracuse_primitive_parseval_aliasing5_exact : ∀ (M : ℕ),
+  1 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        5 *
+            ((16 * 5 ^ (M - 1))⁻¹ *
+              ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) =
+          CollatzAnalytic.cTwoP 5 α *
+            ((2 + CollatzAnalytic.qM5 M α - CollatzAnalytic.qM5 M α ^ 3 - 2 * CollatzAnalytic.qM5 M α ^ 4) /
+              (2 *
+                (1 + CollatzAnalytic.qM5 M α + CollatzAnalytic.qM5 M α ^ 2 + CollatzAnalytic.qM5 M α ^ 3 +
+                  CollatzAnalytic.qM5 M α ^ 4)))
+CollatzAnalytic.syracuse_primitive_aliasing5_negative_bias : ∀ (M : ℕ),
+  1 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        5 *
+                ((16 * 5 ^ (M - 1))⁻¹ *
+                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) -
+              CollatzAnalytic.cTwoP 5 α =
+            -CollatzAnalytic.cTwoP 5 α *
+              (CollatzAnalytic.qM5 M α *
+                  (1 + 2 * CollatzAnalytic.qM5 M α + 3 * CollatzAnalytic.qM5 M α ^ 2 +
+                    4 * CollatzAnalytic.qM5 M α ^ 3) /
+                (2 *
+                  (1 + CollatzAnalytic.qM5 M α + CollatzAnalytic.qM5 M α ^ 2 + CollatzAnalytic.qM5 M α ^ 3 +
+                    CollatzAnalytic.qM5 M α ^ 4))) ∧
+          5 *
+                ((16 * 5 ^ (M - 1))⁻¹ *
+                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) -
+              CollatzAnalytic.cTwoP 5 α <
+            0
+@CollatzAnalytic.syracuse_primitive_aliasing5_tendsto : ∀ {α : ℝ},
+  0 < α →
+    Filter.Tendsto
+      (fun M =>
+        5 *
+          ((16 * 5 ^ (M - 1))⁻¹ *
+            ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2))
+      Filter.atTop (nhds (CollatzAnalytic.cTwoP 5 α))
+CollatzAnalytic.syracuse_transfer5_factorisation_and_flat_output : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬5 ∣ c →
+        ∀ {α : ℝ},
+          0 < α →
+            ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+              (∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                  CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m =
+                    CollatzAnalytic.syracuseDiagLambda5 M m' α * CollatzAnalytic.syracuseCouplingG5 M c m' m) ∧
+                ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                      ‖CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m‖ ^ 2 =
+                    5 *
+                      ((16 * 5 ^ (M - 1))⁻¹ *
+                        ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                          ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) ∧
+                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                      ‖CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m‖ ^ 2 <
+                    CollatzAnalytic.cTwoP 5 α
+CollatzAnalytic.coset20_avg_a_r_eq : ∀ (M m0 r : ℕ),
+  2 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        have z := 2 ^ (-α);
+        have θ₀ := Real.pi * ↑m0 / ↑(2 * 5 ^ M);
+        1 / 4 *
+            ∑ j, ‖CollatzAnalytic.syracuseDiagLambda5 M ((m0 + 4 * r * 5 ^ (M - 1) + ↑j * 5 ^ M) % (4 * 5 ^ M)) α‖ ^ 2 =
+          CollatzAnalytic.cosetAvg5 θ₀ z r
+CollatzAnalytic.coset20_toeplitz_entry_abs_le_zero : ∀ (θ₀ : ℝ) {z : ℝ},
+  0 < z →
+    z < 1 →
+      ∀ (d : ℕ),
+        ‖CollatzAnalytic.toeplitzCoeff5 θ₀ z d‖ ≤ (CollatzAnalytic.toeplitzCoeff5 0 z d).re ∧
+          0 < (CollatzAnalytic.toeplitzCoeff5 0 z d).re ∧
+            CollatzAnalytic.toeplitzCoeff5 0 z d = ↑(CollatzAnalytic.toeplitzCoeff5 0 z d).re
+@CollatzAnalytic.syracuse_sigma_plus5_strict_bounds : ∀ {α : ℝ},
+  0 < α → 1 < CollatzAnalytic.sigmaPlus5 α ∧ CollatzAnalytic.sigmaPlus5 α < √5
+CollatzAnalytic.p5_twin_c2_lt_sigma_plus5_sq_lt_five : 1 <
+    CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+  CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) <
+      CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+    CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) < 5
+CollatzAnalytic.primModes5_coset20_bijection : ∀ (M : ℕ),
+  2 ≤ M →
+    CollatzAnalytic.primModes5Pow (M + 1) =
+      (CollatzAnalytic.unitMod5Pow (M - 1)).biUnion fun m0 =>
+        Finset.image (fun p => CollatzAnalytic.coset20Idx M m0 p.1 p.2) Finset.univ
+CollatzAnalytic.range_G5_coset_zero_sum_decomp : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬5 ∣ c →
+        ∀ (f : ℕ → ℂ),
+          have y := fun m' => ∑ m ∈ CollatzAnalytic.primModes5Pow M, CollatzAnalytic.syracuseCouplingG5 M c m' m * f m;
+          have zvec := fun m' => CollatzAnalytic.chi5Pow (M + 1) m' (c.emod (5 ^ (M + 1))).toNat * y m';
+          (∀ (m' : ℕ), ‖zvec m'‖ = ‖y m'‖) ∧
+            (∀ m0 ∈ CollatzAnalytic.unitMod5Pow (M - 1),
+                ∀ (r : Fin 5) (j : Fin 4),
+                  zvec (CollatzAnalytic.coset20Idx M m0 r j) = zvec (CollatzAnalytic.coset20Idx M m0 r 0)) ∧
+              ∀ m0 ∈ CollatzAnalytic.unitMod5Pow (M - 1),
+                ∀ (j : Fin 4), ∑ r, zvec (CollatzAnalytic.coset20Idx M m0 r j) = 0
+CollatzAnalytic.coset20_hermitian_toeplitz_quadform : ∀ (θ₀ : ℝ) {z : ℝ},
+  0 < z →
+    z < 1 →
+      ∀ (x : Fin 5 → ℂ),
+        ∑ r, x r = 0 →
+          have w := fun k => 1 / ↑√5 * ∑ r, CollatzAnalytic.eZ 5 ((↑↑k + 1) * ↑↑r) * x r;
+          ∑ r, ‖x r‖ ^ 2 = ∑ k, ‖w k‖ ^ 2 ∧
+            ∑ r, CollatzAnalytic.cosetAvg5 θ₀ z ↑r * ‖x r‖ ^ 2 =
+              (∑ j, ∑ k, (starRingEnd ℂ) (w j) * CollatzAnalytic.toeplitzCoeff5 θ₀ z ((↑j + 5 - ↑k) % 5) * w k).re
+CollatzAnalytic.coset20_quadform_le_sigma_plus5_sq : ∀ (θ₀ : ℝ) {α : ℝ},
+  0 < α →
+    ∀ (x : Fin 5 → ℂ),
+      ∑ r, x r = 0 →
+        5 * ∑ r, CollatzAnalytic.cosetAvg5 θ₀ (2 ^ (-α)) ↑r * ‖x r‖ ^ 2 ≤
+          CollatzAnalytic.sigmaPlus5Sq α * ∑ r, ‖x r‖ ^ 2
+CollatzAnalytic.syracuse_step_operator5_l2_norm_le_sigma_plus5 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬5 ∣ c →
+        ∀ {α : ℝ},
+          0 < α →
+            ∀ (f : ℕ → ℂ),
+              ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                  ‖∑ m ∈ CollatzAnalytic.primModes5Pow M,
+                        CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m * f m‖ ^
+                    2 ≤
+                CollatzAnalytic.sigmaPlus5Sq α * ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖f m‖ ^ 2
+CollatzAnalytic.syracuse_step_operator5_norm_asymptotic_sharpness : ∀ (c : ℤ),
+  ¬5 ∣ c →
+    ∀ {α : ℝ},
+      0 < α →
+        ∃ f,
+          (∀ (M : ℕ), 2 ≤ M → 0 < ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖f M m‖ ^ 2) ∧
+            Filter.Tendsto
+              (fun M =>
+                (∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                    ‖∑ m ∈ CollatzAnalytic.primModes5Pow M,
+                          CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m * f M m‖ ^
+                      2) /
+                  ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖f M m‖ ^ 2)
+              Filter.atTop (nhds (CollatzAnalytic.sigmaPlus5Sq α))
+CollatzAnalytic.subH5Pow : ℕ → Finset ℕ
+CollatzAnalytic.card_subH5Pow : ∀ (M : ℕ), (CollatzAnalytic.subH5Pow M).card = 5 ^ M
+CollatzAnalytic.ZeroFibreSum5 : ℕ → (ℕ → ℝ) → Prop
+CollatzAnalytic.syracusePhysicalLift5 : ℕ → (ℕ → ℝ) → ℕ → ℝ
+CollatzAnalytic.syracusePreSpectrum5 : ℕ → (ℕ → ℝ) → ℕ → ℂ
+CollatzAnalytic.affineAutocorr5 : ℕ → (ℕ → ℝ) → ℕ → ℝ
+CollatzAnalytic.kurtosisPre2_5 : ℕ → (ℕ → ℝ) → ℝ
+CollatzAnalytic.zero_non_primitive_leakage5 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum5 M δ → ∀ (m' : ℕ), 5 ∣ m' → CollatzAnalytic.syracusePreSpectrum5 M δ m' = 0
+CollatzAnalytic.fourfold_symmetry5 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ) (m' : ℕ),
+      CollatzAnalytic.syracusePreSpectrum5 M δ (m' + 5 ^ M) = CollatzAnalytic.syracusePreSpectrum5 M δ m'
+CollatzAnalytic.pre_spectrum_eq_coupling_apply5 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum5 M δ →
+        ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+          CollatzAnalytic.syracusePreSpectrum5 M δ m' =
+            ∑ m ∈ CollatzAnalytic.primModes5Pow M,
+              CollatzAnalytic.syracuseCouplingG5 M 1 m' m *
+                (1 / ↑(4 * 5 ^ (M - 1)) *
+                  ∑ w ∈ CollatzAnalytic.unitMod5Pow M, ↑(δ w) * (starRingEnd ℂ) (CollatzAnalytic.chi5Pow M m w))
+CollatzAnalytic.parseval_l2_and_plancherel_l4_5 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum5 M δ →
+        ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum5 M δ m'‖ ^ 2 =
+            25 / ↑(4 * 5 ^ M) * CollatzAnalytic.affineAutocorr5 M δ 1 ∧
+          ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum5 M δ m'‖ ^ 4 =
+            625 / ↑(4 * 5 ^ M) ^ 3 * ∑ t ∈ CollatzAnalytic.subH5Pow M, CollatzAnalytic.affineAutocorr5 M δ t ^ 2
+CollatzAnalytic.fibre_coset_autocorr_and_kurtosis5 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum5 M δ →
+        CollatzAnalytic.affineAutocorr5 M δ (1 + 4 * 5 ^ M) = CollatzAnalytic.affineAutocorr5 M δ (1 + 5 ^ M) ∧
+          CollatzAnalytic.affineAutocorr5 M δ (1 + 3 * 5 ^ M) = CollatzAnalytic.affineAutocorr5 M δ (1 + 2 * 5 ^ M) ∧
+            CollatzAnalytic.affineAutocorr5 M δ (1 + 5 ^ M) + CollatzAnalytic.affineAutocorr5 M δ (1 + 2 * 5 ^ M) +
+                    CollatzAnalytic.affineAutocorr5 M δ (1 + 3 * 5 ^ M) +
+                  CollatzAnalytic.affineAutocorr5 M δ (1 + 4 * 5 ^ M) =
+                -CollatzAnalytic.affineAutocorr5 M δ 1 ∧
+              (0 < CollatzAnalytic.affineAutocorr5 M δ 1 →
+                CollatzAnalytic.kurtosisPre2_5 M δ =
+                    4 / 5 *
+                      ∑ t ∈ CollatzAnalytic.subH5Pow M,
+                        (CollatzAnalytic.affineAutocorr5 M δ t / CollatzAnalytic.affineAutocorr5 M δ 1) ^ 2 ∧
+                  1 +
+                      4 / 5 *
+                        ∑ t ∈ CollatzAnalytic.subH5Pow M with t % 5 ^ M ≠ 1,
+                          (CollatzAnalytic.affineAutocorr5 M δ t / CollatzAnalytic.affineAutocorr5 M δ 1) ^ 2 ≤
+                    CollatzAnalytic.kurtosisPre2_5 M δ)
+CollatzAnalytic.real_cone_pullback_blowup5 : ∀ (M : ℕ),
+  2 ≤ M →
+    have δ_pull5 := fun w => (CollatzAnalytic.chi5Pow (M + 1) 1 ((5 * w + 1) % 5 ^ (M + 1))).re;
+    (∀ (w : ℕ), -1 ≤ δ_pull5 w ∧ δ_pull5 w ≤ 1) ∧
+      CollatzAnalytic.ZeroFibreSum5 M δ_pull5 ∧
+        0 < CollatzAnalytic.affineAutocorr5 M δ_pull5 1 ∧
+          ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum5 M δ_pull5 m'‖ ^ 2 =
+              5 / 2 ∧
+            ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum5 M δ_pull5 m'‖ ^ 4 =
+                65 / 128 ∧
+              CollatzAnalytic.kurtosisPre2_5 M δ_pull5 = 13 / 10 * 5 ^ (M - 1)
+CollatzAnalytic.sb756_foil_p5_vs_p3_spectral_and_kurtosis : (CollatzAnalytic.cTwoP 3
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) <
+      1 ∧
+    1 < CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+      CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) <
+          CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+        CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) < 5 ∧
+          1 < CollatzAnalytic.sigmaPlus5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+            CollatzAnalytic.sigmaPlus5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) < √5 ∧
+              1 < CollatzAnalytic.sigmaPlus (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+                CollatzAnalytic.sigmaPlus (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) < √3) ∧
+  (CollatzAnalytic.cTwoP 3 1 = 1 ∧
+      CollatzAnalytic.cTwoP 5 1 = 5 / 3 ∧
+        CollatzAnalytic.cTwoP 3 1 < CollatzAnalytic.cTwoP 5 1 ∧
+          CollatzAnalytic.sigmaPlusSq 1 = 85 / 63 ∧
+            1 < CollatzAnalytic.sigmaPlusSq 1 ∧
+              CollatzAnalytic.sigmaPlusSq 1 < 3 ∧
+                1 < CollatzAnalytic.sigmaPlus5 1 ∧
+                  CollatzAnalytic.sigmaPlus5 1 < √5 ∧ CollatzAnalytic.sigmaPlus5Sq 1 < 5) ∧
+    ((∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ) (m' : ℕ),
+              CollatzAnalytic.syracusePreSpectrum5 M δ (m' + 5 ^ M) = CollatzAnalytic.syracusePreSpectrum5 M δ m') ∧
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ) (m' : ℕ),
+              CollatzAnalytic.syracusePreSpectrum M δ (m' + 3 ^ M) = CollatzAnalytic.syracusePreSpectrum M δ m') ∧
+      (∀ (M : ℕ),
+          2 ≤ M →
+            (CollatzAnalytic.kurtosisPre2_5 M fun w =>
+                  (CollatzAnalytic.chi5Pow (M + 1) 1 ((5 * w + 1) % 5 ^ (M + 1))).re) =
+                13 / 10 * 5 ^ (M - 1) ∧
+              (CollatzAnalytic.kurtosisPre2 M fun w =>
+                    (CollatzAnalytic.chi3Pow (M + 1) 1 ((3 * w + 1) % 3 ^ (M + 1))).re) =
+                  1 / 2 * 3 ^ (M - 1) ∧
+                1 / 2 * 3 ^ (M - 1) < 13 / 10 * 5 ^ (M - 1)) ∧
+        have x := ⋯;
+        orderOf 2 = 3 ∧
+          CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 7 1
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 1 =
+              0 ∧
+            CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) =
+              0
+CollatzAnalytic.sb756_nonvacuity_witnesses : (1 ∈ CollatzAnalytic.unitMod5Pow 1 ∧
+    1 ∈ CollatzAnalytic.primModes5Pow 2 ∧
+      1 ∈ CollatzAnalytic.primModes5Pow 3 ∧ 1 ∈ CollatzAnalytic.subH5Pow 2 ∧ (CollatzAnalytic.subH5Pow 2).card = 25) ∧
+  ((0 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 ∧
+        CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 < 1) ∧
+      (∀ (M : ℕ),
+          M = 2 →
+            5 *
+                  ((16 * 5 ^ (M - 1))⁻¹ *
+                    ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                      ‖CollatzAnalytic.syracuseDiagLambda5 M m'
+                            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)‖ ^
+                        2) -
+                CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) <
+              0) ∧
+        ∀ (M : ℕ),
+          M = 2 →
+            5 *
+                  ((16 * 5 ^ (M - 1))⁻¹ *
+                    ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' 1‖ ^ 2) -
+                CollatzAnalytic.cTwoP 5 1 <
+              0) ∧
+    (have f1 := fun m => if m = 1 then 1 else 0;
+      0 < ∑ m ∈ CollatzAnalytic.primModes5Pow 2, ‖f1 m‖ ^ 2 ∧
+        ∀ c ∈ {1, 2, -1},
+          ¬5 ∣ c ∧
+            ∑ m' ∈ CollatzAnalytic.primModes5Pow 3,
+                  ‖∑ m ∈ CollatzAnalytic.primModes5Pow 2,
+                        CollatzAnalytic.syracuseStepOperatorMatrix5 2 c
+                            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) m' m *
+                          f1 m‖ ^
+                    2 ≤
+                CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) *
+                  ∑ m ∈ CollatzAnalytic.primModes5Pow 2, ‖f1 m‖ ^ 2 ∧
+              ∑ m' ∈ CollatzAnalytic.primModes5Pow 3,
+                  ‖∑ m ∈ CollatzAnalytic.primModes5Pow 2,
+                        CollatzAnalytic.syracuseStepOperatorMatrix5 2 c 1 m' m * f1 m‖ ^
+                    2 ≤
+                CollatzAnalytic.sigmaPlus5Sq 1 * ∑ m ∈ CollatzAnalytic.primModes5Pow 2, ‖f1 m‖ ^ 2) ∧
+      (∑ m' ∈ CollatzAnalytic.primModes5Pow 3,
+              ‖CollatzAnalytic.syracusePreSpectrum5 2 (fun w => (CollatzAnalytic.chi5Pow 3 1 ((5 * w + 1) % 5 ^ 3)).re)
+                    m'‖ ^
+                2 =
+            5 / 2 ∧
+          ∑ m' ∈ CollatzAnalytic.primModes5Pow 3,
+                ‖CollatzAnalytic.syracusePreSpectrum5 2
+                      (fun w => (CollatzAnalytic.chi5Pow 3 1 ((5 * w + 1) % 5 ^ 3)).re) m'‖ ^
+                  4 =
+              65 / 128 ∧
+            (CollatzAnalytic.kurtosisPre2_5 2 fun w => (CollatzAnalytic.chi5Pow 3 1 ((5 * w + 1) % 5 ^ 3)).re) =
+                13 / 2 ∧
+              (CollatzAnalytic.kurtosisPre2_5 3 fun w => (CollatzAnalytic.chi5Pow 4 1 ((5 * w + 1) % 5 ^ 4)).re) =
+                  65 / 2 ∧
+                (CollatzAnalytic.kurtosisPre2_5 4 fun w => (CollatzAnalytic.chi5Pow 5 1 ((5 * w + 1) % 5 ^ 5)).re) =
+                  325 / 2) ∧
+        (¬5 ∣ 1 ∧
+            5 * 1 + 1 = 2 ^ 1 * 3 ∧
+              5 * 3 + 1 = 2 ^ 4 * 1 ∧
+                5 * 13 + 1 = 2 ^ 1 * 33 ∧
+                  5 * 33 + 1 = 2 ^ 1 * 83 ∧
+                    5 * 83 + 1 = 2 ^ 5 * 13 ∧
+                      5 * 17 + 1 = 2 ^ 1 * 43 ∧ 5 * 43 + 1 = 2 ^ 3 * 27 ∧ 5 * 27 + 1 = 2 ^ 3 * 17) ∧
+          (¬5 ∣ 3 ∧ 5 * 1 + 3 = 2 ^ 3 * 1 ∧ 5 * 3 + 3 = 2 ^ 1 * 9 ∧ 5 * 9 + 3 = 2 ^ 4 * 3) ∧
+            (¬5 ∣ -1 ∧ 5 * 1 - 1 = 2 ^ 2 * 1) ∧
+              (¬3 ∣ 1 ∧ 3 * 1 + 1 = 2 ^ 2 * 1) ∧
+                (¬3 ∣ 5 ∧
+                    3 * 1 + 5 = 2 ^ 3 * 1 ∧
+                      3 * 5 + 5 = 2 ^ 2 * 5 ∧
+                        3 * 19 + 5 = 2 ^ 1 * 31 ∧ 3 * 31 + 5 = 2 ^ 1 * 49 ∧ 3 * 49 + 5 = 2 ^ 3 * 19) ∧
+                  ¬3 ∣ -1 ∧
+                    3 * 1 - 1 = 2 ^ 1 * 1 ∧
+                      3 * 5 - 1 = 2 ^ 1 * 7 ∧
+                        3 * 7 - 1 = 2 ^ 2 * 5 ∧
+                          3 * 17 - 1 = 2 ^ 1 * 25 ∧
+                            3 * 25 - 1 = 2 ^ 1 * 37 ∧
+                              3 * 37 - 1 = 2 ^ 1 * 55 ∧
+                                3 * 55 - 1 = 2 ^ 2 * 41 ∧
+                                  3 * 41 - 1 = 2 ^ 1 * 61 ∧ 3 * 61 - 1 = 2 ^ 1 * 91 ∧ 3 * 91 - 1 = 2 ^ 4 * 17
+CollatzAnalytic.sb756_p5_aliasing_coset_norm_and_plancherel_core : (∀ (M : ℕ),
+    1 ≤ M →
+      ∀ {α : ℝ},
+        0 < α →
+          5 *
+                ((16 * 5 ^ (M - 1))⁻¹ *
+                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) =
+              CollatzAnalytic.cTwoP 5 α *
+                ((2 + CollatzAnalytic.qM5 M α - CollatzAnalytic.qM5 M α ^ 3 - 2 * CollatzAnalytic.qM5 M α ^ 4) /
+                  (2 *
+                    (1 + CollatzAnalytic.qM5 M α + CollatzAnalytic.qM5 M α ^ 2 + CollatzAnalytic.qM5 M α ^ 3 +
+                      CollatzAnalytic.qM5 M α ^ 4))) ∧
+            5 *
+                  ((16 * 5 ^ (M - 1))⁻¹ *
+                    ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) -
+                CollatzAnalytic.cTwoP 5 α <
+              0) ∧
+  (∀ {α : ℝ},
+      0 < α →
+        Filter.Tendsto
+            (fun M =>
+              5 *
+                ((16 * 5 ^ (M - 1))⁻¹ *
+                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1), ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2))
+            Filter.atTop (nhds (CollatzAnalytic.cTwoP 5 α)) ∧
+          1 < CollatzAnalytic.sigmaPlus5 α ∧ CollatzAnalytic.sigmaPlus5 α < √5) ∧
+    (∀ (M : ℕ),
+        2 ≤ M →
+          ∀ (c : ℤ),
+            ¬5 ∣ c →
+              ∀ {α : ℝ},
+                0 < α →
+                  ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+                    ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                          ‖CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m‖ ^ 2 =
+                        5 *
+                          ((16 * 5 ^ (M - 1))⁻¹ *
+                            ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                              ‖CollatzAnalytic.syracuseDiagLambda5 M m' α‖ ^ 2) ∧
+                      ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                          ‖CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m‖ ^ 2 <
+                        CollatzAnalytic.cTwoP 5 α) ∧
+      (∀ (M m0 r : ℕ),
+          2 ≤ M →
+            ∀ {α : ℝ},
+              0 < α →
+                1 / 4 *
+                    ∑ j,
+                      ‖CollatzAnalytic.syracuseDiagLambda5 M ((m0 + 4 * r * 5 ^ (M - 1) + ↑j * 5 ^ M) % (4 * 5 ^ M))
+                            α‖ ^
+                        2 =
+                  CollatzAnalytic.cosetAvg5 (Real.pi * ↑m0 / ↑(2 * 5 ^ M)) (2 ^ (-α)) r) ∧
+        (∀ (θ₀ : ℝ) {z : ℝ},
+            0 < z →
+              z < 1 →
+                ∀ (d : ℕ),
+                  ‖CollatzAnalytic.toeplitzCoeff5 θ₀ z d‖ ≤ (CollatzAnalytic.toeplitzCoeff5 0 z d).re ∧
+                    0 < (CollatzAnalytic.toeplitzCoeff5 0 z d).re) ∧
+          (1 < CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+              CollatzAnalytic.cTwoP 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) <
+                  CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+                CollatzAnalytic.sigmaPlus5Sq (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) < 5) ∧
+            (∀ (M : ℕ),
+                2 ≤ M →
+                  ∀ (c : ℤ),
+                    ¬5 ∣ c →
+                      ∀ {α : ℝ},
+                        0 < α →
+                          ∀ (f : ℕ → ℂ),
+                            ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                ‖∑ m ∈ CollatzAnalytic.primModes5Pow M,
+                                      CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m * f m‖ ^
+                                  2 ≤
+                              CollatzAnalytic.sigmaPlus5Sq α * ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖f m‖ ^ 2) ∧
+              (∀ (c : ℤ),
+                  ¬5 ∣ c →
+                    ∀ {α : ℝ},
+                      0 < α →
+                        ∃ f,
+                          (∀ (M : ℕ), 2 ≤ M → 0 < ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖f M m‖ ^ 2) ∧
+                            Filter.Tendsto
+                              (fun M =>
+                                (∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                    ‖∑ m ∈ CollatzAnalytic.primModes5Pow M,
+                                          CollatzAnalytic.syracuseStepOperatorMatrix5 M c α m' m * f M m‖ ^
+                                      2) /
+                                  ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖f M m‖ ^ 2)
+                              Filter.atTop (nhds (CollatzAnalytic.sigmaPlus5Sq α))) ∧
+                (∀ (M : ℕ), (CollatzAnalytic.subH5Pow M).card = 5 ^ M) ∧
+                  (∀ (M : ℕ),
+                      2 ≤ M →
+                        ∀ (δ : ℕ → ℝ),
+                          CollatzAnalytic.ZeroFibreSum5 M δ →
+                            (∀ (m' : ℕ), 5 ∣ m' → CollatzAnalytic.syracusePreSpectrum5 M δ m' = 0) ∧
+                              (∀ (m' : ℕ),
+                                  CollatzAnalytic.syracusePreSpectrum5 M δ (m' + 5 ^ M) =
+                                    CollatzAnalytic.syracusePreSpectrum5 M δ m') ∧
+                                ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                      ‖CollatzAnalytic.syracusePreSpectrum5 M δ m'‖ ^ 2 =
+                                    25 / ↑(4 * 5 ^ M) * CollatzAnalytic.affineAutocorr5 M δ 1 ∧
+                                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                        ‖CollatzAnalytic.syracusePreSpectrum5 M δ m'‖ ^ 4 =
+                                      625 / ↑(4 * 5 ^ M) ^ 3 *
+                                        ∑ t ∈ CollatzAnalytic.subH5Pow M, CollatzAnalytic.affineAutocorr5 M δ t ^ 2 ∧
+                                    CollatzAnalytic.affineAutocorr5 M δ (1 + 4 * 5 ^ M) =
+                                        CollatzAnalytic.affineAutocorr5 M δ (1 + 5 ^ M) ∧
+                                      CollatzAnalytic.affineAutocorr5 M δ (1 + 3 * 5 ^ M) =
+                                          CollatzAnalytic.affineAutocorr5 M δ (1 + 2 * 5 ^ M) ∧
+                                        CollatzAnalytic.affineAutocorr5 M δ (1 + 5 ^ M) +
+                                                CollatzAnalytic.affineAutocorr5 M δ (1 + 2 * 5 ^ M) +
+                                              CollatzAnalytic.affineAutocorr5 M δ (1 + 3 * 5 ^ M) +
+                                            CollatzAnalytic.affineAutocorr5 M δ (1 + 4 * 5 ^ M) =
+                                          -CollatzAnalytic.affineAutocorr5 M δ 1) ∧
+                    (∀ (M : ℕ),
+                        2 ≤ M →
+                          have δ_pull5 := fun w => (CollatzAnalytic.chi5Pow (M + 1) 1 ((5 * w + 1) % 5 ^ (M + 1))).re;
+                          (∀ (w : ℕ), -1 ≤ δ_pull5 w ∧ δ_pull5 w ≤ 1) ∧
+                            CollatzAnalytic.ZeroFibreSum5 M δ_pull5 ∧
+                              0 < CollatzAnalytic.affineAutocorr5 M δ_pull5 1 ∧
+                                ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                      ‖CollatzAnalytic.syracusePreSpectrum5 M δ_pull5 m'‖ ^ 2 =
+                                    5 / 2 ∧
+                                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                        ‖CollatzAnalytic.syracusePreSpectrum5 M δ_pull5 m'‖ ^ 4 =
+                                      65 / 128 ∧
+                                    CollatzAnalytic.kurtosisPre2_5 M δ_pull5 = 13 / 10 * 5 ^ (M - 1)) ∧
+                      CollatzAnalytic.cTwoP 3 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) < 1 ∧
+                        CollatzAnalytic.cTwoP 3 1 = 1 ∧
+                          CollatzAnalytic.sigmaPlusSq 1 = 85 / 63 ∧
+                            CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) =
+                                0 ∧
+                              (CollatzAnalytic.subH5Pow 2).card = 25 ∧
+                                (CollatzAnalytic.kurtosisPre2_5 2 fun w =>
+                                    (CollatzAnalytic.chi5Pow 3 1 ((5 * w + 1) % 5 ^ 3)).re) =
+                                  13 / 2
+'CollatzAnalytic.sb756_p5_aliasing_coset_norm_and_plancherel_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
