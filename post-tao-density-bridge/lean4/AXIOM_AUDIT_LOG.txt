@@ -11615,3 +11615,93 @@ PostTaoBridge.OddCTwoWindowParametricStitchCore.odd_c_two_window_parametric_stit
 'PostTaoBridge.OddCTwoWindowParametricStitchCore.odd_c_two_window_parametric_stitch_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.odd_c_multi_window_quartic_and_coset_barrier_core : ((∀
+      (lam : ℝ),
+      0 < lam → PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.cEffTrivialFourth lam < 4854 / 100000) ∧
+    4854 / 100000 < 1 / 20 ∧
+      1 / 20 < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling ∧
+        PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling < 1 / 10 ∧
+          1 / 10 < 1 ∧
+            14273 * PostTaoBridge.OddCTier1FixedBarrierHeadlineCore.cPrimeNashida <
+              PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling) ∧
+  (∀ {p' lam delta p0 mu : ℝ},
+      2 ≤ p' →
+        0 < lam →
+          0 < delta →
+            0 < p0 →
+              p0 < 1 →
+                1 - Real.binEntropy p0 / Real.log 2 < 1 / 2 →
+                  Real.logb 2 (1 + lam) - 1 / p' ≤ mu / p' →
+                    1 - (1 - Real.binEntropy p0 / Real.log 2) <
+                      1 / p' + (1 + delta) * (mu / p' - p0 * Real.logb 2 lam)) ∧
+    ((170951128 / 100000000 < PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ∧
+          PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS < 170951130 / 100000000) ∧
+        (95681 / 1000000 <
+              Real.logb 2
+                (2 * (1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ^ 2) /
+                  (1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS) ^ 2) ∧
+            Real.logb 2
+                (2 * (1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ^ 2) /
+                  (1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS) ^ 2) <
+              95683 / 1000000) ∧
+          808636 / 1000000 <
+              Real.logb 2
+                ((1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS) ^ 4 /
+                  (2 * (1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ^ 2) ^ 2)) ∧
+            772162 / 1000000 < 808636 / 1000000) ∧
+      (PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS < √3 ∧
+          1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ^ 2 <
+              (1 + PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS / √3) ^ 2 ∧
+            (894900 / 1000000 <
+                  PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch
+                    PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ∧
+                PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch
+                    PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS <
+                  894902 / 1000000) ∧
+              (904318 / 1000000 <
+                    PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaMax
+                      PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ∧
+                  PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaMax
+                      PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS <
+                    904319 / 1000000) ∧
+                PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch
+                      PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS <
+                    PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaMax
+                      PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.lamS ∧
+                  (684993 / 1000000 < PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch 1 ∧
+                      PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch 1 < 684995 / 1000000) ∧
+                    (721079 / 1000000 <
+                          PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch 1 /
+                            (1 - PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling) ∧
+                        PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch 1 /
+                            (1 - PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling) <
+                          721081 / 1000000) ∧
+                      (∀ (β : ℝ),
+                          721081 / 1000000 ≤ β →
+                            PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling <
+                              1 - PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.betaArch 1 / β) ∧
+                        ∀ (α β : ℝ),
+                          0 ≤ α →
+                            2 * α < β →
+                              1 / 2 < 1 - α / β ∧
+                                PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling < 1 - α / β ∧
+                                  PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling *
+                                        (1 - 2 * α / β) +
+                                      1 / 2 <
+                                    1 - α / β) ∧
+        (∀ (a q2 ku : ℕ), Odd a → ∀ (y0u : ZMod (2 ^ q2)), Function.Bijective fun x0v => (↑(a ^ ku))⁻¹ * (x0v - y0u)) ∧
+          (((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 1 = 1 ∧
+                PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[3] 1 = 1) ∧
+              ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                  (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23) ∧
+                ((fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[3] 5 = 5 ∧
+                    (fun n => if n % 2 = 0 then n / 2 else (3 * n - 1) / 2)^[11] 17 = 17) ∧
+                  PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.shortcut5x1^[7] 13 = 13 ∧
+                    PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.shortcut5x1^[7] 17 = 17) ∧
+            (∀ (n : ℕ),
+                PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3 (3 * n) =
+                  3 * PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 n) ∧
+              ∃ collatz_conjecture_closed, collatz_conjecture_closed = false
+'PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.odd_c_multi_window_quartic_and_coset_barrier_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
