@@ -108,6 +108,7 @@ import PostTaoBridge.OddCBSplineCharFuncBase
 import PostTaoBridge.OddCWidenedTopTransferCore
 import PostTaoBridge.OddCTier3CramerRationalBoundsBase
 import PostTaoBridge.OddCTier3SharpCramerHeadlineCore
+import PostTaoBridge.OddCTwoWindowParametricStitchCore
 import PostTaoBridge.OddCPostExhaustionCarryMixingCore
 import PostTaoBridge.OddCSyracuseFixedSliceAdditiveWindowCore
 import PostTaoBridge.OddCTao2022InterfaceAndProjectiveCore
@@ -135,7 +136,7 @@ import PostTaoBridge.OddCSection7Proposition117Core
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#337`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#338`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -570,4 +571,8 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 #check @PostTaoBridge.OddCTier3SharpCramerHeadlineCore.odd_c_tier3_sharp_cramer_headline_core
 #print axioms PostTaoBridge.OddCTier3SharpCramerHeadlineCore.odd_c_tier3_sharp_cramer_headline_core
 
-/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-30 -/
+-- Conditional Odd-c Two-Window Parametric Fixed-Barrier Stitch, Lossless Convex Fixed-k Slice CS, +c <-> -c Duality, Arbitrary-Small-beta Upgrade to PT #337, & 7/7 Multi-Foil Witnesses (Zero MeasureTheory) (#338)
+#check @PostTaoBridge.OddCTwoWindowParametricStitchCore.odd_c_two_window_parametric_stitch_core
+#print axioms PostTaoBridge.OddCTwoWindowParametricStitchCore.odd_c_two_window_parametric_stitch_core
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-31 -/

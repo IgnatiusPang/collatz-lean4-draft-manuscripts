@@ -11441,3 +11441,177 @@ PostTaoBridge.OddCTier3SharpCramerHeadlineCore.odd_c_tier3_sharp_cramer_headline
 'PostTaoBridge.OddCTier3SharpCramerHeadlineCore.odd_c_tier3_sharp_cramer_headline_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCTwoWindowParametricStitchCore.odd_c_two_window_parametric_stitch_core : (∀ (M q : ℕ) [inst : NeZero M]
+    (lam : ℝ),
+    0 ≤ lam →
+      ∀ (y0 : (Fin q → Bool) → ZMod M),
+        PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.weightedY M q lam y0 0 = 1 ∧
+          1 + PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.rOff M q lam y0 ≤
+            ∑ k ∈ Finset.range (q + 1),
+              PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.pWeight q lam k *
+                (1 + PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.rSlice M q k y0)) ∧
+  (∀ (M q k a : ℕ) [NeZero M] (yPos yNeg : (Fin q → Bool) → ZMod M),
+      (∀ w ∈ PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.sliceWords q k, yNeg w + yPos w = ↑(a ^ k)) →
+        ∀ (v : ZMod M),
+          ‖PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.sliceSum M q k yNeg v‖ =
+            ‖PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.sliceSum M q k yPos v‖) ∧
+    (∀ (c u : ℤ),
+        c % 2 = 1 →
+          u % 2 = 1 →
+            (PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.shortcutStepInt c)^[3] (4 * u) = (3 * u + c) / 2 ∧
+              (PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.shortcutStepInt c)^[3] (4 * u + c) = (3 * u + c) / 2) ∧
+      (∀ (α β ε : ℝ),
+          PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer α β ε =
+            PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.cPartial
+              PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling α β ε) ∧
+        (∀ (K : ℕ),
+            10 ≤ K →
+              ∀ (ε : ℝ),
+                0 ≤ ε →
+                  ε < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling →
+                    PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling <
+                        PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0 (1 / ↑K) ε ∧
+                      PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0 (1 / ↑K) ε < 1 / 10) ∧
+          (PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling < 505 / 10000 ∧
+              505 / 10000 < 50546 / 1000000 ∧
+                50546 / 1000000 < PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0 (1 / 10) (1 / 25) ∧
+                  PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0 (1 / 10) (1 / 25) < 50547 / 1000000 ∧
+                    50547 / 1000000 < 1 / 10) ∧
+            (∀ (c : ℕ),
+                c % 2 = 1 →
+                  c % 3 ≠ 0 →
+                    ∀ (C rate : ℝ),
+                      0 < C →
+                        ∀ (deg : ℕ),
+                          0 < rate →
+                            rate / Real.log 2 < 1 / 10 →
+                              ∀ (L0 : ℕ),
+                                PostTaoBridge.OddCTwoWindowParametricStitchBase.FixedBarrierPolyC c C deg rate L0 →
+                                  ∀ (eps : ℝ),
+                                    0 < eps →
+                                      ∃ K_bd,
+                                        0 < K_bd ∧
+                                          ∀ (N0 : ℕ),
+                                            1 ≤ N0 →
+                                              ∀ (X : ℕ),
+                                                1 ≤ X →
+                                                  ↑(Finset.filter
+                                                          (PostTaoBridge.OddCShaikMazurTwoPieceStitchCore.ExcShortcutC c
+                                                            N0)
+                                                          (Finset.Icc 1 X)).card ≤
+                                                    K_bd * ↑N0 ^ (-(rate / Real.log 2 - eps)) * ↑X) ∧
+              (∀ (C rate : ℝ),
+                  0 < C →
+                    ∀ (deg : ℕ),
+                      0 < rate →
+                        rate / Real.log 2 < 1 / 10 →
+                          ∀ (L0 : ℕ),
+                            PostTaoBridge.OddCTwoWindowParametricStitchBase.FixedBarrierPolyC 1 C deg rate L0 →
+                              ∀ (eps : ℝ),
+                                0 < eps →
+                                  ∃ K_bd,
+                                    0 < K_bd ∧
+                                      ∀ (N0 : ℕ),
+                                        1 ≤ N0 →
+                                          ∀ (X : ℕ),
+                                            1 ≤ X →
+                                              ↑{N ∈ Finset.Icc 1 X |
+                                                      ∀ (m : ℕ),
+                                                        N0 <
+                                                          PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m]
+                                                            N}.card ≤
+                                                K_bd * ↑N0 ^ (-(rate / Real.log 2 - eps)) * ↑X) ∧
+                (∀ (K q m2 deg L0 : ℕ),
+                    10 ≤ K →
+                      ∀ (lam C0 γ0 ε C : ℝ),
+                        0 ≤ lam →
+                          0 ≤ C0 →
+                            0 < γ0 →
+                              1 / ↑K ≤ 2 * γ0 →
+                                ↑m2 ≤ 1 / ↑K * ↑q →
+                                  0 ≤ ε →
+                                    ε < PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling →
+                                      0 < C →
+                                        ∀ (y0 : (Fin q → Bool) → ZMod (2 ^ m2)),
+                                          ∀ good ⊆ Finset.range (q + 1),
+                                            (∀ k ∈ good,
+                                                ∀ (v : ZMod (2 ^ m2)),
+                                                  v ≠ 0 →
+                                                    ‖PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.sliceSum (2 ^ m2)
+                                                          q k y0 v‖ ≤
+                                                      C0 * ↑(q.choose k) * 2 ^ (-(γ0 * ↑q))) →
+                                              PostTaoBridge.OddCTwoWindowParametricStitchBase.FixedBarrierPolyC 1 C deg
+                                                  (PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0
+                                                      (1 / ↑K) ε *
+                                                    Real.log 2)
+                                                  L0 →
+                                                1 +
+                                                      PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.rOff (2 ^ m2) q
+                                                        lam y0 ≤
+                                                    2 ^ m2 *
+                                                        ∑ k ∈ Finset.range (q + 1) \ good,
+                                                          PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.pWeight q lam
+                                                            k +
+                                                      (1 + C0 ^ 2) ∧
+                                                  (PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling <
+                                                        PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0
+                                                          (1 / ↑K) ε ∧
+                                                      PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer 0
+                                                          (1 / ↑K) ε <
+                                                        1 / 10) ∧
+                                                    ∀ (η : ℝ),
+                                                      0 < η →
+                                                        ∃ K_bd,
+                                                          0 < K_bd ∧
+                                                            ∀ (N0 : ℕ),
+                                                              1 ≤ N0 →
+                                                                ∀ (X : ℕ),
+                                                                  1 ≤ X →
+                                                                    ↑{N ∈ Finset.Icc 1 X |
+                                                                            ∀ (m : ℕ),
+                                                                              N0 <
+                                                                                PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[m]
+                                                                                  N}.card ≤
+                                                                      K_bd *
+                                                                          ↑N0 ^
+                                                                            (-(PostTaoBridge.OddCTwoWindowParametricStitchBase.cPartialCramer
+                                                                                  0 (1 / ↑K) ε -
+                                                                                η)) *
+                                                                        ↑X) ∧
+                  ((2 % 2 = 0 ∧
+                        2 / 2 % 2 = 1 ∧
+                          1 % 2 = 1 ∧
+                            PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1 1 % 2 = 0 ∧
+                              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 2 = 2 ∧
+                                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 1 = 1 ∧
+                                  4 * (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 2 + 3 * 1 =
+                                    3 * 2 + 4 * (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 1 +
+                                      1) ∧
+                      2 % 2 = 0 ∧
+                        2 / 2 % 2 = 1 ∧
+                          1 % 2 = 1 ∧
+                            PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5 1 % 2 = 0 ∧
+                              (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[2] 2 = 4 ∧
+                                (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[2] 1 = 2 ∧
+                                  4 * (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[2] 2 + 3 * 1 =
+                                    3 * 2 + 4 * (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[2] 1 +
+                                      5) ∧
+                    (((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[2] 1 = 1 ∧
+                          PostTaoBridge.OddCSharpCramerFixedBarrierCore.collatzStep^[3] 1 = 1) ∧
+                        ((PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 19 = 19 ∧
+                            (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 5)^[5] 23 = 23) ∧
+                          ((PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.shortcutStepInt (-1))^[3] 5 = 5 ∧
+                              (PostTaoBridge.OddCTwoWindowFixedSliceFourierBase.shortcutStepInt (-1))^[11] 17 = 17) ∧
+                            PostTaoBridge.OddCTwoWindowParametricStitchCore.shortcut5x1^[7] 13 = 13 ∧
+                              PostTaoBridge.OddCTwoWindowParametricStitchCore.shortcut5x1^[7] 17 = 17) ∧
+                      (∀ (k n : ℕ),
+                          (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 3)^[k] (3 * n) =
+                            3 * (PostTaoBridge.OddCFixedFloorCheckpointCore.collatzShortcutC 1)^[k] n) ∧
+                        ∃ C,
+                          0 < C ∧
+                            ∃ L0,
+                              PostTaoBridge.OddCTwoWindowParametricStitchBase.FixedBarrierPolyC 1 C 1
+                                (PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerFixedBarrierCeiling / 2) L0
+'PostTaoBridge.OddCTwoWindowParametricStitchCore.odd_c_two_window_parametric_stitch_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
