@@ -7,6 +7,7 @@ import CollatzAnalytic.SyracusePrimitive5HadamardPostnikovAndFeketeCore
 import CollatzAnalytic.SyracusePrimitive5AliasingCosetAndPlancherelCore
 import CollatzAnalytic.SyracuseFourthMoment5AndTransitionCore
 import CollatzAnalytic.SyracuseUniversalOddPrimeSpectralAtlasCore
+import CollatzAnalytic.SyracuseUniversalCosetNormAndPlancherelCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -24,6 +25,9 @@ reached `798` lines), auditing:
 - `#758` (`SyracuseUniversalCharactersBase`, `SyracuseUniversalHadamardPostnikovBase`,
   `SyracuseUniversalAliasingAndOscillationBase`, `SyracuseUniversalMinEntropyAndObstructionsBase`,
   `SyracuseUniversalOddPrimeSpectralAtlasCore`).
+- `#759` (`SyracuseUniversalCosetToeplitzBase`, `SyracuseUniversalCosetOperatorNormBase`,
+  `SyracuseUniversalPlancherelBase`, `SyracuseUniversalFourthMomentBase`,
+  `SyracuseUniversalReachabilityBase`, `SyracuseUniversalCosetNormAndPlancherelCore`).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -251,5 +255,61 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb758_nonvacuity_witnesses
 #check @CollatzAnalytic.sb758_universal_odd_prime_syracuse_spectral_atlas_core
 #print axioms CollatzAnalytic.sb758_universal_odd_prime_syracuse_spectral_atlas_core
+
+-- Standalone Unconditional 0-Axiom Universal Odd-Prime-p Coset Operator Norm, Plancherel Kurtosis, Finite-M Fourth Moment, and Reachability Core (#759, 6 files <= 749L / Core 286L: 741/747/728/740/416/286L)
+#check @CollatzAnalytic.syracuseStepOperatorMatrixP
+#check @CollatzAnalytic.cosetAvgP
+#check @CollatzAnalytic.toeplitzCoeffP
+#check @CollatzAnalytic.secularWeightP
+#check @CollatzAnalytic.sigmaPlusPSq
+#check @CollatzAnalytic.sigmaPlusP
+#check @CollatzAnalytic.cosetAvgP_eq_mean_diagLambdaP_sq
+#check @CollatzAnalytic.toeplitzCoeffP_dft_eq
+#check @CollatzAnalytic.toeplitzCoeffP_domination
+#check @CollatzAnalytic.secularWeightP_strict_max_and_second
+#check @CollatzAnalytic.sigmaPlusPSq_secular_spec
+#check @CollatzAnalytic.sigmaPlusPSq_universal_bounds
+#check @CollatzAnalytic.sigmaPlusPSq_recovers_p3_and_p5
+#check @CollatzAnalytic.cosetPIdx
+#check @CollatzAnalytic.primModesPPow_coset_bijection
+#check @CollatzAnalytic.range_GP_coset_zero_sum_decomp
+#check @CollatzAnalytic.cosetP_hermitian_toeplitz_quadform
+#check @CollatzAnalytic.cosetPExtremalVec
+#check @CollatzAnalytic.cosetP_quadform_le_sigmaPlusPSq_and_sharp
+#check @CollatzAnalytic.syracuse_step_operatorP_l2_norm_le_sigmaPlusP
+#check @CollatzAnalytic.syracuse_step_operatorP_norm_asymptotic_sharpness
+#check @CollatzAnalytic.subHPPow
+#check @CollatzAnalytic.ZeroFibreSumP
+#check @CollatzAnalytic.syracusePhysicalLiftP
+#check @CollatzAnalytic.syracusePreSpectrumP
+#check @CollatzAnalytic.affineAutocorrP
+#check @CollatzAnalytic.kurtosisPre2P
+#check @CollatzAnalytic.card_subHPPow
+#check @CollatzAnalytic.zero_non_primitive_leakageP
+#check @CollatzAnalytic.p_sub_one_fold_symmetryP
+#check @CollatzAnalytic.pre_spectrum_eq_coupling_applyP
+#check @CollatzAnalytic.parseval_l2_and_plancherel_l4P
+#check @CollatzAnalytic.fibre_coset_autocorr_and_kurtosisP
+#check @CollatzAnalytic.real_cone_pullback_blowupP
+#check @CollatzAnalytic.primMeanLam4P
+#check @CollatzAnalytic.primMeanLam3P
+#check @CollatzAnalytic.fourthMomentPenaltyP
+#check @CollatzAnalytic.exact_finite_M_fourth_momentP
+#check @CollatzAnalytic.fourthMomentPenaltyP_pos
+#check @CollatzAnalytic.strict_fourth_and_third_moment_boundsP
+#check @CollatzAnalytic.exact_finite_M_fourth_momentP_recovers_p3_and_p5
+#check @CollatzAnalytic.pStepKernel
+#check @CollatzAnalytic.mul2PowP_surjective_on_unitsP
+#check @CollatzAnalytic.klCycleSum_norm_eq_sum_pStepKernel
+#check @CollatzAnalytic.p_one_step_full_unit_reachability
+#check @CollatzAnalytic.p_no_proper_backward_trapped_subshift
+#check @CollatzAnalytic.p_minSyracuseDensity_pos_all
+#check @CollatzAnalytic.p_reachability_recovers_p5
+#check @CollatzAnalytic.dead_coset_reachability_obstructions_p7_p17_p1093
+#check @CollatzAnalytic.sb759_universal_recovers_p3_and_p5_pillars
+#check @CollatzAnalytic.sb759_artin_vs_obstructed_reachability_separation
+#check @CollatzAnalytic.sb759_nonvacuity_witnesses
+#check @CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core
+#print axioms CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/

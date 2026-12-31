@@ -46555,6 +46555,577 @@ CollatzAnalytic.sb758_universal_odd_prime_syracuse_spectral_atlas_core : (∀ {p
 'CollatzAnalytic.sb758_universal_odd_prime_syracuse_spectral_atlas_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.syracuseStepOperatorMatrixP : ℕ → ℕ → ℤ → ℝ → ℕ → ℕ → ℂ
+CollatzAnalytic.cosetAvgP : ℕ → ℝ → ℝ → ℕ → ℝ
+CollatzAnalytic.toeplitzCoeffP : ℕ → ℝ → ℝ → ℕ → ℂ
+CollatzAnalytic.secularWeightP : ℕ → ℝ → ℕ → ℝ
+CollatzAnalytic.sigmaPlusPSq : ℕ → ℝ → ℝ
+CollatzAnalytic.sigmaPlusP : ℕ → ℝ → ℝ
+@CollatzAnalytic.cosetAvgP_eq_mean_diagLambdaP_sq : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (M m0 r : ℕ),
+        2 ≤ M →
+          ∀ {α : ℝ},
+            0 < α →
+              have z := 2 ^ (-α);
+              have θ₀ := 2 * Real.pi * ↑m0 / ↑((p - 1) * p ^ M);
+              (↑(p - 1))⁻¹ *
+                  ∑ j,
+                    ‖CollatzAnalytic.syracuseDiagLambdaP p (M + 1)
+                          ((m0 + r * p ^ (M - 1) + ↑j * p ^ M) % ((p - 1) * p ^ M)) α‖ ^
+                      2 =
+                CollatzAnalytic.cosetAvgP p θ₀ z r
+@CollatzAnalytic.toeplitzCoeffP_dft_eq : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (θ₀ : ℝ) {z : ℝ},
+        0 < z →
+          z < 1 →
+            ∀ d < p,
+              1 / ↑p * ∑ r ∈ Finset.range p, ↑(CollatzAnalytic.cosetAvgP p θ₀ z r) * CollatzAnalytic.eZ p (↑d * ↑r) =
+                CollatzAnalytic.toeplitzCoeffP p θ₀ z d
+@CollatzAnalytic.toeplitzCoeffP_domination : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (θ₀ : ℝ) {z : ℝ},
+        0 < z →
+          z < 1 →
+            ∀ (d : ℕ),
+              ‖CollatzAnalytic.toeplitzCoeffP p θ₀ z d‖ ≤ (CollatzAnalytic.toeplitzCoeffP p 0 z d).re ∧
+                0 < (CollatzAnalytic.toeplitzCoeffP p 0 z d).re ∧
+                  CollatzAnalytic.toeplitzCoeffP p 0 z d = ↑(CollatzAnalytic.toeplitzCoeffP p 0 z d).re
+@CollatzAnalytic.secularWeightP_strict_max_and_second : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {α : ℝ},
+        0 < α →
+          CollatzAnalytic.secularWeightP p α 1 < CollatzAnalytic.secularWeightP p α 0 ∧
+            CollatzAnalytic.secularWeightP p α (p - 1) = CollatzAnalytic.secularWeightP p α 1 ∧
+              (∀ (r : ℕ),
+                  1 ≤ r →
+                    r < p →
+                      0 < CollatzAnalytic.secularWeightP p α r ∧
+                        CollatzAnalytic.secularWeightP p α r ≤ CollatzAnalytic.secularWeightP p α 1) ∧
+                ∀ (r : ℕ),
+                  2 ≤ r → r ≤ p - 2 → CollatzAnalytic.secularWeightP p α r < CollatzAnalytic.secularWeightP p α 1
+@CollatzAnalytic.sigmaPlusPSq_secular_spec : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {α : ℝ},
+        0 < α →
+          CollatzAnalytic.secularWeightP p α 1 < CollatzAnalytic.sigmaPlusPSq p α ∧
+            CollatzAnalytic.sigmaPlusPSq p α < CollatzAnalytic.secularWeightP p α 0 ∧
+              (CollatzAnalytic.secularWeightP p α 0 - CollatzAnalytic.sigmaPlusPSq p α)⁻¹ =
+                  ∑ r ∈ Finset.Ico 1 p, (CollatzAnalytic.sigmaPlusPSq p α - CollatzAnalytic.secularWeightP p α r)⁻¹ ∧
+                ∀ (l : ℝ),
+                  CollatzAnalytic.secularWeightP p α 1 < l →
+                    l < CollatzAnalytic.secularWeightP p α 0 →
+                      (CollatzAnalytic.secularWeightP p α 0 - l)⁻¹ =
+                          ∑ r ∈ Finset.Ico 1 p, (l - CollatzAnalytic.secularWeightP p α r)⁻¹ →
+                        l = CollatzAnalytic.sigmaPlusPSq p α
+@CollatzAnalytic.sigmaPlusPSq_universal_bounds : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {α : ℝ},
+        0 < α →
+          1 < CollatzAnalytic.sigmaPlusPSq p α ∧
+            CollatzAnalytic.cTwoP (↑p) α < CollatzAnalytic.sigmaPlusPSq p α ∧
+              CollatzAnalytic.sigmaPlusPSq p α < ↑p ∧
+                max 1 √(CollatzAnalytic.cTwoP (↑p) α) < CollatzAnalytic.sigmaPlusP p α ∧
+                  CollatzAnalytic.sigmaPlusP p α < √↑p
+@CollatzAnalytic.sigmaPlusPSq_recovers_p3_and_p5 : ∀ {α : ℝ},
+  0 < α →
+    CollatzAnalytic.sigmaPlusPSq 3 α = CollatzAnalytic.sigmaPlusSq α ∧
+      CollatzAnalytic.sigmaPlusPSq 5 α = CollatzAnalytic.sigmaPlus5Sq α
+CollatzAnalytic.cosetPIdx : (p : ℕ) → ℕ → ℕ → Fin p → Fin (p - 1) → ℕ
+@CollatzAnalytic.primModesPPow_coset_bijection : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (M : ℕ),
+        2 ≤ M →
+          CollatzAnalytic.primModesPPow p (M + 1) =
+            (CollatzAnalytic.unitModPPow p (M - 1)).biUnion fun m0 =>
+              Finset.image (fun q => CollatzAnalytic.cosetPIdx p M m0 q.1 q.2) Finset.univ
+@CollatzAnalytic.range_GP_coset_zero_sum_decomp : ∀ {p : ℕ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1),
+  orderOf 2 = p * (p - 1) →
+    ∀ (M : ℕ),
+      2 ≤ M →
+        ∀ (c : ℤ),
+          ¬↑p ∣ c →
+            ∀ (f : ℕ → ℂ),
+              have y := fun m' =>
+                ∑ m ∈ CollatzAnalytic.primModesPPow p M, CollatzAnalytic.syracuseCouplingGP p M c m' m * f m;
+              have zvec := fun m' => CollatzAnalytic.chiPPow p (M + 1) m' (c.emod (↑p ^ (M + 1))).toNat * y m';
+              (∀ (m' : ℕ), ‖zvec m'‖ = ‖y m'‖) ∧
+                (∀ m0 ∈ CollatzAnalytic.unitModPPow p (M - 1),
+                    ∀ (r : Fin p) (j : Fin (p - 1)),
+                      zvec (CollatzAnalytic.cosetPIdx p M m0 r j) = zvec (CollatzAnalytic.cosetPIdx p M m0 r ⟨0, ⋯⟩)) ∧
+                  ∀ m0 ∈ CollatzAnalytic.unitModPPow p (M - 1),
+                    ∀ (j : Fin (p - 1)), ∑ r, zvec (CollatzAnalytic.cosetPIdx p M m0 r j) = 0
+@CollatzAnalytic.cosetP_hermitian_toeplitz_quadform : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (θ₀ : ℝ) {z : ℝ},
+        0 < z →
+          z < 1 →
+            ∀ (x : Fin p → ℂ),
+              ∑ r, x r = 0 →
+                have w := fun k => 1 / ↑√↑p * ∑ r, CollatzAnalytic.eZ p ((↑↑k + 1) * ↑↑r) * x r;
+                ∑ r, ‖x r‖ ^ 2 = ∑ k, ‖w k‖ ^ 2 ∧
+                  ∑ r, CollatzAnalytic.cosetAvgP p θ₀ z ↑r * ‖x r‖ ^ 2 =
+                    (∑ j,
+                        ∑ k, (starRingEnd ℂ) (w j) * CollatzAnalytic.toeplitzCoeffP p θ₀ z ((↑j + p - ↑k) % p) * w k).re
+CollatzAnalytic.cosetPExtremalVec : (p : ℕ) → ℝ → Fin p → ℂ
+@CollatzAnalytic.cosetP_quadform_le_sigmaPlusPSq_and_sharp : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {α : ℝ},
+        0 < α →
+          (∀ (θ₀ : ℝ) (x : Fin p → ℂ),
+              ∑ r, x r = 0 →
+                ↑p * ∑ r, CollatzAnalytic.cosetAvgP p θ₀ (2 ^ (-α)) ↑r * ‖x r‖ ^ 2 ≤
+                  CollatzAnalytic.sigmaPlusPSq p α * ∑ r, ‖x r‖ ^ 2) ∧
+            ∑ r, CollatzAnalytic.cosetPExtremalVec p α r = 0 ∧
+              0 < ∑ r, ‖CollatzAnalytic.cosetPExtremalVec p α r‖ ^ 2 ∧
+                ↑p * ∑ r, CollatzAnalytic.cosetAvgP p 0 (2 ^ (-α)) ↑r * ‖CollatzAnalytic.cosetPExtremalVec p α r‖ ^ 2 =
+                  CollatzAnalytic.sigmaPlusPSq p α * ∑ r, ‖CollatzAnalytic.cosetPExtremalVec p α r‖ ^ 2
+@CollatzAnalytic.syracuse_step_operatorP_l2_norm_le_sigmaPlusP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (c : ℤ),
+              ¬↑p ∣ c →
+                ∀ {α : ℝ},
+                  0 < α →
+                    ∀ (f : ℕ → ℂ),
+                      ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                            ‖∑ m ∈ CollatzAnalytic.primModesPPow p M,
+                                  CollatzAnalytic.syracuseStepOperatorMatrixP p M c α m' m * f m‖ ^
+                              2 ≤
+                          CollatzAnalytic.sigmaPlusPSq p α * ∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f m‖ ^ 2 ∧
+                        √(∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                              ‖∑ m ∈ CollatzAnalytic.primModesPPow p M,
+                                    CollatzAnalytic.syracuseStepOperatorMatrixP p M c α m' m * f m‖ ^
+                                2) ≤
+                          CollatzAnalytic.sigmaPlusP p α * √(∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f m‖ ^ 2)
+@CollatzAnalytic.syracuse_step_operatorP_norm_asymptotic_sharpness : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (c : ℤ),
+          ¬↑p ∣ c →
+            ∀ {α : ℝ},
+              0 < α →
+                ∃ f,
+                  (∀ (M : ℕ), 2 ≤ M → 0 < ∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f M m‖ ^ 2) ∧
+                    Filter.Tendsto
+                      (fun M =>
+                        (∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                            ‖∑ m ∈ CollatzAnalytic.primModesPPow p M,
+                                  CollatzAnalytic.syracuseStepOperatorMatrixP p M c α m' m * f M m‖ ^
+                              2) /
+                          ∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f M m‖ ^ 2)
+                      Filter.atTop (nhds (CollatzAnalytic.sigmaPlusPSq p α))
+CollatzAnalytic.subHPPow : ℕ → ℕ → Finset ℕ
+CollatzAnalytic.ZeroFibreSumP : ℕ → ℕ → (ℕ → ℝ) → Prop
+CollatzAnalytic.syracusePhysicalLiftP : ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ
+CollatzAnalytic.syracusePreSpectrumP : ℕ → ℕ → (ℕ → ℝ) → ℕ → ℂ
+CollatzAnalytic.affineAutocorrP : ℕ → ℕ → (ℕ → ℝ) → ℕ → ℝ
+CollatzAnalytic.kurtosisPre2P : ℕ → ℕ → (ℕ → ℝ) → ℝ
+CollatzAnalytic.card_subHPPow : ∀ (p M : ℕ), Nat.Prime p → (CollatzAnalytic.subHPPow p M).card = p ^ M
+@CollatzAnalytic.zero_non_primitive_leakageP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ),
+              CollatzAnalytic.ZeroFibreSumP p M δ →
+                ∀ (m' : ℕ), p ∣ m' → CollatzAnalytic.syracusePreSpectrumP p M δ m' = 0
+@CollatzAnalytic.p_sub_one_fold_symmetryP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ) (m' j : ℕ),
+              CollatzAnalytic.syracusePreSpectrumP p M δ (m' + j * p ^ M) =
+                CollatzAnalytic.syracusePreSpectrumP p M δ m'
+@CollatzAnalytic.pre_spectrum_eq_coupling_applyP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ),
+              CollatzAnalytic.ZeroFibreSumP p M δ →
+                ∀ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                  CollatzAnalytic.syracusePreSpectrumP p M δ m' =
+                    ∑ m ∈ CollatzAnalytic.primModesPPow p M,
+                      CollatzAnalytic.syracuseCouplingGP p M 1 m' m *
+                        (1 / ↑((p - 1) * p ^ (M - 1)) *
+                          ∑ w ∈ CollatzAnalytic.unitModPPow p M,
+                            ↑(δ w) * (starRingEnd ℂ) (CollatzAnalytic.chiPPow p M m w))
+@CollatzAnalytic.parseval_l2_and_plancherel_l4P : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ),
+              CollatzAnalytic.ZeroFibreSumP p M δ →
+                ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1), ‖CollatzAnalytic.syracusePreSpectrumP p M δ m'‖ ^ 2 =
+                    ↑p ^ 2 / ↑((p - 1) * p ^ M) * CollatzAnalytic.affineAutocorrP p M δ 1 ∧
+                  ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1), ‖CollatzAnalytic.syracusePreSpectrumP p M δ m'‖ ^ 4 =
+                    ↑p ^ 4 / ↑((p - 1) * p ^ M) ^ 3 *
+                      ∑ t ∈ CollatzAnalytic.subHPPow p M, CollatzAnalytic.affineAutocorrP p M δ t ^ 2
+@CollatzAnalytic.fibre_coset_autocorr_and_kurtosisP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            ∀ (δ : ℕ → ℝ),
+              CollatzAnalytic.ZeroFibreSumP p M δ →
+                (∀ j ∈ Finset.Ico 1 p,
+                    CollatzAnalytic.affineAutocorrP p M δ (1 + (p - j) * p ^ M) =
+                      CollatzAnalytic.affineAutocorrP p M δ (1 + j * p ^ M)) ∧
+                  ∑ j ∈ Finset.Ico 1 p, CollatzAnalytic.affineAutocorrP p M δ (1 + j * p ^ M) =
+                      -CollatzAnalytic.affineAutocorrP p M δ 1 ∧
+                    (0 < CollatzAnalytic.affineAutocorrP p M δ 1 →
+                      CollatzAnalytic.kurtosisPre2P p M δ =
+                          ↑(p - 1) / ↑p *
+                            ∑ t ∈ CollatzAnalytic.subHPPow p M,
+                              (CollatzAnalytic.affineAutocorrP p M δ t / CollatzAnalytic.affineAutocorrP p M δ 1) ^ 2 ∧
+                        1 +
+                            ↑(p - 1) / ↑p *
+                              ∑ t ∈ CollatzAnalytic.subHPPow p M with t % p ^ M ≠ 1,
+                                (CollatzAnalytic.affineAutocorrP p M δ t / CollatzAnalytic.affineAutocorrP p M δ 1) ^
+                                  2 ≤
+                          CollatzAnalytic.kurtosisPre2P p M δ)
+@CollatzAnalytic.real_cone_pullback_blowupP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (M : ℕ),
+          2 ≤ M →
+            have δ_pullP := fun w => (CollatzAnalytic.chiPPow p (M + 1) 1 ((p * w + 1) % p ^ (M + 1))).re;
+            (∀ (w : ℕ), -1 ≤ δ_pullP w ∧ δ_pullP w ≤ 1) ∧
+              CollatzAnalytic.ZeroFibreSumP p M δ_pullP ∧
+                0 < CollatzAnalytic.affineAutocorrP p M δ_pullP 1 ∧
+                  ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                        ‖CollatzAnalytic.syracusePreSpectrumP p M δ_pullP m'‖ ^ 2 =
+                      ↑p / 2 ∧
+                    ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                          ‖CollatzAnalytic.syracusePreSpectrumP p M δ_pullP m'‖ ^ 4 =
+                        ↑p * (↑p ^ 2 - 3 * ↑p + 3) / (8 * (↑p - 1) ^ 2) ∧
+                      CollatzAnalytic.kurtosisPre2P p M δ_pullP = (↑p ^ 2 - 3 * ↑p + 3) / (2 * ↑p) * ↑p ^ (M - 1)
+CollatzAnalytic.primMeanLam4P : ℕ → ℕ → ℝ → ℝ
+CollatzAnalytic.primMeanLam3P : ℕ → ℕ → ℝ → ℝ
+CollatzAnalytic.fourthMomentPenaltyP : ℕ → ℕ → ℝ → ℝ
+@CollatzAnalytic.exact_finite_M_fourth_momentP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (M : ℕ),
+        1 ≤ M →
+          ∀ {α : ℝ},
+            0 < α →
+              CollatzAnalytic.primMeanLam4P p M α =
+                CollatzAnalytic.eFour (2 ^ (-α)) *
+                  (CollatzAnalytic.aliasingFactorP p (CollatzAnalytic.qMP p M α) -
+                    CollatzAnalytic.fourthMomentPenaltyP p M α)
+@CollatzAnalytic.fourthMomentPenaltyP_pos : ∀ {p : ℕ},
+  Nat.Prime p → p % 2 = 1 → ∀ (M : ℕ), 1 ≤ M → ∀ {α : ℝ}, 0 < α → 0 < CollatzAnalytic.fourthMomentPenaltyP p M α
+@CollatzAnalytic.strict_fourth_and_third_moment_boundsP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {α : ℝ},
+        0 < α →
+          (∀ (M : ℕ),
+              1 ≤ M →
+                CollatzAnalytic.primMeanLam4P p M α <
+                  CollatzAnalytic.eFour (2 ^ (-α)) * CollatzAnalytic.aliasingFactorP p (CollatzAnalytic.qMP p M α)) ∧
+            (∀ (M : ℕ), 1 ≤ M → CollatzAnalytic.primMeanLam4P p M α < CollatzAnalytic.eFour (2 ^ (-α))) ∧
+              (∀ (M : ℕ),
+                  1 ≤ M →
+                    CollatzAnalytic.primMeanLam3P p M α <
+                      √(CollatzAnalytic.eTwo (2 ^ (-α)) * CollatzAnalytic.eFour (2 ^ (-α))) *
+                        CollatzAnalytic.aliasingFactorP p (CollatzAnalytic.qMP p M α)) ∧
+                (∀ (M : ℕ),
+                    1 ≤ M →
+                      CollatzAnalytic.primMeanLam3P p M α <
+                        √(CollatzAnalytic.eTwo (2 ^ (-α)) * CollatzAnalytic.eFour (2 ^ (-α)))) ∧
+                  Filter.Tendsto (fun M => CollatzAnalytic.primMeanLam4P p M α) Filter.atTop
+                    (nhds (CollatzAnalytic.eFour (2 ^ (-α))))
+CollatzAnalytic.exact_finite_M_fourth_momentP_recovers_p3_and_p5 : ∀ (M : ℕ),
+  1 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        CollatzAnalytic.primMeanLam4P 3 M α = CollatzAnalytic.primMeanLam4 M α ∧
+          CollatzAnalytic.primMeanLam4P 5 M α = CollatzAnalytic.primMeanLam4_5 M α
+CollatzAnalytic.pStepKernel : ℕ → ℕ → ℤ → ℝ → ℕ → ℕ → ℝ
+@CollatzAnalytic.mul2PowP_surjective_on_unitsP : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (k : ℕ),
+          1 ≤ k →
+            ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p k,
+              ∀ s ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p k,
+                ∃ j < (p ^ k).totient, CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP p k j r = s
+@CollatzAnalytic.klCycleSum_norm_eq_sum_pStepKernel : ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ m₀ ≥ 1,
+      ∀ (c : ℤ),
+        ∀ α > 0,
+          ∀ (f : ℕ → ℝ) (r : ℕ),
+            CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum p c (m₀ + 1) α f r /
+                CollatzAnalytic.KrasikovTelescopingLiftBase.kirchhoffLamP p α =
+              ∑ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀,
+                CollatzAnalytic.pStepKernel p m₀ c α r u * f u
+@CollatzAnalytic.p_one_step_full_unit_reachability : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ m₀ ≥ 1,
+          ∀ (c : ℤ),
+            ¬↑p ∣ c →
+              ∀ α > 0,
+                ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (m₀ + 1),
+                  ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀,
+                    0 < CollatzAnalytic.pStepKernel p m₀ c α r u
+@CollatzAnalytic.p_no_proper_backward_trapped_subshift : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ m₀ ≥ 1,
+          ∀ (c : ℤ),
+            ¬↑p ∣ c →
+              ∀ α > 0,
+                ∀ S ⊆ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀,
+                  S.Nonempty →
+                    S ≠ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀ →
+                      ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (m₀ + 1),
+                        ∃ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀ \ S,
+                          0 < CollatzAnalytic.pStepKernel p m₀ c α r u
+@CollatzAnalytic.p_minSyracuseDensity_pos_all : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (c : ℤ),
+          ¬↑p ∣ c → ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity p c α M
+CollatzAnalytic.p_reachability_recovers_p5 : CollatzAnalytic.pStepKernel 5 = CollatzAnalytic.p5StepKernel
+CollatzAnalytic.dead_coset_reachability_obstructions_p7_p17_p1093 : (1 ∈
+      CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1 ∧
+    3 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1 ∧
+      (∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 7 1 j 1 ≠ 3) ∧
+        ∀ α > 0,
+          ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1,
+            CollatzAnalytic.pStepKernel 7 1 1 α 3 u = 0) ∧
+  (1 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1 ∧
+      3 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1 ∧
+        (∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 17 1 j 1 ≠ 3) ∧
+          ∀ α > 0,
+            ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1,
+              CollatzAnalytic.pStepKernel 17 1 1 α 3 u = 0) ∧
+    1 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 1093 2 ∧
+      1094 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 1093 2 ∧
+        ∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 1093 2 j 1 ≠ 1094
+CollatzAnalytic.sb759_universal_recovers_p3_and_p5_pillars : (∀ (α : ℝ),
+    0 < α →
+      CollatzAnalytic.sigmaPlusPSq 3 α = CollatzAnalytic.sigmaPlusSq α ∧
+        CollatzAnalytic.sigmaPlusPSq 5 α = CollatzAnalytic.sigmaPlus5Sq α ∧
+          CollatzAnalytic.sigmaPlusP 3 α = CollatzAnalytic.sigmaPlus α ∧
+            CollatzAnalytic.sigmaPlusP 5 α = CollatzAnalytic.sigmaPlus5 α) ∧
+  (∀ (M : ℕ),
+      1 ≤ M →
+        ∀ (α : ℝ),
+          0 < α →
+            CollatzAnalytic.primMeanLam4P 3 M α = CollatzAnalytic.primMeanLam4 M α ∧
+              CollatzAnalytic.primMeanLam4P 5 M α = CollatzAnalytic.primMeanLam4_5 M α) ∧
+    CollatzAnalytic.pStepKernel 5 = CollatzAnalytic.p5StepKernel ∧
+      ∀ (q : ℝ),
+        CollatzAnalytic.aliasingFactorP 3 q = (1 - q ^ 2) / (1 + q + q ^ 2) ∧
+          CollatzAnalytic.aliasingFactorP 5 q = (2 + q - q ^ 3 - 2 * q ^ 4) / (2 * (1 + q + q ^ 2 + q ^ 3 + q ^ 4))
+CollatzAnalytic.sb759_artin_vs_obstructed_reachability_separation : ((∀ (c : ℤ),
+      ¬3 ∣ c → ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 3 c α M) ∧
+    (∀ (c : ℤ),
+        ¬5 ∣ c → ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 5 c α M) ∧
+      (∀ (c : ℤ),
+          ¬11 ∣ c → ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 11 c α M) ∧
+        (∀ (c : ℤ),
+            ¬13 ∣ c → ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 13 c α M) ∧
+          (∀ (c : ℤ),
+              ¬19 ∣ c →
+                ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 19 c α M) ∧
+            (∀ (c : ℤ),
+                ¬29 ∣ c →
+                  ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 29 c α M) ∧
+              ∀ (c : ℤ),
+                ¬37 ∣ c →
+                  ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 37 c α M) ∧
+  (1 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1 ∧
+      3 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1 ∧
+        (∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 7 1 j 1 ≠ 3) ∧
+          (∀ α > 0,
+              ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1,
+                CollatzAnalytic.pStepKernel 7 1 1 α 3 u = 0) ∧
+            ∀ α > 0,
+              CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 7 1 α 1 = 0 ∧
+                CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7 α = 0) ∧
+    (1 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1 ∧
+        3 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1 ∧
+          (∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 17 1 j 1 ≠ 3) ∧
+            ∀ α > 0,
+              ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1,
+                CollatzAnalytic.pStepKernel 17 1 1 α 3 u = 0) ∧
+      1 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 1093 2 ∧
+        1094 ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 1093 2 ∧
+          (∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 1093 2 j 1 ≠ 1094) ∧ orderOf 2 = 364
+CollatzAnalytic.sb759_nonvacuity_witnesses : (have δ11 := fun w =>
+    (CollatzAnalytic.chiPPow 11 3 1 ((11 * w + 1) % 11 ^ 3)).re;
+  ∑ m' ∈ CollatzAnalytic.primModesPPow 11 3, ‖CollatzAnalytic.syracusePreSpectrumP 11 2 δ11 m'‖ ^ 2 = 11 / 2 ∧
+    ∑ m' ∈ CollatzAnalytic.primModesPPow 11 3, ‖CollatzAnalytic.syracusePreSpectrumP 11 2 δ11 m'‖ ^ 4 = 1001 / 800 ∧
+      CollatzAnalytic.kurtosisPre2P 11 2 δ11 = 91 / 2 ∧
+        (max 1 √(CollatzAnalytic.cTwoP 11 1) < CollatzAnalytic.sigmaPlusP 11 1 ∧
+            CollatzAnalytic.sigmaPlusP 11 1 < √11) ∧
+          (∀ (p M : ℕ),
+              p = 11 →
+                M = 2 →
+                  0 < CollatzAnalytic.fourthMomentPenaltyP p M 1 ∧
+                    CollatzAnalytic.primMeanLam4P p M 1 =
+                        CollatzAnalytic.eFour (2 ^ (-1)) *
+                          (CollatzAnalytic.aliasingFactorP p (CollatzAnalytic.qMP p M 1) -
+                            CollatzAnalytic.fourthMomentPenaltyP p M 1) ∧
+                      CollatzAnalytic.primMeanLam4P p M 1 < CollatzAnalytic.eFour (2 ^ (-1))) ∧
+            ∀ (p m₀ : ℕ), p = 11 → m₀ = 1 → 0 < CollatzAnalytic.pStepKernel p m₀ 1 1 1 1) ∧
+  ((∀ α > 0,
+        ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1, CollatzAnalytic.pStepKernel 7 1 1 α 3 u = 0) ∧
+      (∀ α > 0,
+          ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1,
+            CollatzAnalytic.pStepKernel 17 1 1 α 3 u = 0) ∧
+        ∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 1093 2 j 1 ≠ 1094) ∧
+    3 * 1 + 1 = 2 ^ 2 * 1 ∧
+      (¬3 ∣ 5 ∧ 3 * 1 + 5 = 2 ^ 3 * 1 ∧ 3 * 5 + 5 = 2 ^ 2 * 5) ∧
+        (¬3 ∣ -1 ∧ 3 * 5 - 1 = 2 ^ 1 * 7 ∧ 3 * 7 - 1 = 2 ^ 2 * 5) ∧
+          (¬5 ∣ 1 ∧ 5 * 13 + 1 = 2 ^ 1 * 33 ∧ 5 * 33 + 1 = 2 ^ 1 * 83 ∧ 5 * 83 + 1 = 2 ^ 5 * 13) ∧
+            (¬5 ∣ 3 ∧ 5 * 1 + 3 = 2 ^ 3 * 1) ∧ ¬5 ∣ -1 ∧ 5 * 1 - 1 = 2 ^ 2 * 1
+CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core : (∀ {p : ℕ},
+    Nat.Prime p →
+      p % 2 = 1 →
+        orderOf 2 = p * (p - 1) →
+          ((∀ (α : ℝ),
+                0 < α →
+                  max 1 √(CollatzAnalytic.cTwoP (↑p) α) < CollatzAnalytic.sigmaPlusP p α ∧
+                    CollatzAnalytic.sigmaPlusP p α < √↑p) ∧
+              (∀ (M : ℕ),
+                  2 ≤ M →
+                    ∀ (c : ℤ),
+                      ¬↑p ∣ c →
+                        ∀ (α : ℝ),
+                          0 < α →
+                            ∀ (f : ℕ → ℂ),
+                              √(∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                                    ‖∑ m ∈ CollatzAnalytic.primModesPPow p M,
+                                          CollatzAnalytic.syracuseStepOperatorMatrixP p M c α m' m * f m‖ ^
+                                      2) ≤
+                                CollatzAnalytic.sigmaPlusP p α *
+                                  √(∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f m‖ ^ 2)) ∧
+                ∀ (c : ℤ),
+                  ¬↑p ∣ c →
+                    ∀ (α : ℝ),
+                      0 < α →
+                        ∃ f,
+                          (∀ (M : ℕ), 2 ≤ M → 0 < ∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f M m‖ ^ 2) ∧
+                            Filter.Tendsto
+                              (fun M =>
+                                (∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                                    ‖∑ m ∈ CollatzAnalytic.primModesPPow p M,
+                                          CollatzAnalytic.syracuseStepOperatorMatrixP p M c α m' m * f M m‖ ^
+                                      2) /
+                                  ∑ m ∈ CollatzAnalytic.primModesPPow p M, ‖f M m‖ ^ 2)
+                              Filter.atTop (nhds (CollatzAnalytic.sigmaPlusPSq p α))) ∧
+            (∀ (M : ℕ),
+                2 ≤ M →
+                  (∀ (δ : ℕ → ℝ),
+                      CollatzAnalytic.ZeroFibreSumP p M δ →
+                        ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                              ‖CollatzAnalytic.syracusePreSpectrumP p M δ m'‖ ^ 2 =
+                            ↑p ^ 2 / ↑((p - 1) * p ^ M) * CollatzAnalytic.affineAutocorrP p M δ 1 ∧
+                          ∑ m' ∈ CollatzAnalytic.primModesPPow p (M + 1),
+                              ‖CollatzAnalytic.syracusePreSpectrumP p M δ m'‖ ^ 4 =
+                            ↑p ^ 4 / ↑((p - 1) * p ^ M) ^ 3 *
+                              ∑ t ∈ CollatzAnalytic.subHPPow p M, CollatzAnalytic.affineAutocorrP p M δ t ^ 2) ∧
+                    have δ_pullP := fun w => (CollatzAnalytic.chiPPow p (M + 1) 1 ((p * w + 1) % p ^ (M + 1))).re;
+                    CollatzAnalytic.kurtosisPre2P p M δ_pullP = (↑p ^ 2 - 3 * ↑p + 3) / (2 * ↑p) * ↑p ^ (M - 1)) ∧
+              (∀ m₀ ≥ 1,
+                  ∀ (c : ℤ),
+                    ¬↑p ∣ c →
+                      ∀ α > 0,
+                        ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (m₀ + 1),
+                          ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀,
+                            0 < CollatzAnalytic.pStepKernel p m₀ c α r u) ∧
+                (∀ m₀ ≥ 1,
+                    ∀ (c : ℤ),
+                      ¬↑p ∣ c →
+                        ∀ α > 0,
+                          ∀ S ⊆ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀,
+                            S.Nonempty →
+                              S ≠ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀ →
+                                ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (m₀ + 1),
+                                  ∃ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p m₀ \ S,
+                                    0 < CollatzAnalytic.pStepKernel p m₀ c α r u) ∧
+                  ∀ (c : ℤ),
+                    ¬↑p ∣ c →
+                      ∀ α > 0, ∀ (M : ℕ), 0 < CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity p c α M) ∧
+  (∀ {p : ℕ},
+      Nat.Prime p →
+        p % 2 = 1 →
+          ∀ (α : ℝ),
+            0 < α →
+              (∀ (M : ℕ),
+                  1 ≤ M →
+                    CollatzAnalytic.primMeanLam4P p M α =
+                        CollatzAnalytic.eFour (2 ^ (-α)) *
+                          (CollatzAnalytic.aliasingFactorP p (CollatzAnalytic.qMP p M α) -
+                            CollatzAnalytic.fourthMomentPenaltyP p M α) ∧
+                      0 < CollatzAnalytic.fourthMomentPenaltyP p M α ∧
+                        CollatzAnalytic.primMeanLam4P p M α < CollatzAnalytic.eFour (2 ^ (-α)) ∧
+                          CollatzAnalytic.primMeanLam3P p M α <
+                            √(CollatzAnalytic.eTwo (2 ^ (-α)) * CollatzAnalytic.eFour (2 ^ (-α)))) ∧
+                Filter.Tendsto (fun M => CollatzAnalytic.primMeanLam4P p M α) Filter.atTop
+                  (nhds (CollatzAnalytic.eFour (2 ^ (-α))))) ∧
+    (∀ (α : ℝ),
+        0 < α →
+          CollatzAnalytic.sigmaPlusP 3 α = CollatzAnalytic.sigmaPlus α ∧
+            CollatzAnalytic.sigmaPlusP 5 α = CollatzAnalytic.sigmaPlus5 α) ∧
+      (∀ (M : ℕ),
+          1 ≤ M →
+            ∀ (α : ℝ),
+              0 < α →
+                CollatzAnalytic.primMeanLam4P 3 M α = CollatzAnalytic.primMeanLam4 M α ∧
+                  CollatzAnalytic.primMeanLam4P 5 M α = CollatzAnalytic.primMeanLam4_5 M α) ∧
+        CollatzAnalytic.pStepKernel 5 = CollatzAnalytic.p5StepKernel ∧
+          (∀ α > 0,
+              ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 7 1,
+                CollatzAnalytic.pStepKernel 7 1 1 α 3 u = 0) ∧
+            (∀ α > 0,
+                ∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 17 1,
+                  CollatzAnalytic.pStepKernel 17 1 1 α 3 u = 0) ∧
+              (∀ (j : ℕ), CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 1093 2 j 1 ≠ 1094) ∧
+                have δ11 := fun w => (CollatzAnalytic.chiPPow 11 3 1 ((11 * w + 1) % 11 ^ 3)).re;
+                ∑ m' ∈ CollatzAnalytic.primModesPPow 11 3, ‖CollatzAnalytic.syracusePreSpectrumP 11 2 δ11 m'‖ ^ 2 =
+                    11 / 2 ∧
+                  ∑ m' ∈ CollatzAnalytic.primModesPPow 11 3, ‖CollatzAnalytic.syracusePreSpectrumP 11 2 δ11 m'‖ ^ 4 =
+                      1001 / 800 ∧
+                    CollatzAnalytic.kurtosisPre2P 11 2 δ11 = 91 / 2 ∧
+                      ∀ (p m₀ : ℕ), p = 11 → m₀ = 1 → 0 < CollatzAnalytic.pStepKernel p m₀ 1 1 1 1
+'CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
