@@ -54,6 +54,7 @@ import CollatzAnalytic.B2AffineAutomatonAndSB749Core
 import CollatzAnalytic.CramerCutCouplingRotMinCeilingAndSB750Core
 import CollatzAnalytic.FloorAlphaRotMinTwoCutCramerAndSB751Core
 import CollatzAnalytic.SyracusePrimitiveHadamardAndPostnikovCore
+import CollatzAnalytic.SyracuseMinEntropyTransitionAndPlancherelCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part5`)
@@ -105,7 +106,8 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 - `#749` (`MultiRotMomentsAndCappedPadicBase`, `CyclicReturnBoundedDropBase`, `B2AffineAutomatonAndSB749Core`), and
 - `#750` (`B2MacroPhaseAutomatonAndMiMFloorBase`, `SpikeQuotientLockAndPrefixTelescopingBase`, `CramerCutCouplingRotMinCeilingAndSB750Core`), and
 - `#751` (`RAlt2AndThreeLetterMacroAutomatonBase`, `SSpikeDichotomyAndR12QuotientLockBase`, `FloorAlphaRotMinTwoCutCramerAndSB751Core`), and
-- `#752` (`SyracusePrimitiveCharactersBase`, `SyracusePrimitiveHadamardAndPostnikovBase`, `SyracusePrimitiveAliasingAndCosetBase`, `SyracusePrimitiveCosetExtremalBase`, `SyracusePrimitiveHadamardAndPostnikovCore`).
+- `#752` (`SyracusePrimitiveCharactersBase`, `SyracusePrimitiveHadamardAndPostnikovBase`, `SyracusePrimitiveAliasingAndCosetBase`, `SyracusePrimitiveCosetExtremalBase`, `SyracusePrimitiveHadamardAndPostnikovCore`), and
+- `#753` (`SyracuseMinEntropyTransitionBase`, `SyracusePlancherelAutocorrelationBase`, `SyracuseFourthMomentBase`, `SyracuseFibreOscillationBase`, `SyracuseMinEntropyTransitionAndPlancherelCore`).
 -/
 
 -- Universal All-Odd-Prime Kirchhoff Operator, Dead Cosets, & Slope Dichotomy (#625)
@@ -766,5 +768,31 @@ Active standalone Mathlib-only Kirchhoff and Syracuse step-algebra frontier (`~1
 #check @CollatzAnalytic.sb752_multi_foil_and_nonvacuity_witnesses
 #check @CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core
 #print axioms CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core
+
+-- Standalone Unconditional 0-Axiom Syracuse Min-Entropy Critical Transition, Zero-Leakage Plancherel Affine Autocorrelation, Exact Finite-M Fourth Moment, k_0 = 2 Rational Cert, and Universal All-k Fibre-Oscillation Limit > 1 (#753, 5 files < 749L: 722/732/416/739/288L)
+#check @CollatzAnalytic.critical_point_identities
+#check @CollatzAnalytic.subcritical_strict_contraction
+#check @CollatzAnalytic.subcritical_one_defect_tendsto_zero
+#check @CollatzAnalytic.critical_syracuse_neg_one_growth
+#check @CollatzAnalytic.supercritical_exponential_blowup
+#check @CollatzAnalytic.odd_prime_uniform_floor_implies_fekete_eq_one
+#check @CollatzAnalytic.zero_non_primitive_leakage
+#check @CollatzAnalytic.quadratic_symmetry
+#check @CollatzAnalytic.pre_spectrum_eq_coupling_apply
+#check @CollatzAnalytic.parseval_l2_and_plancherel_l4
+#check @CollatzAnalytic.fibre_coset_autocorr_and_kurtosis
+#check @CollatzAnalytic.real_cone_pullback_blowup
+#check @CollatzAnalytic.exact_finite_M_fourth_moment
+#check @CollatzAnalytic.strict_fourth_and_third_moment_bounds
+#check @CollatzAnalytic.z50_rational_k0_2_cert
+#check @CollatzAnalytic.three_elem_fibre_oscillation_exact
+#check @CollatzAnalytic.k1_exact_finite_M_oscillation
+#check @CollatzAnalytic.universal_all_k_oscillation_limit_gt_one
+#check @CollatzAnalytic.sb753_foil_3x1_regime_trichotomy
+#check @CollatzAnalytic.sb753_foil_3x5_and_3x_neg1_cycles
+#check @CollatzAnalytic.sb753_foil_5x1_slope_separation
+#check @CollatzAnalytic.sb753_shell_transfer_nonvacuity
+#check @CollatzAnalytic.sb753_syracuse_min_entropy_plancherel_and_oscillation_core
+#print axioms CollatzAnalytic.sb753_syracuse_min_entropy_plancherel_and_oscillation_core
 
 /- APAF Bioinformatics | Part5.lean | Approved | 2026-12-31 -/

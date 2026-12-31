@@ -43937,6 +43937,363 @@ CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core : 
 'CollatzAnalytic.sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.critical_point_identities : 0 < CollatzAnalytic.syracuseAlphaCrit ∧
+  CollatzAnalytic.syracuseAlphaCrit < 1 ∧
+    2 ^ (-CollatzAnalytic.syracuseAlphaCrit) = 2 / 3 ∧
+      CollatzAnalytic.syracuseGamma CollatzAnalytic.syracuseAlphaCrit = 3 ∧
+        CollatzAnalytic.syracuseMinEntropy CollatzAnalytic.syracuseAlphaCrit = Real.log 3
+CollatzAnalytic.subcritical_strict_contraction : ∀ (α : ℝ),
+  0 < α →
+    α < CollatzAnalytic.syracuseAlphaCrit →
+      3 < CollatzAnalytic.syracuseGamma α ∧
+        Real.log 3 < CollatzAnalytic.syracuseMinEntropy α ∧
+          ∀ (L : ℕ),
+            1 ≤ L →
+              ∀ (a : Fin L → ℕ),
+                (∀ (i : Fin L), 1 ≤ a i) →
+                  3 ^ L * CollatzAnalytic.syracuseWordWeight α a ≤ (3 / CollatzAnalytic.syracuseGamma α) ^ L ∧
+                    (3 / CollatzAnalytic.syracuseGamma α) ^ L < 1
+CollatzAnalytic.subcritical_one_defect_tendsto_zero : ∀ (α : ℝ),
+  0 < α →
+    α < CollatzAnalytic.syracuseAlphaCrit →
+      Filter.Tendsto (fun L => ∑ t, 3 ^ L * CollatzAnalytic.syracuseWordWeight α fun i => if i = t then 2 else 1)
+        Filter.atTop (nhds 0)
+CollatzAnalytic.critical_syracuse_neg_one_growth : (∀ (M : ℕ),
+    1 ≤
+      CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 CollatzAnalytic.syracuseAlphaCrit M
+        (3 ^ (1 + M) - 1)) ∧
+  (∀ (M : ℕ),
+      1 ≤ M →
+        873 / 665 ≤
+          CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 CollatzAnalytic.syracuseAlphaCrit M
+            (3 ^ (1 + M) - 1)) ∧
+    ∀ (c₀ : ℝ),
+      0 < c₀ →
+        (∀ (M : ℕ),
+            2 ≤ M →
+              c₀ ≤
+                CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1
+                  CollatzAnalytic.syracuseAlphaCrit M (3 ^ (1 + M) - 11)) →
+          ∀ (M : ℕ),
+            2 ≤ M →
+              1 + 16 / 81 * c₀ * ↑(M - 2) ≤
+                CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1
+                  CollatzAnalytic.syracuseAlphaCrit M (3 ^ (1 + M) - 1)
+CollatzAnalytic.supercritical_exponential_blowup : ∀ (α : ℝ),
+  CollatzAnalytic.syracuseAlphaCrit < α →
+    1 < 3 / CollatzAnalytic.syracuseGamma α ∧
+      (∀ (M : ℕ),
+          (3 / CollatzAnalytic.syracuseGamma α) ^ M ≤
+            CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α M (3 ^ (1 + M) - 1)) ∧
+        Filter.Tendsto
+          (fun M => CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α M (3 ^ (1 + M) - 1))
+          Filter.atTop Filter.atTop
+@CollatzAnalytic.odd_prime_uniform_floor_implies_fekete_eq_one : ∀ {p : ℕ} {α : ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      0 < α →
+        (∃ l,
+            0 < l ∧
+              ∀ (M : ℕ),
+                1 ≤ M →
+                  ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M),
+                    l ≤ CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity p 1 α M r) →
+          CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α = 1
+CollatzAnalytic.zero_non_primitive_leakage : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum3 M δ → ∀ (m' : ℕ), 3 ∣ m' → CollatzAnalytic.syracusePreSpectrum M δ m' = 0
+CollatzAnalytic.quadratic_symmetry : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ) (m' : ℕ),
+      CollatzAnalytic.syracusePreSpectrum M δ (m' + 3 ^ M) = CollatzAnalytic.syracusePreSpectrum M δ m'
+CollatzAnalytic.pre_spectrum_eq_coupling_apply : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum3 M δ →
+        ∀ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+          CollatzAnalytic.syracusePreSpectrum M δ m' =
+            ∑ m ∈ CollatzAnalytic.primModes3Pow M,
+              CollatzAnalytic.syracuseCouplingG M 1 m' m *
+                (1 / ↑(2 * 3 ^ (M - 1)) *
+                  ∑ w ∈ CollatzAnalytic.unitMod3Pow M, ↑(δ w) * (starRingEnd ℂ) (CollatzAnalytic.chi3Pow M m w))
+CollatzAnalytic.parseval_l2_and_plancherel_l4 : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum3 M δ →
+        ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum M δ m'‖ ^ 2 =
+            9 / ↑(2 * 3 ^ M) * CollatzAnalytic.affineAutocorr3 M δ 1 ∧
+          ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum M δ m'‖ ^ 4 =
+            81 / ↑(2 * 3 ^ M) ^ 3 * ∑ t ∈ CollatzAnalytic.subH3Pow M, CollatzAnalytic.affineAutocorr3 M δ t ^ 2
+CollatzAnalytic.fibre_coset_autocorr_and_kurtosis : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (δ : ℕ → ℝ),
+      CollatzAnalytic.ZeroFibreSum3 M δ →
+        CollatzAnalytic.affineAutocorr3 M δ (1 + 3 ^ M) = -(1 / 2) * CollatzAnalytic.affineAutocorr3 M δ 1 ∧
+          CollatzAnalytic.affineAutocorr3 M δ (1 + 2 * 3 ^ M) = -(1 / 2) * CollatzAnalytic.affineAutocorr3 M δ 1 ∧
+            (0 < CollatzAnalytic.affineAutocorr3 M δ 1 →
+              CollatzAnalytic.kurtosisPre2 M δ =
+                  2 / 3 *
+                    ∑ t ∈ CollatzAnalytic.subH3Pow M,
+                      (CollatzAnalytic.affineAutocorr3 M δ t / CollatzAnalytic.affineAutocorr3 M δ 1) ^ 2 ∧
+                CollatzAnalytic.kurtosisPre2 M δ =
+                  1 +
+                    2 / 3 *
+                      ∑ t ∈ CollatzAnalytic.subH3Pow M with t % 3 ^ M ≠ 1,
+                        (CollatzAnalytic.affineAutocorr3 M δ t / CollatzAnalytic.affineAutocorr3 M δ 1) ^ 2)
+CollatzAnalytic.real_cone_pullback_blowup : ∀ (M : ℕ),
+  2 ≤ M →
+    have δ_pull := fun w => (CollatzAnalytic.chi3Pow (M + 1) 1 ((3 * w + 1) % 3 ^ (M + 1))).re;
+    (∀ (w : ℕ), -1 ≤ δ_pull w ∧ δ_pull w ≤ 1) ∧
+      CollatzAnalytic.ZeroFibreSum3 M δ_pull ∧
+        0 < CollatzAnalytic.affineAutocorr3 M δ_pull 1 ∧ CollatzAnalytic.kurtosisPre2 M δ_pull = 1 / 2 * 3 ^ (M - 1)
+CollatzAnalytic.exact_finite_M_fourth_moment : ∀ (M : ℕ),
+  1 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        have z := 2 ^ (-α);
+        have n := 2 * 3 ^ (M - 1);
+        have t := z ^ n;
+        CollatzAnalytic.primMeanLam4 M α =
+          CollatzAnalytic.eFour z *
+            ((1 - t ^ 2) / (1 + t + t ^ 2) -
+              ↑n * ((1 - z ^ 2) / (1 + z ^ 2)) * (t * (1 + 4 * t + t ^ 2) / (1 + t + t ^ 2) ^ 2))
+@CollatzAnalytic.strict_fourth_and_third_moment_bounds : ∀ {α : ℝ},
+  0 < α →
+    (∀ (M : ℕ), 1 ≤ M → CollatzAnalytic.primMeanLam4 M α < CollatzAnalytic.eFour (2 ^ (-α))) ∧
+      (∀ (M : ℕ),
+          1 ≤ M →
+            CollatzAnalytic.primMeanLam3 M α < √(CollatzAnalytic.eTwo (2 ^ (-α)) * CollatzAnalytic.eFour (2 ^ (-α)))) ∧
+        Filter.Tendsto (fun M => CollatzAnalytic.primMeanLam4 M α) Filter.atTop
+          (nhds (CollatzAnalytic.eFour (2 ^ (-α))))
+CollatzAnalytic.z50_rational_k0_2_cert : 123279 / 125000 ≤ 2 ^ (-(1 / 50)) ∧
+  2 ^ (-(1 / 50)) ≤ 986233 / 1000000 ∧
+    729 * 30 * (CollatzAnalytic.eTwo (2 ^ (-(1 / 50))) * CollatzAnalytic.eFour (2 ^ (-(1 / 50)))) < 1 ∧
+      729 * 30 * (CollatzAnalytic.eTwo (2 ^ (-(1 / 50))) * CollatzAnalytic.eFour (2 ^ (-(1 / 50)))) ≤
+          (1123 / 1250) ^ 6 ∧
+        0 < 728180 / 1000000 ∧
+          728180 / 1000000 ≤ (9791 / 10000 - 1123 / 1250 * (139 / 5000) / (1 - 1123 / 1250)) / (1007 / 1000)
+CollatzAnalytic.three_elem_fibre_oscillation_exact : (∀ (a₀ a₁ a₂ B : ℝ),
+    a₀ + a₁ + a₂ = 0 → |a₀| ≤ B → |a₁| ≤ B → |a₂| ≤ B → max a₀ 0 + max a₁ 0 + max a₂ 0 ≤ B) ∧
+  (∀ (c₀ c₁ c₂ a₀ a₁ a₂ B : ℝ),
+      0 ≤ B →
+        a₀ + a₁ + a₂ = 0 →
+          |a₀| ≤ B →
+            |a₁| ≤ B → |a₂| ≤ B → |c₀ * a₀ + c₁ * a₁ + c₂ * a₂| ≤ (max c₀ (max c₁ c₂) - min c₀ (min c₁ c₂)) * B) ∧
+    ∀ (c₀ c₁ c₂ : ℝ), c₀ ≥ c₁ → c₁ ≥ c₂ → |c₀ * 1 + c₁ * 0 + c₂ * -1| = (max c₀ (max c₁ c₂) - min c₀ (min c₁ c₂)) * 1
+CollatzAnalytic.k1_exact_finite_M_oscillation : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ {α : ℝ},
+      0 < α →
+        have z := 2 ^ (-α);
+        have n := 2 * 3 ^ (M - 1);
+        CollatzAnalytic.syracuseFibreOscTheta 1 M α =
+          (1 - z ^ (2 * n)) / (1 + z ^ n + z ^ (2 * n)) * CollatzAnalytic.syracuseMaxRowSumS2b α
+CollatzAnalytic.universal_all_k_oscillation_limit_gt_one : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ {α : ℝ},
+      0 < α →
+        (∀ (M : ℕ), 2 ≤ M → CollatzAnalytic.syracuseFibreOscTheta k M α ≤ CollatzAnalytic.maxSyracuseDensity k α) ∧
+          Filter.Tendsto (fun M => CollatzAnalytic.syracuseFibreOscTheta k M α) Filter.atTop
+              (nhds (CollatzAnalytic.maxSyracuseDensity k α)) ∧
+            (k = 1 →
+                CollatzAnalytic.maxSyracuseDensity 1 α = CollatzAnalytic.syracuseMaxRowSumS2b α ∧
+                  2 / (1 + 2 ^ (-α)) < CollatzAnalytic.syracuseMaxRowSumS2b α) ∧
+              (2 ≤ k →
+                  CollatzAnalytic.syracuseMod9LowerBound α ≤ CollatzAnalytic.maxSyracuseDensity k α ∧
+                    2 / (1 + 2 ^ (-α)) < CollatzAnalytic.syracuseMod9LowerBound α) ∧
+                1 < 2 / (1 + 2 ^ (-α))
+CollatzAnalytic.sb753_foil_3x1_regime_trichotomy : (1 / 50 < CollatzAnalytic.syracuseAlphaCrit ∧
+    3 < CollatzAnalytic.syracuseGamma (1 / 50) ∧ 3 / CollatzAnalytic.syracuseGamma (1 / 50) < 1) ∧
+  (1 / 10 < CollatzAnalytic.syracuseAlphaCrit ∧
+      3 < CollatzAnalytic.syracuseGamma (1 / 10) ∧ 3 / CollatzAnalytic.syracuseGamma (1 / 10) < 1) ∧
+    (1 / 2 < CollatzAnalytic.syracuseAlphaCrit ∧
+        3 < CollatzAnalytic.syracuseGamma (1 / 2) ∧ 3 / CollatzAnalytic.syracuseGamma (1 / 2) < 1) ∧
+      (CollatzAnalytic.syracuseGamma CollatzAnalytic.syracuseAlphaCrit = 3 ∧
+          3 / CollatzAnalytic.syracuseGamma CollatzAnalytic.syracuseAlphaCrit = 1) ∧
+        (CollatzAnalytic.syracuseAlphaCrit < 3 / 4 ∧ 1 < 3 / CollatzAnalytic.syracuseGamma (3 / 4)) ∧
+          (CollatzAnalytic.syracuseAlphaCrit < 1 ∧ 1 < 3 / CollatzAnalytic.syracuseGamma 1) ∧
+            CollatzAnalytic.oddAffStep✝ 3 1 2 1 = 1 ∧ 3 * 1 + 1 = 4
+CollatzAnalytic.sb753_foil_3x5_and_3x_neg1_cycles : (¬3 ∣ 5 ∧
+    CollatzAnalytic.oddAffStep✝ 3 5 3 1 = 1 ∧ CollatzAnalytic.oddAffStep✝ 3 5 2 5 = 5) ∧
+  ¬3 ∣ -1 ∧
+    CollatzAnalytic.oddAffStep✝ 3 (-1) 1 5 = 7 ∧
+      CollatzAnalytic.oddAffStep✝ 3 (-1) 2 7 = 5 ∧
+        CollatzAnalytic.oddAffStep✝ 3 (-1) 1 17 = 25 ∧
+          CollatzAnalytic.oddAffStep✝ 3 (-1) 1 25 = 37 ∧
+            CollatzAnalytic.oddAffStep✝ 3 (-1) 1 37 = 55 ∧
+              CollatzAnalytic.oddAffStep✝ 3 (-1) 2 55 = 41 ∧
+                CollatzAnalytic.oddAffStep✝ 3 (-1) 1 41 = 61 ∧
+                  CollatzAnalytic.oddAffStep✝ 3 (-1) 1 61 = 91 ∧ CollatzAnalytic.oddAffStep✝ 3 (-1) 4 91 = 17
+CollatzAnalytic.sb753_foil_5x1_slope_separation : 0 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 ∧
+  CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 < 1 ∧
+    2 ^ CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 - 1 =
+        5 ^ (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 - 1) ∧
+      5 * (1 - 2 ^ (-CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) =
+          (5 / 2) ^ CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 ∧
+        1 < 5 * (1 - 2 ^ (-CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) ∧
+          (∀ (α : ℝ), 0 < α → α < CollatzAnalytic.syracuseAlphaCrit → 3 * (1 - 2 ^ (-α)) < 1) ∧
+            CollatzAnalytic.oddAffStep✝ 5 1 1 13 = 33 ∧
+              CollatzAnalytic.oddAffStep✝ 5 1 1 33 = 83 ∧ CollatzAnalytic.oddAffStep✝ 5 1 5 83 = 13
+CollatzAnalytic.sb753_shell_transfer_nonvacuity : ∃ S G w f,
+  S.Nonempty ∧
+    G ⊆ S ∧
+      (∀ x ∈ S, 0 ≤ w x) ∧
+        ∑ x ∈ S, w x = 1 ∧
+          (0 < (1 - 1 * (1 / 4)) * 1 ∧ (1 - 1 * (1 / 4)) * 1 ≤ ∑ x ∈ S, w x * f x) ∧
+            0 < (1 - √(1 * (1 / 4))) * 1 ∧ (1 - √(1 * (1 / 4))) * 1 ≤ ∑ x ∈ S, w x * f x
+CollatzAnalytic.sb753_syracuse_min_entropy_plancherel_and_oscillation_core : (0 < CollatzAnalytic.syracuseAlphaCrit ∧
+    CollatzAnalytic.syracuseAlphaCrit < 1 ∧
+      2 ^ (-CollatzAnalytic.syracuseAlphaCrit) = 2 / 3 ∧
+        CollatzAnalytic.syracuseGamma CollatzAnalytic.syracuseAlphaCrit = 3 ∧
+          CollatzAnalytic.syracuseMinEntropy CollatzAnalytic.syracuseAlphaCrit = Real.log 3) ∧
+  (∀ (α : ℝ),
+      0 < α →
+        α < CollatzAnalytic.syracuseAlphaCrit →
+          3 < CollatzAnalytic.syracuseGamma α ∧
+            Real.log 3 < CollatzAnalytic.syracuseMinEntropy α ∧
+              (∀ (L : ℕ),
+                  1 ≤ L →
+                    ∀ (a : Fin L → ℕ),
+                      (∀ (i : Fin L), 1 ≤ a i) →
+                        3 ^ L * CollatzAnalytic.syracuseWordWeight α a ≤ (3 / CollatzAnalytic.syracuseGamma α) ^ L ∧
+                          (3 / CollatzAnalytic.syracuseGamma α) ^ L < 1) ∧
+                Filter.Tendsto
+                  (fun L => ∑ t, 3 ^ L * CollatzAnalytic.syracuseWordWeight α fun i => if i = t then 2 else 1)
+                  Filter.atTop (nhds 0)) ∧
+    ((∀ (L : ℕ), (3 ^ L * CollatzAnalytic.syracuseWordWeight CollatzAnalytic.syracuseAlphaCrit fun x => 1) = 1) ∧
+        (∀ (L : ℕ),
+            (∑ t,
+                3 ^ L *
+                  CollatzAnalytic.syracuseWordWeight CollatzAnalytic.syracuseAlphaCrit fun i =>
+                    if i = t then 2 else 1) =
+              2 / 3 * ↑L) ∧
+          (∀ (M : ℕ),
+              1 ≤
+                CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1
+                  CollatzAnalytic.syracuseAlphaCrit M (3 ^ (1 + M) - 1)) ∧
+            (∀ (M : ℕ),
+                1 ≤ M →
+                  873 / 665 ≤
+                    CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1
+                      CollatzAnalytic.syracuseAlphaCrit M (3 ^ (1 + M) - 1)) ∧
+              ∀ (c₀ : ℝ),
+                0 < c₀ →
+                  (∀ (M : ℕ),
+                      2 ≤ M →
+                        c₀ ≤
+                          CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1
+                            CollatzAnalytic.syracuseAlphaCrit M (3 ^ (1 + M) - 11)) →
+                    ∀ (M : ℕ),
+                      2 ≤ M →
+                        1 + 16 / 81 * c₀ * ↑(M - 2) ≤
+                          CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1
+                            CollatzAnalytic.syracuseAlphaCrit M (3 ^ (1 + M) - 1)) ∧
+      (∀ (α : ℝ),
+          CollatzAnalytic.syracuseAlphaCrit < α →
+            1 < 3 / CollatzAnalytic.syracuseGamma α ∧
+              (∀ (M : ℕ),
+                  (3 / CollatzAnalytic.syracuseGamma α) ^ M ≤
+                    CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α M (3 ^ (1 + M) - 1)) ∧
+                Filter.Tendsto
+                  (fun M =>
+                    CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 1 α M (3 ^ (1 + M) - 1))
+                  Filter.atTop Filter.atTop) ∧
+        (∀ (α : ℝ),
+            0 < α →
+              BddAbove
+                (Set.range fun M =>
+                  CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 3 1 α ↑M ^ (1 / ↑↑M))) ∧
+          (∀ (M : ℕ),
+              2 ≤ M →
+                ∀ (δ : ℕ → ℝ),
+                  CollatzAnalytic.ZeroFibreSum3 M δ →
+                    (∀ (m' : ℕ), 3 ∣ m' → CollatzAnalytic.syracusePreSpectrum M δ m' = 0) ∧
+                      (∀ (m' : ℕ),
+                          CollatzAnalytic.syracusePreSpectrum M δ (m' + 3 ^ M) =
+                            CollatzAnalytic.syracusePreSpectrum M δ m') ∧
+                        ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1), ‖CollatzAnalytic.syracusePreSpectrum M δ m'‖ ^ 2 =
+                            9 / ↑(2 * 3 ^ M) * CollatzAnalytic.affineAutocorr3 M δ 1 ∧
+                          ∑ m' ∈ CollatzAnalytic.primModes3Pow (M + 1),
+                                ‖CollatzAnalytic.syracusePreSpectrum M δ m'‖ ^ 4 =
+                              81 / ↑(2 * 3 ^ M) ^ 3 *
+                                ∑ t ∈ CollatzAnalytic.subH3Pow M, CollatzAnalytic.affineAutocorr3 M δ t ^ 2 ∧
+                            CollatzAnalytic.affineAutocorr3 M δ (1 + 3 ^ M) =
+                                -(1 / 2) * CollatzAnalytic.affineAutocorr3 M δ 1 ∧
+                              CollatzAnalytic.affineAutocorr3 M δ (1 + 2 * 3 ^ M) =
+                                -(1 / 2) * CollatzAnalytic.affineAutocorr3 M δ 1) ∧
+            (∀ (M : ℕ),
+                2 ≤ M →
+                  have δ_pull := fun w => (CollatzAnalytic.chi3Pow (M + 1) 1 ((3 * w + 1) % 3 ^ (M + 1))).re;
+                  (∀ (w : ℕ), -1 ≤ δ_pull w ∧ δ_pull w ≤ 1) ∧
+                    CollatzAnalytic.ZeroFibreSum3 M δ_pull ∧
+                      0 < CollatzAnalytic.affineAutocorr3 M δ_pull 1 ∧
+                        CollatzAnalytic.kurtosisPre2 M δ_pull = 1 / 2 * 3 ^ (M - 1)) ∧
+              (∀ (M : ℕ),
+                  1 ≤ M →
+                    ∀ (α : ℝ),
+                      0 < α →
+                        have z := 2 ^ (-α);
+                        have n := 2 * 3 ^ (M - 1);
+                        have t := z ^ n;
+                        CollatzAnalytic.primMeanLam4 M α =
+                          CollatzAnalytic.eFour z *
+                            ((1 - t ^ 2) / (1 + t + t ^ 2) -
+                              ↑n * ((1 - z ^ 2) / (1 + z ^ 2)) * (t * (1 + 4 * t + t ^ 2) / (1 + t + t ^ 2) ^ 2))) ∧
+                (∀ (α : ℝ),
+                    0 < α →
+                      (∀ (M : ℕ), 1 ≤ M → CollatzAnalytic.primMeanLam4 M α < CollatzAnalytic.eFour (2 ^ (-α))) ∧
+                        (∀ (M : ℕ),
+                            1 ≤ M →
+                              CollatzAnalytic.primMeanLam3 M α <
+                                √(CollatzAnalytic.eTwo (2 ^ (-α)) * CollatzAnalytic.eFour (2 ^ (-α)))) ∧
+                          Filter.Tendsto (fun M => CollatzAnalytic.primMeanLam4 M α) Filter.atTop
+                            (nhds (CollatzAnalytic.eFour (2 ^ (-α))))) ∧
+                  (123279 / 125000 ≤ 2 ^ (-(1 / 50)) ∧
+                      2 ^ (-(1 / 50)) ≤ 986233 / 1000000 ∧
+                        729 * 30 * (CollatzAnalytic.eTwo (2 ^ (-(1 / 50))) * CollatzAnalytic.eFour (2 ^ (-(1 / 50)))) ≤
+                            (1123 / 1250) ^ 6 ∧
+                          728180 / 1000000 ≤
+                            (9791 / 10000 - 1123 / 1250 * (139 / 5000) / (1 - 1123 / 1250)) / (1007 / 1000)) ∧
+                    (∀ (M : ℕ),
+                        2 ≤ M →
+                          ∀ (α : ℝ),
+                            0 < α →
+                              have z := 2 ^ (-α);
+                              have n := 2 * 3 ^ (M - 1);
+                              CollatzAnalytic.syracuseFibreOscTheta 1 M α =
+                                (1 - z ^ (2 * n)) / (1 + z ^ n + z ^ (2 * n)) *
+                                  CollatzAnalytic.syracuseMaxRowSumS2b α) ∧
+                      (∀ (k : ℕ),
+                          1 ≤ k →
+                            ∀ (α : ℝ),
+                              0 < α →
+                                (∀ (M : ℕ),
+                                    2 ≤ M →
+                                      CollatzAnalytic.syracuseFibreOscTheta k M α ≤
+                                        CollatzAnalytic.maxSyracuseDensity k α) ∧
+                                  Filter.Tendsto (fun M => CollatzAnalytic.syracuseFibreOscTheta k M α) Filter.atTop
+                                      (nhds (CollatzAnalytic.maxSyracuseDensity k α)) ∧
+                                    (k = 1 →
+                                        CollatzAnalytic.maxSyracuseDensity 1 α =
+                                            CollatzAnalytic.syracuseMaxRowSumS2b α ∧
+                                          2 / (1 + 2 ^ (-α)) < CollatzAnalytic.syracuseMaxRowSumS2b α) ∧
+                                      (2 ≤ k →
+                                          CollatzAnalytic.syracuseMod9LowerBound α ≤
+                                              CollatzAnalytic.maxSyracuseDensity k α ∧
+                                            2 / (1 + 2 ^ (-α)) < CollatzAnalytic.syracuseMod9LowerBound α) ∧
+                                        1 < 2 / (1 + 2 ^ (-α))) ∧
+                        CollatzAnalytic.oddAffStep✝ 3 1 2 1 = 1 ∧
+                          CollatzAnalytic.oddAffStep✝ 3 5 2 5 = 5 ∧
+                            CollatzAnalytic.oddAffStep✝ 3 (-1) 1 5 = 7 ∧
+                              CollatzAnalytic.oddAffStep✝ 3 (-1) 2 7 = 5 ∧
+                                1 < 5 * (1 - 2 ^ (-CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) ∧
+                                  CollatzAnalytic.oddAffStep✝ 5 1 1 13 = 33 ∧
+                                    CollatzAnalytic.oddAffStep✝ 5 1 1 33 = 83 ∧
+                                      CollatzAnalytic.oddAffStep✝ 5 1 5 83 = 13
+'CollatzAnalytic.sb753_syracuse_min_entropy_plancherel_and_oscillation_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
