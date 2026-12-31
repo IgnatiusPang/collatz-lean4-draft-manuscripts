@@ -1576,6 +1576,13 @@
         "DE-0680"
       ],
       "kill_summary": "Phase-0 Paper-First Cancellation (2026-12-31, DE-0680; zero code written, cancelling POST_754_WALL3_LOCAL_EBERHARD_VARJU_SHELL_DOEBLIN_PLAN_20261231.md before coding): (1) Eberhard-Varju (2021, arXiv:2003.08117) holds only for almost all odd moduli (excluding density-0 prime-power families {3^k}, {5^k}), Breuillard-Varju (2019, arXiv:1609.03835) is prime-field only and hits DE-0615 nested prime-power subrings, low-conductor modes (3^j, j = 1, 2, 3) never vanish because the stationary Syracuse density is non-uniform (min/mean ~ 0.13, so delta_n = Theta(1)), and stripping coarse conductors via conditioning hits SB #753 / DE-0669(b) universal fibre-oscillation lower bound > 2/(1 + 2^{-alpha}) > 1 and DE-0665(d) blocking (1 - eps_k) Doeblin fibre flattening; (2) Di Benedetto-Garaev-Garcia-Gonzalez-Sanchez-Shparlinski-Trudgian (2020, arXiv:1906.03766) / BGK fails on single-step geometric progressions {2^{-s}} mod p^k because s = O(log(p^k)) << q^delta. Retired cleanly under Pattern #18. collatz_conjecture_closed=false, wall3_q1_closed_ours=false."
+    },
+    "W3-OffCentralFixedTotalShell-P5Twin": {
+      "status": "ACTIVE",
+      "consecutive_kills": 0,
+      "total_kills": 0,
+      "de_ids": [],
+      "kill_summary": "Phase 1A & 1B Local Frontier Yield (2026-12-31, disjoint_offcentral_shell_and_fekete.py, SB #762): (1) Phase 1A passed q1-paper-gate (5/5) and exact mixture parity (max err <= 5.85e-4, strictly bounded by truncation tail) confirming fixed-total conditioning eliminates DE-0664's 1.11017^d Jacobian mismatch and cleanly separates unfrozen from frozen in normalised shell L^2 (p5_twin mid_l2 falling 2.189 -> 1.902 vs frozen p5_a1 exploding 2.582 -> 9.390; p3_subcrit_080 flat at 1.207 with mid_zeros plunging to 1 at n = 11 vs frozen p3_a2 exploding to 16.228), while noting that finite-depth single-shell composition count binom(27, 9) = 4,686,825 < phi(5^10) = 7,812,500 leaves empty bins until n >= 16. (2) Phase 1B banked SB #762 (P5TwinHitChainBellmanCertData.lean 461L + P5TwinHitChainBellmanFeketeCore.lean 687L, 0 sorryAx, 0 native_decide, 0 maxHeartbeats, CRITICAL=0/HIGH=0/MEDIUM=0): pure-kernel level B = 6 (2,500-leaf balanced tree) hit-chain Bellman Fekete floor 632/1000 <= feketeKrasikovFloor 5 (twinRootS 5) (doubling SB #755's 316/1000) and alpha_max(nu_{5, s_*(5)}) < 9/7 (~1.2857, 2.625x excess-dimension cut). collatz_conjecture_closed=false, wall3_q1_closed_ours=false, p5_twin_q1_closed_ours=false."
     }
   },
   "last_updated": "2026-12-31"

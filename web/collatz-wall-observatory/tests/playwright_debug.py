@@ -434,7 +434,7 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
         f"Unexpected #653 experiment state: {snap_653}"
     )
     assert "0.917079" in page.locator("#m-w3-b10").inner_text() or "0.917079" in page.locator("#t4-653-live").inner_text()
-    assert fam_sum == 680, f"Expected BARRIER_FAMILIES sum 680, got {fam_sum}"
+    assert fam_sum == 681, f"Expected BARRIER_FAMILIES sum 681, got {fam_sum}"
 
     # Guided experiment 7 (#664-#667 Doob, DV & free energy) toggles p=3 -> p=5 -> p=3
     page.locator("#exp-w3-666").click()
@@ -617,8 +617,8 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
     v173_views = list(map(_chk_v173, expected_views))
     assert v173_views == expected_views, f"Bad v173 views: {v173_views}"
     snap_v173 = page.evaluate("() => window.CollatzObservatory.getDebugSnapshot().v173Frontier")
-    assert snap_v173["releaseTag"] == "v1.86.0" and snap_v173["leanDeclTotal"] == 1100
-    assert snap_v173["deTotal"] == 680 and snap_v173["w3FamiliesRetired"] == 78 and snap_v173["w3FamiliesTotal"] == 166
+    assert snap_v173["releaseTag"] == "v1.87.0" and snap_v173["leanDeclTotal"] == 1101
+    assert snap_v173["deTotal"] == 681 and snap_v173["w3FamiliesRetired"] == 79 and snap_v173["w3FamiliesTotal"] == 168
     assert abs(snap_v173["p3_a1_beta13"] - 1.8562) < 1e-4
     assert abs(snap_v173["p3_a1_elogs13"] - 0.0396) < 1e-4
     assert snap_v173["req06_h3_m19"] == 430
@@ -654,8 +654,8 @@ def _verify_tab4_wall3(page: Page) -> Dict[str, Any]:
     assert "Rational Pseudo-Cycle" in page.locator("#seam-badge").inner_text()
     assert "x_0 = 19 / 5" in page.locator("#seam-output").inner_text() or " / " in page.locator("#seam-output").inner_text()
 
-    assert "1100 Lean 4 Decls" in page.locator("#kpi-lean-decls").inner_text(), "Missing 1100 KPI pill"
-    assert "680 DE Barriers + 7 AF" in page.locator("#kpi-de-af").inner_text(), "Missing 680 DE pill"
+    assert "1101 Lean 4 Decls" in page.locator("#kpi-lean-decls").inner_text(), "Missing 1101 KPI pill"
+    assert "681 DE Barriers + 7 AF" in page.locator("#kpi-de-af").inner_text(), "Missing 681 DE pill"
     assert "12 Irreducible Walls" in page.locator("#kpi-12-walls").inner_text(), "Missing 12 Irreducible Walls button"
     assert "32 Challenge.lean Contracts" in page.locator("#kpi-challenge-contracts").inner_text(), "Missing 32 Challenge.lean Contracts button"
     assert "0.803196" in page.locator("#tmin-tbody").inner_text(), "Missing DE-0344 alpha_KL(8)=0.803196"
@@ -808,6 +808,7 @@ def _verify_tab5_atlas(page: Page) -> Dict[str, Any]:
     hits_678 = _search_count("DE-0678")
     hits_679 = _search_count("DE-0679")
     hits_680 = _search_count("DE-0680")
+    hits_681 = _search_count("DE-0681")
     hits_p235 = _search_count("EXT-POST235")
     hits_c445 = _search_count("EXT-COLLATZ445")
     hits_lai = _search_count("EXT-LAI-ERR")
@@ -818,7 +819,7 @@ def _verify_tab5_atlas(page: Page) -> Dict[str, Any]:
         hits_447, hits_465, hits_466, hits_473,
         hits_524, hits_530, hits_532, hits_533, hits_536, hits_538, hits_541,
         hits_543, hits_552, hits_647, hits_652, hits_663,
-        hits_664, hits_670, hits_676, hits_677, hits_678, hits_679, hits_680, hits_p235, hits_c445, hits_lai,
+        hits_664, hits_670, hits_676, hits_677, hits_678, hits_679, hits_680, hits_681, hits_p235, hits_c445, hits_lai,
     )
     assert hits_kak >= 2 and hits_sol >= 2 and hits_par >= 3 and hits_kl >= 1 and hits_385 >= 1 and all(map(lambda c: c == 1, exact_ones)), (
         f"Unexpected search counts: kak={hits_kak}, sol={hits_sol}, par={hits_par}, kl={hits_kl}, d385={hits_385}, exact={exact_ones}"

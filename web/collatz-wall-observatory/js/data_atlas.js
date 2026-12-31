@@ -1,7 +1,7 @@
 /* Collatz Wall Observatory: Repository-Verified Data Atlas
  * Attaches to window.CollatzObservatory.DATA (classic non-module script, zero CDN).
- * Grounded in v1.86.0: 1,100 = 761 SB + 339 PT zero-axiom Lean v4.36.0 declarations,
- * DE-0001..DE-0680 (15 traps + 660 DEs) + AF-0001..0007, 32 Challenge.lean contracts,
+ * Grounded in v1.87.0: 1,101 = 762 SB + 339 PT zero-axiom Lean v4.36.0 declarations,
+ * DE-0001..DE-0681 (15 traps + 661 DEs) + AF-0001..0007, 32 Challenge.lean contracts,
  * plus 516 r/collatz papers & 236 forum posts audited read-only (2026-12-31).
  */
 (function () {
@@ -14,9 +14,9 @@
     (1 + Math.sqrt(ALPHA_BALLOT / (1 - ALPHA_BALLOT)));
 
   var FRONTIER = {
-    leanDeclTotal: 1100,
-    leanDeclLocal: 1100,
-    leanSbDecls: 761,
+    leanDeclTotal: 1101,
+    leanDeclLocal: 1101,
+    leanSbDecls: 762,
     leanPtDecls: 339,
     leanPtLocal: 339,
     leanPtRemotePending: 0,
@@ -25,26 +25,26 @@
     comparatorAtlasTheorems: 6,
     comparatorPtTheorems: 6,
     comparatorKernels: 6,
-    leanFilesTotal: 1418,
-    leanSbFiles: 1104,
+    leanFilesTotal: 1420,
+    leanSbFiles: 1106,
     leanPtFiles: 314,
-    leanLinesTotal: 723059,
-    deTotal: 680,
-    deLoggedUnique: 660,
+    leanLinesTotal: 724160,
+    deTotal: 681,
+    deLoggedUnique: 661,
     trapsTotal: 15,
-    loggedHeadingsTotal: 675,
+    loggedHeadingsTotal: 676,
     antiTreadmillPatterns: 13,
     irreducibleWallsCount: 12,
-    sbRefsDistinct: 67,
+    sbRefsDistinct: 68,
     ptRefsDistinct: 25,
     afTotal: 7,
     rstationPapersAudited: 516,
     rstationPostsAudited: 236,
-    w3FamiliesTotal: 166,
-    w3FamiliesRetired: 78,
-    w3FamiliesActive: 88,
+    w3FamiliesTotal: 168,
+    w3FamiliesRetired: 79,
+    w3FamiliesActive: 89,
     w3FamiliesOneKill: 87,
-    w3FamiliesZeroKill: 1,
+    w3FamiliesZeroKill: 2,
     oopModelsCount: 10,
     labCmdsCount: 133,
     mellinMuPct: 96.322,
@@ -61,7 +61,7 @@
     rhoPeak3: 0.02976446,
     rhoPeakBits: 0.92835308,
     rhoClumpMax: 0.1280765251,
-    releaseTag: "v1.86.0",
+    releaseTag: "v1.87.0",
     collatzClosed: false,
     wall3ClassicalExtClosed: true,
     wall3ClosedOurs: false,
@@ -284,7 +284,7 @@
     { name: "Convex LP/SDP & Moments", count: 14, color: "#B45309", group: "DE-0001..0247" },
     { name: "Pseudorandomness & Entropy", count: 10, color: "#0F766E", group: "DE-0001..0247" },
     { name: "Ballot, Peeling & Transport", count: 9, color: "#9333EA", group: "DE-0001..0247" },
-    { name: "Beyond-Cramer Fallback 2A (W114-130)", count: 10, color: "#CC79A7", group: "DE-0670..0679" },
+    { name: "Beyond-Cramer & Wall 2/1C Falsifiers", count: 11, color: "#CC79A7", group: "DE-0670..0681" },
     { name: "Sturmian & Word Combinatorics", count: 6, color: "#475569", group: "DE-0001..0247" }
   ];
 
@@ -478,6 +478,7 @@
     { id: "DE-0678", wall: "Wall 2", mechanism: "Fourier / Spectral", title: "Wave 129 Carbon B4 Shot 1: Escape E1 Gowers U^2 & E2 pairing obstructions", killSummary: "Milestone B4 Carbon audit certified obstructions on second-order intra-fibre Van der Corput carry-cocycle differencing (E1) and sign-preserving +c negative-correlation covariance (E2) past PT #337.", ruleOut: "Escape E1 Gowers U^2 carry-cocycle & E2 pairing lifts past 0.050044", leanRef: "Wave 129 (DE-0678), PT #338" },
     { id: "DE-0679", wall: "Wall 2", mechanism: "Fourier / Spectral", title: "Wave 130 B4 Shot 2: stratified rho > 1 crossovers & band Fourier recoupling", killSummary: "Pervasive rho_strat > 1 & rho_active > 1 crossovers (34/70 3x+1 cells, e.g. (22,12)=1.0042), exponential integer-shell sparsity (0.01271 at q=24), and band Fourier recoupling 1.2910 > 0.9075 block Shot 2.", ruleOut: "Stratified band Abel/Fourier lifts past 1-window Cramer ceiling", leanRef: "Wave 130 (DE-0679)" },
     { id: "DE-0680", wall: "Wall 3", mechanism: "Fourier / Spectral", title: "Phase-0 refutation: prime-power Eberhard-Varju / BGK / Riesz & x2/x3 flattening", killSummary: "Paper-first kill retiring W3-ShellDoeblin-EberhardVarjuTwoBlockLinf: prime-power {3^k},{5^k} skipped by Eberhard-Varju, BGK prime-field only (s=O(log q) << q^delta), Riesz broken by PT #339, x2/x3 qualitative.", ruleOut: "Off-the-shelf Eberhard-Varju / BGK / Maynard Riesz / Shmerkin-Wu flattening", leanRef: "Phase-0 Audit (DE-0680)" },
+    { id: "DE-0681", wall: "Wall 2", mechanism: "Fourier / Spectral", title: "Post-v1.86.0 triad: 2-win Subspace gap, Maynard l1 / Shmerkin-Wu Lq falsified, & SB #761 L^eps gate", killSummary: "Phase 2A confirms all elementary 2-win lifts need Subspace/abc; Phase 2B T=6..16 exact DP kills Maynard l1 (pm_c=5.55e-17, L1/CS=0.911, carry/Riesz=0.011) & Shmerkin-Wu Lq (q=2 drop +0.0473 < 0.050044); Phase 3A blocks SB #761 c log L -> L^eps (2/6).", ruleOut: "Elementary 2-win lifts, Maynard l1 Riesz, Shmerkin-Wu Lq flattening, & naive SB #761 L^eps cuts", leanRef: "Phase 2A/2B/3A (DE-0681)" },
     { id: "EXT-POST235", wall: "Wall 1C", mechanism: "Fourier / Spectral", title: "cassian_mahler post/235: B = 4 & Gowers U^inf ceiling", killSummary: "Exact 4-for-4 affine identity 4 T_0110 = 3 T_1001 + T_1010, Holder floor 0.8602 D(B), and iterated Gowers U^inf ceiling 0.81906 D(B) (B_crit = 3.8992 < 4).", ruleOut: "Multi-window Gowers U^s extensions past B = 4", leanRef: "rStation post/235" },
     { id: "EXT-COLLATZ445", wall: "Wall 1C", mechanism: "Entropy / Combinatorics", title: "El Jaouhari collatz_445: Lagarias 4.2 disproof (Lean 4)", killSummary: "Disproved both clauses of Lagarias's 1990 Equidistribution Conjecture 4.2 for cycle numerators in Lean 4.", ruleOut: "Lagarias 1990 cycle-numerator equidistribution routes", leanRef: "rStation collatz_445" },
     { id: "EXT-COLLATZ452", wall: "Wall 2", mechanism: "Entropy / Combinatorics", title: "rStation collatz_452: large ternary excess route disproof", killSummary: "Refuted the claim that large ternary excess forces positive density growth in Wall 2.", ruleOut: "Large ternary-excess density growth heuristics", leanRef: "rStation collatz_452" },
@@ -627,7 +628,7 @@
       label: "Handles variable arity m ~ 0.63093 S / h_min = 2 and clears 4-regime Wall 3 gate (DE-0677)",
       explain: "Classic Baker/abc/Schanuel and B=4 Gowers U^s (post/235) fail past variable arity, and Wall 3 Q1 ideas must separate unfrozen (3, 1) & (5, s_*(5)) from frozen (3, 2) & (5, 1) while avoiding DE-0664 alpha != 1 blow-ups.",
       failRef: "DE-0168, DE-0254, DE-0334, DE-0386..0677, EXT-POST235, #622, #676..#752, PT #305..#337",
-      failMsg: "Stalls against linear-arity carry chains (~0.241 L), Seam2B trade-offs, post/235 Gowers U^inf ceiling, DE-0664..0677, or Pattern #18 retired Q1 families (78/166)."
+      failMsg: "Stalls against linear-arity carry chains (~0.241 L), Seam2B trade-offs, post/235 Gowers U^inf ceiling, DE-0664..0681, or Pattern #18 retired Q1 families (79/168)."
     }
   ];
 
@@ -916,7 +917,7 @@
   /* 2026-12-31 Consolidated Landscape, Wall 2 Race, Wall 3 Closure, SB #748 Grid & 5-Foil Stress Cases */
   var LANDSCAPE_2026 = {
     rigourQuadrant: [
-      { id: "ours", label: "Our Corpus (1,100 decls)", group: "ours", x: 3.35, y: 3.15, r: 16, detail: "761 SB + 339 PT (v1.86.0), 0 axioms, 32 Challenge.lean contracts (20 SB Core + 6 SB Atlas + 6 PT)", ref: "v1.86.0 (SB #752-#761, PT #335-#339)" },
+      { id: "ours", label: "Our Corpus (1,101 decls)", group: "ours", x: 3.35, y: 3.15, r: 16, detail: "762 SB + 339 PT (v1.87.0), 0 axioms, 32 Challenge.lean contracts (20 SB Core + 6 SB Atlas [6/6 CI] + 6 PT)", ref: "v1.87.0 (SB #752-#762, PT #335-#339)" },
       { id: "eljaouhari", label: "El Jaouhari ('26)", group: "lean_ext", x: 2.75, y: 1.85, r: 15, detail: "4,268 Lean files: CLOSED classical Wall 3 (p=3,a=1) & linear c_0 X/a", ref: "zenodo:23377671 / 24143728" },
       { id: "banthia", label: "Banthia (3,248 files)", group: "lean_ext", x: 2.65, y: 2.55, r: 12, detail: "Local density 1/2^414,806 in (N/3,N) & B^{-1/312} fixed-cutoff descent", ref: "banthia2026-density-local" },
       { id: "lau", label: "Lau / Axiom Math", group: "lean_ext", x: 2.95, y: 2.35, r: 11, detail: "Lean v4.35 comparator-verified pos. density 1/2^{2^{2^163}}", ref: "aiXiv:2610.00249v2" },
@@ -1208,7 +1209,7 @@
     ]
   };
 
-  /* Phase 18: v1.86.0 Flagship Showcase & 32 Pure-Mathlib Challenge.lean Contracts */
+  /* Phase 18: v1.87.0 Flagship Showcase & 32 Pure-Mathlib Challenge.lean Contracts */
   var FLAGSHIP_SHOWCASE = {
     phase4Curves: [
       { p: 3, alphaKP: 1.355091, sStar: 1.0, alphaCrit: 0.584963, qStar: 2.0 },
@@ -1233,6 +1234,7 @@
       minH: [0.4490987, 0.1424211, 0.0490108, 0.0179485, 0.0101358, 0.0076719, 0.0057684, 0.0043281, 0.0038846, 0.0033499, 0.0027254, 0.0023558, 0.0022049],
       ratios: [0.317127, 0.344126, 0.366215, 0.564716, 0.756911, 0.751887, 0.750312, 0.897530, 0.862354, 0.813577, 0.864387, 0.935945],
       sb755Floor: 0.316,
+      sb762Floor: 0.632,
       sb754Factor: 14.99,
       de0664Base: 1.110172,
       qStar5: 1.536290,
@@ -1288,7 +1290,7 @@
       { id: "at-2", pkg: "ATLAS", group: "sb_atlas", tier: "Paper 2 Atlas", focus: "phase4", name: "odd_prime_syracuse_complex_hadamard_flatness", shortName: "Atlas Thm 2: Postnikov Hadamard", leanAnchor: "SB #752/#758", statement: "Exact all-M Postnikov stationary-phase complex-Hadamard flatness ||G_{M,c}^{(p)}(m', m)|| = 1/((p-1)p^{(M-2)/2}) and column isometry G^* G = p I.", signature: "theorem odd_prime_syracuse_complex_hadamard_flatness : forall p Artin-prim, M >= 2, ||G(m', m)|| = 1 / ((p - 1) * p^((M-2)/2))", targetTab: "wall3" },
       { id: "at-3", pkg: "ATLAS", group: "sb_atlas", tier: "Paper 2 Atlas", focus: "phase4", name: "odd_prime_aliasing_fibre_oscillation_and_artin_wieferich", shortName: "Atlas Thm 3: Artin & Wieferich 1093", leanAnchor: "SB #758/#759", statement: "Sharp aliasing threshold log_2((p+1)/(p-1)), exact floor(p/2) zero-sum fibre oscillation, 7 certified Artin primes, plus p=7, 17 and Wieferich 1093 obstructions.", signature: "theorem odd_prime_aliasing_fibre_oscillation_and_artin_wieferich : c2 < 1 <-> alpha < log_2((p+1)/(p-1)) /\\ Artin7 /\\ p7_p17_p1093", targetTab: "wall3" },
       { id: "at-4", pkg: "ATLAS", group: "sb_atlas", tier: "Paper 2 Atlas", focus: "phase4", name: "mandelbrot_cascade_l2_bounded_negative_moment_blowup", shortName: "Atlas Thm 4: SB #677 cascade barrier", leanAnchor: "SB #677", statement: "100% un-scooped formal counterexample: an L^2-bounded, Log-BMO, Coifman-Fefferman A_inf 3-adic Mandelbrot cascade still suffers negative-moment blowup (rho_* < 1).", signature: "theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup : L2Bounded /\\ LogBMO /\\ Ainf /\\ (negMoment -> inf) /\\ rhoStar < 1", targetTab: "wall3" },
-      { id: "at-5", pkg: "ATLAS", group: "sb_atlas", tier: "Paper 2 Atlas", focus: "p5twin", name: "p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths", shortName: "Atlas Thm 5: p5_twin floor 316/1000", leanAnchor: "SB #755", statement: "Pure-kernel Fekete lower bound 316/1000 <= feketeKrasikovFloor 5 (s_*(5)) yielding sub-quadratic upper local dimension alpha_max(nu_{5, s_*(5)}) < 7/4 < 2.", signature: "theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths : 316/1000 <= feketeFloor 5 s5 /\\ alphaMax < 7/4", targetTab: "wall3" },
+      { id: "at-5", pkg: "ATLAS", group: "sb_atlas", tier: "Paper 2 Atlas", focus: "p5twin", name: "p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths", shortName: "Atlas Thm 5: p5_twin floor (SB #762: 632/1000)", leanAnchor: "SB #755 / #762", statement: "Pure-kernel Fekete lower bound 316/1000 <= feketeKrasikovFloor 5 (s_*(5)) (alpha_max < 7/4, AtlasChallenge Thm 5), sharpened unconditionally in SB #762 (level B=6, 2,500-leaf tree) to 632/1000 and alpha_max < 9/7 (~1.2857).", signature: "theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths : 316/1000 <= feketeFloor 5 s5 /\\ alphaMax < 7/4  [SB #762: 632/1000 & alphaMax < 9/7]", targetTab: "wall3" },
       { id: "at-6", pkg: "ATLAS", group: "sb_atlas", tier: "Paper 2 Atlas", focus: "phase4", name: "eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation", shortName: "Atlas Thm 6: El Jaouhari c^-1 bridge", leanAnchor: "SB #760", statement: "Unconditional all-k, all-(3 !| c) definitional equivalence statSyracuseDensity 3 c 1 (k-1) r = ejDensity k (c^-1 * r) plus conditional MainTheoremA -> rho_* = 1.", signature: "theorem eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation : forall k >= 1, 3 !| c, statDensity = ejDensity (c^-1 * r)", targetTab: "wall3" },
       { id: "sb-1", pkg: "SB", group: "sb_fast", tier: "Fast (1/4)", focus: "phase4", name: "christoffel_closed_form_monomial_mod_cycle_den", shortName: "SB Thm 1: Christoffel mod D", leanAnchor: "Fast Cone (7 files)", statement: "Closed-form single-monomial Christoffel congruence modulo 2^S - 3^A for coprime 1 <= A < S.", signature: "theorem christoffel_closed_form_monomial_mod_cycle_den (A S c r jStar : Nat) ... : ((3^A_r - 2^r) * christoffelSum) = ... [ZMOD (2^S - 3^A)]", targetTab: "wall1" },
       { id: "sb-2", pkg: "SB", group: "sb_fast", tier: "Fast (2/4)", focus: "ladder", name: "nonperiodic_shortcut_orbit_nineteen_twentieths_summable", shortName: "SB Thm 2: 19/20 orbit sum", leanAnchor: "#539 (7 files)", statement: "Uniform reciprocal (19/20)-power summability along every non-periodic shortcut orbit x_0 >= 1.", signature: "theorem nonperiodic_shortcut_orbit_nineteen_twentieths_summable : exists C > 0, forall x0 >= 1 injective, Summable (T^n x0)^(-19/20) /\\ sum <= C", targetTab: "wall1" },

@@ -4938,16 +4938,27 @@
     ctx.strokeStyle = tc.border;
     ctx.strokeRect(px0, py0, pw, ph);
 
-    /* Reference lines: ratio = 1.0 & SB #755 floor = 0.316 */
+    /* Reference lines: ratio = 1.0, SB #762 floor = 0.632, & SB #755 floor = 0.316 */
     ctx.save();
     ctx.setLineDash([2, 3]);
     ctx.strokeStyle = OI.teal;
     ctx.lineWidth = 1.0;
     ctx.beginPath(); ctx.moveTo(px0, myR(1.0)); ctx.lineTo(px0 + pw, myR(1.0)); ctx.stroke();
+    if (pf.sb762Floor) {
+      ctx.strokeStyle = OI.blue;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(px0, myR(pf.sb762Floor)); ctx.lineTo(px0 + pw, myR(pf.sb762Floor)); ctx.stroke();
+    }
     ctx.strokeStyle = OI.orange;
     ctx.lineWidth = 1.3;
     ctx.beginPath(); ctx.moveTo(px0, myR(pf.sb755Floor)); ctx.lineTo(px0 + pw, myR(pf.sb755Floor)); ctx.stroke();
     ctx.restore();
+    if (pf.sb762Floor) {
+      ctx.fillStyle = tc.isLight ? "#0369a1" : "#7dd3fc";
+      ctx.font = "bold 7.1px ui-sans-serif, system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("SB #762 B=6 floor: 0.632 (a_max < 9/7)", px0 + 5, myR(pf.sb762Floor) - 3);
+    }
     ctx.fillStyle = tc.isLight ? "#9a3412" : "#fdba74";
     ctx.font = "bold 7.1px ui-sans-serif, system-ui, sans-serif";
     ctx.textAlign = "left";

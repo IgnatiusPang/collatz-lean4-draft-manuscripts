@@ -47392,6 +47392,81 @@ CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christ
 'CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+@CollatzAnalytic.P5TwinHitChainBellmanCertData.p5B6_hit_cert : ∀ {idx : ℕ},
+  idx < 2500 →
+    have u := CollatzAnalytic.P5TwinHitChainBellmanCertData.p5HitRes (idx / 4) (idx % 4);
+    have vu := CollatzAnalytic.P5TwinHitChainBellmanCertData.p5B6Weight idx;
+    have L := CollatzAnalytic.P5TwinHitChainBellmanCertData.p5HitLen u;
+    have unxt := 2 ^ L * u % 15625;
+    have vnxt :=
+      CollatzAnalytic.P5TwinHitChainBellmanCertData.p5B6Weight
+        (CollatzAnalytic.P5TwinHitChainBellmanCertData.p5HitIdx unxt);
+    have mc := CollatzAnalytic.P5TwinHitChainBellmanCertData.p5ChildMinScaled u;
+    0 < vu ∧ 6320 * 10000 * vu ≤ 6320 * CollatzAnalytic.P5TwinHitChainBellmanCertData.p5QPowLo L * vnxt + 18150 * mc
+CollatzAnalytic.p5_twin_b6_subeig : ∀ w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 7,
+  632 / 1000 * CollatzAnalytic.p5B6Val (w % 5 ^ 6) ≤
+    CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 7
+      (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) CollatzAnalytic.p5B6Val w
+@CollatzAnalytic.p5_twin_fekete_ge_of_level_subeig : ∀ {k₀ : ℕ},
+  1 ≤ k₀ →
+    ∀ (V : ℕ → ℝ) (ρ₀ : ℝ),
+      0 < ρ₀ →
+        (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 k₀, 0 < V u) →
+          (∀ w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 (k₀ + 1),
+              ρ₀ * V (w % 5 ^ k₀) ≤
+                CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 (k₀ + 1)
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) V w) →
+            ρ₀ ≤
+              CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)
+CollatzAnalytic.p5_twin_fekete_ge_632_div_1000 : 632 / 1000 ≤
+    CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+      (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+  63 / 100 ≤
+    CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+      (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)
+CollatzAnalytic.p5_twin_alpha_max_lt_nine_sevenths : 1 -
+      Real.log
+          (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+        Real.log 5 <
+    9 / 7 ∧
+  1 -
+      Real.log
+          (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+        Real.log 5 <
+    13 / 10
+CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core : (∀
+    w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 7,
+    632 / 1000 * CollatzAnalytic.p5B6Val (w % 5 ^ 6) ≤
+      CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 7
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) CollatzAnalytic.p5B6Val w) ∧
+  632 / 1000 ≤
+      CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+    1 -
+          Real.log
+              (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+            Real.log 5 <
+        9 / 7 ∧
+      1 -
+            Real.log
+                (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+              Real.log 5 <
+          13 / 10 ∧
+        1 <
+            CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5) ∧
+          (2 < 1 - Real.log (2206 / 13981) / Real.log 5 ∧
+              2 < 1 - Real.log (4 / 91) / Real.log 3 ∧
+                CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7
+                    (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) =
+                  0) ∧
+            0 < CollatzAnalytic.p5B6Val 11 ∧ 0 < CollatzAnalytic.p5B6Val 3
+'CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

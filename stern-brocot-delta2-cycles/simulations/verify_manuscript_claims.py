@@ -4,7 +4,7 @@ Loop-free automated manuscript-to-Lean, Python, figure, and style auditor.
 
 Audits all consolidated manuscripts and suite overviews against live disk truth:
 1. Exact `.lean` paths and `\\leandeclline` / `\\ptdeclline` declaration line numbers.
-2. Principal `#print axioms` counts (`761 + 339 = 1100`) across both Lean v4.36.0 suites.
+2. Principal `#print axioms` counts (`762 + 339 = 1101`) across both Lean v4.36.0 suites.
 3. Registered `cbr.py lab <sprint>` subcommands.
 4. `DE-XXXX` / `AF-XXXX` IDs against the master catalogues.
 5. `\\includegraphics` PNG existence, 300 DPI metadata, and `(A)/(B)/(C)` panel references.
@@ -61,6 +61,8 @@ NEW_PY_FILES: Tuple[pathlib.Path, ...] = (
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "verify_lean4_kernel.py",
     REPO_ROOT / "post-tao-density-bridge" / "simulations" / "verify_lean4_kernel.py",
     REPO_ROOT / "stern-brocot-delta2-cycles" / "simulations" / "verify_lean4_comparator.py",
+    REPO_ROOT / "stern-brocot-delta2-cycles" / "tools" / "collatz_cbr" / "wall1_lab" / "disjoint_offcentral_shell_and_fekete.py",
+    REPO_ROOT / "stern-brocot-delta2-cycles" / "tools" / "collatz_cbr" / "wall1_lab" / "wall2_maynard_shmerkin_falsifier.py",
 )
 
 US_SPELLING_PATTERNS: Tuple[Tuple[str, str], ...] = (
@@ -248,8 +250,8 @@ def main() -> int:
     sb_ax = _axiom_count(SB_LEAN)
     pt_ax = _axiom_count(PT_LEAN)
     ax_errs = ()
-    if (sb_ax, pt_ax) != (761, 339):
-        ax_errs = (f"Axiom count mismatch: expected (761, 339), got ({sb_ax}, {pt_ax})",)
+    if (sb_ax, pt_ax) != (762, 339):
+        ax_errs = (f"Axiom count mismatch: expected (762, 339), got ({sb_ax}, {pt_ax})",)
 
     def _audit_one(p: pathlib.Path) -> Tuple[str, ...]:
         if not p.exists():

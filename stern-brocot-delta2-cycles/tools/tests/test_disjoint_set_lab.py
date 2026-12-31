@@ -365,8 +365,57 @@ class TestDisjointSetLab(unittest.TestCase):
             self.assertLess(float(mk["p5_twin"]["rows"][-1]["a_inf_max"]), float(mk["p5_a1"]["rows"][-1]["a_inf_max"]))
             self.assertGreater(float(mk["p3_a1"]["rows"][-1]["cf_q_star"]), 0.0)
 
+    def test_offcentral_shell_and_p5_hit_chain_bellman_fekete(self) -> None:
+        from collatz_cbr.wall1_lab.disjoint_offcentral_shell_and_fekete import (
+            exact_fekete_interval_cert_frac,
+            fixed_total_shell_summary_exact,
+            fixed_total_shell_window_np,
+            multistep_fekete_profile_np,
+            syracuse_typical_slope,
+            verify_shell_mixture_parity,
+        )
+        from collatz_cbr.wall1_lab.disjoint_q1_primitives import HAS_NUMPY
+
+        self.assertAlmostEqual(syracuse_typical_slope(1.0), 2.0, places=12)
+        rows = fixed_total_shell_summary_exact(prime_p=3, n_steps=3, s_targets=(6, 7))
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(int(rows[0]["s"]), 6)
+
+        parity = verify_shell_mixture_parity(prime_p=3, alpha=1.0, n_steps=3, s_max=18)
+        self.assertLess(float(parity["max_abs_err"]), 1e-3)
+
+        cert = exact_fekete_interval_cert_frac(
+            prime_p=5,
+            q_lo=Fraction(6368, 10000),
+            q_hi=Fraction(6370, 10000),
+            max_level=2,
+        )
+        self.assertEqual(int(cert["p"]), 5)
+        self.assertGreater(float(cert["levels"][0]["ratio_h1_root_lo"]), 0.316)
+
+        if HAS_NUMPY:
+            win = fixed_total_shell_window_np(prime_p=3, n_steps=4, s_targets=(8, 9))
+            self.assertEqual(len(win), 2)
+            prof = multistep_fekete_profile_np(prime_p=5, alpha=0.6509186, max_level=4)
+            self.assertEqual(len(prof), 3)
+            self.assertGreater(float(prof[-1]["ratio_m1_root"]), 0.34)
+
+    def test_wall2_maynard_l1_and_shmerkin_lq_falsifier(self) -> None:
+        from collatz_cbr.wall1_lab.wall2_maynard_shmerkin_falsifier import (
+            maynard_l1_sieve_horizon_audit,
+            shmerkin_wu_lq_flattening_horizon_audit,
+        )
+
+        m8 = maynard_l1_sieve_horizon_audit(t_len=8, a_val=3, c_val=1)
+        self.assertLess(float(m8["pm_c_symmetry_max_abs_diff"]), 1e-12)
+        self.assertGreater(float(m8["total_l1_nonzero"]), 1.0)
+        s8 = shmerkin_wu_lq_flattening_horizon_audit(t_len=8, a_val=3, c_val=1)
+        self.assertLess(float(s8["mass_conservation_err"]), 1e-12)
+        self.assertTrue(all(map(lambda r: float(r["pm_c_base_diff"]) < 1e-12, s8["q_rows"])))
+        self.assertTrue(all(map(lambda r: float(r["pm_c_self_diff"]) < 1e-12, s8["q_rows"])))
+
 
 if __name__ == "__main__":
     unittest.main()
 
-# APAF Bioinformatics | test_disjoint_set_lab.py | Approved | 2026-12-25
+# APAF Bioinformatics | test_disjoint_set_lab.py | Approved | 2026-12-31

@@ -180,9 +180,9 @@
     var live = $("flagship-live-readout");
     if (live) {
       live.textContent =
-        "v1.86.0 (1,100 = 761 SB + 339 PT decls, 32 Challenge.lean contracts, DE-0001..DE-0680) | " +
+        "v1.87.0 (1,101 = 762 SB + 339 PT decls, 32 Challenge.lean contracts, DE-0001..DE-0681) | " +
         "Panel: " + state.flagship.viewMode + " | Ladder scale: " + state.flagship.ladderScale + " | " +
-        "p5_twin M=13: 2.205e-3 (rebound 0.814 -> 0.864 -> 0.936) | " +
+        "p5_twin M=13: 2.205e-3 (SB #762 floor 632/1000, alpha_max < 9/7) | " +
         "0.050044 (PT #337) -> 0.07014 (rStation 498) -> 1.000 (Lundberg cliff) | " +
         "collatz_conjecture_closed=false, p5_twin_q1_closed_ours=false";
     }
@@ -938,8 +938,8 @@
     var tbody = $("t4-v173-tbody");
     var rows = [];
     if (viewKey === "v182") {
-      if (capEl) capEl.innerHTML = "<strong>How to read v1.86.0 (SB #761 + PT #337):</strong> Left plots unconditional odd-<code>c</code> (<code>3 !| c</code>) fixed-barrier power-saving density multipliers vs. Nashida <code>r8</code> (discharging <code>StepHyp</code> and <code>NDM2Bounds</code> in <code>PT #327-#332</code>, plus Wave <code>108</code> <strong><code>PT #335-#337</code></strong> gold bar at <code>0.05004447</code>, <code>14,273.38x</code>). Right plots the complete <code>SB #746-#748</code> <code>(1^A, 0^B)</code>-free Chernoff classification: strictly sub-half (<code>&lt; 1/2</code>, teal) iff <code>A = 2</code> or <code>(A = 3, B &gt;= 2)</code>. <code>SB #761</code> adds the <code>h_min = 2</code> <code>(110)^M</code> glide-epoch Wu floor (<code>gammaH2 = 1.673118</code>).";
-      if (liveEl) liveEl.textContent = "v1.86.0 (1,100 = 761 SB + 339 PT decls, 32 Challenge.lean contracts, DE-0001..DE-0680, 78/166 Q1 RETIRED) | PT #337=0.05004447 (14,273.38x Nashida) | SB #748 h_{3,inf}=0.359194 < 0.50 | collatz_conjecture_closed=false";
+      if (capEl) capEl.innerHTML = "<strong>How to read v1.87.0 (SB #762 + PT #337):</strong> Left plots unconditional odd-<code>c</code> (<code>3 !| c</code>) fixed-barrier power-saving density multipliers vs. Nashida <code>r8</code> (discharging <code>StepHyp</code> and <code>NDM2Bounds</code> in <code>PT #327-#332</code>, plus Wave <code>108</code> <strong><code>PT #335-#337</code></strong> gold bar at <code>0.05004447</code>, <code>14,273.38x</code>). Right plots the complete <code>SB #746-#748</code> <code>(1^A, 0^B)</code>-free Chernoff classification: strictly sub-half (<code>&lt; 1/2</code>, teal) iff <code>A = 2</code> or <code>(A = 3, B &gt;= 2)</code>. <code>SB #761</code> adds the <code>h_min = 2</code> glide-epoch Wu floor and <strong><code>SB #762</code></strong> doubles the pure-kernel <code>p5_twin</code> Fekete floor to <code>632/1000</code> (<code>alpha_max &lt; 9/7</code>).";
+      if (liveEl) liveEl.textContent = "v1.87.0 (1,101 = 762 SB + 339 PT decls, 32 Challenge.lean contracts, DE-0001..DE-0681, 79/168 Q1 RETIRED) | SB #762 p5_twin >= 632/1000 (alpha_max < 9/7) | PT #337=0.05004447 (14,273.38x) | collatz_conjecture_closed=false";
       rows = [
         ["PT #331 Tier 1", "1/200 (0.0050)", "33/(9000 ln 2)", "0.005290 (1,509x)", "Discharges StepHyp/NDM2Bounds"],
         ["PT #332 Tier 2", "7/500 (0.0140)", "132/(13000 ln 2)", "0.016681 (4,758x)", "All odd c, 3 !| c; Tier 3 B-spline #334"],
@@ -1597,7 +1597,7 @@
       var idx = order.indexOf(state.w3.v173View);
       state.w3.v173View = order[(idx + 1) % order.length];
       $("w3-v173-view").value = state.w3.v173View;
-      $("exp-w3-feedback").textContent = "Switched v1.86.0 (SB #761) Frontier Explorer to " + state.w3.v173View.toUpperCase() + " (exact verified data).";
+      $("exp-w3-feedback").textContent = "Switched v1.87.0 (SB #762) Frontier Explorer to " + state.w3.v173View.toUpperCase() + " (exact verified data).";
       renderWall3V173FrontierSection();
       var vCard = $("wall3-v173-frontier-card");
       if (vCard && typeof vCard.scrollIntoView === "function") {

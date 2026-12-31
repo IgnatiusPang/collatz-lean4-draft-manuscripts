@@ -10,6 +10,7 @@ import CollatzAnalytic.SyracuseUniversalOddPrimeSpectralAtlasCore
 import CollatzAnalytic.SyracuseUniversalCosetNormAndPlancherelCore
 import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
 import CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore
+import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -37,6 +38,10 @@ reached `798` lines), auditing:
   `ChristoffelCarrySupremumAndBiRadixLockBase`, `H2GlideWuFloorAndChristoffelBiRadixCore`:
   unconditional `0`-axiom `h_min = 2` `(110)^M` glide-epoch Wu floor, `111`-free separation,
   exact Christoffel minimax carry supremum vs. `SB #751`, and Regime-II-free midpoint bi-radix lock).
+- `#762` (`P5TwinHitChainBellmanCertData`, `P5TwinHitChainBellmanFeketeCore`:
+  unconditional `0`-axiom level-`B = 6` (`2,500`-leaf balanced tree, zero `native_decide`)
+  hit-chain Bellman Fekete floor `632/1000 <= feketeKrasikovFloor 5 (twinRootS 5)` and
+  `alpha_max(nu_{5, s_*(5)}) < 9/7 < 13/10`, doubling `SB #755`'s `316/1000` floor).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -344,5 +349,14 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.unconditional_hasTwoLogMeasure9_midpoint_biradix_lock
 #check @CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core
 #print axioms CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore.h2_glide_wu_floor_christoffel_supremum_and_regime2_free_biradix_core
+
+-- Standalone Unconditional 0-Axiom Level-B = 6 Hit-Chain Bellman Fekete Floor (632/1000) and alpha_max(nu_{5, s_*(5)}) < 9/7 (#762, 2 files: 461/690L)
+#check @CollatzAnalytic.P5TwinHitChainBellmanCertData.p5B6_hit_cert
+#check @CollatzAnalytic.p5_twin_b6_subeig
+#check @CollatzAnalytic.p5_twin_fekete_ge_of_level_subeig
+#check @CollatzAnalytic.p5_twin_fekete_ge_632_div_1000
+#check @CollatzAnalytic.p5_twin_alpha_max_lt_nine_sevenths
+#check @CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core
+#print axioms CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/

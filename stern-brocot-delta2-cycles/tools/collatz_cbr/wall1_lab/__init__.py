@@ -163,6 +163,7 @@ _EXPORT_SPECS: Tuple[Tuple[str, Optional[Tuple[str, ...]]], ...] = (
     ("upward_chain", None),
     ("v3_lyapunov_syracuse_sprint", None),
     ("vdc_vanderput_percolation_sprint", None),
+    ("wall2_maynard_shmerkin_falsifier", None),
     ("wu_horizon_record_ops", None),
     ("wu_horizon_record_sprint", None),
     ("wu_hypothesis_harness", None),
@@ -378,6 +379,7 @@ _EXPORT_SPECS: Tuple[Tuple[str, Optional[Tuple[str, ...]]], ...] = (
     ("disjoint_blocktype_carry_model", None),
     ("disjoint_entry_band_covering_model", None),
     ("disjoint_set_workbench", None),
+    ("disjoint_offcentral_shell_and_fekete", None),
     ("h2_glide_christoffel_biradix_probe", None),
     ("vertical_base3_corridor", (
         "VerticalBase3CorridorConfig",

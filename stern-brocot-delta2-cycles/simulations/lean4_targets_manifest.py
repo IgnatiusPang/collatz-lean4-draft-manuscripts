@@ -1093,6 +1093,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/H2GlideEpochContractionBase.lean",
     "CollatzAnalytic/ChristoffelCarrySupremumAndBiRadixLockBase.lean",
     "CollatzAnalytic/H2GlideWuFloorAndChristoffelBiRadixCore.lean",
+    "CollatzAnalytic/P5TwinHitChainBellmanCertData.lean",
+    "CollatzAnalytic/P5TwinHitChainBellmanFeketeCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
