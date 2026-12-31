@@ -19,6 +19,7 @@ from functools import reduce
 import math
 from typing import Dict, List, Sequence, Tuple
 
+from .disjoint_bellman_radius_ladder_ops import _linreg, _solve_bellman
 from .disjoint_q1_primitives import (
     HAS_NUMPY,
     coprime_mod_p,
@@ -91,6 +92,7 @@ def fixed_total_shell_summary_exact(
     prime_p: int,
     n_steps: int,
     s_targets: Sequence[int],
+    q_exp: float = 1.25,
 ) -> List[Dict[str, object]]:
     """Summarise exact pure-stdlib `p^n U_{p, n, s}(r)` statistics across `s_targets`."""
     valid_s = tuple(filter(lambda s: s >= n_steps, s_targets))
@@ -113,6 +115,7 @@ def fixed_total_shell_summary_exact(
         max_c = max(map(lambda rc: rc[1], vals))
         zeros = sum(map(lambda rc: 1 if rc[1] == 0 else 0, vals))
         l2_sq = sum(map(lambda rc: ((phi_n * rc[1]) / float(total)) ** 2, vals)) / float(phi_n)
+        lq_pow = sum(map(lambda rc: ((phi_n * rc[1]) / float(total)) ** q_exp, vals)) / float(phi_n)
         return {
             "p": prime_p,
             "n": n_steps,
@@ -128,6 +131,7 @@ def fixed_total_shell_summary_exact(
             "min_phi_u": round((float(phi_n) * float(min_c)) / float(total), 8),
             "max_phi_u": round((float(phi_n) * float(max_c)) / float(total), 6),
             "l2_phi_u": round(math.sqrt(l2_sq), 6),
+            "lq_phi_u": round(lq_pow ** (1.0 / q_exp), 6),
         }
 
     return list(map(_row, valid_s))
@@ -137,13 +141,14 @@ def fixed_total_shell_window_np(
     prime_p: int,
     n_steps: int,
     s_targets: Sequence[int],
+    q_exp: float = 1.25,
 ) -> List[Dict[str, object]]:
-    """Compute exact `int64` fixed-total shell stats up to `p^10` with minimal RAM (zero loops)."""
+    """Compute exact `int64` fixed-total shell stats up to `p^13` with minimal RAM (zero loops)."""
     valid_s = tuple(filter(lambda s: s >= n_steps, s_targets))
     if not valid_s:
         return []
     if (not HAS_NUMPY) or (n_steps <= 2):
-        return fixed_total_shell_summary_exact(prime_p, n_steps, valid_s)
+        return fixed_total_shell_summary_exact(prime_p, n_steps, valid_s, q_exp=q_exp)
 
     s_max = max(valid_s)
     inv2_p = pow(2, -1, prime_p)
@@ -220,6 +225,7 @@ def fixed_total_shell_window_np(
         zeros = int(np.count_nonzero(live_vals == 0))
         scaled = live_vals.astype(np.float64) * (float(phi_n) / float(total))
         l2_val = float(math.sqrt(float(np.mean(scaled * scaled))))
+        lq_val = float(float(np.mean(np.power(scaled, q_exp))) ** (1.0 / q_exp))
         return {
             "p": prime_p,
             "n": n_steps,
@@ -235,6 +241,7 @@ def fixed_total_shell_window_np(
             "min_phi_u": round((float(phi_n) * float(min_c)) / float(total), 8),
             "max_phi_u": round((float(phi_n) * float(max_c)) / float(total), 6),
             "l2_phi_u": round(l2_val, 6),
+            "lq_phi_u": round(lq_val, 6),
         }
 
     return list(map(_eval_top_s, valid_s))
@@ -517,12 +524,173 @@ def multistep_fekete_profile_np(
     return list(map(_row, range(2, max_level + 1)))
 
 
+def geometric_entropy_surplus(prime_p: int, alpha: float) -> Dict[str, float]:
+    """Return exact geometric Shannon entropy, surplus over `ln p`, `C_2(p, alpha)`, and `p * w_1`."""
+    q = 2.0 ** (-alpha)
+    mu = 1.0 / (1.0 - q)
+    h_geom = -math.log(1.0 - q) - (q / (1.0 - q)) * math.log(q)
+    c2_factor = float(prime_p) * ((2.0 ** alpha) - 1.0) / ((2.0 ** alpha) + 1.0)
+    corner_w1 = float(prime_p) * (1.0 - q)
+    return {
+        "mu_alpha": round(mu, 6),
+        "h_geom_nats": round(h_geom, 6),
+        "surplus_nats": round(h_geom - math.log(float(prime_p)), 6),
+        "c2_factor": round(c2_factor, 6),
+        "corner_p_w1": round(corner_w1, 6),
+    }
+
+
+def sb677_mandelbrot_lq_control(max_level: int, q_exp: float = 1.25) -> Dict[str, object]:
+    """Closed-form `SB #677` branching Mandelbrot cascade (`W_0 = 1/100`, `W_1 = W_2 = 299/200`) control."""
+    w0, w1 = 0.01, 1.495
+    ew_q = (w0 ** q_exp + 2.0 * (w1 ** q_exp)) / 3.0
+    ew_2 = (w0 * w0 + 2.0 * (w1 * w1)) / 3.0
+    rows = tuple(
+        map(
+            lambda lvl: {
+                "level": lvl,
+                "min_H": round(w0 ** lvl, 10),
+                "max_H": round(w1 ** lvl, 6),
+                "lq_norm": round((ew_q ** lvl) ** (1.0 / q_exp), 6),
+                "l2_norm": round(math.sqrt(ew_2 ** lvl), 6),
+            },
+            range(1, max_level + 1),
+        )
+    )
+    return {
+        "regime": "sb677_cascade",
+        "q_exp": q_exp,
+        "ew_q": round(ew_q, 6),
+        "ew_2": round(ew_2, 6),
+        "l2_bounded_branching_ratio_ew2_div_3": round(ew_2 / 3.0, 6),
+        "rows": list(rows),
+    }
+
+
+def subcritical_and_lq_regime_profile_np(
+    prime_p: int,
+    alpha: float,
+    max_level: int,
+    q_exp: float = 1.25,
+    max_ram_mb: float = 2048.0,
+) -> Dict[str, object]:
+    """Compute exact stationary `H_M^(alpha)` `min/max/L^q/L^2` profile across `M = 1..max_level`."""
+    est_mb = (float(prime_p ** max_level) * 8.0 * 4.0) / (1024.0 * 1024.0)
+    if est_mb > max_ram_mb:
+        raise ValueError(f"RAM guard triggered: {est_mb:.1f} MiB > {max_ram_mb:.1f} MiB")
+    theory = geometric_entropy_surplus(prime_p, alpha)
+    if not HAS_NUMPY:
+        return {"p": prime_p, "alpha": alpha, "q_exp": q_exp, "theory": theory, "rows": []}
+
+    q = 2.0 ** (-alpha)
+    lam = kirchhoff_lam(prime_p, alpha)
+    inv2_1 = pow(2, -1, prime_p)
+    r_order = reduce(
+        lambda acc, _i: acc + ((acc[-1] * inv2_1) % prime_p,),
+        range(prime_p - 2),
+        (inv2_1,),
+    )
+    h1 = np.zeros(prime_p, dtype=np.float64)
+    h1[np.array(r_order, dtype=np.int64)] = (
+        float(prime_p - 1) * (1.0 - q) / (1.0 - (q ** (prime_p - 1)))
+    ) * (q ** np.arange(prime_p - 1, dtype=np.float64))
+
+    def _step(acc: Tuple["np.ndarray", Tuple[Dict[str, object], ...]], lvl: int):
+        prev_h, rows = acc
+        cur_h = h1 if lvl == 1 else q1_fwd_step_np(prime_p, lvl, prev_h, alpha, lam)
+        pk = prime_p ** lvl
+        idx = np.arange(pk, dtype=np.int64)
+        live = idx[(idx % prime_p) != 0]
+        vals = cur_h[live]
+        min_i = int(np.argmin(vals))
+        min_v = float(vals[min_i])
+        min_r = int(live[min_i])
+        row = {
+            "level": lvl,
+            "min_H": round(min_v, 8),
+            "max_H": round(float(np.max(vals)), 6),
+            "mean_H": round(float(np.mean(vals)), 8),
+            "lq_norm": round(float(float(np.mean(np.power(vals, q_exp))) ** (1.0 / q_exp)), 6),
+            "l2_norm": round(float(math.sqrt(float(np.mean(vals * vals)))), 6),
+            "argmin_mod_p2": min_r % (prime_p * prime_p),
+            "alpha_eff_min": round(1.0 - math.log(max(min_v, 1e-300)) / (float(lvl) * math.log(float(prime_p))), 6),
+        }
+        return (cur_h, rows + (row,))
+
+    _, rows = reduce(_step, range(1, max_level + 1), (h1, ()))
+    return {
+        "p": prime_p,
+        "alpha": alpha,
+        "q_exp": q_exp,
+        "theory": theory,
+        "rows": list(rows),
+    }
+
+
+def bellman_defect_scaling_np(
+    prime_p: int,
+    alpha: float,
+    b_levels: Sequence[int],
+    iters: int = 300,
+    max_ram_mb: float = 2048.0,
+) -> Dict[str, object]:
+    """Compute exact normalised Bellman radius `rho_B = mu_B / lam_p(alpha)` and defect `B(1 - rho_B)`."""
+    levels = tuple(sorted(set(filter(lambda b: b >= 2, b_levels))))
+    if (not HAS_NUMPY) or (not levels):
+        return {"p": prime_p, "alpha": alpha, "rows": [], "defect_slope": 0.0, "defect_r2": 0.0}
+    max_b = max(levels)
+    est_mb = (float(prime_p ** (max_b + 1)) * 8.0 * 12.0) / (1024.0 * 1024.0)
+    if est_mb > max_ram_mb:
+        raise ValueError(f"Bellman RAM guard triggered: {est_mb:.1f} MiB > {max_ram_mb:.1f} MiB")
+    lam = kirchhoff_lam(prime_p, alpha)
+
+    def _run_b(b_val: int) -> Dict[str, object]:
+        sol = _solve_bellman(prime_p, b_val, alpha, iters)
+        rho_lb = float(sol["mu_lb"]) / lam
+        rho_ub = float(sol["mu_ub"]) / lam
+        rho_mid = 0.5 * (rho_lb + rho_ub)
+        defect = float(b_val) * (1.0 - rho_mid)
+        return {
+            "B": b_val,
+            "rho_lb": round(rho_lb, 8),
+            "rho_ub": round(rho_ub, 8),
+            "gap": float(f"{(rho_ub - rho_lb):.3e}"),
+            "converged": bool((rho_ub - rho_lb) < 1e-6),
+            "defect_B_1m_rho": round(defect, 6),
+            "alpha_max_bellman": round(1.0 - math.log(max(rho_lb, 1e-300)) / math.log(float(prime_p)), 6),
+        }
+
+    rows = tuple(map(_run_b, levels))
+    xs = list(map(lambda r: float(r["B"]), rows))
+    ys = list(map(lambda r: float(r["defect_B_1m_rho"]), rows))
+    fit = _linreg(xs, ys)
+    tail_rows = rows[-3:] if len(rows) >= 3 else rows
+    tail_fit = _linreg(
+        list(map(lambda r: float(r["B"]), tail_rows)),
+        list(map(lambda r: float(r["defect_B_1m_rho"]), tail_rows)),
+    )
+    return {
+        "p": prime_p,
+        "alpha": alpha,
+        "lam": round(lam, 8),
+        "rows": list(rows),
+        "defect_slope_all": round(float(fit["slope"]), 6),
+        "defect_r2_all": round(float(fit["r2"]), 6),
+        "defect_slope_tail3": round(float(tail_fit["slope"]), 6),
+        "defect_r2_tail3": round(float(tail_fit["r2"]), 6),
+    }
+
+
 __all__ = [
+    "bellman_defect_scaling_np",
     "exact_fekete_interval_cert_frac",
     "fixed_total_shell_counts_exact",
     "fixed_total_shell_summary_exact",
     "fixed_total_shell_window_np",
+    "geometric_entropy_surplus",
     "multistep_fekete_profile_np",
+    "sb677_mandelbrot_lq_control",
+    "subcritical_and_lq_regime_profile_np",
     "syracuse_typical_slope",
     "verify_shell_mixture_parity",
 ]

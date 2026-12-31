@@ -3,7 +3,7 @@
 Loop-free 300 DPI publication figure generator for the Post-El Jaouhari Wall 3
 closure, definitional bridge (`SB #760`), unique `p = 5` `3 + 2 sqrt(2)` phase
 anomaly (`SB #731`), and `p = 5` `p5_twin` frontier (`SB #754`, `SB #755`,
-`DE-0669(a)`).
+`SB #762`, `DE-0669(a)`).
 
 Computes exact Syracuse transfer densities `H_M` from first principles in
 vectorised NumPy for `p3_a1` (`M = 1..13`), `p3_a2` (`M = 1..11`), and
@@ -336,6 +336,18 @@ def _draw_panel_c(ax: plt.Axes) -> None:
         label=r"Step ratio $\min H_M / \min H_{M-1}$",
     )
     ax_r.axhline(1.0, color=OI_TEAL, linestyle=":", linewidth=1.2, alpha=0.8)
+    ax_r.axhline(0.632, color=OI_BLUE, linestyle="--", linewidth=1.45, alpha=0.92)
+    ax_r.text(
+        13.25,
+        0.650,
+        r"SB #762 $B=6$ floor: 0.632 ($\alpha_{\max} < 9/7$)",
+        fontsize=6.1,
+        color=OI_BLUE,
+        fontweight="bold",
+        va="bottom",
+        ha="right",
+        bbox={"boxstyle": "round,pad=0.14", "fc": "white", "ec": "none", "alpha": 0.85},
+    )
     ax_r.axhline(0.316, color=OI_ORANGE, linestyle=":", linewidth=1.35, alpha=0.88)
     ax_r.text(1.05, 0.296, "SB #755 pure-kernel floor: 0.316", fontsize=6.1, color=OI_ORANGE, fontweight="bold", va="top", ha="left")
     ax_r.annotate(
@@ -355,15 +367,15 @@ def _draw_panel_c(ax: plt.Axes) -> None:
 
     ax.text(
         0.97,
-        0.42,
+        0.345,
         "SB #754 (100% un-scooped):\n$H_M(64 r_{\\min}) = 2^{6 s_*(5)} \\min H_M$\n$= 14.99 \\min H_M$ (4 mod 25)\nDE-0664 KL blow-up: $1.1102^d$",
         transform=ax.transAxes,
         ha="right",
         va="center",
-        fontsize=6.1,
+        fontsize=6.0,
         fontweight="bold",
         color=OI_BLACK,
-        bbox={"boxstyle": "round,pad=0.24", "fc": "white", "ec": OI_SLATE, "alpha": 0.95},
+        bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": OI_SLATE, "alpha": 0.95},
         zorder=7,
     )
 
@@ -393,7 +405,7 @@ def _build_fig_w3_5() -> pathlib.Path:
 
     fig.suptitle(
         r"Post-El Jaouhari Wall 3 Frontier: Classical Q1 Closure, Unique $p = 5$ $L^2$-Blowup Trichotomy, "
-        r"and Open p5_twin Scaling (SB #731, #752-#760)",
+        r"and Open p5_twin Scaling (SB #731, #752-#760, #762)",
         fontsize=11.6,
         fontweight="bold",
         y=0.965,

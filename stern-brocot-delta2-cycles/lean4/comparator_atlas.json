@@ -6,7 +6,7 @@
     "AtlasChallenge.odd_prime_syracuse_complex_hadamard_flatness",
     "AtlasChallenge.odd_prime_aliasing_fibre_oscillation_and_artin_wieferich",
     "AtlasChallenge.mandelbrot_cascade_l2_bounded_negative_moment_blowup",
-    "AtlasChallenge.p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths",
+    "AtlasChallenge.p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_nine_sevenths",
     "AtlasChallenge.eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

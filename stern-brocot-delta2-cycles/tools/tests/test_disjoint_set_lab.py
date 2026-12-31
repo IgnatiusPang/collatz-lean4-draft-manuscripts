@@ -367,19 +367,31 @@ class TestDisjointSetLab(unittest.TestCase):
 
     def test_offcentral_shell_and_p5_hit_chain_bellman_fekete(self) -> None:
         from collatz_cbr.wall1_lab.disjoint_offcentral_shell_and_fekete import (
+            bellman_defect_scaling_np,
             exact_fekete_interval_cert_frac,
             fixed_total_shell_summary_exact,
             fixed_total_shell_window_np,
+            geometric_entropy_surplus,
             multistep_fekete_profile_np,
+            sb677_mandelbrot_lq_control,
+            subcritical_and_lq_regime_profile_np,
             syracuse_typical_slope,
             verify_shell_mixture_parity,
         )
         from collatz_cbr.wall1_lab.disjoint_q1_primitives import HAS_NUMPY
 
         self.assertAlmostEqual(syracuse_typical_slope(1.0), 2.0, places=12)
+        g3 = geometric_entropy_surplus(3, 0.80)
+        self.assertGreater(g3["surplus_nats"], 0.40)
+        self.assertLess(g3["c2_factor"], 1.0)
+        sb_ctrl = sb677_mandelbrot_lq_control(max_level=4, q_exp=1.25)
+        self.assertLess(float(sb_ctrl["l2_bounded_branching_ratio_ew2_div_3"]), 1.0)
+        self.assertLess(float(sb_ctrl["rows"][-1]["min_H"]), 1e-7)
+
         rows = fixed_total_shell_summary_exact(prime_p=3, n_steps=3, s_targets=(6, 7))
         self.assertEqual(len(rows), 2)
         self.assertEqual(int(rows[0]["s"]), 6)
+        self.assertGreater(float(rows[0]["lq_phi_u"]), 1.0)
 
         parity = verify_shell_mixture_parity(prime_p=3, alpha=1.0, n_steps=3, s_max=18)
         self.assertLess(float(parity["max_abs_err"]), 1e-3)
@@ -396,9 +408,16 @@ class TestDisjointSetLab(unittest.TestCase):
         if HAS_NUMPY:
             win = fixed_total_shell_window_np(prime_p=3, n_steps=4, s_targets=(8, 9))
             self.assertEqual(len(win), 2)
+            self.assertGreater(float(win[0]["lq_phi_u"]), 1.0)
             prof = multistep_fekete_profile_np(prime_p=5, alpha=0.6509186, max_level=4)
             self.assertEqual(len(prof), 3)
             self.assertGreater(float(prof[-1]["ratio_m1_root"]), 0.34)
+            sub_p3 = subcritical_and_lq_regime_profile_np(prime_p=3, alpha=0.80, max_level=5, q_exp=1.25)
+            self.assertEqual(len(sub_p3["rows"]), 5)
+            self.assertLess(float(sub_p3["rows"][-1]["l2_norm"]), 2.0)
+            bell = bellman_defect_scaling_np(prime_p=3, alpha=1.0, b_levels=(2, 3), iters=200)
+            self.assertEqual(len(bell["rows"]), 2)
+            self.assertTrue(bool(bell["rows"][-1]["converged"]))
 
     def test_wall2_maynard_l1_and_shmerkin_lq_falsifier(self) -> None:
         from collatz_cbr.wall1_lab.wall2_maynard_shmerkin_falsifier import (

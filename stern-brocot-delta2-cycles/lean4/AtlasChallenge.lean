@@ -29,7 +29,7 @@ lake comparator --config comparator_atlas.json --paranoid
 
 ## Scope & Honest Closure Disclosure (Gate D8 / Sin 41)
 - Theorems 1 to 5 are unconditional machine-checked theorems (`SB #731`, `#752`/`#758`,
-  `#758`/`#759`, `#677`, `#755`) proved in `AtlasSolution` with zero `sorry`, zero `native_decide`,
+  `#758`/`#759`, `#677`, `#762`) proved in `AtlasSolution` with zero `sorry`, zero `native_decide`,
   and permitted axioms `[propext, Quot.sound, Classical.choice]`.
 - Theorem 6 (`SB #760`) proves the unconditional all-`k ≥ 1`, all-`3 ∤ c` definitional equivalence
   and `c = 5, k = 2` twist-orientation separation between our `statSyracuseDensity` and Naoufal
@@ -173,12 +173,13 @@ theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup :
        (q - 1) * Real.log 100 ≤ (1 / (M : ℝ)) * Real.log (leafMom (-q) M))) := by
   sorry
 
-/-- **Theorem 5 (`SB #755`, Pure-Kernel `p = 5` `p5_twin` Fekete Floor & Local Dimension `< 7 / 4`):**
+/-- **Theorem 5 (`SB #762`, Pure-Kernel Level-`B = 6` `p = 5` `p5_twin` Fekete Floor & Local Dimension `< 9 / 7`):**
 At the unique `p = 5` twin root `α = s_*(5) ∈ (0, 1)` solving `2^α - 1 = 5^(α - 1)`, the exact
-Fekete Krasikov spectral floor `ρ_*(5, s_*(5))` satisfies `316 / 1000 ≤ ρ_*(5, s_*(5))`, yielding
-the unconditional local-dimension bound `α_max(ν_{5, s_*(5)}) ≤ 1 - log_5 ρ_*(5, s_*(5)) < 7 / 4 < 2`
+Fekete Krasikov spectral floor `ρ_*(5, s_*(5))` satisfies `632 / 1000 ≤ ρ_*(5, s_*(5))`
+(doubling `SB #755`'s `316 / 1000`), yielding the unconditional local-dimension bound
+`α_max(ν_{5, s_*(5)}) ≤ 1 - log_5 ρ_*(5, s_*(5)) < 9 / 7 < 13 / 10 < 7 / 4 < 2`
 despite `L^2` blow-up (`q_*(5) < 2`). -/
-theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths :
+theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_nine_sevenths :
     ∀ α : ℝ, 0 < α → α < 1 → (2 : ℝ) ^ α - 1 = (5 : ℝ) ^ (α - 1) →
       let cop5 : ℕ → Finset ℕ := fun k => (Finset.range (5 ^ k)).filter (fun r => r % 5 ≠ 0)
       let oddChild5 : ℕ → ℕ → ℕ := fun k r₀ =>
@@ -194,9 +195,10 @@ theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths :
       let hNorm5 : ℕ → ℕ → ℝ := fun M r => klIter5 M r / lam5 ^ M
       let minH5 : ℕ → ℝ := fun M => sInf ((fun r => hNorm5 M r) '' (cop5 (1 + M) : Set ℕ))
       let rhoStar : ℝ := ⨆ M : {M : ℕ // 1 ≤ M}, (minH5 M.1) ^ ((1 : ℝ) / (M.1 : ℝ))
-      (316 / 1000 : ℝ) ≤ rhoStar ∧
-        1 - Real.log rhoStar / Real.log 5 < (7 / 4 : ℝ) ∧
-        1 - Real.log rhoStar / Real.log 5 < 2 := by
+      (632 / 1000 : ℝ) ≤ rhoStar ∧
+        1 - Real.log rhoStar / Real.log 5 < (9 / 7 : ℝ) ∧
+        1 - Real.log rhoStar / Real.log 5 < (13 / 10 : ℝ) ∧
+        1 - Real.log rhoStar / Real.log 5 < (7 / 4 : ℝ) := by
   sorry
 
 /-- **Theorem 6 (`SB #760`, El Jaouhari `SyracuseReport.density` <-> `statSyracuseDensity`

@@ -17,19 +17,19 @@ import CollatzAnalytic.SyracuseUniversalHadamardPostnikovBase
 import CollatzAnalytic.SyracuseUniversalAliasingAndOscillationBase
 import CollatzAnalytic.SyracuseUniversalMinEntropyAndObstructionsBase
 import CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
-import CollatzAnalytic.P5TwinFourChainAndFeketeCertBase
+import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
 import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
 
 /-!
 # Zero-`sorry` Solution Bridge for the Odd-Prime Syracuse Spectral Atlas (`AtlasSolution`)
 
 Proves every statement in the Mathlib-only contract `AtlasChallenge.lean` by thin definitional
-bridges to our kernel-verified `SB #677`, `#731`, `#752`/`#758`, `#755`, `#758`/`#759`, and `#760`
+bridges to our kernel-verified `SB #677`, `#731`, `#752`/`#758`, `#758`/`#759`, `#760`, and `#762`
 modules, with zero `sorry`, zero `native_decide`, zero top-level `open Classical`, and permitted
 axioms `[propext, Quot.sound, Classical.choice]`.
 
 Note: `#print axioms` is intentionally omitted here so `AXIOM_AUDIT_LOG.txt` stays pinned to the
-`760` principal declarations; `lake comparator --config comparator_atlas.json --paranoid`
+`762` principal declarations; `lake comparator --config comparator_atlas.json --paranoid`
 independently enforces the permitted axiom set on every exported declaration.
 -/
 
@@ -277,8 +277,8 @@ theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup :
   · refine ⟨hw_eq, hew_eq, hdiv, fun M => ?_, hlog⟩
     simpa only [cascadeZ2_eq_natRec (1 / 100) (1 / 100) M] using hZ2 M
 
-/-- **Theorem 5 (`SB #755`, Pure-Kernel `p = 5` `p5_twin` Fekete Floor & Local Dimension `< 7 / 4`):** -/
-theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths :
+/-- **Theorem 5 (`SB #762`, Pure-Kernel Level-`B = 6` `p = 5` `p5_twin` Fekete Floor & Local Dimension `< 9 / 7`):** -/
+theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_nine_sevenths :
     ∀ α : ℝ, 0 < α → α < 1 → (2 : ℝ) ^ α - 1 = (5 : ℝ) ^ (α - 1) →
       let cop5 : ℕ → Finset ℕ := fun k => (Finset.range (5 ^ k)).filter (fun r => r % 5 ≠ 0)
       let oddChild5 : ℕ → ℕ → ℕ := fun k r₀ =>
@@ -294,9 +294,10 @@ theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths :
       let hNorm5 : ℕ → ℕ → ℝ := fun M r => klIter5 M r / lam5 ^ M
       let minH5 : ℕ → ℝ := fun M => sInf ((fun r => hNorm5 M r) '' (cop5 (1 + M) : Set ℕ))
       let rhoStar : ℝ := ⨆ M : {M : ℕ // 1 ≤ M}, (minH5 M.1) ^ ((1 : ℝ) / (M.1 : ℝ))
-      (316 / 1000 : ℝ) ≤ rhoStar ∧
-        1 - Real.log rhoStar / Real.log 5 < (7 / 4 : ℝ) ∧
-        1 - Real.log rhoStar / Real.log 5 < 2 := by
+      (632 / 1000 : ℝ) ≤ rhoStar ∧
+        1 - Real.log rhoStar / Real.log 5 < (9 / 7 : ℝ) ∧
+        1 - Real.log rhoStar / Real.log 5 < (13 / 10 : ℝ) ∧
+        1 - Real.log rhoStar / Real.log 5 < (7 / 4 : ℝ) := by
   intro α hα0 hα1 htwin
   have hα_eq : α = CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 :=
     CollatzAnalytic.TwinRootElementaryBoundsBase.twinRoot_eq_of_spec (by decide) hα0 hα1 htwin
@@ -334,9 +335,10 @@ theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_seven_fourths :
       (sInf_image_eq_minSyracuseDensity (by decide : Nat.Prime 5) 1
         (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) M.1)
   rw [hrho]
-  exact ⟨CollatzAnalytic.p5_twin_fekete_ge_316_div_1000.1,
-    CollatzAnalytic.p5_twin_alpha_max_lt_seven_fourths.1,
-    CollatzAnalytic.p5_twin_alpha_max_lt_seven_fourths.2⟩
+  exact ⟨CollatzAnalytic.p5_twin_fekete_ge_632_div_1000.1,
+    CollatzAnalytic.p5_twin_alpha_max_lt_nine_sevenths.1,
+    CollatzAnalytic.p5_twin_alpha_max_lt_nine_sevenths.2,
+    lt_trans CollatzAnalytic.p5_twin_alpha_max_lt_nine_sevenths.2 (by norm_num)⟩
 
 /-- **Theorem 6 (`SB #760`, El Jaouhari `SyracuseReport.density` <-> `statSyracuseDensity`):** -/
 theorem eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation :
