@@ -47126,6 +47126,91 @@ CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core : (∀ 
 'CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejLetterLaw : PMF ℕ+
+CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejSyracuseLaw : (n : ℕ) → PMF (ZMod (3 ^ n))
+CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity : (n : ℕ) → ZMod (3 ^ n) → ℝ
+CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejUniformAtomFloor : Prop
+CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.statSyracuseDensity_c1_eq_ejDensity : ∀ (M r : ℕ),
+  r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (M + 1) →
+    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 M r =
+      CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity (M + 1) ↑r
+@CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.statSyracuseDensity_c_conjugacy : ∀ {p : ℕ} {c : ℤ} {α : ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ¬↑p ∣ c →
+        ∀ (M r : ℕ),
+          r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p (1 + M) →
+            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M
+                (CollatzAnalytic.KrasikovFeketeSupermultBase.scaleModP p c (1 + M) r) =
+              CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p 1 α M r
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_density_eq_statSyracuseDensity : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ {c : ℤ},
+      ¬3 ∣ c →
+        ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 k,
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 (k - 1) r =
+            CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity k ((↑c)⁻¹ * ↑r)
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_c1_totient_form : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 k,
+      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 (k - 1) r =
+        ↑(3 ^ k).totient * ((CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejSyracuseLaw k) ↑r).toReal
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.standalone_statSyracuseDensity_eq_canonical : ∀ (p : ℕ) (c : ℤ) (α : ℝ)
+  (M r : ℕ),
+  CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.statSyracuseDensity p c α M r =
+    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity p c α M r
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_density_eq_standalone_statSyracuseDensity : ∀ (k : ℕ),
+  1 ≤ k →
+    ∀ {c : ℤ},
+      ¬3 ∣ c →
+        ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 k,
+          CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.statSyracuseDensity 3 c 1 (k - 1) r =
+            CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity k ((↑c)⁻¹ * ↑r)
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_mainTheoremA_implies_feketeKrasikovFloor_eq_one : CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejUniformAtomFloor →
+  (∃ ℓ,
+      0 < ℓ ∧
+        ∀ (c : ℤ),
+          ¬3 ∣ c →
+            ∀ (M r : ℕ),
+              r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 (1 + M) →
+                ℓ ≤ CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 M r ∧
+                  3 / 4 * ℓ ≤ CollatzAnalytic.KrasikovTelescopingLiftBase.normalizedSyracuseDensity 3 c 1 M r) ∧
+    CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 = 1
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_bridge_nonvacuity_and_twist_separation : CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity
+      3 1 1 1 7 =
+    4 / 21 ∧
+  CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 7 = 4 / 21 ∧
+    CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 5 1 1 1 = 32 / 21 ∧
+      CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 (5⁻¹ * 1) = 32 / 21 ∧
+        CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 (5 * 1) ≠ 32 / 21 ∧
+          CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 (-1) ≠ 32 / 21 ∧
+            CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 1 ≠ 32 / 21
+CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core : (∀ (k : ℕ),
+    1 ≤ k →
+      ∀ (c : ℤ),
+        ¬3 ∣ c →
+          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 k,
+            CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 c 1 (k - 1) r =
+                CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity k ((↑c)⁻¹ * ↑r) ∧
+              CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.statSyracuseDensity 3 c 1 (k - 1) r =
+                CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity k ((↑c)⁻¹ * ↑r)) ∧
+  (∀ (k : ℕ),
+      1 ≤ k →
+        ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 3 k,
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 (k - 1) r =
+            ↑(3 ^ k).totient * ((CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejSyracuseLaw k) ↑r).toReal) ∧
+    (CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejUniformAtomFloor →
+        CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 3 1 = 1) ∧
+      CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 1 1 1 7 = 4 / 21 ∧
+        CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 7 = 4 / 21 ∧
+          CollatzAnalytic.KrasikovBellmanMartingaleQuotientBase.statSyracuseDensity 3 5 1 1 1 = 32 / 21 ∧
+            CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 (5⁻¹ * 1) = 32 / 21 ∧
+              CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 (5 * 1) ≠ 32 / 21 ∧
+                CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 (-1) ≠ 32 / 21 ∧
+                  CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity 2 1 ≠ 32 / 21
+'CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

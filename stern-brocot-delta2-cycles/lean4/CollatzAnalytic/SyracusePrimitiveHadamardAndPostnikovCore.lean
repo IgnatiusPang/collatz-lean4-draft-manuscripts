@@ -19,6 +19,18 @@ Builds on `SyracusePrimitiveCosetExtremalBase` (importing
   including `cTwoP 5 (twinRootS 5) > 1` and literal integer cycles),
 - Principal exported bundle `sb752_syracuse_primitive_hadamard_postnikov_and_spectral_core`.
 
+External attribution & scope distinction:
+- Explicitly credits `JMDJYS/syracuse-fourier-energy` (23 November 2026, Lean `4.24.0`, `34` theorems,
+  Theorem 1.1 primitive Fourier energy limit, Theorem 1.4 primitive Mackey tensor factorisation
+  `B_d^(0) ≅ p^(-1/2) conj(A_d) ⊗ A_d` with `5/7 I ≤ H_d ≤ 9/7 I` and `‖B_d^(0)‖² ≤ 27/49`,
+  Theorem 1.6 amenable Følner obstruction) and `rStation collatz_336` (`gaylord`, 2026, primitive
+  Dirichlet character upper bound `|E χ(X_N)| ≤ 12 ℓ² 3^(-ℓ/2)`).
+- What is specifically formalised here in `SB #752` (and extended to `p = 5` and all odd Artin
+  primes in `SB #755`--`#759`) is the exact all-`M` Postnikov stationary-phase equality
+  `‖G_{M, c}(m', m)‖ = 1 / (2 * 3^((M - 2) / 2))` (Complex-Hadamard flatness and column isometry
+  `G_M^* G_M = 3 I`), exact finite-`M` primitive Parseval aliasing deficit, and exact 6-mode coset
+  Hermitian Toeplitz operator-norm attainment `→ σ_+(α)`.
+
 Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = false`.
 Zero `sorry`, zero `native_decide`, zero `maxHeartbeats`, zero `MeasureTheory`, zero `Padic`.
 -/

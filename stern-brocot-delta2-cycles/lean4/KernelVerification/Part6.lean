@@ -8,6 +8,7 @@ import CollatzAnalytic.SyracusePrimitive5AliasingCosetAndPlancherelCore
 import CollatzAnalytic.SyracuseFourthMoment5AndTransitionCore
 import CollatzAnalytic.SyracuseUniversalOddPrimeSpectralAtlasCore
 import CollatzAnalytic.SyracuseUniversalCosetNormAndPlancherelCore
+import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -28,6 +29,9 @@ reached `798` lines), auditing:
 - `#759` (`SyracuseUniversalCosetToeplitzBase`, `SyracuseUniversalCosetOperatorNormBase`,
   `SyracuseUniversalPlancherelBase`, `SyracuseUniversalFourthMomentBase`,
   `SyracuseUniversalReachabilityBase`, `SyracuseUniversalCosetNormAndPlancherelCore`).
+- `#760` (`ElJaouhariDefinitionalBridgeBase`, `ElJaouhariDefinitionalBridgeCore`: unconditional
+  all-`k ≥ 1`, all-`3 ∤ c` definitional equivalence to El Jaouhari's `SyracuseReport.density`
+  `doi:10.5281/zenodo.23377671` plus conditional `MainTheoremA → feketeKrasikovFloor 3 1 = 1`).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -311,5 +315,21 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb759_nonvacuity_witnesses
 #check @CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core
 #print axioms CollatzAnalytic.sb759_universal_odd_prime_coset_norm_and_plancherel_core
+
+-- Standalone Unconditional 0-Axiom El Jaouhari Definitional-Equivalence Bridge (`SyracuseReport.density` <-> `statSyracuseDensity`, all `k >= 1`, all `3 nmid c`) & Conditional `MainTheoremA -> feketeKrasikovFloor 3 1 = 1` (#760, 2 files: 560/490L)
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejLetterLaw
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejSyracuseLaw
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejDensity
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.ejUniformAtomFloor
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeBase.statSyracuseDensity_c1_eq_ejDensity
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.statSyracuseDensity_c_conjugacy
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_density_eq_statSyracuseDensity
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_c1_totient_form
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.standalone_statSyracuseDensity_eq_canonical
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_density_eq_standalone_statSyracuseDensity
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_mainTheoremA_implies_feketeKrasikovFloor_eq_one
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.eljaouhari_bridge_nonvacuity_and_twist_separation
+#check @CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core
+#print axioms CollatzAnalytic.ElJaouhariDefinitionalBridgeCore.sb760_eljaouhari_definitional_equivalence_and_bridge_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/

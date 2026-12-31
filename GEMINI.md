@@ -42,8 +42,8 @@
 - Before saving or handing off any research, discovery, refactoring, or Lean 4 formalisation plan, read and enforce [`.agents/skills/collatz-plan-notes-routing/SKILL.md`](.agents/skills/collatz-plan-notes-routing/SKILL.md): always write plan documents (and paired closing reports) to `/Users/ignatiuspang/Workings/2026/collatz_lean/notes/` unless the user explicitly specifies another path or inline-only output, and audit them with `proof_lab audit-manuscript`.
 
 ## 6. Remote GCP Continuous Loop Control (`collatz-gcp-loop-control`)
-- Before starting, monitoring, harvesting, releasing, or stopping multi-wave swarms on `collatz-prover-01` (`collatz-gcp`, `c4-standard-24`, `australia-southeast1-b`, project `corticallabs-sim-gcp`), read and enforce [`.agents/skills/collatz-gcp-loop-control/SKILL.md`](.agents/skills/collatz-gcp-loop-control/SKILL.md):
-  - Pin conductor to `gemini-4-neon-xhigh`, workers to `workspace: "inherit"` with strictly disjoint write sets (never `share`), `<= 8` Rust threads / `<= 16 GiB` RAM per sweep, zero remote `git`/`lake clean`/`--rebuild`/`rust_sieve --record`/Zenodo calls.
+- Before starting, monitoring, harvesting, releasing, or stopping multi-wave swarms on `collatz-prover-01` (`collatz-gcp`, default **`e2-standard-8`** (`8` vCPU, `32 GiB` RAM) for all new provisions and next-campaign resizes, `australia-southeast1-b`, project `corticallabs-sim-gcp`), read and enforce [`.agents/skills/collatz-gcp-loop-control/SKILL.md`](.agents/skills/collatz-gcp-loop-control/SKILL.md):
+  - Pin conductor to `gemini-4-neon-xhigh`, workers to `workspace: "inherit"` with strictly disjoint write sets (never `share`), `<= 4` Rust threads / `<= 12 GiB` RAM per sweep on `e2-standard-8`, zero remote `git`/`lake clean`/`--rebuild`/`rust_sieve --record`/Zenodo calls.
   - Regulate via `*/25 * * * *` watchdog cron (`MaxIterations=20`, Check 1/2/3, proactively renewed before expiry), fast `tar`-over-`ssh` harvesting (excluding hidden churn files), Mac verification, single-shot Zenodo release, incremental `git bundle` sync back to the VM, and mandatory `gcloud compute instances stop` confirming `TERMINATED` on user stop, halt file, or persistent fault.
 
-<!-- APAF Bioinformatics | GEMINI.md | Approved | 2026-12-29 -->
+<!-- APAF Bioinformatics | GEMINI.md | Approved | 2026-12-31 -->

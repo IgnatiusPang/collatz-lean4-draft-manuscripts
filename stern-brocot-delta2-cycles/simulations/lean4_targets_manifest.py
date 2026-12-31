@@ -1087,6 +1087,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/SyracuseUniversalFourthMomentBase.lean",
     "CollatzAnalytic/SyracuseUniversalReachabilityBase.lean",
     "CollatzAnalytic/SyracuseUniversalCosetNormAndPlancherelCore.lean",
+    "CollatzAnalytic/ElJaouhariDefinitionalBridgeBase.lean",
+    "CollatzAnalytic/ElJaouhariDefinitionalBridgeCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",

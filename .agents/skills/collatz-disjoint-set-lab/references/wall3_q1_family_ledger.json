@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "collatz_conjecture_closed": false,
   "lean_668_status": "VERIFIED_NON_CLOSING",
   "lean_669_status": "VERIFIED_NON_CLOSING",
@@ -1567,7 +1567,16 @@
         "DE-0623"
       ],
       "kill_summary": "Wave 50 Lane 3 Carbon synthesis (W50_CARBON_W3_PEARSON_VOICULESCU_IGUSA_ANALYSIS.md, verify_w50_carbon_w3_ncg_free.py SHA-256 863cffb3b278ac3df848b17f3c4dff75cd65be36589624a4c94862b4df2f66ca, checks JSON SHA-256 27e555c2ae2a94b146266e48291f5800dea75389a5629d7226078a58a63025de byte-identical on venv and /usr/bin/python3, ast_loops=0, ast_comprehensions=0, non_stdlib_imports=[], em_dash_count=0, localcontext(prec=90), all_exact_passed=true, all_tables_parity_ok=true; cross-checked across all 71 Wall 3 rows [25+21+25] of Wave 50 Lane 1 K-F50 SHA-256 d51e5ab6d7a7c116f185c3ad8d5f8165490abeba8b973e0ad0a3443749498e54 [1.737s, 0.0099 GiB, nan_inf_count=0]: T1 25/25 max_rel_err=4.270e-13 [dixmier_id_dec=1.06e-85, dnu_s1_dec=2.3e-89], T2 21/21 max_rel_err=2.236e-11 [<=6.24e-13 Syracuse, shift_inv_dec=1.0e-82, k4_id_dec=1.406e-84, perron_resid_dec=7.0e-89], T3 25/25 max_rel_err=1.443e-13 [igusa_mass_dec=0.0, schikhof_mart_dec=6.0e-87]; q1-paper-gate Q1_PAPER_GATE_BLOCKED, read-only treadmill-audit BlockedBarrierCataloguing): (a) Pearson-Bellissard Cantor-tree spectral triple, Fredholm log-commutator, & D_{nu,M} satisfy exact (1/M)Tr(|D_geom|^{-1})=((p-1)(p-2)+(M-1)(p-1)^2)/M (s_0=1), Connes-Dixmier variance collapse to (2(p-1)^2(||H_1||_2^2-1)+2p(p-1)(||H_M||_2^2-||H_1||_2^2))/M (sb677 ||H_M||_2^2=(83/75)^{M-1}), O(phi_M) tree Lip equivalence & Connes distance p^{-v_p(r_max-r_min)} with clopen dual witness (avg/full ratio=1.0000 on 25/25 rows; sb677 (12/5)(21/5)^{M-2}), mediant sibling-ratio monotonicity Omega_k<=Omega_{k-1} locking ||[F,pi_avg(ln H_M)]||_op=Omega_1 independent of M for all M>=2 (ln(11/2) p3_a1, ln(205/4) p3_a2, ln(16) p5_a1, ln(7/3) at every node of sb677), and (1/(M-1))Tr_nodes(|D_{nu,M}|^{-1})==1 (0/1 Fraction), yet Dixmier trace collapses to scalar L^2 (diverging on p5_twin s_2<1 and sb677, blind to 1/phi_M spikes on p3_a1), Lip commutator explodes O(p^M max H_M), Fredholm norm stays constant O(1) on frozen controls and sb677 (0.8473<p3_a1 1.7047), and ||D_{nu,M}||_op=phi_{M-1}/min H_{M-1} is Pattern #8 tautological. (b) Voiculescu free probability & B=P_M P_M^T satisfy exact ktilde_n==kappa_n (n=2..6), kappa_4-c_4==kappa_2^2, R/S Lagrange inversion, Syracuse Gram closed form, rank(P_M)=phi_{M-1} (1/p) vs 3^{M-2} (1/6) on sb677, M-independent equitable-quotient Perron norm ||B||_op (85/63 p3_a1, 4369/2275 p3_a2, 83/75 sb677, 2x2 root on p=5), M-step nilpotency P_M^M=1*nu_M^T => tau_M(P_M^2)==1/phi_M, free_cov1_ab==0, Syracuse coarse-parent H_{M-1} defect factorisation, and sb677 defect -> 367/415 (0/1 Fraction), yet positive cumulants diverge on p5_twin and sb677, sv_gap_ratio=1/(phi_M b_1) is alpha-blind, and free_defect2_abab factors through H_{M-1} with sb677 (0.7091) exceeding p3_a1 (0.6508) at M=6. (c) Igusa cold-tube zeta, Schikhof C^1 quotients, & Volkenborn-Monna variation satisfy exact Z_Igusa(0;M)+P_M==1, Schikhof martingale shell-mean formula, Monna Haar mean (p^M+p^{M-1}-1)/(2 p^M), and sb677 closed forms Q_mean(M-1)=(9/5)^{M-1}, tv_int->4/15, tv_monna->8/15 (ratio->2), volk_monna_cov=(2/45)(1-3^{-(M-1)}) (0/1 Fraction), yet fixed-0.50 cold tubes match sb677 (0.4755, dim 0.9385) against p3_a1 (0.4822, dim 0.9396) at M=11, Schikhof quotients blow up everywhere and invert phase (p3_a2 1.0467 << p3_a1 491.23), and Monna TV/covariance have O(1/phi_M) weak-BV blindness to min H_M. collatz_conjecture_closed=false, wall3_q1_closed=false."
+    },
+    "W3-ShellDoeblin-EberhardVarjuTwoBlockLinf": {
+      "status": "RETIRED",
+      "consecutive_kills": 2,
+      "total_kills": 2,
+      "de_ids": [
+        "DE-0680"
+      ],
+      "kill_summary": "Phase-0 Paper-First Cancellation (2026-12-31, DE-0680; zero code written, cancelling POST_754_WALL3_LOCAL_EBERHARD_VARJU_SHELL_DOEBLIN_PLAN_20261231.md before coding): (1) Eberhard-Varju (2021, arXiv:2003.08117) holds only for almost all odd moduli (excluding density-0 prime-power families {3^k}, {5^k}), Breuillard-Varju (2019, arXiv:1609.03835) is prime-field only and hits DE-0615 nested prime-power subrings, low-conductor modes (3^j, j = 1, 2, 3) never vanish because the stationary Syracuse density is non-uniform (min/mean ~ 0.13, so delta_n = Theta(1)), and stripping coarse conductors via conditioning hits SB #753 / DE-0669(b) universal fibre-oscillation lower bound > 2/(1 + 2^{-alpha}) > 1 and DE-0665(d) blocking (1 - eps_k) Doeblin fibre flattening; (2) Di Benedetto-Garaev-Garcia-Gonzalez-Sanchez-Shparlinski-Trudgian (2020, arXiv:1906.03766) / BGK fails on single-step geometric progressions {2^{-s}} mod p^k because s = O(log(p^k)) << q^delta. Retired cleanly under Pattern #18. collatz_conjecture_closed=false, wall3_q1_closed_ours=false."
     }
   },
-  "last_updated": "2026-12-29"
+  "last_updated": "2026-12-31"
 }
