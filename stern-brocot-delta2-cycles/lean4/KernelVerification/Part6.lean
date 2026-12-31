@@ -6,6 +6,7 @@ import CollatzAnalytic.P5TwinReachabilityAndHalvingOrbitCore
 import CollatzAnalytic.SyracusePrimitive5HadamardPostnikovAndFeketeCore
 import CollatzAnalytic.SyracusePrimitive5AliasingCosetAndPlancherelCore
 import CollatzAnalytic.SyracuseFourthMoment5AndTransitionCore
+import CollatzAnalytic.SyracuseUniversalOddPrimeSpectralAtlasCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -20,6 +21,9 @@ reached `798` lines), auditing:
   `SyracusePrimitive5PlancherelBase`, `SyracusePrimitive5AliasingCosetAndPlancherelCore`).
 - `#757` (`SyracuseMinEntropy5TransitionBase`, `SyracuseFiveFibreOscillationBase`,
   `SyracuseFourthMoment5Base`, `SyracuseFourthMoment5AndTransitionCore`).
+- `#758` (`SyracuseUniversalCharactersBase`, `SyracuseUniversalHadamardPostnikovBase`,
+  `SyracuseUniversalAliasingAndOscillationBase`, `SyracuseUniversalMinEntropyAndObstructionsBase`,
+  `SyracuseUniversalOddPrimeSpectralAtlasCore`).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -184,5 +188,68 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb757_nonvacuity_witnesses
 #check @CollatzAnalytic.sb757_p5_min_entropy_fourth_moment_and_oscillation_core
 #print axioms CollatzAnalytic.sb757_p5_min_entropy_fourth_moment_and_oscillation_core
+
+-- Standalone Unconditional 0-Axiom Universal Odd-Prime-p Syracuse Spectral Atlas (#758, 5 files <= 749L / Core 318L: 728/749/707/744/318L)
+#check @CollatzAnalytic.phiPPow
+#check @CollatzAnalytic.unitModPPow
+#check @CollatzAnalytic.primModesPPow
+#check @CollatzAnalytic.uCoeffP
+#check @CollatzAnalytic.card_unitModPPow
+#check @CollatzAnalytic.card_primModesPPow
+#check @CollatzAnalytic.two_pow_totient_p_pow_eq
+#check @CollatzAnalytic.uCoeffP_congr_add
+#check @CollatzAnalytic.order_two_mod_p_pow
+#check @CollatzAnalytic.existsUnique_dlogPPow
+#check @CollatzAnalytic.dlogPPow
+#check @CollatzAnalytic.chiPPow
+#check @CollatzAnalytic.dlogPPow_lift_compat
+#check @CollatzAnalytic.chiPPow_one_add_lin
+#check @CollatzAnalytic.chiPPow_char_orthog
+#check @CollatzAnalytic.chiPPow_point_orthog
+#check @CollatzAnalytic.chiPPow_prim_orthog
+#check @CollatzAnalytic.syracuseKStepKernelP
+#check @CollatzAnalytic.syracuseCouplingGP
+#check @CollatzAnalytic.syracuseKStepKernelP_c_covariance
+#check @CollatzAnalytic.postnikov_critical_pointP_exists_unique
+#check @CollatzAnalytic.quadGaussSumP
+#check @CollatzAnalytic.norm_quadGaussSumP
+#check @CollatzAnalytic.postnikovEpsP
+#check @CollatzAnalytic.norm_postnikovEpsP
+#check @CollatzAnalytic.syracuseKStepKernelP_postnikov_exact
+#check @CollatzAnalytic.syracuseCouplingGP_postnikov_exact
+#check @CollatzAnalytic.syracuseKStepKernelP_flatness_and_covariance
+#check @CollatzAnalytic.syracuseCouplingGP_complex_hadamard_flatness
+#check @CollatzAnalytic.syracuseCouplingGP_column_isometry_and_row_norm
+#check @CollatzAnalytic.syracuseDiagLambdaP
+#check @CollatzAnalytic.qMP
+#check @CollatzAnalytic.aliasingFactorP
+#check @CollatzAnalytic.syracuse_primitive_parseval_aliasingP_exact
+#check @CollatzAnalytic.syracuse_primitive_aliasingP_negative_bias
+#check @CollatzAnalytic.syracuse_primitive_aliasingP_tendsto
+#check @CollatzAnalytic.aliasingFactorP_three_and_five_eq
+#check @CollatzAnalytic.cTwoP_lt_one_iff_all_odd_prime
+#check @CollatzAnalytic.odd_p_elem_fibre_oscillation_exact
+#check @CollatzAnalytic.odd_p_elem_fibre_oscillation_specialises_three_and_five
+#check @CollatzAnalytic.syracuseAlphaCritP
+#check @CollatzAnalytic.syracuseNegInvPMinus2
+#check @CollatzAnalytic.critical_point_identitiesP
+#check @CollatzAnalytic.syracuseAlphaCritP_strictAnti
+#check @CollatzAnalytic.subcritical_strict_contractionP
+#check @CollatzAnalytic.one_defect_word_sum_eqP
+#check @CollatzAnalytic.subcritical_one_defect_tendsto_zeroP
+#check @CollatzAnalytic.critical_all_one_word_eq_oneP
+#check @CollatzAnalytic.critical_one_defect_word_sum_eqP
+#check @CollatzAnalytic.oddChildModP_negInvPMinus2
+#check @CollatzAnalytic.syracuse_neg_inv_p_minus_2_recurrenceP
+#check @CollatzAnalytic.critical_non_contractionP
+#check @CollatzAnalytic.supercritical_exponential_blowupP
+#check @CollatzAnalytic.artin_primitive_prime_witness_family
+#check @CollatzAnalytic.non_primitive_root_obstructions_p7_p17
+#check @CollatzAnalytic.wieferich_prime_1093_obstruction
+#check @CollatzAnalytic.sb758_universal_vs_obstructed_prime_separation
+#check @CollatzAnalytic.sb758_unification_recovers_p3_and_p5_atlas
+#check @CollatzAnalytic.sb758_nonvacuity_witnesses
+#check @CollatzAnalytic.sb758_universal_odd_prime_syracuse_spectral_atlas_core
+#print axioms CollatzAnalytic.sb758_universal_odd_prime_syracuse_spectral_atlas_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/
