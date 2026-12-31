@@ -44728,6 +44728,470 @@ CollatzAnalytic.sb754_p5_twin_reachability_halving_orbit_and_holder_escape_core 
 'CollatzAnalytic.sb754_p5_twin_reachability_halving_orbit_and_holder_escape_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.phi5Pow : ℕ → ℕ
+CollatzAnalytic.unitMod5Pow : ℕ → Finset ℕ
+CollatzAnalytic.primModes5Pow : ℕ → Finset ℕ
+CollatzAnalytic.uCoeff5 : ℕ → ℕ
+CollatzAnalytic.card_unitMod5Pow : ∀ (M : ℕ), 1 ≤ M → (CollatzAnalytic.unitMod5Pow M).card = 4 * 5 ^ (M - 1)
+CollatzAnalytic.card_primModes5Pow : ∀ (M : ℕ), 2 ≤ M → (CollatzAnalytic.primModes5Pow M).card = 16 * 5 ^ (M - 2)
+CollatzAnalytic.sixteen_pow_five_pow_eq : ∀ (r : ℕ),
+  16 ^ 5 ^ r = 1 + 5 ^ (r + 1) * CollatzAnalytic.uCoeff5 r ∧ CollatzAnalytic.uCoeff5 r % 5 = 3
+CollatzAnalytic.uCoeff5_succ_mod_all : ∀ (r : ℕ),
+  CollatzAnalytic.uCoeff5 (r + 1) ≡ CollatzAnalytic.uCoeff5 r + 3 * 5 ^ (r + 1) [MOD 5 ^ (r + 2)]
+CollatzAnalytic.order_two_mod_five_pow : ∀ (M : ℕ), 1 ≤ M → ∀ (j : ℕ), 2 ^ j ≡ 1 [MOD 5 ^ M] ↔ 4 * 5 ^ (M - 1) ∣ j
+CollatzAnalytic.existsUnique_dlog5Pow : ∀ (M : ℕ),
+  1 ≤ M → ∀ (w : ℕ), ¬5 ∣ w → ∃! j, j < 4 * 5 ^ (M - 1) ∧ 2 ^ j ≡ w [MOD 5 ^ M]
+CollatzAnalytic.dlog5Pow : ℕ → ℕ → ℕ
+CollatzAnalytic.chi5Pow : ℕ → ℕ → ℕ → ℂ
+CollatzAnalytic.dlog5Pow_lift_compat : ∀ (M w : ℕ),
+  1 ≤ M → ¬5 ∣ w → CollatzAnalytic.dlog5Pow (M + 1) w ≡ CollatzAnalytic.dlog5Pow M w [MOD 4 * 5 ^ (M - 1)]
+CollatzAnalytic.chi5Pow_char_orthog : ∀ (M m₁ m₂ : ℕ),
+  1 ≤ M →
+    m₁ < 4 * 5 ^ (M - 1) →
+      m₂ < 4 * 5 ^ (M - 1) →
+        ∑ w ∈ CollatzAnalytic.unitMod5Pow M,
+            (starRingEnd ℂ) (CollatzAnalytic.chi5Pow M m₁ w) * CollatzAnalytic.chi5Pow M m₂ w =
+          if m₁ = m₂ then ↑(4 * 5 ^ (M - 1)) else 0
+CollatzAnalytic.chi5Pow_point_orthog : ∀ (M w₁ w₂ : ℕ),
+  1 ≤ M →
+    w₁ ∈ CollatzAnalytic.unitMod5Pow M →
+      w₂ ∈ CollatzAnalytic.unitMod5Pow M →
+        ∑ m ∈ Finset.range (4 * 5 ^ (M - 1)),
+            CollatzAnalytic.chi5Pow M m w₁ * (starRingEnd ℂ) (CollatzAnalytic.chi5Pow M m w₂) =
+          if w₁ = w₂ then ↑(4 * 5 ^ (M - 1)) else 0
+CollatzAnalytic.chi5Pow_prim_orthog : ∀ (M w₁ w₂ : ℕ),
+  2 ≤ M →
+    w₁ ∈ CollatzAnalytic.unitMod5Pow M →
+      w₂ ∈ CollatzAnalytic.unitMod5Pow M →
+        ∑ m ∈ CollatzAnalytic.primModes5Pow M,
+            CollatzAnalytic.chi5Pow M m w₁ * (starRingEnd ℂ) (CollatzAnalytic.chi5Pow M m w₂) =
+          (if w₁ = w₂ then ↑(4 * 5 ^ (M - 1)) else 0) -
+            if w₁ % 5 ^ (M - 1) = w₂ % 5 ^ (M - 1) then ↑(4 * 5 ^ (M - 2)) else 0
+CollatzAnalytic.syracuseCouplingG5 : ℕ → ℤ → ℕ → ℕ → ℂ
+CollatzAnalytic.syracuseKStepKernel5 : ℕ → ℕ → ℤ → ℕ → ℕ → ℂ
+CollatzAnalytic.syracuseKStepKernel5_c_covariance : ∀ (M k : ℕ),
+  1 ≤ M →
+    1 ≤ k →
+      ∀ (C : ℤ),
+        ¬5 ∣ C →
+          ∀ (m' m : ℕ),
+            CollatzAnalytic.syracuseKStepKernel5 M k C m' m =
+              CollatzAnalytic.chi5Pow M m (C.emod (5 ^ M)).toNat *
+                  (starRingEnd ℂ) (CollatzAnalytic.chi5Pow (M + k) m' (C.emod (5 ^ (M + k))).toNat) *
+                CollatzAnalytic.syracuseKStepKernel5 M k 1 m' m
+CollatzAnalytic.postnikov_critical_point5_exists_unique : ∀ (M k : ℕ),
+  1 ≤ M →
+    1 ≤ k →
+      ∀ (m m' : ℕ),
+        ¬5 ∣ m → ¬5 ∣ m' → ∃! w₀, w₀ ∈ CollatzAnalytic.unitMod5Pow M ∧ ↑w₀ * (↑m' - 5 ^ k * ↑m) ≡ ↑m [ZMOD 5 ^ M]
+CollatzAnalytic.leg5 : ℕ → ℝ
+CollatzAnalytic.postnikovEps5 : ℕ → ℕ → ℂ
+CollatzAnalytic.norm_postnikovEps5 : ∀ (M m : ℕ), ‖CollatzAnalytic.postnikovEps5 M m‖ = 1
+CollatzAnalytic.odd_gauss5_eval : ∀ (m : ℕ),
+  ¬5 ∣ m → ∑ j ∈ Finset.range 5, CollatzAnalytic.eZ 5 (-↑m * ↑j ^ 2) = ↑(CollatzAnalytic.leg5 m) * ↑√5
+CollatzAnalytic.syracuseKStepKernel5_postnikov_exact : ∀ (M k : ℕ),
+  2 ≤ M →
+    1 ≤ k →
+      ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+        ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + k),
+          ∀ w₀ ∈ CollatzAnalytic.unitMod5Pow M,
+            ↑w₀ * (↑m' - 5 ^ k * ↑m) ≡ ↑m [ZMOD 5 ^ M] →
+              CollatzAnalytic.syracuseKStepKernel5 M k 1 m' m =
+                CollatzAnalytic.postnikovEps5 M m / (4 * ↑(5 ^ ((↑M - 2) / 2))) * CollatzAnalytic.chi5Pow M m w₀ *
+                  (starRingEnd ℂ) (CollatzAnalytic.chi5Pow (M + k) m' ((5 ^ k * w₀ + 1) % 5 ^ (M + k)))
+CollatzAnalytic.syracuseCouplingG5_postnikov_exact : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+      ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+        ∀ w₀ ∈ CollatzAnalytic.unitMod5Pow M,
+          ↑w₀ * (↑m' - 5 * ↑m) ≡ ↑m [ZMOD 5 ^ M] →
+            CollatzAnalytic.syracuseCouplingG5 M 1 m' m =
+              CollatzAnalytic.postnikovEps5 M m / (4 * ↑(5 ^ ((↑M - 2) / 2))) * CollatzAnalytic.chi5Pow M m w₀ *
+                (starRingEnd ℂ) (CollatzAnalytic.chi5Pow (M + 1) m' ((5 * w₀ + 1) % 5 ^ (M + 1)))
+CollatzAnalytic.syracuseKStepKernel5_flatness_and_covariance : ∀ (M k : ℕ),
+  2 ≤ M →
+    1 ≤ k →
+      ∀ (C : ℤ),
+        ¬5 ∣ C →
+          ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+            ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + k),
+              ‖CollatzAnalytic.syracuseKStepKernel5 M k C m' m‖ = 1 / (4 * 5 ^ ((↑M - 2) / 2)) ∧
+                CollatzAnalytic.syracuseKStepKernel5 M k C m' m =
+                  CollatzAnalytic.chi5Pow M m (C.emod (5 ^ M)).toNat *
+                      (starRingEnd ℂ) (CollatzAnalytic.chi5Pow (M + k) m' (C.emod (5 ^ (M + k))).toNat) *
+                    CollatzAnalytic.syracuseKStepKernel5 M k 1 m' m
+CollatzAnalytic.syracuseCouplingG5_complex_hadamard_flatness : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬5 ∣ c →
+        ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+          ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+            ‖CollatzAnalytic.syracuseCouplingG5 M c m' m‖ = 1 / (4 * 5 ^ ((↑M - 2) / 2)) ∧
+              ‖CollatzAnalytic.syracuseCouplingG5 M c m' m‖ ^ 2 = 1 / (16 * 5 ^ (M - 2))
+CollatzAnalytic.syracuseCouplingG5_column_isometry_and_row_norm : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (c : ℤ),
+      ¬5 ∣ c →
+        (∀ m₁ ∈ CollatzAnalytic.primModes5Pow M,
+            ∀ m₂ ∈ CollatzAnalytic.primModes5Pow M,
+              ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                  (starRingEnd ℂ) (CollatzAnalytic.syracuseCouplingG5 M c m' m₁) *
+                    CollatzAnalytic.syracuseCouplingG5 M c m' m₂ =
+                if m₁ = m₂ then 5 else 0) ∧
+          ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+            ∑ m ∈ CollatzAnalytic.primModes5Pow M, ‖CollatzAnalytic.syracuseCouplingG5 M c m' m‖ ^ 2 = 1
+CollatzAnalytic.p5Chain11 : List ℕ
+CollatzAnalytic.p5Chain6 : List ℕ
+CollatzAnalytic.p5Chain16 : List ℕ
+CollatzAnalytic.p5Chain21 : List ℕ
+CollatzAnalytic.p5R0 : ℝ → ℝ
+CollatzAnalytic.p5_mod25_four_chain_disjoint_partition : have s11 := CollatzAnalytic.p5Chain11.toFinset;
+have s6 := CollatzAnalytic.p5Chain6.toFinset;
+have s16 := CollatzAnalytic.p5Chain16.toFinset;
+have s21 := CollatzAnalytic.p5Chain21.toFinset;
+have pre :=
+  (CollatzAnalytic.p5Chain11.dropLast ++ CollatzAnalytic.p5Chain6.dropLast ++ CollatzAnalytic.p5Chain16.dropLast ++
+      CollatzAnalytic.p5Chain21.dropLast).toFinset;
+have hits := {8, 23, 3, 18};
+CollatzAnalytic.p5Chain11.Nodup ∧
+  CollatzAnalytic.p5Chain6.Nodup ∧
+    CollatzAnalytic.p5Chain16.Nodup ∧
+      CollatzAnalytic.p5Chain21.Nodup ∧
+        s11.card = 8 ∧
+          s6.card = 4 ∧
+            s16.card = 4 ∧
+              s21.card = 4 ∧
+                Disjoint s11 s6 ∧
+                  Disjoint s11 s16 ∧
+                    Disjoint s11 s21 ∧
+                      Disjoint s6 s16 ∧
+                        Disjoint s6 s21 ∧
+                          Disjoint s16 s21 ∧
+                            s11 ∪ s6 ∪ s16 ∪ s21 = CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 2 ∧
+                              (CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 2).card = 20 ∧
+                                pre.card = 16 ∧
+                                  hits = CollatzAnalytic.p5Mod25HitSet ∧
+                                    Disjoint pre hits ∧
+                                      pre ∪ hits = CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 2 ∧
+                                        (∀ (i : ℕ) (hi : i + 1 < CollatzAnalytic.p5Chain11.length),
+                                            2 * CollatzAnalytic.p5Chain11[i] % 25 = CollatzAnalytic.p5Chain11[i + 1]) ∧
+                                          (∀ (i : ℕ) (hi : i + 1 < CollatzAnalytic.p5Chain6.length),
+                                              2 * CollatzAnalytic.p5Chain6[i] % 25 = CollatzAnalytic.p5Chain6[i + 1]) ∧
+                                            (∀ (i : ℕ) (hi : i + 1 < CollatzAnalytic.p5Chain16.length),
+                                                2 * CollatzAnalytic.p5Chain16[i] % 25 =
+                                                  CollatzAnalytic.p5Chain16[i + 1]) ∧
+                                              ∀ (i : ℕ) (hi : i + 1 < CollatzAnalytic.p5Chain21.length),
+                                                2 * CollatzAnalytic.p5Chain21[i] % 25 = CollatzAnalytic.p5Chain21[i + 1]
+CollatzAnalytic.p5_four_chain_exact_scaling : ∀ (M : ℕ),
+  2 ≤ M →
+    ∀ (α : ℝ),
+      0 < α →
+        ∀ (f : ℕ → ℝ),
+          ∀ r ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 M,
+            (r % 25 = 6 →
+                CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f
+                      (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 3 r) =
+                    2 ^ (3 * α) * CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f r ∧
+                  CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 3 r % 25 = 23) ∧
+              (r % 25 = 16 →
+                  CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f
+                        (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 3 r) =
+                      2 ^ (3 * α) * CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f r ∧
+                    CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 3 r % 25 = 3) ∧
+                (r % 25 = 21 →
+                    CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f
+                          (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 3 r) =
+                        2 ^ (3 * α) * CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f r ∧
+                      CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 3 r % 25 = 18) ∧
+                  (r % 25 = 11 →
+                    CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f
+                          (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 6 r) =
+                        2 ^ (6 * α) * CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f r ∧
+                      CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f
+                            (CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 7 r) =
+                          2 ^ (7 * α) * CollatzAnalytic.KrasikovMdpLiftDualityCore.klCycleSum 5 1 M α f r ∧
+                        CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 6 r % 25 = 4 ∧
+                          CollatzAnalytic.KrasikovMdpLiftDualityCore.mul2PowP 5 M 7 r % 25 = 8)
+@CollatzAnalytic.feketeKrasikovFloor_ge_one_step_rmin_light : ∀ {p : ℕ} {α c_lo : ℝ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      0 < α →
+        0 < c_lo →
+          (∀ u ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 1,
+              0 < CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat p α u) →
+            (∀ w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP p 2,
+                c_lo * CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter p 1 α 0 (w % p) ≤
+                  CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter p 1 α 1 w) →
+              c_lo ≤ CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor p α
+@CollatzAnalytic.p5_mod25_relative_ratio_ge_R0 : ∀ {α : ℝ},
+  0 < α →
+    ∀ {w : ℕ},
+      w ∈ CollatzAnalytic.KrasikovMdpLiftDualityCore.coprimeModP 5 2 →
+        CollatzAnalytic.p5R0 (2 ^ (-α)) ≤
+          CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 5 1 α 1 w /
+            CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 5 α (w % 5)
+CollatzAnalytic.p5_twin_z_star_bracket : 6368 / 10000 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5 ∧
+  CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5 < 6370 / 10000
+CollatzAnalytic.p5_twin_fekete_ge_316_div_1000 : 316 / 1000 ≤
+    CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+      (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+  3 / 10 ≤
+    CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+      (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)
+CollatzAnalytic.p5_twin_alpha_max_lt_seven_fourths : 1 -
+      Real.log
+          (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+        Real.log 5 <
+    7 / 4 ∧
+  1 -
+      Real.log
+          (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+        Real.log 5 <
+    2
+CollatzAnalytic.p5_three_threshold_separation : Real.log (5 / 4) / Real.log 2 < Real.log (3 / 2) / Real.log 2 ∧
+  Real.log (3 / 2) / Real.log 2 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 ∧
+    CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 < 1 ∧
+      ∀ (α : ℝ), 0 < α → (5 * (1 - 2 ^ (-α)) < 1 ↔ α < Real.log (5 / 4) / Real.log 2)
+@CollatzAnalytic.p5_c2_lt_one_iff : ∀ {α : ℝ},
+  0 < α → (CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5 (2 ^ (-α)) < 1 ↔ α < Real.log (3 / 2) / Real.log 2)
+CollatzAnalytic.p5_c2_twin_gt_one : 1 <
+  CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5 (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)
+CollatzAnalytic.p5_four_regime_and_p7_separation : (316 / 1000 ≤
+      CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+    1 -
+          Real.log
+              (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+            Real.log 5 <
+        7 / 4 ∧
+      1 -
+          Real.log
+              (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+            Real.log 5 <
+        2) ∧
+  (CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 5 1 1 1 11 /
+          CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 5 1 (11 % 5) =
+        2206 / 13981 ∧
+      2206 / 13981 < 1 / 5 ∧ 2 < 1 - Real.log (2206 / 13981) / Real.log 5) ∧
+    (CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 3 1 2 1 5 /
+            CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 3 2 (5 % 3) =
+          4 / 91 ∧
+        4 / 91 < 1 / 9 ∧ 2 < 1 - Real.log (4 / 91) / Real.log 3) ∧
+      CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 7 1
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 1 =
+          0 ∧
+        CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7
+            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) =
+          0
+CollatzAnalytic.sb755_foil_p5_vs_p3_vs_p7 : have x := ⋯;
+have x := ⋯;
+((∀ (r : ℕ), CollatzAnalytic.uCoeff5 (r + 1) ≡ CollatzAnalytic.uCoeff5 r + 3 * 5 ^ (r + 1) [MOD 5 ^ (r + 2)]) ∧
+    CollatzAnalytic.postnikovEps5 3 1 = 1 ∧
+      CollatzAnalytic.postnikovEps5 3 2 = -1 ∧
+        (∀ (m : ℕ), ‖CollatzAnalytic.postnikovEps5 3 m‖ = 1) ∧
+          1 <
+              CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5) ∧
+            316 / 1000 ≤
+                CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+              1 -
+                    Real.log
+                        (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+                      Real.log 5 <
+                  7 / 4 ∧
+                orderOf 2 = 4) ∧
+  (CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 3 1 2 1 5 /
+          CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 3 2 (5 % 3) =
+        4 / 91 ∧
+      4 / 91 < 1 / 9 ∧ 2 < 1 - Real.log (4 / 91) / Real.log 3) ∧
+    (CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 5 1 1 1 11 /
+            CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 5 1 (11 % 5) =
+          2206 / 13981 ∧
+        2206 / 13981 < 1 / 5 ∧ 2 < 1 - Real.log (2206 / 13981) / Real.log 5) ∧
+      orderOf 2 = 3 ∧
+        CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 7 1
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 1 =
+            0 ∧
+          CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7
+              (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) =
+            0
+CollatzAnalytic.sb755_foil_literal_integer_cycles : (¬5 ∣ 1 ∧
+    5 * 1 + 1 = 2 ^ 1 * 3 ∧
+      5 * 3 + 1 = 2 ^ 4 * 1 ∧
+        5 * 13 + 1 = 2 ^ 1 * 33 ∧
+          5 * 33 + 1 = 2 ^ 1 * 83 ∧
+            5 * 83 + 1 = 2 ^ 5 * 13 ∧ 5 * 17 + 1 = 2 ^ 1 * 43 ∧ 5 * 43 + 1 = 2 ^ 3 * 27 ∧ 5 * 27 + 1 = 2 ^ 3 * 17) ∧
+  (¬5 ∣ 3 ∧ 5 * 1 + 3 = 2 ^ 3 * 1 ∧ 5 * 3 + 3 = 2 ^ 1 * 9 ∧ 5 * 9 + 3 = 2 ^ 4 * 3) ∧
+    (¬5 ∣ -1 ∧ 5 * 1 - 1 = 2 ^ 2 * 1) ∧
+      (¬3 ∣ 1 ∧ 3 * 1 + 1 = 2 ^ 2 * 1) ∧
+        (¬3 ∣ 5 ∧
+            3 * 1 + 5 = 2 ^ 3 * 1 ∧
+              3 * 5 + 5 = 2 ^ 2 * 5 ∧ 3 * 19 + 5 = 2 ^ 1 * 31 ∧ 3 * 31 + 5 = 2 ^ 1 * 49 ∧ 3 * 49 + 5 = 2 ^ 3 * 19) ∧
+          ¬3 ∣ -1 ∧
+            3 * 1 - 1 = 2 ^ 1 * 1 ∧
+              3 * 5 - 1 = 2 ^ 1 * 7 ∧
+                3 * 7 - 1 = 2 ^ 2 * 5 ∧
+                  3 * 17 - 1 = 2 ^ 1 * 25 ∧
+                    3 * 25 - 1 = 2 ^ 1 * 37 ∧
+                      3 * 37 - 1 = 2 ^ 1 * 55 ∧
+                        3 * 55 - 1 = 2 ^ 2 * 41 ∧
+                          3 * 41 - 1 = 2 ^ 1 * 61 ∧ 3 * 61 - 1 = 2 ^ 1 * 91 ∧ 3 * 91 - 1 = 2 ^ 4 * 17
+CollatzAnalytic.sb755_nonvacuity_witnesses : (CollatzAnalytic.uCoeff5 0 = 3 ∧
+    CollatzAnalytic.uCoeff5 1 = 41943 ∧ CollatzAnalytic.uCoeff5 1 ≡ CollatzAnalytic.uCoeff5 0 + 3 * 5 ^ 1 [MOD 5 ^ 2]) ∧
+  (1 ∈ CollatzAnalytic.primModes5Pow 2 ∧
+      1 ∈ CollatzAnalytic.primModes5Pow 3 ∧
+        ‖CollatzAnalytic.syracuseCouplingG5 2 1 1 1‖ = 1 / 4 ∧
+          ‖CollatzAnalytic.syracuseCouplingG5 2 1 1 1‖ ^ 2 = 1 / 16) ∧
+    (CollatzAnalytic.leg5 1 = 1 ∧
+        CollatzAnalytic.leg5 2 = -1 ∧ CollatzAnalytic.postnikovEps5 2 1 = 1 ∧ CollatzAnalytic.postnikovEps5 3 2 = -1) ∧
+      (11 ∈ CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeModP 5 2 ∧
+          CollatzAnalytic.p5R0 (2 ^ (-CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) ≤
+            CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 5 1
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 1 11 /
+              CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 5
+                (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) (11 % 5)) ∧
+        6368 / 10000 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5 ∧
+          CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5 < 6370 / 10000 ∧
+            316 / 1000 ≤
+                CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+              1 -
+                    Real.log
+                        (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+                      Real.log 5 <
+                  7 / 4 ∧
+                1 <
+                  CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5
+                    (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)
+CollatzAnalytic.sb755_p5_hadamard_postnikov_and_fekete_core : (∀ (r : ℕ),
+    CollatzAnalytic.uCoeff5 (r + 1) ≡ CollatzAnalytic.uCoeff5 r + 3 * 5 ^ (r + 1) [MOD 5 ^ (r + 2)]) ∧
+  (∀ (M : ℕ), 1 ≤ M → ∀ (j : ℕ), 2 ^ j ≡ 1 [MOD 5 ^ M] ↔ 4 * 5 ^ (M - 1) ∣ j) ∧
+    (∀ (M m₁ m₂ : ℕ),
+        1 ≤ M →
+          m₁ < 4 * 5 ^ (M - 1) →
+            m₂ < 4 * 5 ^ (M - 1) →
+              ∑ w ∈ CollatzAnalytic.unitMod5Pow M,
+                  (starRingEnd ℂ) (CollatzAnalytic.chi5Pow M m₁ w) * CollatzAnalytic.chi5Pow M m₂ w =
+                if m₁ = m₂ then ↑(4 * 5 ^ (M - 1)) else 0) ∧
+      (∀ (M w₁ w₂ : ℕ),
+          2 ≤ M →
+            w₁ ∈ CollatzAnalytic.unitMod5Pow M →
+              w₂ ∈ CollatzAnalytic.unitMod5Pow M →
+                ∑ m ∈ CollatzAnalytic.primModes5Pow M,
+                    CollatzAnalytic.chi5Pow M m w₁ * (starRingEnd ℂ) (CollatzAnalytic.chi5Pow M m w₂) =
+                  (if w₁ = w₂ then ↑(4 * 5 ^ (M - 1)) else 0) -
+                    if w₁ % 5 ^ (M - 1) = w₂ % 5 ^ (M - 1) then ↑(4 * 5 ^ (M - 2)) else 0) ∧
+        (∀ (M k : ℕ),
+            1 ≤ M →
+              1 ≤ k →
+                ∀ (m m' : ℕ),
+                  ¬5 ∣ m →
+                    ¬5 ∣ m' → ∃! w₀, w₀ ∈ CollatzAnalytic.unitMod5Pow M ∧ ↑w₀ * (↑m' - 5 ^ k * ↑m) ≡ ↑m [ZMOD 5 ^ M]) ∧
+          (∀ (m : ℕ),
+              ¬5 ∣ m → ∑ j ∈ Finset.range 5, CollatzAnalytic.eZ 5 (-↑m * ↑j ^ 2) = ↑(CollatzAnalytic.leg5 m) * ↑√5) ∧
+            (∀ (M m : ℕ), ‖CollatzAnalytic.postnikovEps5 M m‖ = 1) ∧
+              (∀ (M k : ℕ),
+                  2 ≤ M →
+                    1 ≤ k →
+                      ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+                        ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + k),
+                          ∀ w₀ ∈ CollatzAnalytic.unitMod5Pow M,
+                            ↑w₀ * (↑m' - 5 ^ k * ↑m) ≡ ↑m [ZMOD 5 ^ M] →
+                              CollatzAnalytic.syracuseKStepKernel5 M k 1 m' m =
+                                CollatzAnalytic.postnikovEps5 M m / (4 * ↑(5 ^ ((↑M - 2) / 2))) *
+                                    CollatzAnalytic.chi5Pow M m w₀ *
+                                  (starRingEnd ℂ)
+                                    (CollatzAnalytic.chi5Pow (M + k) m' ((5 ^ k * w₀ + 1) % 5 ^ (M + k)))) ∧
+                (∀ (M : ℕ),
+                    2 ≤ M →
+                      ∀ (c : ℤ),
+                        ¬5 ∣ c →
+                          ∀ m ∈ CollatzAnalytic.primModes5Pow M,
+                            ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                              ‖CollatzAnalytic.syracuseCouplingG5 M c m' m‖ = 1 / (4 * 5 ^ ((↑M - 2) / 2)) ∧
+                                ‖CollatzAnalytic.syracuseCouplingG5 M c m' m‖ ^ 2 = 1 / (16 * 5 ^ (M - 2))) ∧
+                  (∀ (M : ℕ),
+                      2 ≤ M →
+                        ∀ (c : ℤ),
+                          ¬5 ∣ c →
+                            (∀ m₁ ∈ CollatzAnalytic.primModes5Pow M,
+                                ∀ m₂ ∈ CollatzAnalytic.primModes5Pow M,
+                                  ∑ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                      (starRingEnd ℂ) (CollatzAnalytic.syracuseCouplingG5 M c m' m₁) *
+                                        CollatzAnalytic.syracuseCouplingG5 M c m' m₂ =
+                                    if m₁ = m₂ then 5 else 0) ∧
+                              ∀ m' ∈ CollatzAnalytic.primModes5Pow (M + 1),
+                                ∑ m ∈ CollatzAnalytic.primModes5Pow M,
+                                    ‖CollatzAnalytic.syracuseCouplingG5 M c m' m‖ ^ 2 =
+                                  1) ∧
+                    (CollatzAnalytic.p5Chain11.toFinset ∪ CollatzAnalytic.p5Chain6.toFinset ∪
+                              CollatzAnalytic.p5Chain16.toFinset ∪
+                            CollatzAnalytic.p5Chain21.toFinset =
+                          CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeModP 5 2 ∧
+                        (CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeModP 5 2).card = 20) ∧
+                      (∀ (α : ℝ),
+                          0 < α →
+                            ∀ w ∈ CollatzAnalytic.OddPrimeLqCollisionTrichotomyBase.coprimeModP 5 2,
+                              CollatzAnalytic.p5R0 (2 ^ (-α)) ≤
+                                CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 5 1 α 1 w /
+                                  CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 5 α (w % 5)) ∧
+                        (6368 / 10000 < CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5 ∧
+                            CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5 < 6370 / 10000) ∧
+                          (316 / 1000 ≤
+                                CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                                  (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+                              3 / 10 ≤
+                                  CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                                    (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) ∧
+                                1 -
+                                      Real.log
+                                          (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                                            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+                                        Real.log 5 <
+                                    7 / 4 ∧
+                                  1 -
+                                      Real.log
+                                          (CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 5
+                                            (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5)) /
+                                        Real.log 5 <
+                                    2) ∧
+                            (Real.log (5 / 4) / Real.log 2 < Real.log (3 / 2) / Real.log 2 ∧
+                                Real.log (3 / 2) / Real.log 2 <
+                                    CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 ∧
+                                  CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5 < 1 ∧
+                                    (∀ (α : ℝ),
+                                        0 < α →
+                                          (CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5 (2 ^ (-α)) < 1 ↔
+                                            α < Real.log (3 / 2) / Real.log 2)) ∧
+                                      1 <
+                                        CollatzAnalytic.PadicMellinFactorisationBase.cTwoConst 5
+                                          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinWeightW 5)) ∧
+                              CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 5 1 1 1 11 /
+                                    CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 5 1 (11 % 5) =
+                                  2206 / 13981 ∧
+                                CollatzAnalytic.KrasikovFeketeSupermultBase.hStatIter 3 1 2 1 5 /
+                                      CollatzAnalytic.KrasikovFeketeSupermultBase.h1Stat 3 2 (5 % 3) =
+                                    4 / 91 ∧
+                                  CollatzAnalytic.KrasikovFeketeSupermultBase.minSyracuseDensity 7 1
+                                        (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) 1 =
+                                      0 ∧
+                                    CollatzAnalytic.KrasikovFeketeSupermultBase.feketeKrasikovFloor 7
+                                          (CollatzAnalytic.TwinRootElementaryBoundsBase.twinRootS 5) =
+                                        0 ∧
+                                      5 * 1 + 1 = 2 ^ 1 * 3 ∧
+                                        5 * 13 + 1 = 2 ^ 1 * 33 ∧
+                                          5 * 17 + 1 = 2 ^ 1 * 43 ∧
+                                            5 * 3 + 3 = 2 ^ 1 * 9 ∧
+                                              5 * 1 - 1 = 2 ^ 2 * 1 ∧
+                                                3 * 1 + 1 = 2 ^ 2 * 1 ∧ 3 * 19 + 5 = 2 ^ 1 * 31 ∧ 3 * 5 - 1 = 2 ^ 1 * 7
+'CollatzAnalytic.sb755_p5_hadamard_postnikov_and_fekete_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
