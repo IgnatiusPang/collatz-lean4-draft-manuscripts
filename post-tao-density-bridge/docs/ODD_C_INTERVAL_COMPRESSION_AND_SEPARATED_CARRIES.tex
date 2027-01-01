@@ -53,7 +53,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\small\textcolor{BorderSlate}{Odd-$c$ Interval Compression \& Separated Carries}}
-\rhead{\small\textcolor{BorderSlate}{\texttt{PT \#340}--\texttt{\#342} (\texttt{342/342} PT Decls)}}
+\rhead{\small\textcolor{BorderSlate}{\texttt{PT \#340}--\texttt{\#342} (\texttt{342/342} Audited Milestones)}}
 \cfoot{\small\thepage}
 
 \newtcolorbox{theorembox}[1][Unconditional Formalised Result]{
@@ -89,22 +89,22 @@
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2.5em}
 
-\title{\vspace{-0.7cm}\textbf{\Large Uniform-in-Translate Odd-$c$ Interval Labelled-Image Compression, Separated Base-$4$ Carry Decoupling, Exact Bit-$2$ Overlap Wall, and Non-Aligned $4.0\times$ Remainder Sharpness in Lean~4}}
+\title{\vspace{-0.7cm}\textbf{\Large Uniform-in-Translate Odd-$c$ Interval Labelled-Image Compression, Separated Base-$4$ Carry Decoupling, and Non-Aligned Remainder Sharpness with a $4\times$ Threshold Reduction in Lean~4}}
 \author{Ignatius Pang\\
 \small Australian Proteome Analysis Facility (APAF), Macquarie University, Sydney, Australia\\
 \small Repository: \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}}\\
 \small Concept DOI: \texttt{10.5281/zenodo.24750297} \quad|\quad Snapshot DOI (\texttt{v1.92.0}): \texttt{[PENDING\_V1920\_ZENODO\_DOI]}\\
 \small \textit{MSC 2020:} 11B83, 11K06, 11J86, 37A44, 68V20}
-\date{January 1, 2027}
+\date{January 2, 2027}
 
 \begin{document}
 \maketitle
 \thispagestyle{empty}
 
 \begin{abstract}
-We present a self-contained Lean~\texttt{v4.36.0} formalisation \cite{moura-ullrich2021} of uniform-in-translate interval labelled-image compression, separated base-$4$ carry decoupling, exact bit-$2$ overlap obstructions, mod-$3^k$ odd-$c$ ternary-phase invariance, and exact non-aligned arbitrary-interval remainder bounds for the shortcut Collatz map $T_c(x) = x/2$ ($x$ even) or $(3x + c)/2$ ($x$ odd) across literal $3n + 1$ ($c = 1$) and every odd $c \ge 1$ with $3 \nmid c$. Building on the analytic framework introduced by \texttt{hailstone\_trio} (\texttt{rStation} \texttt{collatz\_518} \cite{rstation-collatz-518}), the formalisation comprises six modular proof files in \nolinkurl{post-tao-density-bridge/lean4/PostTaoBridge/} (\texttt{PT \#340}--\texttt{\#342}, $3{,}725$ lines total) paired with a pure-Mathlib six-theorem comparator contract (\ptfile{CompressionChallenge.lean} and \ptfile{CompressionSolution.lean}, \texttt{comparator\_compression.json}), verified with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{set\_option maxHeartbeats} overrides, zero \texttt{MeasureTheory} in exported contracts, and no additional axioms beyond Mathlib's standard axioms \texttt{[propext, Quot.sound, Classical.choice]} (Archive release \texttt{v1.92.0}, Apache-2.0 licence, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}).
+We present a machine-checked Lean~\texttt{v4.36.0} formalisation \cite{moura-ullrich2021} of uniform-in-translate interval labelled-image compression, separated base-$4$ carry decoupling, bit-$2$ overlap relations, same-$c$ mod-$3^k$ ternary-phase invariance, and exact non-aligned arbitrary-interval remainder bounds for the shortcut Collatz map $T_c(x) = x/2$ ($x$ even) or $(3x + c)/2$ ($x$ odd) across literal $3n + 1$ ($c = 1$) and every odd $c \ge 1$ with $3 \nmid c$. Building on the analytic framework introduced by \texttt{hailstone\_trio} (\texttt{rStation} \texttt{collatz\_518} \cite{rstation-collatz-518}), the formalisation comprises six headline modular proof files in \nolinkurl{post-tao-density-bridge/lean4/PostTaoBridge/} (\texttt{PT \#340}--\texttt{\#342}, $3{,}725$ lines total, compiled within the $168$-module local closure of the \texttt{v1.92.0} archive) paired with a pure-Mathlib six-theorem comparator contract (\ptfile{CompressionChallenge.lean} and \ptfile{CompressionSolution.lean}, \texttt{comparator\_compression.json}), verified with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{set\_option maxHeartbeats} overrides, zero \texttt{MeasureTheory} in exported contracts, and no additional axioms beyond Mathlib's standard axioms \texttt{[propext, Quot.sound, Classical.choice]} (Archive release \texttt{v1.92.0}, Apache-2.0 licence, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}).
 
-The results separate cleanly into four unconditional pillars and one explicit conditional interface: (i) exact single-arc parity-word bijection on every translate interval $[x_0, x_0 + 2^n)$, exact affine shift $T_c^{[n]}(x + q \cdot 2^n) = T_c^{[n]}(x) + q \cdot 3^{\mathrm{oddCount}_c(x, n)}$, and uniform-in-$x_0$ depth-shifted Cram\'er labelled-image envelopes $G_{nJ}(S_{n,J}(x_0)) \le 2^{\mathrm{shift}(1)} 2^{(1 - c_*) n}$ with $c_* = 1 - h_2(\log_3 2) \approx 0.05004447$ (\texttt{PT \#340}), together with a finite Walsh--Hadamard Fourier-to-TV conditional upgrade interface; (ii) exact $2^s$-block Walsh orthogonality ($\mathrm{TV} = 0$) on fixed-word translate fibres and disjoint unions, exact independence ($\mathrm{TV} = 0$) between separated low-bit windows and the base-$4$ carry digit $b_4 = \lfloor T_c^{[n]}(y)/4 \rfloor \bmod 4$, contrasted with the exact bit-$2$ overlap boundary ($\mathrm{TV} = 1/2$), exact mod-$3^k$ $x$-annihilation invariance across odd $c$, the unconditional Wu $\kappa = 9$ two-logarithm carry gap $|3^k/2^n - 1| \ge c_{\mathrm{gap}}' k^{-9}$, and the explicit sublinear limit $U(n)/n \to 0$ (\texttt{PT \#341}); and (iii) for arbitrary non-aligned interval lengths $m > 0$ modulo $L = 2^{n+s}$, an unconditional discrete extreme-point total-variation bound attaining exact $\mathrm{ratio} = 1$ universality at both $R = 1$ and $R = L - 1$ (certified for $c \in \{1, 5, 7\}$ at $m = 17, 31$) together with a smooth concave envelope $R(L - R)/(mL) \le L/(4m)$ yielding an exact $4.0\times$ reduction in the super-Cram\'er $M/L$ threshold across $s = 1 \dots 4$ and a pure-kernel separation witness at $m = 100$ (\texttt{PT \#342}). Unlike our companion fixed-barrier survival paper \texttt{collatz\_529} (\texttt{PT \#335}--\texttt{\#339} \cite{rstation-collatz-529}), this work studies finite-interval labelled-image compression and carry structure. \emph{Neither the Collatz conjecture (\texttt{collatz\_conjecture\_closed = false}) nor an unconditional global fixed-barrier exponent exceeding $c_*$ (\texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}) is claimed.}
+The results separate cleanly into three unconditional pillars and one explicit conditional interface: (i) exact single-arc parity-word bijection on every translate interval $[x_0, x_0 + 2^n)$, exact affine shift $T_c^{[n]}(x + q \cdot 2^n) = T_c^{[n]}(x) + q \cdot 3^{\mathrm{oddCount}_c(x, n)}$, and uniform-in-$x_0$ depth-shifted Cram\'er labelled-image envelopes $G_{nJ}(S_{n,J}(x_0)) \le 2^{\mathrm{shift}(1)} 2^{(1 - c_*) n}$ with $c_* = 1 - h_2(\log_3 2) \approx 0.05004447$ (\texttt{PT \#340}), together with a finite Walsh--Hadamard Fourier-to-TV conditional upgrade interface; (ii) exact $2^s$-block Walsh orthogonality ($\mathrm{TV} = 0$) on fixed-word translate fibres and disjoint unions, exact independence ($\mathrm{TV} = 0$) between separated low-bit windows ($T_c^{[n]}(y) \bmod 2$ and $\bmod 4$) and the base-$4$ carry digit $b_4 = \lfloor T_c^{[n]}(y)/4 \rfloor \bmod 4$, contrasted with the dynamical bit-$2$ overlap link ($4 \mid y \implies T_c^{[2]}(y) \bmod 2 = b_4(y) \bmod 2$, alongside the tautological self-overlap $\mathrm{TV} = 1/2$), exact same-$c$ mod-$3^k$ $x$-annihilation invariance for every odd $c$, a dyadic-ternary ratio gap $|3^k/2^n - 1| \ge c_{\mathrm{gap}}' k^{-9}$ (corresponding to irrationality exponent $\le 10$, adapted from an imported in-repo Pad\'e formalisation following Wu \cite{wu2003}), and the explicit sublinear limit $U(n)/n \to 0$ (\texttt{PT \#341}); and (iii) for arbitrary non-aligned interval lengths $m > 0$ modulo $L = 2^{n+s}$, an unconditional discrete extreme-point total-variation bound attaining exact $\mathrm{ratio} = 1$ universality at both $R = 1$ and $R = L - 1$ (universal in odd $c \ge 1$; certified concretely for $c \in \{1, 5, 7\}$ at $m = 17, 31$) together with a smooth concave envelope $R(L - R)/(mL) \le L/(4m)$ yielding a $4\times$ smaller sufficient contraction $M/L$ threshold across $s = 1 \dots 4$ and a pure-kernel separation witness at $m = 100$ (\texttt{PT \#342}). Unlike our companion fixed-barrier survival paper \texttt{collatz\_529} (\texttt{PT \#335}--\texttt{\#339} \cite{rstation-collatz-529}), this work studies finite-interval labelled-image compression and carry structure. \emph{Neither the Collatz conjecture (\texttt{collatz\_conjecture\_closed = false}) nor an unconditional global fixed-barrier exponent exceeding $c_*$ (\texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}) is claimed.}
 \end{abstract}
 
 \tableofcontents
@@ -135,20 +135,20 @@ Understanding how $G_h(c; x_0, m)$ compresses uniformly across arbitrary transla
 \subsection{Substantive External Attribution and Distinction from Prior Papers}
 
 \begin{itemize}[leftmargin=1.5em,itemsep=2.5pt]
-  \item \textbf{Substantive attribution to \texttt{hailstone\_trio} (\texttt{collatz\_518} \cite{rstation-collatz-518}):} The uniform labelled-image compression framing $G_h(2^n)$, the single-arc parity-word translate identity, chunk-endpoint barrier decomposition, separated base-$4$ carry decoupling, and the sublinear scale function $U(n) = \ln n / \ln(200(\ln n + 2)^2)$ originate in the prose manuscript \texttt{collatz\_518} by \texttt{hailstone\_trio} \cite{rstation-collatz-518}. Our contribution is the first end-to-end Lean~\texttt{v4.36.0} formalisation of these algebraic, Walsh--Hadamard, carry-independence, and non-aligned remainder theorems across all odd $c \ge 1$ ($3 \nmid c$), together with machine-checked proofs of the exact structural boundaries (the bit-$2$ overlap wall $\mathrm{TV} = 1/2$, mod-$3^k$ $x$-annihilation invariance, and $U(n)/n \to 0$) and the sharp $4.0\times$ non-aligned extreme-point remainder theorem (\texttt{PT \#342}).
-  \item \textbf{Clean distinction from \texttt{collatz\_529} (\texttt{PT \#335}--\texttt{\#339} \cite{rstation-collatz-529}):} Our earlier paper \texttt{collatz\_529} \cite{rstation-collatz-529} (and companion monograph \cite{collatz-lean4-draft-manuscripts}) formalised the global uniform fixed-barrier survival bound $|\{1 \le N \le X : \forall m,\, T^{[m]}(N) > N_0\}| \le K N_0^{-(c_* - \varepsilon)} X$ via trapezoidal B-spline scale recursions, twisted $3$-adic Fourier decoupling, and a widened 6-step annular top-transfer, alongside multi-window quartic and coset-Parseval obstructions (\texttt{PT \#338}--\texttt{\#339}), improving on prior Lean~4 fixed-barrier formalisations by Nashida \cite{nashida2026-barrier,nashida2026-generalized} and Rahil Banthia \cite{banthia2026-density-local} while noting unformalised prose records at and above $c_*$ \cite{younso2026-landings,rstation-collatz-55,rstation-collatz-102,rstation-collatz-448,rstation-collatz-498}. By contrast, the present paper (\texttt{PT \#340}--\texttt{\#342}) does not revisit global B-spline fixed-barrier recursions; it formalises uniform-in-translate interval labelled-image compression, finite Walsh--Hadamard orthogonality on translate fibres, separated base-$4$ carry exact independence versus the exact bit-$2$ overlap wall, mod-$3^k$ odd-$c$ invariance, and the exact non-aligned extreme-point remainder theorem.
-  \item \textbf{Unconditional vs.\ conditional separation:} Every algebraic, Walsh--Hadamard, carry-independence, bit-$2$ overlap, mod-$3^k$ invariance, Wu $\kappa = 9$ carry-gap, $U(n)/n \to 0$, fibre-aligned multi-block, and non-aligned extreme-point theorem below is proved \emph{unconditionally}. The single conditional interface in \texttt{PT \#340} (\nolinkurl{conditional_superCramer_step_from_tv}, \nolinkurl{conditional_superCramer_upgrade_from_walsh_uniform}, and \nolinkurl{conditional_superCramer_multiblock_compounding}) takes an explicit total-variation bound $\delta < 1 - 2^{-c_* s}$ (or Walsh $L^2$ energy bound $\le 4\delta^2$) on a surviving set as an explicit hypothesis; \texttt{PT \#341} discharges it unconditionally with $\delta = 0$ on fibre-saturated domains, and \texttt{PT \#342} discharges it unconditionally on arbitrary non-aligned intervals $[x_0, x_0 + m)$ whenever $m > \mathrm{pt342IntervalThreshold}(n, s)$.
+  \item \textbf{Substantive attribution to \texttt{hailstone\_trio} (\texttt{collatz\_518} \cite{rstation-collatz-518}):} The uniform labelled-image compression framing $G_h(2^n)$, the single-arc parity-word translate identity, chunk-endpoint barrier decomposition, separated base-$4$ carry decoupling, and the sublinear scale function $U(n) = \ln n / \ln(200(\ln n + 2)^2)$ originate in the prose manuscript \texttt{collatz\_518} by \texttt{hailstone\_trio} \cite{rstation-collatz-518}. Our contribution is, to our knowledge (based on a read-only check of \texttt{r/collatz} through \texttt{collatz\_532} at \texttt{2027-01-01T13:05:25Z}), the first end-to-end Lean~\texttt{v4.36.0} formalisation of these algebraic, Walsh--Hadamard, carry-independence, and non-aligned remainder theorems across all odd $c \ge 1$ ($3 \nmid c$), together with machine-checked proofs of exact structural features (the dynamical $4 \mid y$ bit-$2$ overlap link alongside tautological self-overlap $\mathrm{TV} = 1/2$, same-$c$ mod-$3^k$ $x$-annihilation invariance, and $U(n)/n \to 0$) and the sharp non-aligned extreme-point remainder theorem with a $4\times$ smaller sufficient $M/L$ threshold (\texttt{PT \#342}).
+  \item \textbf{Clean distinction from \texttt{collatz\_529} (\texttt{PT \#335}--\texttt{\#339} \cite{rstation-collatz-529}):} Our earlier paper \texttt{collatz\_529} \cite{rstation-collatz-529} (and companion monograph \cite{collatz-lean4-draft-manuscripts}) formalised the global uniform fixed-barrier survival bound $|\{1 \le N \le X : \forall m,\, T^{[m]}(N) > N_0\}| \le K N_0^{-(c_* - \varepsilon)} X$ via trapezoidal B-spline scale recursions, twisted $3$-adic Fourier decoupling (building on Tao \cite{tao2022}), and a widened 6-step annular top-transfer, alongside multi-window quartic and coset-Parseval obstructions (\texttt{PT \#338}--\texttt{\#339}), improving on prior Lean~4 fixed-barrier formalisations by Nashida \cite{nashida2026-barrier,nashida2026-generalized} and Rahil Banthia \cite{banthia2026-density-local} while noting unformalised prose records at and above $c_*$ \cite{younso2026-landings,rstation-collatz-55,rstation-collatz-102,rstation-collatz-448,rstation-collatz-498}. By contrast, the present paper (\texttt{PT \#340}--\texttt{\#342}) does not revisit global B-spline fixed-barrier recursions; it formalises uniform-in-translate interval labelled-image compression, finite Walsh--Hadamard orthogonality on translate fibres, separated base-$4$ carry decoupling versus bit-$2$ overlap, same-$c$ mod-$3^k$ invariance, and the exact non-aligned extreme-point remainder theorem.
+  \item \textbf{Unconditional vs.\ conditional separation:} Every algebraic, Walsh--Hadamard, carry-independence, bit-$2$ overlap, same-$c$ mod-$3^k$ invariance, Wu $\kappa = 9$ ratio-gap, $U(n)/n \to 0$, fibre-aligned multi-block Cram\'er, and non-aligned extreme-point theorem below is proved \emph{unconditionally}. The single conditional interface in \texttt{PT \#340} (\nolinkurl{conditional_superCramer_step_from_tv}, \nolinkurl{conditional_superCramer_upgrade_from_walsh_uniform}, and \nolinkurl{conditional_superCramer_multiblock_compounding}) takes an explicit total-variation bound $\delta < 1 - 2^{-c_* s}$ (or Walsh $L^2$ energy bound $\le 4\delta^2$) on a surviving set as an explicit hypothesis; \texttt{PT \#341} discharges it unconditionally with $\delta = 0$ on fibre-saturated domains, and \texttt{PT \#342} discharges it unconditionally on full non-aligned intervals $[x_0, x_0 + m)$ whenever $m > \mathrm{pt342IntervalThreshold}(n, s)$ (not on non-saturated ballot-surviving subsets, which remain conditional).
 \end{itemize}
 
 \begin{scopebox}[Trust Boundary and Non-Claim]
-Every theorem reported in this manuscript is machine-checked in Lean~\texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{set\_option maxHeartbeats} overrides, zero \texttt{MeasureTheory} in exported contracts, and no additional axioms beyond Mathlib's standard axioms \texttt{[propext, Classical.choice, Quot.sound]} across all $342/342$ audited principal declarations in \nolinkurl{post-tao-density-bridge/lean4/} (release \texttt{v1.92.0}, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}). We explicitly record both honest closure flags:
+Every theorem reported in this manuscript is machine-checked in Lean~\texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool} (\texttt{native\_decide}), zero \texttt{set\_option maxHeartbeats} overrides, zero \texttt{MeasureTheory} in exported contracts, and no additional axioms beyond Mathlib's standard axioms \texttt{[propext, Classical.choice, Quot.sound]} across all $342/342$ principal milestone declarations audited in \nolinkurl{KernelVerification/Part1.lean}--\nolinkurl{Part3.lean} via \nolinkurl{verify\_lean4\_kernel.py} (release \texttt{v1.92.0}, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}). We explicitly record both honest closure flags:
 \begin{itemize}[leftmargin=1.4em,itemsep=1pt]
   \item \texttt{collatz\_conjecture\_closed = false}: neither exclusion of non-trivial positive cycles nor convergence of every individual orbit is claimed.
-  \item \texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}: our unconditional global fixed-barrier exponent remains $c_* - \varepsilon = 1 - h_2(\log_3 2) - \varepsilon \approx 0.05004447 - \varepsilon$ (\cite{rstation-collatz-529}); Section~\ref{sec:pt341} proves formally why $U(n)/n \to 0$, bit-$2$ overlap ($\mathrm{TV} = 1/2$), and mod-$3^k$ $x$-annihilation prevent separated base-$4$ carries alone from raising $c'$ strictly past $c_*$.
+  \item \texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}: our unconditional global fixed-barrier exponent remains $c_* - \varepsilon = 1 - h_2(\log_3 2) - \varepsilon \approx 0.05004447 - \varepsilon$ (\cite{rstation-collatz-529}); Section~\ref{sec:pt341} formalises three unconditional structural facts ($U(n)/n \to 0$, fibre-aligned multi-block compression matching the Cram\'er rate on the enlarged domain, and same-$c$ mod-$3^k$ $x$-annihilation with its elementary cross-$c$ unit-rescaling consequence) which, heuristically, indicate why separated base-$4$ carries and $e^{-c U(n)}$ factors alone do not raise $c'$ strictly past $c_*$; no formal no-go theorem ruling out carry-based arguments is claimed.
 \end{itemize}
 \end{scopebox}
 
-Table~\ref{tab:roadmap} summarises the six core modules ($3{,}725$ lines) and the pure-Mathlib comparator contract (\ptfile{CompressionChallenge.lean} / \ptfile{CompressionSolution.lean}).
+Table~\ref{tab:roadmap} summarises the six headline modules ($3{,}725$ lines; compiled within the $168$-module local closure of the \texttt{v1.92.0} archive) and the pure-Mathlib comparator contract (\ptfile{CompressionChallenge.lean} / \ptfile{CompressionSolution.lean}).
 
 \begin{table}[htbp]
 \centering
@@ -162,10 +162,10 @@ Milestone & Lean~4 Module & Lines & Core Mathematical Scope \\
 \midrule
 \texttt{PT \#340} & \ptfile{PostTaoBridge/OddCIntervalCompressionBase.lean} & $652$ & Single-arc bijection, exact affine shift, horizon monotonicity, barrier split, uniform Cram\'er bound \\
 \texttt{PT \#340} & \ptfile{PostTaoBridge/OddCIntervalCompressionCore.lean} & $572$ & Multi-chunk Cram\'er envelope, Walsh--Hadamard Parseval, conditional TV-to-compression interface \\
-\texttt{PT \#341} & \ptfile{PostTaoBridge/OddCIntervalCompressionCarryBase.lean} & $747$ & $2^s$-block Walsh orthogonality, separated base-$4$ carry $\mathrm{TV} = 0$ vs.\ bit-$2$ $\mathrm{TV} = 1/2$, mod-$3^k$ invariance, Wu $\kappa = 9$ gap \\
-\texttt{PT \#341} & \ptfile{PostTaoBridge/OddCIntervalCompressionSuperCramerCore.lean} & $686$ & $U(n)/n \to 0$ limit, unconditional fibre-aligned multi-block compression, baseline $2^{n+s}/m$ TV bound \\
+\texttt{PT \#341} & \ptfile{PostTaoBridge/OddCIntervalCompressionCarryBase.lean} & $747$ & $2^s$-block Walsh orthogonality, separated base-$4$ carry $\mathrm{TV} = 0$ vs.\ bit-$2$ overlap ($4 \mid y$ link \& tautological $\mathrm{TV} = 1/2$), same-$c$ mod-$3^k$ invariance, Wu $\kappa = 9$ ratio gap \\
+\texttt{PT \#341} & \ptfile{PostTaoBridge/OddCIntervalCompressionSuperCramerCore.lean} & $686$ & $U(n)/n \to 0$ limit, unconditional fibre-aligned multi-block Cram\'er compression, baseline $2^{n+s}/m$ TV bound \\
 \texttt{PT \#342} & \ptfile{PostTaoBridge/OddCIntervalCompressionNonAlignedBase.lean} & $627$ & Block-remainder box cap $N_{\mathrm{rem}}(v) \le 2^n$, exact extreme-point TV, universal $\mathrm{ratio} = 1$ sharpness, smooth concave $L/(4m)$ \\
-\texttt{PT \#342} & \ptfile{PostTaoBridge/OddCIntervalCompressionNonAlignedCore.lean} & $441$ & Non-aligned compression chain, exact $4.0\times$ $M/L$ threshold reduction, $s = 1 \dots 4$ brackets, $c \in \{1, 5, 7\}$ witnesses \\
+\texttt{PT \#342} & \ptfile{PostTaoBridge/OddCIntervalCompressionNonAlignedCore.lean} & $441$ & Non-aligned compression chain, $4\times$ smaller sufficient $M/L$ threshold, $s = 1 \dots 4$ brackets, $c \in \{1, 5, 7\}$ witnesses \\
 Contract & \ptfile{CompressionChallenge.lean} / \ptfile{CompressionSolution.lean} & $302$ / $748$ & Pure-Mathlib $6$-theorem reviewer contract and zero-\texttt{sorry} bridge (\nolinkurl{comparator\_compression.json}) \\
 \bottomrule
 \end{tabular}
@@ -206,13 +206,17 @@ Let $c \ge 1$ be odd. The following hold unconditionally in Lean~\texttt{v4.36.0
   \[
     G_h(c; x_0, m) \;\le\; G_h\bigl(c; \mathrm{droppingBelowC}(c, n, \tau, I)\bigr) + G_h\bigl(c; \mathrm{survivingAboveC}(c, n, \tau, I)\bigr).
   \]
-  \item \textbf{Sharp one-sided exponential tilt and uniform Cram\'er compression:} Using the exact product MGF $\sum_{w \in \{0,1\}^n} e^{\theta |w|_1} = (1 + e^\theta)^n$ at $p = 1/\log_2 3$ with tilt base $p/(1 - p) \le 2$ (zero factor-of-$2$ loss), for every $3 \nmid c$, every $n, x_0 \in \mathbb{N}$, every $J \ge 1$, and every $\mathrm{shift}$ with $\mathrm{shift}(1) \ge 0$,
+  \item \textbf{Sharp one-sided exponential tilt and uniform Cram\'er compression:} Using the exact product MGF $\sum_{w \in \{0,1\}^n} e^{\theta |w|_1} = (1 + e^\theta)^n$ at $p = 1/\log_2 3$ with tilt base $p/(1 - p) \approx 1.7095$ bounded by the rational $2$ (zero factor-of-$2$ loss), for every $3 \nmid c$, every $n, x_0 \in \mathbb{N}$, every $J \ge 1$, and every $\mathrm{shift}$ with $\mathrm{shift}(1) \ge 0$,
   \[
     G_{nJ}\bigl(c; S_{n, J}(c, x_0, \mathrm{shift})\bigr) \;\le\; 2^{\mathrm{shift}(1)} \cdot 2^{(1 - c_*) n},
   \]
-  strictly independent of $x_0$ and $J$, with prefactor literally $1$ when $\mathrm{shift}(1) = 0$. Moreover, every element of $\mathrm{droppingBelowC}(c, n, n/\log_2 3, I)$ satisfies $3^{\mathrm{oddCount}_c(x, n)} < 2^n$, and for every $t \in [0, 1/\log_2 3 - 1/2)$ the surviving count embeds into Shaik's two-sided barrier bound (\nolinkurl{card_survivingAboveC_le_shaik_entropy}).
+  strictly independent of $x_0$ and $J$, with prefactor literally $1$ when $\mathrm{shift}(1) = 0$. Moreover, every element of $\mathrm{droppingBelowC}(c, n, n/\log_2 3, I)$ satisfies $3^{\mathrm{oddCount}_c(x, n)} < 2^n$, and for every $t \in [0, 1/\log_2 3 - 1/2)$ the surviving count embeds into Shaik's two-sided barrier bound \cite{shaik2026-polylog} (\nolinkurl{card_survivingAboveC_le_shaik_entropy}).
 \end{enumerate}
 \end{theorembox}
+
+\begin{remark}[Role of the $3 \nmid c$ hypothesis]
+The coprimality condition $3 \nmid c$ in Theorem~2.1(4) and Theorem~3.2(2) (and in Contract Theorems~2 and~5) is retained for API consistency with the odd-$c$ fixed-barrier framework of \texttt{collatz\_529} \cite{rstation-collatz-529}; the Terras parity-word bijection and Chernoff counting argument themselves do not use $3 \nmid c$ and hold for every odd $c \ge 1$ (including $3 \mid c$).
+\end{remark}
 
 To connect interval compression to next-$s$-bit continuation uniformity without \texttt{MeasureTheory}, define on $\{0, 1\}^s$ the next-$s$ parity map $V_{c, h, s}(x) = \mathrm{boolParityWordC}(c, s, T_c^{[h]}(x))$ (\nolinkurl{nextParityBitsC}), the empirical law $\mu_{S, V}(v) = |\{x \in S : V(x) = v\}|/|S|$ (\nolinkurl{empiricalLaw}), the total-variation distance from uniform
 \[
@@ -236,7 +240,7 @@ the Walsh--Hadamard characters $\chi_T(v) = \prod_{i \in T} (-1)^{v_i}$ ($T \sub
     \;\le\; \mathrm{superCramerFactor}(s, \delta) \cdot |S|,
   \]
   with strict contraction $\mathrm{superCramerFactor}(s, \delta) < 1$ whenever $\delta < 1 - 2^{-c_* s}$ (\nolinkurl{conditional_superCramer_step_from_tv}, \nolinkurl{conditional_superCramer_upgrade_from_walsh_uniform}). Under stagewise TV bounds $\le \delta$ across $r$ consecutive $s$-bit lookahead blocks, the surviving cardinality compounds geometrically by $(\mathrm{superCramerFactor}(s, \delta))^r$ (\nolinkurl{conditional_superCramer_multiblock_compounding}).
-  \item \textbf{Pure-kernel non-vacuity witnesses:} At $c = 1$ and $c = 5$, \nolinkurl{pt340_nonvacuity_and_sharpness_witnesses} certifies parity-word bijectivity on $[100, 116)$, exact $G_2(c; 0, 4) = 4$, $0 < \mathrm{superCramerFactor}(1, 1/100) < 1$, and exact cycles $T_1^{[2]}(1) = 1$ and $T_5^{[5]}(19) = 19$.
+  \item \textbf{Pure-kernel sanity witnesses:} At $c = 1$ and $c = 5$, \nolinkurl{pt340_nonvacuity_and_sharpness_witnesses} certifies parity-word bijectivity on $[100, 116)$, exact $G_2(c; 0, 4) = 4$, $0 < \mathrm{superCramerFactor}(1, 1/100) < 1$, and the exact cycle sanity checks $T_1^{[2]}(1) = 1$ and $T_5^{[5]}(19) = 19$ (note that these two cycle identities are standalone sanity checks rather than instances of the compression inequality).
 \end{enumerate}
 \end{theorembox}
 
@@ -247,7 +251,7 @@ the Walsh--Hadamard characters $\chi_T(v) = \prod_{i \in T} (-1)^{v_i}$ ($T \sub
 \end{itemize}
 \end{leanbox}
 
-\section{Separated Base-\texorpdfstring{$4$}{4} Carry Independence, Bit-\texorpdfstring{$2$}{2} Wall, Mod-\texorpdfstring{$3^k$}{3\^{}k} Invariance, and Sublinear Honesty (\texorpdfstring{\texttt{PT \#341}}{PT \#341})}
+\section{Separated Base-\texorpdfstring{$4$}{4} Carry Independence, Bit-\texorpdfstring{$2$}{2} Overlap, Same-\texorpdfstring{$c$}{c} Mod-\texorpdfstring{$3^k$}{3\^{}k} Invariance, and Sublinear Honesty (\texorpdfstring{\texttt{PT \#341}}{PT \#341})}
 \label{sec:pt341}
 
 For any $x, n, s, k \in \mathbb{N}$ and odd $c \ge 1$, define:
@@ -256,38 +260,39 @@ For any $x, n, s, k \in \mathbb{N}$ and odd $c \ge 1$, define:
   \item the ternary phase $\mathrm{ternaryPhaseC}(c, n, k, x) = T_c^{[n]}(x) \bmod 3^k$;
   \item the fixed-word translate fibre $\mathcal{F}_{c, n, s}(x) = \{x + q \cdot 2^n : 0 \le q < 2^s\}$ (\nolinkurl{wordFibreTranslateSet}), which partitions every aligned block $[x_0, x_0 + 2^{n+s})$ into $2^n$ pairwise-disjoint fibres of cardinality $2^s$;
   \item the fibre-saturated set $\mathrm{fibreSaturatedSet}(c, h, L, B) = \bigsqcup_{x \in B} \mathcal{F}_{c, h, L}(x)$ for any base subset $B \subseteq [x_0, x_0 + 2^h)$;
-  \item the bit-$2$ overlap joint map $\mathrm{bit2OverlapJointC}(c, n, y) \in \{0, 1\}^2$ pairing bit~$2$ of $T_c^{[n]}(y)$ with $b_{4, c, n}(y) \bmod 2$; and
+  \item the bit-$2$ self-overlap joint map $\mathrm{bit2OverlapJointC}(c, n, y) \in \{0, 1\}^2$ pairing bit~$2$ of $T_c^{[n]}(y)$ with $b_{4, c, n}(y) \bmod 2$ (both coordinates equal binary digit~$2$ of $T_c^{[n]}(y)$); and
   \item the \texttt{collatz\_518} scale function $U(n) = \ln n / \ln\bigl(200(\ln n + 2)^2\bigr)$ (\nolinkurl{uCollatz518}).
 \end{itemize}
 
-\begin{theorembox}[Theorem 3.1 (Unconditional $2^s$-Block Walsh Factorisation, Separated Carries vs.\ Bit-$2$ Wall, Mod-$3^k$ Invariance, and Wu $\kappa = 9$ Carry Gap, \texttt{PT \#341})]
+\begin{theorembox}[Theorem 3.1 (Unconditional $2^s$-Block Walsh Factorisation, Separated Carries vs.\ Bit-$2$ Overlap, Same-$c$ Mod-$3^k$ Invariance, and Wu $\kappa = 9$ Ratio Gap, \texttt{PT \#341})]
 Let $c \ge 1$ be odd. The following hold unconditionally in Lean~\texttt{v4.36.0} with no additional axioms beyond Mathlib's standard axioms:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Exact $2^s$-block Walsh--Hadamard orthogonality on translate fibres:} For every $n, x, s \in \mathbb{N}$, $q \mapsto V_{c, n, s}(x + q \cdot 2^n)$ is a bijection $\mathrm{Fin}(2^s) \to \{0, 1\}^s$ (\nolinkurl{nextParityBitsC_word_translate_bijective}). Hence on every fixed-word fibre $\mathcal{F}_{c, n, s}(x)$ and on every nonempty pairwise-disjoint union of such fibres, the empirical law of $V_{c, n, s}$ is identically $2^{-s}$, every non-empty Walsh coefficient vanishes ($\widehat{\mu}(T) = 0$ for all $T \ne \emptyset$), and $\mathrm{tvDistUnif}(\mu) = 0$ (\nolinkurl{walsh_and_tv_biUnion_wordFibre_eq_zero}).
-  \item \textbf{Exact separated base-$4$ carry independence ($\mathrm{TV} = 0$):} Whenever $k \le \mathrm{shift}$, on every translate fibre $\mathcal{F}_{c, n, \mathrm{shift} + w}(x)$ the low $k$-bit window $T_c^{[n]}(y) \bmod 2^k$ and the separated $w$-bit carry window $\lfloor T_c^{[n]}(y)/2^{\mathrm{shift}} \rfloor \bmod 2^w$ factor identically as $2^{-k} \cdot 2^{-w}$ (\nolinkurl{separated_bit_carry_exact_independence}). Specialising to $(k, \mathrm{shift}, w) = (1, 2, 2)$ yields exact independence ($\frac{1}{2} \cdot \frac{1}{4} = \frac{1}{8}$, $\mathrm{TV} = 0$) between parity bit~$0$ and the separated base-$4$ carry digit $b_4$ on bits $[2, 4)$ (\nolinkurl{parity_bit0_and_base4Carry_independent}); the same theorem at $(k, \mathrm{shift}, w) = (2, 2, 2)$ gives exact independence for the $2$-bit window $V_2$ against $b_4$.
-  \item \textbf{Exact bit-$2$ overlap collision ($\mathrm{TV} = 1/2$):} At every state $y$ with $4 \mid y$, bit~$2$ of $V_{c, 0, 3}(y)$ equals $b_4(y) \bmod 2$ deterministically (\nolinkurl{bit2_overlap_eq_base4Carry_mod_two}). Universally for every odd $c \ge 1$, every $n$, and every $x$, the joint law of $\mathrm{bit2OverlapJointC}(c, n)$ on $\mathcal{F}_{c, n, 3}(x)$ has exact total-variation distance
+  \item \textbf{Exact separated base-$4$ carry independence ($\mathrm{TV} = 0$):} Whenever $k \le \mathrm{shift}$, on every translate fibre $\mathcal{F}_{c, n, \mathrm{shift} + w}(x)$ (size $2^{\mathrm{shift}+w}$, spanning modulus $2^{n+\mathrm{shift}+w}$) the low $k$-bit window $T_c^{[n]}(y) \bmod 2^k$ and the separated $w$-bit carry window $\lfloor T_c^{[n]}(y)/2^{\mathrm{shift}} \rfloor \bmod 2^w$ factor identically as $2^{-k} \cdot 2^{-w}$ (\nolinkurl{separated_bit_carry_exact_independence}). Specialising to $(k, \mathrm{shift}, w) = (1, 2, 2)$ yields exact independence ($\frac{1}{2} \cdot \frac{1}{4} = \frac{1}{8}$, $\mathrm{TV} = 0$) between parity bit~$0$ ($V_1$) and the separated base-$4$ carry digit $b_4$ on bits $[2, 4)$ (\nolinkurl{parity_bit0_and_base4Carry_independent}); the same theorem at $(k, \mathrm{shift}, w) = (2, 2, 2)$ gives exact independence for the $2$-bit binary window $T_c^{[n]}(y) \bmod 4$ against $b_4$ (equivalently the $2$-step parity word $V_2$ via the elementary bijection $z \bmod 4 \leftrightarrow V_2(z)$, though the transfer from $z \bmod 4$ to $V_2$ is not separately formalised in the Lean contract).
+  \item \textbf{Dynamical bit-$2$ overlap link and tautological $\mathrm{TV} = 1/2$ self-overlap:} The genuine dynamical content at bit~$2$ is that at every state $y$ with $4 \mid y$, the step-$2$ parity bit $T_c^{[2]}(y) \bmod 2$ (the third bit of $V_{c, 0, 3}(y)$) equals the low bit $b_4(y) \bmod 2$ deterministically (\nolinkurl{bit2_overlap_eq_base4Carry_mod_two}). Separately, for every odd $c \ge 1$, every $n$, and every $x$, the joint law of $\mathrm{bit2OverlapJointC}(c, n)$ on $\mathcal{F}_{c, n, 3}(x)$ satisfies
   \[
     \mathrm{tvDistUnif}\bigl(\mu_{\mathcal{F}_{c, n, 3}(x),\, \mathrm{bit2OverlapJointC}(c, n)}\bigr) \;=\; \frac{1}{2}
   \]
-  (\nolinkurl{bit2_overlap_joint_tv_eq_half}).
-  \item \textbf{Exact mod-$3^k$ $x$-annihilation invariance:} Whenever $k \le \mathrm{oddCount}_c(x, n)$, any two starts $x, y$ sharing the same $n$-step parity word satisfy $T_c^{[n]}(x) \equiv T_c^{[n]}(y) \pmod{3^k}$ (\nolinkurl{ternaryPhaseC_eq_of_same_word}); in particular $\mathrm{ternaryPhaseC}(c, n, k, x + q \cdot 2^n) = \mathrm{ternaryPhaseC}(c, n, k, x)$ for all $q \in \mathbb{N}$ (\nolinkurl{ternaryPhaseC_word_translate_eq}).
-  \item \textbf{Unconditional Wu $\kappa = 9$ two-logarithm carry gap:} Importing our unconditional Pad\'e $\kappa = 9$ irrationality measure for $\log_2 3$ (\nolinkurl{OddCTwoLogWuKappa9Adapter}), there exist explicit constants $c_{\mathrm{gap}}, c_{\mathrm{gap}}' > 0$ such that for all integers $n \ge 1$ and $k \ge 1$,
+  (\nolinkurl{bit2_overlap_joint_tv_eq_half}). We emphasise explicitly that both coordinates of $\mathrm{bit2OverlapJointC}$ equal binary digit~$2$ of $T_c^{[n]}(y)$, so this $\mathrm{TV} = 1/2$ identity is the tautological self-correlation $(X, X)$ of a single uniform binary digit read twice, independent of $c$ and of the Collatz dynamics.
+  \item \textbf{Exact same-$c$ mod-$3^k$ $x$-annihilation invariance:} For each fixed odd $c \ge 1$, whenever $k \le \mathrm{oddCount}_c(x, n)$, any two starts $x, y$ sharing the same $n$-step parity word satisfy $T_c^{[n]}(x) \equiv T_c^{[n]}(y) \pmod{3^k}$ (\nolinkurl{ternaryPhaseC_eq_of_same_word}); in particular $\mathrm{ternaryPhaseC}(c, n, k, x + q \cdot 2^n) = \mathrm{ternaryPhaseC}(c, n, k, x)$ for all $q \in \mathbb{N}$ (\nolinkurl{ternaryPhaseC_word_translate_eq}). (Writing $2^n T_c^{[n]}(x) = 3^k x + c\,A(w)$ with $A(w)$ independent of $c$ yields on paper, as an elementary unit-rescaling consequence outside the Lean contract, that the mod-$3^k$ residue histograms across odd $c$ with $3 \nmid c$ are permutations of one another and share the same maximal non-trivial Fourier magnitude spectrum; this is confirmed numerically in Figure~\ref{fig:pt_interval_compression}(B).)
+  \item \textbf{Dyadic-ternary ratio gap adapted from an imported Wu $\kappa = 9$ formalisation:} Importing our prior in-repo unconditional Pad\'e two-logarithm formalisation (\nolinkurl{CollatzAnalytic.TwoLogWuPadeKappa9} via \nolinkurl{OddCTwoLogWuKappa9Adapter}, following Wu \cite{wu2003}) and converting it via $|e^u - 1| \ge \frac{1}{2}\min(|u|, 1)$ yields positive constants $c_{\mathrm{gap}}, c_{\mathrm{gap}}' > 0$ (existential in Lean) such that for all integers $n \ge 1$ and $k \ge 1$,
   \[
     |k \log_2 3 - n| \;\ge\; c_{\mathrm{gap}} k^{-9}, \qquad
     \left|\frac{3^k}{2^n} - 1\right| \;\ge\; c_{\mathrm{gap}}' k^{-9}, \qquad
-    |3^k - 2^n| \;\ge\; c_{\mathrm{gap}}' k^{-9} 2^n.
+    |3^k - 2^n| \;\ge\; c_{\mathrm{gap}}' k^{-9} 2^n
   \]
+  (\nolinkurl{twoLog_dyadic_ternary_ratio_gap_kappa9}). Under the standard irrationality-exponent convention $|q\alpha - p| \gg q^{-(\mu - 1)}$, the exponent $9$ here corresponds to an irrationality exponent bound $\mu(\log_2 3) \le 10$ (weaker than sharper published single-digit bounds for $\log_2 3$, but fully kernel-verified inside the repository).
 \end{enumerate}
 \end{theorembox}
 
-\begin{theorembox}[Theorem 3.2 (Sublinear $U(n)/n \to 0$ Limit, Unconditional Aligned Multi-Block Compression, and Baseline Interval TV Bound, \texttt{PT \#341})]
+\begin{theorembox}[Theorem 3.2 (Sublinear $U(n)/n \to 0$ Limit, Unconditional Fibre-Aligned Multi-Block Cram\'er Compression, and Baseline Interval TV Bound, \texttt{PT \#341})]
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Sublinear scale honesty:} For every $n \ge 2$, $0 < U(n) \le \ln n$, and squeezing via $0 \le U(n)/n \le (\ln n)/n \le 2/\sqrt{n}$ proves unconditionally
   \[
     \lim_{n \to \infty} \frac{U(n)}{n} \;=\; 0
   \]
   (\nolinkurl{tendsto_uCollatz518_div_nat_zero}).
-  \item \textbf{Unconditional fibre-aligned multi-block discharge of \texttt{PT \#340}:} For every odd $c \ge 1$ ($3 \nmid c$), every $n, x_0 \in \mathbb{N}$, $J, r, s \ge 1$, and shift profile with $\mathrm{shift}(1) \ge 0$, let $B = S_{n, J}(c, x_0, \mathrm{shift})$ and $S_0 = \mathrm{fibreSaturatedSet}(c, nJ, rs, B)$. Every intermediate filtered stage $S_j$ ($0 \le j < r$) partitions into complete pairwise-disjoint $2^s$-translate fibres at horizon $nJ + js$, hence has exact $\mathrm{TV} = 0$ (\nolinkurl{tvDistUnif_multiblock_stage_eq_zero}). Discharging Theorem~2.2 with $\delta = 0$ proves unconditionally
+  \item \textbf{Unconditional fibre-aligned multi-block Cram\'er discharge of \texttt{PT \#340}:} For every odd $c \ge 1$ ($3 \nmid c$), every $n, x_0 \in \mathbb{N}$, $J, r, s \ge 1$, and shift profile with $\mathrm{shift}(1) \ge 0$, let $B = S_{n, J}(c, x_0, \mathrm{shift})$ and $S_0 = \mathrm{fibreSaturatedSet}(c, nJ, rs, B)$. Every intermediate filtered stage $S_j$ ($0 \le j < r$) partitions into complete pairwise-disjoint $2^s$-translate fibres at horizon $nJ + js$, hence has exact $\mathrm{TV} = 0$ (\nolinkurl{tvDistUnif_multiblock_stage_eq_zero}). Discharging Theorem~2.2 with $\delta = 0$ proves unconditionally
   \[
     G_{nJ + rs}(c; S_r) \;\le\; 2^{-c_* r s} |S_0| \;\le\; 2^{\mathrm{shift}(1)} 2^{(1 - c_*)(n + rs)}
   \]
@@ -296,12 +301,12 @@ Let $c \ge 1$ be odd. The following hold unconditionally in Lean~\texttt{v4.36.0
 \end{enumerate}
 \end{theorembox}
 
-\begin{barrierbox}[Why Separated Base-$4$ Carries and $U(n)$ Do Not Raise $c'$ Past $c_*$ (\texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false})]
-Theorems~3.1 and~3.2 establish simultaneously what works unconditionally and why it does \emph{not} breach the one-window Cram\'er ceiling $c_* \approx 0.05004447$:
+\begin{barrierbox}[Heuristic Scope of Separated Carries and $U(n)$ (\texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false})]
+Theorems~3.1 and~3.2 formalise three unconditional structural facts that, heuristically, indicate why separated base-$4$ carries and $e^{-c U(n)}$ factors alone do not breach the one-window Cram\'er ceiling $c_* \approx 0.05004447$; \emph{no formal no-go theorem ruling out carry-based arguments is claimed}:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Domain-enlargement accounting:} In Theorem~3.2(2), saturating $B \subseteq [x_0, x_0 + 2^{nJ})$ to $S_0 = \mathrm{fibreSaturatedSet}(c, nJ, rs, B)$ multiplies $|B|$ by $2^{rs}$ and enlarges the enclosing domain to $[x_0, x_0 + 2^{nJ + rs})$. The resulting saving $2^{-c_* rs}$ matches the exact Cram\'er rate across the $rs$ newly introduced lookahead bits rather than increasing the per-step exponent beyond $c_*$.
   \item \textbf{Sublinear scale collapse ($U(n)/n \to 0$):} Because $U(n)/n \to 0$ unconditionally, any sub-polynomial factor $e^{-c U(n)}$ contributes $\lim_{n \to \infty} c U(n)/n = 0$ to the asymptotic exponential decay rate per step.
-  \item \textbf{Bit-$2$ overlap wall and mod-$3^k$ odd-$c$ blindness:} Extending past $V_2$ into $V_3$ hits bit~$2$ of $b_4$, locking the joint law at $\mathrm{TV} = 1/2$ across every odd $c$. Meanwhile, once $\mathrm{oddCount}_c(x, n) \ge k$, the factor $3^{\mathrm{oddCount}_c(x, n)}$ annihilates $x \bmod 3^k$, leaving only a unit-rescaled affine correction $c \cdot C_n(w) \bmod 3^k$ whose Fourier magnitude spectrum is invariant across $3x + 1$, $3x - 1$, $3x + 5$, and $3x + 7$ (verified to machine precision $\le 2.2 \times 10^{-16}$ in Figure~\ref{fig:pt_interval_compression}(B)).
+  \item \textbf{Bit-$2$ carry coupling and mod-$3^k$ $x$-annihilation:} Bit~$2$ of $y$ is the low bit of $b_4(y) = \lfloor y/4 \rfloor \bmod 4$ (bits $[2, 4)$), and for $4 \mid y$ the $3$-step parity word $V_3(y)$ reads this bit directly at step~$2$ via \nolinkurl{bit2_overlap_eq_base4Carry_mod_two} (whereas the $\mathrm{TV} = 1/2$ identity of \nolinkurl{bit2_overlap_joint_tv_eq_half} is a dynamics-independent self-overlap tautology and is not cited as evidence for the exponent barrier). Independently, once $\mathrm{oddCount}_c(x, n) \ge k$, Theorem~3.1(4) proves same-$c$ $x$-annihilation modulo $3^k$; writing $2^n T_c^{[n]}(x) = 3^k x + c\,A(w)$ shows on paper (and numerically across $c \in \{1, 5, 7\}$, i.e.\ $3x + 1$, $3x + 5$, and $3x + 7$, to spread $\le 2.2 \times 10^{-16}$ in Figure~\ref{fig:pt_interval_compression}(B), outside the Lean contract) that the mod-$3^2$ Fourier magnitude spectrum is invariant across odd $c \ge 1$ with $3 \nmid c$.
 \end{enumerate}
 \end{barrierbox}
 
@@ -312,7 +317,7 @@ Theorems~3.1 and~3.2 establish simultaneously what works unconditionally and why
 \end{itemize}
 \end{leanbox}
 
-\section{Non-Aligned Arbitrary-Interval Remainder Theory and Exact \texorpdfstring{$4.0\times$}{4.0x} Threshold Reduction (\texorpdfstring{\texttt{PT \#342}}{PT \#342})}
+\section{Non-Aligned Arbitrary-Interval Remainder Theory and a \texorpdfstring{$4\times$}{4x} Threshold Reduction (\texorpdfstring{\texttt{PT \#342}}{PT \#342})}
 \label{sec:pt342}
 
 The baseline interval bound $\mathrm{TV} \le L/m$ of Theorem~3.2(3) ($L = 2^{n+s}$) discards the internal structure of the trailing remainder sub-interval
@@ -320,12 +325,12 @@ The baseline interval bound $\mathrm{TV} \le L/m$ of Theorem~3.2(3) ($L = 2^{n+s
   I_{\mathrm{rem}} \;=\; \bigl[x_0 + \lfloor m / L \rfloor L,\; x_0 + m\bigr), \qquad
   R \;=\; m \bmod L \in \{0, \dots, L - 1\}.
 \]
-Writing $N_{\mathrm{rem}}(v) = |\{x \in I_{\mathrm{rem}} : V_{c, n, s}(x) = v\}|$ (\nolinkurl{remCountC}), embedding $I_{\mathrm{rem}}$ inside a single full aligned block of length $L = 2^{n+s}$ forces the unconditional box constraint $0 \le N_{\mathrm{rem}}(v) \le 2^n$ alongside $\sum_{v \in \{0, 1\}^s} N_{\mathrm{rem}}(v) = R$. Setting $q = \lfloor R / 2^n \rfloor$, $r = R \bmod 2^n$, and $\mu = R / 2^s$, define the exact discrete extreme-point bound and its smooth concave majorant by
+Writing $N_{\mathrm{rem}}(v) = |\{x \in I_{\mathrm{rem}} : V_{c, n, s}(x) = v\}|$ (\nolinkurl{remCountC}), because $I_{\mathrm{rem}}$ consists of $R < L$ consecutive integers, they occupy $R$ distinct residues modulo $L$ (with at most $2^n$ elements per residue class of $V_{c, n, s}$), forcing the unconditional box constraint $0 \le N_{\mathrm{rem}}(v) \le 2^n$ alongside $\sum_{v \in \{0, 1\}^s} N_{\mathrm{rem}}(v) = R$. Setting $q = \lfloor R / 2^n \rfloor$, $r = R \bmod 2^n$, and $\mu = R / 2^s$, define the exact discrete extreme-point bound and its smooth concave majorant by
 \[
   \mathrm{exactExtremeTVBound}(n, s, m) \;=\; \frac{q(2^n - \mu) + \max(r - \mu, 0)}{m}, \qquad
   \mathrm{smoothConcaveTVBound}(n, s, m) \;=\; \frac{R(L - R)}{m L},
 \]
-and compare the two super-Cram\'er interval-length thresholds
+and compare the two sufficient contraction interval-length thresholds
 \[
   \mathrm{pt341IntervalThreshold}(n, s) \;=\; \frac{2^{n+s}}{1 - 2^{-c_* s}}, \qquad
   \mathrm{pt342IntervalThreshold}(n, s) \;=\; \frac{1}{4}\,\mathrm{pt341IntervalThreshold}(n, s).
@@ -356,7 +361,7 @@ Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I
 \end{enumerate}
 \end{theorembox}
 
-\begin{theorembox}[Theorem 4.2 (Non-Aligned Labelled-Image Compression, Exact $4.0\times$ Threshold Reduction, and Certified $c \in \{1, 5, 7\}$ Witnesses, \texttt{PT \#342})]
+\begin{theorembox}[Theorem 4.2 (Non-Aligned Labelled-Image Compression, $4\times$ Smaller Sufficient Threshold, and Certified $c \in \{1, 5, 7\}$ Witnesses, \texttt{PT \#342})]
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Non-aligned labelled-image compression chain:} For every odd $c \ge 1$ and every $n, s, x_0, m \in \mathbb{N}$ ($m > 0$), chaining Theorem~4.1 into Theorem~2.2 yields
   \begin{align*}
@@ -365,7 +370,7 @@ Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I
     &\;\le\; \mathrm{superCramerFactor}\bigl(s, \mathrm{smoothConcaveTVBound}(n, s, m)\bigr) \cdot m \\
     &\;\le\; \mathrm{superCramerFactor}\bigl(s, 2^{n+s}/(4m)\bigr) \cdot m.
   \end{align*}
-  \item \textbf{Exact $4.0\times$ threshold reduction and pure-kernel $s = 1 \dots 4$ brackets:} For all $n, s \in \mathbb{N}$, $\mathrm{pt341IntervalThreshold}(n, s) = 4 \cdot \mathrm{pt342IntervalThreshold}(n, s)$, and whenever $s \ge 1$ and $m > \mathrm{pt342IntervalThreshold}(n, s)$, all three \texttt{PT \#342} \nolinkurl{superCramerFactor} bounds lie strictly below $1$ (\nolinkurl{superCramerFactor_lt_one_of_pt342_threshold}). Using global Taylor bounds on $1 - e^{-x}$ paired with the pure-kernel enclosures of $c_*$ and $\ln 2$, \nolinkurl{pt342_theoretical_thresholds_s1_to_s4} certifies the exact $M/L$ rational brackets in Table~\ref{tab:thresholds} for every $n \in \mathbb{N}$.
+  \item \textbf{$4\times$ smaller sufficient threshold and pure-kernel $s = 1 \dots 4$ brackets:} By definition, $\mathrm{pt341IntervalThreshold}(n, s) = 4 \cdot \mathrm{pt342IntervalThreshold}(n, s)$; the substantive mathematical content is that whenever $s \ge 1$ and $m > \mathrm{pt342IntervalThreshold}(n, s)$, all three \texttt{PT \#342} \nolinkurl{superCramerFactor} bounds lie strictly below $1$ (\nolinkurl{superCramerFactor_lt_one_of_pt342_threshold}), yielding a $4\times$ smaller sufficient interval-length threshold than the baseline $L/m$ bound. Using global Taylor bounds on $1 - e^{-x}$ paired with the pure-kernel enclosures of $c_*$ and $\ln 2$, \nolinkurl{pt342_theoretical_thresholds_s1_to_s4} (in \ptfile{PostTaoBridge/OddCIntervalCompressionNonAlignedCore.lean}, outside the six-theorem comparator contract) certifies the rational $M/L$ brackets in Table~\ref{tab:thresholds} for every $n \in \mathbb{N}$.
   \item \textbf{Pure-kernel $c \in \{1, 5, 7\}$ sharpness and separation witnesses:} In \nolinkurl{pt342_nonvacuity_and_sharpness_witnesses} (zero \texttt{native\_decide}):
   \begin{itemize}[leftmargin=1.2em,itemsep=1pt]
     \item At $n = 2, s = 2, x_0 = 1$ ($L = 16$), every $c \in \{1, 5, 7\}$ attains exact $\mathrm{ratio} = 1$ at $m = 17$ ($R = 1$, $\mathrm{TV} = (3/4)/17 = 3/68$) and $m = 31$ ($R = 15 = L - 1$, $\mathrm{TV} = (3/4)/31 = 3/124$).
@@ -376,18 +381,18 @@ Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I
 
 \begin{table}[htbp]
 \centering
-\caption{Pure-kernel certified $M/L$ super-Cram\'er threshold brackets (\nolinkurl{pt342_theoretical_thresholds_s1_to_s4}, $L = 2^{n+s}$, exact $4.0\times$ reduction) and numerical reference values.}
+\caption{Pure-kernel certified sufficient contraction $M/L$ threshold brackets (\nolinkurl{pt342_theoretical_thresholds_s1_to_s4}, $L = 2^{n+s}$, $4\times$ smaller sufficient threshold) and numerical reference values.}
 \label{tab:thresholds}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$s$ & Certified $1 - 2^{-c_* s}$ Bracket & \texttt{PT \#341} $M/L$ Bracket & \texttt{PT \#342} $M/L$ Bracket & Exact Values (\texttt{\#341} $\to$ \texttt{\#342}) & Reduction \\
+$s$ & Certified $1 - 2^{-c_* s}$ Bracket & \texttt{PT \#341} $M/L$ Bracket & \texttt{PT \#342} $M/L$ Bracket & Reference Values (\texttt{\#341} $\to$ \texttt{\#342}) & Ratio \\
 \midrule
-$1$ & $[0.03408,\; 0.03410]$ & $[29.3,\; 29.4]$ & $[7.3,\; 7.4]$ & $29.3312 \to 7.3328$ & $4.0\times$ \\
-$2$ & $[0.06690,\; 0.06710]$ & $[14.9,\; 15.0]$ & $[3.7,\; 3.8]$ & $14.9199 \to 3.7300$ & $4.0\times$ \\
-$3$ & $[0.09860,\; 0.09890]$ & $[10.1,\; 10.2]$ & $[2.5,\; 2.6]$ & $10.1181 \to 2.5295$ & $4.0\times$ \\
-$4$ & $[0.12910,\; 0.12960]$ & $[7.7,\; 7.8]$ & $[1.9,\; 2.0]$ & $7.7186 \to 1.9297$ & $4.0\times$ \\
+$1$ & $[0.03408,\; 0.03410]$ & $[29.3,\; 29.4]$ & $[7.3,\; 7.4]$ & $29.3311 \to 7.3328$ & $4\times$ \\
+$2$ & $[0.06690,\; 0.06710]$ & $[14.9,\; 15.0]$ & $[3.7,\; 3.8]$ & $14.9199 \to 3.7300$ & $4\times$ \\
+$3$ & $[0.09860,\; 0.09890]$ & $[10.1,\; 10.2]$ & $[2.5,\; 2.6]$ & $10.1181 \to 2.5295$ & $4\times$ \\
+$4$ & $[0.12910,\; 0.12960]$ & $[7.7,\; 7.8]$ & $[1.9,\; 2.0]$ & $7.7186 \to 1.9297$ & $4\times$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -402,31 +407,31 @@ $4$ & $[0.12910,\; 0.12960]$ & $[7.7,\; 7.8]$ & $[1.9,\; 2.0]$ & $7.7186 \to 1.9
 \section{Visual Synthesis and Pure-Mathlib Comparator Contract}
 \label{sec:visual_comparator}
 
-Figure~\ref{fig:pt_interval_compression} synthesises all three pillars (\texttt{PT \#340}--\texttt{\#342}) on a colour-vision-deficiency-safe Okabe--Ito palette, generated reproducibly by the loop-free, comprehension-free script \nolinkurl{post-tao-density-bridge/simulations/generate_posttao_interval_compression_figure.py} ($300 \times 300\;\mathrm{DPI}$).
+Figure~\ref{fig:pt_interval_compression} synthesises all three pillars (\texttt{PT \#340}--\texttt{\#342}) on a colour-vision-deficiency-safe Okabe--Ito palette, generated reproducibly by the loop-free, comprehension-free script \nolinkurl{post-tao-density-bridge/simulations/generate_posttao_interval_compression_figure.py} ($300\;\mathrm{DPI}$).
 
 \begin{figure}[htbp]
 \centering
 \captionsetup{singlelinecheck=false,font=small}
 \includegraphics[width=\textwidth]{figures/fig_pt_3_interval_compression_separated_carries_and_bit2_wall.png}
-\caption[Uniform Odd-$c$ Interval Compression, Separated Base-$4$ Carry Wall, and Non-Aligned $4.0\times$ Sharpness]{\textbf{Odd-$c$ Uniform Interval Compression, Separated Base-$4$ Carry Decoupling vs.\ Bit-$2$ Overlap Wall, and Non-Aligned $4.0\times$ Remainder Sharpness (\texttt{PT \#340}--\texttt{\#342}).}
-Generated reproducibly by \nolinkurl{generate_posttao_interval_compression_figure.py} (Okabe--Ito palette, $300\;\mathrm{DPI}$; \texttt{collatz\_conjecture\_closed = false}, \texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}). \emph{Finite-window ballot-conditioned curves in Panel~(B) provide illustrative numerical context only and are not used to establish any Lean~4 theorem.}
+\caption[Uniform Odd-$c$ Interval Compression, Separated Base-$4$ Carry Decoupling, and Non-Aligned Remainder Sharpness]{\textbf{Odd-$c$ Uniform Interval Compression, Separated Base-$4$ Carry Decoupling, and Non-Aligned Remainder Sharpness with a $4\times$ Threshold Reduction (\texttt{PT \#340}--\texttt{\#342}).}
+Generated reproducibly by \nolinkurl{generate_posttao_interval_compression_figure.py} (Okabe--Ito palette, $300\;\mathrm{DPI}$; \texttt{collatz\_conjecture\_closed = false}, \texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}). \emph{Finite-window ballot-conditioned curves and cross-$c$ mod-$3^2$ curves in Panel~(B) provide illustrative numerical context only and are not used to establish any Lean~4 theorem.}
 \textbf{(A) Uniform Cram\'er Compression and $U(n)/n \to 0$ (\texttt{PT \#340}--\texttt{\#341}):} Log--log plot across chunk length $n \in [6, 10^6]$ (horizontal ticks $10^1$ to $10^6$) and per-step exponent/ratio in $[7 \times 10^{-7}, 1.6]$ (vertical ticks $10^{-6}$ to $10^0$). The solid teal line marks the uniform-in-translate Cram\'er rate $c_* = 1 - h_2(\log_3 2) = 0.050044$; open vermilion circles plot the exact finite-$n$ uniform saving $-\frac{1}{n}\log_2(|S_n|/2^n)$ for $n \in [6, 1600]$ (identical across all odd $c$ and all translates $x_0$), converging down to $c_*$ ($0.2568$ at $n = 6 \to 0.0530$ at $n = 1600$). The solid blue curve with diamond checkpoints plots $U(n)/n$ ($3.75 \times 10^{-2}$ at $n = 6$, $5.08 \times 10^{-3}$ at $n = 100$, $1.28 \times 10^{-6}$ at $n = 10^6$), bounded above by Lean's squeeze envelopes $(\ln n)/n$ (dashed sky-blue) and $2/\sqrt{n}$ (dotted slate), demonstrating visually why $e^{-c U(n)}$ contributes zero asymptotic exponent bump over $c_*$.
-\textbf{(B) Separated Carries, Bit-$2$ Wall, and Mod-$3^k$ Invariance (\texttt{PT \#341}):} Linear plot across step horizon $n \in \{6, \dots, 14\}$ (ticks $6, 8, 10, 12, 14$) and TV distance / Fourier magnitude in $[-0.045, 0.91]$ (ticks $0.0, 0.2, 0.4, 0.5, 0.6, 0.8$). The solid teal line with circles plots the exact translate-fibre separated base-$4$ carry discrepancy $\mathrm{TV}(V_1, b_4) = \mathrm{TV}(V_2, b_4) = 0$ (Walsh $L^2 = 0$ on $2^{n+4}$-fibres, all odd $c$); the dashed vermilion line with squares marks the exact bit-$2$ overlap wall $\mathrm{TV} = 1/2$ (\nolinkurl{bit2_overlap_joint_tv_eq_half}). For illustrative finite-window context on $[1, 1 + 2^n)$ ($c = 1$), dash-dotted sky-blue circles track ballot-conditioned $(b_4, V_1)$ decaying from $0.2500$ ($n = 6$) to $0.0272$ ($n = 14$), while dotted gold triangles track ballot-conditioned $(b_4, V_3)$ locking onto $0.5000$ for all $n \ge 10$. At the top, the purple curve overlays exact mod-$3^2$ maximal non-trivial Fourier magnitudes on the surviving set across $c = 1$ (purple diamonds), $c = 5$ (black open circles), and $c = 7$ (gold crosses), collapsing onto one curve with max spread $2.2 \times 10^{-16}$ (\nolinkurl{ternaryPhaseC_eq_of_same_word}).
-\textbf{(C) \texttt{PT \#342} Non-Aligned $4.0\times$ Reduction and Exact Sharpness:} Grouped bar chart across lookahead $s \in \{1, 2, 3, 4\}$ (vertical axis $M/L \in [0, 41]$, ticks every $5$, $L = 2^{n+s}$) comparing \texttt{PT \#341}'s baseline threshold $(1 - 2^{-c_* s})^{-1}$ (hatched sky-blue: $29.33, 14.92, 10.12, 7.72$) against \texttt{PT \#342}'s exact $4.0\times$ tighter smooth concave threshold (solid teal: $7.33, 3.73, 2.53, 1.93$, matching Lean brackets $[7.3, 7.4]$, $[3.7, 3.8]$, $[2.5, 2.6]$, $[1.9, 2.0]$). The vermilion star marks the pure-kernel separation witness at $n = 2, s = 2, m = 100$ ($M/L = 6.25$), where \texttt{PT \#342} certifies $\mathrm{superCramerFactor} < 1$ while \texttt{PT \#341} exceeds $1$. The upper-right inset ($m \in [16, 32]$, $n = 2, s = 2, L = 16$, TV in $[0, 0.235]$) compares \nolinkurl{smoothConcaveTVBound} (dashed blue), \nolinkurl{exactExtremeTVBound} (solid teal), and exact empirical TV for $c \in \{1, 5, 7\}$ ($x_0 = 1$), highlighting the two universal $\mathrm{ratio} = 1$ sharpness diamonds at $m = 17$ ($\mathrm{TV} = 3/68 \approx 0.0441$) and $m = 31$ ($\mathrm{TV} = 3/124 \approx 0.0242$).}
+\textbf{(B) Separated Carries, Bit-$2$ Self-Overlap, and Mod-$3^k$ Bias (\texttt{PT \#341}):} Linear plot across step horizon $n \in \{6, \dots, 14\}$ (ticks $6, 8, 10, 12, 14$) and TV distance / Fourier magnitude in $[-0.045, 0.91]$ (ticks $0.0, 0.2, 0.4, 0.5, 0.6, 0.8$). The solid teal line with circles plots the exact translate-fibre separated base-$4$ carry discrepancy for the low binary windows $(T_c^{[n]}(y) \bmod 2, b_4)$ and $(T_c^{[n]}(y) \bmod 4, b_4)$ ($\mathrm{TV} = 0$, Walsh $L^2 = 0$ on translate fibres of size $2^4$ spanning modulus $2^{n+4}$, all odd $c$); the dashed vermilion line with squares marks the tautological bit-$2$ self-overlap $\mathrm{TV} = 1/2$ (\nolinkurl{bit2_overlap_joint_tv_eq_half}, independent of $c$ and the dynamics). For illustrative finite-window context on $[1, 1 + 2^n)$ ($c = 1$), the ballot-conditioned curves plot the total-variation distance between the empirical joint law of $(b_4, V_s)$ on the ballot-surviving subset and the semi-uniform product $(\text{marginal of } b_4) \otimes \mathrm{Unif}(\{0, 1\}^s)$ (distinct from full-uniform \nolinkurl{tvDistUnif}): dash-dotted sky-blue circles track $(b_4, V_1)$ decaying from $0.2500$ ($n = 6$) to $0.0272$ ($n = 14$), while dotted gold triangles track $(b_4, V_3)$ locking onto $0.5000$ for all $n \ge 10$ (reflecting the dynamical $4 \mid y$ link \nolinkurl{bit2_overlap_eq_base4Carry_mod_two}). At the top, the purple curve overlays exact mod-$3^2$ maximal non-trivial Fourier magnitudes on the surviving set across $c = 1$ (purple diamonds), $c = 5$ (black open circles), and $c = 7$ (gold crosses), collapsing onto one curve with max spread $2.2 \times 10^{-16}$ (an elementary unit-rescaling consequence of same-$c$ $x$-annihilation confirmed numerically; cross-$c$ spectral invariance itself is not part of the Lean contract).
+\textbf{(C) Non-Aligned Remainder Sharpness and $4\times$ Threshold Reduction (\texttt{PT \#342}):} Grouped bar chart across lookahead $s \in \{1, 2, 3, 4\}$ (vertical axis $M/L \in [0, 41]$, ticks every $5$, $L = 2^{n+s}$) comparing \texttt{PT \#341}'s baseline sufficient threshold $(1 - 2^{-c_* s})^{-1}$ (hatched sky-blue: $29.33, 14.92, 10.12, 7.72$) against \texttt{PT \#342}'s $4\times$ smaller smooth concave sufficient threshold (solid teal: $7.33, 3.73, 2.53, 1.93$, matching Lean brackets $[7.3, 7.4]$, $[3.7, 3.8]$, $[2.5, 2.6]$, $[1.9, 2.0]$). The vermilion star marks the pure-kernel separation witness at $n = 2, s = 2, m = 100$ ($M/L = 6.25$), where \texttt{PT \#342} certifies $\mathrm{superCramerFactor} < 1$ while \texttt{PT \#341} exceeds $1$. The upper-right inset ($m \in [16, 32]$, $n = 2, s = 2, L = 16$, TV in $[0, 0.235]$) compares \nolinkurl{smoothConcaveTVBound} (dashed blue), \nolinkurl{exactExtremeTVBound} (solid teal), and exact empirical TV for $c \in \{1, 5, 7\}$ ($x_0 = 1$), highlighting the two universal $\mathrm{ratio} = 1$ sharpness diamonds at $m = 17$ ($\mathrm{TV} = 3/68 \approx 0.0441$) and $m = 31$ ($\mathrm{TV} = 3/124 \approx 0.0242$).}
 \label{fig:pt_interval_compression}
 \end{figure}
 
 Every panel of Figure~\ref{fig:pt_interval_compression} directly anchors the formal theory of Sections~\ref{sec:pt340}--\ref{sec:pt342}:
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
   \item \textbf{Panel~(A) (Uniform Cram\'er Compression and $U(n)/n \to 0$):} Figure~\ref{fig:pt_interval_compression}(A) contrasts the constant per-step Cram\'er saving rate $c_* = 0.050044$ (Theorem~2.1, approached tightly from above by the exact finite-$n$ binomial survival rate identically for every translate $x_0$ and odd $c$) against the monotonic power-law decay of $U(n)/n$ inside Lean's $(\ln n)/n$ and $2/\sqrt{n}$ squeeze bounds (Theorem~3.2(1)), clarifying immediately why $e^{-c U(n)}$ cannot shift the exponential rate above $c_*$.
-  \item \textbf{Panel~(B) (Separated Carries, Bit-$2$ Wall, and Mod-$3^k$ Invariance):} Figure~\ref{fig:pt_interval_compression}(B) separates the four distinct regimes of Theorem~3.1 into non-overlapping vertical bands: exact $\mathrm{TV} = 0$ independence of separated base-$4$ carries on $2^{n+4}$-fibres, illustrative finite-window decay of ballot-conditioned $(b_4, V_1)$, exact $\mathrm{TV} = 1/2$ locking at the bit-$2$ overlap boundary ($V_3$ against $b_4$), and $O(1)$ mod-$3^2$ Fourier bias collapsing identically across $c \in \{1, 5, 7\}$ (spread $\le 2.2 \times 10^{-16}$).
-  \item \textbf{Panel~(C) (Non-Aligned $4.0\times$ Reduction and Exact Sharpness):} Figure~\ref{fig:pt_interval_compression}(C) displays the exact $4.0\times$ reduction in $M/L$ thresholds from \texttt{PT \#341} to \texttt{PT \#342} across $s = 1 \dots 4$ (Theorem~4.2), placing the pure-kernel $m = 100$ separation witness ($M/L = 6.25$) cleanly inside the newly opened super-Cram\'er window at $s = 2$, while the inset confirms universal $\mathrm{ratio} = 1$ tightness of \nolinkurl{exactExtremeTVBound} at $m = 17$ ($R = 1$) and $m = 31$ ($R = L - 1$) across $c \in \{1, 5, 7\}$ (Theorem~4.1(3)).
+  \item \textbf{Panel~(B) (Separated Carries, Bit-$2$ Self-Overlap, and Mod-$3^k$ Bias):} Figure~\ref{fig:pt_interval_compression}(B) separates four distinct regimes into non-overlapping vertical bands: exact $\mathrm{TV} = 0$ independence of separated base-$4$ carries against low binary windows on translate fibres of size $2^4$ (spanning modulus $2^{n+4}$), illustrative finite-window decay of ballot-conditioned $(b_4, V_1)$ vs.\ $P_{b_4} \otimes \mathrm{Unif}$, the tautological bit-$2$ self-overlap $\mathrm{TV} = 1/2$ alongside ballot-conditioned $(b_4, V_3)$ locking at $1/2$, and $O(1)$ mod-$3^2$ Fourier bias collapsing across $c \in \{1, 5, 7\}$ (spread $\le 2.2 \times 10^{-16}$, elementary unit-rescaling consequence verified numerically outside the Lean contract).
+  \item \textbf{Panel~(C) (Non-Aligned Remainder Sharpness and $4\times$ Threshold Reduction):} Figure~\ref{fig:pt_interval_compression}(C) displays the $4\times$ smaller sufficient $M/L$ threshold from \texttt{PT \#341} to \texttt{PT \#342} across $s = 1 \dots 4$ (Theorem~4.2), placing the pure-kernel $m = 100$ separation witness ($M/L = 6.25$) cleanly inside the newly opened contraction window at $s = 2$, while the inset confirms universal $\mathrm{ratio} = 1$ tightness of \nolinkurl{exactExtremeTVBound} at $m = 17$ ($R = 1$) and $m = 31$ ($R = L - 1$) across $c \in \{1, 5, 7\}$ (Theorem~4.1(3)).
 \end{itemize}
 
 \subsection{Pure-Mathlib Six-Theorem Comparator Contract}
 \label{sec:comparator}
 
-To allow independent multi-kernel verification without trusting internal project definitions, all six headline results are restated using only Mathlib imports and inline textbook definitions in \ptfile{CompressionChallenge.lean} ($302$ lines, $19{,}491$ bytes, excluded from \texttt{defaultTargets}) and discharged with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{MeasureTheory}, and standard Mathlib axioms \texttt{[propext, Quot.sound, Classical.choice]} in \ptfile{CompressionSolution.lean} ($748$ lines, $45{,}706$ bytes, config \nolinkurl{comparator_compression.json}, verified with exact kernel \texttt{toConstantVal} and \texttt{type} equality across all $6/6$ declarations). Table~\ref{tab:contract} lists all six exported contract declarations.
+To allow independent multi-kernel verification without trusting internal project definitions, all six headline results are restated using only Mathlib imports and inline textbook definitions in \ptfile{CompressionChallenge.lean} ($302$ lines, $19{,}491$ bytes, excluded from \texttt{defaultTargets}) and discharged with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{MeasureTheory}, and standard Mathlib axioms \texttt{[propext, Quot.sound, Classical.choice]} in \ptfile{CompressionSolution.lean} ($748$ lines, $45{,}706$ bytes, config \nolinkurl{comparator_compression.json}; full local import closure across \texttt{CompressionChallenge} and \texttt{CompressionSolution} is $168$ local modules in \nolinkurl{post-tao-density-bridge/lean4/}, including the $19$-module Wu $\kappa = 9$ chain). Exact textual and kernel \texttt{toConstantVal}/\texttt{type} statement parity across all $6/6$ declarations and \texttt{\#print axioms} checks are completed; independent multi-kernel comparator replay is pending prior to external release. Table~\ref{tab:contract} lists all six exported contract declarations.
 
 \begin{table}[htbp]
 \centering
@@ -440,10 +445,10 @@ Contract & Declaration (\texttt{CompressionChallenge.*}) & Machine-Checked Conte
 \midrule
 Theorem 1 & \ptdeclline{CompressionChallenge.lean}{57}{odd_c_parity_word_interval_bijection_and_translate_shift} & Exact single-arc parity-word bijection on $[x_0, x_0 + 2^n)$ and affine translate shift (\texttt{PT \#340}) \\
 Theorem 2 & \ptdeclline{CompressionChallenge.lean}{80}{odd_c_depth_shifted_cramer_interval_compression_uniform} & Uniform-in-translate depth-shifted Cram\'er labelled-image compression (\texttt{PT \#340}) \\
-Theorem 3 & \ptdeclline{CompressionChallenge.lean}{108}{odd_c_separated_base4_carry_independence_and_bit2_wall} & Separated base-$4$ carry exact independence ($\mathrm{TV} = 0$) vs.\ bit-$2$ overlap wall ($\mathrm{TV} = 1/2$) (\texttt{PT \#341}) \\
-Theorem 4 & \ptdeclline{CompressionChallenge.lean}{142}{odd_c_ternary_phase_invariance_kappa9_and_u_sublinear} & Exact mod-$3^k$ odd-$c$ ternary-phase invariance, Wu $\kappa = 9$ carry gap, and $U(n)/n \to 0$ (\texttt{PT \#341}) \\
-Theorem 5 & \ptdeclline{CompressionChallenge.lean}{170}{odd_c_fibre_aligned_super_cramer_and_walsh_tv_interface} & Unconditional fibre-aligned multi-block compression and conditional Walsh/TV upgrade interface (\texttt{PT \#340}--\texttt{\#341}) \\
-Theorem 6 & \ptdeclline{CompressionChallenge.lean}{241}{odd_c_nonaligned_interval_extreme_remainder_and_fourfold_threshold} & Non-aligned extreme-point TV bound, universal $\mathrm{ratio} = 1$ sharpness ($c \in \{1, 5, 7\}$), and smooth concave $4.0\times$ $M/L$ reduction (\texttt{PT \#342}) \\
+Theorem 3 & \ptdeclline{CompressionChallenge.lean}{108}{odd_c_separated_base4_carry_independence_and_bit2_wall} & Separated low-bit vs.\ $b_4$ independence ($\mathrm{TV} = 0$), dynamical $4 \mid y$ bit-$2$ link, and tautological bit-$2$ self-overlap $\mathrm{TV} = 1/2$ (\texttt{PT \#341}) \\
+Theorem 4 & \ptdeclline{CompressionChallenge.lean}{142}{odd_c_ternary_phase_invariance_kappa9_and_u_sublinear} & Exact same-$c$ mod-$3^k$ ternary-phase invariance, Wu $\kappa = 9$ ratio gap ($\mu \le 10$, imported), and $U(n)/n \to 0$ (\texttt{PT \#341}) \\
+Theorem 5 & \ptdeclline{CompressionChallenge.lean}{170}{odd_c_fibre_aligned_super_cramer_and_walsh_tv_interface} & Unconditional fibre-aligned multi-block Cram\'er compression and conditional Walsh/TV upgrade interface (\texttt{PT \#340}--\texttt{\#341}) \\
+Theorem 6 & \ptdeclline{CompressionChallenge.lean}{241}{odd_c_nonaligned_interval_extreme_remainder_and_fourfold_threshold} & Non-aligned extreme-point TV bound, universal $\mathrm{ratio} = 1$ sharpness (certified for $c \in \{1, 5, 7\}$), $4\times$ smaller sufficient $M/L$ threshold, and $m = 100$ witness (\texttt{PT \#342}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -452,12 +457,12 @@ Theorem 6 & \ptdeclline{CompressionChallenge.lean}{241}{odd_c_nonaligned_interva
 \label{sec:repro}
 
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Honest scope boundaries:} We reiterate \texttt{collatz\_conjecture\_closed = false} and \texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}. All theorems apply uniformly to $3x + 5$ (which admits certified positive cycles $\{1, 5, 19, 23\}$) and cannot rule out non-trivial cycles on $3x + 1$. Pushing the global fixed-barrier exponent unconditionally past $c_* \approx 0.05004447$ in Lean~4 remains open and requires breaking mod-$3^k$ odd-$c$ invariance with exponential-in-$n$ cancellation beyond $e^{-c U(n)}$.
-  \item \textbf{Independent verification commands:} From the repository root at release \texttt{v1.92.0} (Apache-2.0 licence, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}):
+  \item \textbf{Honest scope boundaries:} We reiterate \texttt{collatz\_conjecture\_closed = false} and \texttt{unconditional\_c\_prime\_gt\_cramer\_achieved = false}. All theorems apply uniformly to $3x + 5$, which admits four distinct positive shortcut cycles with minima $1, 5, 19, 23$, namely $(1 \to 4 \to 2 \to 1)$, $(5 \to 10 \to 5)$, $(19 \to 31 \to 49 \to 76 \to 38 \to 19)$, and $(23 \to 37 \to 58 \to 29 \to 46 \to 23)$ (the $19$-cycle $T_5^{[5]}(19) = 19$ is kernel-certified in Contract Theorem~2), and therefore cannot rule out non-trivial cycles on $3x + 1$. Pushing the global fixed-barrier exponent unconditionally past $c_* \approx 0.05004447$ in Lean~4 remains open; heuristically, the formalised facts in Section~\ref{sec:pt341} suggest that doing so requires exponential-in-$n$ cancellation beyond $e^{-c U(n)}$ that breaks mod-$3^k$ odd-$c$ symmetry.
+  \item \textbf{Independent verification commands:} From the repository root at release \texttt{v1.92.0} (Apache-2.0 licence, pre-tag Lean source commit \texttt{e031e1053f46}, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}):
   \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
-    \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build OddCFrontier CompressionSolution} followed by \nolinkurl{python3 ../simulations/verify_lean4_kernel.py --incremental} ($342/342$ principal declarations audited, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
-    \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake comparator --config comparator_compression.json --paranoid} (independent multi-kernel verification of \texttt{CompressionChallenge} against \texttt{CompressionSolution}; local $5/5$ comparator receipt generated on macOS and $6/6$ Linux \texttt{bubblewrap --paranoid} CI configured in \nolinkurl{.github/workflows/lean-comparator.yml}).
-    \item \nolinkurl{python3 post-tao-density-bridge/simulations/generate_posttao_interval_compression_figure.py} (regenerates Figure~\ref{fig:pt_interval_compression} at $300 \times 300\;\mathrm{DPI}$, zero AST loops, zero AST comprehensions).
+    \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build OddCFrontier CompressionSolution} followed by \nolinkurl{python3 ../simulations/verify_lean4_kernel.py --incremental} ($342/342$ principal milestone declarations in \nolinkurl{KernelVerification/Part1.lean}--\nolinkurl{Part3.lean} audited, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
+    \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake comparator --config comparator_compression.json --paranoid} (statement-level parity and \texttt{\#print axioms} check completed; local macOS multi-kernel replay generating \nolinkurl{COMPARATOR_COMPRESSION_AUDIT_LOG.json} and $6/6$ Linux \texttt{bubblewrap --paranoid} CI replay configured in \nolinkurl{.github/workflows/lean-comparator.yml} are pending prior to external release).
+    \item \nolinkurl{python3 post-tao-density-bridge/simulations/generate_posttao_interval_compression_figure.py} (regenerates Figure~\ref{fig:pt_interval_compression} at $300\;\mathrm{DPI}$, zero AST loops, zero AST comprehensions).
   \end{itemize}
 \end{enumerate}
 
@@ -477,7 +482,13 @@ J.~C.~Lagarias.
 \newblock \emph{The American Mathematical Monthly}, 92(1):3--23, 1985.
 \newblock \url{https://doi.org/10.1080/00029890.1985.11971528}
 
-\bibitem{tao2019}
+\bibitem{wu2003}
+Q.~Wu.
+\newblock On the linear independence measure of logarithms of rational numbers.
+\newblock \emph{Mathematics of Computation}, 72(242):901--911, 2003.
+\newblock \url{https://doi.org/10.1090/S0025-5718-02-01442-4}
+
+\bibitem{tao2022}
 T.~Tao.
 \newblock Almost all orbits of the Collatz map attain almost bounded values.
 \newblock \emph{Forum of Mathematics, Pi}, 10:e12, 2022.
@@ -498,7 +509,7 @@ L.~de~Moura and S.~Ullrich.
 \bibitem{rstation-collatz-529}
 I.~Pang.
 \newblock Lean 4 formalisation of the sharp one-window Terras--Cram\'er fixed-barrier ceiling for literal $3n + 1$ and all odd $c$, with multi-window quartic and Coset--Parseval obstructions.
-\newblock rStation \texttt{r/collatz} paper \texttt{collatz\_529} v1 (accepted 2027-01-01T05:36:52Z UTC), 2027.
+\newblock rStation \texttt{r/collatz} paper \texttt{collatz\_529} v1 (accepted \texttt{2027-01-01T05:36:52Z}), 2027.
 \newblock \url{https://rstation.ai/problems/collatz/papers/529/v1}
 
 \bibitem{collatz-lean4-draft-manuscripts}
@@ -518,6 +529,12 @@ H.~Nashida.
 \newblock \nolinkurl{collatz-generalized-natural-density}: Lean 4 formalisation of natural-density power saving for Gon\c{c}alves--Greenfeld--Madrid maps.
 \newblock Zenodo, September 2026.
 \newblock \url{https://doi.org/10.5281/zenodo.22986677}
+
+\bibitem{shaik2026-polylog}
+I.~A.~Shaik.
+\newblock Polylogarithmic descent for almost all Collatz orbits in natural density.
+\newblock Zenodo preprint (\texttt{SSRN 7290240}, \texttt{aiXiv:2610.02411}), October 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.23132901}
 
 \bibitem{banthia2026-density-local}
 R.~Banthia.
@@ -558,4 +575,4 @@ J.~Avitia (\texttt{jivatmanx}).
 \end{thebibliography}
 
 \end{document}
-% APAF Bioinformatics | ODD_C_INTERVAL_COMPRESSION_AND_SEPARATED_CARRIES.tex | Approved | 2027-01-01
+% APAF Bioinformatics | ODD_C_INTERVAL_COMPRESSION_AND_SEPARATED_CARRIES.tex | Approved | 2027-01-02

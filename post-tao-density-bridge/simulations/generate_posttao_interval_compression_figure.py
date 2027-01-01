@@ -21,6 +21,7 @@ Scope notice:
 """
 from __future__ import annotations
 
+import argparse
 import functools
 import math
 import pathlib
@@ -239,7 +240,7 @@ def _draw_panel_a(ax: plt.Axes) -> None:
         color=OI_TEAL,
         lw=2.2,
         ls="-",
-        label=r"PT #340 uniform Cramér rate $c_* = 0.050044$",
+        label=r"Uniform Cramér rate $c_* = 0.050044$",
         zorder=4,
     )
     ax.plot(
@@ -261,7 +262,7 @@ def _draw_panel_a(ax: plt.Axes) -> None:
         color=OI_BLUE,
         lw=2.2,
         ls="-",
-        label=r"PT #341 scale ratio $U(n)/n \to 0$ (zero bump over $c_*$)",
+        label=r"Scale ratio $U(n)/n \to 0$ (zero bump over $c_*$)",
         zorder=5,
     )
     ax.plot(
@@ -313,7 +314,7 @@ def _draw_panel_a(ax: plt.Axes) -> None:
     ax.text(
         0.03,
         0.035,
-        "PT #340 uniform translate envelope:\n"
+        "Uniform-in-translate envelope:\n"
         r"$\forall$ odd $c, 3 \nmid c,\; \forall x_0, J \geq 1:$" "\n"
         r"$G_{nJ}(S_{n,J}(x_0)) \leq 2^{\mathrm{shift}(1)}\,2^{(1 - c_*)n}$" "\n"
         "unconditional_c_prime_gt_cramer_achieved\n"
@@ -385,7 +386,7 @@ def _draw_panel_b(ax: plt.Axes) -> None:
         ls="--",
         marker="s",
         markersize=4.4,
-        label=r"PT #341 fibre bit-2 overlap wall: $\mathrm{TV} = 1/2$ ($\forall$ odd $c$)",
+        label=r"Fibre bit-2 self-overlap (tautology): $\mathrm{TV} = 1/2$ ($\forall$ odd $c$)",
         zorder=5,
     )
     ax.plot(
@@ -396,7 +397,7 @@ def _draw_panel_b(ax: plt.Axes) -> None:
         ls=":",
         marker="^",
         markersize=4.3,
-        label=r"Ballot-cond. $(b_4, V_3)$ on $[1, 2^n{+}1)$ (locks at $1/2$)",
+        label=r"Ballot $(b_4, V_3)$ vs. $P_{b_4}\!\otimes\!\mathrm{Unif}$ on $[1, 2^n{+}1)$ (locks at $1/2$)",
         zorder=4,
     )
     ax.plot(
@@ -407,7 +408,7 @@ def _draw_panel_b(ax: plt.Axes) -> None:
         ls="-.",
         marker="o",
         markersize=4.2,
-        label=r"Ballot-cond. $(b_4, V_1)$ on $[1, 2^n{+}1)$ (finite-window decay)",
+        label=r"Ballot $(b_4, V_1)$ vs. $P_{b_4}\!\otimes\!\mathrm{Unif}$ on $[1, 2^n{+}1)$ (decay)",
         zorder=4,
     )
     ax.plot(
@@ -418,12 +419,12 @@ def _draw_panel_b(ax: plt.Axes) -> None:
         ls="-",
         marker="o",
         markersize=4.6,
-        label=r"PT #341 fibre separated $(V_1, b_4)$ & $(V_2, b_4)$: $\mathrm{TV} = 0$",
+        label=r"Fibre separated $(T_c^{[n]}\,\mathrm{mod}\,2, b_4)$ & $(\mathrm{mod}\,4, b_4)$: $\mathrm{TV} = 0$",
         zorder=6,
     )
 
     ax.annotate(
-        f"Exact odd-c invariance (surviving set)\n(c = 1, 5, 7 spread = {max_spread:.1e})",
+        f"Cross-c mod-9 collapse (numerical)\n(c = 1, 5, 7 spread = {max_spread:.1e})",
         xy=(10.0, float(bias_c1[4])),
         xytext=(10.4, 0.815),
         fontsize=6.0,
@@ -436,7 +437,7 @@ def _draw_panel_b(ax: plt.Axes) -> None:
     ax.text(
         14.1,
         0.462,
-        r"Bit-2 collision floor ($\mathrm{TV} = 1/2$)",
+        r"Bit-2 self-overlap ($\mathrm{TV} = 1/2$)",
         fontsize=6.0,
         fontweight="bold",
         color=OI_ORANGE,
@@ -444,10 +445,10 @@ def _draw_panel_b(ax: plt.Axes) -> None:
         va="top",
     )
     ax.annotate(
-        r"Exact Walsh $L^2 = 0,\; \mathrm{TV} = 0$ on $2^{n+4}$-fibres",
+        r"Exact Walsh $L^2 = 0,\; \mathrm{TV} = 0$ on size-$2^4$ fibres (mod $2^{n+4}$)",
         xy=(11.0, 0.0),
-        xytext=(11.3, 0.21),
-        fontsize=5.9,
+        xytext=(10.7, 0.21),
+        fontsize=5.65,
         fontweight="bold",
         color=OI_TEAL,
         ha="center",
@@ -461,7 +462,7 @@ def _draw_panel_b(ax: plt.Axes) -> None:
     ax.set_yticks([0.0, 0.2, 0.4, 0.5, 0.6, 0.8])
     ax.set_xlabel(r"Step horizon $n$ (integer steps)")
     ax.set_ylabel(r"Total variation distance / Fourier magnitude")
-    ax.set_title(r"Separated Carries, Bit-2 Wall, & Mod-$3^k$ Invariance")
+    ax.set_title(r"Separated Carries, Bit-2 Self-Overlap, & Mod-$3^k$ Bias")
     ax.legend(
         loc="upper center",
         bbox_to_anchor=(0.48, -0.19),
@@ -489,7 +490,7 @@ def _draw_panel_c(ax: plt.Axes) -> None:
         edgecolor=OI_BLACK,
         lw=0.85,
         hatch="//",
-        label=r"PT #341 threshold $M/L = (1 - 2^{-c_* s})^{-1}$",
+        label=r"Baseline sufficient $M/L = (1 - 2^{-c_* s})^{-1}$",
         zorder=3,
     )
     ax.bar(
@@ -500,7 +501,7 @@ def _draw_panel_c(ax: plt.Axes) -> None:
         alpha=0.88,
         edgecolor=OI_BLACK,
         lw=0.85,
-        label=r"PT #342 smooth concave threshold $M/L$ (exact $4.0\times$ lower)",
+        label=r"Smooth concave sufficient $M/L$ ($4\times$ lower)",
         zorder=3,
     )
 
@@ -544,7 +545,7 @@ def _draw_panel_c(ax: plt.Axes) -> None:
         zorder=7,
     )
     ax.annotate(
-        "m = 100 witness:\nPT #342 < 1\nPT #341 > 1",
+        "m = 100 witness:\nSmooth < 1\nBaseline > 1",
         xy=(2.0, 6.25),
         xytext=(2.70, 15.2),
         fontsize=5.8,
@@ -610,9 +611,9 @@ def _draw_panel_c(ax: plt.Axes) -> None:
     ax.set_xticks([1, 2, 3, 4])
     ax.set_xticklabels(["s = 1\n[7.3, 7.4]", "s = 2\n[3.7, 3.8]", "s = 3\n[2.5, 2.6]", "s = 4\n[1.9, 2.0]"])
     ax.set_yticks([0, 5, 10, 15, 20, 25, 30, 35])
-    ax.set_xlabel(r"Lookahead bits $s$ (with certified PT #342 $M/L$ bracket)")
+    ax.set_xlabel(r"Lookahead bits $s$ (with certified smooth $M/L$ bracket)")
     ax.set_ylabel(r"Threshold ratio $M / L$ ($L = 2^{n+s}$)")
-    ax.set_title(r"PT #342 Non-Aligned $4.0\times$ Reduction & Sharpness")
+    ax.set_title(r"Non-Aligned Remainder Sharpness & $4\times$ Threshold Reduction")
     ax.legend(
         loc="upper center",
         bbox_to_anchor=(0.48, -0.22),
@@ -624,7 +625,7 @@ def _draw_panel_c(ax: plt.Axes) -> None:
     _panel_tag(ax, "(C)")
 
 
-def _build_fig_pt_3() -> pathlib.Path:
+def _build_fig_pt_3(out_path: pathlib.Path = OUT_PATH) -> pathlib.Path:
     fig, axes = plt.subplots(1, 3, figsize=(17.6, 5.95))
     fig.subplots_adjust(left=0.055, right=0.985, wspace=0.33, bottom=0.27, top=0.83)
 
@@ -633,26 +634,41 @@ def _build_fig_pt_3() -> pathlib.Path:
     _draw_panel_c(axes[2])
 
     fig.suptitle(
-        r"Odd-$c$ Uniform Interval Compression, Separated Base-4 Carry Decoupling vs. Bit-2 Wall, "
-        r"and Non-Aligned $4.0\times$ Remainder Sharpness (PT #340-#342)",
-        fontsize=11.5,
+        r"Odd-$c$ Uniform Interval Compression, Separated Base-4 Carry Decoupling, "
+        r"and Non-Aligned Remainder Sharpness ($4\times$ Threshold Reduction)",
+        fontsize=11.3,
         fontweight="bold",
         y=0.965,
     )
-    FIG_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT_PATH, dpi=300, bbox_inches="tight", pad_inches=0.14)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.14)
     plt.close(fig)
-    return OUT_PATH
+    return out_path
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Generate 300 DPI Paper 4 figure (ID-free publication labels by default)."
+    )
+    parser.add_argument(
+        "--out",
+        type=pathlib.Path,
+        default=OUT_PATH,
+        help="Destination PNG path",
+    )
+    parser.add_argument(
+        "--public",
+        action="store_true",
+        help="Explicitly select public ID-free labels (already enabled by default).",
+    )
+    args = parser.parse_args()
     _configure_style()
-    out = _build_fig_pt_3()
-    print(f"Generated {out.relative_to(REPO_ROOT)} ({out.stat().st_size:,} bytes)")
+    out = _build_fig_pt_3(args.out)
+    print(f"Generated {out} ({out.stat().st_size:,} bytes)")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# APAF Bioinformatics | generate_posttao_interval_compression_figure.py | Approved | 2027-01-01
+# APAF Bioinformatics | generate_posttao_interval_compression_figure.py | Approved | 2027-01-02
