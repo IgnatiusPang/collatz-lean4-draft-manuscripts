@@ -578,6 +578,17 @@ def _five_x_step(n: int) -> int:
     return n // 2 if n % 2 == 0 else (5 * n + 1) // 2
 
 
+def _quartic_exact_opt() -> Tuple[float, float]:
+    p0 = math.log(2.0) / math.log(3.0)
+    a = -(1.0 - p0)
+    b = 6.0 * p0 - 3.0
+    c = p0
+    t_opt = (-b - math.sqrt(b * b - 4.0 * a * c)) / (2.0 * a)
+    lam_opt = math.sqrt(t_opt)
+    val_opt = 0.75 - 0.25 * math.log2(1.0 + 6.0 * t_opt + t_opt * t_opt) + p0 * math.log2(lam_opt)
+    return lam_opt, val_opt
+
+
 def _orbit_min_capped(step_fn, n: int, steps: int = 260) -> int:
     def _advance(state: Tuple[int, int], _idx: int) -> Tuple[int, int]:
         cur, mn = state
@@ -597,7 +608,7 @@ def _draw_fig2_panel_a(ax: plt.Axes) -> None:
         "Banthia 1/312\n(Lean 4)",
         "Ours PT #331\nTier 1 (Lean 4)",
         "Ours PT #332\nTier 2 (Lean 4)",
-        "Ours PT #337\nTier 3 (4-kernel)",
+        "Ours PT #337\n" r"Tier 3 (lim $c_* - \varepsilon$)",
         "collatz_102\n(Prose)",
         "Avitia 448\n(Prose, eff.)",
         "collatz_498\n(Prose, ineff.)",
@@ -643,7 +654,7 @@ def _draw_fig2_panel_a(ax: plt.Axes) -> None:
         )
         txt = f"{vals[idx]:.2e}" if vals[idx] < 1e-3 else f"{vals[idx]:.5f}"
         if idx == 4:
-            txt = f"{vals[idx]:.6f}\n(14,273x)"
+            txt = f"lim {vals[idx]:.6f}\n(14,273x)"
         ax.text(
             vals[idx] * 1.18,
             y_pos[idx],
@@ -681,14 +692,14 @@ def _draw_fig2_panel_a(ax: plt.Axes) -> None:
     ax.set_title("2026 Fixed-Barrier Ladder vs. Lundberg Cliff")
     ax.legend(
         handles=[
-            Patch(facecolor=OI_BLUE, edgecolor=OI_BLACK, alpha=0.80, label="Lean 4 (0 axioms)"),
-            Patch(facecolor=OI_TEAL, edgecolor=OI_BLACK, alpha=0.88, label="PT #337 (4/4 kernels)"),
+            Patch(facecolor=OI_BLUE, edgecolor=OI_BLACK, alpha=0.80, label="Lean 4 (std. axioms)"),
+            Patch(facecolor=OI_TEAL, edgecolor=OI_BLACK, alpha=0.88, label=r"PT #337 (lim $c_*$, 3 impl./4 checks)"),
             Patch(facecolor=OI_GOLD, edgecolor=OI_BLACK, alpha=0.78, hatch="//", label="Unformalised prose"),
         ],
         loc="upper center",
         bbox_to_anchor=(0.48, -0.18),
-        ncol=3,
-        fontsize=6.2,
+        ncol=2,
+        fontsize=6.1,
         frameon=True,
         framealpha=0.96,
         columnspacing=0.8,
@@ -705,17 +716,18 @@ def _draw_fig2_panel_b(ax: plt.Axes) -> None:
     idx_opt = int(np.argmax(c_eff))
     lam_opt = float(lams[idx_opt])
     val_opt = float(c_eff[idx_opt])
+    lam_exact, val_exact = _quartic_exact_opt()
 
-    ax.plot(lams, c_eff, color=OI_PURPLE, linewidth=2.2, label=r"Un-excised quartic $c_{\mathrm{eff}}(\lambda)$ (PT #339)")
-    ax.axhline(c_star, color=OI_TEAL, linestyle="-", linewidth=1.8, label=r"1-window ceiling $c_* = 0.050044$ (PT #337)")
+    ax.plot(lams, c_eff, color=OI_PURPLE, linewidth=2.2, label=r"Un-excised quartic $c_{\mathrm{eff}}^{(4)}(\lambda)$ (PT #339)")
+    ax.axhline(c_star, color=OI_TEAL, linestyle="-", linewidth=1.8, label=r"Limiting 1-window $c_* = 0.050044$ (PT #337)")
     ax.axhline(0.05, color=OI_BLUE, linestyle=":", linewidth=1.5, label=r"Rational tier $1/20 = 0.050000$ (PT #337)")
-    ax.axhspan(val_opt, c_star, color=OI_ORANGE, alpha=0.14, label="Un-excised shortfall band")
+    ax.axhspan(val_exact, c_star, color=OI_ORANGE, alpha=0.14, label="Un-excised shortfall band")
     ax.scatter([lam_opt], [val_opt], color=OI_ORANGE, s=48, zorder=5, edgecolor=OI_BLACK, linewidth=0.8)
     ax.annotate(
-        f"Exact optimum\n$\\lambda = {lam_opt:.4f}$\n$c_{{eff}} = {val_opt:.5f} < 1/20$",
+        f"Sampled maximum (320-pt grid)\n$\\lambda = {lam_opt:.4f}$ (exact ${lam_exact:.4f}$)\n$c_{{\\mathrm{{eff}}}}^{{(4)}} = {val_opt:.5f} < 4854/10^5$",
         xy=(lam_opt, val_opt),
-        xytext=(1.02, 0.0365),
-        fontsize=6.7,
+        xytext=(0.97, 0.0392),
+        fontsize=6.35,
         fontweight="bold",
         color=OI_ORANGE,
         arrowprops={"arrowstyle": "->", "color": OI_ORANGE, "lw": 1.1},
@@ -777,20 +789,20 @@ def _draw_fig2_panel_c(ax: plt.Axes) -> None:
     surv_c3 = np.array(tuple(map(lambda b: float(np.mean(mins_c3 > b)), n0_grid)))
     surv_5x = np.array(tuple(map(lambda b: float(np.mean(mins_5x > b)), n0_grid)))
 
-    ax.plot(n0_grid, surv_5x, color=OI_ORANGE, linestyle="--", marker="^", markersize=4.5, linewidth=1.8, label=r"5x+1 foil (drift $+0.322$)")
-    ax.plot(n0_grid, surv_c3, color=OI_PURPLE, linestyle="-.", marker="s", markersize=4.2, linewidth=1.8, label=r"3x+3 foil ($3 \mid c$ ideal)")
-    ax.plot(n0_grid, surv_c5, color=OI_TEAL, linestyle="-", marker="o", markersize=4.5, linewidth=2.0, label=r"3x+5 (PT #337 + $\{19, 23\}$ traps)")
-    ax.plot(n0_grid, surv_c1, color=OI_BLUE, linestyle="-", marker="D", markersize=4.3, linewidth=2.1, label=r"3x+1 literal (PT #337 target)")
+    ax.plot(n0_grid, surv_5x, color=OI_ORANGE, linestyle="--", marker="^", markersize=4.5, linewidth=1.8, label=r"5x+1 foil ($H{=}120$; 1,743 unres.)")
+    ax.plot(n0_grid, surv_c3, color=OI_PURPLE, linestyle="-.", marker="s", markersize=4.2, linewidth=1.8, label=r"3x+3 foil ($H{=}200$; $3 \mid c$ ideal)")
+    ax.plot(n0_grid, surv_c5, color=OI_TEAL, linestyle="-", marker="o", markersize=4.5, linewidth=2.0, label=r"3x+5 ($H{=}240$; PT #337 + traps)")
+    ax.plot(n0_grid, surv_c1, color=OI_BLUE, linestyle="-", marker="D", markersize=4.3, linewidth=2.1, label=r"3x+1 literal ($H{=}240$; PT #337)")
 
     ax.axvline(19, color=OI_TEAL, linestyle=":", linewidth=1.2, alpha=0.8)
     ax.axvline(347, color=OI_SLATE, linestyle=":", linewidth=1.1, alpha=0.75)
     ax.text(22, 0.44, "{19, 23}\ncycle step", fontsize=6.4, color=OI_TEAL, fontweight="bold")
-    ax.text(328, 0.25, "347 trap\ncutoff", fontsize=6.3, color=OI_SLATE, ha="right")
+    ax.text(328, 0.24, "347 trap\ncutoff", fontsize=6.3, color=OI_SLATE, ha="right")
     ax.text(
-        485,
-        0.58,
-        "PostTaoChallenge\n4/4 local kernels\n(57,851 decls)",
-        fontsize=6.35,
+        495,
+        0.79,
+        "Illustrative finite-horizon\n(not used in Lean proofs)\n$H=240/240/200/120$ steps\nUnres. $\\to$ capped min",
+        fontsize=6.0,
         fontweight="bold",
         ha="right",
         va="center",

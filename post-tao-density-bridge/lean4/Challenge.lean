@@ -30,7 +30,7 @@ lake comparator --config comparator.json --paranoid
   `wall3_q1_closed_ours = false`). The proved exponent `c' ≈ 0.05004447` remains roughly `20x`
   below the `c' = 1` Lundberg cycle-exclusion threshold (`PT #323`).
 - External attribution: Hiroyuki Nashida (`doi:10.5281/zenodo.22986670`, `22986677`, tag `r8`),
-  Raghav Banthia (`anotb/collatz-density-local`, `1 / 312`),
+  Rahil Banthia (`anotb/collatz-density-local`, `1 / 312`),
   Idris Ali Shaik (`SSRN 7290240`, `aiXiv:2610.02411`, `FirstPassageLinearTransport`),
   Lech Mazur (`aiXiv:2609.01706`, ProofAtlas / `Erdos1135`),
   Jaan Allikvere (`doi:10.5281/zenodo.21499244`),
