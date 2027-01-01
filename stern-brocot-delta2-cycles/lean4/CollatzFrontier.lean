@@ -205,6 +205,7 @@ import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
 import CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore
 import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
 import CollatzAnalytic.FixedTotalShellFourRegimePhaseCore
+import CollatzAnalytic.FixedTotalShellCrossTermAndProjectedMixingCore
 
 /-!
 # Active Collatz Frontier (`CollatzFrontier`)

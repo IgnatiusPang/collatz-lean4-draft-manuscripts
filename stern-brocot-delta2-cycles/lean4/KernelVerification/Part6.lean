@@ -12,6 +12,7 @@ import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
 import CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore
 import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
 import CollatzAnalytic.FixedTotalShellFourRegimePhaseCore
+import CollatzAnalytic.FixedTotalShellCrossTermAndProjectedMixingCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -52,6 +53,13 @@ reached `798` lines), auditing:
   sub-Poissonian anti-clustering `< <-> p + 1 <= s` and `O(s^{-2})` decay, all-`n`
   coset-orthogonal diagonal `p`-cancellation convex average and short-excess exact Poisson
   identity for `n <= s < n + p - 1`, and sharp four-regime exponential discrimination).
+- `#764` (`FixedTotalShellCrossTermBase`, `FixedTotalShellProjectedMixingBase`,
+  `FixedTotalShellCrossTermAndProjectedMixingCore`:
+  unconditional diagonal plus same-coset cross decomposition of `shellPrimL2Sq`, short-excess
+  cross vanishing, `n = 3` Ramanujan-sum evaluation and `s = p + 2` exact dichotomy
+  (`p = 3, s = 5 -> -1/3`; `p = 5, s = 7 -> 0`), period-block Cauchy-Schwarz bound,
+  projected `m < n` level-stratified Parseval `L^2 -> L^1` mixing and atom floor, and
+  zero-Jacobian projected shell mixture bridge).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -408,5 +416,53 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.shellFullL2Sq_frozen_p3_a2_blowup
 #check @CollatzAnalytic.sb763_fixed_total_shell_dead_coset_and_anticluster_core
 #print axioms CollatzAnalytic.sb763_fixed_total_shell_dead_coset_and_anticluster_core
+
+-- Standalone Unconditional Track 1 (Wall 3 F2-A & F2-B) Fixed-Total Shell Same-Coset Cross-Term Decomposition, Period-Block CS Bound, n = 3 s = p + 2 Dichotomy, and Projected m < n L^2 -> L^1 Mixing Core (#764, 3 files <= 649L: 649/558/495L)
+#check @CollatzAnalytic.shellPrimL2SqDiag
+#check @CollatzAnalytic.sameCosetCrossPairs
+#check @CollatzAnalytic.shellCrossModeSum
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross
+#check @CollatzAnalytic.shellPrimL2SqDiag_c_invariance
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_c_invariance
+#check @CollatzAnalytic.shellPrimL2Sq_eq_diag_add_same_coset_cross
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_eq_zero_of_excess_lt
+#check @CollatzAnalytic.shellPrimL2Sq_n3_decomp
+#check @CollatzAnalytic.shellPrimL2Sq_n3_cross_eq_zero_of_lt
+#check @CollatzAnalytic.ramanujan_sum_unitModPPow_two
+#check @CollatzAnalytic.shell_n2_lift_pair_ramanujan_sum
+#check @CollatzAnalytic.abs_shellPrimL2SqSameCosetCross_le_pairwise
+#check @CollatzAnalytic.shellPrimL2Sq_le_period_block_mul_diag
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_le_period_block_mul_diag
+#check @CollatzAnalytic.shellModProjCountP
+#check @CollatzAnalytic.shellModProjProbP
+#check @CollatzAnalytic.shellModProjProbP_eq_shellProjProbP
+#check @CollatzAnalytic.shellModProjProbP_self_eq_shellProbP
+#check @CollatzAnalytic.shellProjProbP_proj_compat
+#check @CollatzAnalytic.sum_shellModProjCountP_eq_choose
+#check @CollatzAnalytic.sum_shellModProjProbP_eq_one
+#check @CollatzAnalytic.shellModProjCountP_c_twist_conjugacy
+#check @CollatzAnalytic.shellModProjProbP_c_twist_conjugacy
+#check @CollatzAnalytic.shellProjFourierP
+#check @CollatzAnalytic.shellProjFullL2ExcessSq
+#check @CollatzAnalytic.shellProjPrimL2SqAtLevel
+#check @CollatzAnalytic.shellProjL1Dist
+#check @CollatzAnalytic.shellProjFourierP_eq_shellFourierP
+#check @CollatzAnalytic.shellProjFourierP_c_twist
+#check @CollatzAnalytic.shellProj_c_invariance
+#check @CollatzAnalytic.shellProjFullL2ExcessSq_eq_sum_levels
+#check @CollatzAnalytic.shellProjL1Dist_le_sqrt_excess
+#check @CollatzAnalytic.shellModProjProbP_atom_floor
+#check @CollatzAnalytic.sameCosetCrossPairs_n2_p_add_two
+#check @CollatzAnalytic.shellPrimL2Sq_n3_cross_at_p_add_two
+#check @CollatzAnalytic.tiltedProjectedSyracuseLawP
+#check @CollatzAnalytic.tiltedProjectedSyracuseLawP_eq_sum_tiltedSyracuseLawP
+#check @CollatzAnalytic.shell_proj_window_floor_implies_mixture_floor
+#check @CollatzAnalytic.shell_proj_excess_window_implies_mixture_floor
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_p3_n2_s5
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_p5_n2_s7
+#check @CollatzAnalytic.sb764_witness_p3_nonvacuous
+#check @CollatzAnalytic.sb764_witness_p5_nonvacuous
+#check @CollatzAnalytic.sb764_fixed_total_shell_cross_term_and_projected_mixing_core
+#print axioms CollatzAnalytic.sb764_fixed_total_shell_cross_term_and_projected_mixing_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2027-01-01 -/
