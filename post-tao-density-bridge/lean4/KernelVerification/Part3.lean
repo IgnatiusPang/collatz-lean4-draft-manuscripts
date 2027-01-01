@@ -137,11 +137,13 @@ import PostTaoBridge.OddCIntervalCompressionBase
 import PostTaoBridge.OddCIntervalCompressionCore
 import PostTaoBridge.OddCIntervalCompressionCarryBase
 import PostTaoBridge.OddCIntervalCompressionSuperCramerCore
+import PostTaoBridge.OddCIntervalCompressionNonAlignedBase
+import PostTaoBridge.OddCIntervalCompressionNonAlignedCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#340`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#342`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -591,5 +593,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Odd-c Separated Base-4 Carry Algebra, 2^s-Block Walsh-Fourier Character Factorisation, Bit-2 Overlap TV = 1/2 Boundary, Two-Log Wu kappa = 9 Carry-Gap Bridge, & Decoupled Super-Cramer Interval Compression (PT #341, credits hailstone_trio / rStation collatz_518, Zero MeasureTheory)
 #check @PostTaoBridge.OddCIntervalCompressionSuperCramerCore.pt341_odd_c_separated_carry_super_cramer_core
 #print axioms PostTaoBridge.OddCIntervalCompressionSuperCramerCore.pt341_odd_c_separated_carry_super_cramer_core
+
+-- Unconditional Odd-c Non-Aligned Interval Block-Remainder Decomposition, Box-Constrained Exact Discrete Extreme-Point TV Bound (ratio = 1 Sharpness at R = 1 and R = L - 1), Smooth Concave 4x Envelope, Non-Aligned Labelled-Image Compression, Exact 4x Super-Cramer M/L Threshold Reduction, & Pure-Kernel c = 1, 5, 7 Witnesses (PT #342, credits hailstone_trio / rStation collatz_518, Zero MeasureTheory)
+#check @PostTaoBridge.OddCIntervalCompressionNonAlignedCore.pt342_odd_c_nonaligned_interval_remainder_core
+#print axioms PostTaoBridge.OddCIntervalCompressionNonAlignedCore.pt342_odd_c_nonaligned_interval_remainder_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2027-01-01 -/

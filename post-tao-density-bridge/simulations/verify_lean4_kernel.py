@@ -1,14 +1,14 @@
 """End-to-End Lean 4 Kernel Compiler & Axiom Auditor (`post-tao-density-bridge`).
 
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
-1. Checks exact disk parity across all 314 `.lean` targets (308 library modules +
+1. Checks exact disk parity across all 319 `.lean` targets (312 library modules +
    `PostTaoCore.lean`, `OddCFrontier.lean`, `KernelVerification/Part1..Part3.lean`,
-   and `KernelVerification.lean`).
+   `KernelVerification.lean`, and `Solution.lean`).
 2. Supports three fast modes:
-   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`341/341`),
+   - `--incremental`: runs cached parallel `lake build` and audits `Part1..Part3` (`342/342`),
      updating `lean4/AXIOM_AUDIT_LOG.txt`.
    - `--active-only`: runs `lake build OddCFrontier KernelVerification.Part3` and audits only
-     the active frontier (`Part3.lean`, `117` declarations) for rapid iteration.
+     the active frontier (`Part3.lean`, `119` declarations) for rapid iteration.
    - `--rebuild --jobs N`: compiles all targets from source in parallel topological DAG order
      writing `.olean`s, updating `lean4/AXIOM_AUDIT_LOG.txt`.
 3. Asserts that every audited declaration depends strictly on subsets of
@@ -338,6 +338,8 @@ PAPER_TARGETS = (
     "PostTaoBridge/OddCIntervalCompressionCore.lean",
     "PostTaoBridge/OddCIntervalCompressionCarryBase.lean",
     "PostTaoBridge/OddCIntervalCompressionSuperCramerCore.lean",
+    "PostTaoBridge/OddCIntervalCompressionNonAlignedBase.lean",
+    "PostTaoBridge/OddCIntervalCompressionNonAlignedCore.lean",
     "PostTaoCore.lean",
     "OddCFrontier.lean",
     "KernelVerification/Part1.lean",
@@ -557,7 +559,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 341) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 342) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -614,10 +616,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=341)
+        audit_axiom_log(log_txt, expected_count=342)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=341)
+        audit_axiom_log(log_txt, expected_count=342)
     elif args.active_only:
         part3_txt = (lean4_dir / "KernelVerification" / "Part3.lean").read_text(encoding="utf-8")
         expected_p3 = len(re.findall(r"^#print axioms\s+", part3_txt, re.M))
@@ -625,7 +627,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_p3)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=341)
+        audit_axiom_log(log_txt, expected_count=342)
 
 
 if __name__ == "__main__":
