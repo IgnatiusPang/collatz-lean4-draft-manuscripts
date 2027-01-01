@@ -48508,6 +48508,285 @@ CollatzAnalytic.sb765_fixed_total_shell_coarse_fibre_telescoping_core : (∀ (p 
 'CollatzAnalytic.sb765_fixed_total_shell_coarse_fibre_telescoping_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+CollatzAnalytic.headTruncWordResNat : ℕ → ℤ → ℕ → List ℕ → ℕ
+CollatzAnalytic.headSliceMultiplicity : ℕ → ℤ → ℕ → ℕ → ℕ → ℕ → ℕ
+CollatzAnalytic.puncturedCoarseFibreUnits : ℕ → ℕ → ℕ → ℕ → Finset ℕ
+CollatzAnalytic.hypergeomShellWeight : ℕ → ℕ → ℕ → ℕ → ℝ
+@CollatzAnalytic.headTruncWordResNat_c_twist_modEq : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (c : ℤ) (m : ℕ) (u : List ℕ),
+        ↑(CollatzAnalytic.headTruncWordResNat p c m u) ≡ c * ↑(CollatzAnalytic.headTruncWordResNat p 1 m u) [ZMOD
+          ↑p ^ m]
+@CollatzAnalytic.headSliceMultiplicity_c_twist_conjugacy : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {k m sA z : ℕ},
+            1 ≤ k →
+              z ∈ CollatzAnalytic.unitModPPow p m →
+                CollatzAnalytic.headSliceMultiplicity p c k m sA ((c * ↑z).emod (↑p ^ m)).toNat =
+                  CollatzAnalytic.headSliceMultiplicity p 1 k m sA z
+@CollatzAnalytic.shellWordResNat_append_mod_eq : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (c : ℤ) {k m sA : ℕ} {u w' : List ℕ},
+        k ≤ m →
+          m ≤ u.length + w'.length →
+            u.length = k →
+              u.sum = sA →
+                CollatzAnalytic.shellWordResNat p c (u ++ w') % p ^ m =
+                  ((↑(CollatzAnalytic.headTruncWordResNat p c m u) +
+                          ↑p ^ k * ↑(CollatzAnalytic.inv2ModPPow p m) ^ sA *
+                            ↑(CollatzAnalytic.shellWordResNat p c w' % p ^ (m - k))).emod
+                      (↑p ^ m)).toNat
+@CollatzAnalytic.card_puncturedCoarseFibreUnits : ∀ {p k m r : ℕ},
+  Nat.Prime p →
+    1 ≤ k →
+      k < m →
+        r ∈ CollatzAnalytic.unitModPPow p m →
+          (CollatzAnalytic.puncturedCoarseFibreUnits p k m r).card = CollatzAnalytic.phiPPow p (m - k)
+@CollatzAnalytic.puncturedCoarseFibre_shift_bij : ∀ {p k m r sA : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      1 ≤ k →
+        k < m →
+          r ∈ CollatzAnalytic.unitModPPow p m →
+            Set.BijOn (fun y => ((↑r - ↑p ^ k * ↑(CollatzAnalytic.inv2ModPPow p m) ^ sA * ↑y).emod (↑p ^ m)).toNat)
+              ↑(CollatzAnalytic.unitModPPow p (m - k)) ↑(CollatzAnalytic.puncturedCoarseFibreUnits p k m r)
+@CollatzAnalytic.shellModProjCountP_eq_filter_posComps : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n m s v : ℕ},
+            1 ≤ m →
+              m ≤ n →
+                CollatzAnalytic.shellModProjCountP p c n m s v =
+                  {w ∈ CollatzAnalytic.posComps n s | CollatzAnalytic.shellWordResNat p c w % p ^ m = v}.card
+@CollatzAnalytic.shellModProjProbP_eq_head_tail_bilinear : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n m s k r : ℕ},
+            1 ≤ k →
+              k < m →
+                m ≤ n →
+                  n ≤ s →
+                    r ∈ CollatzAnalytic.unitModPPow p m →
+                      CollatzAnalytic.shellModProjProbP p c n m s r =
+                        ∑ sA ∈ Finset.Icc k (s - (n - k)),
+                          CollatzAnalytic.hypergeomShellWeight n s k sA *
+                            ∑ y ∈ CollatzAnalytic.unitModPPow p (m - k),
+                              ↑(CollatzAnalytic.headSliceMultiplicity p c k m sA
+                                      ((↑r - ↑p ^ k * ↑(CollatzAnalytic.inv2ModPPow p m) ^ sA * ↑y).emod
+                                          (↑p ^ m)).toNat) /
+                                  ↑((sA - 1).choose (k - 1)) *
+                                CollatzAnalytic.shellModProjProbP p c (n - k) (m - k) (s - sA) y
+@CollatzAnalytic.headTruncWordResNat_two_modEq : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ (c : ℤ) (m a b : ℕ),
+        ↑(CollatzAnalytic.headTruncWordResNat p c m [a, b]) ≡
+          c * ↑(CollatzAnalytic.inv2ModPPow p m) ^ a + c * ↑p * ↑(CollatzAnalytic.inv2ModPPow p m) ^ (a + b) [ZMOD
+          ↑p ^ m]
+@CollatzAnalytic.headTruncWordResNat_k2_universal_bijection : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {m : ℕ},
+              2 ≤ m →
+                Set.BijOn (CollatzAnalytic.headTruncWordResNat p c m)
+                  ↑(CollatzAnalytic.posComps 2 (CollatzAnalytic.phiPPow p m + 1)) ↑(CollatzAnalytic.unitModPPow p m)
+@CollatzAnalytic.headSliceMultiplicity_k2_eq_one : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {m z : ℕ},
+              2 ≤ m →
+                z ∈ CollatzAnalytic.unitModPPow p m →
+                  CollatzAnalytic.headSliceMultiplicity p c 2 m (CollatzAnalytic.phiPPow p m + 1) z = 1
+CollatzAnalytic.headCappedFibreDensity : ℕ → ℤ → ℕ → ℕ → ℕ → ℕ → ℕ → ℝ
+@CollatzAnalytic.headCappedFibreDensity_c_twist_conjugacy : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {k m sA Mcap r : ℕ},
+            1 ≤ k →
+              k < m →
+                r ∈ CollatzAnalytic.unitModPPow p m →
+                  CollatzAnalytic.headCappedFibreDensity p c k m sA Mcap ((c * ↑r).emod (↑p ^ m)).toNat =
+                    CollatzAnalytic.headCappedFibreDensity p 1 k m sA Mcap r
+@CollatzAnalytic.shell_bilinear_selected_block_atom_floor : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n m s k : ℕ} (IA : Finset ℕ) (Mcap : ℕ → ℕ) {r : ℕ},
+            1 ≤ k →
+              k < m →
+                m ≤ n →
+                  n ≤ s →
+                    IA ⊆ Finset.Icc k (s - (n - k)) →
+                      (∀ sA ∈ IA, 1 ≤ Mcap sA) →
+                        r ∈ CollatzAnalytic.unitModPPow p m →
+                          ∑ sA ∈ IA,
+                              CollatzAnalytic.hypergeomShellWeight n s k sA *
+                                  (↑(Mcap sA) * ↑(CollatzAnalytic.phiPPow p m) / ↑((sA - 1).choose (k - 1))) *
+                                max 0
+                                  (CollatzAnalytic.headCappedFibreDensity p c k m sA (Mcap sA) r -
+                                    1 / 2 * CollatzAnalytic.shellProjL1Dist p c (n - k) (m - k) (s - sA)) ≤
+                            ↑(CollatzAnalytic.phiPPow p m) * CollatzAnalytic.shellModProjProbP p c n m s r
+@CollatzAnalytic.shell_bilinear_selected_block_l2_floor : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n m s k : ℕ} (IA : Finset ℕ) (Mcap : ℕ → ℕ) {r : ℕ},
+            1 ≤ k →
+              k < m →
+                m ≤ n →
+                  n ≤ s →
+                    IA ⊆ Finset.Icc k (s - (n - k)) →
+                      (∀ sA ∈ IA, 1 ≤ Mcap sA) →
+                        r ∈ CollatzAnalytic.unitModPPow p m →
+                          ∑ sA ∈ IA,
+                              CollatzAnalytic.hypergeomShellWeight n s k sA *
+                                  (↑(Mcap sA) * ↑(CollatzAnalytic.phiPPow p m) / ↑((sA - 1).choose (k - 1))) *
+                                max 0
+                                  (CollatzAnalytic.headCappedFibreDensity p c k m sA (Mcap sA) r -
+                                    1 / 2 * √(CollatzAnalytic.shellProjFullL2ExcessSq p c (n - k) (m - k) (s - sA))) ≤
+                            ↑(CollatzAnalytic.phiPPow p m) * CollatzAnalytic.shellModProjProbP p c n m s r
+@CollatzAnalytic.shell_bilinear_k2_universal_offcentral_floor : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {n m s r : ℕ},
+              3 ≤ m →
+                m ≤ n →
+                  CollatzAnalytic.phiPPow p m + n - 1 ≤ s →
+                    r ∈ CollatzAnalytic.unitModPPow p m →
+                      CollatzAnalytic.hypergeomShellWeight n s 2 (CollatzAnalytic.phiPPow p m + 1) *
+                          max 0
+                            (1 -
+                              1 / 2 *
+                                CollatzAnalytic.shellProjL1Dist p c (n - 2) (m - 2)
+                                  (s - CollatzAnalytic.phiPPow p m - 1)) ≤
+                        ↑(CollatzAnalytic.phiPPow p m) * CollatzAnalytic.shellModProjProbP p c n m s r
+@CollatzAnalytic.shell_bilinear_selected_block_implies_mixture_floor : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {α η ℓ₀ : ℝ} {n m k : ℕ} (W : Finset ℕ) (IA : ℕ → Finset ℕ) (Mcap : ℕ → ℕ → ℕ),
+            0 < α →
+              0 ≤ ℓ₀ →
+                1 ≤ k →
+                  k < m →
+                    m ≤ n →
+                      η ≤ ∑ j ∈ W, CollatzAnalytic.negBinomShellWeight α n (n + j) →
+                        (∀ j ∈ W, IA j ⊆ Finset.Icc k (n + j - (n - k))) →
+                          (∀ j ∈ W, ∀ sA ∈ IA j, 1 ≤ Mcap j sA) →
+                            (∀ j ∈ W,
+                                ∀ r ∈ CollatzAnalytic.unitModPPow p m,
+                                  ℓ₀ ≤
+                                    ∑ sA ∈ IA j,
+                                      CollatzAnalytic.hypergeomShellWeight n (n + j) k sA *
+                                          (↑(Mcap j sA) * ↑(CollatzAnalytic.phiPPow p m) / ↑((sA - 1).choose (k - 1))) *
+                                        max 0
+                                          (CollatzAnalytic.headCappedFibreDensity p c k m sA (Mcap j sA) r -
+                                            1 / 2 * CollatzAnalytic.shellProjL1Dist p c (n - k) (m - k) (n + j - sA))) →
+                              ∀ r ∈ CollatzAnalytic.unitModPPow p m,
+                                η * ℓ₀ ≤
+                                  ↑(CollatzAnalytic.phiPPow p m) *
+                                    CollatzAnalytic.tiltedProjectedSyracuseLawP p c α n m r
+@CollatzAnalytic.shellModProjCountP_m1_eq_sum : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n s v : ℕ},
+            2 ≤ n →
+              n ≤ s →
+                CollatzAnalytic.shellModProjCountP p c n 1 s v =
+                  ∑ a ∈ Finset.Icc 1 (s - n + 1),
+                    if ((c * ↑(CollatzAnalytic.inv2ModPPow p 1) ^ a).emod ↑p).toNat = v then (s - a - 1).choose (n - 2)
+                    else 0
+CollatzAnalytic.sb766_nonvacuity_witnesses_p3_and_p5 : CollatzAnalytic.shellProjL1Dist 3 1 16 1 17 = 7 / 8 ∧
+  (∀ r ∈ CollatzAnalytic.unitModPPow 3 3,
+      27 / 756261275 ≤ ↑(CollatzAnalytic.phiPPow 3 3) * CollatzAnalytic.shellModProjProbP 3 1 18 3 36 r) ∧
+    CollatzAnalytic.shellProjL1Dist 5 1 56 1 59 = 81 / 58 ∧
+      0 < CollatzAnalytic.hypergeomShellWeight 58 160 2 101 * (35 / 116) ∧
+        ∀ r ∈ CollatzAnalytic.unitModPPow 5 3,
+          CollatzAnalytic.hypergeomShellWeight 58 160 2 101 * (35 / 116) ≤
+            ↑(CollatzAnalytic.phiPPow 5 3) * CollatzAnalytic.shellModProjProbP 5 1 58 3 160 r
+CollatzAnalytic.sb766_fixed_total_shell_bilinear_selected_block_core : (∀ (p : ℕ),
+    Nat.Prime p →
+      p % 2 = 1 →
+        ∀ (c : ℤ),
+          ¬↑p ∣ c →
+            ∀ (n m s k : ℕ) (IA : Finset ℕ) (Mcap : ℕ → ℕ) (r : ℕ),
+              1 ≤ k →
+                k < m →
+                  m ≤ n →
+                    n ≤ s →
+                      IA ⊆ Finset.Icc k (s - (n - k)) →
+                        (∀ sA ∈ IA, 1 ≤ Mcap sA) →
+                          r ∈ CollatzAnalytic.unitModPPow p m →
+                            ∑ sA ∈ IA,
+                                CollatzAnalytic.hypergeomShellWeight n s k sA *
+                                    (↑(Mcap sA) * ↑(CollatzAnalytic.phiPPow p m) / ↑((sA - 1).choose (k - 1))) *
+                                  max 0
+                                    (CollatzAnalytic.headCappedFibreDensity p c k m sA (Mcap sA) r -
+                                      1 / 2 * CollatzAnalytic.shellProjL1Dist p c (n - k) (m - k) (s - sA)) ≤
+                              ↑(CollatzAnalytic.phiPPow p m) * CollatzAnalytic.shellModProjProbP p c n m s r) ∧
+  (∀ (p : ℕ),
+      Nat.Prime p →
+        p % 2 = 1 →
+          orderOf 2 = p * (p - 1) →
+            ∀ (c : ℤ),
+              ¬↑p ∣ c →
+                ∀ (m : ℕ),
+                  2 ≤ m →
+                    Set.BijOn (CollatzAnalytic.headTruncWordResNat p c m)
+                      ↑(CollatzAnalytic.posComps 2 (CollatzAnalytic.phiPPow p m + 1))
+                      ↑(CollatzAnalytic.unitModPPow p m)) ∧
+    (∀ (p : ℕ),
+        Nat.Prime p →
+          p % 2 = 1 →
+            orderOf 2 = p * (p - 1) →
+              ∀ (c : ℤ),
+                ¬↑p ∣ c →
+                  ∀ (n m s r : ℕ),
+                    3 ≤ m →
+                      m ≤ n →
+                        CollatzAnalytic.phiPPow p m + n - 1 ≤ s →
+                          r ∈ CollatzAnalytic.unitModPPow p m →
+                            CollatzAnalytic.hypergeomShellWeight n s 2 (CollatzAnalytic.phiPPow p m + 1) *
+                                max 0
+                                  (1 -
+                                    1 / 2 *
+                                      CollatzAnalytic.shellProjL1Dist p c (n - 2) (m - 2)
+                                        (s - CollatzAnalytic.phiPPow p m - 1)) ≤
+                              ↑(CollatzAnalytic.phiPPow p m) * CollatzAnalytic.shellModProjProbP p c n m s r) ∧
+      (∀ r ∈ CollatzAnalytic.unitModPPow 3 3,
+          27 / 756261275 ≤ ↑(CollatzAnalytic.phiPPow 3 3) * CollatzAnalytic.shellModProjProbP 3 1 18 3 36 r) ∧
+        0 < CollatzAnalytic.hypergeomShellWeight 58 160 2 101 * (35 / 116) ∧
+          ∀ r ∈ CollatzAnalytic.unitModPPow 5 3,
+            CollatzAnalytic.hypergeomShellWeight 58 160 2 101 * (35 / 116) ≤
+              ↑(CollatzAnalytic.phiPPow 5 3) * CollatzAnalytic.shellModProjProbP 5 1 58 3 160 r
+'CollatzAnalytic.sb766_fixed_total_shell_bilinear_selected_block_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

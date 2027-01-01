@@ -14,6 +14,7 @@ import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
 import CollatzAnalytic.FixedTotalShellFourRegimePhaseCore
 import CollatzAnalytic.FixedTotalShellCrossTermAndProjectedMixingCore
 import CollatzAnalytic.FixedTotalShellCoarseFibreTelescopingCore
+import CollatzAnalytic.FixedTotalShellBilinearSelectedBlockCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -68,6 +69,13 @@ reached `798` lines), auditing:
   exact all-`(p, s)` `n = 3` Ramanujan lift-hit sign dichotomy, all-depth finite telescoping
   product floor theorem coupled to `tiltedProjectedSyracuseLawP`, and pure-kernel `p = 3, 5`
   witnesses including strictly positive `p = 3, n = 3, m0 = 1, m = 2, s = 7` floor).
+- `#766` (`FixedTotalShellBilinearSelectedBlockBase`,
+  `FixedTotalShellBilinearSelectedBlockCore`:
+  unconditional head-tail Vandermonde bilinear convolution, punctured coarse-fibre shift
+  bijection, capped-multiplicity `L^1 -> L^inf` and `L^2`-Parseval atom floors, universal
+  Artin-primitive `k = 2` bijection and off-central closed-form floor, tilted-mixture
+  coupling, and pure-kernel `p = 3` (`27 / 756261275`) and `p = 5` (`p5_twin`, `35 / 116`
+  factor) strictly positive witnesses).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -507,5 +515,31 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb765_witness_p3_positive_coarse_fibre_floor
 #check @CollatzAnalytic.sb765_fixed_total_shell_coarse_fibre_telescoping_core
 #print axioms CollatzAnalytic.sb765_fixed_total_shell_coarse_fibre_telescoping_core
+
+-- Standalone Unconditional Bilinear Selected-Block L^1 -> L^inf Atom Floor and Universal Artin-Primitive k = 2 Bijection (#766, 2 files <= 592L: 592/587L)
+#check @CollatzAnalytic.headTruncWordResNat
+#check @CollatzAnalytic.headSliceMultiplicity
+#check @CollatzAnalytic.puncturedCoarseFibreUnits
+#check @CollatzAnalytic.hypergeomShellWeight
+#check @CollatzAnalytic.headTruncWordResNat_c_twist_modEq
+#check @CollatzAnalytic.headSliceMultiplicity_c_twist_conjugacy
+#check @CollatzAnalytic.shellWordResNat_append_mod_eq
+#check @CollatzAnalytic.card_puncturedCoarseFibreUnits
+#check @CollatzAnalytic.puncturedCoarseFibre_shift_bij
+#check @CollatzAnalytic.shellModProjCountP_eq_filter_posComps
+#check @CollatzAnalytic.shellModProjProbP_eq_head_tail_bilinear
+#check @CollatzAnalytic.headTruncWordResNat_two_modEq
+#check @CollatzAnalytic.headTruncWordResNat_k2_universal_bijection
+#check @CollatzAnalytic.headSliceMultiplicity_k2_eq_one
+#check @CollatzAnalytic.headCappedFibreDensity
+#check @CollatzAnalytic.headCappedFibreDensity_c_twist_conjugacy
+#check @CollatzAnalytic.shell_bilinear_selected_block_atom_floor
+#check @CollatzAnalytic.shell_bilinear_selected_block_l2_floor
+#check @CollatzAnalytic.shell_bilinear_k2_universal_offcentral_floor
+#check @CollatzAnalytic.shell_bilinear_selected_block_implies_mixture_floor
+#check @CollatzAnalytic.shellModProjCountP_m1_eq_sum
+#check @CollatzAnalytic.sb766_nonvacuity_witnesses_p3_and_p5
+#check @CollatzAnalytic.sb766_fixed_total_shell_bilinear_selected_block_core
+#print axioms CollatzAnalytic.sb766_fixed_total_shell_bilinear_selected_block_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2027-01-01 -/

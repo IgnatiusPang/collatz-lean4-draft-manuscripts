@@ -6,7 +6,7 @@ Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST)
    and confirms `Solution.lean` and `AtlasSolution.lean` contain zero `sorry` and zero `native_decide`.
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification/Part1..Part6.lean`.
-3. Asserts that ALL 765 principal declarations are kernel-verified and depend strictly on
+3. Asserts that ALL 766 principal declarations are kernel-verified and depend strictly on
    subsets of `{propext, Classical.choice, Quot.sound}`: zero `sorryAx`, zero
    `Lean.ofReduceBool` (`native_decide`), and zero unverified axioms.
 """
@@ -253,7 +253,7 @@ def compile_active_only(lean4_dir: pathlib.Path) -> str:
     return out5 + out6
 
 
-def audit_axiom_log(log_txt: str, expected_count: int = 765) -> None:
+def audit_axiom_log(log_txt: str, expected_count: int = 766) -> None:
     assert "sorryAx" not in log_txt, "CRITICAL: sorryAx detected in kernel axiom log!"
     assert "ofReduceBool" not in log_txt, "CRITICAL: Lean.ofReduceBool detected in kernel axiom log!"
 
@@ -310,10 +310,10 @@ def main() -> None:
     log_path = lean4_dir / "AXIOM_AUDIT_LOG.txt"
     if args.rebuild:
         log_txt = compile_fresh(lean4_dir, args.jobs)
-        audit_axiom_log(log_txt, expected_count=765)
+        audit_axiom_log(log_txt, expected_count=766)
     elif args.incremental:
         log_txt = compile_incremental(lean4_dir)
-        audit_axiom_log(log_txt, expected_count=765)
+        audit_axiom_log(log_txt, expected_count=766)
     elif args.active_only:
         part5_txt = (lean4_dir / "KernelVerification" / "Part5.lean").read_text(encoding="utf-8")
         part6_txt = (lean4_dir / "KernelVerification" / "Part6.lean").read_text(encoding="utf-8")
@@ -324,7 +324,7 @@ def main() -> None:
         audit_axiom_log(log_txt, expected_count=expected_active)
     else:
         log_txt = log_path.read_text(encoding="utf-8")
-        audit_axiom_log(log_txt, expected_count=765)
+        audit_axiom_log(log_txt, expected_count=766)
 
 
 if __name__ == "__main__":

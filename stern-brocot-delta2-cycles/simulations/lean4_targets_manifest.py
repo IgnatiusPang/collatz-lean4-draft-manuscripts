@@ -1107,6 +1107,8 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/FixedTotalShellCoarseFibreBase.lean",
     "CollatzAnalytic/FixedTotalShellCoarseFibreLiftHitsBase.lean",
     "CollatzAnalytic/FixedTotalShellCoarseFibreTelescopingCore.lean",
+    "CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean",
+    "CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
