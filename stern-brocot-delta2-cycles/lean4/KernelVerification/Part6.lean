@@ -13,6 +13,7 @@ import CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore
 import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
 import CollatzAnalytic.FixedTotalShellFourRegimePhaseCore
 import CollatzAnalytic.FixedTotalShellCrossTermAndProjectedMixingCore
+import CollatzAnalytic.FixedTotalShellCoarseFibreTelescopingCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -60,6 +61,13 @@ reached `798` lines), auditing:
   (`p = 3, s = 5 -> -1/3`; `p = 5, s = 7 -> 0`), period-block Cauchy-Schwarz bound,
   projected `m < n` level-stratified Parseval `L^2 -> L^1` mixing and atom floor, and
   zero-Jacobian projected shell mixture bridge).
+- `#765` (`FixedTotalShellCoarseFibreBase`, `FixedTotalShellCoarseFibreLiftHitsBase`,
+  `FixedTotalShellCoarseFibreTelescopingCore`:
+  unconditional coarse-fibre conditional law and weighted Parseval decomposition, within-fibre
+  `L^2 -> L^inf` and `L^2 -> L^1` bounds, two-scale atom floor and odd-`c` twist conjugacy,
+  exact all-`(p, s)` `n = 3` Ramanujan lift-hit sign dichotomy, all-depth finite telescoping
+  product floor theorem coupled to `tiltedProjectedSyracuseLawP`, and pure-kernel `p = 3, 5`
+  witnesses including strictly positive `p = 3, n = 3, m0 = 1, m = 2, s = 7` floor).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -464,5 +472,40 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb764_witness_p5_nonvacuous
 #check @CollatzAnalytic.sb764_fixed_total_shell_cross_term_and_projected_mixing_core
 #print axioms CollatzAnalytic.sb764_fixed_total_shell_cross_term_and_projected_mixing_core
+
+-- Standalone Unconditional Track 2 (Wall 3 F2-A & F2-B) Coarse-Fibre Telescoping Atom Floor, All-(p, s) n = 3 Ramanujan Lift-Hit Sign Law, and Mixture Coupling (#765, 3 files <= 462L: 452/458/462L)
+#check @CollatzAnalytic.coarseFibreUnits
+#check @CollatzAnalytic.shellCoarseFibreCondProb
+#check @CollatzAnalytic.shellCoarseFibreL2Excess
+#check @CollatzAnalytic.shellCoarseFibreL1Dist
+#check @CollatzAnalytic.phiPPow_eq_mul_pow
+#check @CollatzAnalytic.card_coarseFibreUnits
+#check @CollatzAnalytic.shellModProjProbP_nonneg
+#check @CollatzAnalytic.shellCoarseFibreL2Excess_nonneg
+#check @CollatzAnalytic.shellModProjProbP_eq_zero_of_coarse_eq_zero
+#check @CollatzAnalytic.sum_shellCoarseFibreCondProb_eq_one
+#check @CollatzAnalytic.shellCoarseFibre_weighted_excess_eq_sub
+#check @CollatzAnalytic.shellCoarseFibre_weighted_parseval_eq_sum_levels
+#check @CollatzAnalytic.shellCoarseFibre_weighted_parseval_density_form
+#check @CollatzAnalytic.shellCoarseFibreCondProb_linf_lower_bound
+#check @CollatzAnalytic.shellCoarseFibreL1Dist_le_sqrt_excess
+#check @CollatzAnalytic.shellCoarseFibre_two_scale_atom_floor
+#check @CollatzAnalytic.shellCoarseFibre_two_scale_atom_floor_uniform
+#check @CollatzAnalytic.shellCoarseFibreL2Excess_c_twist_conjugacy
+#check @CollatzAnalytic.shellCoarseFibreL1Dist_c_twist_conjugacy
+#check @CollatzAnalytic.n2LiftResNat
+#check @CollatzAnalytic.n3CrossPosHits
+#check @CollatzAnalytic.n3CrossNegOnlyHits
+#check @CollatzAnalytic.shell_n2_lift_pair_ramanujan_sum_gen
+#check @CollatzAnalytic.shellLiftFourierP_n2_eq_sum
+#check @CollatzAnalytic.shellPrimL2Sq_n3_cross_eq_lift_hits
+#check @CollatzAnalytic.shellPrimL2Sq_n3_cross_sign_iff
+#check @CollatzAnalytic.shell_coarse_fibre_telescoping_floor
+#check @CollatzAnalytic.shell_coarse_fibre_telescoping_implies_mixture_floor
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_p3_n2_s7
+#check @CollatzAnalytic.shellPrimL2SqSameCosetCross_p5_n2_s8_s9
+#check @CollatzAnalytic.sb765_witness_p3_positive_coarse_fibre_floor
+#check @CollatzAnalytic.sb765_fixed_total_shell_coarse_fibre_telescoping_core
+#print axioms CollatzAnalytic.sb765_fixed_total_shell_coarse_fibre_telescoping_core
 
 /- APAF Bioinformatics | Part6.lean | Approved | 2027-01-01 -/
