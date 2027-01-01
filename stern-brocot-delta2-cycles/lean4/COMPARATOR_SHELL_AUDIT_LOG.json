@@ -1,0 +1,75 @@
+{
+  "generated_utc": "2027-01-01T15:59:07.139890+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "paranoid": false,
+  "five_kernel": true,
+  "skipped_kernels": [
+    "con-ron"
+  ],
+  "skip_reason": "con-ron exceeds 90m on 339MB Mathlib Real exports in Lean v4.36.0; full 6-kernel --paranoid retained for CI",
+  "tiers": [
+    {
+      "isolation": {
+        "challenge_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/ShellChallenge.lean",
+        "solution_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/stern-brocot-delta2-cycles/lean4/ShellSolution.lean",
+        "challenge_imports": [
+          "Mathlib.Data.ZMod.Basic",
+          "Mathlib.Data.Nat.Prime.Basic",
+          "Mathlib.Data.Nat.Totient",
+          "Mathlib.Data.Finset.Basic",
+          "Mathlib.GroupTheory.OrderOfElement",
+          "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+          "Mathlib.Topology.Algebra.InfiniteSum.Basic"
+        ],
+        "internal_imports": [],
+        "non_standard_imports": [],
+        "missing_in_challenge": [],
+        "missing_in_solution": [],
+        "solution_has_sorry": false,
+        "solution_has_native_decide": false,
+        "passed": true
+      },
+      "verdict": {
+        "tier": "shell",
+        "config_file": "comparator_shell.json",
+        "paranoid": false,
+        "five_kernel": true,
+        "sandboxed": false,
+        "sandbox_reason": "bwrap requires Linux namespaces (Lake.Check.mkContext); local macOS run",
+        "returncode": 0,
+        "verdict_ok": true,
+        "theorem_names": [
+          "ShellChallenge.fixed_total_shell_zero_jacobian_disintegration_and_floor_transfer",
+          "ShellChallenge.non_primitive_root_dead_coset_vanishing_and_char_locking",
+          "ShellChallenge.shell_n2_anticlustering_short_excess_and_four_regime_discrimination",
+          "ShellChallenge.shell_same_coset_cross_ramanujan_sign_and_projected_mixing",
+          "ShellChallenge.coarse_fibre_weighted_parseval_telescoping_and_p3_witness",
+          "ShellChallenge.bilinear_selected_block_k2_bijection_and_p3_p5_witnesses"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "accepted_kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "Lean default"
+        ],
+        "missing_kernels": [],
+        "skipped_kernels": [
+          "con-ron"
+        ],
+        "skip_reason": "con-ron exceeds 90m on 339MB Mathlib Real exports in Lean v4.36.0; full 6-kernel --paranoid retained for CI",
+        "elapsed_seconds": 150.93,
+        "stdout_tail": "warning: ShellSolution.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Data.Nat.Prime.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Data.Nat.Totient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Data.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.GroupTheory.OrderOfElement` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Analysis.SpecialFunctions.Complex.Circle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: ShellSolution.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (6628 jobs).\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, ShellChallenge.fixed_total_shell_zero_jacobian_disintegration_and_floor_transfer, ShellChallenge.non_primitive_root_dead_coset_vanishing_and_char_locking, ShellChallenge.shell_n2_anticlustering_short_excess_and_four_regime_discrimination, ShellChallenge.shell_same_coset_cross_ramanujan_sign_and_projected_mixing, ShellChallenge.coarse_fibre_weighted_parseval_telescoping_and_p3_witness, ShellChallenge.bilinear_selected_block_k2_bijection_and_p3_p5_witnesses, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ShellSolution\nRunning Lean paranoid kernel on solution\nLean paranoid kernel accepts the solution\nRunning con-leche kernel on solution\ncon-leche: accepted 21560 declarations (--verified)\ncon-leche kernel accepts the solution\nRunning lean4lean kernel on solution\nchecked 21561 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+        "stderr_tail": "WARNING: Sandbox disabled, this run is not trustworthy.\ncon-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul"
+      }
+    }
+  ]
+}

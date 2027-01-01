@@ -1,0 +1,69 @@
+{
+  "generated_utc": "2027-01-01T16:33:24.526510+00:00",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "paranoid": false,
+  "five_kernel": true,
+  "skipped_kernels": [
+    "con-ron"
+  ],
+  "skip_reason": "con-ron exceeds 90m on 339MB Mathlib Real exports in Lean v4.36.0; full 6-kernel --paranoid retained for CI",
+  "tiers": [
+    {
+      "isolation": {
+        "challenge_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/post-tao-density-bridge/lean4/CompressionChallenge.lean",
+        "solution_path": "/Users/ignatiuspang/Workings/2026/collatz-lean4-draft-manuscripts/post-tao-density-bridge/lean4/CompressionSolution.lean",
+        "challenge_imports": [
+          "Mathlib.Data.Set.Card",
+          "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+          "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+          "Mathlib.Order.Filter.AtTopBot.Basic"
+        ],
+        "internal_imports": [],
+        "non_standard_imports": [],
+        "missing_in_challenge": [],
+        "missing_in_solution": [],
+        "solution_has_sorry": false,
+        "solution_has_native_decide": false,
+        "passed": true
+      },
+      "verdict": {
+        "tier": "compression",
+        "config_file": "comparator_compression.json",
+        "paranoid": false,
+        "five_kernel": true,
+        "sandboxed": false,
+        "sandbox_reason": "bwrap requires Linux namespaces (Lake.Check.mkContext); local macOS run",
+        "returncode": 0,
+        "verdict_ok": true,
+        "theorem_names": [
+          "CompressionChallenge.odd_c_parity_word_interval_bijection_and_translate_shift",
+          "CompressionChallenge.odd_c_depth_shifted_cramer_interval_compression_uniform",
+          "CompressionChallenge.odd_c_separated_base4_carry_independence_and_bit2_wall",
+          "CompressionChallenge.odd_c_ternary_phase_invariance_kappa9_and_u_sublinear",
+          "CompressionChallenge.odd_c_fibre_aligned_super_cramer_and_walsh_tv_interface",
+          "CompressionChallenge.odd_c_nonaligned_interval_extreme_remainder_and_fourfold_threshold"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "accepted_kernels": [
+          "Lean paranoid",
+          "lean4lean",
+          "nanoda",
+          "con-leche",
+          "Lean default"
+        ],
+        "missing_kernels": [],
+        "skipped_kernels": [
+          "con-ron"
+        ],
+        "skip_reason": "con-ron exceeds 90m on 339MB Mathlib Real exports in Lean v4.36.0; full 6-kernel --paranoid retained for CI",
+        "elapsed_seconds": 2057.32,
+        "stdout_tail": "[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c10: lean4lean took 9420\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c9: lean4lean took 9484\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c5: lean4lean took 9426\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c2: lean4lean took 9433\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c17: lean4lean took 9419\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c14: lean4lean took 9389\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c0: lean4lean took 9414\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c15: lean4lean took 9394\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c11: lean4lean took 9374\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c13: lean4lean took 9389\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c3: lean4lean took 9574\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c19: lean4lean took 9589\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c18: lean4lean took 9495\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c1: lean4lean took 9496\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c16: lean4lean took 9592\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c7: lean4lean took 9527\n[anonymous]:thmDecl _private.CollatzAnalytic.TwoLogPadeBeukersCert.0.CollatzAnalytic.cheb_c6: lean4lean took 9407\n[anonymous]:thmDecl _private.CollatzAnalytic.LcmBoundChebyshev.0.CollatzAnalytic.chebyshev_1260_range_ok: lean4lean took 1842\nchecked 43908 declarations\nlean4lean kernel accepts the solution\nRunning nanoda kernel on solution\nnanoda kernel accepts the solution\nRunning Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+        "stderr_tail": "WARNING: Sandbox disabled, this run is not trustworthy.\ncon-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+      }
+    }
+  ]
+}

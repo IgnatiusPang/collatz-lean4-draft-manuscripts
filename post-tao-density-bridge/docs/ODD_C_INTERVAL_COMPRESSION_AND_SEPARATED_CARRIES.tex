@@ -181,10 +181,10 @@ Let $p_0 = \log 2 / \log 3 = 1 / \log_2 3 \approx 0.6309297536$ and let
   \;\approx\; 0.050044472811669
 \]
 denote the one-window Terras--Cram\'er binary-entropy constant (\nolinkurl{cramerPowerSavingCeiling}, enclosed inside the Lean kernel in $[50044468/10^9, 50044476/10^9]$ \cite{rstation-collatz-529}). For an odd $c \ge 1$, a horizon $n \in \mathbb{N}$, and a start $x \in \mathbb{N}$, let $\mathrm{boolParityWordC}(c, n, x) \in \{0, 1\}^n$ record the parity bits $(T_c^{[i]}(x) \bmod 2)_{0 \le i < n}$, with Hamming weight $\mathrm{boolWordWeight}(w) = \mathrm{oddCount}_c(x, n)$. For any threshold $\tau \in \mathbb{R}$ and finite set $S \subset \mathbb{N}$, split $S$ into the dropping and surviving subsets
-\[
-  \mathrm{droppingBelowC}(c, n, \tau, S) = \{x \in S : \mathrm{oddCount}_c(x, n) < \tau\}, \qquad
+\begin{multline*}
+  \mathrm{droppingBelowC}(c, n, \tau, S) = \{x \in S : \mathrm{oddCount}_c(x, n) < \tau\}, \\
   \mathrm{survivingAboveC}(c, n, \tau, S) = \{x \in S : \tau \le \mathrm{oddCount}_c(x, n)\}.
-\]
+\end{multline*}
 Given a chunk length $n$, depth $J \ge 1$, translate $x_0 \in \mathbb{N}$, and shift profile $\mathrm{shift} : \mathbb{N} \to \mathbb{R}$, define the multi-chunk surviving set
 \[
   S_{n, J}(c, x_0, \mathrm{shift})
@@ -326,15 +326,15 @@ The baseline interval bound $\mathrm{TV} \le L/m$ of Theorem~3.2(3) ($L = 2^{n+s
   R \;=\; m \bmod L \in \{0, \dots, L - 1\}.
 \]
 Writing $N_{\mathrm{rem}}(v) = |\{x \in I_{\mathrm{rem}} : V_{c, n, s}(x) = v\}|$ (\nolinkurl{remCountC}), because $I_{\mathrm{rem}}$ consists of $R < L$ consecutive integers, they occupy $R$ distinct residues modulo $L$ (with at most $2^n$ elements per residue class of $V_{c, n, s}$), forcing the unconditional box constraint $0 \le N_{\mathrm{rem}}(v) \le 2^n$ alongside $\sum_{v \in \{0, 1\}^s} N_{\mathrm{rem}}(v) = R$. Setting $q = \lfloor R / 2^n \rfloor$, $r = R \bmod 2^n$, and $\mu = R / 2^s$, define the exact discrete extreme-point bound and its smooth concave majorant by
-\[
-  \mathrm{exactExtremeTVBound}(n, s, m) \;=\; \frac{q(2^n - \mu) + \max(r - \mu, 0)}{m}, \qquad
+\begin{gather*}
+  \mathrm{exactExtremeTVBound}(n, s, m) \;=\; \frac{q(2^n - \mu) + \max(r - \mu, 0)}{m}, \\
   \mathrm{smoothConcaveTVBound}(n, s, m) \;=\; \frac{R(L - R)}{m L},
-\]
+\end{gather*}
 and compare the two sufficient contraction interval-length thresholds
-\[
-  \mathrm{pt341IntervalThreshold}(n, s) \;=\; \frac{2^{n+s}}{1 - 2^{-c_* s}}, \qquad
+\begin{gather*}
+  \mathrm{pt341IntervalThreshold}(n, s) \;=\; \frac{2^{n+s}}{1 - 2^{-c_* s}}, \\
   \mathrm{pt342IntervalThreshold}(n, s) \;=\; \frac{1}{4}\,\mathrm{pt341IntervalThreshold}(n, s).
-\]
+\end{gather*}
 
 \begin{theorembox}[Theorem 4.1 (Exact Non-Aligned Extreme-Point TV Bound, Universal $\mathrm{ratio} = 1$ Sharpness, and Smooth Concave Chain, \texttt{PT \#342})]
 Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I = [x_0, x_0 + m)$ and $L = 2^{n+s}$. The following hold unconditionally in Lean~\texttt{v4.36.0} with no additional axioms beyond Mathlib's standard axioms:
@@ -344,12 +344,12 @@ Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I
     \mathrm{tvDistUnif}(\mu_{I, V_{c, n, s}}) \;=\; \frac{1}{m}\sum_{v \in \{0, 1\}^s} \max\!\left(N_{\mathrm{rem}}(v) - \frac{R}{2^s},\; 0\right).
   \]
   \item \textbf{Exact discrete extreme-point bound and $4.0\times$ smooth concave chain:} Maximising positive excess over integer vectors in $[0, 2^n]^{2^s}$ of sum $R$ (\nolinkurl{sum_max_sub_le_extreme_point}) proves the complete monotone hierarchy
-  \[
+  \begin{multline*}
     \mathrm{tvDistUnif}(\mu_{I, V_{c, n, s}})
-    \;\le\; \mathrm{exactExtremeTVBound}(n, s, m)
+    \;\le\; \mathrm{exactExtremeTVBound}(n, s, m) \\
     \;\le\; \mathrm{smoothConcaveTVBound}(n, s, m)
     \;\le\; \min\!\left(\frac{2^{n+s}}{4m},\; \frac{R}{m}\right),
-  \]
+  \end{multline*}
   with all four quantities vanishing identically whenever $L \mid m$ (\nolinkurl{aligned_interval_zero_remainder_compression}).
   \item \textbf{Universal exact $\mathrm{ratio} = 1$ sharpness at both boundary remainders:} Whenever $m \bmod L = 1$ or $m \bmod L = L - 1$, the discrete extreme-point bound is attained with exact equality for every odd $c$, every $n, s, x_0$:
   \[
@@ -365,10 +365,10 @@ Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Non-aligned labelled-image compression chain:} For every odd $c \ge 1$ and every $n, s, x_0, m \in \mathbb{N}$ ($m > 0$), chaining Theorem~4.1 into Theorem~2.2 yields
   \begin{align*}
-    G_{n+s}\bigl(c; \{x \in I : s/\log_2 3 \le \mathrm{oddCount}_c(T_c^{[n]}(x), s)\}\bigr)
-    &\;\le\; \mathrm{superCramerFactor}\bigl(s, \mathrm{exactExtremeTVBound}(n, s, m)\bigr) \cdot m \\
-    &\;\le\; \mathrm{superCramerFactor}\bigl(s, \mathrm{smoothConcaveTVBound}(n, s, m)\bigr) \cdot m \\
-    &\;\le\; \mathrm{superCramerFactor}\bigl(s, 2^{n+s}/(4m)\bigr) \cdot m.
+    &G_{n+s}\bigl(c; \{x \in I : s/\log_2 3 \le \mathrm{oddCount}_c(T_c^{[n]}(x), s)\}\bigr) \\
+    &\quad\le\; \mathrm{superCramerFactor}\bigl(s, \mathrm{exactExtremeTVBound}(n, s, m)\bigr) \cdot m \\
+    &\quad\le\; \mathrm{superCramerFactor}\bigl(s, \mathrm{smoothConcaveTVBound}(n, s, m)\bigr) \cdot m \\
+    &\quad\le\; \mathrm{superCramerFactor}\bigl(s, 2^{n+s}/(4m)\bigr) \cdot m.
   \end{align*}
   \item \textbf{$4\times$ smaller sufficient threshold and pure-kernel $s = 1 \dots 4$ brackets:} By definition, $\mathrm{pt341IntervalThreshold}(n, s) = 4 \cdot \mathrm{pt342IntervalThreshold}(n, s)$; the substantive mathematical content is that whenever $s \ge 1$ and $m > \mathrm{pt342IntervalThreshold}(n, s)$, all three \texttt{PT \#342} \nolinkurl{superCramerFactor} bounds lie strictly below $1$ (\nolinkurl{superCramerFactor_lt_one_of_pt342_threshold}), yielding a $4\times$ smaller sufficient interval-length threshold than the baseline $L/m$ bound. Using global Taylor bounds on $1 - e^{-x}$ paired with the pure-kernel enclosures of $c_*$ and $\ln 2$, \nolinkurl{pt342_theoretical_thresholds_s1_to_s4} (in \ptfile{PostTaoBridge/OddCIntervalCompressionNonAlignedCore.lean}, outside the six-theorem comparator contract) certifies the rational $M/L$ brackets in Table~\ref{tab:thresholds} for every $n \in \mathbb{N}$.
   \item \textbf{Pure-kernel $c \in \{1, 5, 7\}$ sharpness and separation witnesses:} In \nolinkurl{pt342_nonvacuity_and_sharpness_witnesses} (zero \texttt{native\_decide}):
@@ -383,8 +383,8 @@ Let $c \ge 1$ be odd, let $n, s, x_0, m \in \mathbb{N}$ with $m > 0$, and let $I
 \centering
 \caption{Pure-kernel certified sufficient contraction $M/L$ threshold brackets (\nolinkurl{pt342_theoretical_thresholds_s1_to_s4}, $L = 2^{n+s}$, $4\times$ smaller sufficient threshold) and numerical reference values.}
 \label{tab:thresholds}
-\footnotesize
-\setlength{\tabcolsep}{4.5pt}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
 $s$ & Certified $1 - 2^{-c_* s}$ Bracket & \texttt{PT \#341} $M/L$ Bracket & \texttt{PT \#342} $M/L$ Bracket & Reference Values (\texttt{\#341} $\to$ \texttt{\#342}) & Ratio \\
@@ -431,15 +431,15 @@ Every panel of Figure~\ref{fig:pt_interval_compression} directly anchors the for
 \subsection{Pure-Mathlib Six-Theorem Comparator Contract}
 \label{sec:comparator}
 
-To allow independent multi-kernel verification without trusting internal project definitions, all six headline results are restated using only Mathlib imports and inline textbook definitions in \ptfile{CompressionChallenge.lean} ($302$ lines, $19{,}491$ bytes, excluded from \texttt{defaultTargets}) and discharged with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{MeasureTheory}, and standard Mathlib axioms \texttt{[propext, Quot.sound, Classical.choice]} in \ptfile{CompressionSolution.lean} ($748$ lines, $45{,}706$ bytes, config \nolinkurl{comparator_compression.json}; full local import closure across \texttt{CompressionChallenge} and \texttt{CompressionSolution} is $168$ local modules in \nolinkurl{post-tao-density-bridge/lean4/}, including the $19$-module Wu $\kappa = 9$ chain). Exact textual and kernel \texttt{toConstantVal}/\texttt{type} statement parity across all $6/6$ declarations and \texttt{\#print axioms} checks are completed; independent multi-kernel comparator replay is pending prior to external release. Table~\ref{tab:contract} lists all six exported contract declarations.
+To allow independent multi-kernel verification without trusting internal project definitions, all six headline results are restated using only Mathlib imports and inline textbook definitions in \ptfile{CompressionChallenge.lean} ($302$ lines, $19{,}491$ bytes, excluded from \texttt{defaultTargets}) and discharged with zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{MeasureTheory}, and standard Mathlib axioms \texttt{[propext, Quot.sound, Classical.choice]} in \ptfile{CompressionSolution.lean} ($748$ lines, $45{,}706$ bytes, config \nolinkurl{comparator_compression.json}; full local import closure across \texttt{CompressionChallenge} and \texttt{CompressionSolution} is $168$ local modules in \nolinkurl{post-tao-density-bridge/lean4/}, including the $19$-module Wu $\kappa = 9$ chain). Exact textual and kernel \texttt{toConstantVal}/\texttt{type} statement parity across all $6/6$ declarations, \texttt{\#print axioms} checks, and the local macOS five-kernel comparator replay (\nolinkurl{COMPARATOR_COMPRESSION_AUDIT_LOG.json}: \texttt{Lean paranoid}, \texttt{lean4lean}, \texttt{nanoda}, \texttt{con-leche}, and \texttt{Lean default}; $5/5$ passed in $2057.32$\,s, \texttt{con-ron} skipped locally) are completed; six-kernel Linux \texttt{bubblewrap --paranoid} CI replay is configured in \nolinkurl{.github/workflows/lean-comparator.yml} (pending push). Table~\ref{tab:contract} lists all six exported contract declarations.
 
 \begin{table}[htbp]
 \centering
 \caption{Pure-Mathlib six-theorem reviewer contract in \ptfile{CompressionChallenge.lean} ($302$ lines) and \ptfile{CompressionSolution.lean} ($748$ lines).}
 \label{tab:contract}
 \footnotesize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
 \toprule
 Contract & Declaration (\texttt{CompressionChallenge.*}) & Machine-Checked Content \\
 \midrule
@@ -461,7 +461,7 @@ Theorem 6 & \ptdeclline{CompressionChallenge.lean}{241}{odd_c_nonaligned_interva
   \item \textbf{Independent verification commands:} From the repository root at release \texttt{v1.92.0} (Apache-2.0 licence, pre-tag Lean source commit \texttt{e031e1053f46}, Concept DOI \texttt{10.5281/zenodo.24750297}, Version DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}):
   \begin{itemize}[leftmargin=1.4em,itemsep=1.5pt]
     \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake build OddCFrontier CompressionSolution} followed by \nolinkurl{python3 ../simulations/verify_lean4_kernel.py --incremental} ($342/342$ principal milestone declarations in \nolinkurl{KernelVerification/Part1.lean}--\nolinkurl{Part3.lean} audited, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}).
-    \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake comparator --config comparator_compression.json --paranoid} (statement-level parity and \texttt{\#print axioms} check completed; local macOS multi-kernel replay generating \nolinkurl{COMPARATOR_COMPRESSION_AUDIT_LOG.json} and $6/6$ Linux \texttt{bubblewrap --paranoid} CI replay configured in \nolinkurl{.github/workflows/lean-comparator.yml} are pending prior to external release).
+    \item \nolinkurl{cd post-tao-density-bridge/lean4 && lake comparator --config comparator_compression.json --paranoid} (local macOS five-kernel replay generating \nolinkurl{COMPARATOR_COMPRESSION_AUDIT_LOG.json} \textbf{PASSED} $5/5$ kernels in $2057.32$\,s, \texttt{con-ron} skipped locally; $6/6$ Linux \texttt{bubblewrap --paranoid} CI replay configured in \nolinkurl{.github/workflows/lean-comparator.yml}, pending push).
     \item \nolinkurl{python3 post-tao-density-bridge/simulations/generate_posttao_interval_compression_figure.py} (regenerates Figure~\ref{fig:pt_interval_compression} at $300\;\mathrm{DPI}$, zero AST loops, zero AST comprehensions).
   \end{itemize}
 \end{enumerate}
