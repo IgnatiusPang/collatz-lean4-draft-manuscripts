@@ -11,6 +11,7 @@ import CollatzAnalytic.SyracuseUniversalCosetNormAndPlancherelCore
 import CollatzAnalytic.ElJaouhariDefinitionalBridgeCore
 import CollatzAnalytic.H2GlideWuFloorAndChristoffelBiRadixCore
 import CollatzAnalytic.P5TwinHitChainBellmanFeketeCore
+import CollatzAnalytic.FixedTotalShellFourRegimePhaseCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part6`)
@@ -42,6 +43,15 @@ reached `798` lines), auditing:
   unconditional `0`-axiom level-`B = 6` (`2,500`-leaf balanced tree, zero `native_decide`)
   hit-chain Bellman Fekete floor `632/1000 <= feketeKrasikovFloor 5 (twinRootS 5)` and
   `alpha_max(nu_{5, s_*(5)}) < 9/7 < 13/10`, doubling `SB #755`'s `316/1000` floor).
+- `#763` (`FixedTotalShellAlgebraBase`, `FixedTotalShellDeadCosetBase`,
+  `FixedTotalShellParsevalBase`, `FixedTotalShellN2AntiClusterBase`,
+  `FixedTotalShellCosetRecursionBase`, `FixedTotalShellFourRegimePhaseCore`:
+  unconditional zero-Jacobian fixed-total Syracuse shell disintegration refuting `DE-0664`,
+  universal non-primitive-root dead-coset vanishing and unit-circle character locking with
+  certified `p in {7, 17, 23, 31}` and `p = 7` Legendre witnesses, exact `n = 2` closed-form
+  sub-Poissonian anti-clustering `< <-> p + 1 <= s` and `O(s^{-2})` decay, all-`n`
+  coset-orthogonal diagonal `p`-cancellation convex average and short-excess exact Poisson
+  identity for `n <= s < n + p - 1`, and sharp four-regime exponential discrimination).
 
 Attribution: explicitly credits `rStation collatz_489` and `collatz_491` by `cassian_mahler`
 for the prose `5x + 1` Kontorovich-Lagarias lower exponent `>= s_*(5)`.
@@ -359,4 +369,44 @@ Closure posture: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = fa
 #check @CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core
 #print axioms CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core
 
-/- APAF Bioinformatics | Part6.lean | Approved | 2026-12-31 -/
+-- Standalone Unconditional Track 1 (Wall 3 F2-A & F2-B) Fixed-Total Shell Conditioning, Non-Primitive-Root Dead-Coset Locking, Exact n = 2 Anti-Clustering, All-n Coset Recursion, and Four-Regime Dichotomy (#763, 6 files <= 759L: 759/410/317/701/696/742L)
+#check @CollatzAnalytic.posComps
+#check @CollatzAnalytic.card_posComps_eq_choose
+#check @CollatzAnalytic.shellWordResNat_mem_unitModPPow
+#check @CollatzAnalytic.shellAffineStepNat_zmod_eq
+#check @CollatzAnalytic.shellCountP_step_recurrence
+#check @CollatzAnalytic.shellCountP_c_twist_conjugacy
+#check @CollatzAnalytic.tiltedWordWeight_const_on_shell
+#check @CollatzAnalytic.fixed_total_shell_finite_mixture_decomp
+#check @CollatzAnalytic.hasSum_negBinomShellWeight
+#check @CollatzAnalytic.summable_shell_disintegration
+#check @CollatzAnalytic.shell_window_floor_implies_mixture_floor
+#check @CollatzAnalytic.non_primitive_root_dead_coset_shell_zero
+#check @CollatzAnalytic.non_primitive_root_shell_char_norm_eq_one
+#check @CollatzAnalytic.dead_coset_shell_witnesses_p7_p17_p23_p31
+#check @CollatzAnalytic.shellFourierP_c_twist
+#check @CollatzAnalytic.shellPrimL2Sq_and_FullL2Sq_c_invariance
+#check @CollatzAnalytic.shellPrimL2Sq_eq_parseval_diff
+#check @CollatzAnalytic.shellPrimL2Sq_eq_fibre_variance
+#check @CollatzAnalytic.shell_n2_primL2Sq_closed_form
+#check @CollatzAnalytic.shell_n2_sub_poissonian_anti_clustering
+#check @CollatzAnalytic.shellFourierP_step_factorisation
+#check @CollatzAnalytic.shellLiftFourierP_mod_pow_invariance
+#check @CollatzAnalytic.shellPrimL2Sq_coset_orthog_cross_zero
+#check @CollatzAnalytic.shellPrimL2Sq_lift_eq_p_mul
+#check @CollatzAnalytic.shellPrimL2Sq_diag_poisson_ratio_convex_avg
+#check @CollatzAnalytic.shellPrimL2Sq_eq_diag_of_excess_lt
+#check @CollatzAnalytic.shellPrimL2Sq_eq_rand_of_excess_lt
+#check @CollatzAnalytic.choose_mul_lower_bound
+#check @CollatzAnalytic.choose_mul_upper_bound
+#check @CollatzAnalytic.shellRandPrimL2Sq_p3_central_tendsto_zero
+#check @CollatzAnalytic.shellRandPrimL2Sq_p3_subcrit_tendsto_zero
+#check @CollatzAnalytic.shellRandPrimL2Sq_p5_twin_tendsto_zero
+#check @CollatzAnalytic.shellFullL2Sq_ge_phi_div_choose
+#check @CollatzAnalytic.shellCountP_zero_of_choose_lt_phi
+#check @CollatzAnalytic.shellFullL2Sq_frozen_p5_a1_blowup
+#check @CollatzAnalytic.shellFullL2Sq_frozen_p3_a2_blowup
+#check @CollatzAnalytic.sb763_fixed_total_shell_dead_coset_and_anticluster_core
+#print axioms CollatzAnalytic.sb763_fixed_total_shell_dead_coset_and_anticluster_core
+
+/- APAF Bioinformatics | Part6.lean | Approved | 2027-01-01 -/

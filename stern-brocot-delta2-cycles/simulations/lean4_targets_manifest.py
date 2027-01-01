@@ -1095,6 +1095,12 @@ PAPER_TARGETS: tuple[str, ...] = (
     "CollatzAnalytic/H2GlideWuFloorAndChristoffelBiRadixCore.lean",
     "CollatzAnalytic/P5TwinHitChainBellmanCertData.lean",
     "CollatzAnalytic/P5TwinHitChainBellmanFeketeCore.lean",
+    "CollatzAnalytic/FixedTotalShellAlgebraBase.lean",
+    "CollatzAnalytic/FixedTotalShellDeadCosetBase.lean",
+    "CollatzAnalytic/FixedTotalShellParsevalBase.lean",
+    "CollatzAnalytic/FixedTotalShellN2AntiClusterBase.lean",
+    "CollatzAnalytic/FixedTotalShellCosetRecursionBase.lean",
+    "CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean",
     "CollatzAnalytic/SolutionBridgeHelpers.lean",
     "CollatzAnalytic/SolutionBridgeHelpers2.lean",
     "CollatzFrontier.lean",
@@ -1114,4 +1120,4 @@ PAPER_TARGETS: tuple[str, ...] = (
 
 COMPARATOR_CHALLENGE_TARGETS: tuple[str, ...] = ("Challenge.lean", "AtlasChallenge.lean")
 
-# APAF Bioinformatics | lean4_targets_manifest.py | Approved | 2026-12-31
+# APAF Bioinformatics | lean4_targets_manifest.py | Approved | 2027-01-01

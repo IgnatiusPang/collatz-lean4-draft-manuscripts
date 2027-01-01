@@ -12,6 +12,59 @@ _CANONICAL_Q1_REGIMES: Tuple[str, ...] = ("p3_a1", "p5_twin", "p3_a2", "p5_a1")
 _DEFAULT_LEDGER_PATH = (
     pathlib.Path(__file__).resolve().parent.parent / "references" / "wall3_q1_family_ledger.json"
 )
+_DEFAULT_PROOFLAB_SRC = pathlib.Path("/Users/ignatiuspang/Workings/2026/proof-falsification-lab/src")
+
+
+def _extract_existing_handles_from_ledger(ledger: Dict[str, object]) -> Tuple[str, ...]:
+    """Hydrate active Wall 3 handle IDs from killed families inside `ledger`."""
+    if _DEFAULT_PROOFLAB_SRC.exists() and str(_DEFAULT_PROOFLAB_SRC) not in sys.path:
+        sys.path.insert(0, str(_DEFAULT_PROOFLAB_SRC))
+    from proof_lab.handle_corpus import WALL3_HANDLE_RULES, match_handles
+
+    families = ledger.get("families")
+    if not isinstance(families, dict):
+        return ()
+
+    def _handles_for(item: Tuple[str, object]) -> Tuple[str, ...]:
+        fname, info = item
+        if not isinstance(info, dict):
+            return ()
+        de_ids = info.get("de_ids") or ()
+        is_killed = (len(de_ids) > 0) or (str(info.get("status", "")).upper() == "RETIRED")
+        if not is_killed:
+            return ()
+        summary = str(info.get("kill_summary", ""))
+        _prim, matched = match_handles(f"{fname} {summary}", WALL3_HANDLE_RULES)
+        return matched
+
+    return tuple(sorted(frozenset(sum(map(_handles_for, families.items()), ()))))
+
+
+def _evaluate_handle_redundancy(
+    spec: Dict[str, object],
+    ledger: Dict[str, object],
+    require_check: bool = False,
+) -> Tuple[bool, Dict[str, object]]:
+    """Run `proof_lab handle-redundancy` when `candidate_handles` is present or required."""
+    raw_cand = spec.get("candidate_handles")
+    cand = tuple(filter(None, map(lambda x: str(x).strip(), raw_cand))) if isinstance(raw_cand, (list, tuple)) else ()
+    if not cand:
+        if require_check:
+            return (False, {"status": "MISSING_CANDIDATE_HANDLES", "alarm_triggered": True, "marginal_bits": 0.0})
+        return (True, {"status": "NOT_PROVIDED", "alarm_triggered": False, "marginal_bits": None})
+    if _DEFAULT_PROOFLAB_SRC.exists() and str(_DEFAULT_PROOFLAB_SRC) not in sys.path:
+        sys.path.insert(0, str(_DEFAULT_PROOFLAB_SRC))
+    try:
+        from proof_lab.domains.handle_benchmarks import get_benchmark_context
+    except ImportError as exc:
+        return (not require_check, {"status": f"PROOFLAB_UNAVAILABLE: {exc}", "alarm_triggered": False})
+    regime_id = str(spec.get("redundancy_regime", "p5_twin")).strip() or "p5_twin"
+    existing = _extract_existing_handles_from_ledger(ledger)
+    eng, reg, handles = get_benchmark_context(regime_id)
+    res = eng.check_redundancy_alarm(reg, candidate_handle_ids=cand, existing_handle_ids=existing, handles=handles)
+    override = str(spec.get("override_counterexample", "")).strip()
+    ok = (not bool(res["alarm_triggered"])) or bool(override)
+    return (ok, dict(res, status="OVERRIDDEN" if (bool(res["alarm_triggered"]) and bool(override)) else res["verdict"]))
 
 
 def load_q1_family_ledger(ledger_path: Optional[pathlib.Path] = None) -> Dict[str, object]:
@@ -68,6 +121,7 @@ def evaluate_disjoint_set_gate(payload: Dict[str, object]) -> Dict[str, object]:
 def evaluate_q1_paper_gate(
     spec: Dict[str, object],
     ledger: Optional[Dict[str, object]] = None,
+    require_handle_check: bool = False,
 ) -> Dict[str, object]:
     """Screen a Wall 3 Q1 candidate proposal against the 5-check gate and Pattern #18 sunset cap."""
     active_ledger = ledger if ledger is not None else load_q1_family_ledger()
@@ -145,12 +199,22 @@ def evaluate_q1_paper_gate(
     )
     all_registered_families_retired = bool(fam_values) and (active_families_count == 0)
 
+    handle_redundancy_ok, handle_redundancy_info = _evaluate_handle_redundancy(
+        spec, active_ledger, require_check=require_handle_check
+    )
+    if not handle_redundancy_ok:
+        errors.append(
+            f"Zero-bit handle redundancy alarm triggered ({handle_redundancy_info.get('status')}): "
+            "candidate adds 0.000 bits beyond already-active handles."
+        )
+
     checks = {
         "family_sunset_ok": family_sunset_ok,
         "four_regime_ok": four_regime_ok,
         "operator_invariance_ok": operator_invariance_ok,
         "cramer_and_isolated_path_ok": cramer_and_isolated_path_ok,
         "non_tautology_and_linf_ok": non_tautology_and_linf_ok,
+        "handle_redundancy_ok": handle_redundancy_ok,
     }
     passed = all(checks.values()) and (len(errors) == 0)
     fork_req = cur_zero_lean >= max_zero_lean
@@ -165,6 +229,7 @@ def evaluate_q1_paper_gate(
         "passed": passed,
         "ansatz_family": fam_name,
         "checks": checks,
+        "handle_redundancy": handle_redundancy_info,
         "errors": errors,
         "active_families_count": active_families_count,
         "all_registered_families_retired": all_registered_families_retired,
@@ -263,6 +328,8 @@ def _run_self_test() -> int:
     sp_alpha = dict(sp_ok, separates_alpha_at_fixed_prime=False)
     sp_ck = dict(sp_ok, survives_cramer_kakutani_corner=False)
     sp_dom = dict(sp_ok, closed_operator_transfer_proved=False)
+    sp_red = dict(sp_ok, candidate_handles=["H1_ABSTRACT_MARTINGALE_L2_BMO"], redundancy_regime="p5_twin")
+    empty_ledger = dict(ledger, families={})
 
     live_policy = ledger.get("sunset_policy") or {}
     expected_live_fork = int(live_policy.get("current_consecutive_zero_lean_rounds", 0)) >= int(  # type: ignore[union-attr]
@@ -289,6 +356,8 @@ def _run_self_test() -> int:
     q_alpha = evaluate_q1_paper_gate(sp_alpha, ledger)
     q_ck = evaluate_q1_paper_gate(sp_ck, ledger)
     q_dom = evaluate_q1_paper_gate(sp_dom, ledger)
+    q_red = evaluate_q1_paper_gate(sp_red, ledger)
+    q_novel = evaluate_q1_paper_gate(sp_red, empty_ledger)
 
     a_ok = evaluate_q1_empirical_audit({
         "regimes": {"p3_a1": {}, "p5_twin": {}, "p3_a2": {}, "p5_a1": {}},
@@ -317,6 +386,8 @@ def _run_self_test() -> int:
         and q_alpha["verdict"] == "Q1_PAPER_GATE_BLOCKED"
         and q_ck["verdict"] == "Q1_PAPER_GATE_BLOCKED"
         and q_dom["verdict"] == "Q1_PAPER_GATE_BLOCKED"
+        and q_red["verdict"] == "Q1_PAPER_GATE_BLOCKED"
+        and q_novel["verdict"] == "Q1_PAPER_GATE_PASSED"
         and a_ok["verdict"] == "Q1_AUDIT_CANDIDATE"
         and a_miss["verdict"] == "Q1_AUDIT_INVALID"
         and a_kill["verdict"] == "Q1_AUDIT_KILLED"
@@ -332,6 +403,8 @@ def _run_self_test() -> int:
         "q1_alpha_blocked": q_alpha["verdict"],
         "q1_ck_blocked": q_ck["verdict"],
         "q1_domain_blocked": q_dom["verdict"],
+        "q1_zero_bit_redundant_blocked": q_red["verdict"],
+        "q1_novel_handle_passed": q_novel["verdict"],
         "q1_audit_ok": a_ok["verdict"],
         "q1_audit_missing_regime": a_miss["verdict"],
         "q1_audit_killed": a_kill["verdict"],
@@ -346,6 +419,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--input", type=str, default="", help="Path to audit JSON payload.")
     parser.add_argument("--spec", type=str, default="", help="Path to Q1 paper-gate candidate JSON.")
     parser.add_argument("--ledger", type=str, default="", help="Optional path to Q1 family ledger JSON.")
+    parser.add_argument(
+        "--require-handle-check",
+        action="store_true",
+        help="Require candidate_handles in q1-paper-gate spec and enforce 0-bit redundancy alarm.",
+    )
     args = parser.parse_args(argv)
     if args.self_test:
         return _run_self_test()
@@ -354,7 +432,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             parser.error("--mode q1-paper-gate requires --spec <candidate.json>.")
         spec_obj = json.loads(pathlib.Path(args.spec).read_text(encoding="utf-8"))
         led_obj = load_q1_family_ledger(pathlib.Path(args.ledger) if args.ledger else None)
-        result = evaluate_q1_paper_gate(spec_obj, led_obj)
+        result = evaluate_q1_paper_gate(spec_obj, led_obj, require_handle_check=args.require_handle_check)
         print(json.dumps(result, indent=2))
         return 0 if bool(result["passed"]) else 1
     if not args.input:

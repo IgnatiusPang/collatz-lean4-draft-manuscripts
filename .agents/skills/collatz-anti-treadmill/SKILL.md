@@ -68,7 +68,7 @@ Finite kernel computation (`rfl`, `decide`, zero `Lean.ofReduceBool` / `native_d
 | :--- | :--- | :--- |
 | **1. Infinite Quantification?** | Quantifies universally ($m \to \infty$, $\forall S$, $\forall n$, $\forall p$) | Drop immediately |
 | **2. Genuine Structural Mechanism?** | New algebraic, Diophantine, dynamical, or formal-barrier mechanism | Redesign or reject |
-| **3. Paper-Gate & Sunset Clearance?** | Wall 1/2: `proof_lab paper-gate` + `collatz_invariant_sieve`; Wall 3 `Q1`: `audit_disjoint_set_gate.py --mode q1-paper-gate` + `Pattern #18` (`wall3_q1_family_ledger.json`) | Block coding |
+| **3. Paper-Gate, Sunset & `0`-Bit Handle Check?** | Wall 1/2: `proof_lab paper-gate` + `collatz_invariant_sieve`; Wall 3: `audit_disjoint_set_gate.py --mode q1-paper-gate --require-handle-check` + `proof_lab handle-redundancy` (exit `1` halts `0`-bit repeats) + `Pattern #18` | Block coding |
 | **4. Fast Pre-Filter & Non-Tautology?** | Screened in Rust/Python (`Wall3Q1FastScreener` `< 2 s` for `Q1`) and `treadmill-audit` returns `ApprovedForLean` | Block Lean edits |
 | **5. Dead-End Catalogue Loop (`DE-XXXX`)?** | Consulted catalogue before proposing; append any failure sequentially to both mirrors | Halt |
 
@@ -92,6 +92,6 @@ Schema and example: [candidate_spec_schema.md](./references/candidate_spec_schem
 
 1. **Before every proposal:** Read [`DEAD_ENDS_AND_TREADMILL_CATALOGUE.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/DEAD_ENDS_AND_TREADMILL_CATALOGUE.md) and [`AGENT_FAILED_INVARIANT_LEDGER.md`](../../../../collatz-lean4-draft-hidden/invariant-discovery-lab/AGENT_FAILED_INVARIANT_LEDGER.md), and state in one sentence which prior barrier and `Pattern #18` family status the proposal clears.
 2. **After every failed probe:** Persist Rust-sieve failures with `--record` (`AF-XXXX`). Append Python, analytical, conceptual, or meta-treadmill refutations sequentially as `DE-XXXX` identically in **both** catalogue mirrors (`diff -u` exit `0`), and update `wall3_q1_family_ledger.json` for any Wall 3 `Q1` kill.
-3. **Live Verified Snapshot (`2026-12-27`, L36/`v1.80.0`):** `1,015 = 710 (SB) + 305 (PT)` Lean `v4.36.0` decls (`SB`: `933` files, max `949`L, `0` clones, `SB #710`; `PT`: `214` files, max `799`L, `0` clones, `PT #305` dyadic/Dirichlet), `5/5` live `bwrap` (`6/6` arch `--paranoid`), `132` `cbr.py lab` cmds (`100` `*Analyzer`), `10`-model OOP, `DE-0001..DE-0544`, `AF-0001..AF-0007`, `15 / 105` `Q1` `RETIRED` (`90` active: `88` at `1`, `2` at `0`), `SB #672..#710` & `PT #265..#305` banked, `collatz_conjecture_closed = false`. Chronicle: [milestone_and_de_chronicle.md](./references/milestone_and_de_chronicle.md).
+3. **Live Verified Snapshot (`2027-01-01`, `v1.88.0`):** `1,101 = 762 (SB) + 339 (PT)` Lean `v4.36.0` decls (`0` `sorryAx`/`native_decide`), `6/6` CI `--paranoid`, `DE-0001..DE-0682`, `AF-0001..AF-0007`, `79/168` `Q1` `RETIRED`, `proof_lab handle-redundancy` (`0`-bit alarm) wired, `collatz_conjecture_closed = false`. Chronicle: [milestone_and_de_chronicle.md](./references/milestone_and_de_chronicle.md).
 
 <!-- APAF Bioinformatics | SKILL.md | Approved | 2026-12-29 -->

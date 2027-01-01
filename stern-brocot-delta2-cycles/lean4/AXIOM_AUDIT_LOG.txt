@@ -47467,6 +47467,401 @@ CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core : (∀
                   0) ∧
             0 < CollatzAnalytic.p5B6Val 11 ∧ 0 < CollatzAnalytic.p5B6Val 3
 'CollatzAnalytic.sb762_p5_twin_hit_chain_bellman_fekete_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+CollatzAnalytic.posComps : ℕ → ℕ → Finset (List ℕ)
+CollatzAnalytic.card_posComps_eq_choose : ∀ (n s : ℕ),
+  1 ≤ n → n ≤ s → (CollatzAnalytic.posComps n s).card = (s - 1).choose (n - 1)
+@CollatzAnalytic.shellWordResNat_mem_unitModPPow : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {w : List ℕ}, w ≠ [] → CollatzAnalytic.shellWordResNat p c w ∈ CollatzAnalytic.unitModPPow p w.length
+@CollatzAnalytic.shellAffineStepNat_zmod_eq : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 → ∀ (c : ℤ) (m a z : ℕ), ↑(CollatzAnalytic.shellAffineStepNat p c m a z) = (2 ^ a)⁻¹ * (↑p * ↑z + ↑c)
+@CollatzAnalytic.shellCountP_step_recurrence : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n s : ℕ},
+            1 ≤ n →
+              n + 1 ≤ s →
+                ∀ (r : ℕ),
+                  CollatzAnalytic.shellCountP p c (n + 1) s r =
+                    ∑ a ∈ Finset.Icc 1 (s - n),
+                      ∑ z ∈ CollatzAnalytic.unitModPPow p n,
+                        if CollatzAnalytic.shellAffineStepNat p c (n + 1) a z = r then
+                          CollatzAnalytic.shellCountP p c n (s - a) z
+                        else 0
+@CollatzAnalytic.shellCountP_c_twist_conjugacy : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n s : ℕ},
+            1 ≤ n →
+              ∀ {r : ℕ},
+                r ∈ CollatzAnalytic.unitModPPow p n →
+                  CollatzAnalytic.shellCountP p c n s ((c * ↑r).emod (↑p ^ n)).toNat =
+                    CollatzAnalytic.shellCountP p 1 n s r
+@CollatzAnalytic.tiltedWordWeight_const_on_shell : ∀ {α : ℝ} {n s : ℕ} {w : List ℕ},
+  w ∈ CollatzAnalytic.posComps n s → CollatzAnalytic.tiltedWordWeight α w = (2 ^ α - 1) ^ n * 2 ^ (-(α * ↑s))
+@CollatzAnalytic.fixed_total_shell_finite_mixture_decomp : ∀ {p : ℕ} {c : ℤ} {α : ℝ} {n S : ℕ},
+  1 ≤ n →
+    ∀ (r : ℕ),
+      ∑ s ∈ Finset.Icc n S,
+          ∑ w ∈ CollatzAnalytic.posComps n s with CollatzAnalytic.shellWordResNat p c w = r,
+            CollatzAnalytic.tiltedWordWeight α w =
+        ∑ s ∈ Finset.Icc n S, CollatzAnalytic.negBinomShellWeight α n s * CollatzAnalytic.shellProbP p c n s r
+@CollatzAnalytic.hasSum_negBinomShellWeight : ∀ {α : ℝ},
+  0 < α → ∀ (n : ℕ), 1 ≤ n → HasSum (fun k => CollatzAnalytic.negBinomShellWeight α n (n + k)) 1
+@CollatzAnalytic.summable_shell_disintegration : ∀ {p : ℕ} {c : ℤ} {α : ℝ},
+  0 < α →
+    ∀ {n : ℕ},
+      1 ≤ n →
+        ∀ (r : ℕ),
+          Summable fun k => CollatzAnalytic.negBinomShellWeight α n (n + k) * CollatzAnalytic.shellProbP p c n (n + k) r
+@CollatzAnalytic.shell_window_floor_implies_mixture_floor : ∀ {p : ℕ} {c : ℤ} {α δ ℓ : ℝ},
+  0 < α →
+    0 ≤ ℓ →
+      ∀ {n : ℕ},
+        1 ≤ n →
+          ∀ (r : ℕ) (W : Finset ℕ),
+            δ ≤ ∑ k ∈ W, CollatzAnalytic.negBinomShellWeight α n (n + k) →
+              (∀ k ∈ W, ℓ ≤ CollatzAnalytic.shellDensityP p c n (n + k) r) →
+                δ * ℓ ≤ ↑p ^ n * CollatzAnalytic.tiltedSyracuseLawP p c α n r
+@CollatzAnalytic.non_primitive_root_dead_coset_shell_zero : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 < p - 1 →
+        ∀ (c : ℤ) {n s : ℕ},
+          1 ≤ n →
+            CollatzAnalytic.phiPPow p n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP p c n).card ∧
+              ∃ r ∈ CollatzAnalytic.unitModPPow p n,
+                CollatzAnalytic.shellCountP p c n s r = 0 ∧
+                  CollatzAnalytic.shellProbP p c n s r = 0 ∧
+                    CollatzAnalytic.shellDensityP p c n s r = 0 ∧
+                      ∀ (α : ℝ), CollatzAnalytic.tiltedSyracuseLawP p c α n r = 0
+@CollatzAnalytic.non_primitive_root_shell_char_norm_eq_one : ∀ {p : ℕ} (hp : Nat.Prime p) (hp_odd : p % 2 = 1) {c : ℤ},
+  ¬↑p ∣ c →
+    ∀ (χ : (ZMod p)ˣ →* ℂ),
+      χ (CollatzAnalytic.twoUnitModP hp hp_odd) = 1 →
+        (∀ (u : (ZMod p)ˣ), ‖χ u‖ = 1) →
+          ∀ {n s : ℕ},
+            1 ≤ n →
+              n ≤ s →
+                ‖∑ r ∈ CollatzAnalytic.unitModPPow p n,
+                      if hr : ¬p ∣ r then
+                        ↑(CollatzAnalytic.shellProbP p c n s r) * χ (CollatzAnalytic.toUnitZModP hp r hr)
+                      else 0‖ =
+                  1
+CollatzAnalytic.dead_coset_shell_witnesses_p7_p17_p23_p31 : (∀ (c : ℤ) (n s : ℕ),
+    1 ≤ n →
+      n ≤ s →
+        ¬7 ∣ c →
+          CollatzAnalytic.phiPPow 7 n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP 7 c n).card ∧
+            ‖∑ r ∈ CollatzAnalytic.unitModPPow 7 n,
+                  if hr : ¬7 ∣ r then
+                    ↑(CollatzAnalytic.shellProbP 7 c n s r) *
+                      CollatzAnalytic.legendreChar7 (CollatzAnalytic.toUnitZModP ⋯ r hr)
+                  else 0‖ =
+              1) ∧
+  (∀ (c : ℤ) (n s : ℕ),
+      1 ≤ n →
+        CollatzAnalytic.phiPPow 17 n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP 17 c n).card ∧
+          ∃ r ∈ CollatzAnalytic.unitModPPow 17 n, CollatzAnalytic.shellCountP 17 c n s r = 0) ∧
+    (∀ (c : ℤ) (n s : ℕ),
+        1 ≤ n →
+          CollatzAnalytic.phiPPow 23 n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP 23 c n).card ∧
+            ∃ r ∈ CollatzAnalytic.unitModPPow 23 n, CollatzAnalytic.shellCountP 23 c n s r = 0) ∧
+      ∀ (c : ℤ) (n s : ℕ),
+        1 ≤ n →
+          25 * 31 ^ (n - 1) ≤ (CollatzAnalytic.deadCosetUnitsP 31 c n).card ∧
+            ∃ r ∈ CollatzAnalytic.unitModPPow 31 n, CollatzAnalytic.shellCountP 31 c n s r = 0
+@CollatzAnalytic.shellFourierP_c_twist : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {n s : ℕ},
+              1 ≤ n →
+                ∀ (m : ℕ),
+                  CollatzAnalytic.shellFourierP p c n s m =
+                    CollatzAnalytic.chiPPow p n m (c.emod (↑p ^ n)).toNat * CollatzAnalytic.shellFourierP p 1 n s m
+@CollatzAnalytic.shellPrimL2Sq_and_FullL2Sq_c_invariance : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {n s : ℕ},
+              1 ≤ n →
+                CollatzAnalytic.shellPrimL2Sq p c n s = CollatzAnalytic.shellPrimL2Sq p 1 n s ∧
+                  CollatzAnalytic.shellFullL2Sq p c n s = CollatzAnalytic.shellFullL2Sq p 1 n s
+@CollatzAnalytic.shellPrimL2Sq_eq_parseval_diff : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ} {n s : ℕ},
+          2 ≤ n →
+            CollatzAnalytic.shellPrimL2Sq p c n s =
+              CollatzAnalytic.shellFullL2Sq p c n s -
+                ↑(CollatzAnalytic.phiPPow p (n - 1)) *
+                  ∑ v ∈ CollatzAnalytic.unitModPPow p (n - 1), CollatzAnalytic.shellProjProbP p c n s v ^ 2
+@CollatzAnalytic.shellPrimL2Sq_eq_fibre_variance : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ} {n s : ℕ},
+          2 ≤ n →
+            CollatzAnalytic.shellPrimL2Sq p c n s =
+              ↑(CollatzAnalytic.phiPPow p n) *
+                ∑ v ∈ CollatzAnalytic.unitModPPow p (n - 1),
+                  ∑ r ∈ CollatzAnalytic.unitModPPow p n with r % p ^ (n - 1) = v,
+                    (CollatzAnalytic.shellProbP p c n s r - CollatzAnalytic.shellProjProbP p c n s v / ↑p) ^ 2
+@CollatzAnalytic.shell_n2_primL2Sq_closed_form : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {s : ℕ},
+              2 ≤ s →
+                have t := (s - 1) % (p * (p - 1));
+                have q := t / (p - 1);
+                have u := t % (p - 1);
+                CollatzAnalytic.shellPrimL2Sq p c 2 s =
+                  (↑p - 1) / (↑s - 1) ^ 2 * (↑u * (↑q + 1) * (↑p - ↑q - 1) + (↑p - 1 - ↑u) * ↑q * (↑p - ↑q))
+@CollatzAnalytic.shell_n2_sub_poissonian_anti_clustering : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {s : ℕ},
+              2 ≤ s →
+                CollatzAnalytic.shellPrimL2Sq p c 2 s ≤ CollatzAnalytic.shellRandPrimL2Sq p 2 s ∧
+                  (CollatzAnalytic.shellPrimL2Sq p c 2 s < CollatzAnalytic.shellRandPrimL2Sq p 2 s ↔ p + 1 ≤ s) ∧
+                    (∀ (m : ℕ), 1 ≤ m → CollatzAnalytic.shellPrimL2Sq p c 2 (m * p * (p - 1) + 1) = 0) ∧
+                      CollatzAnalytic.shellPrimL2Sq p c 2 s ≤ (↑p * (↑p - 1)) ^ 2 / (4 * (↑s - 1) ^ 2)
+@CollatzAnalytic.shellFourierP_step_factorisation : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {n s : ℕ},
+          1 ≤ n →
+            n + 1 ≤ s →
+              ∀ (m : ℕ),
+                CollatzAnalytic.shellFourierP p 1 (n + 1) s m =
+                  ∑ a ∈ Finset.Icc 1 (s - n),
+                    ↑(CollatzAnalytic.shellStepWeight n s a) *
+                        (starRingEnd ℂ) (CollatzAnalytic.chiPPow p (n + 1) m 2) ^ a *
+                      CollatzAnalytic.shellLiftFourierP p n (s - a) m
+@CollatzAnalytic.shellLiftFourierP_mod_pow_invariance : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ (n s_prev m k : ℕ),
+          CollatzAnalytic.shellLiftFourierP p n s_prev (m + k * p ^ n) = CollatzAnalytic.shellLiftFourierP p n s_prev m
+@CollatzAnalytic.shellPrimL2Sq_coset_orthog_cross_zero : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {n s a b : ℕ},
+          1 ≤ n →
+            ¬↑p - 1 ∣ ↑b - ↑a →
+              ∑ m ∈ CollatzAnalytic.primModesPPow p (n + 1),
+                  (starRingEnd ℂ) (CollatzAnalytic.chiPPow p (n + 1) m 2) ^ a *
+                      CollatzAnalytic.chiPPow p (n + 1) m 2 ^ b *
+                    (CollatzAnalytic.shellLiftFourierP p n (s - a) m *
+                      (starRingEnd ℂ) (CollatzAnalytic.shellLiftFourierP p n (s - b) m)) =
+                0
+@CollatzAnalytic.shellPrimL2Sq_lift_eq_p_mul : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {n s_prev : ℕ},
+          2 ≤ n →
+            ∑ m ∈ CollatzAnalytic.primModesPPow p (n + 1), ‖CollatzAnalytic.shellLiftFourierP p n s_prev m‖ ^ 2 =
+              ↑p * CollatzAnalytic.shellPrimL2Sq p 1 n s_prev
+@CollatzAnalytic.shellPrimL2Sq_diag_poisson_ratio_convex_avg : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {n s : ℕ},
+              2 ≤ n →
+                n + 1 ≤ s →
+                  CollatzAnalytic.shellDiagPrimL2Sq p n s / CollatzAnalytic.shellRandPrimL2Sq p (n + 1) s =
+                    ∑ a ∈ Finset.Icc 1 (s - n),
+                      CollatzAnalytic.shellStepWeight n s a *
+                        (CollatzAnalytic.shellPrimL2Sq p c n (s - a) / CollatzAnalytic.shellRandPrimL2Sq p n (s - a))
+@CollatzAnalytic.shellPrimL2Sq_eq_diag_of_excess_lt : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ {n s : ℕ},
+              1 ≤ n →
+                n + 1 ≤ s →
+                  s - (n + 1) < p - 1 →
+                    CollatzAnalytic.shellPrimL2Sq p c (n + 1) s = CollatzAnalytic.shellDiagPrimL2Sq p n s
+@CollatzAnalytic.shellPrimL2Sq_eq_rand_of_excess_lt : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      orderOf 2 = p * (p - 1) →
+        ∀ {c : ℤ},
+          ¬↑p ∣ c →
+            ∀ n ≥ 2,
+              ∀ (s : ℕ),
+                n ≤ s → s - n < p - 1 → CollatzAnalytic.shellPrimL2Sq p c n s = CollatzAnalytic.shellRandPrimL2Sq p n s
+@CollatzAnalytic.choose_mul_lower_bound : ∀ {a b k : ℕ},
+  1 ≤ a → 1 ≤ b → ((↑a + ↑b) ^ (a + b) / (↑a ^ a * ↑b ^ b)) ^ k / ↑((a + b) * k + 1) ≤ ↑(((a + b) * k).choose (a * k))
+@CollatzAnalytic.choose_mul_upper_bound : ∀ {a b k : ℕ},
+  1 ≤ a → 1 ≤ b → ↑(((a + b) * k).choose (a * k)) ≤ ((↑a + ↑b) ^ (a + b) / (↑a ^ a * ↑b ^ b)) ^ k
+CollatzAnalytic.shellRandPrimL2Sq_p3_central_tendsto_zero : (∀ n ≥ 2,
+    CollatzAnalytic.shellRandPrimL2Sq 3 n (2 * n) ≤ 8 / 9 * (2 * ↑n + 1) * (3 / 4) ^ n) ∧
+  Filter.Tendsto (fun n => CollatzAnalytic.shellRandPrimL2Sq 3 n (2 * n)) Filter.atTop (nhds 0)
+CollatzAnalytic.shellRandPrimL2Sq_p3_subcrit_tendsto_zero : (∀ n ≥ 2,
+    CollatzAnalytic.shellRandPrimL2Sq 3 n (3 * n) ≤ 4 / 3 * (3 * ↑n + 1) * (4 / 9) ^ n) ∧
+  Filter.Tendsto (fun n => CollatzAnalytic.shellRandPrimL2Sq 3 n (3 * n)) Filter.atTop (nhds 0)
+CollatzAnalytic.shellRandPrimL2Sq_p5_twin_tendsto_zero : (∀ k ≥ 1,
+    CollatzAnalytic.shellRandPrimL2Sq 5 (4 * k) (11 * k) ≤
+      44 / 25 * (11 * ↑k + 1) * (131766880000 / 285311670611) ^ k) ∧
+  Filter.Tendsto (fun k => CollatzAnalytic.shellRandPrimL2Sq 5 (4 * k) (11 * k)) Filter.atTop (nhds 0)
+@CollatzAnalytic.shellFullL2Sq_ge_phi_div_choose : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n s : ℕ},
+            1 ≤ n →
+              n ≤ s → ↑(CollatzAnalytic.phiPPow p n) / ↑((s - 1).choose (n - 1)) ≤ CollatzAnalytic.shellFullL2Sq p c n s
+@CollatzAnalytic.shellCountP_zero_of_choose_lt_phi : ∀ {p : ℕ},
+  Nat.Prime p →
+    p % 2 = 1 →
+      ∀ {c : ℤ},
+        ¬↑p ∣ c →
+          ∀ {n s : ℕ},
+            1 ≤ n →
+              n ≤ s →
+                (s - 1).choose (n - 1) < CollatzAnalytic.phiPPow p n →
+                  ∃ r ∈ CollatzAnalytic.unitModPPow p n,
+                    CollatzAnalytic.shellCountP p c n s r = 0 ∧
+                      CollatzAnalytic.shellProbP p c n s r = 0 ∧ CollatzAnalytic.shellDensityP p c n s r = 0
+@CollatzAnalytic.shellFullL2Sq_frozen_p5_a1_blowup : ∀ {c : ℤ},
+  ¬5 ∣ c →
+    (∀ n ≥ 1, 8 / 5 * (5 / 4) ^ n ≤ CollatzAnalytic.shellFullL2Sq 5 c n (2 * n)) ∧
+      Filter.Tendsto (fun n => CollatzAnalytic.shellFullL2Sq 5 c n (2 * n)) Filter.atTop Filter.atTop ∧
+        ∀ n ≥ 1,
+          ∃ r ∈ CollatzAnalytic.unitModPPow 5 n,
+            CollatzAnalytic.shellCountP 5 c n (2 * n) r = 0 ∧ CollatzAnalytic.shellProbP 5 c n (2 * n) r = 0
+@CollatzAnalytic.shellFullL2Sq_frozen_p3_a2_blowup : ∀ {c : ℤ},
+  ¬3 ∣ c →
+    (∀ k ≥ 1, 8 / 9 * (729 / 256) ^ k ≤ CollatzAnalytic.shellFullL2Sq 3 c (3 * k) (4 * k)) ∧
+      Filter.Tendsto (fun k => CollatzAnalytic.shellFullL2Sq 3 c (3 * k) (4 * k)) Filter.atTop Filter.atTop ∧
+        ∀ k ≥ 1,
+          ∃ r ∈ CollatzAnalytic.unitModPPow 3 (3 * k),
+            CollatzAnalytic.shellCountP 3 c (3 * k) (4 * k) r = 0 ∧ CollatzAnalytic.shellProbP 3 c (3 * k) (4 * k) r = 0
+CollatzAnalytic.sb763_fixed_total_shell_dead_coset_and_anticluster_core : (∀ (p : ℕ) (c : ℤ) (α : ℝ),
+    0 < α →
+      ∀ (n : ℕ),
+        1 ≤ n →
+          ∀ (r : ℕ),
+            HasSum
+                (fun k => CollatzAnalytic.negBinomShellWeight α n (n + k) * CollatzAnalytic.shellProbP p c n (n + k) r)
+                (CollatzAnalytic.tiltedSyracuseLawP p c α n r) ∧
+              ∀ (δ ℓ : ℝ) (W : Finset ℕ),
+                0 ≤ ℓ →
+                  δ ≤ ∑ k ∈ W, CollatzAnalytic.negBinomShellWeight α n (n + k) →
+                    (∀ k ∈ W, ℓ ≤ CollatzAnalytic.shellDensityP p c n (n + k) r) →
+                      δ * ℓ ≤ ↑p ^ n * CollatzAnalytic.tiltedSyracuseLawP p c α n r) ∧
+  ((∀ (p : ℕ),
+        Nat.Prime p →
+          p % 2 = 1 →
+            orderOf 2 < p - 1 →
+              ∀ (c : ℤ) (n s : ℕ),
+                1 ≤ n →
+                  CollatzAnalytic.phiPPow p n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP p c n).card ∧
+                    ∃ r ∈ CollatzAnalytic.unitModPPow p n,
+                      CollatzAnalytic.shellCountP p c n s r = 0 ∧
+                        CollatzAnalytic.shellProbP p c n s r = 0 ∧
+                          CollatzAnalytic.shellDensityP p c n s r = 0 ∧
+                            ∀ (α : ℝ), CollatzAnalytic.tiltedSyracuseLawP p c α n r = 0) ∧
+      (∀ (c : ℤ) (n s : ℕ),
+          1 ≤ n →
+            n ≤ s →
+              ¬7 ∣ c →
+                CollatzAnalytic.phiPPow 7 n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP 7 c n).card ∧
+                  ‖∑ r ∈ CollatzAnalytic.unitModPPow 7 n,
+                        if hr : ¬7 ∣ r then
+                          ↑(CollatzAnalytic.shellProbP 7 c n s r) *
+                            CollatzAnalytic.legendreChar7 (CollatzAnalytic.toUnitZModP ⋯ r hr)
+                        else 0‖ =
+                    1) ∧
+        (∀ (c : ℤ) (n s : ℕ),
+            1 ≤ n →
+              CollatzAnalytic.phiPPow 17 n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP 17 c n).card ∧
+                ∃ r ∈ CollatzAnalytic.unitModPPow 17 n, CollatzAnalytic.shellCountP 17 c n s r = 0) ∧
+          (∀ (c : ℤ) (n s : ℕ),
+              1 ≤ n →
+                CollatzAnalytic.phiPPow 23 n ≤ 2 * (CollatzAnalytic.deadCosetUnitsP 23 c n).card ∧
+                  ∃ r ∈ CollatzAnalytic.unitModPPow 23 n, CollatzAnalytic.shellCountP 23 c n s r = 0) ∧
+            ∀ (c : ℤ) (n s : ℕ),
+              1 ≤ n →
+                25 * 31 ^ (n - 1) ≤ (CollatzAnalytic.deadCosetUnitsP 31 c n).card ∧
+                  ∃ r ∈ CollatzAnalytic.unitModPPow 31 n, CollatzAnalytic.shellCountP 31 c n s r = 0) ∧
+    ((∀ (p : ℕ),
+          Nat.Prime p →
+            p % 2 = 1 →
+              orderOf 2 = p * (p - 1) →
+                ∀ (c : ℤ),
+                  ¬↑p ∣ c →
+                    ∀ (s : ℕ),
+                      2 ≤ s →
+                        CollatzAnalytic.shellPrimL2Sq p c 2 s ≤ CollatzAnalytic.shellRandPrimL2Sq p 2 s ∧
+                          (CollatzAnalytic.shellPrimL2Sq p c 2 s < CollatzAnalytic.shellRandPrimL2Sq p 2 s ↔
+                              p + 1 ≤ s) ∧
+                            (∀ m ≥ 1, CollatzAnalytic.shellPrimL2Sq p c 2 (m * p * (p - 1) + 1) = 0) ∧
+                              CollatzAnalytic.shellPrimL2Sq p c 2 s ≤ (↑p * (↑p - 1)) ^ 2 / (4 * (↑s - 1) ^ 2)) ∧
+        orderOf 2 = 3 * (3 - 1) ∧ orderOf 2 = 5 * (5 - 1)) ∧
+      (∀ (p : ℕ),
+          Nat.Prime p →
+            p % 2 = 1 →
+              orderOf 2 = p * (p - 1) →
+                ∀ (c : ℤ),
+                  ¬↑p ∣ c →
+                    (∀ n ≥ 2,
+                        ∀ s ≥ n + 1,
+                          CollatzAnalytic.shellDiagPrimL2Sq p n s / CollatzAnalytic.shellRandPrimL2Sq p (n + 1) s =
+                            ∑ a ∈ Finset.Icc 1 (s - n),
+                              CollatzAnalytic.shellStepWeight n s a *
+                                (CollatzAnalytic.shellPrimL2Sq p c n (s - a) /
+                                  CollatzAnalytic.shellRandPrimL2Sq p n (s - a))) ∧
+                      ∀ n ≥ 2,
+                        ∀ (s : ℕ),
+                          n ≤ s →
+                            s - n < p - 1 →
+                              CollatzAnalytic.shellPrimL2Sq p c n s = CollatzAnalytic.shellRandPrimL2Sq p n s) ∧
+        (Filter.Tendsto (fun n => CollatzAnalytic.shellRandPrimL2Sq 3 n (2 * n)) Filter.atTop (nhds 0) ∧
+            Filter.Tendsto (fun n => CollatzAnalytic.shellRandPrimL2Sq 3 n (3 * n)) Filter.atTop (nhds 0) ∧
+              Filter.Tendsto (fun k => CollatzAnalytic.shellRandPrimL2Sq 5 (4 * k) (11 * k)) Filter.atTop (nhds 0)) ∧
+          (∀ (c : ℤ),
+              ¬5 ∣ c →
+                Filter.Tendsto (fun n => CollatzAnalytic.shellFullL2Sq 5 c n (2 * n)) Filter.atTop Filter.atTop ∧
+                  ∀ n ≥ 1, ∃ r ∈ CollatzAnalytic.unitModPPow 5 n, CollatzAnalytic.shellCountP 5 c n (2 * n) r = 0) ∧
+            ∀ (c : ℤ),
+              ¬3 ∣ c →
+                Filter.Tendsto (fun k => CollatzAnalytic.shellFullL2Sq 3 c (3 * k) (4 * k)) Filter.atTop Filter.atTop ∧
+                  ∀ k ≥ 1,
+                    ∃ r ∈ CollatzAnalytic.unitModPPow 3 (3 * k), CollatzAnalytic.shellCountP 3 c (3 * k) (4 * k) r = 0
+'CollatzAnalytic.sb763_fixed_total_shell_dead_coset_and_anticluster_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'MainTheorem.tier3a_implies_textbook_collatz_no_nontrivial_cycles' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]

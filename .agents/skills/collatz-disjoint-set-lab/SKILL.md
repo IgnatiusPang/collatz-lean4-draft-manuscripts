@@ -55,6 +55,7 @@ Wall 3 is $c$-blind (`klBellmanRadius_odd_c_eq_one`), so Wall 1's `3x - 1` gate 
 3. **`operator_invariance_ok`:** if `restricts_domain: true`, requires `closed_operator_transfer_proved: true` and explicit `transfer_rationale`.
 4. **`cramer_and_isolated_path_ok`:** explicit analytical survival against Cramer-Kakutani corner growth (`DE-0400`) and isolated `N = 1` boundary-$s_{\mathrm{cut}}$ paths (`DE-0396`, `DE-0403`).
 5. **`non_tautology_and_linf_ok`:** not a `Pattern #8` tautology (`DE-0389`, `DE-0392`), and no global $L^\infty$ decay claim without explicit `r_max` control (`DE-0394`, `DE-0401`).
+6. **`handle_redundancy_ok` (`0`-Bit Alarm, `proof_lab v0.3.0`):** pass `candidate_handles` + `--require-handle-check` (or `proof_lab handle-redundancy --regime p5_twin --candidate <H> --ledger references/wall3_q1_family_ledger.json`); exit `1` halts immediately unless overridden.
 
 ```bash
 # Self-test all 3 gate modes (stage3, q1-paper-gate, q1-audit)
@@ -92,7 +93,7 @@ Before allocating any $\ge 3^{15}$ or $5^{10}$ array, also run `Wall3Q1FastScree
 
 ## 4. Promotion, Sunset Cap, & Dead-End Logging Protocol
 
-- **Live frontier (`2026-12-27`, L36/`v1.80.0`):** `1,015 = 710 (SB) + 305 (PT)` (`SB`: `933` files, max `949`L, `0` clones, `SB #710`; `PT`: `214` files, max `799`L, `0` clones, `PT #305` dyadic/Dirichlet), `5/5` live `bwrap` (`6/6` arch), `lab_cmds=132`, `100` `*Analyzer`, `10`-model, `DE-0001..DE-0544`, `AF-0001..AF-0007`, `15 / 105` `Q1` `RETIRED` (`90` active), `collatz_conjecture_closed = false`.
+- **Live frontier (`2027-01-01`, `v1.88.0`):** `1,101 = 762 (SB) + 339 (PT)` Lean `v4.36.0` decls (`0` `sorryAx`/`native_decide`), `6/6` CI `--paranoid`, `DE-0001..DE-0682`, `AF-0001..AF-0007`, `79/168` `Q1` `RETIRED`, `collatz_conjecture_closed = false`.
 - **Lean promotion gate:** Only promote a universal structural theorem after passing `q1-paper-gate`, `disjoint-padic-symbolic-preflight`, `Wall3Q1FastScreener`, `q1-audit` (or Stage 3 `5`-Foil gate), `proof_lab paper-gate` (where applicable), and `rust_sieve treadmill-audit` (`ApprovedForLean`).
 - **Sunset enforcement:** Log every failed probe sequentially as `DE-XXXX` identically in both `DEAD_ENDS_AND_TREADMILL_CATALOGUE.md` mirrors (`diff -u` exit `0`) and update `references/wall3_q1_family_ledger.json`. `current_consecutive_zero_lean_rounds = 0` (reset by non-closing `#670` and `#671`; strategy fork triggers at `>= 3` consecutive zero-Lean rounds).
 

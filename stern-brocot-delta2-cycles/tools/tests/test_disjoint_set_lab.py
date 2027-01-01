@@ -433,8 +433,48 @@ class TestDisjointSetLab(unittest.TestCase):
         self.assertTrue(all(map(lambda r: float(r["pm_c_base_diff"]) < 1e-12, s8["q_rows"])))
         self.assertTrue(all(map(lambda r: float(r["pm_c_self_diff"]) < 1e-12, s8["q_rows"])))
 
+    def test_disjoint_multinomial_type_shell_corridors(self) -> None:
+        from fractions import Fraction
+        from collatz_cbr.wall1_lab.disjoint_multinomial_type_shell import (
+            evaluate_corridor_b_l2_ancestor,
+            pin1_capped_shell_counts_exact,
+            pin1_capped_shell_counts_np,
+            stationary_h_np,
+            summarise_pin1_shell,
+            typical_p1_and_slope,
+        )
+        from collatz_cbr.wall1_lab.disjoint_padic_transfer_base import exact_h0_seed_frac
+        from collatz_cbr.wall1_lab.disjoint_q1_primitives import HAS_NUMPY
+
+        p1, mu = typical_p1_and_slope(1.0)
+        self.assertAlmostEqual(p1, 0.5, places=12)
+        self.assertAlmostEqual(mu, 2.0, places=12)
+
+        ex_map = pin1_capped_shell_counts_exact(3, 4, 10, 2, mod_power=4)
+        np_arr, tot = pin1_capped_shell_counts_np(3, 4, 10, 2, mod_power=4)
+        self.assertEqual(tot, sum(ex_map.values()))
+        self.assertTrue(all(map(lambda r: int(np_arr[r]) == ex_map.get(r, 0), range(81))))
+
+        s_p3 = summarise_pin1_shell(3, 4, 9, 2)
+        self.assertGreater(int(s_p3["zero_units"]), 0)
+        self.assertEqual(float(s_p3["min_phiU"]), 0.0)
+
+        if HAS_NUMPY:
+            import numpy as np
+
+            h1_ref = exact_h0_seed_frac(3, 1, Fraction(1, 2), Fraction(3, 2))
+            h3, _ = stationary_h_np(3, 1.0, 3)
+            obs_ratio = float(np.mean(h3[1::3])) / float(np.mean(h3[2::3]))
+            self.assertAlmostEqual(obs_ratio, float(h1_ref[1] / h1_ref[2]), places=10)
+
+            b_a050 = evaluate_corridor_b_l2_ancestor(3, 0.50, 2, 6, 20, 6)
+            self.assertGreater(float(b_a050["cs_lb_units"]), 0.0)
+            b_a080 = evaluate_corridor_b_l2_ancestor(3, 0.80, 2, 6, 14, 6)
+            self.assertEqual(int(b_a080["min_fibre_words"]), 0)
+            self.assertLess(float(b_a080["cs_lb_units"]), 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()
 
-# APAF Bioinformatics | test_disjoint_set_lab.py | Approved | 2026-12-31
+# APAF Bioinformatics | test_disjoint_set_lab.py | Approved | 2027-01-01
