@@ -195,12 +195,14 @@ import PostTaoBridge.OddCArchimedeanLiftAndZeroDispersionBase
 import PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore
 import PostTaoBridge.OddCIntervalCompressionBase
 import PostTaoBridge.OddCIntervalCompressionCore
+import PostTaoBridge.OddCIntervalCompressionCarryBase
+import PostTaoBridge.OddCIntervalCompressionSuperCramerCore
 
 /-!
 # Active Odd-`c` / `N02-C` Frontier Target (`OddCFrontier`)
 
 Lightweight build entrypoint for rapid odd-`c` (`N02-A/B/C`) and finite-`N` ergodic-rate
-iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#340`).
+iteration inside `post-tao-density-bridge/lean4/` (`#224`--`#341`).
 -/
 
 /- APAF Bioinformatics | OddCFrontier.lean | Approved | 2027-01-01 -/

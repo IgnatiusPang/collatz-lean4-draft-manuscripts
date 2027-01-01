@@ -135,6 +135,8 @@ import PostTaoBridge.OddCSection7EpochPigeonholeCore
 import PostTaoBridge.OddCSection7Proposition117Core
 import PostTaoBridge.OddCIntervalCompressionBase
 import PostTaoBridge.OddCIntervalCompressionCore
+import PostTaoBridge.OddCIntervalCompressionCarryBase
+import PostTaoBridge.OddCIntervalCompressionSuperCramerCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
@@ -585,5 +587,9 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 -- Unconditional Odd-c Uniform-in-Translate Interval Labelled-Image Compression, Depth-Shifted Cramer Envelope, & Conditional Super-Cramer Walsh-Fourier/TV Upgrade Interface (PT #340, credits hailstone_trio / rStation collatz_518, Zero MeasureTheory)
 #check @PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core
 #print axioms PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core
+
+-- Unconditional Odd-c Separated Base-4 Carry Algebra, 2^s-Block Walsh-Fourier Character Factorisation, Bit-2 Overlap TV = 1/2 Boundary, Two-Log Wu kappa = 9 Carry-Gap Bridge, & Decoupled Super-Cramer Interval Compression (PT #341, credits hailstone_trio / rStation collatz_518, Zero MeasureTheory)
+#check @PostTaoBridge.OddCIntervalCompressionSuperCramerCore.pt341_odd_c_separated_carry_super_cramer_core
+#print axioms PostTaoBridge.OddCIntervalCompressionSuperCramerCore.pt341_odd_c_separated_carry_super_cramer_core
 
 /- APAF Bioinformatics | Part3.lean | Approved | 2027-01-01 -/

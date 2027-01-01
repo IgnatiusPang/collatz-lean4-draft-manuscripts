@@ -11774,3 +11774,108 @@ PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_t
 'PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCIntervalCompressionSuperCramerCore.pt341_odd_c_separated_carry_super_cramer_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      ∀ (n x s : ℕ),
+        (∀ (T : Finset (Fin s)),
+            T.Nonempty →
+              PostTaoBridge.OddCIntervalCompressionCore.walshCoeff
+                  (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                    (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet c n x s)
+                    (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC c n s))
+                  T =
+                0) ∧
+          PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+              (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet c n x s)
+                (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC c n s)) =
+            0) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        ∀ (n x : ℕ),
+          (∀ (b : Fin 2) (d : Fin 4),
+              ↑{y ∈ PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet c n x 4 |
+                        PostTaoBridge.OddCShaikParityAndAffineBase.orbitC c n y % 2 = ↑b ∧
+                          PostTaoBridge.OddCIntervalCompressionCarryBase.orbitBase4CarryC c n y = ↑d}.card /
+                  ↑(PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet c n x 4).card =
+                1 / 2 * (1 / 4)) ∧
+            PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+                  (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                    (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet c n x 3)
+                    (PostTaoBridge.OddCIntervalCompressionCarryBase.bit2OverlapJointC c n)) =
+                1 / 2 ∧
+              ∀ (q k : ℕ),
+                k ≤ PostTaoBridge.OddCShaikParityAndAffineBase.oddCountC c x n →
+                  PostTaoBridge.OddCIntervalCompressionCarryBase.ternaryPhaseC c n k (x + q * 2 ^ n) =
+                    PostTaoBridge.OddCIntervalCompressionCarryBase.ternaryPhaseC c n k x) ∧
+    (∃ c_gap', 0 < c_gap' ∧ ∀ (n k : ℕ), 1 ≤ n → 1 ≤ k → c_gap' * ↑k ^ (-9) ≤ |3 ^ k / 2 ^ n - 1|) ∧
+      (Filter.Tendsto (fun n => PostTaoBridge.OddCIntervalCompressionSuperCramerCore.uCollatz518 n / ↑n) Filter.atTop
+            (nhds 0) ∧
+          (∀ {c : ℕ},
+              c % 2 = 1 →
+                c % 3 ≠ 0 →
+                  ∀ (n J r s x0 : ℕ),
+                    1 ≤ J →
+                      1 ≤ r →
+                        1 ≤ s →
+                          ∀ (shift : ℕ → ℝ),
+                            0 ≤ shift 1 →
+                              have S0 :=
+                                PostTaoBridge.OddCIntervalCompressionSuperCramerCore.fibreSaturatedSet c (n * J) (r * s)
+                                  (PostTaoBridge.OddCIntervalCompressionCore.multiChunkSurvivingC c n J x0 shift);
+                              have Sr :=
+                                {x ∈ S0 |
+                                  ∀ i < r,
+                                    ↑s / PostTaoBridge.OddCShaikEnvelopeBase.logTwoThree ≤
+                                      ↑(PostTaoBridge.OddCShaikParityAndAffineBase.oddCountC c
+                                          (PostTaoBridge.OddCShaikParityAndAffineBase.orbitC c (n * J + i * s) x) s)};
+                              2 ^
+                                    (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling *
+                                        ↑(r * s))) <
+                                  1 ∧
+                                ↑(PostTaoBridge.OddCIntervalCompressionBase.labelledImageCountOnC c (n * J + r * s)
+                                      Sr) ≤
+                                  2 ^
+                                      (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling *
+                                          ↑(r * s))) *
+                                    ↑S0.card) ∧
+            ∀ {c : ℕ},
+              c % 2 = 1 →
+                ∀ (n s x0 m : ℕ),
+                  0 < m →
+                    PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+                        (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw (Finset.Ico x0 (x0 + m))
+                          (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC c n s)) ≤
+                      2 ^ (n + s) / ↑m) ∧
+        PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+              (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet 1 2 1 2)
+                (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC 1 2 2)) =
+            0 ∧
+          PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+                (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                  (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet 5 2 1 2)
+                  (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC 5 2 2)) =
+              0 ∧
+            PostTaoBridge.OddCIntervalCompressionCarryBase.ternaryPhaseC 1 2 1 (1 + 3 * 2 ^ 2) =
+                PostTaoBridge.OddCIntervalCompressionCarryBase.ternaryPhaseC 1 2 1 1 ∧
+              PostTaoBridge.OddCIntervalCompressionCarryBase.ternaryPhaseC 5 2 1 (1 + 3 * 2 ^ 2) =
+                  PostTaoBridge.OddCIntervalCompressionCarryBase.ternaryPhaseC 5 2 1 1 ∧
+                (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC 1 0 3 4 ⟨2, ⋯⟩ =
+                      (PostTaoBridge.OddCIntervalCompressionCarryBase.base4CarryDigit 4 % 2 == 1) ∧
+                    PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+                          (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                            (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet 1 2 1 3)
+                            (PostTaoBridge.OddCIntervalCompressionCarryBase.bit2OverlapJointC 1 2)) =
+                        1 / 2 ∧
+                      PostTaoBridge.OddCIntervalCompressionCore.tvDistUnif
+                          (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw
+                            (PostTaoBridge.OddCIntervalCompressionCarryBase.wordFibreTranslateSet 5 2 1 3)
+                            (PostTaoBridge.OddCIntervalCompressionCarryBase.bit2OverlapJointC 5 2)) =
+                        1 / 2) ∧
+                  0 < PostTaoBridge.OddCIntervalCompressionSuperCramerCore.uCollatz518 10 ∧
+                    0 < 2 ^ (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling * 2)) ∧
+                      2 ^ (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling * 2)) < 1
+'PostTaoBridge.OddCIntervalCompressionSuperCramerCore.pt341_odd_c_separated_carry_super_cramer_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
