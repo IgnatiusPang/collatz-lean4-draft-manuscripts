@@ -11705,3 +11705,72 @@ PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.odd_c_multi_window_quart
 'PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.odd_c_multi_window_quartic_and_coset_barrier_core' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core : (∀ {c : ℕ},
+    c % 2 = 1 →
+      ∀ (n x0 : ℕ), Function.Bijective (PostTaoBridge.OddCIntervalCompressionBase.intervalParityWordC c n x0)) ∧
+  (∀ {c : ℕ},
+      c % 2 = 1 →
+        ∀ (n x q : ℕ),
+          PostTaoBridge.OddCShaikParityAndAffineBase.orbitC c n (x + q * 2 ^ n) =
+              PostTaoBridge.OddCShaikParityAndAffineBase.orbitC c n x +
+                q * 3 ^ PostTaoBridge.OddCShaikParityAndAffineBase.oddCountC c x n ∧
+            PostTaoBridge.OddCShaikParityAndAffineBase.oddCountC c (x + q * 2 ^ n) n =
+              PostTaoBridge.OddCShaikParityAndAffineBase.oddCountC c x n) ∧
+    (∀ (c h x0 n : ℕ), PostTaoBridge.OddCIntervalCompressionBase.labelledImageCountC c h x0 (2 ^ n) ≤ 2 ^ n) ∧
+      (∀ {c : ℕ},
+          c % 2 = 1 →
+            c % 3 ≠ 0 →
+              ∀ (n J x0 : ℕ),
+                1 ≤ J →
+                  ∀ (shift : ℕ → ℝ),
+                    0 ≤ shift 1 →
+                      ↑(PostTaoBridge.OddCIntervalCompressionBase.labelledImageCountOnC c (n * J)
+                            (PostTaoBridge.OddCIntervalCompressionCore.multiChunkSurvivingC c n J x0 shift)) ≤
+                        2 ^ shift 1 *
+                          2 ^ ((1 - PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling) * ↑n)) ∧
+        (∀ {c : ℕ},
+            c % 2 = 1 →
+              c % 3 ≠ 0 →
+                ∀ (n J s x0 : ℕ),
+                  1 ≤ J →
+                    ∀ (shift : ℕ → ℝ),
+                      0 ≤ shift 1 →
+                        ∀ (delta : ℝ),
+                          0 ≤ delta →
+                            delta <
+                                1 -
+                                  2 ^ (-(PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling * ↑s)) →
+                              (have S := PostTaoBridge.OddCIntervalCompressionCore.multiChunkSurvivingC c n J x0 shift;
+                                S.Nonempty →
+                                  ∑ T ∈ Finset.univ.erase ∅,
+                                      PostTaoBridge.OddCIntervalCompressionCore.walshCoeff
+                                          (PostTaoBridge.OddCIntervalCompressionCore.empiricalLaw S
+                                            (PostTaoBridge.OddCIntervalCompressionCore.nextParityBitsC c (n * J) s))
+                                          T ^
+                                        2 ≤
+                                    4 * delta ^ 2) →
+                                PostTaoBridge.OddCIntervalCompressionCore.superCramerFactor s delta < 1 ∧
+                                  ↑(PostTaoBridge.OddCIntervalCompressionBase.labelledImageCountOnC c (n * J + s)
+                                        ({x ∈
+                                            PostTaoBridge.OddCIntervalCompressionCore.multiChunkSurvivingC c n J x0
+                                              shift |
+                                          ↑s / PostTaoBridge.OddCShaikEnvelopeBase.logTwoThree ≤
+                                            ↑(PostTaoBridge.OddCShaikParityAndAffineBase.oddCountC c
+                                                (PostTaoBridge.OddCShaikParityAndAffineBase.orbitC c (n * J) x) s)})) ≤
+                                    PostTaoBridge.OddCIntervalCompressionCore.superCramerFactor s delta *
+                                      (2 ^ shift 1 *
+                                        2 ^
+                                          ((1 -
+                                              PostTaoBridge.OddCSharpCramerFixedBarrierCore.cramerPowerSavingCeiling) *
+                                            ↑n))) ∧
+          Function.Bijective (PostTaoBridge.OddCIntervalCompressionBase.intervalParityWordC 1 4 100) ∧
+            Function.Bijective (PostTaoBridge.OddCIntervalCompressionBase.intervalParityWordC 5 4 100) ∧
+              PostTaoBridge.OddCIntervalCompressionBase.labelledImageCountC 1 2 0 4 = 4 ∧
+                PostTaoBridge.OddCIntervalCompressionBase.labelledImageCountC 5 2 0 4 = 4 ∧
+                  (0 < PostTaoBridge.OddCIntervalCompressionCore.superCramerFactor 1 (1 / 100) ∧
+                      PostTaoBridge.OddCIntervalCompressionCore.superCramerFactor 1 (1 / 100) < 1) ∧
+                    PostTaoBridge.OddCShaikParityAndAffineBase.orbitC 1 2 1 = 1 ∧
+                      PostTaoBridge.OddCShaikParityAndAffineBase.orbitC 5 5 19 = 19
+'PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

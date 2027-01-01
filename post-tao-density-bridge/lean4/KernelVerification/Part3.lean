@@ -133,11 +133,13 @@ import PostTaoBridge.OddCSection7WallCoordinatesBase
 import PostTaoBridge.OddCSection7LargeTrianglesCore
 import PostTaoBridge.OddCSection7EpochPigeonholeCore
 import PostTaoBridge.OddCSection7Proposition117Core
+import PostTaoBridge.OddCIntervalCompressionBase
+import PostTaoBridge.OddCIntervalCompressionCore
 
 /-!
 # End-to-End Lean 4 Kernel Verification (`KernelVerification.Part3`)
 
-Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#339`).
+Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and odd-`c` transfers (`#224`--`#340`).
 -/
 
 -- Master Post-#623 Queue (S2, S3a, S3b): 7 Principal Decls #224-#230
@@ -580,4 +582,8 @@ Active frontier: Wu `κ = 9` unification, explicit finite-`N` ergodic rates, and
 #check @PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.odd_c_multi_window_quartic_and_coset_barrier_core
 #print axioms PostTaoBridge.OddCMultiWindowQuarticAndCosetBarrierCore.odd_c_multi_window_quartic_and_coset_barrier_core
 
-/- APAF Bioinformatics | Part3.lean | Approved | 2026-12-31 -/
+-- Unconditional Odd-c Uniform-in-Translate Interval Labelled-Image Compression, Depth-Shifted Cramer Envelope, & Conditional Super-Cramer Walsh-Fourier/TV Upgrade Interface (PT #340, credits hailstone_trio / rStation collatz_518, Zero MeasureTheory)
+#check @PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core
+#print axioms PostTaoBridge.OddCIntervalCompressionCore.pt340_odd_c_interval_compression_and_translate_core
+
+/- APAF Bioinformatics | Part3.lean | Approved | 2027-01-01 -/
