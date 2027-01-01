@@ -51,11 +51,12 @@ namespace AtlasChallenge
 
 open scoped BigOperators ENNReal
 
-/-- **Theorem 1 (`SB #731`, Unique `p = 5` Odd-Prime `L^2`-Collision Trichotomy):**
-For every prime `p ≥ 5` and twin-root exponent `α ∈ (0, 1)` solving `2^α - 1 = p^(α - 1)`,
+/-- **Theorem 1 (`SB #731`, Unique `p = 5` Diagonal `L^2`-Supercriticality Trichotomy):**
+For every prime `p ≥ 5` and unique twin-root exponent `α ∈ (0, 1)` solving `2^α - 1 = p^(α - 1)`,
 the diagonal `L^2`-collision multiplier `c2 = p * (2^α - 1) / (2^α + 1)` equals
-`p^α / (2^α + 1)`, exceeds `1` if and only if `p = 5` (equivalently `p < 3 + 2 * √2`), and
-satisfies `11 / 10 < c2` at `p = 5`. -/
+`p^α / (2^α + 1)`, exceeds `1` iff `p = 5` (`p < 3 + 2 * √2`, with `11 / 10 < c2`), and is `< 1`
+for `p ≥ 7` (diagonal subcriticality alone does not imply `L^2` membership without controlling the
+cross-term `I_k ≥ 0` in `E_k = c2 * E_{k-1} + I_k`, crediting `collatz_420`). -/
 theorem odd_prime_l2_supercritical_iff_eq_five :
     ∀ (p : ℕ) (α : ℝ), p.Prime → 5 ≤ p → 0 < α → α < 1 →
       (2 : ℝ) ^ α - 1 = (p : ℝ) ^ (α - 1) →
@@ -65,12 +66,12 @@ theorem odd_prime_l2_supercritical_iff_eq_five :
         (p = 5 → (11 / 10 : ℝ) < c2) := by
   sorry
 
-/-- **Theorem 2 (`SB #752` & `#758`, Universal Odd-Prime Postnikov Complex-Hadamard Flatness):**
-For every odd Artin-primitive prime `p` (`orderOf (2 : ZMod (p^2)) = p * (p - 1)`), every depth
-`M ≥ 2`, every `c : ℤ` with `p ∤ c`, every primitive mode pair `(m, m')`, and every pair of
-primitive multiplicative characters `χM, χM1` on `(ℤ / p^M ℤ)ˣ` and `(ℤ / p^(M+1) ℤ)ˣ`, the
-1-step inter-level Syracuse coupling entry has exact flat modulus
-`1 / ((p - 1) * p^((M - 2) / 2))` and squared modulus `1 / ((p - 1)^2 * p^(M - 2))`. -/
+/-- **Theorem 2 (`SB #752` & `#758`, Universal Odd-Prime Postnikov Entry-Modulus Flatness):**
+For every odd Artin-primitive prime `p` (`orderOf (2 : ZMod (p^2)) = p * (p - 1)`), depth `M ≥ 2`,
+`p ∤ c`, primitive mode pair `(m, m')`, and primitive characters `χM, χM1`, each individual
+1-step inter-level coupling entry of the rectangular `pN × N` (`N = (p-1)^2 p^{M-2}`) operator
+has exact flat modulus `1 / ((p - 1) * p^((M - 2) / 2))` (distinct from `collatz_336` random-law
+bounds and `JMDJYS` Mackey-shell norms; companion modules prove column isometry `G^* G = p I`). -/
 theorem odd_prime_syracuse_complex_hadamard_flatness :
     ∀ (p : ℕ), p.Prime → p % 2 = 1 →
       orderOf (2 : ZMod (p ^ 2)) = p * (p - 1) →
@@ -143,11 +144,12 @@ theorem odd_prime_aliasing_fibre_oscillation_and_artin_wieferich :
       orderOf (2 : ZMod (1093 ^ 2)) < 1093 * 1092) := by
   sorry
 
-/-- **Theorem 4 (`SB #677`, `L^2`-Bounded `3`-Adic Mandelbrot Cascade Negative-Moment Barrier):**
-Unconditional structural counterexample proving that uniform total-mass `L^2` boundedness on a
-unit-mean `3`-adic branching martingale cascade does not imply pointwise negative-moment
-boundedness (`τ_M(-q) → 0`), together with the explicit `p_bad = c = 1 / 100` instance
-(`E[Z_M^2] ≤ 20198 / 19901` uniformly in `M`, while `(1 / M) * log E[H_M^(-q)] ≥ (q - 1) * log 100`). -/
+/-- **Theorem 4 (`SB #677`, Branching-Cascade Total-Mass vs. Negative-Leaf-Moment Separation):**
+Scalar expectation-level separation on a `3`-adic branching cascade (Kahane-Peyrière 1976):
+uniform total-mass `L^2` boundedness (`E[Z_M^2] ≤ 20198 / 19901` at `p_bad = c = 1 / 100`)
+coexists with exponential expected negative single-leaf-moment blow-up
+(`(1 / M) * log E[H_M(x)^(-q)] ≥ (q - 1) * log 100 > 0` for `q > 1`), while single-leaf variance
+`E[H_M(x)^2] = (10099 / 10000)^M` diverges and expected all-cold leaf count `(3 / 100)^M → 0`. -/
 theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup :
     (∀ (p_bad c : ℝ), 0 < p_bad → p_bad < 1 → 0 < c → c < 1 →
       let wHi : ℝ := (1 - p_bad * c) / (1 - p_bad)
@@ -173,12 +175,12 @@ theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup :
        (q - 1) * Real.log 100 ≤ (1 / (M : ℝ)) * Real.log (leafMom (-q) M))) := by
   sorry
 
-/-- **Theorem 5 (`SB #762`, Pure-Kernel Level-`B = 6` `p = 5` `p5_twin` Fekete Floor & Local Dimension `< 9 / 7`):**
+/-- **Theorem 5 (`SB #762`, Pure-Kernel Level-`B = 6` `p = 5` Fekete Floor & `d_cyl < 9 / 7`):**
 At the unique `p = 5` twin root `α = s_*(5) ∈ (0, 1)` solving `2^α - 1 = 5^(α - 1)`, the exact
-Fekete Krasikov spectral floor `ρ_*(5, s_*(5))` satisfies `632 / 1000 ≤ ρ_*(5, s_*(5))`
-(doubling `SB #755`'s `316 / 1000`), yielding the unconditional local-dimension bound
-`α_max(ν_{5, s_*(5)}) ≤ 1 - log_5 ρ_*(5, s_*(5)) < 9 / 7 < 13 / 10 < 7 / 4 < 2`
-despite `L^2` blow-up (`q_*(5) < 2`). -/
+Fekete Krasikov spectral floor `ρ_*(5, s_*(5))` satisfies `632 / 1000 ≤ ρ_*(5, s_*(5))`,
+yielding the finite-level worst-cylinder exponent `d_cyl(5, s_*(5)) = 1 - log_5 ρ_* < 9 / 7`
+(`< 13 / 10 < 7 / 4`) despite diagonal `L^2`-supercriticality (`c_2 > 1`), giving an upper bound
+on pointwise upper local dimensions via positive level-1 seed comparison (not a formalised `=`). -/
 theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_nine_sevenths :
     ∀ α : ℝ, 0 < α → α < 1 → (2 : ℝ) ^ α - 1 = (5 : ℝ) ^ (α - 1) →
       let cop5 : ℕ → Finset ℕ := fun k => (Finset.range (5 ^ k)).filter (fun r => r % 5 ≠ 0)
@@ -248,4 +250,4 @@ theorem eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation :
 
 end AtlasChallenge
 
-/- APAF Bioinformatics | AtlasChallenge.lean | Approved | 2026-12-31 -/
+/- APAF Bioinformatics | AtlasChallenge.lean | Approved | 2027-01-01 -/

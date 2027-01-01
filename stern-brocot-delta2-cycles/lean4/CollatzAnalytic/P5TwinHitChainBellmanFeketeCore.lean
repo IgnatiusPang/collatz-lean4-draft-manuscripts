@@ -24,12 +24,12 @@ Unconditional, zero-axiom formalisation (zero `sorryAx`, zero `Lean.ofReduceBool
    without expanding any cycle sums, proves directly via `klCycleSum_exact_recurrence` and
    `Finset.exists_min_image` that for every `w ∈ coprimeModP 5 7`,
    `(632 / 1000 : ℝ) * p5B6Val (w % 5 ^ 6) ≤ klCycleSum 5 1 7 (twinRootS 5) p5B6Val w`.
-4. **Sharp level-`B = 6` Fekete floor & excess-dimension cut (`p5_twin_fekete_ge_632_div_1000`,
-   `p5_twin_alpha_max_lt_nine_sevenths`):**
-   doubles `SB #755`'s certified floor (`316/1000 -> 632/1000 = 79/125`) and cuts the certified
-   upper bound on `α_max(ν_{5, s_*(5)})` from `< 7/4 = 1.75` to **`< 9/7 ≈ 1.2857`**
-   (a `2.625x` reduction in excess local dimension `α_max - 1`, beating the `1.35` Feng-Feng
-   target purely in the Lean kernel).
+4. **Sharp level-`B = 6` Fekete floor & worst-cylinder exponent (`p5_twin_fekete_ge_632_div_1000`,
+   `p5_twin_alpha_max_lt_nine_sevenths`):** doubles `SB #755`'s floor (`316/1000 -> 632/1000`) via
+   exact comparison prefactor `C = (a_lo * d_lo) / (a_hi * (632/1000)^5) > 0`, bounding the
+   worst-cylinder exponent `d_cyl(5, s_*(5)) = 1 - log_5 ρ_* < 9/7` (`2.625x` rational excess cut
+   `3/4 -> 2/7`; `2.51057x` direct log excess `0.715786 -> 0.285109`), giving an upper bound on
+   pointwise upper local dimensions via positive level-1 seed comparison (not a formalised `=`).
 5. **Four-regime separation, non-vacuity witnesses, & principal `SB #762` bundle.**
 
 Attribution: extends `SB #754`/`#755` (`P5TwinFourChainAndFeketeCertBase`), adopts the
@@ -631,10 +631,11 @@ theorem p5_twin_fekete_ge_632_div_1000 :
       (fun u hu => p5B6Val_pos (coprimeModP_mem_iff.mp hu).2) p5_twin_b6_subeig
   exact ⟨h632, le_trans (by norm_num) h632⟩
 
-/-- **Sharp Certified Upper Bound on `α_max(ν_{5, s_*(5)})` (`SB #762`):**
+/-- **Sharp Certified Upper Bound on Worst-Cylinder Exponent `d_cyl(5, s_*(5))` (`SB #762`):**
 `1 - Real.log (feketeKrasikovFloor 5 (twinRootS 5)) / Real.log 5 < 9 / 7 ≈ 1.2857`
-(from `(632 / 1000)^7 > 1 / 25 = 5^(-2)`), cutting `SB #755`'s `< 7 / 4` excess dimension
-by `2.625x` (`< 9/7 < 13/10 < 7/4 < 2`). -/
+(from `(632 / 1000)^7 > 1 / 25 = 5^(-2)`), cutting rational excess `3/4 -> 2/7` (`2.625x`) and
+direct log excess `0.715786 -> 0.285109` (`2.51057x`), giving an upper bound on pointwise upper
+local dimensions via positive level-1 seed comparison (not a formalised `=`). -/
 theorem p5_twin_alpha_max_lt_nine_sevenths :
     1 - Real.log (feketeKrasikovFloor 5 (twinRootS 5)) / Real.log 5 < (9 / 7 : ℝ) ∧
     1 - Real.log (feketeKrasikovFloor 5 (twinRootS 5)) / Real.log 5 < (13 / 10 : ℝ) := by
@@ -657,9 +658,10 @@ theorem p5_twin_alpha_max_lt_nine_sevenths :
 
 /-- **Principal `SB #762` Theorem Bundle:**
 Certifies the level-`B = 6` (`2,500`-leaf balanced tree) hit-chain Bellman sub-eigenvector
-floor `632/1000 ≤ feketeKrasikovFloor 5 (twinRootS 5)` and `α_max(ν_{5, s_*(5)}) < 9/7 < 13/10`,
-explicitly retaining super-`L^2` divergence (`1 < cTwoConst 5 (twinWeightW 5)`) and four-regime
-separation against frozen `p5_a1`, frozen `p3_a2`, and dead-coset `p = 7`. -/
+floor `632/1000 ≤ feketeKrasikovFloor 5 (twinRootS 5)` and worst-cylinder exponent
+`d_cyl(5, s_*(5)) = 1 - log_5 ρ_* < 9/7 < 13/10` (exact comparison prefactor
+`C = (min v) m_5 / ((max v) (632/1000)^5) > 0`), retaining diagonal `L^2`-supercriticality
+(`1 < cTwoConst 5 (twinWeightW 5)`) and four-regime / dead-coset `p = 7` separation. -/
 theorem sb762_p5_twin_hit_chain_bellman_fekete_core :
     (∀ w ∈ coprimeModP 5 7,
       (632 / 1000 : ℝ) * p5B6Val (w % 5 ^ 6) ≤ klCycleSum 5 1 7 (twinRootS 5) p5B6Val w) ∧
@@ -684,4 +686,4 @@ end
 
 end CollatzAnalytic
 
-/- APAF Bioinformatics | P5TwinHitChainBellmanFeketeCore.lean | Approved | 2026-12-31 -/
+/- APAF Bioinformatics | P5TwinHitChainBellmanFeketeCore.lean | Approved | 2027-01-01 -/

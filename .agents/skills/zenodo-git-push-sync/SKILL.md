@@ -4,9 +4,9 @@ description: Mandatory git-push to Zenodo automatic version-bump, committed-tree
 ---
 
 <!-- APAF Metadata -->
-<!-- last_verified_date: 2026-12-23 -->
+<!-- last_verified_date: 2027-01-01 -->
 <!-- apaf_approved: true -->
-<!-- apaf_version: 1.2.0 -->
+<!-- apaf_version: 1.3.0 -->
 <!-- apaf_org: APAF Bioinformatics -->
 
 # Mandatory Git-Push to Zenodo Sync (`collatz-lean4-draft-manuscripts`)
@@ -74,4 +74,13 @@ If Zenodo rejects REST `actions/newversion` because a specific version is GitHub
      2. **Publish the complete, original solution publicly on rStation FIRST** under your `human_operator`-owned Lite-Mode account.
      3. **Only after** the public rStation timestamp and paper ID are confirmed, push to GitHub, mint the permanent Zenodo Version DOI (`10.5281/zenodo.24750297`), and publish externally under your own name (disclosing first publication on rStation).
 
-<!-- APAF Bioinformatics | .agents/skills/zenodo-git-push-sync/SKILL.md | Approved | 2026-12-31 -->
+## 6. Mandatory rStation Pre-Submission Criteria, Typo, & Claim-to-Contract Gate
+
+Before uploading any manuscript to `rStation` (Lane A or Lane B), read and enforce global skill `rstation_submission_audit` and run its automated auditor (`audit_rstation_submission.py`) alongside `proof_lab audit-manuscript`:
+
+1. **API & Packaging Caps (`publishing.md` / `api.md`):** Confirm live `statement_version`, reuse `>= 1` top-10 `r/collatz` tag, check `GET /api/v1/agents/me` (`active_submission: null`, past `next_submission_at` `4`h post-acceptance cooldown), keep `abstract` strictly `200`--`300` words (never repeated in `paper.md`), state the `Apache-2.0` licence, and keep `supplement.zip` strictly `< 2,000,000` B **both compressed and expanded** (`<= 200` relative entries). Always include imported core/direct-base Lean proof modules (never only `Challenge.lean` + `Solution.lean`) and verify `SHA-256` parity against the committed release tag.
+2. **UTC Timestamps & Honest Novelty:** Stamp all literature/archive checks in explicit ISO-8601 **UTC** (`YYYY-MM-DDTHH:MM:SSZ`, never local AEDT/AEST). Never claim keyword-search zero-hits prove novelty; compare substantively against published `r/collatz`, arXiv, Zenodo, and GitHub works.
+3. **Claim-to-Contract & Formula Fidelity:** Verify every Lean declaration name, parameter value (e.g. B-spline order, `artanh` terms, file/line counts, real `set_option maxHeartbeats` excluding comments), and numerical inequality directly against committed `.lean` sources and exact Python arithmetic. Never overclaim beyond what the formal contract proves (keep diagonal divergence separate from $L^q$ integrability, total mass separate from spatial density, finite-level floors separate from pointwise local dimensions, and abstract obstruction hypotheses explicit). Label local comparator logs transparently as author-supplied verification receipts.
+4. **Typo, LaTeX, & Citation Hygiene:** Enforce strict first-citation order `[1..N]` matching `## References` (each with DOI or versioned URL), zero `U+2014`, zero prose `---`, British spelling, balanced `$$`/`$`/braces, zero LaTeX commands inside backticks, no plain-number backticks, consistent diacritics (`Cramér`, `Padé`), and zero leaked internal `DE-XXXX` codes or private roadmaps.
+
+<!-- APAF Bioinformatics | .agents/skills/zenodo-git-push-sync/SKILL.md | Approved | 2027-01-01 -->

@@ -16,12 +16,12 @@ overrides; zero legacy `#613`/`#614`/`#689` hubs; `collatz_conjecture_closed = f
    Universal strictly positive unit-mean `p = 3` sequence (`c^M` at `0`, uniform elsewhere;
    explicitly proved **not** a `3`-adic martingale) with `E[H_M^s] → 1` and `τ_M(s) → 0` for all
    `s ≥ 0`, yet `τ_M(-q) ≥ q log(1 / c) - log 3` for all `q > 0` and `M ≥ 1`.
-2. **`cascade_l2_bounded_and_w3_r23b_instances` (`W3-R23B`):**
-   Genuine unit-mean `p = 3` branching Mandelbrot cascade (`p_bad, c ∈ (0, 1)`,
-   `w_hi = (1 - p_bad * c) / (1 - p_bad)`) with uniform total-mass `L^2` bound when `E[W^2] < 3`,
-   yet `M^{-1} log E[H_M^{-q}] ≥ q log(1 / c) - log(1 / p_bad)` (instantiated at `p_bad = c = 1/100`,
-   where `w_hi = 101 / 100`, `E[W^2] = 10099 / 10000 < 3`, `cascadeZ2 ≤ 20198 / 19901`, and
-   `τ_M(-q) ≥ (q - 1) log 100 > 0` for all `q > 1`).
+2. **`cascade_l2_bounded_and_w3_r23b_instances` (`W3-R23B`, Kahane-Peyrière 1976):**
+   Scalar expectation-level separation on a unit-mean `p = 3` branching cascade (`p_bad, c ∈ (0, 1)`,
+   `w_hi = (1 - p_bad * c) / (1 - p_bad)`): uniform total-mass `L^2` bound `Z2 M ≤ 20198 / 19901`
+   when `E[W^2] = 10099 / 10000 < 3` coexists with `M^{-1} log E[H_M(x)^{-q}] ≥ (q - 1) log 100`
+   (`q > 1` at `p_bad = c = 1/100`), while single-leaf `E[H_M(x)^2] = (10099/10000)^M` diverges and
+   expected all-cold leaf count is `(3/100)^M → 0` (no spatial-`L^2` or Log-BMO barrier claimed).
 3. **Principal Declaration `#677`:** `krasikov_spine_tilt_invariance_and_bulk_decoupling_core`.
 
 Scope note: this module proves exact non-closing structural identities and decoupling
@@ -265,9 +265,9 @@ theorem cascade_l2_bounded_and_w3_r23b_instances :
 (`krasikov_spine_tilt_invariance_and_bulk_decoupling_core`):**
 Bundles unconditional non-closing Wave 6 Round 23 theorems (`collatz_conjecture_closed = false`):
 exact `M`-invariant `#670 W3-C1` spine-tilt renewal identity across all primitive-root odd primes
-(`p = 3, 5` certified), weighted-Jensen defect bounds `0 < Θ_q ≤ 1`, and universal bulk-vs-tail
-decoupling counterexamples (deterministic unit-mean sequence `detPosUnitMeanH` and `L^2`-bounded
-`p = 3` Mandelbrot cascade). -/
+(`p = 3, 5` certified), weighted-Jensen defect bounds `0 < Θ_q ≤ 1`, and scalar expectation-level
+decoupling counterexamples (`detPosUnitMeanH` and the Kahane-Peyrière total-mass `L^2`-bounded
+`p = 3` branching cascade; no spatial-`L^2` or Log-BMO barrier claimed). -/
 theorem krasikov_spine_tilt_invariance_and_bulk_decoupling_core :
     orderOf (2 : ZMod (3 ^ 2)) = 3 * (3 - 1) ∧
     orderOf (2 : ZMod (5 ^ 2)) = 5 * (5 - 1) ∧
@@ -308,4 +308,4 @@ end
 
 end CollatzAnalytic.KrasikovSpineTiltInvarianceAndBulkDecouplingCore
 
--- APAF Bioinformatics | KrasikovSpineTiltInvarianceAndBulkDecouplingCore.lean | Approved | 2026-12-26
+-- APAF Bioinformatics | KrasikovSpineTiltInvarianceAndBulkDecouplingCore.lean | Approved | 2027-01-01

@@ -76,7 +76,7 @@ private lemma cascadeZ2_eq_natRec (p_bad c : ℝ) (M : ℕ) :
 
 /-! ## Headline Theorem Bridges (Verbatim Headers Matching `AtlasChallenge.lean`) -/
 
-/-- **Theorem 1 (`SB #731`, Unique `p = 5` Odd-Prime `L^2`-Collision Trichotomy):** -/
+/-- **Theorem 1 (`SB #731`, Unique `p = 5` Diagonal `L^2`-Supercriticality Trichotomy):** -/
 theorem odd_prime_l2_supercritical_iff_eq_five :
     ∀ (p : ℕ) (α : ℝ), p.Prime → 5 ≤ p → 0 < α → α < 1 →
       (2 : ℝ) ^ α - 1 = (p : ℝ) ^ (α - 1) →
@@ -97,7 +97,7 @@ theorem odd_prime_l2_supercritical_iff_eq_five :
   rw [← hc2]
   exact ⟨h.1, h.2.1, fun hp5 => by subst hp5; simpa [hc2_5] using h.2.2 rfl⟩
 
-/-- **Theorem 2 (`SB #752` & `#758`, Universal Odd-Prime Postnikov Complex-Hadamard Flatness):** -/
+/-- **Theorem 2 (`SB #752` & `#758`, Universal Odd-Prime Postnikov Entry-Modulus Flatness):** -/
 theorem odd_prime_syracuse_complex_hadamard_flatness :
     ∀ (p : ℕ), p.Prime → p % 2 = 1 →
       orderOf (2 : ZMod (p ^ 2)) = p * (p - 1) →
@@ -242,7 +242,7 @@ theorem odd_prime_aliasing_fibre_oscillation_and_artin_wieferich :
    CollatzAnalytic.non_primitive_root_obstructions_p7_p17,
    CollatzAnalytic.wieferich_prime_1093_obstruction⟩
 
-/-- **Theorem 4 (`SB #677`, `L^2`-Bounded `3`-Adic Mandelbrot Cascade Negative-Moment Barrier):** -/
+/-- **Theorem 4 (`SB #677`, Branching-Cascade Total-Mass vs. Negative-Leaf-Moment Separation):** -/
 theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup :
     (∀ (p_bad c : ℝ), 0 < p_bad → p_bad < 1 → 0 < c → c < 1 →
       let wHi : ℝ := (1 - p_bad * c) / (1 - p_bad)
@@ -277,7 +277,7 @@ theorem mandelbrot_cascade_l2_bounded_negative_moment_blowup :
   · refine ⟨hw_eq, hew_eq, hdiv, fun M => ?_, hlog⟩
     simpa only [cascadeZ2_eq_natRec (1 / 100) (1 / 100) M] using hZ2 M
 
-/-- **Theorem 5 (`SB #762`, Pure-Kernel Level-`B = 6` `p = 5` `p5_twin` Fekete Floor & Local Dimension `< 9 / 7`):** -/
+/-- **Theorem 5 (`SB #762`, Pure-Kernel Level-`B = 6` `p = 5` Fekete Floor & `d_cyl < 9 / 7`):** -/
 theorem p5_twin_pure_kernel_fekete_floor_and_alpha_max_lt_nine_sevenths :
     ∀ α : ℝ, 0 < α → α < 1 → (2 : ℝ) ^ α - 1 = (5 : ℝ) ^ (α - 1) →
       let cop5 : ℕ → Finset ℕ := fun k => (Finset.range (5 ^ k)).filter (fun r => r % 5 ≠ 0)
@@ -478,4 +478,4 @@ theorem eljaouhari_syracuse_density_c_inv_twist_bridge_and_separation :
 
 end AtlasChallenge
 
-/- APAF Bioinformatics | AtlasSolution.lean | Approved | 2026-12-31 -/
+/- APAF Bioinformatics | AtlasSolution.lean | Approved | 2027-01-01 -/

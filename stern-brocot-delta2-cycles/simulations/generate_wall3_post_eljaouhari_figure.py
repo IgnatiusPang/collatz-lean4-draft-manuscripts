@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
 Loop-free 300 DPI publication figure generator for the Post-El Jaouhari Wall 3
-closure, definitional bridge (`SB #760`), unique `p = 5` `3 + 2 sqrt(2)` phase
-anomaly (`SB #731`), and `p = 5` `p5_twin` frontier (`SB #754`, `SB #755`,
-`SB #762`, `DE-0669(a)`).
+closure, definitional bridge (`SB #760` / Theorem 6), unique `p = 5` `3 + 2 sqrt(2)`
+diagonal `L^2`-supercriticality trichotomy (`SB #731` / Theorem 1), and open
+`p = 5` twin-root frontier (`SB #754`, `SB #755`, `SB #762` / Theorem 5, `DE-0669(a)`).
 
-Computes exact Syracuse transfer densities `H_M` from first principles in
-vectorised NumPy for `p3_a1` (`M = 1..13`), `p3_a2` (`M = 1..11`), and
-`p5_twin` (`M = 1..9`), paired with the audited Wave 113 Rust streaming
-measurements for `p5_twin` (`M = 10..13`, `976.56M` units, `DE-0669(a)`) and
-exact bisection roots `q_*(p) = 1 / s_*(p)` (`SB #731`).
+Computes exact Syracuse transfer densities `H_M` on `U_M` (from the flat level-0
+seed; note that the Lean uniform-seed definition places `H_M` on `U_{M+1}`) from
+first principles in vectorised NumPy for `(p = 3, alpha = 1)` (`M = 1..13`),
+`(p = 3, alpha = 2)` (`M = 1..11`), and `(p = 5, alpha = s_*(5))` (`M = 1..9`),
+paired with the audited Wave 113 Rust streaming measurements (`M = 10..13`,
+`976.56M` units, `DE-0669(a)`) and exact bisection roots `q_*(p) = 1 / s_*(p)`
+(`SB #731`). The shaded `0.019`--`0.025` band in Panel A is explicitly labelled
+as a heuristic fit because El Jaouhari (`doi:10.5281/zenodo.23377671`) does not
+assert an effective numerical value for its limiting floor.
 
-Scope notice: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = false`.
+Scope notice: `collatz_conjecture_closed = false`, `wall3_q1_closed_ours = false`,
+`p5_twin_q1_closed_ours = false`.
 
 Run under macOS laptop-safety caps:
     nice -n 15 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \\
@@ -171,8 +176,8 @@ def _draw_panel_a(ax: plt.Axes) -> None:
     ms_ext = np.array([14, 16], dtype=np.int64)
     mins_ext = np.array([0.0313, 0.0286], dtype=np.float64)
 
-    ax.axhspan(0.019, 0.025, color=OI_TEAL, alpha=0.16, label=r"El Jaouhari floor $\frac{2}{3}\ell > 0$ (fit)")
-    ax.plot(ms_a1, mins_a1, color=OI_BLUE, marker="o", markersize=4.4, linewidth=2.1, label=r"p3_a1 exact $\min H_M$ ($M=1\dots 13$)")
+    ax.axhspan(0.019, 0.025, color=OI_TEAL, alpha=0.16, label=r"Heuristic fit band $0.019$--$0.025$ (ineffective $\ell > 0$)")
+    ax.plot(ms_a1, mins_a1, color=OI_BLUE, marker="o", markersize=4.4, linewidth=2.1, label=r"$(p=3,\alpha=1)$ exact $\min H_M$ ($M=1\dots 13$)")
     ax.plot(
         np.concatenate(([ms_a1[-1]], ms_ext)),
         np.concatenate(([mins_a1[-1]], mins_ext)),
@@ -182,15 +187,15 @@ def _draw_panel_a(ax: plt.Axes) -> None:
         markersize=4.2,
         markerfacecolor="white",
         linewidth=1.5,
-        label=r"p3_a1 verified ($M=14, 16$)",
+        label=r"$(p=3,\alpha=1)$ verified ($M=14, 16$)",
     )
-    ax.plot(ms_a2, mins_a2, color=OI_ORANGE, linestyle="-.", marker="s", markersize=4.0, linewidth=1.8, label=r"Frozen control p3_a2 ($\rho_* < 1$)")
+    ax.plot(ms_a2, mins_a2, color=OI_ORANGE, linestyle="-.", marker="s", markersize=4.0, linewidth=1.8, label=r"Frozen control $(p=3,\alpha=2)$ ($\rho_* < 1$)")
 
     ax.text(
-        6.2,
-        0.00028,
-        "El Jaouhari (Oct 2026) CLOSES\nclassical Q1: $\\alpha_{\\max}(\\nu_{3,1}) = 1$\n\nSB #760 Definitional Bridge\n0 axioms, 25 (k, c) pairs\nmax |Delta| = 0 (1,210 units)",
-        fontsize=6.45,
+        5.8,
+        0.00024,
+        "El Jaouhari (Oct 2026): uniform floor\n$\\ell > 0 \\Rightarrow \\rho_*(3,1) = 1$ (ineffective)\n\nTheorem 6 (SB #760) Definitional Bridge\n0 axioms, 25 (k, c) pairs\nmax |Delta| = 0 (1,210 units)",
+        fontsize=6.25,
         fontweight="bold",
         color=OI_TEAL,
         bbox={"boxstyle": "round,pad=0.28", "fc": "white", "ec": OI_TEAL, "alpha": 0.95},
@@ -200,14 +205,14 @@ def _draw_panel_a(ax: plt.Axes) -> None:
     ax.set_xlim(0.7, 16.6)
     ax.set_ylim(2.0e-5, 1.2)
     ax.set_xticks([1, 4, 7, 10, 13, 16])
-    ax.set_xlabel(r"$3$-adic precision level $M$ (modulus $3^M$)")
+    ax.set_xlabel(r"$3$-adic precision level $M$ (modulus $3^M$, flat level-$0$ seed)")
     ax.set_ylabel(r"Minimum Haar density $\min_{u \in U_M} H_M(u)$ ($\log_{10}$)")
-    ax.set_title("Classical Q1 Closure & SB #760 Bridge")
+    ax.set_title(r"Classical $(p=3,\alpha=1)$ Floor & Theorem 6 Bridge")
     ax.legend(
         loc="upper center",
         bbox_to_anchor=(0.48, -0.18),
         ncol=2,
-        fontsize=6.05,
+        fontsize=5.85,
         frameon=True,
         framealpha=0.96,
         columnspacing=0.8,
@@ -226,9 +231,9 @@ def _draw_panel_b(ax: plt.Axes) -> None:
     q_cont = np.array(tuple(map(lambda x: 1.0 / _s_star(x), p_cont)), dtype=np.float64)
     cutoff = 3.0 + 2.0 * math.sqrt(2.0)
 
-    ax.axhspan(1.0, 2.0, color=OI_ORANGE, alpha=0.09, label=r"$L^2$-blowup zone ($q_*(p) < 2$)")
-    ax.axhline(2.0, color=OI_ORANGE, linestyle="--", linewidth=1.6, label=r"$L^2$ threshold $q = 2$")
-    ax.axvline(cutoff, color=OI_SLATE, linestyle=":", linewidth=1.5, label=r"$3 + 2\sqrt{2} \approx 5.8284$ (SB #731)")
+    ax.axhspan(1.0, 2.0, color=OI_ORANGE, alpha=0.09, label=r"Diagonal $c_2 > 1$ zone ($q_*(p) < 2$)")
+    ax.axhline(2.0, color=OI_ORANGE, linestyle="--", linewidth=1.6, label=r"Diagonal boundary $q = 2$ ($c_2 = 1$)")
+    ax.axvline(cutoff, color=OI_SLATE, linestyle=":", linewidth=1.5, label=r"$3 + 2\sqrt{2} \approx 5.8284$ (Theorem 1)")
     ax.plot(p_cont, q_cont, color=OI_SKY, linewidth=1.7, alpha=0.85, label=r"$q_*(x) = 1 / s_*(x)$ ($x > 4$)")
 
     def _stem_one(idx: int) -> None:
@@ -238,11 +243,12 @@ def _draw_panel_b(ax: plt.Axes) -> None:
         ax.vlines(px, 1.0, qy, color=col, linewidth=1.4, alpha=0.75)
         ax.scatter([px], [qy], color=col, s=66 if px == 5.0 else 44, edgecolor=OI_BLACK, linewidth=0.8, zorder=5)
         is_below = px == 5.0
-        y_txt = qy * 0.91 if is_below else qy * 1.07
+        y_txt = qy * 0.90 if is_below else qy * 1.08
+        lbl = "p=3\n2.00" if px == 3.0 else (f"p={int(px)}\n{qy:.2f}" if px in (5.0, 7.0) else f"{qy:.2f}")
         ax.text(
             px,
             y_txt,
-            f"p={int(px)}\n{qy:.2f}" if px in (3.0, 5.0, 7.0) else f"{qy:.2f}",
+            lbl,
             ha="center",
             va="top" if is_below else "bottom",
             fontsize=6.35,
@@ -254,10 +260,10 @@ def _draw_panel_b(ax: plt.Axes) -> None:
     tuple(map(_stem_one, range(len(primes))))
 
     ax.annotate(
-        "Unique odd prime\nwith $q_*(p) < 2$:\n$q_*(5) = 1.5363$",
+        "Unique odd prime with\ndiagonal $c_2 > 1$ ($q_* < 2$):\n$p = 5,\\; q_*(5) = 1.5363$\n($c_2 < 1$ alone does not imply $L^2$)",
         xy=(5.0, float(q_stars[1])),
-        xytext=(12.0, 1.34),
-        fontsize=6.55,
+        xytext=(10.8, 1.18),
+        fontsize=6.2,
         fontweight="bold",
         color=OI_PURPLE,
         arrowprops={"arrowstyle": "->", "color": OI_PURPLE, "lw": 1.15},
@@ -271,14 +277,14 @@ def _draw_panel_b(ax: plt.Axes) -> None:
     ax.set_yticks([1.0, 1.5, 2.0, 3.0, 5.0, 10.0, 15.0])
     ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.1f"))
     ax.yaxis.set_minor_formatter(mticker.NullFormatter())
-    ax.set_xlabel(r"Odd prime $p$ (SB #731, #758; prose priority: collatz_420)")
-    ax.set_ylabel(r"Critical $L^q$-integrability threshold $q_*(p)$ ($\log_{10}$)")
-    ax.set_title(r"Unique $p = 5$ $L^2$-Blowup Trichotomy")
+    ax.set_xlabel(r"Odd prime $p$ (Theorem 1 / SB #731; prose priority: collatz_420)")
+    ax.set_ylabel(r"Diagonal collision root $q_*(p)$, $c_{q_*}(p, s_*(p)) = 1$ ($\log_{10}$)")
+    ax.set_title(r"Diagonal $L^2$-Supercriticality Trichotomy (Theorem 1)")
     ax.legend(
         loc="upper center",
         bbox_to_anchor=(0.48, -0.18),
         ncol=2,
-        fontsize=6.05,
+        fontsize=5.95,
         frameon=True,
         framealpha=0.96,
         columnspacing=0.8,
@@ -302,7 +308,7 @@ def _draw_panel_c(ax: plt.Axes) -> None:
     mins_all = np.concatenate((mins_exact, mins_stream))
     ratios = mins_all[1:] / mins_all[:-1]
 
-    ln1 = ax.plot(ms_exact, mins_exact, color=OI_PURPLE, marker="o", markersize=4.4, linewidth=2.1, label=r"p5_twin exact $\min H_M$ ($M=1\dots 9$)")
+    ln1 = ax.plot(ms_exact, mins_exact, color=OI_PURPLE, marker="o", markersize=4.4, linewidth=2.1, label=r"$(p=5, s_*(5))$ exact $\min H_M$ ($M=1\dots 9$)")
     ln2 = ax.plot(
         np.concatenate(([ms_exact[-1]], ms_stream)),
         np.concatenate(([mins_exact[-1]], mins_stream)),
@@ -312,13 +318,13 @@ def _draw_panel_c(ax: plt.Axes) -> None:
         markersize=4.4,
         markerfacecolor="white",
         linewidth=1.7,
-        label=r"Wave 113 Rust stream ($M=10\dots 13$)",
+        label=r"Streaming exact recursion ($M=10\dots 13$)",
     )
     ax.set_yscale("log")
     ax.set_xlim(0.7, 13.6)
     ax.set_ylim(9.0e-4, 1.35)
     ax.set_xticks([1, 3, 5, 7, 9, 11, 13])
-    ax.set_xlabel(r"$5$-adic precision level $M$ (976.56M units at $M=13$)")
+    ax.set_xlabel(r"$5$-adic precision level $M$ (976.56M units at $M=13$, flat level-$0$ seed)")
     ax.set_ylabel(r"Minimum density $\min H_M$ ($\log_{10}$)", color=OI_PURPLE)
     ax.tick_params(axis="y", labelcolor=OI_PURPLE)
 
@@ -340,21 +346,21 @@ def _draw_panel_c(ax: plt.Axes) -> None:
     ax_r.text(
         13.25,
         0.650,
-        r"SB #762 $B=6$ floor: 0.632 ($\alpha_{\max} < 9/7$)",
-        fontsize=6.1,
+        r"Theorem 5 ($B=6$ floor): 0.632 ($1 - \log_5 \rho_* < 9/7$)",
+        fontsize=5.95,
         color=OI_BLUE,
         fontweight="bold",
         va="bottom",
         ha="right",
-        bbox={"boxstyle": "round,pad=0.14", "fc": "white", "ec": "none", "alpha": 0.85},
+        bbox={"boxstyle": "round,pad=0.14", "fc": "white", "ec": "none", "alpha": 0.88},
     )
     ax_r.axhline(0.316, color=OI_ORANGE, linestyle=":", linewidth=1.35, alpha=0.88)
-    ax_r.text(1.05, 0.296, "SB #755 pure-kernel floor: 0.316", fontsize=6.1, color=OI_ORANGE, fontweight="bold", va="top", ha="left")
+    ax_r.text(1.05, 0.296, r"Level-1 floor: 0.316 ($1 - \log_5 \rho_* < 7/4$)", fontsize=5.95, color=OI_ORANGE, fontweight="bold", va="top", ha="left")
     ax_r.annotate(
         "Rebound\n0.814 -> 0.864 -> 0.936",
         xy=(13, float(ratios[-1])),
         xytext=(5.2, 1.045),
-        fontsize=6.25,
+        fontsize=6.2,
         fontweight="bold",
         color=OI_TEAL,
         arrowprops={"arrowstyle": "->", "color": OI_TEAL, "lw": 1.05},
@@ -368,11 +374,11 @@ def _draw_panel_c(ax: plt.Axes) -> None:
     ax.text(
         0.97,
         0.345,
-        "SB #754 (100% un-scooped):\n$H_M(64 r_{\\min}) = 2^{6 s_*(5)} \\min H_M$\n$= 14.99 \\min H_M$ (4 mod 25)\nDE-0664 KL blow-up: $1.1102^d$",
+        "Mod-25 halving-orbit non-shielding\n($r \\equiv 11$ mod $25$):\n$H_M(64r) = 2^{6 s_*(5)} H_M(r)$\n$\\in (14.98, 14.99)\\, H_M(r)$\nKL box mismatch: $1.1102^d$",
         transform=ax.transAxes,
         ha="right",
         va="center",
-        fontsize=6.0,
+        fontsize=5.85,
         fontweight="bold",
         color=OI_BLACK,
         bbox={"boxstyle": "round,pad=0.22", "fc": "white", "ec": OI_SLATE, "alpha": 0.95},
@@ -387,11 +393,11 @@ def _draw_panel_c(ax: plt.Axes) -> None:
         loc="upper center",
         bbox_to_anchor=(0.48, -0.18),
         ncol=1,
-        fontsize=6.05,
+        fontsize=5.95,
         frameon=True,
         framealpha=0.96,
     )
-    ax.set_title(r"Open $p = 5$ p5_twin Frontier ($M = 1\dots 13$)")
+    ax.set_title(r"Open $p = 5$ Twin-Root Frontier ($M = 1\dots 13$)")
     _panel_tag(ax, "(C)")
 
 
@@ -404,9 +410,9 @@ def _build_fig_w3_5() -> pathlib.Path:
     _draw_panel_c(axes[2])
 
     fig.suptitle(
-        r"Post-El Jaouhari Wall 3 Frontier: Classical Q1 Closure, Unique $p = 5$ $L^2$-Blowup Trichotomy, "
-        r"and Open p5_twin Scaling (SB #731, #752-#760, #762)",
-        fontsize=11.6,
+        r"Post-El Jaouhari Odd-Prime Syracuse Frontier: $p = 3$ Bridge, Diagonal $L^2$-Supercriticality at $p = 5$, "
+        r"and Pure-Kernel $p = 5$ Fekete Floor",
+        fontsize=11.3,
         fontweight="bold",
         y=0.965,
     )
@@ -427,4 +433,4 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 
-# APAF Bioinformatics | generate_wall3_post_eljaouhari_figure.py | Approved | 2026-12-31
+# APAF Bioinformatics | generate_wall3_post_eljaouhari_figure.py | Approved | 2027-01-01
