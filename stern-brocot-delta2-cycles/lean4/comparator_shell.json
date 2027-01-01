@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ShellChallenge",
+  "solution_module": "ShellSolution",
+  "theorem_names": [
+    "ShellChallenge.fixed_total_shell_zero_jacobian_disintegration_and_floor_transfer",
+    "ShellChallenge.non_primitive_root_dead_coset_vanishing_and_char_locking",
+    "ShellChallenge.shell_n2_anticlustering_short_excess_and_four_regime_discrimination",
+    "ShellChallenge.shell_same_coset_cross_ramanujan_sign_and_projected_mixing",
+    "ShellChallenge.coarse_fibre_weighted_parseval_telescoping_and_p3_witness",
+    "ShellChallenge.bilinear_selected_block_k2_bijection_and_p3_p5_witnesses"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

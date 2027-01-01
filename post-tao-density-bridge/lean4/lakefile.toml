@@ -34,3 +34,11 @@ globs = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 globs = ["Solution"]
+
+[[lean_lib]]
+name = "CompressionChallenge"
+globs = ["CompressionChallenge"]
+
+[[lean_lib]]
+name = "CompressionSolution"
+globs = ["CompressionSolution"]

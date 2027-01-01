@@ -1,0 +1,17 @@
+{
+  "challenge_module": "CompressionChallenge",
+  "solution_module": "CompressionSolution",
+  "theorem_names": [
+    "CompressionChallenge.odd_c_parity_word_interval_bijection_and_translate_shift",
+    "CompressionChallenge.odd_c_depth_shifted_cramer_interval_compression_uniform",
+    "CompressionChallenge.odd_c_separated_base4_carry_independence_and_bit2_wall",
+    "CompressionChallenge.odd_c_ternary_phase_invariance_kappa9_and_u_sublinear",
+    "CompressionChallenge.odd_c_fibre_aligned_super_cramer_and_walsh_tv_interface",
+    "CompressionChallenge.odd_c_nonaligned_interval_extreme_remainder_and_fourfold_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

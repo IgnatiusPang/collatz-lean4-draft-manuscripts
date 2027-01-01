@@ -40,6 +40,14 @@ jobs:
             workdir: stern-brocot-delta2-cycles/lean4
             build_target: Solution
             config: comparator.json
+          - label: "Paper 3: ShellChallenge (Fixed-Total Shells, 6 theorems)"
+            workdir: stern-brocot-delta2-cycles/lean4
+            build_target: ShellSolution
+            config: comparator_shell.json
+          - label: "Paper 4: CompressionChallenge (Odd-c Compression, 6 theorems)"
+            workdir: post-tao-density-bridge/lean4
+            build_target: CompressionSolution
+            config: comparator_compression.json
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

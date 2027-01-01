@@ -54,3 +54,11 @@ globs = ["AtlasChallenge"]
 [[lean_lib]]
 name = "AtlasSolution"
 globs = ["AtlasSolution"]
+
+[[lean_lib]]
+name = "ShellChallenge"
+globs = ["ShellChallenge"]
+
+[[lean_lib]]
+name = "ShellSolution"
+globs = ["ShellSolution"]

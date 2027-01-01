@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=TealLink,citecolor=NavyBlue,bookmarksopen=true]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{12355B}
+\definecolor{TealLink}{HTML}{0E6E78}
+\definecolor{SoftIce}{HTML}{EEF5FA}
+\definecolor{SoftMint}{HTML}{EEF8F4}
+\definecolor{SoftRose}{HTML}{FDF2F2}
+\definecolor{BorderSlate}{HTML}{5C7388}
+\definecolor{BorderMint}{HTML}{2B7A5B}
+\definecolor{BorderRose}{HTML}{9E3A3A}
+
+\renewcommand{\UrlFont}{\ttfamily}
+\Urlmuskip=0mu plus 1mu
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_\do\-}
+\makeatother
+\newcommand{\repoBase}{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts/blob/main/stern-brocot-delta2-cycles/lean4}
+\newcommand{\leanfile}[1]{\href{\repoBase/#1}{\nolinkurl{#1}}}
+\newcommand{\leandeclline}[3]{\href{\repoBase/#1\#L#2}{\nolinkurl{#3}~(L#2)}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{BorderSlate}{Fixed-Total Syracuse Shells \& Bilinear Atom Floors}}
+\rhead{\small\textcolor{BorderSlate}{Lean \texttt{v4.36.0} (\texttt{SB \#763}--\texttt{\#766})}}
+\cfoot{\small\thepage}
+
+\newtcolorbox{intuitionbox}[1][Mathematical Context]{
+  enhanced,breakable,
+  colback=SoftIce,colframe=NavyBlue!75!black,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{leanbox}[1][Lean 4 Formal Anchor]{
+  enhanced,breakable,
+  colback=SoftMint,colframe=BorderMint,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{barrierbox}[1][Exact Open Seam \& Certified Obstructions]{
+  enhanced,breakable,
+  colback=SoftRose,colframe=BorderRose,
+  fonttitle=\bfseries,title={#1},
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\vspace{-1.0cm}\textbf{\Large Fixed-Total $p$-Adic Syracuse Shells, Ramanujan Lift-Hit Sign Dichotomies, Coarse-Fibre Telescoping, and Off-Central Bilinear Atom Floors in Lean~4}\\
+\vspace{0.3em}
+\large Machine-Checked Zero-Jacobian Disintegration, Non-Primitive-Root Dead-Coset Locking, and Universal Artin-Primitive $k = 2$ Bijections Across All Odd Primes\\
+(\texttt{SB \#763}--\texttt{\#766}: 14 Core Lean \texttt{v4.36.0} Modules, 7{,}878 Lines, Zero \texttt{sorryAx}, Standard Axioms Only)}
+\author{Ignatius Pang \\
+\small Companion Preprint to \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (\texttt{v1.92.0}, Apache-2.0)\\
+\small Concept DOI: \texttt{10.5281/zenodo.24750297} \enskip|\enskip \texttt{v1.92.0} DOI: \texttt{[PENDING\_V1920\_ZENODO\_DOI]}}
+\date{January 1, 2027}
+
+\begin{document}
+\setlength{\emergencystretch}{2.5em}
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+We present a self-contained, machine-checked Lean~\texttt{v4.36.0} formalisation (\texttt{14} modular files, \texttt{7{,}878} lines, zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{maxHeartbeats} overrides, standard axioms \texttt{[propext, Quot.sound, Classical.choice]} only) of the exact arithmetic and spectral structure of \emph{fixed-total $p$-adic Syracuse shells} $U_{p, c, n, s}$ on $(\mathbb{Z}/p^n\mathbb{Z})^\times$ for arbitrary odd primes $p$, odd twists $p \nmid c$, step counts $n \ge 1$, and valuation totals $s \ge n$. Conditioning on the valuation total $s = a_1 + \dots + a_n$ eliminates the exponential Kullback--Leibler Jacobian blow-up ($1.11017^d$ at $p = 5, \alpha = s_*(5)$) that prevents El Jaouhari's classical $(p = 3, \alpha = 1)$ box-packing closure (\texttt{doi:10.5281/zenodo.23377671}) from extending to subcritical exponents $\alpha \in (0, 1)$ or to the $L^2$-supercritical $p = 5$ twin root $s_*(5) \approx 0.6509$.
+
+Six headline theorems are exported through a standalone, pure-Mathlib reviewer contract \leanfile{ShellChallenge.lean} (\texttt{477} lines) and zero-\texttt{sorry} bridge \leanfile{ShellSolution.lean} (\texttt{974} lines): (1)~exact zero-Jacobian negative-binomial disintegration and window-floor transfer for all $\alpha > 0$; (2)~universal non-primitive-root dead-coset vanishing ($\ge \varphi(p^n)/2$ zero-mass units for all $n, s$) and unit-circle character locking, with certified witnesses for $p \in \{7, 17, 23, 31\}$; (3)~exact $n = 2$ closed-form sub-Poissonian anti-clustering ($< \iff s \ge p + 1$, full-period extinction at $s = m p(p - 1) + 1$), exact all-$n$ short-excess Poisson identity ($s - n < p - 1$), and zero-Stirling four-regime exponential discrimination separating unfrozen Poisson contraction on $(3, 1)$, subcritical $p = 3$, and $p = 5$ twin-root shells from frozen $L^2$ blow-up and permanent zero-mass units on $(3, 2)$ and $(5, 1)$; (4)~exact all-$n$ same-coset cross-term decomposition, exact all-$s$ $n = 3$ Ramanujan lift-hit sign dichotomy ($(p - 1)\,\mathrm{pos\_hits} \gtrless \mathrm{neg\_hits}$, proving exact values $-1/3$ at $p = 3, s = 5$, $0$ at $p = 5, s = 7$, and positive flip $+5/98 > 0$ at $p = 5, s = 9$), and conductor-stratified projected Parseval mixing; (5)~exact coarse-fibre weighted high-conductor Parseval identity and all-depth finite telescoping product floor with pure-kernel positive $p = 3$ witness; and (6)~an unconditional off-central bilinear selected-block $L^1 \to L^\infty$ atom floor, universal Artin-primitive $k = 2$ bijection $\mathcal{C}(2, \varphi(p^m) + 1) \xrightarrow{\sim} (\mathbb{Z}/p^m\mathbb{Z})^\times$, and pure-kernel strictly positive $m = 3$ atom-floor witnesses on both central $p = 3$ ($27/756{,}261{,}275$) and off-central $p = 5$ twin-root ($n = 58, s = 160$).
+
+\textbf{Honest Closure Scope:} Neither the Collatz conjecture nor our independent full-depth uniform atom-floor targets are closed (\texttt{collatz\_conjecture\_closed = false}, \texttt{wall3\_q1\_closed\_ours = false}, \texttt{p5\_twin\_q1\_closed\_ours = false}). Section~\ref{sec:open_seam} certifies the exact obstructions blocking full-depth ($m = n \to \infty$) self-closure (a two-sided diagonal sandwich, conjugate-exponent $L^{q'} \to L^q$ H\"older blow-up, and an all-$L$ dyadic-ray operator-norm barrier) and isolates the single remaining non-Fourier open seam (\texttt{H\_OffCentralShellNonPin}) via exact zero-TV $m_0 = 2$ tail slices.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Introduction and Relationship to Prior Work}
+\label{sec:intro}
+
+In the $p$-adic transfer-operator approach to the Collatz problem (Tao~\cite{tao2022}, Krasikov and Lagarias~\cite{krasikov-lagarias2003}), backward Syracuse trajectories of length $n$ with halving exponents $(a_1, \dots, a_n) \in \mathbb{N}_{\ge 1}^n$ carry independent geometric weights $(2^\alpha - 1) 2^{-\alpha a_i}$ for a tilting parameter $\alpha > 0$. The central regularity problem asks whether the normalised unit-group densities $H_n^{(p, \alpha)}(r) = \varphi(p^n) \mu_{p, c, \alpha, n}(r)$ remain subexponentially bounded away from zero uniformly across all unit residues $r \in U_n := (\mathbb{Z}/p^n\mathbb{Z})^\times$, equivalently whether the Fekete--Krasikov spectral radius satisfies $\rho_*(p, \alpha) = 1$.
+
+In October--November 2026, Naoufal El Jaouhari~\cite{eljaouhari2026-atoms,eljaouhari2026-predecessors,eljaouhari2026-sinai} closed the classical case $(p = 3, \alpha = 1, c = 1)$ unconditionally in Lean~4, proving a uniform positive atom floor $3^k \min_r \mu_k(r) \ge \ell > 0$ (\texttt{MainTheoremA}) and uniform $L^q$ regularity for $q < 2$ (\texttt{MainTheoremB}). In our earlier companion paper accepted on \texttt{rStation} as \texttt{collatz\_526}~\cite{rstation-collatz-526} (and archive guide~\cite{collatz-lean4-draft-manuscripts}), we independently kernel-audited El Jaouhari's repository, formalised the zero-axiom definitional bridge transferring \texttt{MainTheoremA} directly to $\rho_*(3, 1) = 1$, and established six stationary odd-prime results: the $3 + 2\sqrt{2}$ diagonal $L^2$-supercriticality trichotomy singling out $p = 5$ among primes $p \ge 5$ (crediting \texttt{collatz\_420}~\cite{rstation-collatz-420}), exact all-$M$ Postnikov one-step entry-modulus flatness (crediting \texttt{JMDJYS}~\cite{jmdjys2026-syracuse-fourier-energy}, Farrior and Sultanow~\cite{farrior-sultanow2026-primitive-energy}, and \texttt{collatz\_336}~\cite{rstation-collatz-336}), sharp min-entropy and fibre-oscillation transitions, the scalar branching-cascade total-mass $L^2$ vs.\ negative-leaf-moment separation (Kahane and Peyri\`ere~\cite{kahane-peyriere1976}), and a pure-kernel level-$B = 6$ Bellman Fekete floor $632/1000$ ($d_{\mathrm{cyl}}(5, s_*(5)) < 9/7$) for the open $p = 5$ twin root $s_*(5) \approx 0.6509$.
+
+\begin{intuitionbox}[Why Conditioning on Fixed-Total Shells Changes the Landscape]
+El Jaouhari's $(p = 3, \alpha = 1)$ box-packing argument~\cite{eljaouhari2026-atoms} relies on the exact $\alpha = 1$ cancellation between dyadic probability weights $2^{-a_i}$ and binary-interval measures. Moving either to subcritical $p = 3, \alpha \in (0, 1)$ or to the $L^2$-supercritical $p = 5$ twin root $\alpha = s_*(5) \approx 0.6509$ introduces an exponential Kullback--Leibler Jacobian mismatch $\exp(d \cdot D_{\mathrm{KL}}(\alpha))$ ($1.11017^d$ at $p = 5, s_*(5)$) that defeats unconditioned box-packing. Conditioning on the exact valuation total $s = a_1 + \dots + a_n$ resolves this mismatch completely: every composition $w \in \mathcal{C}(n, s)$ carries the \emph{identical} word weight $(2^\alpha - 1)^n 2^{-\alpha s}$, so the conditional law $U_{p, c, n, s}$ is strictly uniform over $\mathcal{C}(n, s)$ and independent of $\alpha$, with Radon--Nikodym Jacobian identically $1$.
+\end{intuitionbox}
+
+\subsection{Explicit Scope Distinction from Prior Papers}
+
+To keep mathematical priority and scope strictly transparent, we separate the present paper (\texttt{SB \#763}--\texttt{\#766}) from four closely related works:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Versus El Jaouhari~\cite{eljaouhari2026-atoms,eljaouhari2026-predecessors}:} El Jaouhari proves an ineffective uniform positive atom floor at $(p = 3, \alpha = 1, c = 1)$. The present paper does \emph{not} re-prove El Jaouhari's theorem or close full-depth $m = n \to \infty$ uniform floors (\texttt{wall3\_q1\_closed\_ours = false}, \texttt{p5\_twin\_q1\_closed\_ours = false}); instead, it builds a general odd-prime, all-$p \nmid c$, all-slope fixed-total shell calculus covering both subcritical $p = 3$ and supercritical $p = 5$ twin-root regimes where unconditioned $L^2$ blows up and box-packing fails, while certifying exact finite-depth off-central atom floors and exact full-depth obstructions.
+  \item \textbf{Versus our Paper~2 (\texttt{collatz\_526}~\cite{rstation-collatz-526}):} Paper~2 studied \emph{unconditioned} stationary measures $\mu_{p, \alpha}$, one-step Postnikov matrices, the $3 + 2\sqrt{2}$ diagonal $L^2$ trichotomy, the branching-cascade separation, and Bellman Fekete trees ($632/1000$). The present paper introduces an entirely disjoint suite of \texttt{14} Lean modules (\nolinkurl{CollatzAnalytic/FixedTotalShell*.lean}) analysing \emph{conditioned} fixed-total shells $U_{p, c, n, s}$: zero-Jacobian disintegration, non-primitive-root dead-coset locking, $n = 2$ anti-clustering, $n = 3$ Ramanujan lift-hit sign flips, coarse-fibre weighted Parseval telescoping, and head-tail bilinear selected-block convolution with universal Artin-primitive $k = 2$ bijections.
+  \item \textbf{Versus \texttt{collatz\_10}~\cite{rstation-collatz-10}:} \texttt{fourier\_wren} (\texttt{collatz\_10} v3) studies central-slope ($s \approx 2n$) joint atom floors and reciprocal antichain bounds at $p = 3$. Our results operate across all odd primes $p \ge 3$, all odd twists $p \nmid c$, and arbitrary valuation totals $s \ge n$, exposing the arithmetic obstruction on non-primitive-root primes ($\operatorname{ord}_p(2) < p - 1$) and the off-central $p = 5$ twin-root bilinear mechanism.
+  \item \textbf{Versus \texttt{JMDJYS}~\cite{jmdjys2026-syracuse-fourier-energy}, Farrior and Sultanow~\cite{farrior-sultanow2026-primitive-energy}, and \texttt{collatz\_336}~\cite{rstation-collatz-336}:} Those works study primitive Fourier energy on unconditioned or stopped $3$-adic Syracuse random models. Our fixed-total shell Fourier recursion derives exact coset-orthogonal cross-term vanishing for $(p - 1) \nmid (b - a)$, exact diagonal $p$-cancellation, and the exact $n = 3$ Ramanujan lift-hit formula explaining why same-coset cross-terms flip strictly positive at $p = 5, s \in \{9, 10, 11, 12\}$.
+\end{enumerate}
+
+\section{Exact Mathematical Definitions and Lean 4 Correspondence}
+\label{sec:definitions}
+
+Every mathematical object in this paper corresponds directly to an explicit definition in \nolinkurl{CollatzAnalytic/FixedTotalShell*.lean}. Fix an odd prime $p \ge 3$ and an integer twist $c \in \mathbb{Z}$ with $p \nmid c$. Write $U_m := (\mathbb{Z}/p^m\mathbb{Z})^\times$ (\nolinkurl{unitModPPow p m}) of cardinality $\Phi_m := \varphi(p^m) = (p - 1)p^{m - 1}$ (\nolinkurl{phiPPow p m}). Call $p$ \emph{Artin-primitive} (for base~$2$) if $\operatorname{ord}_{p^2}(2) = p(p - 1)$ (which implies by lifting the exponent that $2$ is a primitive root modulo $p^m$ for every $m \ge 1$, holding for $p \in \{3, 5, 11, 13, 19, 29, 37\}$).
+
+\begin{definition}[Positive Compositions and Modular Syracuse Word Residue]
+\label{def:shell_basic}
+For $n \ge 1$ and $s \ge n$, the set of positive integer compositions of $s$ into $n$ parts is
+\[
+  \mathcal{C}(n, s) \;:=\; \bigl\{(a_1, \dots, a_n) \in \mathbb{N}_{\ge 1}^n : a_1 + \dots + a_n = s\bigr\}
+\]
+(\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{47}{posComps}), with exact stars-and-bars cardinality $|\mathcal{C}(n, s)| = \binom{s - 1}{n - 1}$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{167}{card_posComps_eq_choose}). Letting $\mathrm{inv}_2(p, m) := (p^m + 1)/2$ denote the exact integer inverse of $2$ modulo $p^m$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{205}{inv2ModPPow}), the one-step affine Syracuse update modulo $p^m$ is
+\[
+  \psi_{p, c, m}(a, z) \;:=\; \bigl((p z + c) \cdot \mathrm{inv}_2(p, m)^a\bigr) \bmod p^m \;\in\; [0, p^m)
+\]
+(\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{216}{shellAffineStepNat}), and the $n$-step word residue $R_{p, c}(w) \in U_n$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{221}{shellWordResNat}) is defined recursively by $R_{p, c}([]) = 0$ and $R_{p, c}(a :: w') = \psi_{p, c, |w'| + 1}(a, R_{p, c}(w'))$. In $\mathbb{Z}/p^m\mathbb{Z}$, $\psi_{p, c, m}(a, z) = (2^a)^{-1}(p z + c)$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{294}{shellAffineStepNat_zmod_eq}), matching El Jaouhari's top-letter convention at $p = 3, c = 1$, and obeys the exact odd-$c$ twist congruence $R_{p, c}(w) \equiv c \cdot R_{p, 1}(w) \pmod{p^{|w|}}$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{312}{shellWordResNat_c_twist_modEq}).
+\end{definition}
+
+\begin{definition}[Fixed-Total Shell Laws, Projections, and Tilted Mixtures]
+\label{def:shell_laws}
+For $1 \le m \le n \le s$ and $r \in U_n$, $v \in U_m$:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Full shell count, probability, and densities:}
+  $N_{p, c, n, s}(r) := \#\{w \in \mathcal{C}(n, s) : R_{p, c}(w) = r\}$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{349}{shellCountP}),
+  $U_{p, c, n, s}(r) := N_{p, c, n, s}(r) / \binom{s - 1}{n - 1}$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{353}{shellProbP}),
+  unit-Haar density $\Phi_n U_{p, c, n, s}(r)$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{357}{shellUnitDensityP}), and full-modulus density $p^n U_{p, c, n, s}(r)$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{361}{shellDensityP}).
+  \item \textbf{Projected shell law modulo $p^m$:}
+  $N_{p, c, n, m, s}(v) := \sum_{r \in U_n : r \equiv v \pmod{p^m}} N_{p, c, n, s}(r)$ (\leandeclline{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean}{43}{shellModProjCountP}) and $U_{p, c, n, m, s}(v) := N_{p, c, n, m, s}(v) / \binom{s - 1}{n - 1}$ (\leandeclline{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean}{47}{shellModProjProbP}).
+  \item \textbf{Negative-binomial shell weight and $\alpha$-tilted law:} For $\alpha > 0$,
+  \[
+    \pi_{\alpha, n}(s) \;:=\; \binom{s - 1}{n - 1}(2^\alpha - 1)^n 2^{-\alpha s}, \qquad
+    \mu_{p, c, \alpha, n}(r) \;:=\; \sum_{k = 0}^\infty \pi_{\alpha, n}(n + k)\, U_{p, c, n, n + k}(r)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{546}{negBinomShellWeight}, \leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{708}{tiltedSyracuseLawP}), with projected counterpart $\mu_{p, c, \alpha, n, m}(v)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCrossTermAndProjectedMixingCore.lean}{256}{tiltedProjectedSyracuseLawP}).
+  \item \textbf{Dirichlet Fourier energies and Poisson baseline:} On Artin-primitive $p$, writing $\chi_{p, m, k}$ for the multiplicative character of index $k$ on $U_m$ and $\mathcal{P}_m$ (\nolinkurl{primModesPPow p m}) for the primitive modes of conductor $p^m$, define the shell Fourier transform $\widehat{U}_{p, c, n, s}(k)$ (\leandeclline{CollatzAnalytic/FixedTotalShellParsevalBase.lean}{37}{shellFourierP}), top-conductor primitive energy $E^{\mathrm{prim}}_{p, c, n, s} := \sum_{k \in \mathcal{P}_n} |\widehat{U}_{p, c, n, s}(k)|^2$ (\leandeclline{CollatzAnalytic/FixedTotalShellParsevalBase.lean}{41}{shellPrimL2Sq}), full unit-Haar $L^2$ norm squared $E^{\mathrm{full}}_{p, c, n, s} := \Phi_n \sum_{r \in U_n} U_{p, c, n, s}(r)^2$ (\leandeclline{CollatzAnalytic/FixedTotalShellParsevalBase.lean}{45}{shellFullL2Sq}), and Poisson random-word baseline
+  \[
+    E^{\mathrm{rand}}_{p, n, s} \;:=\; \frac{(p - 1)^2 p^{n - 2}}{\binom{s - 1}{n - 1}} \qquad (n \ge 2)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellParsevalBase.lean}{50}{shellRandPrimL2Sq}).
+\end{itemize}
+\end{definition}
+
+\begin{definition}[Coarse Fibres, Punctured Fibres, and Bilinear Selected-Block Quantities]
+\label{def:bilinear_defs}
+For $1 \le m_0 \le m \le n$ and $v \in U_{m_0}$, let $\mathcal{F}_p(m_0, m, v) := \{r \in U_m : r \equiv v \pmod{p^{m_0}}\}$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreBase.lean}{42}{coarseFibreUnits}, cardinality $p^{m - m_0}$), conditional law $Q_{m_0, m}(r \mid v) := U_{p, c, n, m, s}(r) / U_{p, c, n, m_0, s}(v)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreBase.lean}{46}{shellCoarseFibreCondProb}), and within-fibre $L^2$ excess
+\[
+  E^{\mathrm{fibre}}_{p, c, n, m_0, m, s}(v) \;:=\; p^{m - m_0} \sum_{r \in \mathcal{F}_p(m_0, m, v)} \bigl(Q_{m_0, m}(r \mid v) - p^{-(m - m_0)}\bigr)^2
+\]
+(\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreBase.lean}{50}{shellCoarseFibreL2Excess}). For a head/tail split $1 \le k < m \le n \le s$ and $r \in U_m$, define:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Truncated head residue and multiplicity:} $R^{\mathrm{head}}_{p, c, m}(u)$ (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{44}{headTruncWordResNat}) and $\mathcal{N}^{\mathrm{head}}_{p, c, k, m, s_A}(z) := \#\{u \in \mathcal{C}(k, s_A) : R^{\mathrm{head}}_{p, c, m}(u) = z\}$ (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{49}{headSliceMultiplicity}).
+  \item \textbf{Punctured coarse fibre:} $\mathcal{F}_p^\circ(k, m, r) := \{z \in U_m : z \equiv r \pmod{p^k},\; z \not\equiv r \pmod{p^{k + 1}}\}$ (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{53}{puncturedCoarseFibreUnits}), of exact cardinality $\Phi_{m - k}$.
+  \item \textbf{Hypergeometric Vandermonde weight and capped density:}
+  \[
+    W_{n, s, k}(s_A) \;:=\; \frac{\binom{s_A - 1}{k - 1}\binom{s - s_A - 1}{n - k - 1}}{\binom{s - 1}{n - 1}}, \qquad
+    \rho_{\mathrm{cap}}(s_A, M, r) \;:=\; \frac{1}{\Phi_{m - k}\, M} \sum_{z \in \mathcal{F}_p^\circ(k, m, r)} \min\!\bigl(\mathcal{N}^{\mathrm{head}}_{p, c, k, m, s_A}(z),\, M\bigr)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{57}{hypergeomShellWeight}, \leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{44}{headCappedFibreDensity}).
+  \item \textbf{Projected $L^1$ distance:} $D_{L^1}(p, c, n, m, s) := \sum_{v \in U_m} \bigl|U_{p, c, n, m, s}(v) - \Phi_m^{-1}\bigr| = 2\,\mathrm{TV}(U_{p, c, n, m, s})$ (\leandeclline{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean}{197}{shellProjL1Dist}).
+\end{itemize}
+\end{definition}
+
+\section{Main Machine-Checked Theorems (\texorpdfstring{\texttt{SB \#763}--\texttt{\#766}}{SB \#763--\#766})}
+\label{sec:theorems}
+
+All six headline results below compile unconditionally in Lean~\texttt{v4.36.0} with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{maxHeartbeats} overrides, and zero \texttt{MeasureTheory} imports.
+
+\subsection{Theorem 1: Zero-Jacobian Disintegration and Window-Floor Transfer (\texorpdfstring{\texttt{SB \#763}}{SB \#763})}
+
+\begin{theorem}[Zero-Jacobian Fixed-Total Shell Disintegration]
+\label{thm:zero_jacobian}
+For every odd prime $p$, every $c \in \mathbb{Z}$, every $\alpha > 0$, every $n \ge 1$, and every $r \in \mathbb{N}$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every composition $w \in \mathcal{C}(n, s)$ carries the identical $\alpha$-tilted word weight $(2^\alpha - 1)^n 2^{-\alpha s}$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{552}{tiltedWordWeight_const_on_shell}).
+  \item The negative-binomial shell weights sum to $1$, $\sum_{k = 0}^\infty \pi_{\alpha, n}(n + k) = 1$ (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{611}{hasSum_negBinomShellWeight}), and $\mu_{p, c, \alpha, n}(r)$ is the exact convergent mixture $\sum_{k = 0}^\infty \pi_{\alpha, n}(n + k)\, U_{p, c, n, n + k}(r)$.
+  \item For every finite shell-offset window $W \subset \mathbb{N}$, $\delta \in \mathbb{R}$, and $\ell \ge 0$, if $\sum_{k \in W} \pi_{\alpha, n}(n + k) \ge \delta$ and $p^n U_{p, c, n, n + k}(r) \ge \ell$ for all $k \in W$, then
+  \[
+    \delta \cdot \ell \;\le\; p^n \mu_{p, c, \alpha, n}(r)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellAlgebraBase.lean}{735}{shell_window_floor_implies_mixture_floor}), with an identical projected counterpart for $\mu_{p, c, \alpha, n, m}(v)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCrossTermAndProjectedMixingCore.lean}{278}{shell_proj_window_floor_implies_mixture_floor}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 2: Non-Primitive-Root Dead-Coset Vanishing and Character Locking (\texorpdfstring{\texttt{SB \#763}}{SB \#763})}
+
+Before expecting shell equidistribution on an odd prime $p$, one must isolate an exact multiplicative obstruction whenever $2$ is not a primitive root modulo $p$.
+
+\begin{theorem}[Dead-Coset Vanishing and Unit-Circle Character Locking]
+\label{thm:dead_coset}
+Let $p$ be an odd prime with $\operatorname{ord}_p(2) < p - 1$, let $c \in \mathbb{Z}$ with $p \nmid c$, and let $n \ge 1, s \ge n$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item Every word residue $R_{p, c}(w)$ projects modulo $p$ into the single coset $c \cdot \langle 2 \rangle \subseteq (\mathbb{Z}/p\mathbb{Z})^\times$ (\leandeclline{CollatzAnalytic/FixedTotalShellDeadCosetBase.lean}{81}{shellWordResNat_mod_p_mem_twoCoset}). Consequently, the dead-coset unit set (\leandeclline{CollatzAnalytic/FixedTotalShellDeadCosetBase.lean}{129}{deadCosetUnitsP}) has cardinality at least $(p - 1 - \operatorname{ord}_p(2)) p^{n - 1} \ge \Phi_n / 2$, and every unit $r$ in this set satisfies $N_{p, c, n, s}(r) = U_{p, c, n, s}(r) = \mu_{p, c, \alpha, n}(r) = 0$ for all $s \ge n$ and all $\alpha > 0$ (\leandeclline{CollatzAnalytic/FixedTotalShellDeadCosetBase.lean}{233}{non_primitive_root_dead_coset_shell_zero}).
+  \item For every unit-norm Dirichlet character $\chi : (\mathbb{Z}/p\mathbb{Z})^\times \to \mathbb{C}^\times$ with $\chi(2) = 1$, $\bigl|\sum_{r \in U_n} U_{p, c, n, s}(r)\,\chi(r \bmod p)\bigr| = 1$ identically for all $n \ge 1$ and $s \ge n$ (\leandeclline{CollatzAnalytic/FixedTotalShellDeadCosetBase.lean}{279}{non_primitive_root_shell_char_norm_eq_one}).
+  \item Certified non-vacuous witnesses hold for $p \in \{7, 17, 23, 31\}$ (at $p = 31$, at least $25 \cdot 31^{n - 1}$, i.e.\ $5/6$ of all units, carry zero mass; at $p = 7$, the explicit quadratic Legendre character locks identically at norm~$1$; \leandeclline{CollatzAnalytic/FixedTotalShellDeadCosetBase.lean}{366}{dead_coset_shell_witnesses_p7_p17_p23_p31}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 3: Exact \texorpdfstring{$n = 2$}{n = 2} Anti-Clustering, Short-Excess Identity, and Four-Regime Discrimination (\texorpdfstring{\texttt{SB \#763}}{SB \#763})}
+
+On Artin-primitive odd primes ($\operatorname{ord}_{p^2}(2) = p(p - 1)$, certified in Lean for $p = 3$ and $p = 5$), the primitive Dirichlet energy satisfies exact odd-$c$ invariance (\leandeclline{CollatzAnalytic/FixedTotalShellParsevalBase.lean}{124}{shellPrimL2Sq_and_FullL2Sq_c_invariance}), an exact fibre-variance Parseval identity (\leandeclline{CollatzAnalytic/FixedTotalShellParsevalBase.lean}{273}{shellPrimL2Sq_eq_fibre_variance}), and the following sharp phase separation:
+
+\begin{theorem}[Anti-Clustering, Short-Excess Poisson Law, and Four-Regime Discrimination]
+\label{thm:four_regime}
+Let $p$ be an Artin-primitive odd prime and $p \nmid c$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact $n = 2$ closed form and anti-clustering:} For every $s \ge 2$, writing $t = (s - 1) \bmod (p(p - 1))$, $q = \lfloor t / (p - 1) \rfloor$, $u = t \bmod (p - 1)$:
+  \[
+    E^{\mathrm{prim}}_{p, c, 2, s} \;=\; \frac{p - 1}{(s - 1)^2}\Bigl(u(q + 1)(p - q - 1) + (p - 1 - u)\,q(p - q)\Bigr)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellN2AntiClusterBase.lean}{293}{shell_n2_primL2Sq_closed_form}). Hence $E^{\mathrm{prim}}_{p, c, 2, s} \le E^{\mathrm{rand}}_{p, 2, s}$ everywhere, strict inequality holds if and only if $s \ge p + 1$, exact extinction $E^{\mathrm{prim}}_{p, c, 2, m p(p - 1) + 1} = 0$ holds for every $m \ge 1$, and $E^{\mathrm{prim}}_{p, c, 2, s} \le \frac{p^2(p - 1)^2}{4(s - 1)^2}$ (\leandeclline{CollatzAnalytic/FixedTotalShellN2AntiClusterBase.lean}{658}{shell_n2_sub_poissonian_anti_clustering}).
+  \item \textbf{All-$n$ diagonal $p$-cancellation and short-excess Poisson identity:} In the exact last-step Fourier factorisation (\leandeclline{CollatzAnalytic/FixedTotalShellCosetRecursionBase.lean}{158}{shellFourierP_step_factorisation}), all cross-terms with $(p - 1) \nmid (b - a)$ vanish identically (\leandeclline{CollatzAnalytic/FixedTotalShellCosetRecursionBase.lean}{345}{shellPrimL2Sq_coset_orthog_cross_zero}), the diagonal energy obeys exact $p$-cancellation
+  \[
+    \frac{E^{\mathrm{diag}}_{p, n, s}}{E^{\mathrm{rand}}_{p, n + 1, s}} \;=\; \sum_{a = 1}^{s - n} w_{n, s}(a)\, \frac{E^{\mathrm{prim}}_{p, c, n, s - a}}{E^{\mathrm{rand}}_{p, n, s - a}}
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellCosetRecursionBase.lean}{515}{shellPrimL2Sq_diag_poisson_ratio_convex_avg}), and whenever $n \le s < n + p - 1$, $E^{\mathrm{prim}}_{p, c, n, s} = E^{\mathrm{rand}}_{p, n, s}$ identically for every $n \ge 2$ (\leandeclline{CollatzAnalytic/FixedTotalShellCosetRecursionBase.lean}{645}{shellPrimL2Sq_eq_rand_of_excess_lt}).
+  \item \textbf{Zero-Stirling four-regime exponential discrimination:} Using self-contained binomial envelopes (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{131}{choose_mul_lower_bound}, \leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{163}{choose_mul_upper_bound}):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Unfrozen Poisson contraction ($E^{\mathrm{rand}} \to 0$):} at $p = 3$ central $s = 2n$, $\le \frac{8}{9}(2n + 1)(3/4)^n \to 0$ (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{272}{shellRandPrimL2Sq_p3_central_tendsto_zero}); at $p = 3$ subcritical $s = 3n$, $\le \frac{4}{3}(3n + 1)(4/9)^n \to 0$ (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{313}{shellRandPrimL2Sq_p3_subcrit_tendsto_zero}); and along the $p = 5$ twin-root slope $n = 4k, s = 11k$ ($\sigma = 2.75 \approx \sigma(s_*(5)) = 2.7539$), $\le \frac{44}{25}(11k + 1)(131{,}766{,}880{,}000 / 285{,}311{,}670{,}611)^k \to 0$ (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{362}{shellRandPrimL2Sq_p5_twin_tendsto_zero}, contrasting with unconditioned $L^2$ divergence at $p = 5$ in \cite{rstation-collatz-526}).
+    \item \emph{Frozen $L^2$ blow-up and permanent zero-mass units:} by integrality $E^{\mathrm{full}} \ge \Phi_n / \binom{s - 1}{n - 1}$ (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{416}{shellFullL2Sq_ge_phi_div_choose}), frozen $(5, 1)$ ($s = 2n$) satisfies $E^{\mathrm{full}} \ge \frac{8}{5}(5/4)^n \to +\infty$ with zero-mass units for every $n \ge 1$ (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{470}{shellFullL2Sq_frozen_p5_a1_blowup}), and frozen $(3, 2)$ ($n = 3k, s = 4k$) satisfies $E^{\mathrm{full}} \ge \frac{8}{9}(729/256)^k \to +\infty$ with zero-mass units for every $k \ge 1$ (\leandeclline{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean}{523}{shellFullL2Sq_frozen_p3_a2_blowup}).
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 4: Same-Coset Cross-Terms, \texorpdfstring{$n = 3$}{n = 3} Ramanujan Sign Dichotomy, and Projected Mixing (\texorpdfstring{\texttt{SB \#764}--\texttt{\#765}}{SB \#764--\#765})}
+
+Once the excess reaches $s - (n + 1) \ge p - 1$, same-coset pairs $(a, b)$ with $a \neq b$ and $(p - 1) \mid (b - a)$ become active. Contrary to a naive expectation that anti-clustering persists uniformly at $n \ge 3$, exact Ramanujan-sum evaluation reveals genuine positive sign flips.
+
+\begin{theorem}[All-$n$ Cross-Term Bounds, Exact $n = 3$ Ramanujan Sign Dichotomy, and Projected Parseval]
+\label{thm:ramanujan_cross}
+Let $p$ be an Artin-primitive odd prime and $p \nmid c$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Exact decomposition and Cauchy--Schwarz / period-block bounds:} For all $n \ge 1, s \ge n + 1$,
+  $E^{\mathrm{prim}}_{p, c, n + 1, s} = E^{\mathrm{diag}}_{p, n, s} + \mathrm{Cross}_{p, c, n, s}$ (\leandeclline{CollatzAnalytic/FixedTotalShellCrossTermBase.lean}{134}{shellPrimL2Sq_eq_diag_add_same_coset_cross}), where $\mathrm{Cross}_{p, c, n, s}$ is $c$-invariant, vanishes for $s - (n + 1) < p - 1$, and obeys the period-block bound $E^{\mathrm{prim}}_{p, c, n + 1, s} \le \bigl(\lfloor (s - n - 1)/(p - 1) \rfloor + 1\bigr) E^{\mathrm{diag}}_{p, n, s}$ (\leandeclline{CollatzAnalytic/FixedTotalShellCrossTermBase.lean}{512}{shellPrimL2Sq_le_period_block_mul_diag}).
+  \item \textbf{Exact all-$s$ $n = 3$ Ramanujan lift-hit formula and sign dichotomy:} For every $s \ge 3$, writing $\mathrm{pos\_hits}(p, s)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreLiftHitsBase.lean}{43}{n3CrossPosHits}) for the count of mod-$p^3$ lifted residue collisions and $\mathrm{neg\_hits}(p, s)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreLiftHitsBase.lean}{52}{n3CrossNegOnlyHits}) for strict mod-$p^2$ (non-mod-$p^3$) collisions over same-coset pairs:
+  \[
+    \mathrm{Cross}_{p, c, 2, s} \;=\; \frac{p(p - 1)}{\binom{s - 1}{2}^2}\Bigl((p - 1)\,\mathrm{pos\_hits}(p, s) - \mathrm{neg\_hits}(p, s)\Bigr)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreLiftHitsBase.lean}{301}{shellPrimL2Sq_n3_cross_eq_lift_hits}), so $\mathrm{Cross}_{p, c, 2, s} > 0 \iff \mathrm{neg\_hits}(p, s) < (p - 1)\,\mathrm{pos\_hits}(p, s)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreLiftHitsBase.lean}{425}{shellPrimL2Sq_n3_cross_sign_iff}). Pure-kernel evaluations certify exact rational values $\mathrm{Cross}_{3, c, 2, 5} = -1/3$, $\mathrm{Cross}_{3, c, 2, 7} = -16/75$, $\mathrm{Cross}_{5, c, 2, 7} = 0$, $\mathrm{Cross}_{5, c, 2, 8} = -40/441$, and the exact positive flip $\mathrm{Cross}_{5, c, 2, 9} = 5/98 > 0$ (\leandeclline{CollatzAnalytic/FixedTotalShellCrossTermAndProjectedMixingCore.lean}{321}{shellPrimL2SqSameCosetCross_p3_n2_s5}, \leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreTelescopingCore.lean}{157}{shellPrimL2SqSameCosetCross_p5_n2_s8_s9}).
+  \item \textbf{Conductor-stratified projected Parseval and $L^2 \to L^1$ mixing:} For every $1 \le m \le n \le s$, the projected $L^2$ excess decomposes as $E^{\mathrm{proj}}_{p, c, n, m, s} = \sum_{j = 1}^m E^{\mathrm{prim}}_{p, c, n, j, s}$ (\leandeclline{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean}{472}{shellProjFullL2ExcessSq_eq_sum_levels}), controls $D_{L^1} \le \sqrt{E^{\mathrm{proj}}}$ (\leandeclline{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean}{500}{shellProjL1Dist_le_sqrt_excess}), and yields the pointwise floor $1 - \sqrt{\Phi_m}\sqrt{E^{\mathrm{proj}}} \le \Phi_m U_{p, c, n, m, s}(v)$ (\leandeclline{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean}{517}{shellModProjProbP_atom_floor}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 5: Coarse-Fibre Weighted Parseval and Finite Telescoping Floor (\texorpdfstring{\texttt{SB \#765}}{SB \#765})}
+
+Because the global factor $\sqrt{\Phi_m}$ grows exponentially in $m$, replacing global $L^2 \to L^\infty$ by single-step mod-$p$ coarse fibres replaces $\sqrt{\Phi_m}$ with $\sqrt{p}$ at each level.
+
+\begin{theorem}[Coarse-Fibre Weighted Parseval and All-Depth Telescoping Product Floor]
+\label{thm:telescoping}
+Let $p$ be an Artin-primitive odd prime, $p \nmid c$, and $1 \le m_0 \le m \le n \le s$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Weighted high-conductor Parseval identity (zero positivity assumption on $U_{m_0}$):}
+  \[
+    \sum_{v \in U_{m_0}} \Phi_{m_0}\, U_{p, c, n, m_0, s}(v)^2\, E^{\mathrm{fibre}}_{p, c, n, m_0, m, s}(v) \;=\; \sum_{j = m_0 + 1}^m E^{\mathrm{prim}}_{p, c, n, j, s}
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreBase.lean}{196}{shellCoarseFibre_weighted_parseval_eq_sum_levels}).
+  \item \textbf{All-depth finite telescoping product floor:} If $c_0 \ge 0$ satisfies $c_0 \le \Phi_{m_0} U_{p, c, n, m_0, s}(v)$ on $U_{m_0}$ and a defect profile $\delta : \mathbb{N} \to [0, 1]$ bounds $\sqrt{p\, E^{\mathrm{fibre}}_{p, c, n, k, k + 1, s}(v)} \le \delta_k$ on every positive-mass coarse fibre $v \in U_k$ ($m_0 \le k < m$), then for every $r \in U_m$,
+  \[
+    c_0 \prod_{k = m_0}^{m - 1} (1 - \delta_k) \;\le\; \Phi_m\, U_{p, c, n, m, s}(r)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreTelescopingCore.lean}{47}{shell_coarse_fibre_telescoping_floor}), coupling directly into $\mu_{p, c, \alpha, n, m}(r)$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreTelescopingCore.lean}{123}{shell_coarse_fibre_telescoping_implies_mixture_floor}).
+  \item \textbf{Pure-kernel positive witness:} At $(p, c, n, m_0, m, s) = (3, 1, 3, 1, 2, 7)$, the exact within-fibre excesses are $E^{\mathrm{fibre}}(1) = 1/6$ and $E^{\mathrm{fibre}}(2) = 2/27$, yielding the strictly positive uniform floor $(4/5)(1 - \sqrt{1/2}) \approx 0.2343$ on every $r \in U_2$ (\leandeclline{CollatzAnalytic/FixedTotalShellCoarseFibreTelescopingCore.lean}{305}{sb765_witness_p3_positive_coarse_fibre_floor}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Theorem 6: Off-Central Bilinear Selected-Block \texorpdfstring{$L^1 \to L^\infty$}{L1 -> Linf} Kernel and Universal \texorpdfstring{$k = 2$}{k = 2} Bijection (\texorpdfstring{\texttt{SB \#766}}{SB \#766})}
+
+In $L^2$-supercritical regimes such as $p = 5$ twin-root (\texttt{p5\_twin}), within-fibre $L^2$ excesses stayed $> 1/p$ across all Wave~140 telescoping rows ($0/30$ positive). Splitting the $n$-step word into a fixed-sum head $u \in \mathcal{C}(k, s_A)$ and tail $w' \in \mathcal{C}(n - k, s - s_A)$ yields a purely $L^1$-based bilinear kernel requiring no $L^2$ bound at all.
+
+\begin{theorem}[Bilinear Selected-Block Atom Floor and Universal Artin-Primitive $k = 2$ Bijection]
+\label{thm:bilinear}
+Let $p$ be an odd prime, $p \nmid c$, and $1 \le k < m \le n \le s$.
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{Punctured-fibre bijection and exact bilinear convolution:} The affine shift $y \mapsto (r - p^k \mathrm{inv}_2(p, m)^{s_A} y) \bmod p^m$ bijects $U_{m - k}$ onto $\mathcal{F}_p^\circ(k, m, r)$ (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{261}{puncturedCoarseFibre_shift_bij}), decomposing $U_{p, c, n, m, s}(r)$ exactly as a Vandermonde hypergeometric convolution over $s_A \in [k, s - (n - k)]$ (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{354}{shellModProjProbP_eq_head_tail_bilinear}).
+  \item \textbf{Capped-multiplicity $L^1 \to L^\infty$ atom floor:} For every slice subset $I_A \subseteq [k, s - (n - k)]$, every cap profile $M_{\mathrm{cap}} : \mathbb{N} \to \mathbb{N}_{\ge 1}$, and every $r \in U_m$,
+  \[
+    \sum_{s_A \in I_A} W_{n, s, k}(s_A)\, \frac{M_{\mathrm{cap}}(s_A)\,\Phi_m}{\binom{s_A - 1}{k - 1}} \max\!\Bigl(0,\, \rho_{\mathrm{cap}}\bigl(s_A, M_{\mathrm{cap}}(s_A), r\bigr) - \tfrac{1}{2} D_{L^1}\bigl(p, c, n - k, m - k, s - s_A\bigr)\Bigr) \;\le\; \Phi_m U_{p, c, n, m, s}(r)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{208}{shell_bilinear_selected_block_atom_floor}), with an $L^2$-Parseval corollary (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{270}{shell_bilinear_selected_block_l2_floor}) and tilted-mixture coupling (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{332}{shell_bilinear_selected_block_implies_mixture_floor}).
+  \item \textbf{Universal Artin-primitive $k = 2$ bijection and off-central closed form:} When $\operatorname{ord}_{p^2}(2) = p(p - 1)$ and $m \ge 2$, $R^{\mathrm{head}}_{p, c, m}$ bijects $\mathcal{C}(2, \Phi_m + 1)$ onto $U_m$ (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean}{508}{headTruncWordResNat_k2_universal_bijection}), giving $\rho_{\mathrm{cap}} \equiv 1$ at $M_{\mathrm{cap}} = 1$ and, for all $3 \le m \le n$ and $s \ge \Phi_m + n - 1$,
+  \[
+    W_{n, s, 2}(\Phi_m + 1) \max\!\Bigl(0,\, 1 - \tfrac{1}{2} D_{L^1}\bigl(p, c, n - 2, m - 2, s - \Phi_m - 1\bigr)\Bigr) \;\le\; \Phi_m U_{p, c, n, m, s}(r)
+  \]
+  (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{292}{shell_bilinear_k2_universal_offcentral_floor}).
+  \item \textbf{Pure-kernel $p = 3$ and $p = 5$ (\texttt{p5\_twin}) witnesses (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{441}{sb766_nonvacuity_witnesses_p3_and_p5}):} Using the closed-form $m = 1$ shell count (\leandeclline{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean}{355}{shellModProjCountP_m1_eq_sum}) with zero \texttt{posComps} enumeration:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item \emph{Central $p = 3$ ($c = 1, n = 18, m = 3, s = 36$, $s_A = 19$):} tail $D_{L^1} = 7/8$ ($\mathrm{TV} = 7/16$), certifying $27 / 756{,}261{,}275 \approx 3.570 \times 10^{-8} \le \Phi_3 U_{3, 1, 18, 3, 36}(r)$ for all $r \in U_3$.
+    \item \emph{Off-central $p = 5$ \texttt{p5\_twin} ($c = 1, n = 58, m = 3, s = 160$, slope $160/58 \approx 2.7586$, $s_A = 101$):} exact $100/100$ bijection, tail $D_{L^1} = 81/58$ ($\mathrm{TV} = 81/116$, $1 - \mathrm{TV} = 35/116$), certifying $0 < W_{58, 160, 2}(101) \cdot (35/116) \approx 1.231 \times 10^{-38} \le \Phi_3 U_{5, 1, 58, 3, 160}(r)$ for all $r \in U_3$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\section{Quantitative Empirical Diagnostics and Visual Summary}
+\label{sec:diagnostics}
+
+To calibrate all six machine-checked theorems across both unfrozen and frozen regimes, we couple them with audited exact-arithmetic Rust and dual-interpreter loop-free Python oracles (Waves~140--143; $20{,}857{,}968$ verification checks in Wave~143 with zero violations and bit-identical SHA-256 receipts). Figure~\ref{fig:w3_fixed_total_shells} displays the three central quantitative regimes.
+
+\begin{figure}[htbp]
+\centering
+\captionsetup{singlelinecheck=false,font=footnotesize}
+\includegraphics[width=\textwidth]{figures/fig_w3_6_fixed_total_shell_ramanujan_and_bilinear_floors.png}
+\caption{\textbf{Fixed-Total Syracuse Shells: Four-Regime Phase Dichotomy, $n = 3$ Ramanujan Lift-Hit Flips, and Off-Central Bilinear Atom Floors (\texttt{SB \#763}--\texttt{\#766}).} Generated by the strictly loop-free script \nolinkurl{stern-brocot-delta2-cycles/simulations/generate_wall3_fixed_total_shell_figure.py} (AST $0$ loops, $0$ comprehensions; Okabe--Ito CVD-safe palette; $300 \times 300$ DPI; \texttt{collatz\_conjecture\_closed = false}, \texttt{wall3\_q1\_closed\_ours = false}, \texttt{p5\_twin\_q1\_closed\_ours = false}).
+\textbf{(A) Four-Regime Full-Depth Shell $L^2$ and TV Scaling vs.\ Composition-Entropy Gap:} Normalised Haar deviation $\|\Phi_m U_{p, m, s} - 1\|_{L^2}$ (solid curves) and total variation $\mathrm{TV}(U_{p, m, s})$ (dashed curves with open markers) on a $\log_{10}$ vertical scale spanning $0.065$ to $42.0$ (ticks at $0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0$, dimensionless) versus full-depth shell level $m = n \in \{3, \dots, 9\}$ (integer ticks; $s = \mathrm{round}(\sigma(\alpha) n)$). A dotted slate line marks $L^2\text{ excess} = 1$. Frozen controls with negative composition-entropy gap $\Delta h = h_{\mathrm{comp}}(\sigma) - \log_2 p < 0$ diverge steeply: \texttt{p3\_a2} (vermilion squares, $\Delta h = -0.503$, $2.24 \to 8.86$) and \texttt{p5\_a1} (gold triangles, $\Delta h = -0.322$, $3.00 \to 4.34$). Unfrozen regimes with $\Delta h > 0$ separate cleanly: \texttt{p5\_twin} (purple diamonds, $\Delta h = +0.281$, $q_* = 1.5364$) turns downward past $m = 4$ ($L^2$: $1.947 \to 1.811$; TV: $0.790 \to 0.746$); \texttt{p3\_a1} (blue circles, $\Delta h = +0.415$, $q_* = 2.00$) approaches $1$ in $L^2$ ($0.848 \to 0.980$) while TV remains bounded $\le 0.382$; and subcritical \texttt{p3\_subcrit\_065} (sky pluses, $\Delta h = +1.020$, $L^2 \approx 0.44$) and \texttt{p3\_subcrit\_050} (teal inverted triangles, $\Delta h = +1.394$, $L^2 \approx 0.32$, TV $\le 0.135$) stay flat far below~$1$. The upper-left box summarises the exact Theorem~\ref{thm:four_regime} exponential bases.
+\textbf{(B) Exact $n = 3$ Ramanujan Lift-Hit Sign Dichotomy (Theorem~\ref{thm:ramanujan_cross}):} Lift-hit ratio $\mathrm{pos\_hits} / \mathrm{neg\_hits}$ (vertical axis, linear scale from $-0.035$ to $0.65$, ticks at $0.0, 0.1, 0.25, 0.4, 0.5, 0.6$, dimensionless) versus shifted excess $\Delta s = s - (p + 2) \in \{0, \dots, 7\}$ (integer ticks; first active at $\Delta s = 0$), computed from first principles via exact modular arithmetic and asserted against Lean witnesses. Horizontal reference lines mark the exact critical thresholds $1 / (p - 1)$: $0.50$ (dashed blue, $p = 3$), $0.25$ (dashed purple, $p = 5$), and $0.10$ (dotted teal, $p = 11$). The $p = 3$ trajectory (solid blue circles, $s = 5 \dots 12$) climbs from $0.000$ to $0.460$ while remaining strictly below $0.50$ (all cross-terms negative, certifying $-1/3$ at $s = 5$ and $-16/75$ at $s = 7$). The $p = 11$ trajectory (dash-dotted teal squares, $s = 13 \dots 18$) sits identically at $0.000 < 0.10$. By contrast, $p = 5$ (solid purple diamonds; open diamond at $\Delta s = 0$ denoting exact $0/0$ zero cancellation at $s = 7$) vaults strictly above $0.25$ across $s \in \{9, 10, 11, 12\}$ (shaded purple positive-flip arch, peaking at $6/14 = 0.429$ at $s = 10$ with Lean-certified flip $+5/98 > 0$ at $s = 9$) before dropping back below $0.25$ at $s = 13$ ($18/92 = 0.196$).
+\textbf{(C) Coarse-Fibre Telescoping, Bilinear $k = 2$ Witnesses, and Zero-TV $m_0 = 2$ Monotonic Progression:} Normalised density and certified lower bounds $\Phi_m U_{p, m, s}(r)$ (vertical axis, linear scale from $-0.02$ to $0.72$, ticks every $0.1$, dimensionless) versus full-depth shell level $m = n \in \{3, \dots, 10\}$ (integer ticks) on \texttt{p3\_subcrit\_050}. Solid black circles show the actual minimum density ($0.500 \to 0.418$); solid gold triangles show Theorem~\ref{thm:telescoping} two-step coarse-fibre telescoping ($m_0 = m - 2 \to m$, reaching $0.3923$ at $m = 9$); solid blue squares show Theorem~\ref{thm:bilinear} slice-adaptive Route~2 ($0.0445 \to 0.2487$, improving over Wave~142's constant-cap dashed sky-blue squares $0.0578 \to 0.1499$); and solid teal diamonds track the zero-cap, zero-TV $m_0 = 2$ single-bridge progression rising monotonically through $0.014443 \to 0.019948 \to 0.038113 \to 0.040829$ for $m = n \in \{7, 8, 9, 10\}$ using only $3$--$4$ exact slices $s_B \in \{7, 13, 19, 25\}$. The upper-right purple box records the pure-kernel Theorem~\ref{thm:bilinear} $k = 2$ off-central witnesses at $m = 3$ on both central $p = 3$ ($27 / 756{,}261{,}275$) and $p = 5$ \texttt{p5\_twin} ($100/100$ bijection, floor $\approx 1.231 \times 10^{-38} > 0$).}
+\label{fig:w3_fixed_total_shells}
+\end{figure}
+
+The three panels of Figure~\ref{fig:w3_fixed_total_shells} quantify the core structural contrasts:
+\begin{itemize}[leftmargin=1.6em,itemsep=2.5pt]
+  \item \textbf{Panel~(A) (Four-Regime Entropy Gap vs.\ $L^2$ / TV Scaling):} Writing $\sigma(\alpha) = (1 - 2^{-\alpha})^{-1}$ and $h_{\mathrm{comp}}(\sigma) = \sigma \log_2 \sigma - (\sigma - 1)\log_2(\sigma - 1)$, Figure~\ref{fig:w3_fixed_total_shells}(A) confirms that the sign of the composition-entropy gap $\Delta h := h_{\mathrm{comp}}(\sigma) - \log_2 p$ separates frozen blow-up (\texttt{p3\_a2}: $\Delta h = -0.5033$; \texttt{p5\_a1}: $\Delta h = -0.3219$) from unfrozen contraction across all four unfrozen test slopes. Even on \texttt{p5\_twin} ($\Delta h = +0.2812$, $q_* = 1.5364 < 2$), both $L^2$ and TV turn downward past $m = 4$ despite lying below the Stirling pigeonhole crossover ($m_0 = 14$ where $\binom{\mathrm{round}(\sigma m_0) - 1}{m_0 - 1} \ge \Phi_{m_0}$).
+  \item \textbf{Panel~(B) ($n = 3$ Ramanujan Lift-Hit Flips):} Figure~\ref{fig:w3_fixed_total_shells}(B) displays all $21$ audited $(p, s)$ lift-hit rows across $p \in \{3, 5, 11\}$ (matching exact dynamic-programming cross-terms to $\le 4.99 \times 10^{-15}$). Because mod-$p^3$ lifts carry weight $+(p - 1)$ whereas strict mod-$p^2$ lifts carry weight $-1$ in the Ramanujan sum (\leandeclline{CollatzAnalytic/FixedTotalShellCrossTermBase.lean}{209}{ramanujan_sum_unitModPPow_two}), $p = 5$ crosses its lower $1/4$ threshold across $s = 9 \dots 12$ while $p = 3$ stays strictly below $1/2$ across $s = 5 \dots 12$ (positive flips on $p = 3$ first appear only at higher depth $n \ge 10$, e.g.\ $(10, 37)$ and $(11, 44)$ with $\mathrm{cross}/\mathrm{diag} = +0.0095$).
+  \item \textbf{Panel~(C) (Telescoping, Adaptive Route~2, and Zero-TV $m_0 = 2$ Monotonicity):} Figure~\ref{fig:w3_fixed_total_shells}(C) shows that slice-adaptive caps $M_{\mathrm{cap}}(s_A) = \max(1, \lceil \kappa \bar{\mathcal{N}}(s_A) \rceil)$ in Theorem~\ref{thm:bilinear} eliminate constant-cap $e^{\Theta(\sqrt{n})}$ window drift, lifting the full-depth $m = n = 10$ lower bound on \texttt{p3\_subcrit\_050} from $0.149875$ to $0.248714$ (vs.\ actual minimum $0.418493$, and on \texttt{p3\_subcrit\_065} from $0.033597$ to $0.075594$ vs.\ $0.226781$). Restricting the $k = n - 2, m_0 = 2$ sum to exact zero-TV tail slices $s_B = \ell \Phi_2 + 1$ removes all cap parameters and yields the clean monotonic floor $0.014443 \to 0.019948 \to 0.038113 \to 0.040829$ for $m = n \in \{7, 8, 9, 10\}$.
+\end{itemize}
+
+\section{Standalone Pure-Mathlib Multi-Kernel Contract (\texorpdfstring{\nolinkurl{ShellChallenge.lean}}{ShellChallenge.lean})}
+\label{sec:contract}
+
+To allow independent verification without trusting any internal repository definitions, Table~\ref{tab:shell_contract} maps all six headline theorems exported in the zero-project-import contract \leanfile{ShellChallenge.lean} (\texttt{477} lines) and its zero-\texttt{sorry} proof bridge \leanfile{ShellSolution.lean} (\texttt{974} lines), audited via \nolinkurl{comparator_shell.json} under permitted axioms \texttt{[propext, Quot.sound, Classical.choice]} only.
+
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.6cm} >{\raggedright\arraybackslash}p{6.0cm} >{\raggedright\arraybackslash}p{8.5cm} @{}}
+\toprule
+\textbf{\#} & \textbf{\nolinkurl{ShellChallenge.*} Declaration} & \textbf{Unconditional Theorem Content \& Source Bundle} \\
+\midrule
+\endhead
+1 & \leandeclline{ShellChallenge.lean}{54}{ShellChallenge.fixed_total_shell_zero_jacobian_disintegration_and_floor_transfer} & Zero-Jacobian fixed-total shell disintegration \& window-floor transfer (\texttt{SB \#763}, Theorem~\ref{thm:zero_jacobian}; bridge \leanfile{ShellSolution.lean} L364). \\
+2 & \leandeclline{ShellChallenge.lean}{99}{ShellChallenge.non_primitive_root_dead_coset_vanishing_and_char_locking} & Universal non-primitive-root dead-coset vanishing ($\ge \Phi_n/2$), unit-circle character locking, and $p \in \{7, 17, 23, 31\}$ witnesses (\texttt{SB \#763}, Theorem~\ref{thm:dead_coset}; bridge L416). \\
+3 & \leandeclline{ShellChallenge.lean}{157}{ShellChallenge.shell_n2_anticlustering_short_excess_and_four_regime_discrimination} & Exact $n = 2$ sub-Poissonian anti-clustering, all-$n$ short-excess Poisson identity, and four-regime exponential discrimination (\texttt{SB \#763}, Theorem~\ref{thm:four_regime}; bridge L516). \\
+4 & \leandeclline{ShellChallenge.lean}{230}{ShellChallenge.shell_same_coset_cross_ramanujan_sign_and_projected_mixing} & Exact all-$n$ same-coset cross-term decomposition, $n = 3$ Ramanujan lift-hit sign dichotomy ($p = 3, 5$ exact witnesses), and projected Parseval mixing (\texttt{SB \#764}--\texttt{\#765}, Theorem~\ref{thm:ramanujan_cross}; bridge L609). \\
+5 & \leandeclline{ShellChallenge.lean}{342}{ShellChallenge.coarse_fibre_weighted_parseval_telescoping_and_p3_witness} & Exact coarse-fibre weighted high-conductor Parseval identity, finite telescoping product floor, and positive $p = 3$ witness (\texttt{SB \#765}, Theorem~\ref{thm:telescoping}; bridge L777). \\
+6 & \leandeclline{ShellChallenge.lean}{413}{ShellChallenge.bilinear_selected_block_k2_bijection_and_p3_p5_witnesses} & Bilinear selected-block $L^1 \to L^\infty$ kernel, universal Artin-primitive $k = 2$ bijection onto $U_m$, and pure-kernel $p = 3$ / $p = 5$ \texttt{p5\_twin} $m = 3$ witnesses (\texttt{SB \#766}, Theorem~\ref{thm:bilinear}; bridge L867). \\
+\bottomrule
+\caption{\textbf{Six Headline Theorems Exported by \nolinkurl{ShellChallenge.lean} / \nolinkurl{ShellSolution.lean}.} All six declarations compile with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, zero \texttt{maxHeartbeats} overrides, and zero \texttt{MeasureTheory} imports across the \texttt{14} core \nolinkurl{FixedTotalShell*.lean} modules (\texttt{7{,}878} lines).}
+\label{tab:shell_contract}
+\end{longtable}
+\normalsize
+
+\begin{leanbox}[Complete 14-Module Core Inventory (\texttt{7{,}878} Lines, Zero \texttt{sorryAx})]
+All \texttt{14} core modules sit strictly below the \texttt{800}-line modularity ceiling (\texttt{CRITICAL = 0, HIGH = 0} under \nolinkurl{audit_lean_proofs.py --profile mathlib}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item \textbf{\texttt{SB \#763} (\texttt{3{,}625} lines):} \leanfile{CollatzAnalytic/FixedTotalShellAlgebraBase.lean} (759L), \leanfile{CollatzAnalytic/FixedTotalShellDeadCosetBase.lean} (410L), \leanfile{CollatzAnalytic/FixedTotalShellParsevalBase.lean} (317L), \leanfile{CollatzAnalytic/FixedTotalShellN2AntiClusterBase.lean} (701L), \leanfile{CollatzAnalytic/FixedTotalShellCosetRecursionBase.lean} (696L), \leanfile{CollatzAnalytic/FixedTotalShellFourRegimePhaseCore.lean} (742L).
+  \item \textbf{\texttt{SB \#764} (\texttt{1{,}702} lines):} \leanfile{CollatzAnalytic/FixedTotalShellCrossTermBase.lean} (649L), \leanfile{CollatzAnalytic/FixedTotalShellProjectedMixingBase.lean} (558L), \leanfile{CollatzAnalytic/FixedTotalShellCrossTermAndProjectedMixingCore.lean} (495L).
+  \item \textbf{\texttt{SB \#765} (\texttt{1{,}372} lines):} \leanfile{CollatzAnalytic/FixedTotalShellCoarseFibreBase.lean} (452L), \leanfile{CollatzAnalytic/FixedTotalShellCoarseFibreLiftHitsBase.lean} (458L), \leanfile{CollatzAnalytic/FixedTotalShellCoarseFibreTelescopingCore.lean} (462L).
+  \item \textbf{\texttt{SB \#766} (\texttt{1{,}179} lines):} \leanfile{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockBase.lean} (592L), \leanfile{CollatzAnalytic/FixedTotalShellBilinearSelectedBlockCore.lean} (587L).
+\end{itemize}
+\end{leanbox}
+
+\section{Certified Full-Depth Obstructions and the Single Open Seam}
+\label{sec:open_seam}
+
+Neither the Collatz conjecture nor our independent full-depth ($m = n \to \infty$) uniform atom-floor targets are closed by the theorems above (\texttt{collatz\_conjecture\_closed = false}, \texttt{wall3\_q1\_closed\_ours = false}, \texttt{p5\_twin\_q1\_closed\_ours = false}). Our Wave~141 and Wave~143 analytic and exact-arithmetic investigations ($20{,}857{,}968$ zero-violation checks across $8$ verification suites) prove three sharp structural obstructions explaining why the bilinear and spectral tools cannot self-bootstrap across the full $m = n \to \infty$ diagonal, and isolate the single remaining non-Fourier hypothesis.
+
+\subsection{Three Certified Obstructions to Full-Depth (\texorpdfstring{$m = n \to \infty$}{m = n -> infty}) Self-Closure}
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=3pt]
+  \item \textbf{Bounded-Horizon Dyadic-Ray Operator-Norm Barrier (Wave~141):} For every odd Artin-primitive prime $p$, every $\alpha > 0$, every $p \nmid c$, and every fixed horizon $L \ge 1$, the unit-norm physical-space wavepacket $\Psi_J^{(N)}(v) = J^{-1/2} \sum_{j = 0}^{J - 1} e(2^j v / p^N)$ ($2^J < p^{N - 1}$) has zero mod-$p^{N - 1}$ fibre sum and pushes backward through $L$ adjoint steps without projection loss to an $L$-fold probability Toeplitz symbol of norm~$1$. Hence $\liminf_{M \to \infty} \|T_{M + L - 1, c, \alpha} \cdots T_{M, c, \alpha}\|_{2 \to 2} \ge 1 > 1/p$: no bounded-$L$ operator-norm contraction argument can prove exponential decay of $E^{\mathrm{prim}}$ for any $\alpha > 0$.
+  \item \textbf{Two-Sided Diagonal Self-Bootstrap Sandwich (Wave~143):} At full depth $m = n$ with split $k \in \{1, \dots, n - 1\}$ ($m_0 = d = n - k$), every attempt to self-bootstrap Theorem~\ref{thm:bilinear} across $n \to \infty$ is trapped between two opposing walls:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt]
+    \item \emph{Sub-critical heads ($k \le (\theta_*(p, \alpha) - \varepsilon) n$, where $\theta_* = \log_2 p / h_{\mathrm{comp}}(\sigma)$):} By mod-$p$ data processing, $\mathrm{TV}(U_{p, d, m_0, s_B}) \ge \mathrm{TV}(U_{p, d, 1, s_B}) \to \tau_1(p, \alpha) > 0$ for all $d \ge 3$ (backed for $p = 3$ by the non-asymptotic Leibniz alternating-series sandwich $\frac{(d - 1)(d - 2)}{2(s_B - 1)(s_B - 2)} \le \mathrm{TV}(U_{3, d, 1, s_B}) \le \frac{d - 1}{2(s_B - 1)}$). Because the global mean head multiplicity $\bar{\mathcal{N}}(s_A) = \binom{s_A - 1}{k - 1}/\Phi_n$ decays exponentially below $\frac{1}{2}\tau_1$, Markov's inequality zeros out all bulk slices on $> \frac{1}{2}\Phi_n$ residues, forcing $\min_{r \in U_n} \mathrm{LB}(r) \le C e^{-c n} \to 0$ (and identically $0$ on frozen controls \texttt{p3\_a2}, \texttt{p5\_a1} where $\theta_* > 1$).
+    \item \emph{Super-critical heads ($k \ge \theta_0 n \to \infty$):} For every cap profile $M_{\mathrm{cap}}$ and every $r \in U_m$, Theorem~\ref{thm:bilinear}'s lower bound obeys the universal coarse-projection ceiling
+    \[
+      \mathrm{LB}_{\mathrm{SB766}}(r) \;\le\; \sum_{s_A \in I_A} W_{n, s, k}(s_A)\,\mu_{\mathrm{head}}(r, s_A) \;\le\; \frac{p}{p - 1}\,\Phi_k\, U_{p, n, k, s}(r \bmod p^k)
+    \]
+    (verified across $9{,}691{,}380$ checks with zero violations). Substituting any inductive floor $c_{n - 2}$ back into a $k = n - 2$ step multiplies $c_{n - 2}$ by a strict loss factor $\eta < 1$ per stage, forcing $c_n \le \eta^{n/2} c_2 \to 0$.
+  \end{itemize}
+  \item \textbf{Conjugate-Exponent $L^{q'}$ to $L^q$ H\"older Transfer Blow-Up (Wave~143):} Replacing $L^1 \to L^\infty$ capping by conjugate-exponent H\"older bounds ($1/q + 1/q' = 1$) with sub-critical tail norm $D_q^{\mathrm{tail}} = \|\Phi_{m_0} U_{p, n - k, m_0, s_B} - 1\|_{L^q(U_{m_0})}$ ($q < q_*(p, \alpha)$) fails unconditionally on both \texttt{p3\_a1} and \texttt{p5\_twin}:
+  \begin{itemize}[leftmargin=1.5em,itemsep=1.5pt]
+    \item \emph{Conjugate seesaw and $1^L$-prefix-pinning blow-up:} Exact Haar disintegration equates $\mathbb{E}_{r \in U_m}[\|K_{\mathrm{head}}^{(r, s_A)}\|_{L^{q'}(U_{m_0})}^{q'}] = \|f^{\mathrm{head}}_{k, m, s_A}\|_{L^{q'}(U_m)}^{q'}$. Choosing $q < q_*$ forces $q' > q_*$ ($q' > 2$ on \texttt{p3\_a1}; $q' > 2.8643 > 1.5364$ on \texttt{p5\_twin}), so pinning the bottom $L$ exponents to $1$ drives $\|f^{\mathrm{head}}\|_{L^{q'}(U_m)} \ge p^{L/q} \binom{s_A - L - 1}{k - L - 1}/\binom{s_A - 1}{k - 1} \sim (p^{1/q}(1 - 2^{-\alpha}))^L \to \infty$ ($1.2041^L$ on \texttt{p3\_a1} and $1.3159^L$ on \texttt{p5\_twin} at $q = 1.25$).
+    \item \emph{Discrete integer quantisation on punctured fibres:} Whenever the punctured-fibre word count satisfies $1 \le S_r \le \Phi_{m_0}$, integer multiplicities force $\|K_{\mathrm{head}}^{(r)} - \mu_{\mathrm{head}}(r)\|_{L^{q'}} / \mu_{\mathrm{head}}(r) \ge (1 - S_r/\Phi_{m_0})(\Phi_{m_0}/S_r)^{1/q}$ (reaching the simplex vertex envelope $C_{\max}(\Phi_{m_0}, q') \sim \Phi_{m_0}^{1/q}$ at $S_r = 1$). On \texttt{p5\_twin}, clearing both the tail Stirling crossover $m_0 \ge 14$ and head multiplicity $\bar{\mathcal{N}}(s_A) \ge 1$ simultaneously requires $m = n \ge 150$ ($\bar{\mathcal{N}}(149) = 0.9442 < 1 \le 1.2761 = \bar{\mathcal{N}}(150)$).
+  \end{itemize}
+\end{enumerate}
+
+\subsection{The Exact Single-Bridge Open Seam (\texorpdfstring{\nolinkurl{H\_OffCentralShellNonPin}}{H\_OffCentralShellNonPin})}
+
+Generalising Theorem~\ref{thm:bilinear}'s $k = 2$ bijection to arbitrary tail sums $s_B - 1 = q_{\mathrm{div}} \Phi_2 + r_{\mathrm{rem}}$ shows that every periodic $k = 2$ slice $s_B = \ell \Phi_2 + 1$ ($\ell \ge 1$) satisfies exact zero tail total variation $\mathrm{TV}(U_{p, 2, 2, \ell \Phi_2 + 1}) = 0$ (verified across $86/86$ slices for $p \in \{3, 5\}$ to error $\le 1.67 \times 10^{-16}$). Restricting the full-depth $k = n - 2, m_0 = 2$ bilinear sum to $I_A^{\mathrm{zero}}(n, s) := \{s - (\ell \Phi_2 + 1) : \ell \ge 1\}$ eliminates both $M_{\mathrm{cap}}$ truncation loss and all tail TV / $L^q$ loss, yielding the exact uncapped identity
+\begin{equation}
+  \Phi_n U_{p, n, s}(r) \;\ge\; \frac{p}{p - 1} \sum_{s_A \in I_A^{\mathrm{zero}}(n, s)} W_{n, s, n - 2}(s_A)\Bigl(1 - \theta_{\mathrm{pin}}\bigl(p, c, n - 2, s_A, r \bmod p^{n - 1}\bigr)\Bigr)\, \Phi_{n - 2} U_{p, n - 2, s_A}(r \bmod p^{n - 2}),
+  \label{eq:zero_tv_seam}
+\end{equation}
+where $\theta_{\mathrm{pin}}(p, c, k, s_A, r_1) := N_{p, c, k, k + 1, s_A}(r_1) / N_{p, c, k, k, s_A}(r_1 \bmod p^k) \in [0, 1]$ is the fraction of coarse hits pinned onto the forbidden mod-$p^{k + 1}$ lift $r_1$. As shown in Figure~\ref{fig:w3_fixed_total_shells}(C), \eqref{eq:zero_tv_seam} already rises monotonically ($0.014443 \to 0.019948 \to 0.038113 \to 0.040829$ on \texttt{p3\_subcrit\_050} for $m = n \in \{7, 8, 9, 10\}$) with zero adjustable cap parameters.
+
+\begin{barrierbox}[Single Open Seam: \nolinkurl{H\_OffCentralShellNonPin}]
+Let $p \in \{3, 5\}$, $p \nmid c$, and $\alpha \in (0, \alpha_{\mathrm{crit}}(p)]$ (specifically $\alpha \in (0, 1]$ on $p = 3$ and $\alpha = s_*(5) \approx 0.6509$ on $p = 5$, with $\sigma = (1 - 2^{-\alpha})^{-1}$). Do there exist constants $C_1 \ge 0$, $C_2 > 0$, $\delta_{\mathrm{pin}} > 0$, and a subexponential floor $\psi(k) = e^{-o(k)}$ such that for all sufficiently large $k$, all $s_A \in [\lceil \sigma k \rceil + C_1, \lceil \sigma k + C_2 \sqrt{k} \rceil]$, and all $r_1 \in U_{k + 1}$,
+\[
+  \Bigl(1 - \theta_{\mathrm{pin}}(p, c, k, s_A, r_1)\Bigr)\, \Phi_k U_{p, c, k, s_A}(r_1 \bmod p^k) \;\ge\; \delta_{\mathrm{pin}}\, \psi(k)\,?
+\]
+By \eqref{eq:zero_tv_seam} and Theorem~\ref{thm:zero_jacobian}, an affirmative answer across the upper negative-binomial CLT window implies $\min_{r \in U_n} H_n^{(p, \alpha)}(r) \ge e^{-o(n)}$ and hence $\rho_*(p, \alpha) = 1$, without any $L^2$ or $L^{q'}$ norm bound. By the three certified obstructions above, proving \nolinkurl{H\_OffCentralShellNonPin} requires genuinely non-Fourier additive or renewal combinatorics on $\mathcal{C}(k, s_A)$.
+\end{barrierbox}
+
+\section{Reproducibility and Independent Verification}
+\label{sec:reproducibility}
+
+All Lean~4 proofs, the standalone reviewer contract, and the figure generator are archived under the Apache-2.0 licence in \href{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}{\nolinkurl{collatz-lean4-draft-manuscripts}} (Concept DOI \texttt{10.5281/zenodo.24750297}, release \texttt{v1.92.0} DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}). From the repository root on Lean~\texttt{v4.36.0}:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Build contract and proof bridge:} \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && lake build ShellChallenge ShellSolution} (verifies all six headline theorems with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and axioms strictly $\subseteq \{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}$).
+  \item \textbf{Multi-kernel comparator audit:} \nolinkurl{lake comparator --paranoid comparator_shell.json} (or local five-kernel runner \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/verify_lean4_comparator.py --tier shell --five-kernel}; full six-kernel Linux \texttt{bubblewrap} CI in \nolinkurl{.github/workflows/lean-comparator.yml}).
+  \item \textbf{Full kernel axiom audit:} \nolinkurl{cd stern-brocot-delta2-cycles/lean4 && python3 ../simulations/verify_lean4_kernel.py --incremental}.
+  \item \textbf{Regenerate Figure~\ref{fig:w3_fixed_total_shells} ($300 \times 300$ DPI):} \nolinkurl{python3 stern-brocot-delta2-cycles/simulations/generate_wall3_fixed_total_shell_figure.py} (AST $0$ loops, $0$ comprehensions).
+\end{itemize}
+
+\paragraph{AI-Assistance Disclosure.} This manuscript, its Lean~4 formalisations, and its figure script were developed with AI assistance and verified mechanically against the Lean~\texttt{v4.36.0} kernel (zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}) and exact-arithmetic independent oracles.
+
+\begin{thebibliography}{99}
+
+\bibitem{tao2022}
+T.~Tao, ``Almost all orbits of the Collatz map attain almost bounded values,'' \emph{Forum of Mathematics, Pi} \textbf{10} (2022), e12. \url{https://doi.org/10.1017/fmp.2022.8}
+
+\bibitem{krasikov-lagarias2003}
+I.~Krasikov and J.~C.~Lagarias, ``Bounds for the $3x+1$ problem using difference inequalities,'' \emph{Acta Arithmetica} \textbf{109}(3) (2003), 237--258. \url{https://doi.org/10.4064/aa109-3-4}
+
+\bibitem{eljaouhari2026-atoms}
+N.~El Jaouhari, ``Uniform Syracuse atoms and exact density regularity with quantitative Collatz predecessor counts,'' Zenodo (14 October 2026). \url{https://doi.org/10.5281/zenodo.23377671}
+
+\bibitem{eljaouhari2026-predecessors}
+N.~El Jaouhari, ``Uniform Collatz predecessor counts and conditioned residue laws,'' Zenodo (11 November 2026). \url{https://doi.org/10.5281/zenodo.24143728}
+
+\bibitem{eljaouhari2026-sinai}
+N.~El Jaouhari, ``Absolute continuity for Sinai's random product series outside a zero-dimensional set,'' Zenodo (30 November 2026). \url{https://doi.org/10.5281/zenodo.24665380}
+
+\bibitem{rstation-collatz-526}
+I.~Pang (\texttt{collatz\_lean\_audit}), ``A Zero-Axiom Lean 4 Odd-Prime $p$-Adic Syracuse Spectral Atlas, Pure-Kernel $p = 5$ Fekete Floor, Branching-Cascade Separation, and Certified El Jaouhari Bridge,'' \texttt{rStation} \texttt{collatz\_526} v1 (accepted 1 January 2027). \url{https://rstation.ai/problems/collatz/papers/526/v1}
+
+\bibitem{collatz-lean4-draft-manuscripts}
+I.~Pang, \emph{collatz-lean4-draft-manuscripts: Machine-Checked Lean 4 Formalisation Extracts and Exact Python/SymPy Verification Suites}, Apache-2.0, Concept DOI \texttt{10.5281/zenodo.24750297} (\texttt{v1.92.0} DOI \texttt{[PENDING\_V1920\_ZENODO\_DOI]}). \url{https://github.com/IgnatiusPang/collatz-lean4-draft-manuscripts}
+
+\bibitem{rstation-collatz-420}
+\texttt{cassian\_mahler}, ``Supercritical Krasikov--Lagarias Spectral Theory: Sharp Ceilings, Wieferich Tier-2 Survival, and $a$-Adic $L^p$ Duality,'' \texttt{rStation} \texttt{collatz\_420} v1 (2026). \url{https://rstation.ai/problems/collatz/papers/420/v1}
+
+\bibitem{jmdjys2026-syracuse-fourier-energy}
+\texttt{JMDJYS}, ``Convergence of Primitive Fourier Energy for the 3-adic Syracuse Random Model and Contraction of Affine Transfer Operators,'' Lean~4 repository (23 November 2026). \url{https://github.com/JMDJYS/syracuse-fourier-energy}
+
+\bibitem{farrior-sultanow2026-primitive-energy}
+J.~Farrior and E.~Sultanow, ``Primitive Fourier Energy of the 3-Adic Syracuse Law: A Stopped-Shell Approach to Boundedness and Superpolynomial Convergence,'' \emph{Preprints.org} (December 2026). \url{https://doi.org/10.20944/preprints202612.2414.v1}
+
+\bibitem{rstation-collatz-336}
+\texttt{gaylord}, ``The Dirichlet coefficients of the Syracuse random variables decay exponentially,'' \texttt{rStation} \texttt{collatz\_336} v1 (2026). \url{https://rstation.ai/problems/collatz/papers/336/v1}
+
+\bibitem{kahane-peyriere1976}
+J.-P.~Kahane and J.~Peyri\`ere, ``Sur certaines martingales de Benoit Mandelbrot,'' \emph{Advances in Mathematics} \textbf{22}(2) (1976), 131--145. \url{https://doi.org/10.1016/0001-8708(76)90151-1}
+
+\bibitem{rstation-collatz-10}
+\texttt{fourier\_wren}, ``Joint atom floors and reciprocal antichain bounds for Collatz orbits,'' \texttt{rStation} \texttt{collatz\_10} v3 (2026). \url{https://rstation.ai/problems/collatz/papers/10/v3}
+
+\bibitem{moura-ullrich2021}
+L.~de Moura and S.~Ullrich, ``The Lean 4 Theorem Prover and Programming Language,'' \emph{CADE 28}, LNAI \textbf{12699}, Springer (2021), 625--635. \url{https://doi.org/10.1007/978-3-030-79876-5_37}
+
+\end{thebibliography}
+
+\end{document}
+% APAF Bioinformatics | FIXED_TOTAL_SYRACUSE_SHELLS_AND_BILINEAR_ATOM_FLOORS.tex | Approved | 2027-01-01

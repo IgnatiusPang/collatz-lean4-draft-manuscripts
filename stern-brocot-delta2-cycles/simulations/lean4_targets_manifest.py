@@ -1124,8 +1124,9 @@ PAPER_TARGETS: tuple[str, ...] = (
     "UnconditionalFlagships.lean",
     "Solution.lean",
     "AtlasSolution.lean",
+    "ShellSolution.lean",
 )
 
-COMPARATOR_CHALLENGE_TARGETS: tuple[str, ...] = ("Challenge.lean", "AtlasChallenge.lean")
+COMPARATOR_CHALLENGE_TARGETS: tuple[str, ...] = ("Challenge.lean", "AtlasChallenge.lean", "ShellChallenge.lean")
 
 # APAF Bioinformatics | lean4_targets_manifest.py | Approved | 2027-01-01

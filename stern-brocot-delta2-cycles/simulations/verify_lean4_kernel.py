@@ -3,7 +3,7 @@
 Verifies with zero ambiguity using the Lean 4 (`v4.36.0`) kernel (loop-free AST):
 1. Checks exact disk parity across all 1113 zero-`sorry` `.lean` targets in `PAPER_TARGETS`
    plus the isolated Mathlib-only comparator contracts (`COMPARATOR_CHALLENGE_TARGETS`),
-   and confirms `Solution.lean` and `AtlasSolution.lean` contain zero `sorry` and zero `native_decide`.
+   and confirms `Solution.lean`, `AtlasSolution.lean`, and `ShellSolution.lean` contain zero `sorry` and zero `native_decide`.
 2. Parses every `'decl' depends on axioms: [...]` / `'decl' does not depend on any axioms`
    entry emitted by `#print axioms` in `KernelVerification/Part1..Part6.lean`.
 3. Asserts that ALL 766 principal declarations are kernel-verified and depend strictly on
@@ -50,7 +50,7 @@ def assert_solution_clean(lean4_dir: pathlib.Path) -> None:
         assert re.search(r"\bsorry\b", cleaned) is None, f"CRITICAL: `sorry` detected in {fname}!"
         assert re.search(r"\bnative_decide\b", cleaned) is None, f"CRITICAL: `native_decide` detected in {fname}!"
 
-    tuple(map(check_one, ("Solution.lean", "AtlasSolution.lean")))
+    tuple(map(check_one, ("Solution.lean", "AtlasSolution.lean", "ShellSolution.lean")))
 
 
 def assert_disk_parity(lean4_dir: pathlib.Path) -> None:
@@ -202,7 +202,7 @@ def compile_incremental(lean4_dir: pathlib.Path) -> str:
         [
             "bash",
             "-lc",
-            f'export PATH="$HOME/.elan/bin:$PATH"; cd "{lean4_dir}" && lake build KernelVerification MainTheorem UnconditionalFlagships Solution AtlasSolution CollatzFrontier KirchhoffFrontier',
+            f'export PATH="$HOME/.elan/bin:$PATH"; cd "{lean4_dir}" && lake build KernelVerification MainTheorem UnconditionalFlagships Solution AtlasSolution ShellSolution CollatzFrontier KirchhoffFrontier',
         ],
         text=True,
         capture_output=True,

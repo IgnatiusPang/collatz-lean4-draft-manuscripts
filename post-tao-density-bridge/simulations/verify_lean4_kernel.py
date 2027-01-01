@@ -347,10 +347,12 @@ PAPER_TARGETS = (
     "KernelVerification/Part3.lean",
     "KernelVerification.lean",
     "Solution.lean",
+    "CompressionSolution.lean",
 )
 
 COMPARATOR_CHALLENGE_TARGETS = (
     "Challenge.lean",
+    "CompressionChallenge.lean",
 )
 
 VERIF_TARGETS = (
@@ -372,12 +374,15 @@ def _strip_lean_comments(text: str) -> str:
 
 
 def assert_solution_clean(lean4_dir: pathlib.Path) -> None:
-    sol_path = lean4_dir / "Solution.lean"
-    if not sol_path.exists():
-        return
-    cleaned = _strip_lean_comments(sol_path.read_text(encoding="utf-8"))
-    assert re.search(r"\bsorry\b", cleaned) is None, "CRITICAL: `sorry` detected in Solution.lean!"
-    assert re.search(r"\bnative_decide\b", cleaned) is None, "CRITICAL: `native_decide` detected in Solution.lean!"
+    def check_one(fname: str) -> None:
+        sol_path = lean4_dir / fname
+        if not sol_path.exists():
+            return
+        cleaned = _strip_lean_comments(sol_path.read_text(encoding="utf-8"))
+        assert re.search(r"\bsorry\b", cleaned) is None, f"CRITICAL: `sorry` detected in {fname}!"
+        assert re.search(r"\bnative_decide\b", cleaned) is None, f"CRITICAL: `native_decide` detected in {fname}!"
+
+    tuple(map(check_one, ("Solution.lean", "CompressionSolution.lean")))
 
 
 def assert_disk_parity(lean4_dir: pathlib.Path) -> None:
